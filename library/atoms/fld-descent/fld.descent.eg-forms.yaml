@@ -1,0 +1,56 @@
+id: fld.descent.eg-forms
+kind: example
+cluster: fld-descent
+status: draft
+title: Vector spaces, quadratic forms and quaternions as forms
+gist: The same count explains why there is only one vector space, several quadratic forms and as many algebras as
+  there are twisted matrix rings.
+body: |-
+  Let $L/K$ be a finite Galois extension with the group $G$.
+
+  *No structure*
+
+  Let $V=K^n$ without any further structure. Every space $W$ with $W_L\cong L^n$ has the dimension $n$, so it is isomorphic to $V$. There is one form only. So $H^1(G,\operatorname{GL}_n(L))$ has one element. For $n=1$ this is Hilbert's theorem 90.
+
+  *Quadratic forms*
+
+  Let $K=\mathbb R$, $L=\mathbb C$, and let $V=\mathbb R^n$ have the form $x_1^2+\cdots+x_n^2$. The group of symmetries of $V_L$ is the group $O_n(\mathbb C)$ of the complex matrices with $A^{\mathsf T}A=1$. Over $\mathbb C$ all nondegenerate forms in $n$ variables are isometric. So the forms of $V$ are all nondegenerate real quadratic forms in $n$ variables. By [[lin.forms.inertia]] there are $n+1$ of them, one for each number of negative signs. So $H^1(G,O_n(\mathbb C))$ has $n+1$ elements. The cocycle of the form with $s$ minus signs sends the complex conjugation to the diagonal matrix with $s$ entries $-1$: the isomorphism $\varphi$ multiplies $s$ coordinates by $i$ or $-i$.
+
+  *Matrix algebras*
+
+  Let $n\ge1$ and $V=M_n(K)$ as an algebra. By [[ring.noncomm.skolem-noether]] the automorphisms of $M_n(L)$ are the conjugations, so the group is $\operatorname{PGL}_n(L)=\operatorname{GL}_n(L)/L^\times$. The forms are the algebras $W$ over $K$ with $L\otimes W\cong M_n(L)$. The multiplication of such a $W$ is associative, and the identity of $L\otimes W$ is fixed by $G$, so it lies in $W$. These are the central simple algebras of dimension $n^2$ that are split by $L$.
+
+  For $K=\mathbb R$, $L=\mathbb C$, $n=2$ there are two of them, $M_2(\mathbb R)$ and the quaternions, by [[ring.noncomm.frobenius]]. The cocycle of the quaternions sends the conjugation to the class of $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$. This matrix $a$ satisfies $a\bar a=-1$. The other matrices in its class are $\lambda a$ with $\lambda\in\mathbb C^\times$, and $(\lambda a)\overline{(\lambda a)}=-|\lambda|^2$ is never $1$. So it is a cocycle in $\operatorname{PGL}_2(\mathbb C)$ that does not come from one in $\operatorname{GL}_2(\mathbb C)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.descent.forms
+  capability: apply
+  reason: Compute the forms from a group of symmetries.
+- atom: lin.forms.inertia
+  capability: apply
+  reason: List real quadratic forms.
+- atom: ring.noncomm.skolem-noether
+  capability: apply
+  reason: Find the automorphisms of a matrix ring.
+- atom: ring.noncomm.frobenius
+  capability: apply
+  reason: List the division algebras over the real numbers.
+parts:
+- id: no-structure
+  title: No structure
+- id: quadratic-forms
+  title: Quadratic forms
+- id: matrix-algebras
+  title: Matrix algebras
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Descent/EgForms.lean
+  declaration: Arche.Lessons.MissingAlgebra.Descent.EgForms.egForms
+  scope: 'All claims of the three parts (noStructure, quadraticForms, matrixAlgebras, quaternionForm), computed
+    from the bijection of fld.descent.forms: one form and one class for GL_n(L) with Hilbert 90 for n = 1; the group
+    O_n(ℂ), the n+1 real forms and the diagonal cocycle; the group PGL_n(L), the forms as the central simple algebras
+    of dimension n² split by L, and M₂(ℝ) and the quaternions with the class of a, which does not lift to GL₂(ℂ).
+    A quadratic form is treated as its symmetric bilinear form B, and Kⁿ and Mₙ(K) have their coordinates. n ≥ 1
+    for the matrix algebras. The proof of each part is in EgFormsBase, EgFormsSpaces and EgFormsAlgebras.lean.'

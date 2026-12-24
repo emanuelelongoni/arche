@@ -1,0 +1,21 @@
+id: lin.further.basis-size
+kind: statement
+cluster: lin-further
+status: draft
+title: All bases have the same size
+gist: The size of a basis belongs to the space and not to the choice of the basis, for infinite bases too.
+body: |-
+  Let $V$ be a vector space over a field, and let $(b_i)_{i\in I}$ and $(c_j)_{j\in J}$ be bases of $V$. Then $|I|=|J|$, that is, there is a bijection from $I$ to $J$.
+
+  So the *dimension* of $V$ can be defined as the size of any of its bases. This includes the zero space, whose only basis is empty.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know indexed bases and the finite sums that they allow.
+- atom: set.size.same-size
+  capability: read
+  reason: Compare infinite index sets by bijections.

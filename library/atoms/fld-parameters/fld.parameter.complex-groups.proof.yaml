@@ -1,0 +1,70 @@
+id: fld.parameter.complex-groups.proof
+kind: proof
+cluster: fld-parameters
+status: draft
+title: Let the group permute itself
+gist: Lay one sheet for each element of the group, and let a loop around the i-th point multiply by the i-th generator.
+body: |-
+  *The idea*
+
+  Points of the plane can be removed at will, and the loops around them satisfy no relation. So they can be sent to any generators of $G$.
+
+  *The argument*
+
+  If $k=0$, then $G=1$. Take the plane as a covering of itself and the extension $\mathbb C(t)$ of degree $1$. Let $g_1,\ldots,g_k$ generate $G$, with $k\ge1$, let $s_1,\ldots,s_k$ be different complex numbers and $s_{k+1}=\infty$. Let $B$ be the sphere without these $k+1$ points, and $b\in B$.
+
+  *Step 1.* There is a connected covering $E\to B$ with a fibre over $b$ that can be identified with the set $G$ such that $\pi_1(B,b)$ permutes it by exactly the maps $r_g:x\mapsto xg$ with $g\in G$. For $i\le k$ let $\sigma_i=r_{g_i}$, and let $\sigma_{k+1}$ be such that $\sigma_1\cdots\sigma_{k+1}=1$. These permutations of $G$ generate the group of all $r_g$, which is transitive. By [[geo.riemann-surfaces.monodromy]] there is a map from a compact Riemann surface to the sphere, ramified only over the points $s_i$, with these permutations for loops around the $s_i$. Without the points over $s_1,\ldots,s_{k+1}$ it is the covering $E$. The loops generate $\pi_1(B,b)$, so its elements act by the $r_g$.
+
+  *Step 2.* The covering is normal, and the group of its deck transformations is isomorphic to $G$. Let $H$ be the subgroup of all elements of $\pi_1(B,b)$ that fix the point $1\in G$ of the fibre. If $r_g$ fixes $1$, then $g=1$. So $H$ is the kernel of the action. So it is normal, and $\pi_1(B,b)/H$ is isomorphic to the group of all $r_g$, that is, to $G$. By [[top.coverings.deck]] this is the group of the deck transformations.
+
+  *Step 3.* The extension exists. By part (b) of [[fld.parameter.riemann-existence]] the field of the meromorphic functions on the completed surface is a Galois extension of a field isomorphic to $\mathbb C(t)$, with a group isomorphic to $G$. $\blacksquare$
+
+  *Remarks*
+
+  Whether every finite group is a Galois group over $\mathbb Q(t)$, or over $\mathbb Q$, is not known. By [[fld.parameter.hilbert]] a positive answer for $\mathbb Q(t)$ would imply one for $\mathbb Q$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.parameter.complex-groups
+requires:
+- atom: fld.parameter.riemann-existence
+  capability: apply
+  reason: Turn a normal covering into a Galois extension.
+- atom: geo.riemann-surfaces.monodromy
+  capability: apply
+  reason: Find a covering with given permutations.
+- atom: top.coverings.deck
+  capability: apply
+  reason: Compute the group of the deck transformations.
+relations:
+- relation: illuminates
+  target: fld.parameter.hilbert
+  reason: Hilbert's theorem would carry such a result from the rational function field to the rational numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a connected covering $E\to B$ with a fibre over $b$ that can be identified with the set $G$ such
+    that $\pi_1(B,b)$ permutes it by exactly the maps $r_g:x\mapsto xg$ with $g\in G$.
+  title: The covering
+- id: s2
+  output: The covering is normal, and the group of its deck transformations is isomorphic to $G$.
+  title: It is normal with the group G
+  after:
+  - s1
+- id: s3
+  output: The extension exists.
+  title: The extension
+  after:
+  - s2
+hypotheses:
+- hypothesis: $G$ is finite.
+  used_in:
+  - s1
+  - s3

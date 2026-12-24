@@ -2171,6 +2171,7 @@ import Arche.Lessons.Induction.NormalDegree
 import Arche.Lessons.Induction.Real
 import Arche.Lessons.Induction.Recognise
 import Arche.Lessons.Induction.Splitting
+import Arche.Lessons.Index.MissingAlgebra
 import Arche.Lessons.LieGroups.Bch
 import Arche.Lessons.LieGroups.Derivative
 import Arche.Lessons.LieGroups.FalseSurjective

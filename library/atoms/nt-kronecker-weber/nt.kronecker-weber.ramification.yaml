@@ -1,0 +1,25 @@
+id: nt.kronecker-weber.ramification
+kind: statement
+cluster: nt-kronecker-weber
+status: draft
+title: Ramification groups
+gist: The symmetries that move everything only a little form a chain of groups, whose steps are controlled by the
+  residue field.
+body: |-
+  Let $K$ be a finite Galois extension of $\mathbb Q$ with the group $G$ and the ring of integers $\mathcal O$. Let $Q$ be a prime ideal of $\mathcal O$ over the prime number $p$, let $k=\mathcal O/Q$, and let $D=\{\sigma\in G:\sigma(Q)=Q\}$. For $i\ge0$ let
+  $$V_i=\{\sigma\in D:\sigma(x)-x\in Q^{i+1}\text{ for all }x\in\mathcal O\}.$$
+  These *ramification groups* are normal subgroups of $D$ with $V_0\supseteq V_1\supseteq\cdots$, and $V_0$ is the inertia group of $Q$.
+
+  (a) Let $\pi\in Q\setminus Q^2$ and let $v(x)$ be the exponent of $Q$ in the factorisation of $x\ne0$, with $v(0)=\infty$. For $i\ge0$ and $\sigma\in V_0$ we have $\sigma\in V_i$ if and only if $v(\sigma(\pi)-\pi)\ge i+1$. If $i$ is large, $V_i=1$.
+
+  (b) $V_0/V_1$ is isomorphic to a subgroup of $k^\times$. So it is cyclic, and its order is not divisible by $p$. If $G$ is commutative, the order divides $p-1$.
+
+  (c) For $i\ge1$ the group $V_i/V_{i+1}$ is isomorphic to a subgroup of the additive group $k$. So $V_1$ is a $p$-group.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.galois
+  capability: read
+  reason: Know decomposition groups, inertia groups and the numbers e and f.

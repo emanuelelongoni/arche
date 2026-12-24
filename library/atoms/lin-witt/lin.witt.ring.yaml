@@ -1,0 +1,35 @@
+id: lin.witt.ring
+kind: definition
+cluster: lin-witt
+status: draft
+title: The Witt ring of a field
+gist: Forget hyperbolic planes, and the quadratic forms over a field become a ring.
+body: |-
+  Let $K$ be a field with $1+1\ne0$. Consider the spaces of finite dimension over $K$ with a nondegenerate quadratic form, including the zero space. Two of them are *Witt equivalent*, written $V\sim V'$, if their anisotropic parts are isometric. This means that $V\perp H^r\cong V'\perp H^s$ for some $r,s\ge0$, where $H^r$ is the orthogonal sum of $r$ hyperbolic planes.
+
+  The *Witt ring* $W(K)$ is the set of the classes $[V]$ of this relation with the operations
+  $$[V]+[V']=[V\perp V'],\qquad[V]\cdot[V']=[V\otimes V'].$$
+  On $V\otimes V'$ one takes the quadratic form whose bilinear map satisfies $b(v\otimes v',w\otimes w')=b(v,w)\,b'(v',w')$. For diagonal forms
+  $$\langle a_1,\ldots,a_n\rangle\otimes\langle b_1,\ldots,b_m\rangle=\langle a_ib_j:1\le i\le n,\ 1\le j\le m\rangle.$$
+
+  The zero element is the class of the zero space, which is also the class of $H$. The identity is $[\langle1\rangle]$. The negative of $[(V,q)]$ is $[(V,-q)]$.
+
+  Each class contains exactly one anisotropic form up to isometry. So as a set $W(K)$ is the collection of the anisotropic forms over $K$, and two forms are added by forming their orthogonal sum and removing all hyperbolic planes.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.witt.decomposition
+  capability: read
+  reason: Know hyperbolic planes and the anisotropic part of a form.
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know nondegenerate forms and their diagonal notation.
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Know the tensor product of two spaces.
+relations:
+- relation: illuminates
+  target: lin.witt.ring-laws
+  reason: It shows that the operations are well defined and gives a ring.

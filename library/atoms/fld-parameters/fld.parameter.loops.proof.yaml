@@ -1,0 +1,77 @@
+id: fld.parameter.loops.proof
+kind: proof
+cluster: fld-parameters
+status: draft
+title: Move the roots and look at the coefficients
+gist: It is easy to exchange points in the plane, and the coefficients follow, because they are polynomials in the
+  roots.
+body: |-
+  *The idea*
+
+  Instead of a loop of coefficients choose a path of the roots. A real condition could separate the space, but a complex equation cannot.
+
+  *The argument*
+
+  *Step 1.* If $Q$ is a nonzero polynomial in $n$ variables over $\mathbb C$, then $\{r\in\mathbb C^n:Q(r)\ne0\}$ is not empty and path connected. It is not empty, since a polynomial that is zero at all points of an infinite field is the zero polynomial. Let $r$ and $r'$ be two of its points. The polynomial $z\mapsto Q(r+z(r'-r))$ in one variable is not zero at $z=0$. So it has finitely many zeros. In the plane without these zeros there is a path from $0$ to $1$. Its image under $z\mapsto r+z(r'-r)$ is a path from $r$ to $r'$ in the set.
+
+  *Step 2.* Part (a) holds. By [[ring.roots.discriminant]] there is a polynomial $\Delta$ in $a_1,\ldots,a_n$ that vanishes exactly if $f_a$ has a multiple root. It is not the zero polynomial, since there are polynomials with $n$ different roots. So $B$ is the set of the points with $P(a)\Delta(a)\ne0$. The product of two nonzero polynomials is not zero. Use the first step.
+
+  *Step 3.* Part (b) holds. Let $a\in B$, and let $x_1,\ldots,x_n$ be the roots of $f_a$. They are simple, so the derivative of $f_a$ at $x_i$ is not $0$. By [[ana.contract.implicit-function]], applied to $\mathbb C=\mathbb R^2$, there are a ball $V\subseteq B$ around $a$ and continuous functions $\xi_1,\ldots,\xi_n$ on $V$ with $\xi_i(a)=x_i$ and $f_b(\xi_i(b))=0$ for $b\in V$. For small $V$ their values lie in disjoint discs. So they are all $n$ roots of $f_b$, and the part of the set over $V$ consists of $n$ copies of $V$, the graphs of the $\xi_i$. These graphs are open in it, because each is cut out by a disc. The rest is [[top.coverings.homotopy-lifting]].
+
+  *Step 4.* Part (c) holds. Let $c:\mathbb C^n\to\mathbb C^n$ send $r=(r_1,\ldots,r_n)$ to the coefficients $a$ of $\prod(x-r_i)$. It is given by polynomials, and it is surjective, since every polynomial over $\mathbb C$ is a product of linear factors. So $P\circ c$ is not the zero polynomial. The set $c^{-1}(B)$ consists of the points where $P(c(r))\prod_{i<j}(r_i-r_j)\ne0$. By the first step it is path connected. Let $r=(r_1,\ldots,r_n)$ be the roots of $f_{a_0}$ in some order, and let $r'=(\pi(r_1),\ldots,\pi(r_n))$. Both points lie in $c^{-1}(B)$. A path in this set from $r$ to $r'$ has as its image under $c$ a loop in $B$ at $a_0$. The $i$th coordinate of the path is a root that moves from $r_i$ to $\pi(r_i)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.parameter.loops
+requires:
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Follow a root along a path.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: Recognise a multiple root from the coefficients.
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Express a simple root by the coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Q$ is a nonzero polynomial in $n$ variables over $\mathbb C$, then $\{r\in\mathbb C^n:Q(r)\ne0\}$
+    is not empty and path connected.
+  title: Complements of zero sets are path connected
+- id: s2
+  output: Part (a) holds.
+  title: The set of the coefficients
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Simple roots form a covering
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Every permutation occurs
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $P$ is not the zero polynomial.
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Parameters/Loops.lean
+  declaration: Arche.Lessons.MissingAlgebra.Parameters.Loops.loops
+  scope: 'All three parts for every n ≥ 1 and P ≠ 0, by the four steps of the prose: the complex line through two
+    points without the finitely many zeros on it, the discriminant as a polynomial in the coefficients (the resultant
+    with the derivative), the implicit function theorem for the n simple roots with disjoint open sets around them,
+    and the image of a path of the roots under the coefficient map. Part (b) says that every point is evenly covered
+    with n sheets and that a root is followed along a path in exactly one continuous way. The implicit function
+    theorem and the lifting of paths are our certificates of the two cited atoms; the discs of Step 3 are disjoint
+    open sets.'

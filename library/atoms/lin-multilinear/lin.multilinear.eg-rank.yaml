@@ -1,0 +1,63 @@
+id: lin.multilinear.eg-rank
+kind: example
+cluster: lin-multilinear
+status: draft
+title: Tensors that are not products
+gist: The rank of a matrix tells whether a tensor is a single product, and seven products are enough to multiply
+  matrices of size two.
+body: |-
+  The *rank* of a tensor is the least number $r$ for which it is a sum of $r$ elementary tensors. The tensor $0$ has rank $0$.
+
+  *A sum of two products that is not one product*
+
+  Let $e_1,e_2$ be the usual basis of $K^2$ over a field $K$. A tensor in $K^m\otimes K^n$ is $\sum c_{ij}e_i\otimes e_j$ with a matrix $C=(c_{ij})$. The tensor $x\otimes y$ has the matrix with the entries $x_iy_j$. This matrix has at most the rank $1$. So a sum of $r$ elementary tensors has a matrix $C$ that is a sum of $r$ products of a column and a row. By [[lin.rank.factorisation]] the least $r$ is the rank of $C$.
+
+  The tensor $e_1\otimes e_1+e_2\otimes e_2$ has the matrix $\begin{pmatrix}1&0\\0&1\end{pmatrix}$ of rank $2$. So it is not an elementary tensor. The tensor $e_1\otimes e_1+e_1\otimes e_2+e_2\otimes e_1+e_2\otimes e_2$ looks more complicated, but its matrix has the rank $1$. It is $(e_1+e_2)\otimes(e_1+e_2)$.
+
+  *Matrix multiplication as a tensor*
+
+  Let $M=M_2(K)$, with the basis $E_{ij}$. The multiplication $M\times M\to M$ is bilinear. As in [[lin.multilinear.tensor-basis]], it corresponds to the element
+  $$\mu=\sum_{i,j,k}E_{ij}^*\otimes E_{jk}^*\otimes E_{ik}\in M^*\otimes M^*\otimes M,$$
+  where $f\otimes g\otimes C$ stands for the bilinear map $(A,B)\mapsto f(A)g(B)C$. The sum has eight terms. They are the eight products of entries in the usual rule. A formula with $r$ products of the form
+  $$AB=\sum_{m=1}^rf_m(A)\,g_m(B)\,C_m$$
+  is the same as a representation of $\mu$ as a sum of $r$ elementary tensors.
+
+  *Seven are enough*
+
+  Strassen's method in [[logic.complexity.strassen]] is such a formula with $r=7$. With $A=(a_{ij})$ and $B=(b_{ij})$ the seven products are
+  $$\begin{aligned}&p_1=(a_{11}+a_{22})(b_{11}+b_{22}),&&p_2=(a_{21}+a_{22})b_{11},&&p_3=a_{11}(b_{12}-b_{22}),\\&p_4=a_{22}(b_{21}-b_{11}),&&p_5=(a_{11}+a_{12})b_{22},&&p_6=(a_{21}-a_{11})(b_{11}+b_{12}),\\&p_7=(a_{12}-a_{22})(b_{21}+b_{22}),\end{aligned}$$
+  and
+  $$AB=\begin{pmatrix}p_1+p_4-p_5+p_7&p_3+p_5\\p_2+p_4&p_1-p_2+p_3+p_6\end{pmatrix}.$$
+  For example $p_3+p_5=a_{11}b_{12}-a_{11}b_{22}+a_{11}b_{22}+a_{12}b_{22}=a_{11}b_{12}+a_{12}b_{22}$. Collecting the places at which each $p_m$ occurs gives the matrices $C_m$, such as $C_1=E_{11}+E_{22}$ and $C_2=E_{21}-E_{22}$. So the rank of $\mu$ is at most $7$, although $\mu$ is written with eight terms at first.
+
+  For tensors with two factors the rank is found by elimination. For three factors no such method is available. That the rank of $\mu$ is exactly $7$ is a theorem of Winograd, which is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: Translate tensors into matrices and linear maps.
+- atom: lin.rank.factorisation
+  capability: apply
+  reason: Identify the least number of products with the rank of a matrix.
+- atom: logic.complexity.strassen
+  capability: read
+  reason: Know the seven products of Strassen's method.
+parts:
+- id: a-sum-of-two-products-that-is-not-one-product
+  title: A sum of two products that is not one product
+- id: matrix-multiplication-as-a-tensor
+  title: Matrix multiplication as a tensor
+- id: seven-are-enough
+  title: Seven are enough
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Forms/EgRank.lean
+  declaration: Arche.Lessons.MissingAlgebra.Forms.EgRank.egRank
+  scope: For tensors with two factors the least number of elementary tensors is the rank of the matrix, by the factorisation
+    through r columns and r rows; both examples in K² ⊗ K²; the tensor μ as the multiplication of 2 × 2 matrices,
+    the equivalence of formulas with r products and sums of r elementary tensors, and the seven tensors of Strassen.
+    The matrices and the rank of the two examples are the companions first and second, and the seven products and
+    the displayed formula for AB are the companion strassen. Winograd's lower bound, which the prose only quotes,
+    is not formalised.

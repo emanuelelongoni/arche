@@ -1,0 +1,29 @@
+id: nt.division.coins
+kind: statement
+cluster: nt-division
+status: draft
+title: Which amounts can be paid with two coins
+gist: With coins of two coprime values every large amount can be paid, and exactly half of the amounts below the
+  bound cannot.
+body: |-
+  Let $a,b\ge1$ be coprime integers. Call an integer $n$ *payable* if $n=ax+by$ with integers $x,y\ge0$.
+
+  (a) For every integer $n$ exactly one of the two integers $n$ and $ab-a-b-n$ is payable.
+
+  (b) The integer $ab-a-b$ is not payable, and every $n\ge(a-1)(b-1)$ is payable.
+
+  (c) Exactly $\frac{(a-1)(b-1)}2$ of the integers $n\ge0$ are not payable.
+
+  For $a=3$ and $b=5$ the largest amount that cannot be paid is $7$, and the four amounts $1,2,4,7$ cannot be paid. If $a$ and $b$ have a common divisor $d>1$, all payable amounts are multiples of $d$, and infinitely many amounts cannot be paid.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: The two values are coprime.
+relations:
+- relation: contrasts-with
+  target: nt.division.linear-equation
+  reason: There the numbers x and y may be negative, which means that change can be given.

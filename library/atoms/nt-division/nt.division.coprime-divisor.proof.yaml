@@ -1,0 +1,66 @@
+id: nt.division.coprime-divisor.proof
+kind: proof
+cluster: nt-division
+status: draft
+title: Multiply Bézout's identity
+gist: An equation dx + ay = 1, multiplied by b, shows b as a sum of two multiples of d.
+body: |-
+  *The idea*
+
+  That $d$ and $a$ have no common divisor is a negative statement and hard to use. Bézout's identity turns it into an equation, and an equation can be multiplied.
+
+  *The argument*
+
+  *Step 1.* If $d$ and $a$ are coprime and $d\mid ab$, then $d\mid b$. By [[nt.division.euclid]] there are integers $x,y$ with $dx+ay=1$. Multiply by $b$ to get
+  $$b=d(xb)+(ab)y.$$
+  Both summands are multiples of $d$. This is (a).
+
+  *Step 2.* If $m$ and $n$ are coprime and both divide $c$, then $mn\mid c$. Let $mx+ny=1$, and let $c=mk=nl$. Then
+  $$c=c\,mx+c\,ny=(nl)mx+(mk)ny=mn(lx+ky).$$
+  This is (b).
+
+  *Step 3.* If a prime $p$ divides $a_1\cdots a_k$, then $p$ divides some $a_i$. We use induction on $k$. For $k=1$ there is nothing to show. Let $k\ge2$, and suppose that $p$ does not divide $a_1$. The positive divisors of $p$ are $1$ and $p$, so $\gcd(p,a_1)=1$. By the first step $p$ divides $a_2\cdots a_k$, and by induction it divides one of these factors. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.division.coprime-divisor
+requires:
+- atom: nt.division.euclid
+  capability: apply
+  reason: Coprime integers have a combination that is equal to 1.
+- atom: nt.division.divides
+  capability: apply
+  reason: A sum of two multiples of an integer is a multiple of it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $d$ and $a$ are coprime and $d\mid ab$, then $d\mid b$.
+  title: The case of a coprime factor
+- id: s2
+  output: If $m$ and $n$ are coprime and both divide $c$, then $mn\mid c$.
+  title: Two coprime divisors
+- id: s3
+  output: If a prime $p$ divides $a_1\cdots a_k$, then $p$ divides some $a_i$.
+  title: A prime divides a factor
+  after:
+  - s1
+hypotheses:
+- hypothesis: $d$ and $a$ are coprime, in (a)
+  used_in:
+  - s1
+- hypothesis: $m$ and $n$ are coprime, in (b)
+  used_in:
+  - s2
+- hypothesis: $p$ is prime, in (c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W8Division/Euclid.lean
+  declaration: Arche.Lessons.First.W8Division.Euclid.coprime_divisor
+  scope: All three parts, by multiplying Bézout's identity, as proved in the same file, and by induction on the
+    number of factors for (c). The two counterexamples in the statement are included.

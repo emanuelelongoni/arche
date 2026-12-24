@@ -6,9 +6,13 @@ title: Remove the jump
 gist: After subtracting a multiple of the sawtooth function the rest has a uniformly convergent series and does
   not overshoot.
 body: |-
+  *The answer*
+
+  The sums $S_Nf\bigl(c+\frac1{2N+1}\bigr)$ tend to $g(c)+(G-\frac12)J$, and $G-\frac12>0.08$. So for $J>0$ and all large $N$ they are greater than $g(c)+0.08\,J$.
+
   *The argument*
 
-  *Step 1.* Let $w$ be the function in [[ana.fourier-pointwise.gibbs]]. There is a periodic function $h$ with $h(x)=f(x)-Jw(x-c)$ for $x\notin c+\mathbb Z$ that satisfies $|h(x)-h(y)|\le(L+|J|)|x-y|$ for all $x,y$. On $(c,c+1)$ the right side is $g(x)-J\bigl(\frac12-x+c\bigr)$. This formula also makes sense at the ends of the interval. It gives $g(c)-\frac J2$ at $c$ and $g(c+1)+\frac J2$ at $c+1$, and these two numbers are equal. So $h$ is well defined, and the inequality holds on each interval between neighbouring points of $c+\mathbb Z$. For other $x<y$ add the inequalities over the parts of $[x,y]$.
+  *Step 1.* There is a periodic function $h$ with $h(x)=f(x)-Jw(x-c)$ for $x\notin c+\mathbb Z$ that satisfies $|h(x)-h(y)|\le(L+|J|)|x-y|$ for all $x,y$. Here $w$ is the function in [[ana.fourier-pointwise.gibbs]]. On $(c,c+1)$ the right side is $g(x)-J\bigl(\frac12-x+c\bigr)$. This formula also makes sense at the ends of the interval. It gives $g(c)-\frac J2$ at $c$ and $g(c+1)+\frac J2$ at $c+1$, and these two numbers are equal. So $h$ is well defined, and the inequality holds on each interval between neighbouring points of $c+\mathbb Z$. For other $x<y$ add the inequalities over the parts of $[x,y]$.
 
   *Step 2.* The limit is as claimed. Changing a function at the points of $c+\mathbb Z$ does not change its coefficients. So $S_Nf(x)=S_Nh(x)+J\,S_Nw(x-c)$. By [[ana.fourier-pointwise.absolutely]] with the exponent $1$ we have $S_Nh\to h$ uniformly, and $h$ is continuous. At $x=c+\frac1{2N+1}$ the first term tends to $h(c)=g(c)-\frac J2$. The second one tends to $JG$ by [[ana.fourier-pointwise.gibbs]] (b).
 
@@ -26,11 +30,14 @@ requires:
   capability: apply
   reason: Get uniform convergence for the rest.
 parts:
+- id: answer
+  title: The answer
 - id: argument
   title: The argument
 steps:
 - id: s1
-  output: Let $w$ be the function in [[ana.fourier-pointwise.gibbs]].
+  output: 'There is a periodic function $h$ with $h(x)=f(x)-Jw(x-c)$ for $x\notin c+\mathbb Z$ that satisfies
+    $|h(x)-h(y)|\le(L+|J|)|x-y|$ for all $x,y$.'
   title: The rest is continuous
 - id: s2
   output: The limit is as claimed.

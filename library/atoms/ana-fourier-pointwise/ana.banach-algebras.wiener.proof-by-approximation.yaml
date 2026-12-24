@@ -12,12 +12,12 @@ body: |-
 
   *The argument*
 
-  For a function $g(t)=\sum_nc_ne^{int}$ with $\sum|c_n|<\infty$ let $\|g\|=\sum|c_n|$. The coefficients $c_n$ are determined by $g$. We have $|g(t)|\le\|g\|$ and $\|gh\|\le\|g\|\,\|h\|$, and the space $A$ of these functions is complete. Write $\max|g|$ for the largest value of $|g|$.
+  For a function $g(t)=\sum_nc_ne^{int}$ with $\sum|c_n|<\infty$ let $\|g\|=\sum|c_n|$. The series converges uniformly. So one may multiply by $e^{-int}$ and integrate term by term, and $c_n$ is determined by $g$. So the space $A$ of these functions is a copy of $\ell^1(\mathbb Z)$ and is complete. By the first step of [[ana.banach-algebras.wiener.proof]] the product of two functions in $A$ lies in $A$, and $\|gh\|\le\|g\|\,\|h\|$. Also $|g(t)|\le\|g\|$. Write $\max|g|$ for the largest value of $|g|$.
 
-  *Step 1.* If $g$ has the period $2\pi$ and a continuous derivative, then $g\in A$ and $\|g\|\le\max|g|+2\max|g'|$. By [[ana.fourier.smooth]] $g$ is the sum of its series, and $g'$ has the coefficients $inc_n$. We have $|c_0|\le\max|g|$. By the Cauchy–Schwarz inequality and [[ana.fourier.parseval]]
+  *Step 1.* If $g$ has the period $2\pi$ and a continuous derivative, then $g\in A$ and $\|g\|\le\max|g|+2\max|g'|$. The atoms that we cite use the period $1$. So apply them to $x\mapsto g(2\pi x)$, whose coefficients are the $c_n$. Its derivative is $2\pi g'(2\pi x)$ and has the coefficients $2\pi inc_n$ by [[ana.fourier.smooth]] (b). So $x\mapsto g'(2\pi x)$ has the coefficients $inc_n$. By (c) there $\sum|c_n|<\infty$, and $g$ is the sum of its series. We have $|c_0|\le\max|g|$. By the Cauchy–Schwarz inequality and [[ana.fourier.parseval]]
   $$\sum_{n\ne0}|c_n|\le\Bigl(\sum_{n\ne0}\frac1{n^2}\Bigr)^{1/2}\Bigl(\sum_{n\ne0}n^2|c_n|^2\Bigr)^{1/2}\le\frac\pi{\sqrt3}\max|g'|\le2\max|g'|.$$
 
-  *Step 2.* We may assume $|f(t)|\ge1$ for all $t$. Then there is a finite sum $P(t)=\sum_{|n|\le m}a_ne^{int}$ with $\|P-f\|\le\frac13$, and $|P(t)|\ge\frac23$ for all $t$. The function $|f|$ is continuous and periodic without zeros, so it has a positive minimum, and we can multiply $f$ by a constant. Take $m$ with $\sum_{|n|>m}|a_n|\le\frac13$. Then $|P-f|\le\frac13$ everywhere.
+  *Step 2.* If $|f(t)|\ge1$ for all $t$, which we may assume, there is a finite sum $P(t)=\sum_{|n|\le m}a_ne^{int}$ with $\|P-f\|\le\frac13$, and $|P(t)|\ge\frac23$ for all $t$. The function $|f|$ is continuous and periodic without zeros, so it has a positive minimum, and we can multiply $f$ by a constant. Take $m$ with $\sum_{|n|>m}|a_n|\le\frac13$. Then $|P-f|\le\frac13$ everywhere.
 
   *Step 3.* The function $\frac1f$ lies in $A$. Let $M=\max|P'|$. The function $P^{-k}$ is at most $(\frac32)^k$ in absolute value, and its derivative $-kP'P^{-k-1}$ is at most $kM(\frac32)^{k+1}$. By the first step
   $$\Bigl\|\frac{(P-f)^{k-1}}{P^k}\Bigr\|\le\frac1{3^{k-1}}\Bigl(\frac32\Bigr)^k(1+3kM)=\frac{3(1+3kM)}{2^k}\qquad(k\ge1).$$
@@ -35,6 +35,9 @@ requires:
 - atom: ana.fourier.parseval
   capability: apply
   reason: Bound the coefficients by the derivative.
+- atom: ana.banach-algebras.wiener.proof
+  capability: read
+  reason: Know the calculation for the norm of a product, in the first step there.
 - atom: ana.banach-algebras.algebra
   capability: read
   reason: Know complete algebras with a norm.
@@ -48,7 +51,8 @@ steps:
   output: If $g$ has the period $2\pi$ and a continuous derivative, then $g\in A$ and $\|g\|\le\max|g|+2\max|g'|$.
   title: The norm of a smooth function
 - id: s2
-  output: We may assume $|f(t)|\ge1$ for all $t$.
+  output: 'If $|f(t)|\ge1$ for all $t$, which we may assume, there is a finite sum $P(t)=\sum_{|n|\le m}a_ne^{int}$
+    with $\|P-f\|\le\frac13$, and $|P(t)|\ge\frac23$ for all $t$.'
   title: A polynomial near f
   after:
   - s1

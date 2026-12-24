@@ -38,10 +38,12 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $n\ge1$ let $Q_n(x)=e^{4\pi inx}\sum_{k=1}^n\frac{e^{-2\pi ikx}-e^{2\pi ikx}}k$.
+  output: 'For $n\ge1$ the polynomial $Q_n(x)=e^{4\pi inx}\sum_{k=1}^n\frac{e^{-2\pi ikx}-e^{2\pi ikx}}k$ satisfies
+    $|Q_n(x)|\le2\pi$ for all $x$, $Q_n(0)=0$, and $S_{2n}Q_n(0)=\sum_{k=1}^n\frac1k\ge\log n$.'
   title: Bounded polynomials with large partial sums
 - id: s2
-  output: Let $n_j=2^{j^3}$ for $j\ge1$.
+  output: 'For $n_j=2^{j^3}$ the sum $f=\sum_{j\ge1}\frac1{j^2}Q_{n_j}$ is a continuous periodic function, and
+    $S_Nf=\sum_j\frac1{j^2}S_NQ_{n_j}$ for every $N$.'
   title: The function
   after:
   - s1

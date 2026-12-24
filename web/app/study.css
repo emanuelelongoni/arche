@@ -998,6 +998,39 @@ ul.finder {
 .sheet .answer {
   display: none;
 }
+.page .answer__note,
+.page .review__foot {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+/* Nothing that a remark contains can reach out of it. */
+.review {
+  contain: paint;
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: var(--air-2);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+}
+.page .review p {
+  margin: 0 0 6px;
+}
+.review__remark {
+  margin-top: 14px;
+  overflow-x: auto;
+}
+.page .review__kind {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.page .review blockquote {
+  margin: 0 0 6px;
+  padding-left: 12px;
+  border-left: 2px solid var(--hairline);
+  color: var(--ink-3);
+}
 
 /* ── A live object ───────────────────────────────────────────────────────────────────────── */
 .pairs {

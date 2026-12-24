@@ -23,12 +23,19 @@ def exists(exercise: str) -> bool:
 def main() -> int:
     bad, seen, labels = [], set(), Counter()
     cases = yaml.safe_load((HERE / "cases.yaml").read_text())
+    rubrics = {}
+    for f in sorted((ROOT / "library/rubrics").glob("*.yaml")):
+        rubrics.update(yaml.safe_load(f.read_text()))
+    for exercise, r in rubrics.items():
+        if not exists(exercise):
+            bad.append(f"{exercise}: a rubric for no exercise")
+        if set(r) != {"must", "may_use", "mistakes"} or not all(isinstance(x, str) for v in r.values() for x in v):
+            bad.append(f"{exercise}: a rubric has must, may_use and mistakes, each a list of sentences")
     for c in cases:
         if not exists(c["exercise"]):
             bad.append(f"{c['exercise']}: no such exercise")
-        for key in ("must", "may_use", "mistakes"):
-            if not c.get(key):
-                bad.append(f"{c['exercise']}: no {key}")
+        if c["exercise"] not in rubrics:
+            bad.append(f"{c['exercise']}: no rubric")
         for a in c["answers"]:
             labels[a["label"]] += 1
             if a["id"] in seen:

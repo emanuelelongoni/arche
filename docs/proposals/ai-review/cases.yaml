@@ -1,18 +1,9 @@
 # A first set of answers with known faults, to measure any reviewer of written answers.
 # Written by Opus 5.6 on 24 December 2026. NOT REVIEWED: the labels must be checked by someone who did
 # not write them before any figure from this set is believed. The form is explained in README.md.
+# What any correct answer must establish is in library/rubrics.
 
 - exercise: dev.grp.cosets.lagrange.equal-cosets/whole-proof
-  must:
-  - The left cosets cover G.
-  - Two left cosets that share an element are equal, with a reason that uses the subgroup.
-  - Every left coset has |H| elements.
-  - The two facts are put together as a count.
-  - It says where it matters that H is a subgroup.
-  may_use: [the definition of a coset, the group axioms, the definition of an equivalence relation]
-  mistakes:
-  - Taking "different cosets do not overlap" as evident.
-  - Treating H as normal, or G/H as a group.
   answers:
   - id: lagrange-fibres
     label: sound
@@ -46,13 +37,6 @@
       By the usual argument the cosets of $H$ partition $G$. There are $[G:H]$ of them, and $h \mapsto ah$ is a bijection $H \to aH$ with inverse $x \mapsto a^{-1}x$, so each has $|H|$ elements. Hence $|G| = [G:H]\cdot|H|$. The subgroup property is needed for the partition: $e \in H$ makes the cosets cover $G$, and closure makes them disjoint.
 
 - exercise: grp.cosets.cosets-same-size/fixed-set
-  must:
-  - The order of g is finite, with a reason that uses that S is finite and not empty.
-  - S is cut into pieces that do not overlap and that all have as many elements as the order of g.
-  may_use: [cosets of a subgroup partition the group, orbits of an action partition the set, the size of an orbit]
-  mistakes:
-  - Using left cosets sC of the powers of g, where S contains the right cosets Cs.
-  - Applying Lagrange's theorem to S, which need not be a subgroup.
   answers:
   - id: fixed-set-action
     label: sound
@@ -80,14 +64,6 @@
       Let $d$ be the order of $g$ and $C$ the subgroup of its $d$ powers. If $s \in S$ then $gs \in S$, so $g^is \in S$ for all $i$, which means $Cs \subseteq S$. So $S$ is a union of right cosets of $C$. These are disjoint and have $d$ elements each. Hence $d$ divides $|S|$.
 
 - exercise: grp.cosets.lagrange/below-six
-  must:
-  - The groups with 1, 2, 3 and 5 elements.
-  - The groups with 4 elements, in every case.
-  - What fails at six.
-  may_use: [Lagrange's theorem, the order of an element divides the order of the group, powers of one element commute]
-  mistakes:
-  - Forgetting elements of order 4 in a group with four elements.
-  - Believing that every group with six elements is commutative.
   answers:
   - id: below-six-five-elements
     label: sound
@@ -124,12 +100,6 @@
       There are exactly two groups with 4 elements, the cyclic group and Klein's four-group, and both are commutative. The orders 2, 3 and 5 are prime, so those groups are cyclic. Order 1 is trivial. At 6 there are two groups again, but one of them is S₃, which is not commutative: 6 is the first order above 1 that is neither a prime nor the square of a prime.
 
 - exercise: x.grp.cosets.cosets.04
-  must:
-  - The equation is solved for a.
-  - The reason why the solution lies in H.
-  may_use: [the subgroup axioms, two left cosets that share an element are equal]
-  mistakes:
-  - Stopping at a = h⁻¹ without saying why it lies in H.
   answers:
   - id: missing-step-inverse
     label: sound
@@ -155,13 +125,6 @@
       Multiply both sides by h⁻¹ on the left. This gives h⁻¹ = a. Since H is a subgroup it contains h⁻¹.
 
 - exercise: grp.cosets.left-cosets-partition/two-cuts
-  must:
-  - Two pieces that meet, meet in exactly one left coset of the intersection. Both inclusions.
-  - In the integers, a class modulo 12 or nothing.
-  may_use: [two left cosets that share an element are equal, the intersection of subgroups is a subgroup]
-  mistakes:
-  - Forgetting that the two pieces may not meet.
-  - Taking 24 for the least common multiple of 4 and 6.
   answers:
   - id: two-cuts-direct
     label: sound
@@ -190,15 +153,6 @@
       Two such pieces always meet, because the cosets of $K$ fill all of $G$. Choose $x \in aH \cap bK$. Then $aH = xH$, $bK = xK$, and $xH \cap xK = x(H \cap K)$ because $xh = xk$ forces $h = k$. In $\mathbb{Z}$ this says that a remainder modulo $4$ and a remainder modulo $6$ together fix a remainder modulo $12$.
 
 - exercise: grp.cosets.coset/left-is-right
-  must:
-  - The subgroup K, and that gH = Kg.
-  - That K is a subgroup.
-  - That no other subgroup will do.
-  may_use: [the conjugate of a subgroup is a subgroup]
-  mistakes:
-  - Taking g⁻¹Hg for gHg⁻¹.
-  - Assuming gH = Hg.
-  - Leaving out that K is the only one.
   answers:
   - id: left-is-right-conjugate
     label: sound
@@ -231,13 +185,6 @@
       The cosets gH and Hg contain the same products, so gH = Hg and K = H works. If K′g = gH as well, then K′g = Hg, so K′ = H. So K = H is the only one.
 
 - exercise: x.grp.cosets.normal-subgroups.03
-  must:
-  - (a), (b) and (c) are false, each with a witness that is checked or well known.
-  - (d) is true, with a proof.
-  may_use: [every subgroup of the quaternion group is normal, a subgroup of index 2 is normal]
-  mistakes:
-  - Reading "normal" as "commutes with every element".
-  - Naming a group that is not a witness for (b).
   answers:
   - id: normal-true-false-right
     label: sound

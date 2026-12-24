@@ -1,0 +1,47 @@
+id: x.lin.dual.lights.solution
+kind: solution
+cluster: lin-dual
+status: draft
+title: A combination of the equations that gives zero has an even number of members
+gist: What could prevent a solution is a set of equations, and symmetry shows that this set prevents nothing.
+body: |-
+  *The answer*
+
+  (a) $A$ has the entry $1$ at $(i,j)$ if button $j$ switches lamp $i$, and $0$ otherwise. It is symmetric, and all diagonal entries are $1$. (b) The system always has a solution.
+
+  *The argument*
+
+  *Step 1.* All lamps are on after pressing the buttons $j$ with $x_j=1$ if and only if $Ax=u$ over the field with two elements. Pressing a button twice changes nothing, and the order does not matter. Lamp $i$ is switched $\sum_ja_{ij}x_j$ times, and it is on in the end if this number is odd. Neighbourhood is mutual, so $a_{ij}=a_{ji}$. A button switches its own lamp, so $a_{ii}=1$.
+
+  *Step 2.* If $y$ is a row with $yA=0$, then $yu=y_1+\cdots+y_n=0$. Compute $\sum_{i,j}y_ia_{ij}y_j$, which is $0$, because $\sum_iy_ia_{ij}=0$ for each $j$. For $i\ne j$ the terms $y_ia_{ij}y_j$ and $y_ja_{ji}y_i$ are equal, and their sum is $0$ in the field with two elements. What remains is $\sum_iy_ia_{ii}y_i=\sum_iy_i^2=\sum_iy_i$, since $0^2=0$ and $1^2=1$.
+
+  *Step 3.* The system $Ax=u$ has a solution. By [[lin.systems.obstruction]] this holds if every row $y$ with $yA=0$ satisfies $yu=0$. This is the second step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.dual.lights
+requires:
+- atom: lin.systems.obstruction
+  capability: apply
+  reason: Reduce the solvability to a test with all rows that $A$ sends to zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All lamps are on after pressing the buttons $j$ with $x_j=1$ if and only if $Ax=u$ over the field with
+    two elements.
+  title: The system
+- id: s2
+  output: If $y$ is a row with $yA=0$, then $yu=y_1+\cdots+y_n=0$.
+  title: No obstruction
+  after:
+  - s1
+- id: s3
+  output: The system $Ax=u$ has a solution.
+  title: A solution exists
+  after:
+  - s2

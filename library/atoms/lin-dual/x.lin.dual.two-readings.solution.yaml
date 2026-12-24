@@ -1,0 +1,47 @@
+id: x.lin.dual.two-readings.solution
+kind: solution
+cluster: lin-dual
+status: draft
+title: The dual vector knows the other basis vectors
+gist: The kernel of a dual vector is spanned by the vectors that it does not belong to.
+body: |-
+  *The answer*
+
+  (a) $b_1^*(x,y)=x-ty$ and $b_2^*(x,y)=y$. (b) $b_1^*$ depends on $t$, and $b_2^*$ does not. (c) For $v=(1,0)$ the values $t=0$ and $t=1$ give different functionals.
+
+  *The argument*
+
+  *Step 1.* We have $(x,y)=(x-ty)b_1+yb_2$, and this is the only way to write $(x,y)$ as a combination of $b_1$ and $b_2$. If $(x,y)=a_1(1,0)+a_2(t,1)$, then $a_2=y$ and $a_1=x-ty$. So $(b_1,b_2)$ is a basis, and the dual vectors give the coordinates.
+
+  *Step 2.* The functional $b_1^*$ depends on $t$, and $b_2^*$ does not. The kernel of $b_1^*$ is the line spanned by $b_2$, which turns with $t$. The kernel of $b_2^*$ is the line spanned by $b_1$, which stays. The other basis vector decides on which line the functional is zero.
+
+  *Step 3.* There is no functional that is the dual vector of $(1,0)$ in every basis that contains $(1,0)$. For $t=0$ and $t=1$ the first dual vectors are $x$ and $x-y$. They differ at $(0,1)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.dual.two-readings
+requires:
+- atom: lin.maps.dual
+  capability: apply
+  reason: Compute the dual vectors from their values on the basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(x,y)=(x-ty)b_1+yb_2$, and this is the only way to write $(x,y)$ as a combination of $b_1$ and
+    $b_2$.
+  title: The dual basis
+- id: s2
+  output: The functional $b_1^*$ depends on $t$, and $b_2^*$ does not.
+  title: What depends on the parameter
+  after:
+  - s1
+- id: s3
+  output: There is no functional that is the dual vector of $(1,0)$ in every basis that contains $(1,0)$.
+  title: No dual of a single vector
+  after:
+  - s2

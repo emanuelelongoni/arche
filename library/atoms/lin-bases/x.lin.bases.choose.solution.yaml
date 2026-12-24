@@ -1,0 +1,44 @@
+id: x.lin.bases.choose.solution
+kind: solution
+cluster: lin-bases
+status: draft
+title: It depends on whether one and minus one are equal
+gist: If two is zero in the field, the first two columns are the same.
+body: |-
+  *The answer*
+
+  (a) If $1+1\ne0$ in $K$, then $v_1,v_2,v_3$ are kept. If $1+1=0$, then $v_1,v_3$ are kept. (b) $v_4=v_2+v_3$, and in the second case $v_2=v_1$. (c) If $1+1\ne0$, then $v_4,v_3,v_1$ are kept, and otherwise $v_4,v_3$. The bases differ, but their number of vectors is the same.
+
+  *The argument*
+
+  *Step 1.* The vectors kept in the first order are $v_1,v_2,v_3$ if $1+1\ne0$, and $v_1,v_3$ if $1+1=0$. The vector $v_1$ is not zero, so it is kept. A multiple $rv_1=(r,r,0)$ equals $v_2$ only for $r=1$ and $r=-1$, so only if $1+1=0$. The vector $v_3$ has the third entry $1$, and combinations of $v_1$ and $v_2$ have the third entry $0$. So $v_3$ is kept. Finally $v_2+v_3=(1,0,1)=v_4$, so $v_4$ is not kept.
+
+  *Step 2.* In the basis found, $v_4$ is $v_2+v_3$, which is $v_1+v_3$ if $1+1=0$. In the second case $v_2=v_1$.
+
+  *Step 3.* The vectors kept in the other order are $v_4,v_3,v_1$ if $1+1\ne0$, and $v_4,v_3$ if $1+1=0$. The vector $v_3$ is not a multiple of $v_4$, because its first entry is $0$ and its second is not. We have $v_2=v_4-v_3$, so $v_2$ is not kept. If $v_1=av_4+bv_3=(a,b,a+b)$, then $a=b=1$ and $1+1=0$. So $v_1$ is kept exactly if $1+1\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.bases.choose
+requires:
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: Conclude that the kept vectors are a basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The vectors kept in the first order are $v_1,v_2,v_3$ if $1+1\ne0$, and $v_1,v_3$ if $1+1=0$.
+  title: The first order
+- id: s2
+  output: In the basis found, $v_4$ is $v_2+v_3$, which is $v_1+v_3$ if $1+1=0$.
+  title: The coordinates of the last vector
+  after:
+  - s1
+- id: s3
+  output: The vectors kept in the other order are $v_4,v_3,v_1$ if $1+1\ne0$, and $v_4,v_3$ if $1+1=0$.
+  title: The other order

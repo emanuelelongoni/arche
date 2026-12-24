@@ -1,0 +1,57 @@
+id: lin.exchange.one.proof
+kind: proof
+cluster: lin-exchange
+status: draft
+title: Solve for the other vector
+gist: The equation that gives one vector from the other can be read backwards, since the coefficient is not zero.
+body: |-
+  *The idea*
+
+  If $v=s+au$ with $a\ne0$, then $u=a^{-1}(v-s)$.
+
+  *The argument*
+
+  *Step 1.* If $v\in\langle S\cup\{u\}\rangle$ and $v\notin\langle S\rangle$, then $\langle S\cup\{u\}\rangle=\langle S\cup\{v\}\rangle$. Write $v=s+au$ with $s\in\langle S\rangle$ and $a\in K$. If $a=0$, then $v\in\langle S\rangle$, which is excluded. So $u=a^{-1}(v-s)\in\langle S\cup\{v\}\rangle$. Each of the two spans contains the generating vectors of the other, so they are equal by [[lin.spaces.span-closure]].
+
+  *Step 2.* If $a_k\ne0$, then the family with $v$ in the place of $b_k$ is a basis. We have $b_k=a_k^{-1}(v-\sum_{i\ne k}a_ib_i)$. So the new family spans all $b_i$ and hence $V$. Let $cv+\sum_{i\ne k}c_ib_i=0$. The coefficient of $b_k$ on the left, written in the old basis, is $ca_k$. So $ca_k=0$ and $c=0$. Then all $c_i=0$, because the $b_i$ are independent.
+
+  *Step 3.* If $a_k=0$, then the new family is not independent. In this case $v=\sum_{i\ne k}a_ib_i$ is a combination of the other members. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.exchange.one
+requires:
+- atom: lin.spaces.span-closure
+  capability: apply
+  reason: Compare two spans by checking the vectors that generate them.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Compare coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v\in\langle S\cup\{u\}\rangle$ and $v\notin\langle S\rangle$, then $\langle S\cup\{u\}\rangle=\langle
+    S\cup\{v\}\rangle$.
+  title: Reading the equation backwards
+- id: s2
+  output: If $a_k\ne0$, then the family with $v$ in the place of $b_k$ is a basis.
+  title: The new family is a basis
+  after:
+  - s1
+- id: s3
+  output: If $a_k=0$, then the new family is not independent.
+  title: The coefficient must not be zero
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+  note: The coefficient of the exchanged vector is inverted.
+- hypothesis: $v\notin\langle S\rangle$.
+  used_in:
+  - s1

@@ -1,0 +1,37 @@
+id: lin.exchange.false-shift.witness
+kind: witness
+cluster: lin-exchange
+status: draft
+title: Moving every entry one place on
+gist: The shift of sequences loses nothing and leaves the first place empty.
+body: |-
+  *The shift*
+
+  Let $K$ be a field and let $V$ be the space of the sequences in $K$ with finitely many nonzero entries. Let $T(a_0,a_1,a_2,\ldots)=(0,a_0,a_1,\ldots)$. This is linear, and $T(a)=0$ only for $a=0$. So $T$ is injective. The sequence $(1,0,0,\ldots)$ is not in the image.
+
+  *The other direction*
+
+  The map $S(a_0,a_1,a_2,\ldots)=(a_1,a_2,\ldots)$ is surjective, and $S(1,0,0,\ldots)=0$. So it is not injective. We have $S\circ T=\mathrm{id}$ and $T\circ S\ne\mathrm{id}$.
+
+  *Where the proof breaks*
+
+  The image $W$ of $T$ is a copy of $V$ and has a basis of the same size, but $W\ne V$. In finite dimension a subspace of the same dimension is the whole space, because the numbers $n$ and $n+1$ are different. An infinite set does not change its size if one element is added.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.exchange.false-shift
+requires:
+- atom: lin.exchange.false-shift
+  capability: read
+  reason: Test the claim on sequences.
+- atom: lin.exchange.isomorphic
+  capability: read
+  reason: See that a proper subspace can be a copy of the whole space.
+parts:
+- id: the-shift
+  title: The shift
+- id: the-other-direction
+  title: The other direction
+- id: where-the-proof-breaks
+  title: Where the proof breaks

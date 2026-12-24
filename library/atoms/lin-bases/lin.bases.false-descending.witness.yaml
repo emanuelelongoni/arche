@@ -1,0 +1,34 @@
+id: lin.bases.false-descending.witness
+kind: witness
+cluster: lin-bases
+status: draft
+title: Later and later numbers
+gist: Every end piece of the natural numbers spans the line, and nothing belongs to all of them.
+body: |-
+  *The sets*
+
+  Let $V=\mathbb Q$ over $K=\mathbb Q$. For $n\ge1$ let $S_n=\{n,n+1,n+2,\ldots\}$. Each $S_n$ contains $n\ne0$, and every rational number $q$ is $\frac qn\cdot n$. So each $S_n$ spans $V$. We have $S_1\supseteq S_2\supseteq S_3\supseteq\cdots$. But no number lies in all $S_n$, so the intersection is empty, and the empty set spans only $\{0\}$.
+
+  *Where the mirror image breaks*
+
+  That a union of growing independent sets is independent rests on one fact: a relation uses finitely many vectors, and these lie together in one of the sets. That a set spans says that every vector has some combination. As the sets shrink, the combination for the same vector may have to change without end.
+
+  *What is true*
+
+  If a finite set spans $V$, one can leave out vectors one after another until none can be spared, and what remains is a basis. In general one builds a basis from below, by enlarging an independent set inside a spanning set [[lin.coords.between]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.bases.false-descending
+requires:
+- atom: lin.bases.false-descending
+  capability: read
+  reason: Test the claim on a line.
+parts:
+- id: the-sets
+  title: The sets
+- id: where-the-mirror-image-breaks
+  title: Where the mirror image breaks
+- id: what-is-true
+  title: What is true

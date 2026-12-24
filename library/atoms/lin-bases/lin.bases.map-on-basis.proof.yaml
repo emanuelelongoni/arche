@@ -1,0 +1,56 @@
+id: lin.bases.map-on-basis.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: The images have the same coefficients
+gist: A combination of the images is the image of the combination with the same coefficients.
+body: |-
+  *The idea*
+
+  We have $\sum_ic_iT(b_i)=T(\sum_ic_ib_i)$. So relations and combinations of the images are images of combinations.
+
+  *The argument*
+
+  *Step 1.* The map $T$ is injective if and only if the images $T(b_i)$ are independent. Let $T$ be injective and $\sum_ic_iT(b_i)=0$. Then $T(\sum_ic_ib_i)=0$, so $\sum_ic_ib_i=0$ and all $c_i=0$. Conversely let the images be independent and let $T(v)=0$. Write $v=\sum_ic_ib_i$. Then $\sum_ic_iT(b_i)=0$, so all $c_i=0$ and $v=0$. By [[lin.spaces.kernel-image]] $T$ is injective.
+
+  *Step 2.* The map $T$ is surjective if and only if the images $T(b_i)$ span $Y$. The image of $T$ consists of all $T(\sum_ic_ib_i)=\sum_ic_iT(b_i)$, because every vector of $V$ is a combination of the $b_i$. This is the span of the images.
+
+  *Step 3.* The map $T$ is an isomorphism if and only if the images form a basis of $Y$. This is the conjunction of the first two steps. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.map-on-basis
+requires:
+- atom: lin.spaces.kernel-image
+  capability: apply
+  reason: Recognise an injective map by its kernel.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Write each vector of $V$ as a combination of the basis in one way.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T$ is injective if and only if the images $T(b_i)$ are independent.
+  title: Injective
+- id: s2
+  output: The map $T$ is surjective if and only if the images $T(b_i)$ span $Y$.
+  title: Surjective
+- id: s3
+  output: The map $T$ is an isomorphism if and only if the images form a basis of $Y$.
+  title: Both
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $(b_i)$ spans $V$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $(b_i)$ is independent.
+  used_in:
+  - s1

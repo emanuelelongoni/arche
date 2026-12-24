@@ -1,0 +1,23 @@
+id: lin.bases.dependent
+kind: statement
+cluster: lin-bases
+status: draft
+title: A dependent family contains a vector that is not needed
+gist: Over a field, a relation between vectors can be solved for one of them.
+body: |-
+  Let $(b_i)_{i\in I}$ be a family of vectors in a vector space over a field $K$.
+
+  (a) The family is not independent if and only if there is an index $k$ for which $b_k$ is a combination of the $b_i$ with $i\ne k$.
+
+  (b) If the family is independent, then all $b_i$ are different from $0$ and from each other. A family that consists of one vector $b\ne0$ is independent.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know when a family is independent.
+- atom: lin.coords.settings
+  capability: read
+  reason: Know what a finite combination of a family is.

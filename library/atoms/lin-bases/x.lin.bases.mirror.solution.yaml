@@ -1,0 +1,45 @@
+id: x.lin.bases.mirror.solution
+kind: solution
+cluster: lin-bases
+status: draft
+title: Go to the good basis and back
+gist: The matrix whose columns are the two directions translates between the coordinates.
+body: |-
+  *The answer*
+
+  (a) $\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. (b) $\frac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}$. (c) $T(1,0)=(-\frac35,\frac45)$, and $T\circ T$ is the identity.
+
+  *The argument*
+
+  *Step 1.* In the basis $(u,w)$ the matrix of $T$ is $D=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$. This says that $T(u)=u$ and $T(w)=-w$. The vectors $u$ and $w$ form a basis, because $5(1,0)=u+2w$ and $5(0,1)=2u-w$, and a relation $au+cw=0$ gives $a+2c=0$ and $2a-c=0$, so $a=c=0$.
+
+  *Step 2.* In the standard basis the matrix of $T$ is $\frac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}$. Let $P=\begin{pmatrix}1&2\\2&-1\end{pmatrix}$, with the columns $u$ and $w$. Then $P^2=5I$, so $P^{-1}=\frac15P$. By [[lin.bases.change]] $D=P^{-1}AP$ for the matrix $A$ that we look for. So
+  $$A=PDP^{-1}=\tfrac15\begin{pmatrix}1&-2\\2&1\end{pmatrix}\begin{pmatrix}1&2\\2&-1\end{pmatrix}=\tfrac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}.$$
+
+  *Step 3.* We have $T(1,0)=(-\frac35,\frac45)$ and $T\circ T=\mathrm{id}$. The first is the first column of $A$. We have $D^2=I$ at sight. For the other matrix, $(-3)^2+4^2=25$ and $-3\cdot4+4\cdot3=0$, so $A^2=I$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.bases.mirror
+requires:
+- atom: lin.bases.change
+  capability: apply
+  reason: Multiply with the matrix of the change of basis and with its inverse.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the basis $(u,w)$ the matrix of $T$ is $D=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$.
+  title: In the good basis
+- id: s2
+  output: In the standard basis the matrix of $T$ is $\frac15\begin{pmatrix}-3&4\\4&3\end{pmatrix}$.
+  title: In the standard basis
+  after:
+  - s1
+- id: s3
+  output: We have $T(1,0)=(-\frac35,\frac45)$ and $T\circ T=\mathrm{id}$.
+  title: Twice

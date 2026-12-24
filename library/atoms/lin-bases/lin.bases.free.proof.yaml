@@ -1,0 +1,58 @@
+id: lin.bases.free.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Test with coordinates and with a quotient
+gist: One target shows that the vectors are independent, and another that they reach everything.
+body: |-
+  *The idea*
+
+  Freedom of choice forbids relations, since a relation between the vectors would be a relation between their images. Uniqueness forbids that something is missed, since a map could do as it likes there.
+
+  *The argument*
+
+  *Step 1.* If $b$ is a basis, then $E_Y$ is an isomorphism. It is linear, because sums and multiples of maps are formed value by value. By [[lin.maps.extension]] each family in $Y$ belongs to exactly one linear map.
+
+  *Step 2.* If $E_K$ is surjective, then $b$ is independent. Let $\sum_ic_ib_i=0$ and let $j\in I$. There is a linear $T\colon V\to K$ with $T(b_j)=1$ and $T(b_i)=0$ for $i\ne j$. Then $0=T(0)=\sum_ic_iT(b_i)=c_j$.
+
+  *Step 3.* If $E_Y$ is injective for $Y=V/U$ with $U=\langle b\rangle$, then $U=V$. The projection $\pi\colon V\to V/U$ and the zero map have the same values at all $b_i$, namely $0$. So $\pi=0$. But $\pi$ is surjective with kernel $U$. Hence $U=V$. $\blacksquare$
+
+  *Remarks*
+
+  The property in (a) describes a basis without coordinates. It is an example of a universal property: it says what the maps out of $V$ are.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.free
+requires:
+- atom: lin.maps.extension
+  capability: apply
+  reason: Obtain exactly one linear map with given values on a basis.
+- atom: lin.spaces.quotient-operations
+  capability: apply
+  reason: Use that the projection is linear, surjective and has the given kernel.
+- atom: lin.spaces.maps
+  capability: apply
+  reason: Add and scale linear maps value by value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $b$ is a basis, then $E_Y$ is an isomorphism.
+  title: Bases allow every choice
+- id: s2
+  output: If $E_K$ is surjective, then $b$ is independent.
+  title: Freedom gives independence
+- id: s3
+  output: If $E_Y$ is injective for $Y=V/U$ with $U=\langle b\rangle$, then $U=V$.
+  title: Uniqueness gives spanning
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in: []
+  note: Only the laws of scaling are used. The same proof works for modules over a ring.

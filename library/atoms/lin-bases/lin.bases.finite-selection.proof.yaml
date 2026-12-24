@@ -1,0 +1,56 @@
+id: lin.bases.finite-selection.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Compare the spans after each step
+gist: Leaving out a vector that is already reached changes no span, and each vector that is kept is new.
+body: |-
+  *The idea*
+
+  Compare, for each $k$, the span of $v_1,\ldots,v_k$ with the span of those among them that are kept.
+
+  *The argument*
+
+  Let $B_k$ be the set of the vectors that are kept among $v_1,\ldots,v_k$.
+
+  *Step 1.* For every $k$ the set $B_k$ has the same span as $v_1,\ldots,v_k$. For $k=0$ both sets are empty. Suppose that it holds for $k-1$. If $v_k$ is kept, one vector is added on both sides. If it is left out, it lies in the span of $v_1,\ldots,v_{k-1}$, and adding it does not change this span, by [[lin.spaces.span-closure]]. For $k=n$ we see that $B_n$ spans $V$.
+
+  *Step 2.* For every $k$ the set $B_k$ is independent, and the kept vectors are different from each other. This is clear for $k=0$. If $v_k$ is kept, it is not in the span of $v_1,\ldots,v_{k-1}$, which is $\langle B_{k-1}\rangle$ by the first step. So $B_{k-1}\cup\{v_k\}$ is independent by [[lin.coords.adjoin]], and $v_k\notin B_{k-1}$. With the first step $B_n$ is a basis. This is (a).
+
+  *Step 3.* If $v_1,\ldots,v_m$ are independent, then none of them is a combination of the earlier ones. If $v_k=\sum_{i<k}a_iv_i$ with $k\le m$, then $v_k-\sum_{i<k}a_iv_i=0$ is a relation with the coefficient $1$ at $v_k$. This proves (b). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.finite-selection
+requires:
+- atom: lin.spaces.span-closure
+  capability: apply
+  reason: Know that adding a vector of the span does not change the span.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Know that a vector outside the span can be added to an independent set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k$ the set $B_k$ has the same span as $v_1,\ldots,v_k$.
+  title: The spans stay the same
+- id: s2
+  output: For every $k$ the set $B_k$ is independent, and the kept vectors are different from each other.
+  title: The kept vectors are independent
+  after:
+  - s1
+- id: s3
+  output: If $v_1,\ldots,v_m$ are independent, then none of them is a combination of the earlier ones.
+  title: An independent beginning is kept
+hypotheses:
+- hypothesis: The vectors $v_1,\ldots,v_n$ span $V$.
+  used_in:
+  - s1
+- hypothesis: The scalars form a field.
+  used_in:
+  - s2

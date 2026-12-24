@@ -1,0 +1,25 @@
+id: lin.bases.finite-selection
+kind: statement
+cluster: lin-bases
+status: draft
+title: A basis selected from a finite list
+gist: Going through a list and keeping only what is new gives a basis, without any choice from infinite sets.
+body: |-
+  Let $v_1,\ldots,v_n$ be vectors that span a vector space $V$ over a field. Keep $v_k$ if it is not a combination of $v_1,\ldots,v_{k-1}$, and leave it out otherwise.
+
+  (a) The vectors that are kept form a basis of $V$.
+
+  (b) If $v_1,\ldots,v_m$ are independent for some $m\le n$, they are all kept.
+
+  So a space that is spanned by finitely many vectors has a finite basis, and any finite independent list $u_1,\ldots,u_m$ in it can be completed to a basis: go through $u_1,\ldots,u_m,v_1,\ldots,v_n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know what has to be shown for the vectors that are kept.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Know what it means to be reached by earlier vectors.

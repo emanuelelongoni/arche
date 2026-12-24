@@ -1,0 +1,27 @@
+id: lin.bases.free
+kind: statement
+cluster: lin-bases
+status: draft
+title: Linear maps are the same as free choices on a basis
+gist: A basis is a family on which values can be prescribed at will and by which a linear map is determined.
+body: |-
+  Let $V$ be a vector space over a field $K$ and let $b=(b_i)_{i\in I}$ be a family in $V$. For a vector space $Y$ over $K$ consider the linear map
+  $$E_Y\colon L(V,Y)\to Y^I,\qquad E_Y(T)=\bigl(T(b_i)\bigr)_{i\in I}.$$
+
+  (a) If $b$ is a basis of $V$, then $E_Y$ is an isomorphism for every $Y$.
+
+  (b) If $E_Y$ is bijective for every $Y$, then $b$ is a basis of $V$. More exactly: if $E_K$ is surjective, then $b$ is independent, and if $E_Y$ is injective for $Y=V/\langle b\rangle$, then $b$ spans $V$. Here $\langle b\rangle$ is the span of the $b_i$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.extension
+  capability: read
+  reason: Know that the values on a basis can be prescribed.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Know the space of the linear maps between two spaces.
+- atom: lin.spaces.functions
+  capability: read
+  reason: Know the space of all families in a space.

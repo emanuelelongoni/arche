@@ -1,0 +1,42 @@
+id: lin.bases.eg-sequences
+kind: example
+cluster: lin-bases
+status: draft
+title: Sequences that a family of unit sequences does not reach
+gist: In the space of all sequences the obvious family is independent and not a basis.
+body: |-
+  *The family*
+
+  Let $K$ be a field and $V$ the space of all sequences $a=(a_0,a_1,\ldots)$ in $K$. Let $e_i$ be the sequence with $1$ at the place $i$ and $0$ elsewhere.
+
+  *It is independent*
+
+  The finite sum $\sum_ic_ie_i$ has the entry $c_k$ at the place $k$. If it is the zero sequence, all $c_k$ are $0$.
+
+  *What it spans*
+
+  A finite sum of multiples of the $e_i$ has only finitely many entries that are not $0$. Conversely every sequence with finitely many nonzero entries is the sum of the $a_ie_i$. So the span consists exactly of these sequences.
+
+  *What is missed*
+
+  The sequence $1,1,1,\ldots$ is not in the span. The formula $1,1,1,\ldots=e_0+e_1+e_2+\cdots$ looks right, but the laws of a vector space give a meaning to finite sums only. An infinite sum needs a notion of nearness, and then other words for a basis are used.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Check independence and find a vector outside the span.
+- atom: lin.spaces.functions
+  capability: read
+  reason: Regard sequences as vectors.
+parts:
+- id: the-family
+  title: The family
+- id: it-is-independent
+  title: It is independent
+- id: what-it-spans
+  title: What it spans
+- id: what-is-missed
+  title: What is missed

@@ -1,0 +1,68 @@
+id: lin.bases.matrix-laws.proof
+kind: proof
+cluster: lin-bases
+status: draft
+title: Compare on a basis
+gist: Both sides of each equation are linear in the vector, so it is enough to look at the basis vectors.
+body: |-
+  *The idea*
+
+  A matrix is a list of the images of the basis vectors. The rest is that a linear map is determined by these images.
+
+  *The argument*
+
+  Let $[T]_{c,b}=(a_{ij})$.
+
+  *Step 1.* For $v=\sum_jx_jb_j$ the $i$-th coordinate of $T(v)$ is $\sum_ja_{ij}x_j$. We have $T(v)=\sum_jx_jT(b_j)=\sum_jx_j\sum_ia_{ij}c_i=\sum_i\bigl(\sum_ja_{ij}x_j\bigr)c_i$. This is (a).
+
+  *Step 2.* The map $T\mapsto[T]_{c,b}$ is linear and bijective. The $j$-th column of the matrix of $S+rT$ is $[S(b_j)+rT(b_j)]_c=[S(b_j)]_c+r[T(b_j)]_c$, since taking coordinates is linear. A given matrix prescribes the images of $b_1,\ldots,b_n$, and by [[lin.maps.extension]] exactly one linear map has these images.
+
+  *Step 3.* We have $[S\circ T]_{d,b}=[S]_{d,c}[T]_{c,b}$, and $[\mathrm{id}_V]_b$ is the identity matrix. By the first step for $S$, the $j$-th column on the left is $[S(T(b_j))]_d=[S]_{d,c}[T(b_j)]_c$, which is $[S]_{d,c}$ times the $j$-th column of $[T]_{c,b}$. This is the $j$-th column of the product. The coordinates of $b_j$ in the basis $b$ are $1$ at the place $j$ and $0$ elsewhere.
+
+  *Step 4.* The map $T$ is an isomorphism if and only if its matrix has a two-sided inverse $B$, and then $B=[T^{-1}]_{b,c}$. If $T$ has the inverse $T^{-1}$, then by the third step $[T^{-1}]_{b,c}[T]_{c,b}=[\mathrm{id}_V]_b$ and $[T]_{c,b}[T^{-1}]_{b,c}=[\mathrm{id}_Y]_c$. Conversely let $B$ be a two-sided inverse of the matrix. By the second step $B=[S]_{b,c}$ for a linear map $S\colon Y\to V$. Then $[S\circ T]_b$ and $[T\circ S]_c$ are identity matrices, so $S\circ T=\mathrm{id}_V$ and $T\circ S=\mathrm{id}_Y$, again by the second step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.bases.matrix-laws
+requires:
+- atom: lin.bases.matrix
+  capability: apply
+  reason: Write the images of the basis vectors with the entries of the matrix.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Find the one linear map with given images of the basis vectors.
+- atom: lin.bases.coordinate-map
+  capability: apply
+  reason: Know that taking coordinates is linear.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $v=\sum_jx_jb_j$ the $i$-th coordinate of $T(v)$ is $\sum_ja_{ij}x_j$.
+  title: Coordinates of an image
+- id: s2
+  output: The map $T\mapsto[T]_{c,b}$ is linear and bijective.
+  title: Every matrix belongs to one map
+- id: s3
+  output: We have $[S\circ T]_{d,b}=[S]_{d,c}[T]_{c,b}$, and $[\mathrm{id}_V]_b$ is the identity matrix.
+  title: Composites
+  after:
+  - s1
+- id: s4
+  output: The map $T$ is an isomorphism if and only if its matrix has a two-sided inverse $B$, and then $B=[T^{-1}]_{b,c}$.
+  title: Invertible maps
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The bases are finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: Otherwise a column could have infinitely many places.

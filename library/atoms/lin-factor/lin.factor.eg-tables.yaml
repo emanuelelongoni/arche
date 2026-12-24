@@ -1,0 +1,45 @@
+id: lin.factor.eg-tables
+kind: example
+cluster: lin-factor
+status: draft
+title: The rank of a table of sums
+gist: However large the table of all sums is, it has rank two, and the table of the squares of the sums has rank
+  three.
+body: |-
+  *Products*
+
+  Let $K=\mathbb Q$ and let $n\ge3$. The $n$ by $n$ matrix with the entries $ij$ is the product of the column and the row with the entries $1,\ldots,n$. So it has rank $1$.
+
+  *Sums*
+
+  The matrix with the entries $i+j=i\cdot1+1\cdot j$ is a product of an $n$ by $2$ and a $2$ by $n$ matrix: row $i$ of the first is $(i,1)$, and column $j$ of the second has the entries $1$ and $j$. So the rank is at most $2$. The first two rows are $(2,3,4,\ldots)$ and $(3,4,5,\ldots)$, and neither is a multiple of the other. So the rank is $2$.
+
+  *Squares of sums*
+
+  We have $(i+j)^2=i^2\cdot1+2i\cdot j+1\cdot j^2$. This is a product of an $n$ by $3$ and a $3$ by $n$ matrix, so the rank is at most $3$. The first three rows and columns give
+  $$\begin{pmatrix}4&9&16\\9&16&25\\16&25&36\end{pmatrix}.$$
+  If $x$ times the first column plus $y$ times the second plus $z$ times the third is zero, then the differences of neighbouring rows give $5x+7y+9z=0$ and $7x+9y+11z=0$, and the difference of these gives $2x+2y+2z=0$. So $x=-y-z$, then $2y+4z=0$, so $y=-2z$ and $x=z$. The first row gives $4z-18z+16z=2z=0$. So the three columns are independent, and the rank is $3$.
+
+  *What the rank says*
+
+  A table with a million entries that has rank $3$ is known from three columns and three rows of numbers. The rank counts how many products of a function of $i$ and a function of $j$ must be added.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.rank.factorisation
+  capability: apply
+  reason: Bound the rank by the width of a factorisation.
+- atom: lin.rank.minors
+  capability: read
+  reason: Bound the rank from below by a small part of the matrix.
+parts:
+- id: products
+  title: Products
+- id: sums
+  title: Sums
+- id: squares-of-sums
+  title: Squares of sums
+- id: what-the-rank-says
+  title: What the rank says

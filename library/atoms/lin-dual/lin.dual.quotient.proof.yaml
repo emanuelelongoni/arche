@@ -1,0 +1,48 @@
+id: lin.dual.quotient.proof
+kind: proof
+cluster: lin-dual
+status: draft
+title: Projection and inclusion have dual maps
+gist: The dual of the projection is injective, and the dual of the inclusion is surjective.
+body: |-
+  *The idea*
+
+  The two natural maps $W\to V$ and $V\to V/W$ turn into maps between the spaces of functionals, in the opposite direction.
+
+  *The argument*
+
+  *Step 1.* The map $g\mapsto g\circ\pi$ is an isomorphism from $(V/W)^*$ to $W^0$. This is part (c) of [[lin.spaces.quotient-maps]] with $Y=K$.
+
+  *Step 2.* The restriction $V^*\to W^*$ is surjective and linear, and its kernel is $W^0$. It is the dual map of the inclusion $W\to V$, which is injective. So it is surjective by [[lin.dual.image]]. A functional restricts to zero on $W$ exactly if it is in $W^0$. By [[lin.spaces.isomorphism]] $V^*/W^0\cong W^*$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.dual.quotient
+requires:
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: Know the linear maps out of the quotient.
+- atom: lin.dual.image
+  capability: apply
+  reason: Know that the dual of an injective map is surjective.
+- atom: lin.spaces.isomorphism
+  capability: apply
+  reason: Divide by the kernel of the restriction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $g\mapsto g\circ\pi$ is an isomorphism from $(V/W)^*$ to $W^0$.
+  title: Functionals on the quotient
+- id: s2
+  output: The restriction $V^*\to W^*$ is surjective and linear, and its kernel is $W^0$.
+  title: Functionals on the subspace
+hypotheses:
+- hypothesis: $W$ is a subspace.
+  used_in:
+  - s1
+  - s2

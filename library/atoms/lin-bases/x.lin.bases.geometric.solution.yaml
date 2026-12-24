@@ -1,0 +1,47 @@
+id: x.lin.bases.geometric.solution
+kind: solution
+cluster: lin-bases
+status: draft
+title: Remove one sequence at a time
+gist: A map that multiplies each sequence by its own number separates them.
+body: |-
+  *The answer*
+
+  (a) The shift multiplies $g_\lambda$ by $\lambda$, and $T-\mu$ removes $g_\mu$ from a relation and no other term. (b) No. The sequence $0,1,0,0,\ldots$ is not in the span.
+
+  *The argument*
+
+  *Step 1.* For $\lambda,\mu\in K$ we have $Tg_\lambda-\mu g_\lambda=(\lambda-\mu)g_\lambda$. The entry of $Tg_\lambda$ at $n$ is $\lambda^{n+1}=\lambda\cdot\lambda^n$.
+
+  *Step 2.* If $c_1g_{\lambda_1}+\cdots+c_mg_{\lambda_m}=0$ with different $\lambda_1,\ldots,\lambda_m$, then all $c_i=0$. We use induction on $m$. For $m=0$ there is nothing to show. For $m\ge1$ apply the linear map $T-\lambda_m$ to the relation. By the first step
+  $$c_1(\lambda_1-\lambda_m)g_{\lambda_1}+\cdots+c_{m-1}(\lambda_{m-1}-\lambda_m)g_{\lambda_{m-1}}=0.$$
+  By induction $c_i(\lambda_i-\lambda_m)=0$ for $i<m$, and $\lambda_i\ne\lambda_m$, so $c_i=0$. The relation is now $c_mg_{\lambda_m}=0$. Its entry at $0$ is $c_m$, so $c_m=0$.
+
+  *Step 3.* The sequence $e_1=(0,1,0,0,\ldots)$ is not a combination of sequences $g_\lambda$. We have $Te_1=e_0=(1,0,0,\ldots)=g_0$. Suppose that $e_1=\sum_\lambda c_\lambda g_\lambda$, a finite sum. Applying $T$ gives $g_0=\sum_\lambda c_\lambda\lambda g_\lambda$. The coefficient of $g_0$ on the right is $c_0\cdot0=0$, and on the left it is $1$. This contradicts the second step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.bases.geometric
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Reduce the claim to finite relations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\lambda,\mu\in K$ we have $Tg_\lambda-\mu g_\lambda=(\lambda-\mu)g_\lambda$.
+  title: What the shift does
+- id: s2
+  output: If $c_1g_{\lambda_1}+\cdots+c_mg_{\lambda_m}=0$ with different $\lambda_1,\ldots,\lambda_m$, then all
+    $c_i=0$.
+  title: Independence
+  after:
+  - s1
+- id: s3
+  output: The sequence $e_1=(0,1,0,0,\ldots)$ is not a combination of sequences $g_\lambda$.
+  title: Not everything is reached

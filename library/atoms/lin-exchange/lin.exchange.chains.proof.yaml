@@ -1,0 +1,57 @@
+id: lin.exchange.chains.proof
+kind: proof
+cluster: lin-exchange
+status: draft
+title: The dimension grows by at least one at each step
+gist: A chain that is as long as possible climbs one dimension at a time.
+body: |-
+  *The idea*
+
+  Along a chain the dimensions are different whole numbers between $0$ and $n$. Where the dimension jumps by more than one, there is room for a subspace in between.
+
+  *The argument*
+
+  *Step 1.* If $U_0\subsetneq\cdots\subsetneq U_k$ are subspaces of $V$, then $k\le n$. By [[lin.exchange.subspace]], applied to $U_{i-1}$ inside $U_i$, we have $\dim U_{i-1}<\dim U_i$. So $\dim U_k\ge k$, and $\dim U_k\le n$.
+
+  *Step 2.* If $k<n$, then a subspace can be inserted or added, and so there are chains with $k=n$. If $U_0\ne\{0\}$, add $\{0\}$. If $U_k\ne V$, add $V$. Otherwise the dimension grows from $0$ to $n>k$ in the $k$ steps from $U_0$ to $U_k$, so in some step from $U_{i-1}$ to $U_i$ by at least $2$. Complete a basis of $U_{i-1}$ to a basis of $U_i$, by [[lin.bases.finite-selection]], and insert the span of the basis of $U_{i-1}$ with one of the new vectors. Its dimension lies strictly between the two. Starting with the chain that consists of $\{0\}$ alone one reaches $k=n$.
+
+  *Step 3.* If $V$ has no finite basis, then there are independent vectors $u_1,u_2,u_3,\ldots$, and the spans of $u_1,\ldots,u_k$ for $k=0,1,2,\ldots$ form a chain without end. If $u_1,\ldots,u_k$ are chosen, they do not span $V$, since they would be a finite basis. By [[lin.coords.adjoin]] any vector outside their span can be the next one. It shows that the next span is larger. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.exchange.chains
+requires:
+- atom: lin.exchange.subspace
+  capability: apply
+  reason: Know that a proper subspace has smaller dimension.
+- atom: lin.bases.finite-selection
+  capability: apply
+  reason: Complete a basis of a subspace to one of a larger subspace.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Find one more independent vector in a space without a finite basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U_0\subsetneq\cdots\subsetneq U_k$ are subspaces of $V$, then $k\le n$.
+  title: Chains are not longer
+- id: s2
+  output: If $k<n$, then a subspace can be inserted or added, and so there are chains with $k=n$.
+  title: Short chains can be refined
+  after:
+  - s1
+- id: s3
+  output: If $V$ has no finite basis, then there are independent vectors $u_1,u_2,u_3,\ldots$, and the spans of
+    $u_1,\ldots,u_k$ for $k=0,1,2,\ldots$ form a chain without end.
+  title: Infinite dimension
+hypotheses:
+- hypothesis: $V$ has finite dimension $n$.
+  used_in:
+  - s1
+  - s2
+  note: This is part (a).

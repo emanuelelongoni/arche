@@ -2,10 +2,12 @@ id: lin.coords.between
 kind: statement
 cluster: coordinates
 status: draft
+title: There is a basis between an independent and a spanning set
+gist: Every independent set can be completed to a basis, and every spanning set contains one.
 body: |-
-  In a vector space V over a field K let J be independent, A span V and
-  J ⊆ A. There exists an independent spanning set B with J ⊆ B ⊆ A.
-  We allow the empty family.
+  Let $V$ be a vector space over a field, of any dimension. Let $J\subseteq A\subseteq V$, where $J$ is linearly independent and $A$ spans $V$. Then there is a basis $B$ of $V$ with $J\subseteq B\subseteq A$.
+
+  With $J=\emptyset$ and $A=V$ this says that every vector space has a basis. For $V=\{0\}$ the basis is empty.
 source:
   path: library/sources/L.p073-076.existence.json
   part: between
@@ -19,5 +21,5 @@ requires:
 relations:
 - relation: illuminates
   target: grp.order.basis-exists
-  reason: Share the principal extension conclusion. The further specialisations and integer comparison
-    belong to the earlier record.
+  reason: Share the principal extension conclusion. The further specialisations and integer comparison belong to
+    the earlier record.

@@ -1,0 +1,64 @@
+id: lin.dual.separate.proof
+kind: proof
+cluster: lin-dual
+status: draft
+title: Prescribe the values on a suitable basis
+gist: A basis of the subspace together with the vector is independent, so the values zero and one can be prescribed.
+body: |-
+  *The idea*
+
+  On a basis the values of a functional can be chosen. So choose a basis in which $W$ and $v$ are visible.
+
+  *The argument*
+
+  *Step 1.* If $v\notin W$, then there is a functional $f$ with $f(v)=1$ that is zero on $W$. Let $B$ be a basis of $W$. The vector $v$ is not in $\langle B\rangle=W$, so $B\cup\{v\}$ is independent by [[lin.coords.adjoin]]. By [[lin.coords.between]] it is contained in a basis of $V$. Let $f$ have the value $1$ at $v$ and $0$ at the other members of this basis. Then $f$ is zero on $B$ and so on $W$.
+
+  *Step 2.* The common zeros of the functionals in $W^0$ are exactly the vectors of $W$. Every vector of $W$ is a common zero, by the definition of $W^0$. A vector $v\notin W$ is not, by the first step.
+
+  *Step 3.* If $v\ne v'$, then $f(v)\ne f(v')$ for some functional $f$. Apply the first step to $W=\{0\}$ and the vector $v-v'$. Then $f(v)-f(v')=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.dual.separate
+requires:
+- atom: lin.coords.between
+  capability: apply
+  reason: Complete an independent set to a basis of $V$, in any dimension.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Add the vector outside $W$ to a basis of $W$.
+- atom: lin.maps.extension
+  capability: apply
+  reason: Obtain the functional from its values on the basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v\notin W$, then there is a functional $f$ with $f(v)=1$ that is zero on $W$.
+  title: A functional for one vector
+- id: s2
+  output: The common zeros of the functionals in $W^0$ are exactly the vectors of $W$.
+  title: The common zeros
+  after:
+  - s1
+- id: s3
+  output: If $v\ne v'$, then $f(v)\ne f(v')$ for some functional $f$.
+  title: Two vectors
+  after:
+  - s1
+hypotheses:
+- hypothesis: $v\notin W$.
+  used_in:
+  - s1
+- hypothesis: $V$ has finite dimension.
+  used_in: []
+  note: Not assumed. In infinite dimension the basis comes from Zorn's lemma.
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: A basis of $W$ and one more vector are completed to a basis of $V$.
+  span:
+  - s1

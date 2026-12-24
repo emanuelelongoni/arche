@@ -1,0 +1,63 @@
+id: lin.exchange.steinitz.proof-by-equations
+kind: proof
+cluster: lin-exchange
+status: draft
+title: Too many unknowns for the equations
+gist: If there were more independent vectors than spanning ones, a system of equations would force a relation.
+body: |-
+  *The idea*
+
+  Write the $u_j$ as combinations of the $w_i$. A relation between the $u_j$ is then a solution of $n$ equations in $m$ unknowns. If $m>n$, elimination finds a solution that is not zero.
+
+  *The argument*
+
+  *Step 1.* A system of $n$ homogeneous linear equations $\sum_{j=1}^ma_{ij}x_j=0$ over $K$ with $m>n$ unknowns has a solution $x\ne0$. We use induction on $n$. For $n=0$ there is no equation, and $x=(1,\ldots,1)$ is a solution. Let $n\ge1$. If all coefficients of the last equation are $0$, leave it out and use the claim for $n-1$. Otherwise let $a_{nk}\ne0$. The last equation says $x_k=-a_{nk}^{-1}\sum_{j\ne k}a_{nj}x_j$. Put this into the other $n-1$ equations. They become homogeneous equations in the $m-1>n-1$ other unknowns. By induction they have a solution that is not zero. With the value of $x_k$ from the last equation it solves the whole system.
+
+  *Step 2.* We have $m\le n$. Suppose that $m>n$ and write $u_j=\sum_ia_{ij}w_i$. By the first step there is $x\ne0$ with $\sum_ja_{ij}x_j=0$ for all $i$. Then $\sum_jx_ju_j=\sum_i\bigl(\sum_ja_{ij}x_j\bigr)w_i=0$. So the $u_j$ are not independent.
+
+  *Step 3.* There are $n-m$ vectors among the $w_i$ that together with the $u_j$ span $V$. Go through $w_1,\ldots,w_n$ and add each to the list $u_1,\ldots,u_m$ if it is not in the span of the list so far. By [[lin.coords.adjoin]] the list stays independent. In the end its span contains all $w_i$, so it is $V$. By the second step the list has at most $n$ members, so at most $n-m$ of the $w_i$ were added. If they are fewer, add any others. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.exchange.steinitz
+requires:
+- atom: grp.linear.linear-independence
+  capability: apply
+  reason: Refute independence by a relation with a coefficient that is not zero.
+- atom: lin.coords.adjoin
+  capability: apply
+  reason: Enlarge an independent set by a vector outside its span.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A system of $n$ homogeneous linear equations $\sum_{j=1}^ma_{ij}x_j=0$ over $K$ with $m>n$ unknowns has
+    a solution $x\ne0$.
+  title: More unknowns than equations
+- id: s2
+  output: We have $m\le n$.
+  title: No long independent list
+  after:
+  - s1
+- id: s3
+  output: There are $n-m$ vectors among the $w_i$ that together with the $u_j$ span $V$.
+  title: Completing by spanning vectors
+  after:
+  - s2
+hypotheses:
+- hypothesis: $w_1,\ldots,w_n$ span $V$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $u_1,\ldots,u_m$ are independent.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  note: One divides by a coefficient to remove an unknown.

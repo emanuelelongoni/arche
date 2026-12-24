@@ -1,0 +1,52 @@
+id: lin.factor.same-reach.proof
+kind: proof
+cluster: lin-factor
+status: draft
+title: Choose an original for each basis vector
+gist: Originals can be chosen freely on a basis, and the choice extends to a linear map.
+body: |-
+  *The idea*
+
+  For each $z\in Z$ there is some $v$ with $T(v)=S(z)$, but there may be many. If one chooses for every $z$ separately, the choices need not fit together. On a basis nothing has to fit.
+
+  *The argument*
+
+  *Step 1.* If $S=T\circ R$, then $\operatorname{im}S\subseteq\operatorname{im}T$. Every $S(z)$ is $T(R(z))$.
+
+  *Step 2.* If $\operatorname{im}S\subseteq\operatorname{im}T$, then there is a linear map $R\colon Z\to V$ with $S=T\circ R$. Let $(z_i)$ be a basis of $Z$ [[lin.coords.between]]. For each $i$ choose $v_i\in V$ with $T(v_i)=S(z_i)$. By [[lin.maps.extension]] there is a linear map $R$ with $R(z_i)=v_i$ for all $i$. The linear maps $T\circ R$ and $S$ agree at all $z_i$, so they are equal by [[lin.maps.agreement]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.factor.same-reach
+requires:
+- atom: lin.maps.extension
+  capability: apply
+  reason: Extend a choice on a basis to a linear map.
+- atom: lin.coords.between
+  capability: apply
+  reason: Know that $Z$ has a basis.
+- atom: lin.maps.agreement
+  capability: apply
+  reason: Compare two maps on a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S=T\circ R$, then $\operatorname{im}S\subseteq\operatorname{im}T$.
+  title: The image must be contained
+- id: s2
+  output: If $\operatorname{im}S\subseteq\operatorname{im}T$, then there is a linear map $R\colon Z\to V$ with $S=T\circ
+    R$.
+  title: Choosing originals
+hypotheses:
+- hypothesis: The scalars form a field.
+  used_in:
+  - s2
+  note: The space $Z$ has a basis.
+- hypothesis: The dimensions are finite.
+  used_in: []
+  note: Not assumed.

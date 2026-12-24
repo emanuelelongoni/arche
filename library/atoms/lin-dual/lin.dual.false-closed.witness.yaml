@@ -1,0 +1,37 @@
+id: lin.dual.false-closed.witness
+kind: witness
+cluster: lin-dual
+status: draft
+title: Single places and the sum of all places
+gist: The entries of a finite sequence determine it, and its sum still is not a combination of finitely many entries.
+body: |-
+  *The functionals*
+
+  Let $K$ be a field and $V$ the space of the sequences in $K$ with finitely many nonzero entries. Let $p_i(a)=a_i$, and let $F$ be the span of $p_0,p_1,p_2,\ldots$ in $V^*$. If $p_i(a)=0$ for all $i$, then $a=0$. So $0$ is the only common zero.
+
+  *One that is missing*
+
+  Let $s(a)=a_0+a_1+a_2+\cdots$. The sum is finite for each $a\in V$, and $s$ is a linear functional. Suppose that $s=c_0p_0+\cdots+c_np_n$. The sequence $e_{n+1}$ with $1$ at the place $n+1$ and $0$ elsewhere has $s(e_{n+1})=1$, but $p_i(e_{n+1})=0$ for $i\le n$. This is a contradiction. So $s\notin F$.
+
+  *What is true*
+
+  If $F$ has finite dimension, the claim holds: if $f_1,\ldots,f_k$ span $F$, and $0$ is their only common zero, then every functional is zero at the common zeros, so it is a combination of $f_1,\ldots,f_k$ by [[lin.dual.combination]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.dual.false-closed
+requires:
+- atom: lin.dual.false-closed
+  capability: read
+  reason: Test the claim on sequences.
+- atom: lin.dual.combination
+  capability: read
+  reason: Compare with the true statement for finitely many functionals.
+parts:
+- id: the-functionals
+  title: The functionals
+- id: one-that-is-missing
+  title: One that is missing
+- id: what-is-true
+  title: What is true

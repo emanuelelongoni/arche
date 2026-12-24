@@ -1,0 +1,20 @@
+id: lin.exchange.chains
+kind: statement
+cluster: lin-exchange
+status: draft
+title: The dimension is the length of the longest chain of subspaces
+gist: Dimension can be described by subspaces alone, without naming any vectors.
+body: |-
+  Let $V$ be a vector space over a field.
+
+  (a) If $V$ has finite dimension $n$ and $U_0\subsetneq U_1\subsetneq\cdots\subsetneq U_k$ are subspaces of $V$, then $k\le n$. There is such a chain with $k=n$, and a chain can be made longer by inserting or adding a subspace if $k<n$.
+
+  (b) If $V$ has no finite basis, there are such chains of every length.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.exchange.subspace
+  capability: read
+  reason: Know how the dimension of a subspace compares with that of the space.

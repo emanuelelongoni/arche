@@ -1,0 +1,37 @@
+id: lin.bases.false-one-basis.witness
+kind: witness
+cluster: lin-bases
+status: draft
+title: A map whose square is zero
+gist: A diagonal matrix with entries zero and one is equal to its square.
+body: |-
+  *The map*
+
+  Let $K$ be any field, $V=K^2$ and $T(x,y)=(y,0)$. Then $T(T(x,y))=(0,0)$, so $T\circ T=0$, but $T\ne0$.
+
+  *No such basis*
+
+  Suppose that $D=[T]_b$ is a diagonal matrix with entries $0$ and $1$. Since $0^2=0$ and $1^2=1$, we have $D^2=D$. By [[lin.bases.matrix-laws]] $D^2$ is the matrix of $T\circ T=0$, so $D=D^2=0$. Then $T=0$, which is false.
+
+  *What is true*
+
+  With two bases there is no obstacle. Take $b=(e_2,e_1)$ for the source and $c=(e_1,e_2)$ for the target. Then $T(e_2)=e_1$ and $T(e_1)=0$, so $[T]_{c,b}=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. If the same basis must serve at both ends, the question which simple matrices can be reached has a longer answer.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.bases.false-one-basis
+requires:
+- atom: lin.bases.false-one-basis
+  capability: read
+  reason: Test the claim on a map of the plane.
+- atom: lin.bases.matrix-laws
+  capability: apply
+  reason: Compute the matrix of $T\circ T$ as a product.
+parts:
+- id: the-map
+  title: The map
+- id: no-such-basis
+  title: No such basis
+- id: what-is-true
+  title: What is true

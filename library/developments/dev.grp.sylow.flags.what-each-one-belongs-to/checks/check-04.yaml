@@ -17,3 +17,10 @@ table:
     answers: [2]
 explanation: |-
   Every element of $H$ carries $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$ to themselves, so $H$ lies in the Sylow subgroup of $12 \mid 34$. The transposition $(1\,2)$ carries the pair $\lbrace 1, 3 \rbrace$ to $\lbrace 2, 3 \rbrace$, which is not a pair of $13 \mid 24$, and $(3\,4)$ carries it to $\lbrace 1, 4 \rbrace$. But $(1\,2)(3\,4)$ exchanges $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$. So only $e$ and $(1\,2)(3\,4)$ are left for $13 \mid 24$, and the same two for $14 \mid 23$.
+lean:
+  path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Check04.lean
+  declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Check04.certificate
+  scope: "With labels 0, 1, 2, 3 for 1, 2, 3, 4: H has four elements and is a subgroup, the splittings into two pairs are the three named, and 4, 2 and 2 elements of H carry the pairs of 12|34, 13|24 and 14|23 to pairs of the same splitting. By a finite check."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

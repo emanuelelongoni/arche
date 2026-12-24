@@ -16,3 +16,10 @@ order:
   answer: [2, 0, 3, 1, 4]
 explanation: |-
   The count of the elements that are left makes two Sylow $2$-subgroups overlap. What they share commutes with both, and so with a subgroup too large to be one of them. That subgroup has index $5$. Then $G$ acts on its five cosets, nothing is lost because $G$ is simple, and all the permutations are even because $G$ has no subgroup of index $2$.
+lean:
+  path: lean/Arche/Developments/SylowOrderSixtyOnlyOneSimpleGroup/Check02.lean
+  declaration: Arche.Developments.SylowOrderSixtyOnlyOneSimpleGroup.Check02.certificate
+  scope: "For every simple group of order 60 the five steps are stated and proved in the keyed order, each from what the step before gives: fifteen elements are left; if there are fifteen Sylow 2-subgroups, two different ones share some z other than e; the centraliser of such a z has index 5; the group acts on the five cosets of a subgroup of index 5 and only e leaves them all in place; so it embeds in A5, which has as many elements. Put together, a simple group of order 60 with fifteen Sylow 2-subgroups is isomorphic to A5. That no other order of the steps would do is not a statement of the theorem, and neither is the fact that the case of fifteen never happens."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

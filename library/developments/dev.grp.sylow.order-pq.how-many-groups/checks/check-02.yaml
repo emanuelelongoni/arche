@@ -10,3 +10,10 @@ number:
   answer: 6
 explanation: |-
   It belongs to the point that the map keeps. From $4x + 3 = x$ one gets $3x = -3$, and so $x = -1 = 6$. Indeed $4 \cdot 6 + 3 = 27$, which is $6$ modulo $7$.
+lean:
+  path: lean/Arche/Developments/SylowOrderPqHowManyGroups/Check02.lean
+  declaration: Arche.Developments.SylowOrderPqHowManyGroups.Check02.certificate
+  scope: "The maps x -> cx + d on Z/7 with c in {1, 2, 4} form a group of order 21 whose subgroups of order 3 are exactly the stabilisers of the seven points, a different one for each point. The map x -> 4x + 3 has order 3 and lies in exactly one of them, that of the point 6."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

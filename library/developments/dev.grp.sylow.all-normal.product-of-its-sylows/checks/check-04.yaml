@@ -16,3 +16,10 @@ choice:
   answer: [2]
 explanation: |-
   In $S_3$ all Sylow subgroups are cyclic, and $S_3$ is not nilpotent. If $G$ is nilpotent, it is the direct product of its Sylow subgroups. These are cyclic of orders without a common factor, and so the product is cyclic.
+lean:
+  path: lean/Arche/Developments/SylowAllNormalProductOfItsSylows/Check04.lean
+  declaration: Arche.Developments.SylowAllNormalProductOfItsSylows.Check04.certificate
+  scope: "Every finite nilpotent group whose Sylow subgroups are all cyclic is cyclic, which gives the first half of the keyed answer and refutes the last option. The group of all permutations of three things has cyclic Sylow subgroups and is neither nilpotent nor cyclic, which gives the second half and refutes the first two options. The first half is taken from Mathlib's theorem on groups with cyclic Sylow subgroups, not from the product decomposition of the explanation."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

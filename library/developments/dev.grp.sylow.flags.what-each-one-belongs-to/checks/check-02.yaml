@@ -17,3 +17,10 @@ explanation: |-
   A subgroup of order $3$ in $S_4$ consists of $e$ and two $3$-cycles on the same three points, so it belongs to the point it fixes. There are four points. The normaliser is the group of the permutations that fix the point, of order $24/4 = 6$.
 
   In the plane over $\mathbb{F}_5$ a Sylow $5$-subgroup belongs to a line through $0$. There are $24$ vectors other than $0$, and each line holds $4$ of them, so there are six lines. The matrices that keep a line form a group of order $480/6 = 80$.
+lean:
+  path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Check02.lean
+  declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Check02.certificate
+  scope: "S_4 has four Sylow 3-subgroups and the normaliser of each has order 6. GL_2(F_5) has order 480, six Sylow 5-subgroups, and the normaliser of each has order 80. For GL_2 the count is that of the lines through 0; for S_4 it comes from Sylow's congruence and two different subgroups of order 3, not from the fixed points."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

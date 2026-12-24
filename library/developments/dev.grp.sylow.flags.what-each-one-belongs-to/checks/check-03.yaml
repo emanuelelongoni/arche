@@ -17,3 +17,10 @@ explanation: |-
   In dimension three there are $(1 + p + p^2)(1 + p)$ flags: $7 \cdot 3 = 21$ for $p = 2$ and $13 \cdot 4 = 52$ for $p = 3$. The normaliser of a Sylow subgroup consists of the matrices that keep its flag, so its order is $168/21 = 8$ in the first group and $11232/52 = 216$ in the second.
 
   For the flag of $e_1$ and $e_2$ these are the invertible matrices with $0$ below the diagonal. They have $p^3$ choices above the diagonal and $p - 1$ for each entry on it: $8 \cdot 1 = 8$ and $27 \cdot 8 = 216$. When $p = 2$ the diagonal can only be $1, 1, 1$, so the Sylow subgroup is its own normaliser.
+lean:
+  path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Check03.lean
+  declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Check03.certificate
+  scope: "GL_3(F_2) has order 168, 21 Sylow 2-subgroups and normalisers of order 8; GL_3(F_3) has order 11232, 52 Sylow 3-subgroups and normalisers of order 216. For every prime p the normaliser of the unitriangular group is shown to be the group of invertible matrices with 0 below the diagonal, and the number is the index; the flags themselves are not counted."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

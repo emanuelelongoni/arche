@@ -8,6 +8,13 @@ claims:
     for all g and x. If X is not empty, then every Sylow p-subgroup of G is P_x for exactly one x, so the
     number of Sylow p-subgroups is the number of elements of X; and the normaliser of P_x is the
     stabiliser of x.
+  lean:
+    path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Claim01.lean
+    declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Claim01.certificate
+    scope: "For a finite group G acting on a nonempty set X with a Sylow p-subgroup P_x for each x, different for different x and with g P_x g^-1 = P_(gx): every Sylow p-subgroup is P_x for exactly one x, their number is that of the elements of X, and the normaliser of P_x is the stabiliser of x. The proof is that of the prose, from the conjugacy of Sylow subgroups."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer
 - id: m2
   place: '"Nothing singles out the horizontal direction", with the answer to the first pause'
   claim: >-
@@ -15,14 +22,35 @@ claims:
     invertible matrices g with gv = v for v in L and gw - w in L for every w. Then h P_L h^{-1} = P_{hL}
     for every invertible h; P_L is a subgroup of order 3; different lines have different P_L; and the
     group of invertible matrices, of order 48, has exactly four Sylow 3-subgroups, the P_L.
+  lean:
+    path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Claim02.lean
+    declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Claim02.certificate
+    scope: "Over F_3, with P_L the group of slides along L: h P_L h^-1 = P_(hL) for every invertible h; P_L has order 3 for a line L; different lines have different P_L; there are 48 invertible matrices, four Sylow 3-subgroups, and these are exactly the P_L. The file proves the same for every prime p, with p + 1 lines, and gets the count from claim m1."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer
 - id: m3
   place: '"One dimension up", the two paragraphs before the theorem'
   claim: >-
     Let p be a prime and P a finite group of invertible 3 by 3 matrices over the field with p elements
     whose order is a power of p. Then P keeps some line through 0, and among the p + 1 planes that contain
     that line it keeps one.
+  lean:
+    path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Claim03.lean
+    declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Claim03.certificate
+    scope: "A group P of invertible 3 by 3 matrices over F_p whose order is a power of p keeps a line through 0; and for every line that P keeps there are p + 1 planes containing it, of which P keeps one. The proof counts fixed vectors and fixed planes modulo p, as in the prose."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer
 - id: m4
   place: '"Every group borrows one", the answer to the pause'
   claim: >-
     A finite group whose order is a power of p is isomorphic to a group of upper unitriangular matrices
     over the field with p elements.
+  lean:
+    path: lean/Arche/Developments/SylowFlagsWhatEachOneBelongsTo/Claim04.lean
+    declaration: Arche.Developments.SylowFlagsWhatEachOneBelongsTo.Claim04.certificate
+    scope: "Every group of order p^k is isomorphic to a subgroup of some GL_n(F_p) all of whose elements have 1 on the diagonal and 0 below it. As in the prose: the group permutes a basis, the unitriangular group has the full power of p for its order, and a conjugate of it meets the group in everything, by the orbits on cosets."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

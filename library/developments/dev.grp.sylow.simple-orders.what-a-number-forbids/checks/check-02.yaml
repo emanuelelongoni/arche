@@ -10,3 +10,10 @@ number:
   answer: 27
 explanation: |-
   The number of Sylow $13$-subgroups divides $27$ and is $1$ modulo $13$. It is not $1$, so it is $27$. They hold $27 \cdot 12 = 324$ elements of order $13$, and $351 - 324 = 27$ are left. A Sylow $3$-subgroup has $27$ elements and none of order $13$, so it is what is left, and it is normal.
+lean:
+  path: lean/Arche/Developments/SylowSimpleOrdersWhatANumberForbids/Check02.lean
+  declaration: Arche.Developments.SylowSimpleOrdersWhatANumberForbids.Check02.certificate
+  scope: "For every group of order 351 with more than one Sylow 13-subgroup: there are 27 of them, 324 elements have order 13 and exactly 27 do not; these 27 are the only Sylow 3-subgroup, and it is normal. That such a group exists is not proved."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

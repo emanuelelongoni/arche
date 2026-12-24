@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The element $z$ commutes with $S_n$, and $S^\lambda$ is irreducible over every extension of $K$ by [[grp.symmetric.classification]]. So $z$ acts by a number $c$. This is the coefficient of $\{t\}$ in $ze_t$, which is the sum over all transpositions $\tau$ of the coefficient of $\tau\{t\}$ in $e_t$. If $\tau$ exchanges two numbers in one row, $\tau\{t\}=\{t\}$ and the coefficient is $1$. If it exchanges two numbers in one column, it is $\operatorname{sgn}\tau=-1$. Otherwise let $i$ in row $a$ and $j$ in a lower row $b$ be exchanged, in different columns $p\ne q$. In $\tau\{t\}$ row $a$ contains the number $j$ of column $q$ and no number of column $p$. But in each $\pi\{t\}$ with $\pi\in C_t$ row $a$ contains exactly one number of column $p$. So the coefficient is $0$. The number of pairs in one row is the sum of $b-1$ over all boxes $(a,b)$, and in one column it is the sum of $a-1$. So $c=\sum(b-a)$.
+  *Step 1.* Part (a) holds. The element $z$ commutes with $S_n$, and $S^\lambda$ is irreducible over every extension of $K$ by [[grp.symmetric.classification]]. So by [[grp.extensions.schur-lemma]] over an algebraic closure of $K$ the element $z$ acts by a number $c$. This is the coefficient of $\{t\}$ in $ze_t$, which is the sum over all transpositions $\tau$ of the coefficient of $\tau\{t\}$ in $e_t$. If $\tau$ exchanges two numbers in one row, $\tau\{t\}=\{t\}$ and the coefficient is $1$. If it exchanges two numbers in one column, it is $\operatorname{sgn}\tau=-1$. Otherwise let $i$ in row $a$ and $j$ in a lower row $b$ be exchanged, in different columns $p\ne q$. In $\tau\{t\}$ row $a$ contains the number $j$ of column $q$ and no number of column $p$. But in each $\pi\{t\}$ with $\pi\in C_t$ row $a$ contains exactly one number of column $p$. So the coefficient is $0$. The number of pairs in one row is the sum of $b-1$ over all boxes $(a,b)$, and in one column it is the sum of $a-1$. So $c=\sum(b-a)$.
 
   *Step 2.* Part (b) holds. The element $X_k$ is the sum of all transpositions of $S_k$ minus that of $S_{k-1}$. The line $L_T$ lies in a part of $S^\lambda$ that is isomorphic to $S^\mu$ for $S_k$, where $\mu$ is the shape of the boxes with $1,\ldots,k$, and similarly for $k-1$. By (a) the difference is the content of the one box more.
 
@@ -32,6 +32,9 @@ requires:
 - atom: grp.extensions.complete-reducibility
   capability: apply
   reason: Conclude from the irreducible representations to the group algebra.
+- atom: grp.extensions.schur-lemma
+  capability: apply
+  reason: See that the sum of all transpositions acts on an irreducible module by a number.
 parts:
 - id: idea
   title: The idea
@@ -49,6 +52,8 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: The sequence determines the tableau
+  after:
+  - s2
 lean:
   path: lean/Arche/Lessons/Symmetric/JucysMurphy.lean
   declaration: Arche.Lessons.Symmetric.JucysMurphy.jucys_murphy

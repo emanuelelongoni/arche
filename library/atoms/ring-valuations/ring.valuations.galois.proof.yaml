@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Suppose that $Q'$ lies above $P$ and is different from all $\sigma(Q)$. By the Chinese remainder theorem there is $x\in S$ with $x\in Q'$ and $x-1\in\sigma(Q)$ for all $\sigma\in G$. Then $\prod\sigma(x)\in Q'\cap R=P\subseteq Q$. So $\sigma(x)\in Q$ for some $\sigma$, and $x\in\sigma^{-1}(Q)$, a contradiction. Apply $\sigma$ to the factorisation of $PS$. As $\sigma(PS)=PS$, the exponents at $Q$ and $\sigma(Q)$ are equal. The degrees are equal, because $\sigma$ gives an isomorphism $S/Q\to S/\sigma(Q)$.
+  *Step 1.* Part (a) holds. Suppose that $Q'$ lies above $P$ and is different from all $\sigma(Q)$. By the Chinese remainder theorem there is $x\in S$ with $x\in Q'$ and $x-1\in\sigma(Q)$ for all $\sigma\in G$. Then $\prod\sigma(x)\in Q'\cap R=P\subseteq Q$. So $\sigma(x)\in Q$ for some $\sigma$, and $x\in\sigma^{-1}(Q)$, a contradiction. Apply $\sigma$ to the factorisation of $PS$. As $\sigma(PS)=PS$, the exponents at $Q$ and $\sigma(Q)$ are equal. The degrees are equal, because $\sigma$ gives an isomorphism $S/Q\to S/\sigma(Q)$. So the equation in [[ring.valuations.extension]] becomes $n=efg$.
 
   *Step 2.* Part (b) holds. By (a) $|D|=\frac ng=ef$. Each $\beta\in S$ is a root of $\prod_{\sigma\in G}(X-\sigma(\beta))\in R[X]$. So the minimal polynomial over $k$ of its class in $\ell$ has all its roots in $\ell$, and $\ell$ is a Galois extension with $f$ automorphisms. By [[fld.galois.primitive]] $\ell=k(a)$ for some $a$, and we may take $a\ne0$. Choose $\alpha\in S$ with the class $a$ modulo $Q$ and with $\alpha\in\sigma(Q)$ for all $\sigma\notin D$. Modulo $Q$ the polynomial $\prod_{\sigma\in G}(X-\sigma(\alpha))$ becomes a power of $X$ times $\prod_{\sigma\in D}(X-\overline{\sigma(\alpha)})$, because $\sigma(\alpha)\in Q$ for $\sigma\notin D$. Its coefficients lie in $k$. So for each $\tau\in\operatorname{Gal}(\ell/k)$ the element $\tau(a)\ne0$ is a root, and $\tau(a)=\overline{\sigma(\alpha)}$ for some $\sigma\in D$. So $\sigma$ induces $\tau$. The kernel has $\frac{ef}f=e$ elements. $\blacksquare$
 source:
@@ -24,6 +24,12 @@ requires:
 - atom: fld.galois.primitive
   capability: apply
   reason: Generate the residue field by one element.
+- atom: ring.valuations.extension
+  capability: apply
+  reason: Turn equal exponents and equal degrees into the formula for the degree of the extension.
+- atom: ring.crt.family
+  capability: apply
+  reason: Find elements with prescribed classes modulo all primes above the given one.
 parts:
 - id: idea
   title: The idea

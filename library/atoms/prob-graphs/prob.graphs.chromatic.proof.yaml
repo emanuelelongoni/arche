@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $E_i$ be the set of the edges from the vertex $i$ to the vertices $1,\ldots,i-1$. For $1\le i\le n$ let $M_i$ be the conditional expectation of $\chi$ if $E_2,\ldots,E_i$ are known. This is a martingale with $M_1=E(\chi)$ and $M_n=\chi$. The sets $E_2,\ldots,E_n$ are independent and determine the graph.
+  *Step 1.* The conditional expectations $M_i$ of $\chi$ when the edges among the vertices $1,\ldots,i$ are known form a martingale $M_1,\ldots,M_n$ with $M_1=E(\chi)$ and $M_n=\chi$. Let $E_i$ be the set of the edges from the vertex $i$ to the vertices $1,\ldots,i-1$. So $M_i$ is the conditional expectation if $E_2,\ldots,E_i$ are known. The sets $E_2,\ldots,E_n$ are independent and determine the graph.
 
   *Step 2.* We have $|M_i-M_{i-1}|\le1$. Let two graphs differ only in the edges at one vertex $i$. Their chromatic numbers differ by at most $1$, because both lie between the chromatic number $\chi_0$ of the graph without $i$ and $\chi_0+1$. For known $E_2,\ldots,E_{i-1}$ let $h(E)$ be the expectation of $\chi$ over $E_{i+1},\ldots,E_n$ for $E_i=E$. The values of $h$ differ by at most $1$. Now $M_i=h(E_i)$, and $M_{i-1}$ is the mean of the values of $h$.
 
@@ -32,7 +32,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $E_i$ be the set of the edges from the vertex $i$ to the vertices $1,\ldots,i-1$.
+  output: The conditional expectations $M_i$ of $\chi$ when the edges among the vertices $1,\ldots,i$ are known form
+    a martingale $M_1,\ldots,M_n$ with $M_1=E(\chi)$ and $M_n=\chi$.
   title: The martingale
 - id: s2
   output: We have $|M_i-M_{i-1}|\le1$.
@@ -43,6 +44,7 @@ steps:
   output: The bound holds.
   title: The bound
   after:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/RandomGraphs/Chromatic.lean

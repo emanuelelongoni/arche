@@ -3,8 +3,8 @@ kind: proof
 cluster: logic-games
 status: draft
 title: Test the slices with a countable basis
-gist: A slice is nowhere dense if it leaves room in each basic open set, and for each of them this holds for most
-  points.
+gist: A closed slice is nowhere dense if it leaves out a point of each basic open set, and for each of them this
+  holds for most slices.
 body: |-
   *The idea*
 
@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $F\subseteq X\times Y$ be closed without a nonempty open subset. Then $F_x$ is nowhere dense for all $x$ outside a meagre set. Let $G_n$ be the set of the $x$ for which some $y\in V_n$ satisfies $(x,y)\notin F$. It is the projection of an open set, so it is open. It is dense, because for each nonempty open $U$ the set $U\times V_n$ is not contained in $F$. For $x\in\bigcap G_n$ the closed set $F_x$ contains no $V_n$.
+  *Step 1.* If $F\subseteq X\times Y$ is closed and has no nonempty open subset, then $F_x$ is nowhere dense for all $x$ outside a meagre set. Let $G_n$ be the set of the $x$ for which some $y\in V_n$ satisfies $(x,y)\notin F$. It is the projection of an open set, so it is open. It is dense, because for each nonempty open $U$ the set $U\times V_n$ is not contained in $F$. For $x\in\bigcap G_n$ the closed set $F_x$ contains no $V_n$.
 
   *Step 2.* If $A$ is meagre, $A_x$ is meagre for all $x$ outside a meagre set. The set $A$ is contained in a countable union of closed sets as in the first step.
 
@@ -29,7 +29,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $F\subseteq X\times Y$ be closed without a nonempty open subset.
+  output: If $F\subseteq X\times Y$ is closed and has no nonempty open subset, then $F_x$ is nowhere dense for
+    all $x$ outside a meagre set.
   title: Nowhere dense sets
 - id: s2
   output: If $A$ is meagre, $A_x$ is meagre for all $x$ outside a meagre set.

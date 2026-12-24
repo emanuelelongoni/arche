@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Let $\delta=(m-1,m-2,\ldots,0)$. By [[grp.symmetric.classification]] the $S^\mu$ are all irreducible representations, over every field of characteristic $0$, and no two are isomorphic. For a sequence $\alpha$ of $m$ integers with the sum $n$ let $\varphi^\alpha(\pi)$ be the coefficient of $x^\alpha$ in $p_{\varrho_1}\cdots p_{\varrho_l}$. It is $0$ if some $\alpha_i<0$.
+  Let $\delta=(m-1,m-2,\ldots,0)$. By [[grp.symmetric.classification]] the $S^\mu$ are all irreducible representations, over every field of characteristic $0$, and no two are isomorphic. They have bases over $\mathbb Q$, so their characters have the same values over all these fields. So we may work over $\mathbb C$ and use [[grp.extensions.character-orthogonality]]. For a sequence $\alpha$ of $m$ integers with the sum $n$ let $\varphi^\alpha(\pi)$ be the coefficient of $x^\alpha$ in $p_{\varrho_1}\cdots p_{\varrho_l}$. It is $0$ if some $\alpha_i<0$.
 
   *Step 1.* For a partition $\alpha$ the function $\varphi^\alpha$ is the character of $M^\alpha$, and $M^\alpha$ contains $S^\alpha$ once and otherwise only $S^\mu$ with $\mu\trianglerighteq\alpha$, $\mu\ne\alpha$. The coefficient counts the ways to distribute the cycles of $\pi$ to the $m$ rows such that row $i$ gets $\alpha_i$ numbers. These are the tabloids that are fixed by $\pi$. If $S^\mu$ occurs in $M^\alpha$, there is a homomorphism $M^\mu\to M^\alpha$ that is not $0$ on $S^\mu$. So $k_t\{s\}\ne0$ for numberings $t$ of $\mu$ and $s$ of $\alpha$, and $\mu\trianglerighteq\alpha$ by [[grp.symmetric.submodule]]. For $\mu=\alpha$ such a homomorphism sends $e_t=k_t\{t\}$ to $k_tu$ with $u\in M^\alpha$, which is a multiple of $e_t$. So the space of these homomorphisms $S^\alpha\to M^\alpha$ has the dimension $1$.
 
@@ -39,6 +39,9 @@ requires:
 - atom: grp.extensions.character-orthogonality
   capability: apply
   reason: Recognise an irreducible character by its length.
+- atom: lin.exterior.vandermonde
+  capability: apply
+  reason: Expand the product of the differences of the variables as an alternating sum of monomials.
 parts:
 - id: idea
   title: The idea

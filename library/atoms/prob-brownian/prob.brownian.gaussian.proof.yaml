@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Let $X'$ and $Y'$ be independent with the distributions of $X$ and $Y$. Then $(X',Y')$ is Gaussian, with a block matrix. It has the same covariances as $(X,Y)$. By the first step $(X,Y)$ has the same distribution as $(X',Y')$.
 
-  *Step 3.* Part (c) holds. The covariance matrices $S_n$ of $X^{(n)}$ converge to the matrix $S$ of $X$. The positive square roots converge too: $\sqrt{S_n}\to\sqrt S$. By the first step $X^{(n)}$ has the same distribution as $\sqrt{S_n}Z$. For bounded continuous $g$ we have $E\,g(X^{(n)})\to E\,g(X)$, since a subsequence of each subsequence converges almost surely, and $E\,g(\sqrt{S_n}Z)\to E\,g(\sqrt SZ)$. So $X$ has the distribution of $\sqrt SZ$. $\blacksquare$
+  *Step 3.* Part (c) holds. The covariance matrices $S_n$ of $X^{(n)}$ converge to the matrix $S$ of $X$. The positive square roots of [[lin.spectral.square-root]] converge too: $\sqrt{S_n}\to\sqrt S$. For the sum of the squares of the entries of $\sqrt{S_n}$ is the trace of $S_n$, so these matrices are bounded, and each subsequence has a convergent subsequence. Its limit $R$ is positive with $R^2=S$, so $R=\sqrt S$. By the first step $X^{(n)}$ has the same distribution as $\sqrt{S_n}Z$. For bounded continuous $g$ we have $E\,g(X^{(n)})\to E\,g(X)$, since a subsequence of each subsequence converges almost surely, and $E\,g(\sqrt{S_n}Z)\to E\,g(\sqrt SZ)$. So $X$ has the distribution of $\sqrt SZ$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true

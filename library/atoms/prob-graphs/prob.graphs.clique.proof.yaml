@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* We have $k(n)=(2+o(1))L$ and $f(k(n)+2)\to0$. Let $0<\varepsilon<1$. From $\binom nk\ge\bigl(\frac nk\bigr)^k$ one gets $\log_2f(k)\ge k\bigl(L-\log_2k-\frac{k-1}2\bigr)$. For large $n$ this is larger than $L$ at $k=\lfloor(2-\varepsilon)L\rfloor$. From $\binom nk\le n^k$ one gets $\log_2f(k)\le k\bigl(L-\frac{k-1}2\bigr)$. For large $n$ this is smaller than $-L$ for all $k\ge(2+\varepsilon)L$. So $k(n)$ is as claimed. For $k=k(n)+1$ the quotient is at most $n^{-1+o(1)}$, and $f(k(n)+1)<\ln n$. So $f(k(n)+2)\to0$.
 
-  *Step 2.* Let $k=k(n)$, and let $X$ be the number of the sets of $k$ vertices that are all joined. Then $\frac{\operatorname{Var}(X)}{E(X)^2}\le\sum_{i=2}^kg(i)$ with $g(i)=\binom ki\binom{n-k}{k-i}\binom nk^{-1}2^{\binom i2}$, and the sum over $2\le i\le\frac32L$ tends to $0$. Two sets with $i\le1$ common vertices give independent events. For $i$ common vertices the probability that both are complete is $2^{-2\binom k2+\binom i2}$. This gives the bound. A random set of $k$ vertices contains $i$ given vertices with a probability at most $\bigl(\frac kn\bigr)^i$. So $g(i)\le\binom ki\bigl(\frac kn\bigr)^i2^{\binom i2}\le\bigl(\frac{k^2}n2^{(i-1)/2}\bigr)^i$. For $i\le\frac32L$ the number in brackets is at most $k^2n^{-1/4}\to0$. So the sum is at most a geometric series that tends to $0$.
+  *Step 2.* For $k=k(n)$ the number $X$ of the sets of $k$ vertices that are all joined satisfies $\frac{\operatorname{Var}(X)}{E(X)^2}\le\sum_{i=2}^kg(i)$ with $g(i)=\binom ki\binom{n-k}{k-i}\binom nk^{-1}2^{\binom i2}$, and the sum over $2\le i\le\frac32L$ tends to $0$. Two sets with $i\le1$ common vertices give independent events. For $i$ common vertices the probability that both are complete is $2^{-2\binom k2+\binom i2}$. This gives the bound. A random set of $k$ vertices contains $i$ given vertices with a probability at most $\bigl(\frac kn\bigr)^i$. So $g(i)\le\binom ki\bigl(\frac kn\bigr)^i2^{\binom i2}\le\bigl(\frac{k^2}n2^{(i-1)/2}\bigr)^i$. For $i\le\frac32L$ the number in brackets is at most $k^2n^{-1/4}\to0$. So the sum is at most a geometric series that tends to $0$.
 
   *Step 3.* The sum over $\frac32L<i\le k$ tends to $0$. Let $j=k-i$. Then $\binom k2-\binom i2=\frac{j(k+i-1)}2$, so
   $$g(i)=\frac1{f(k)}\binom kj\binom{n-k}j2^{-j(k+i-1)/2}\le\frac1{f(k)}\bigl(kn\,2^{-(k+i-1)/2}\bigr)^j.$$
@@ -42,7 +42,9 @@ steps:
   output: We have $k(n)=(2+o(1))L$ and $f(k(n)+2)\to0$.
   title: The jump
 - id: s2
-  output: Let $k=k(n)$, and let $X$ be the number of the sets of $k$ vertices that are all joined.
+  output: For $k=k(n)$ the number $X$ of the sets of $k$ vertices that are all joined satisfies $\frac{\operatorname{Var}(X)}{E(X)^2}\le\sum_{i=2}^kg(i)$
+    with $g(i)=\binom ki\binom{n-k}{k-i}\binom nk^{-1}2^{\binom i2}$, and the sum over $2\le i\le\frac32L$ tends to
+    $0$.
   title: Pairs with a small common part
   after:
   - s1
@@ -51,6 +53,7 @@ steps:
   title: Pairs with a large common part
   after:
   - s1
+  - s2
 - id: s4
   output: The theorem holds.
   title: The conclusion

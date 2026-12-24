@@ -5,7 +5,7 @@ status: draft
 title: Branches that never meet
 gist: In a tree a single closed edge separates a branch from the rest for ever.
 body: |-
-  Let $G$ be the tree in which each vertex has $d\ge2$ children, and let $\frac1d<p<1$. By [[prob.percolation.tree]] the root has an infinite cluster with a probability $\theta>0$.
+  Let $G$ be the tree in which each vertex has $d\ge2$ children, and let $\frac1d<p<1$. By [[prob.percolation.tree]] and [[prob.percolation.critical]] the root has an infinite cluster with a probability $\theta>0$.
 
   For a vertex $v$ in generation $k\ge1$ let $A_v$ be the event that the edge from $v$ to its parent is closed and $v$ has an infinite cluster in the tree of its descendants. Then $P(A_v)=(1-p)\theta>0$. For the $d^k$ vertices of generation $k$ these events are independent, and the clusters are different. For each $m$ the probability that at least $m$ of them occur tends to $1$ for $k\to\infty$. To see this, let $k>m$ and sort the vertices of generation $k$ by their ancestors in generation $m$. This gives $d^m\ge m$ groups with $d^{k-m}$ vertices. The probability that in some group no $A_v$ occurs is at most $d^m\bigl(1-(1-p)\theta\bigr)^{d^{k-m}}\to0$. So almost surely there are infinitely many infinite clusters.
 
@@ -24,6 +24,9 @@ requires:
 - atom: prob.percolation.tree
   capability: apply
   reason: Know when a branch has an infinite cluster.
+- atom: prob.percolation.critical
+  capability: apply
+  reason: Pass from the critical value of the tree to a positive probability at the root.
 parts:
 - id: what-is-true
   title: What is true

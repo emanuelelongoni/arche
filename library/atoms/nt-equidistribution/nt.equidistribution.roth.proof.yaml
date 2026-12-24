@@ -14,7 +14,7 @@ body: |-
 
   Let $n$ be the integer with $2N\le2^n<4N$. For an interval $I=[a,a+\ell)$ let $h_I$ be $1$ on its left half, $-1$ on its right half and $0$ elsewhere. So $\int h_I=0$ and $\int xh_I(x)\,dx=-\frac{\ell^2}4$.
 
-  *Step 1.* For $0\le r\le n$ divide the square into the $2^n$ boxes $I\times I'$ with dyadic intervals of the lengths $2^{-r}$ and $2^{r-n}$. Let $f_r(x,y)=-\sum h_I(x)h_{I'}(y)$, where the sum is over the boxes that contain no point of $P$. There are at least $2^n-N\ge2^{n-1}$ of them. These functions take only the values $0,1,-1$.
+  *Step 1.* For $0\le r\le n$ at least $2^{n-1}$ of the $2^n$ boxes $I\times I'$ with dyadic intervals of the lengths $2^{-r}$ and $2^{r-n}$ contain no point of $P$. Indeed there are at least $2^n-N\ge2^{n-1}$ such boxes. Let $f_r(x,y)=-\sum h_I(x)h_{I'}(y)$, where the sum is over these boxes. The functions $f_r$ take only the values $0,1,-1$.
 
   *Step 2.* For $r<s$ we have $\iint f_rf_s=0$. Consider a product $h_I(x)h_{I'}(y)h_K(x)h_{K'}(y)$ with $|K|=2^{-s}<|I|$. On the dyadic interval $K$ the function $h_I$ is constant. So $\int h_Ih_K\,dx=0$.
 
@@ -24,7 +24,7 @@ body: |-
 
   *Step 4.* The bound holds. Let $F=f_0+\cdots+f_n$. By the second step $\iint F^2=\sum\iint f_r^2\le n+1$. By the third step and the Cauchy–Schwarz inequality
   $$\frac{(n+1)^2}{128^2}\le\Bigl(\iint DF\Bigr)^2\le(n+1)\iint D^2.$$
-  And $n+1\ge\log_2N$. $\blacksquare$
+  And $n+1\ge\log_2N$. If $D^2<\frac{\log_2N}{128^2}$ held everywhere, the integral would be smaller than this number. So there is a box as claimed. On an interval the number of the $n\ge0$ with $\frac nN<x$ is the smallest integer that is at least $Nx$, so it differs from $Nx$ by less than $1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -37,12 +37,14 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $0\le r\le n$ divide the square into the $2^n$ boxes $I\times I'$ with dyadic intervals of the lengths
-    $2^{-r}$ and $2^{r-n}$.
+  output: For $0\le r\le n$ at least $2^{n-1}$ of the $2^n$ boxes $I\times I'$ with dyadic intervals of the
+    lengths $2^{-r}$ and $2^{r-n}$ contain no point of $P$.
   title: Test functions
 - id: s2
   output: For $r<s$ we have $\iint f_rf_s=0$.
   title: Orthogonality
+  after:
+  - s1
 - id: s3
   output: We have $\iint Df_r\ge\frac1{128}$ for every $r$.
   title: The product with the error

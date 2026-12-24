@@ -16,11 +16,11 @@ body: |-
 
   *Step 1.* $T$ is ergodic for $\lambda_k$. Let $f\in L^2(\lambda_k)$ with $f\circ T=f$, and let $\gamma_m$ for $m\in\mathbb Z^k$ be its Fourier coefficients. The function $e^{2\pi im\cdot x}\circ T$ is $e^{2\pi im_1\alpha}e^{2\pi iBm\cdot x}$ with $Bm=(m_1+m_2,m_2+m_3,\ldots,m_{k-1}+m_k,m_k)$. So $|\gamma_{Bm}|=|\gamma_m|$. If some $m_i$ with $i\ge2$ is not $0$, let $i$ be the largest such index. Then the entry of $B^lm$ at the place $i-1$ is $m_{i-1}+lm_i$. So the $B^lm$ are all different, and $\gamma_m=0$, because the sum of all $|\gamma|^2$ is finite. If $m=(m_1,0,\ldots,0)$, then $Bm=m$ and $\gamma_m=e^{2\pi im_1\alpha}\gamma_m$. So $\gamma_m=0$ for $m_1\ne0$. So $f$ is constant.
 
-  *Step 2.* Let $G$ be the set of all $x\in X_k$ for which $\frac1N\sum_{n<N}f(T^nx)\to\int f\,d\lambda_k$ for every continuous $f$. Then $\lambda_k(G)=1$, and $G$ contains with $x$ all points that differ from $x$ only in the last coordinate. It is enough to consider the functions $e^{2\pi im\cdot x}$, as their linear combinations are dense. There are countably many. So $\lambda_k(G)=1$ by [[ana.ergodic.birkhoff]]. Let $R_t$ add $t$ to the last coordinate. Then $R_tT=TR_t$. So the averages of $f$ along the orbit of $R_tx$ are those of $f\circ R_t$ along the orbit of $x$, and $\int f\circ R_t\,d\lambda_k=\int f\,d\lambda_k$.
+  *Step 2.* The set $G$ of all $x\in X_k$ for which $\frac1N\sum_{n<N}f(T^nx)\to\int f\,d\lambda_k$ for every continuous $f$ satisfies $\lambda_k(G)=1$, and $G$ contains with $x$ all points that differ from $x$ only in the last coordinate. It is enough to consider the functions $e^{2\pi im\cdot x}$, as their linear combinations are dense by [[top.compact.stone-weierstrass]] (b). There are countably many. So $\lambda_k(G)=1$ by [[ana.ergodic.birkhoff]]. Let $R_t$ add $t$ to the last coordinate. Then $R_tT=TR_t$. So the averages of $f$ along the orbit of $R_tx$ are those of $f\circ R_t$ along the orbit of $x$, and $\int f\circ R_t\,d\lambda_k=\int f\,d\lambda_k$.
 
-  *Step 3.* $\lambda_k$ is the only measure on $X_k$ with total mass $1$ that $T$ preserves. Use induction on $k$. For $k=1$ this is part (c) of [[ana.ergodic.invariant-mean]]. Let $k>1$, and let $\nu$ be such a measure. Its image in $X_{k-1}$ under the projection along the last coordinate is preserved by the map there, so it is $\lambda_{k-1}$. By the second step $G=G'\times\mathbb R/\mathbb Z$ with $\lambda_{k-1}(G')=1$. So $\nu(G)=1$. For continuous $f$ we get by dominated convergence $\int f\,d\nu=\int\frac1N\sum_{n<N}f\circ T^n\,d\nu\to\int f\,d\lambda_k$.
+  *Step 3.* $\lambda_k$ is the only measure on $X_k$ with total mass $1$ that $T$ preserves. Use induction on $k$. For $k=1$ the integral for such a measure is the only invariant mean by part (c) of [[ana.ergodic.invariant-mean]], and the integrals of the continuous functions determine the measure. Let $k>1$, and let $\nu$ be such a measure. Its image in $X_{k-1}$ under the projection along the last coordinate is preserved by the map there, so it is $\lambda_{k-1}$. By the second step $G=G'\times\mathbb R/\mathbb Z$ with $\lambda_{k-1}(G')=1$. So $\nu(G)=1$. For continuous $f$ we get by [[ana.measure.dominated]] $\int f\,d\nu=\int\frac1N\sum_{n<N}f\circ T^n\,d\nu\to\int f\,d\lambda_k$.
 
-  *Step 4.* The theorem holds for polynomials with an irrational leading coefficient. By the third step and [[ana.ergodic.invariant-mean]] (b) the averages of continuous functions converge along every orbit to the integral. Write $p(n)=\sum_{j=0}^kd_j\binom nj$. Then $d_k=k!\,c_k$ is irrational. Let $\alpha=d_k$ and $x=(d_{k-1},\ldots,d_1,d_0)$. By induction on $n$ and Pascal's rule the last coordinate of $T^nx$ is $p(n)$ modulo $1$. For functions of the last coordinate the averages converge to the integral over $[0,1]$. This is (b) of Weyl's criterion. The general case follows from this one by residue classes: if $c_j$ is the last irrational coefficient and $q$ a common denominator of the later ones, each sequence $p(qm+r)$ is modulo $1$ a polynomial with an irrational leading coefficient. $\blacksquare$
+  *Step 4.* The theorem holds for polynomials with an irrational leading coefficient. By Riesz's theorem, which is not proved here, every invariant mean is the integral for a measure on $X_k$ with total mass $1$. This measure is preserved by $T$, because the integrals of the continuous functions determine it. So by the third step $\int f\,d\lambda_k$ is the only invariant mean. By [[ana.ergodic.invariant-mean]] (b) the averages of continuous functions converge along every orbit to the integral. Write $p(n)=\sum_{j=0}^kd_j\binom nj$. Then $d_k=k!\,c_k$ is irrational. Let $\alpha=d_k$ and $x=(d_{k-1},\ldots,d_1,d_0)$. By induction on $n$ and Pascal's rule the last coordinate of $T^nx$ is $p(n)$ modulo $1$. For functions of the last coordinate the averages converge to the integral over $[0,1]$. This is (b) of [[ana.fourier.weyl]]. The general case follows from this one by residue classes: if $c_j$ is the last irrational coefficient and $q$ a common denominator of the later ones, each sequence $p(qm+r)$ is modulo $1$ a polynomial with an irrational leading coefficient. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -33,6 +33,15 @@ requires:
 - atom: ana.ergodic.invariant-mean
   capability: apply
   reason: Conclude from the uniqueness of the invariant mean.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Reduce the averages of continuous functions on the torus to waves.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Integrate the limit of the averages for an invariant measure.
+- atom: ana.fourier.weyl
+  capability: apply
+  reason: Conclude from the averages of continuous functions that the values are equidistributed.
 parts:
 - id: idea
   title: The idea
@@ -43,9 +52,12 @@ steps:
   output: $T$ is ergodic for $\lambda_k$.
   title: The map is ergodic
 - id: s2
-  output: Let $G$ be the set of all $x\in X_k$ for which $\frac1N\sum_{n<N}f(T^nx)\to\int f\,d\lambda_k$ for every
-    continuous $f$.
+  output: The set $G$ of all $x\in X_k$ for which $\frac1N\sum_{n<N}f(T^nx)\to\int f\,d\lambda_k$ for every
+    continuous $f$ satisfies $\lambda_k(G)=1$, and $G$ contains with $x$ all points that differ from $x$ only in
+    the last coordinate.
   title: The generic points
+  after:
+  - s1
 - id: s3
   output: $\lambda_k$ is the only measure on $X_k$ with total mass $1$ that $T$ preserves.
   title: Only one invariant measure

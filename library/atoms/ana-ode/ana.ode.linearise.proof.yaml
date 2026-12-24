@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* There is $\varepsilon>0$ such that along each solution $\frac d{dt}V(x(t))\le-\frac12|x(t)|^2$ as long as $|x(t)|\le\varepsilon$. Write $f(x)=Ax+r(x)$. We have $\frac{|r(x)|}{|x|}\to0$ for $x\to0$. So $\frac d{dt}V=x^T(A^TP+PA)x+2x^TPr(x)\le-|x|^2+2\|P\||x||r(x)|$. For small $|x|$ the last term is at most $\frac12|x|^2$. Take $\varepsilon$ also so small that the closed ball with the centre $0$ and the radius $2\varepsilon$ lies in $U$.
 
-  *Step 2.* If $c_2|x(0)|^2<c_1\varepsilon^2$, then $|x(t)|<\varepsilon$ for all $t\ge0$, and the solution exists for all $t\ge0$. As long as $|x|\le\varepsilon$, $V$ does not increase. So $c_1|x(t)|^2\le V(x(t))\le V(x(0))<c_1\varepsilon^2$. So the solution never reaches the sphere of radius $\varepsilon$. By [[ana.contract.picard]] there is $h>0$ such that one can continue a solution from each point with $|x|\le\varepsilon$ for the time $h$. So it never ends.
+  *Step 2.* If $c_2|x(0)|^2<c_1\varepsilon^2$, then $|x(t)|<\varepsilon$ for all $t\ge0$, and the solution exists for all $t\ge0$. As long as $|x|\le\varepsilon$, $V$ does not increase. So $c_1|x(t)|^2\le V(x(t))\le V(x(0))<c_1\varepsilon^2$. So the solution never reaches the sphere of radius $\varepsilon$. On the closed ball with the radius $2\varepsilon$ the derivative of $f$ is bounded, so $f$ is bounded there and satisfies a Lipschitz condition. So by [[ana.contract.picard]], applied to the balls of radius $\varepsilon$ around these points, there is $h>0$ such that one can continue a solution from each point with $|x|\le\varepsilon$ for the time $h$. So it never ends.
 
   *Step 3.* The inequality holds. We have $\frac d{dt}V\le-\frac12|x|^2\le-\frac1{2c_2}V$. So $V(x(t))e^{t/(2c_2)}$ does not increase, and $c_1|x(t)|^2\le c_2e^{-t/(2c_2)}|x(0)|^2$. $\blacksquare$
 source:
@@ -50,6 +50,7 @@ steps:
   output: The inequality holds.
   title: The speed
   after:
+  - s1
   - s2
 lean:
   path: lean/Arche/Lessons/LinearOde/Linearise.lean

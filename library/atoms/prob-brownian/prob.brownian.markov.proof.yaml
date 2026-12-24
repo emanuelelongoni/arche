@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $\tau_k$ be the smallest multiple of $2^{-k}$ that is larger than $\tau$, and let $A\in\mathcal F_\tau$. For $W^{(k)}_t=B_{\tau_k+t}-B_{\tau_k}$, times $t_1,\ldots,t_m$ and a bounded continuous $g$ we have
+  *Step 1.* If $\tau_k$ is the smallest multiple of $2^{-k}$ that is larger than $\tau$, then $B_{\tau_k+t}-B_{\tau_k}$ is a Brownian motion that is independent of $\mathcal F_\tau$. To show this, let $A\in\mathcal F_\tau$. For $W^{(k)}_t=B_{\tau_k+t}-B_{\tau_k}$, times $t_1,\ldots,t_m$ and a bounded continuous $g$ we have
   $$E\bigl(1_A\,g(W^{(k)}_{t_1},\ldots,W^{(k)}_{t_m})\bigr)=P(A)\,E\,g(B_{t_1},\ldots,B_{t_m}).$$
   For $s=j2^{-k}$ the event $A\cap\{\tau_k=s\}=A\cap\{\tau<s\}\setminus\{\tau<s-2^{-k}\}$ lies in $\mathcal F_s$. On it $W^{(k)}_t=B_{s+t}-B_s$. So its contribution is $P(A\cap\{\tau_k=s\})\,E\,g(B_{t_1},\ldots,B_{t_m})$. Sum over $j$.
 
@@ -43,7 +43,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $\tau_k$ be the smallest multiple of $2^{-k}$ that is larger than $\tau$, and let $A\in\mathcal F_\tau$.
+  output: If $\tau_k$ is the smallest multiple of $2^{-k}$ that is larger than $\tau$, then
+    $B_{\tau_k+t}-B_{\tau_k}$ is a Brownian motion that is independent of $\mathcal F_\tau$.
   title: Countably many values
 - id: s2
   output: Part (a) holds.

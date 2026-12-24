@@ -28,6 +28,9 @@ requires:
 - atom: ring.valuations.two-generators
   capability: apply
   reason: Replace an ideal by one without common factors.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Use the inverse of an ideal to split it off, and divide a principal ideal by an ideal that contains it.
 parts:
 - id: idea
   title: The idea
@@ -47,6 +50,7 @@ steps:
   title: Two ideals
   after:
   - s1
+  - s2
 - id: s4
   output: Part (b) holds.
   title: The class

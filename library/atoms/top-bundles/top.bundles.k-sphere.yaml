@@ -1,0 +1,35 @@
+id: top.bundles.k-sphere
+kind: statement
+cluster: top-bundles
+status: draft
+title: The K-ring of the sphere
+gist: Complex vector bundles over the sphere of dimension two are determined by their rank and one integer, the
+  degree, and their ring is that of the integers with one element whose square is zero.
+body: |-
+  We identify the equator of $S^2$ with $S^1\subseteq\mathbb C$ by $z=x_1+ix_2$. For a continuous map $f:S^1\to\mathbb C\setminus\{0\}$ let $\deg f$ be the degree of $\frac f{|f|}:S^1\to S^1$. All vector bundles are complex.
+
+  (a) Let $k\ge1$. For continuous maps $g,h:S^1\to\mathrm{GL}_k(\mathbb C)$ the bundles $E_g$ and $E_h$ over $S^2$ are isomorphic if and only if $\deg(\det g)=\deg(\det h)$. For each $d\in\mathbb Z$ there is $g$ with $\deg(\det g)=d$.
+
+  So we may define the *degree* of a vector bundle $E\cong E_g$ over $S^2$ as $\deg E=\deg(\det g)$, and $\deg0=0$. Every vector bundle over $S^2$ has a constant rank, and it is determined up to isomorphism by its rank and its degree.
+
+  (b) For vector bundles $E$ of rank $k$ and $F$ of rank $l$ over $S^2$
+  $$\deg(E\oplus F)=\deg E+\deg F,\qquad\deg(E\otimes F)=l\deg E+k\deg F.$$
+
+  (c) Let $L$ be the line bundle from [[top.bundles.eg-lines]], and let $\varepsilon=[L]-[1]$. Every element of $K(S^2)$ is $m[1]+n\varepsilon$ with exactly one pair of integers $m,n$, and $\varepsilon^2=0$. So $K(S^2)\cong\mathbb Z[t]/(t^2)$, and $\widetilde K(S^2)=\mathbb Z\varepsilon\cong\mathbb Z$. For a vector bundle $E$ of rank $k$ we have $[E]=k[1]-\deg(E)\,\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.k-maps
+  capability: read
+  reason: Know the ring K(X) and its maps.
+- atom: top.bundles.clutching
+  capability: read
+  reason: Know how a bundle over a sphere is glued.
+- atom: top.bundles.eg-lines
+  capability: read
+  reason: Know the line bundle of all lines in the complex plane.
+- atom: top.loops.degree
+  capability: read
+  reason: Know the degree of a map of the circle.

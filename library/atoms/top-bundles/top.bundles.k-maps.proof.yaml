@@ -1,0 +1,56 @@
+id: top.bundles.k-maps.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: The properties of pullbacks pass to the ring
+gist: Pullbacks respect sums and tensor products and do not change under homotopies, so the universal property of
+  the ring gives all statements.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $a(E)=[h^*E]\in K(Y)$. Isomorphic bundles have isomorphic pullbacks. By definition $h^*(E\oplus F)\cong h^*E\oplus h^*F$, by [[top.bundles.tensor]] (b) $h^*(E\otimes F)\cong h^*E\otimes h^*F$, and $h^*1\cong1$. By [[top.bundles.k-ring]] (c) there is exactly one homomorphism $h^*$ of groups with the given values, and it is a homomorphism of rings. As $(h\circ g)^*E\cong g^*(h^*E)$, the homomorphisms $(h\circ g)^*$ and $g^*\circ h^*$ agree on all $[E]$ and so are equal. In the same way $\mathrm{id}^*=\mathrm{id}$, and $h^*=h'^*$ for homotopic maps by [[top.bundles.homotopy]] (b). If $g$ is a homotopy inverse of $h$, then $g^*h^*=(h\circ g)^*=\mathrm{id}$ and $h^*g^*=(g\circ h)^*=\mathrm{id}$.
+
+  *Step 2.* Part (b) holds. By [[top.bundles.homotopy]] (c) every vector bundle over $X$ is trivial. So every element of $K(X)$ is $[m]-[n]=(m-n)[1]$, and the map is surjective. Let $x_0\in X$. If $E\cong E'$, then $\dim E_{x_0}=\dim E'_{x_0}$, and dimensions are added for sums. So by [[top.bundles.k-ring]] (c) there is a homomorphism $K(X)\to\mathbb Z$ with $[E]\mapsto\dim E_{x_0}$. It maps $n[1]$ to $n$. So the map is injective.
+
+  *Step 3.* Part (c) holds. The function $a(E)=\dim E_{x_0}$ also satisfies $a(E\otimes F)=a(E)a(F)$ and $a(1)=1$. So by [[top.bundles.k-ring]] (c) $\dim_{x_0}$ is a homomorphism of rings. If $\eta\in K(X)$ and $\eta=n[1]+\xi$ with $\xi\in\widetilde K(X)$, then $n=\dim_{x_0}\eta$ and $\xi=\eta-n[1]$. Conversely these $n$ and $\xi$ have the property. By [[top.bundles.k-ring]] (b) $\xi=[E]-[n]$ for some $E$ and $n$, and $\dim_{x_0}\xi=0$ gives $n=\dim E_{x_0}$. The fibre of $h^*E$ at $y_0$ is $E_{x_0}$. So $\dim_{y_0}\circ h^*=\dim_{x_0}$, and $h^*$ maps the kernel of $\dim_{x_0}$ to that of $\dim_{y_0}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+proves: top.bundles.k-maps
+requires:
+- atom: top.bundles.k-ring
+  capability: apply
+  reason: Define homomorphisms by their values on bundles.
+- atom: top.bundles.tensor
+  capability: apply
+  reason: Pull back tensor products.
+- atom: top.bundles.homotopy
+  capability: apply
+  reason: Compare pullbacks along homotopic maps.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Pullbacks
+- id: s2
+  output: Part (b) holds.
+  title: Contractible spaces
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Dimension at a point
+  after:
+  - s1
+hypotheses:
+- hypothesis: The spaces are compact Hausdorff spaces
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The identity of $X$ is homotopic to a constant map in part (b)
+  used_in:
+  - s2

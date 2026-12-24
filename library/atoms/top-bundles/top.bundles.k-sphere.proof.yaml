@@ -1,0 +1,86 @@
+id: top.bundles.k-sphere.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Turn the first column into a constant vector
+gist: A loop of nonzero vectors in dimension two or more can be contracted, and matrices near one carry the other
+  columns along, so only the determinant of the gluing map remains.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $g:S^1\to\mathrm{GL}_k(\mathbb C)$ be continuous with the first column $v_0:S^1\to\mathbb C^k\setminus\{0\}$, and let $(z,t)\mapsto v_t(z)$ be a homotopy of maps $S^1\to\mathbb C^k\setminus\{0\}$. Then there is a homotopy $g_t$ of maps $S^1\to\mathrm{GL}_k(\mathbb C)$ with $g_0=g$ such that $v_t$ is the first column of $g_t$. For $v,w\in\mathbb C^k$ with $v\ne0$ let
+  $$U(v,w)=1+\frac{(w-v)v^*}{|v|^2}.$$
+  This matrix is continuous in $v$ and $w$, $U(v,v)=1$ and $U(v,w)v=w$. If $|w-v|<|v|$, it is invertible: $U(v,w)x=0$ gives $x=-\frac{v^*x}{|v|^2}(w-v)$, so $|x|\le\frac{|x|}{|v|}|w-v|$ and $x=0$. The function $|v_t(z)|$ has a minimum $\delta>0$ on the compact space $S^1\times[0,1]$, and $v_t(z)$ is uniformly continuous there. So there are $0=t_0<t_1<\cdots<t_r=1$ such that $|v_t(z)-v_{t_i}(z)|<\delta$ for all $z$ and all $t\in[t_i,t_{i+1}]$. Let $g_t(z)=U(v_{t_i}(z),v_t(z))\,g_{t_i}(z)$ for these $t$, one interval after the other.
+
+  *Step 2.* Every continuous map $g:S^1\to\mathrm{GL}_k(\mathbb C)$ with $k\ge1$ is homotopic to the diagonal matrix with the entries $1,\ldots,1,z^d$, where $d=\deg(\det g)$. First let $k=1$. The maps $g$ and $\frac g{|g|}$ are homotopic by $g\,|g|^{-t}$, and by [[top.loops.degree-homotopy]] (a) $\frac g{|g|}$ is homotopic to $z^d$. Let $k\ge2$, and let $v$ be the first column of $g$. By $v|v|^{-t}$ it is homotopic to a map to the unit sphere of $\mathbb C^k$. This is $S^{2k-1}$ with $2k-1\ge3$, and it is simply connected by [[top.loops.sphere]]. By [[top.loops.group]] this means that the loop $s\mapsto\frac{v}{|v|}(e^{2\pi is})$ is homotopic to a constant loop with fixed ends, and that the sphere is path-connected. As the ends $s=0$ and $s=1$ stay at one point, this gives a homotopy of maps on $S^1$ to a constant map. A path in the sphere leads on to the constant map $e_1$. By the first step $g$ is homotopic to a map of the form $\begin{pmatrix}1&c\\0&g'\end{pmatrix}$ with $g':S^1\to\mathrm{GL}_{k-1}(\mathbb C)$. Replace $c$ by $(1-t)c$. So $g$ is homotopic to $\begin{pmatrix}1&0\\0&g'\end{pmatrix}$. By induction $g'$ is homotopic to the diagonal matrix with the entries $1,\ldots,1,z^{d'}$ and $d'=\deg(\det g')$. The determinants of homotopic maps are homotopic, so $\deg(\det g)=\deg(\det g')$ by [[top.loops.degree-homotopy]] (a), and $d'=d$.
+
+  *Step 3.* Part (a) holds, and a bundle over $S^2$ is determined by its rank and its degree. By [[top.bundles.clutching]] (b) $E_g\cong E_h$ if and only if $g$ and $h$ are homotopic. If they are, the maps $\det g$ and $\det h$ are homotopic and have the same degree. If the degrees are equal, both maps are homotopic to the same diagonal matrix by the second step. The diagonal matrix with $z^d$ has the degree $d$. The rank of a bundle is locally constant, and $S^2$ is connected. So the rank is constant, and by [[top.bundles.clutching]] (a) every bundle of rank $k\ge1$ is some $E_g$. A bundle of rank $0$ is $0$.
+
+  *Step 4.* Part (b) holds. If one of the ranks is $0$, this is clear. Let $E=E_g$ and $F=E_h$. The frames of $E$ and $F$ over $U_+$ and $U_-$ give frames of $E\oplus F$ that are compared by the block matrix with the blocks $g$ and $h$, and by [[top.bundles.tensor]] (c) frames of $E\otimes F$ that are compared by $g\otimes h$. So these bundles belong to these gluing maps. The determinant of the block matrix is $\det g\det h$. By the second step $g$ and $h$ are homotopic to diagonal matrices with the entries $1,\ldots,1,z^d$ and $1,\ldots,1,z^e$, where $d=\deg E$ and $e=\deg F$. So $g\otimes h$ is homotopic to the diagonal matrix whose entries are all products. Its determinant is $z^{ld+ke}$, because each entry of the first matrix occurs in $l$ products and each entry of the second in $k$ products.
+
+  *Step 5.* Part (c) holds. By the fourth step and [[top.bundles.k-ring]] (c) there is a homomorphism of groups $\rho:K(S^2)\to\mathbb Z^2$ with $\rho([E])=(\operatorname{rank}E,\deg E)$. It is injective: by [[top.bundles.k-ring]] (b) each element is $[E]-[n]$, and if $\rho$ maps it to $0$, then $E$ has the rank $n$ and the degree $0$, so $E\cong n$ by the third step. By [[top.bundles.eg-lines]] $L$ has the gluing map $\bar z$. So $\rho([1])=(1,0)$ and $\rho(\varepsilon)=(1,-1)-(1,0)=(0,-1)$. These two form a basis of $\mathbb Z^2$. So $[1]$ and $\varepsilon$ form a basis of $K(S^2)$, and $\rho([E])=(k,\deg E)$ gives $[E]=k[1]-\deg(E)\varepsilon$. By the fourth step $\deg(L\otimes L)=-2$. So
+  $$\rho(\varepsilon^2)=\rho([L\otimes L]-2[L]+[1])=(1,-2)-2(1,-1)+(1,0)=(0,0),$$
+  and $\varepsilon^2=0$. So $t\mapsto\varepsilon$ gives an isomorphism of rings $\mathbb Z[t]/(t^2)\to K(S^2)$. The rank of $m[1]+n\varepsilon$ at any point is $m$, so $\widetilde K(S^2)=\mathbb Z\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+proves: top.bundles.k-sphere
+requires:
+- atom: top.bundles.clutching
+  capability: apply
+  reason: Classify bundles by homotopy classes of gluing maps.
+- atom: top.bundles.k-ring
+  capability: apply
+  reason: Define a homomorphism by its values on bundles and represent elements.
+- atom: top.bundles.tensor
+  capability: apply
+  reason: Know the cocycle of a tensor product.
+- atom: top.bundles.eg-lines
+  capability: apply
+  reason: Know the gluing map of the line bundle.
+- atom: top.loops.sphere
+  capability: apply
+  reason: Contract a loop on a sphere.
+- atom: top.loops.group
+  capability: read
+  reason: Know what it means that a space is simply connected.
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Classify maps from the circle to itself up to homotopy.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g:S^1\to\mathrm{GL}_k(\mathbb C)$ be continuous with the first column $v_0:S^1\to\mathbb C^k\setminus\{0\}$,
+    and let $(z,t)\mapsto v_t(z)$ be a homotopy of maps $S^1\to\mathbb C^k\setminus\{0\}$.
+  title: Changing one column
+- id: s2
+  output: Every continuous map $g:S^1\to\mathrm{GL}_k(\mathbb C)$ with $k\ge1$ is homotopic to the diagonal matrix
+    with the entries $1,\ldots,1,z^d$, where $d=\deg(\det g)$.
+  title: The normal form
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds, and a bundle over $S^2$ is determined by its rank and its degree.
+  title: Isomorphic bundles
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Sums and tensor products
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The ring
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The bundles are complex
+  used_in:
+  - s1
+  - s2
+  note: The unit vectors of $\mathbb C^k$ with $k\ge2$ form a simply connected sphere.

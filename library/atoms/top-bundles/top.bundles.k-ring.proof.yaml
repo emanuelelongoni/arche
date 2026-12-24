@@ -1,0 +1,64 @@
+id: top.bundles.k-ring.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: As the integers are made from the natural numbers
+gist: The rules for sums and tensor products show that the operations on pairs respect the relation, and a complement
+  turns every bundle that is subtracted into a trivial one.
+body: |-
+  *The argument*
+
+  In this proof we write $E+F$ for $E\oplus F$ and $EF$ for $E\otimes F$, and $E=F$ for $E\cong F$. By [[top.bundles.tensor]] (b) these operations on isomorphism classes satisfy all the rules of a commutative ring except that there are no negative elements. For $0$ and the sums this is clear on the fibres. The isomorphism classes form a set, because by [[top.bundles.complement]] every bundle is isomorphic to a bundle $E_p$ with a map $p:X\to M_N(\mathbb C)$.
+
+  *Step 1.* The relation is an equivalence relation, and $K(X)$ is an abelian group. The relation is reflexive and symmetric. If $E+F'+G=E'+F+G$ and $E'+F''+H=E''+F'+H$, then adding $F''+H$ to the first and $F+G$ to the second gives
+  $$E+F''+(F'+G+H)=E'+F+F''+G+H=E''+F+(F'+G+H).$$
+  So the relation is transitive. If $E+F'+G=E'+F+G$, then $(E+H)+(F'+J)+G=(E'+H)+(F+J)+G$. So the class of the sum does not change if $(E,F)$ is replaced by $(E',F')$, and the sum is well defined. It is commutative and associative, $[0]$ is the zero, and $[F]-[E]$ is the negative of $[E]-[F]$, because $(E+F,F+E)$ is equivalent to $(0,0)$.
+
+  *Step 2.* The product is well defined, and $K(X)$ is a commutative ring. Let $E+F'+G=E'+F+G$, and let $(H,J)$ be a pair. With $S=GH+GJ$ we get
+  $$(EH+FJ)+(E'J+F'H)+S=(E+F'+G)H+(E'+F+G)J,$$
+  $$(E'H+F'J)+(EJ+FH)+S=(E'+F+G)H+(E+F'+G)J.$$
+  The right sides are equal. So the class of the product does not change if $(E,F)$ is replaced by $(E',F')$. As the product is commutative, the same holds for the second factor. The rules of a commutative ring follow from those for bundles by multiplying out, and $[1]$ is the one.
+
+  *Step 3.* Part (b) holds. Let $[E]-[F]$ be given. By [[top.bundles.complement]] there are a vector bundle $F'$ and $n$ with $F+F'=n$. So $[E]-[F]=[E+F']-[n]$. If $E+n=F+n$, then $[E]=[F]$ by definition. Conversely let $[E]=[F]$. Then $E+G=F+G$ for some $G$. Choose $G'$ with $G+G'=n$. Then $E+n=F+n$.
+
+  *Step 4.* Part (c) holds. We must have $\alpha([E]-[F])=a(E)-a(F)$, so there is at most one $\alpha$. If $(E,F)$ and $(E',F')$ are equivalent, then $a(E)+a(F')+a(G)=a(E')+a(F)+a(G)$. So $a(E)-a(F)=a(E')-a(F')$, and $\alpha$ is well defined. It respects sums. If $a$ respects tensor products, multiplying out shows that $\alpha$ respects products, and $\alpha([1])=a(1)=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+proves: top.bundles.k-ring
+requires:
+- atom: top.bundles.tensor
+  capability: apply
+  reason: Use the rules for tensor products.
+- atom: top.bundles.complement
+  capability: apply
+  reason: Complete a vector bundle to a trivial one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation is an equivalence relation, and $K(X)$ is an abelian group.
+  title: The relation and the sum
+- id: s2
+  output: The product is well defined, and $K(X)$ is a commutative ring.
+  title: The product
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Trivial bundles are enough
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Homomorphisms
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ is a compact Hausdorff space
+  used_in:
+  - s1
+  - s3

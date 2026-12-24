@@ -1,0 +1,32 @@
+id: x.top.bundles.split-sphere.solution
+kind: solution
+cluster: top-bundles
+status: draft
+title: Compare ranks and degrees
+gist: Rank and degree decide everything, and the degree of a tensor square of rank four is a multiple of four.
+body: |-
+  *The answer*
+
+  (a) If and only if $a+b=c+d$. (b) If and only if $a+b+c+d$ is divisible by $4$.
+
+  *The argument*
+
+  By [[top.bundles.k-sphere]] (a) two complex vector bundles over $S^2$ are isomorphic if and only if they have the same rank and the same degree.
+
+  (a) Both sides have the rank $2$. By [[top.bundles.k-sphere]] (b) their degrees are $a+b$ and $c+d$.
+
+  (b) The right side has the rank $4$ and the degree $s=a+b+c+d$. If $E$ has the rank $k$, then $E\otimes E$ has the rank $k^2$ and the degree $2k\deg E$. So $k=2$ and $s=4\deg E$. Conversely let $s=4e$. The bundle $E=L_e\oplus L_0$ has the rank $2$ and the degree $e$. So $E\otimes E$ has the rank $4$ and the degree $4e=s$, and it is isomorphic to the right side. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+solves: x.top.bundles.split-sphere
+requires:
+- atom: top.bundles.k-sphere
+  capability: apply
+  reason: Use that rank and degree determine a bundle, and their rules.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument

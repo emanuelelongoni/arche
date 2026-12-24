@@ -1,0 +1,73 @@
+id: top.bundles.tensor.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Everything is constant in the frames
+gist: The frames of the factors give frames of the product that differ by continuous matrices, and in these frames
+  the natural maps of linear algebra have constant matrices.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\varphi$ and $\psi$ be frames over $U$, and let $\varphi'$ and $\psi'$ be frames over $U'$. On $U\cap U'$ we have $\varphi'(x,u)=\varphi(x,g(x)u)$ and $\psi'(x,v)=\psi(x,h(x)v)$ with continuous families $g$ and $h$ of invertible matrices, by the argument for [[top.bundles.cocycles]] (b). So
+  $$(\varphi'\otimes\psi')(x,w)=(\varphi\otimes\psi)\bigl(x,(g(x)\otimes h(x))w\bigr).$$
+  The entries of $g(x)\otimes h(x)$ are continuous, and its inverse is $g(x)^{-1}\otimes h(x)^{-1}$. So $(\varphi\otimes\psi)^{-1}(\varphi'\otimes\psi')$ is a homeomorphism from $(U\cap U')\times K^{kl}$ to itself. Call a subset of $E\otimes F$ open if its preimage under each map $\varphi\otimes\psi$ is open. This is a topology. Each $\varphi\otimes\psi$ is continuous. It is also open: if $V\subseteq U\times K^{kl}$ is open, then the preimage of its image under $\varphi'\otimes\psi'$ is the image of the open set $V\cap((U\cap U')\times K^{kl})$ under a homeomorphism. So $\varphi\otimes\psi$ is a homeomorphism onto the part of $E\otimes F$ over $U$, which is open. The projection to $X$ is continuous, because it is so in each frame. Every point of $X$ has a neighbourhood over which both bundles have frames. So $E\otimes F$ is a vector bundle. In any topology with the property of (a) the maps $\varphi\otimes\psi$ are homeomorphisms onto open sets that cover $E\otimes F$. So there is only one.
+
+  *Step 2.* Part (b) holds. Linear algebra gives for each $x$ the bijective linear maps
+  $$u\otimes v\mapsto v\otimes u,\quad(u\otimes v)\otimes w\mapsto u\otimes(v\otimes w),\quad u\otimes(v,w)\mapsto(u\otimes v,u\otimes w),\quad c\otimes u\mapsto cu.$$
+  In the frames that belong to frames of $E$, $F$ and $G$ over the same open set, each has a matrix that does not depend on $x$. So these maps are continuous, and by [[top.bundles.cocycles]] (a) they are isomorphisms. If $\alpha:E\to E'$ and $\beta:F\to F'$ are isomorphisms with the matrices $a(x)$ and $b(x)$ in frames, then the map $u\otimes v\mapsto\alpha(u)\otimes\beta(v)$ has the matrix $a(x)\otimes b(x)$. It is continuous in $x$, and the map is bijective on each fibre. The fibres of $h^*(E\otimes F)$ and $h^*E\otimes h^*F$ at $y$ are both $E_{h(y)}\otimes F_{h(y)}$, and in the frames that come from frames of $E$ and $F$ the identity of the fibres has the matrix $1$.
+
+  *Step 3.* Part (c) holds. The equation in the first step for $\varphi_j=\varphi_ig_{ij}$ and $\psi_j=\psi_ih_{ij}$ gives the cocycle. Let $L$ have the rank $1$, with frames over the sets $U_i$ of an open cover and the cocycle $(g_{ij})$. Its values are numbers different from $0$, and they commute. So $(g_{ij}^{-1})$ is a cocycle too. By [[top.bundles.cocycles]] (b) it belongs to a vector bundle $L'$ of rank $1$. The bundle $L\otimes L'$ has the cocycle $g_{ij}g_{ij}^{-1}=1$, which is also a cocycle of the trivial bundle $1$. By [[top.bundles.cocycles]] (c) they are isomorphic.
+
+  *Step 4.* Part (d) holds. Let $x\in X$. The inclusions of $\operatorname{im}p(x)$ and $\operatorname{im}q(x)$ give a linear map
+  $$\operatorname{im}p(x)\otimes\operatorname{im}q(x)\to K^M\otimes K^N,\qquad u\otimes v\mapsto u\otimes v.$$
+  It is injective, because bases of the two images can be completed to bases of $K^M$ and $K^N$. Its image is spanned by all $p(x)u\otimes q(x)v=(p(x)\otimes q(x))(u\otimes v)$, so it is the image of the projection $p(x)\otimes q(x)$. In frames of $E_p$ and $E_q$ the inclusions into $K^M$ and $K^N$ have continuous matrices, and the map has the matrix that is their tensor product. So it is a bundle map $E_p\otimes E_q\to E_{p\otimes q}$ that is bijective on each fibre. By [[top.bundles.cocycles]] (a) it is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+proves: top.bundles.tensor
+requires:
+- atom: top.bundles.cocycles
+  capability: apply
+  reason: Compare frames by continuous matrices, build a line bundle from its cocycle and recognise isomorphisms.
+- atom: top.bundles.projections
+  capability: apply
+  reason: Know that the bundles of the projections are vector bundles.
+- atom: lin.tensor.quotient
+  capability: apply
+  reason: Compute with tensor products of vector spaces.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The topology
+- id: s2
+  output: Part (b) holds.
+  title: Natural maps
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Cocycles
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Projections
+  after:
+  - s1
+hypotheses:
+- hypothesis: $E$ and $F$ are vector bundles over $X$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $L$ has the rank $1$
+  used_in:
+  - s3
+- hypothesis: $p(x)$ and $q(x)$ are projections
+  used_in:
+  - s4

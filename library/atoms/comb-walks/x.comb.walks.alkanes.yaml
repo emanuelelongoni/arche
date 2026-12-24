@@ -1,0 +1,31 @@
+id: x.comb.walks.alkanes
+kind: problem
+cluster: comb-walks
+status: draft
+title: How many hydrogen atoms?
+gist: The shape of a molecule does not matter, but the number of its rings does.
+body: |-
+  In a molecule made of carbon and hydrogen let every carbon atom have four bonds and every hydrogen atom one. Suppose that two atoms are joined by at most one bond. So the molecule is a connected graph with $k\ge1$ vertices of degree $4$ and $h$ vertices of degree $1$.
+
+  (a) Suppose that the molecule has no ring, that is, no cycle. Express $h$ by $k$.
+
+  (b) A molecule has $6$ carbon and $12$ hydrogen atoms. Must it have a ring? How many bonds must be removed at least so that no ring is left?
+
+  (c) Find the number of bonds in the question of (b) for all $k$ and $h$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.tree
+  capability: read
+  reason: The number of edges of a tree is needed.
+exercises:
+- atom: comb.graphs.tree
+  capability: apply
+- atom: comb.count.handshake
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

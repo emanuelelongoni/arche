@@ -1,0 +1,49 @@
+id: comb.walks.colour-map.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: Compose with a colouring
+gist: A colouring of the target can be pulled back, and a clique is a map from a complete graph.
+body: |-
+  *The idea*
+
+  In a complete graph "neighbours" means the same as "different". So a map to it respects neighbours exactly if it gives them different values.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A colouring is a map $c$ from the vertices of $G$ to $\{1,\ldots,q\}$ with $c(x)\ne c(y)$ for neighbours $x,y$. In $K_q$ this says that $c(x)$ and $c(y)$ are neighbours.
+
+  *Step 2.* Part (b) holds. If $H$ has no vertex, then $G$ has none, and both numbers are $0$. Otherwise let $q=\chi(H)$. By the first step there is a homomorphism $H\to K_q$. Its composition with $G\to H$ is a homomorphism $G\to K_q$, because neighbours go to neighbours and then again to neighbours. So $G$ can be coloured with $q$ colours.
+
+  *Step 3.* Part (c) holds. If $\omega=\omega(G)$ is $0$, there is nothing to show. Otherwise number the vertices of a largest clique. This gives a homomorphism $K_\omega\to G$. By the second step $\chi(K_\omega)\le\chi(G)$. In $K_\omega$ any two different vertices are neighbours, so $\chi(K_\omega)=\omega$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.walks.colour-map
+requires:
+- atom: comb.walks.maps
+  capability: apply
+  reason: Composing two homomorphisms gives a homomorphism.
+- atom: comb.graphs.colouring
+  capability: apply
+  reason: The chromatic number is the least number of colours.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Colourings are homomorphisms
+- id: s2
+  output: Part (b) holds.
+  title: Pull back a colouring
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Cliques
+  after:
+  - s2

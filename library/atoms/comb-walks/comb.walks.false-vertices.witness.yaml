@@ -1,0 +1,30 @@
+id: comb.walks.false-vertices.witness
+kind: witness
+cluster: comb-walks
+status: draft
+title: Two triangles that share a point
+gist: The common point would have to be visited twice.
+body: |-
+  Take the vertices $1,2,3,4,5$ and the edges of the two triangles $1,2,3$ and $1,4,5$. The graph is connected. The vertex $1$ has the degree $4$, and all others have the degree $2$. The closed walk $1,2,3,1,4,5,1$ uses every edge exactly once.
+
+  A cycle through all vertices would, without the vertex $1$, still be a path through $2,3,4,5$. But without the vertex $1$ no edge leads from $\{2,3\}$ to $\{4,5\}$. So there is no such cycle.
+
+  *What the two questions have to do with each other*
+
+  A closed walk through all edges may visit a vertex several times. Its existence can be read off the degrees, one vertex after another. For a cycle through all vertices no such simple test is known. A sufficient condition is that there are many edges [[comb.graphs.ore]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.walks.false-vertices
+requires:
+- atom: comb.graphs.eulerian
+  capability: apply
+  reason: It gives the closed walk through all edges.
+relations:
+- relation: illuminates
+  target: comb.graphs.ore
+  reason: It gives a condition under which such a cycle exists.
+parts:
+- id: what-the-two-questions-have-to-do-with-each-other
+  title: What the two questions have to do with each other

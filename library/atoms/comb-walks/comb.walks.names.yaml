@@ -1,0 +1,29 @@
+id: comb.walks.names
+kind: definition
+cluster: comb-walks
+status: draft
+title: Complete graphs, cliques, forests and other names
+gist: A few kinds of graphs occur so often that they have names.
+body: |-
+  Let $n\ge1$.
+
+  The *complete graph* $K_n$ has the vertices $1,\ldots,n$, and any two different vertices are neighbours. It has $\binom n2$ edges.
+
+  The *path* $P_n$ has the vertices $1,\ldots,n$ and the $n-1$ edges $\{i,i+1\}$. For $n\ge3$ the *cycle* $C_n$ has in addition the edge $\{n,1\}$, so it has $n$ edges.
+
+  A *clique* of a graph is a set of vertices of which any two are neighbours. An *independent set* is a set of vertices of which no two are neighbours. So a clique of $G$ is an independent set of the complement $\overline G$, and conversely.
+
+  A *forest* is a graph without cycles. So the components of a forest are trees, and a tree is a connected forest.
+
+  A graph is *bipartite* if its vertices can be divided into two independent sets, where one of them may be empty.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.walks.maps
+  capability: read
+  reason: Cliques and independent sets are described by induced subgraphs.
+- atom: comb.graphs.graph
+  capability: read
+  reason: It defines cycles, components and trees.

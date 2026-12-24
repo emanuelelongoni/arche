@@ -1,0 +1,30 @@
+id: comb.walks.eg-pentagon
+kind: example
+cluster: comb-walks
+status: draft
+title: The pentagon and its missing lines
+gist: The five diagonals of a pentagon form a pentagon again.
+body: |-
+  *The complement*
+
+  Let $C_5$ be the cycle with the vertices $1,2,3,4,5$. There are $\binom52=10$ pairs of vertices. Five of them are edges. The other five are the diagonals $13$, $35$, $52$, $24$, $41$, and they form the complement. In this order they are again a closed walk $1,3,5,2,4,1$ through all vertices. So the map $1\mapsto1$, $2\mapsto3$, $3\mapsto5$, $4\mapsto2$, $5\mapsto4$ is an isomorphism from $C_5$ to its complement.
+
+  *How many pentagons are there?*
+
+  A graph with the vertices $1,\ldots,5$ is given by the set of its edges, so there are $2^{10}=1024$ of them. How many are isomorphic to $C_5$? The $5!=120$ orders of the vertices give a closed walk each, and $10$ of them give the same cycle, since one can begin at any of $5$ places and go in $2$ directions. So there are $12$ such graphs, and they form $6$ pairs of a graph and its complement.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.walks.maps
+  capability: read
+  reason: The example shows an isomorphism from a graph to its complement.
+- atom: comb.walks.names
+  capability: read
+  reason: It defines the cycle with five vertices.
+parts:
+- id: the-complement
+  title: The complement
+- id: how-many-pentagons-are-there
+  title: How many pentagons are there?

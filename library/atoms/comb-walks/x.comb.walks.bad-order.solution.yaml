@@ -1,0 +1,37 @@
+id: x.comb.walks.bad-order.solution
+kind: solution
+cluster: comb-walks
+status: draft
+title: Follow a best colouring
+gist: If the vertices are sorted by a best colouring, nobody gets a larger colour than there.
+body: |-
+  *The answer*
+
+  (a) It needs two colours, and in the given order $k$ colours are used. (b) Take a colouring with $\chi(G)$ colours, and go through the vertices of the first colour, then through those of the second, and so on.
+
+  *The argument*
+
+  *Step 1.* In the given order $a_i$ and $b_i$ both get the colour $i$. We use induction on $i$. When it is the turn of $a_i$, its neighbours that have a colour are $b_1,\ldots,b_{i-1}$, with the colours $1,\ldots,i-1$. So $a_i$ gets the colour $i$. The neighbours of $b_i$ that have a colour are $a_1,\ldots,a_{i-1}$, and $a_i$ is not a neighbour. So $b_i$ also gets the colour $i$. But two colours are enough, one for all $a_i$ and one for all $b_i$. One colour is not enough, since $a_1$ and $b_2$ are neighbours.
+
+  *Step 2.* In the order of the answer every vertex gets at most the number of its colour in the chosen colouring. Consider a vertex $x$ of the colour $j$ there, and suppose that this is true for all vertices before $x$. The neighbours of $x$ that come earlier do not have the colour $j$ in the chosen colouring, so they have one of the colours $1,\ldots,j-1$ there. By assumption their new colours are at most $j-1$. So the colour $j$ is free, and $x$ gets at most $j$. So at most $\chi(G)$ colours are used, and fewer are not possible. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.walks.bad-order
+requires:
+- atom: comb.graphs.colouring
+  capability: apply
+  reason: A colouring with the least number of colours exists.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the given order $a_i$ and $b_i$ both get the colour $i$.
+  title: The wasteful order
+- id: s2
+  output: In the order of the answer every vertex gets at most the number of its colour in the chosen colouring.
+  title: A good order

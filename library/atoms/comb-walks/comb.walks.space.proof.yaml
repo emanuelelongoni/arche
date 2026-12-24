@@ -1,0 +1,47 @@
+id: comb.walks.space.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: No interval can be divided
+gist: A division of the space into open parts cannot cut an edge, so it is a division of the vertices.
+body: |-
+  *The idea*
+
+  Open divisions of the space and divisions of the vertices that no edge crosses are the same thing.
+
+  *The argument*
+
+  *Step 1.* Let $\Gamma$ be the union of two disjoint open sets $U$ and $W$. Then each interval lies in $U$ or in $W$. The function on $[0,1]$ that is $0$ on the part in $U$ and $1$ on the part in $W$ is continuous, since both parts are open. By the intermediate value theorem it is constant.
+
+  *Step 2.* If $G$ is connected, then $\Gamma$ is connected. Let $U$ and $W$ be as in the first step. The two ends of each edge lie in the same part. By part (b) of [[comb.walks.connected]] all vertices lie in one part, say in $U$. Every point of $\Gamma$ is a vertex or lies in an interval, and each interval contains a vertex. So everything lies in $U$, and $W$ is empty.
+
+  *Step 3.* If $G$ is not connected, then $\Gamma$ is not connected. Divide the vertices into two nonempty sets $A$ and $B$ such that no edge has one end in each. Let $U$ consist of $A$ and the intervals with ends in $A$, and $W$ of $B$ and the other intervals. These sets are disjoint, nonempty, and together they are $\Gamma$. In each interval each of them is everything or nothing, so both are open. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.walks.space
+requires:
+- atom: top.coverings.graph
+  capability: apply
+  reason: A set is open if its part in each interval is open.
+- atom: comb.walks.connected
+  capability: apply
+  reason: A division of the vertices without crossing edges exists only if the graph is not connected.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\Gamma$ be the union of two disjoint open sets $U$ and $W$.
+  title: An open division does not cut an edge
+- id: s2
+  output: If $G$ is connected, then $\Gamma$ is connected.
+  title: A connected graph has a connected space
+  after:
+  - s1
+- id: s3
+  output: If $G$ is not connected, then $\Gamma$ is not connected.
+  title: A division of the vertices divides the space

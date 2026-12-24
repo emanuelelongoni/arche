@@ -1,0 +1,48 @@
+id: x.comb.walks.complement.solution
+kind: solution
+cluster: comb-walks
+status: draft
+title: Go through another component
+gist: Two cities in different parts of the train network are joined by a bus, and two in the same part have a common
+  partner outside.
+body: |-
+  *The answer*
+
+  (b) At most once. (c) It is possible for one city and for every number of cities from four on, and not for two or three.
+
+  *The argument*
+
+  The trains form a graph $G$ with the cities as vertices, and the buses form its complement.
+
+  *Step 1.* If $G$ is not connected, then any two different cities $x,y$ are joined by one bus or by two. This proves (a) and (b). If $x$ and $y$ lie in different components of $G$, they are not neighbours in $G$, so a bus connects them. If they lie in the same component, take a city $z$ in another one. Buses connect $x$ with $z$ and $z$ with $y$.
+
+  *Step 2.* For two and for three cities not both networks can connect all cities, and for one city both do. By [[comb.graphs.tree]] a connected graph with $n$ vertices has at least $n-1$ edges. So both networks together would need $2(n-1)$ edges. For $n=2$ this is $2$, but there is only one pair. For $n=3$ it is $4$, but there are only three pairs. For one city there is nothing to connect.
+
+  *Step 3.* For $n\ge4$ cities both can be connected. Let the trains form the path $1,2,\ldots,n$. By bus one can go from $1$ to each of $3,4,\ldots,n$. From $2$ one can go to $4$. So all cities are connected by bus as well. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.walks.complement
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The components of the train network divide the cities.
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A connected graph has at least one edge fewer than vertices.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ is not connected, then any two different cities $x,y$ are joined by one bus or by two.
+  title: At most one change
+- id: s2
+  output: For two and for three cities not both networks can connect all cities, and for one city both do.
+  title: Few cities
+- id: s3
+  output: For $n\ge4$ cities both can be connected.
+  title: From four cities on

@@ -1,0 +1,22 @@
+id: comb.walks.minimal
+kind: statement
+cluster: comb-walks
+status: draft
+title: A tree is the least that connects and the most without a cycle
+gist: From a tree no edge can be taken away, and to a tree no edge can be added.
+body: |-
+  Let $G$ be a graph with at least one vertex. The following statements are equivalent.
+
+  (a) $G$ is a tree.
+
+  (b) $G$ is connected, and if any edge is removed, it is no longer connected.
+
+  (c) $G$ has no cycle, and if any two different vertices that are not neighbours are joined by a new edge, a cycle arises.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: It defines connected graphs, cycles and trees.

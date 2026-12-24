@@ -1,0 +1,44 @@
+id: x.comb.walks.alkanes.solution
+kind: solution
+cluster: comb-walks
+status: draft
+title: Count the bonds twice
+gist: The degrees give the number of bonds, and a spanning tree says how many are superfluous.
+body: |-
+  *The answer*
+
+  (a) $h=2k+2$. (b) Yes, and one bond must be removed. (c) The number is $k+1-\frac h2$.
+
+  *The argument*
+
+  Let $n=k+h$ be the number of atoms and $m$ the number of bonds.
+
+  *Step 1.* The least number of bonds that must be removed so that no ring is left is $m-(n-1)$. By [[comb.graphs.tree]] a graph with $n$ vertices and no cycle has $n$ minus the number of its components many edges, so at most $n-1$. So at least $m-(n-1)$ bonds must be removed. This is enough, since a connected graph has a spanning tree, and this has $n-1$ edges.
+
+  *Step 2.* We have $m-(n-1)=k+1-\frac h2$. By [[comb.count.handshake]] $2m=4k+h$. So $m-n+1=2k+\frac h2-k-h+1$. This is (c). There is no ring exactly if this number is $0$, that is, $h=2k+2$. For $k=6$ and $h=12$ the number is $1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.walks.alkanes
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: A graph without cycles has as many components as vertices minus edges.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The sum of the degrees is twice the number of edges.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least number of bonds that must be removed so that no ring is left is $m-(n-1)$.
+  title: How many bonds are superfluous
+- id: s2
+  output: We have $m-(n-1)=k+1-\frac h2$.
+  title: The number in terms of atoms
+  after:
+  - s1

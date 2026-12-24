@@ -1,0 +1,22 @@
+id: comb.walks.connected
+kind: statement
+cluster: comb-walks
+status: draft
+title: Three ways to say that a graph is connected
+gist: One can go everywhere, no cut separates the vertices, and nothing that is constant along edges can vary.
+body: |-
+  Let $G$ be a graph with the vertex set $V\ne\varnothing$. The following statements are equivalent.
+
+  (a) $G$ is connected, that is, a walk leads from each vertex to each other one.
+
+  (b) If $V$ is divided into two nonempty disjoint sets, then some edge has one end in each of them.
+
+  (c) If a map $f$ from $V$ to any set has the same value at neighbours, then $f$ is constant.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: It defines walks, components and connected graphs.

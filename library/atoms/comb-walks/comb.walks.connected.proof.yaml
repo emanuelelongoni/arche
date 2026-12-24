@@ -1,0 +1,46 @@
+id: comb.walks.connected.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: Around the circle
+gist: Each statement gives the next one, and the last gives the first.
+body: |-
+  *The idea*
+
+  A function that does not change along edges does not change along walks. And a division of the vertices is the same as a function with two values.
+
+  *The argument*
+
+  *Step 1.* Statement (a) implies (c). Let $f$ have the same value at neighbours. Along a walk from $x$ to $y$ the value never changes, so $f(x)=f(y)$.
+
+  *Step 2.* Statement (c) implies (b). Let $V$ be divided into $A$ and $B$, and suppose that no edge has one end in each. The function that is $0$ on $A$ and $1$ on $B$ has the same value at neighbours. By (c) it is constant, so $A$ or $B$ is empty.
+
+  *Step 3.* Statement (b) implies (a). Let $x$ be a vertex and $A$ the set of all vertices that a walk from $x$ reaches. If $y\in A$ and $z$ is a neighbour of $y$, then $z\in A$. So no edge leads from $A$ to the other vertices. Since $x\in A$, the set $A$ is not empty. By (b) there are no other vertices, so $A=V$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.walks.connected
+requires:
+- atom: comb.graphs.graph
+  capability: apply
+  reason: The component of a vertex contains all vertices that walks reach from it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) implies (c).
+  title: Walks force a function to be constant
+- id: s2
+  output: Statement (c) implies (b).
+  title: A cut without edges gives a function
+- id: s3
+  output: Statement (b) implies (a).
+  title: A component has no edge to the outside
+hypotheses:
+- hypothesis: There is at least one vertex.
+  used_in:
+  - s3

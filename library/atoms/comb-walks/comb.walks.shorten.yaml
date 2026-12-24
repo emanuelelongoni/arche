@@ -1,0 +1,21 @@
+id: comb.walks.shorten
+kind: statement
+cluster: comb-walks
+status: draft
+title: Shortest walks are paths
+gist: Whoever comes back to the same place can leave out the detour, so the least length of a walk is a distance.
+body: |-
+  Let $G$ be a graph.
+
+  (a) If a walk of length $k$ leads from $x$ to $y$, then a path of length at most $k$ leads from $x$ to $y$, and all its vertices and edges occur in the walk.
+
+  (b) Let $G$ be connected, and let the *distance* $d(x,y)$ be the least length of a walk from $x$ to $y$. Then for all vertices $x,y,z$
+  $$d(x,y)=0\iff x=y,\qquad d(x,y)=d(y,x),\qquad d(x,z)\le d(x,y)+d(y,z).$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: It defines walks, their length and paths.

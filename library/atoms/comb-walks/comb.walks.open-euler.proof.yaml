@@ -1,0 +1,55 @@
+id: comb.walks.open-euler.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: Add new points and cut there
+gist: New vertices repair the odd degrees, and the closed walk falls apart when they are removed.
+body: |-
+  *The idea*
+
+  A walk that passes through a vertex uses two edges there. Only at an end it uses one. So ends of walks and odd degrees belong together.
+
+  *The argument*
+
+  *Step 1.* Part (b) holds. Let $m$ walks together use every edge exactly once. At a vertex $x$ each passage uses two edges, and each end of a walk at $x$ uses one. A walk of length $0$ has two ends at its vertex and uses no edge. So $d(x)$ is odd if and only if the number of ends at $x$ is odd. So each of the $2k$ vertices of odd degree is an end. There are $2m$ ends, so $m\ge k$. If $m=k$, each of these vertices is an end exactly once, and there are no other ends.
+
+  *Step 2.* Part (a) holds. Group the vertices of odd degree into pairs $x_i,y_i$ for $1\le i\le k$. For each $i$ add a new vertex $z_i$ with the edges $x_iz_i$ and $z_iy_i$. The new graph is connected, and all its degrees are even. By [[comb.graphs.eulerian]] it has a closed walk that uses every edge exactly once. It passes through each $z_i$ exactly once, because $d(z_i)=2$. Remove the $z_i$ and their edges. The closed walk falls into $k$ walks in $G$, which together use every edge of $G$ exactly once.
+
+  *Step 3.* The last statement holds. Exactly two vertices of odd degree means $k=1$, and by the first two steps there is one walk, whose ends are the two different vertices. Conversely, if one walk with different ends uses every edge once, then by the count in the first step exactly its two ends have odd degree. The number of vertices of odd degree is even by [[comb.count.handshake]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.walks.open-euler
+requires:
+- atom: comb.graphs.eulerian
+  capability: apply
+  reason: It gives a closed walk in the repaired graph.
+- atom: comb.count.handshake
+  capability: apply
+  reason: The number of vertices of odd degree is even.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (b) holds.
+  title: Ends and odd degrees
+- id: s2
+  output: Part (a) holds.
+  title: Repair the degrees and cut
+- id: s3
+  output: The last statement holds.
+  title: One walk
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The graph is connected.
+  used_in:
+  - s2
+- hypothesis: There are vertices of odd degree.
+  used_in:
+  - s2

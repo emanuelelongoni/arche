@@ -1,0 +1,48 @@
+id: comb.walks.self-complementary.proof
+kind: proof
+cluster: comb-walks
+status: draft
+title: Blow up a path of four vertices
+gist: The path with four vertices is isomorphic to its complement, and its vertices may be replaced by cliques and
+  independent sets.
+body: |-
+  *The idea*
+
+  Together a graph and its complement have all pairs as edges. If they are isomorphic, each has half of them. For the construction look at the path $a,b,c,d$. The missing edges are $bd$, $da$, $ac$, and they form the path $b,d,a,c$.
+
+  *The argument*
+
+  *Step 1.* If such a graph exists, then $n$ or $n-1$ is divisible by $4$. The graph and its complement have equally many edges, together $\frac{n(n-1)}2$. So $n(n-1)$ is divisible by $4$. One of the numbers $n$ and $n-1$ is odd, so the other one is divisible by $4$.
+
+  *Step 2.* For $n=4k$ with $k\ge1$ there is such a graph. Take four disjoint sets $A,B,C,D$ with $k$ vertices each. Let $A$ and $D$ be independent sets and $B$ and $C$ cliques. Join every vertex of $A$ with every vertex of $B$, every one of $B$ with every one of $C$, and every one of $C$ with every one of $D$. There are no other edges. Let $f$ map $A$ to $B$, $B$ to $D$, $C$ to $A$ and $D$ to $C$, each by a bijection. In the complement $B$ and $C$ are independent, $A$ and $D$ are cliques, and exactly the pairs $B,D$ and $D,A$ and $A,C$ are joined. These are the images under $f$ of the independent sets $A$ and $D$, of the cliques $B$ and $C$, and of the joined pairs $A,B$ and $B,C$ and $C,D$. So $f$ is an isomorphism to the complement.
+
+  *Step 3.* For $n=4k+1$ with $k\ge0$ there is such a graph. For $k=0$ take one vertex. For $k\ge1$ add a vertex $z$ to the graph of the second step, and join it with all vertices of $B$ and $C$. In the complement $z$ is joined with all vertices of $A$ and $D$. Since $f$ maps $B\cup C$ to $D\cup A$, the map $f$ together with $z\mapsto z$ is an isomorphism to the complement. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.walks.self-complementary
+requires:
+- atom: comb.walks.maps
+  capability: apply
+  reason: An isomorphism must respect neighbours in both directions.
+- atom: comb.walks.names
+  capability: read
+  reason: It defines cliques and independent sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If such a graph exists, then $n$ or $n-1$ is divisible by $4$.
+  title: The number of edges
+- id: s2
+  output: For $n=4k$ with $k\ge1$ there is such a graph.
+  title: Four groups of vertices
+- id: s3
+  output: For $n=4k+1$ with $k\ge0$ there is such a graph.
+  title: One more vertex
+  after:
+  - s2

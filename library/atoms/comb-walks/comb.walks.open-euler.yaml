@@ -1,0 +1,26 @@
+id: comb.walks.open-euler
+kind: statement
+cluster: comb-walks
+status: draft
+title: How many strokes does a drawing need?
+gist: Each stroke has two ends, and every point with an odd number of lines must be an end.
+body: |-
+  Let $G$ be a connected graph in which exactly $2k$ vertices have odd degree, where $k\ge1$. We consider walks that together use every edge of $G$ exactly once.
+
+  (a) There are $k$ such walks.
+
+  (b) Fewer than $k$ walks are not enough. If there are $k$ walks, their $2k$ ends are the $2k$ vertices of odd degree, each once.
+
+  In particular, one walk that uses every edge exactly once and does not return to its beginning exists if and only if exactly two vertices have odd degree. That the number of vertices of odd degree is even holds in every graph.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.eulerian
+  capability: read
+  reason: It treats the case in which one closed walk suffices.
+relations:
+- relation: generalises
+  target: comb.graphs.eulerian
+  reason: It treats connected graphs that also have vertices of odd degree.

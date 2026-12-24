@@ -1,0 +1,37 @@
+id: comb.walks.eg-knights
+kind: example
+cluster: comb-walks
+status: draft
+title: Four knights on a small board
+gist: Drawn as a graph, the board becomes a ring on which nobody can overtake.
+body: |-
+  *The question*
+
+  On a board with $3\times3$ cells two white knights stand in the upper corners and two black ones in the lower corners. A knight moves two cells in one direction and one cell sideways, and only to an empty cell. Can the knights reach a position with the white ones below and the black ones above? Can they reach one in which equal colours stand in opposite corners?
+
+  *The graph*
+
+  Number the cells row by row, $1,2,3$, then $4,5,6$, then $7,8,9$. Join two cells if a knight can move from one to the other. The cell $5$ has no neighbour. The other eight form one cycle
+  $$1,\ 6,\ 7,\ 2,\ 9,\ 4,\ 3,\ 8,\ 1.$$
+  The knights move along this ring to neighbouring empty places. None can pass another one. So the order of the four knights around the ring never changes.
+
+  *The answers*
+
+  At the beginning the corners $1,7,9,3$ are met in this order around the ring, with the colours white, black, black, white. If each knight moves four places forward, white stands on $9$ and $7$ and black on $3$ and $1$. This is the first position. It can be reached in $16$ moves: let all knights in turn move by one place, and do this four times. It cannot be done in fewer moves. The order around the ring tells which knight ends where, and each one ends at the opposite place of the ring, which is four moves away.
+
+  In the second position the colours around the ring alternate, white, black, white, black. The order never changes, so this position cannot be reached.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: The cells are vertices, and the moves of a knight are edges.
+parts:
+- id: the-question
+  title: The question
+- id: the-graph
+  title: The graph
+- id: the-answers
+  title: The answers

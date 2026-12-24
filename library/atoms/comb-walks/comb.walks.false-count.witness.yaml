@@ -1,0 +1,30 @@
+id: comb.walks.false-count.witness
+kind: witness
+cluster: comb-walks
+status: draft
+title: A triangle and a lonely point
+gist: An edge can be wasted on a cycle, and then a vertex is left over.
+body: |-
+  Take four vertices $1,2,3,4$ and the edges $12$, $23$, $31$. There are $4-1=3$ edges. The graph has a cycle and is not connected, so it is not a tree.
+
+  *Where the hope breaks*
+
+  One edge can join at most two components. With $n-1$ edges one can connect $n$ vertices only if no edge is wasted. The third edge of the triangle joins two vertices that are connected already.
+
+  *What is true*
+
+  By [[comb.graphs.tree]] any two of the three properties "connected", "without a cycle" and "$n-1$ edges" together imply the third. For $n\le3$ the claim is true, because a cycle needs three edges, and a graph with at most three vertices has at most two edges if it has $n-1$ of them.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.walks.false-count
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: It says which additional condition makes the number sufficient.
+parts:
+- id: where-the-hope-breaks
+  title: Where the hope breaks
+- id: what-is-true
+  title: What is true

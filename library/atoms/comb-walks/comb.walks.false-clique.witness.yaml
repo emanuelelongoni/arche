@@ -1,0 +1,34 @@
+id: comb.walks.false-clique.witness
+kind: witness
+cluster: comb-walks
+status: draft
+title: The pentagon needs three colours
+gist: An odd cycle cannot be coloured with two colours, although it has no triangle.
+body: |-
+  In the cycle $C_5$ the largest cliques are the edges, with $2$ vertices, since there is no triangle. Two colours are not enough, because along the cycle they would have to alternate, and after five steps the first vertex would have the other colour [[comb.graphs.bipartite]]. Three colours are enough: $1,2,1,2,3$. So the chromatic number is $3$.
+
+  *Where the hope breaks*
+
+  A clique is a reason that can be seen in one place. The pentagon has a reason that is seen only when one goes around the whole cycle. Every part of it with fewer vertices can be coloured with two colours.
+
+  *How far it can go*
+
+  The difference can be as large as one likes: there are graphs without a triangle that need any given number of colours [[comb.graphs.mycielski]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.walks.false-clique
+requires:
+- atom: comb.graphs.bipartite
+  capability: apply
+  reason: Two colours suffice only if there is no cycle of odd length.
+relations:
+- relation: illuminates
+  target: comb.graphs.mycielski
+  reason: It gives graphs without triangles that need any number of colours.
+parts:
+- id: where-the-hope-breaks
+  title: Where the hope breaks
+- id: how-far-it-can-go
+  title: How far it can go

@@ -3,8 +3,8 @@ kind: proof
 cluster: ana-fredholm
 status: draft
 title: Look for almost eigenvectors in small subspaces
-gist: If the operator is bounded below outside of a space of finite dimension, it is Fredholm, and otherwise one
-  finds an orthonormal sequence.
+gist: If a self-adjoint operator is bounded below on the complement of a space of finite dimension, it is Fredholm,
+  and otherwise one finds an orthonormal sequence.
 body: |-
   *The argument*
 
@@ -86,5 +86,8 @@ lean:
   scope: The inclusion of the essential spectrum in the spectrum and parts (a), (b) and (c), for every self-adjoint
     operator on a complex Hilbert space, by the five steps of the text. In step 3 the orthonormal sequence is chosen
     one vector after the other, with the bound 1/(n+1) for the numbers n = 0, 1, …. Part (b) is proved without using
-    K = K*. The remarks on multiplication by t on L²([0,1]) are the theorem `remarks` of the same file, with an
-    explicit self-adjoint K of finite rank for which A+K has the eigenvalue 0.
+    K = K*. The remarks on multiplication by t on L²([0,1]) are the theorem `remarks` of the same file. The
+    spectrum [0,1] of this operator and the absence of eigenvectors are taken from the certificate of
+    ana.hilbert.false-eigenvalue.witness (HilbertSpaces.FalseEigenvalue.counterexample). New here are the essential
+    spectrum and a self-adjoint K of finite rank for which A+K has the eigenvalue 0, found by compressing A to the
+    complement of one vector.

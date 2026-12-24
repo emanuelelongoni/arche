@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-190 atoms that the proposed readings need and the library does not hold: 137 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+177 atoms that the proposed readings need and the library does not hold: 129 statement, 18 definition, 11 example, 9 proof, 4 construction, 3 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -25,7 +25,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 
-6 atoms.
+5 atoms.
 
 ### Groups in iteration 3
 
@@ -36,12 +36,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
 | statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 
-### Fields in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| proof | The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on which the group acts (Grothendieck's form) | What is common to all such reversals? | The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof. |
-
 ### Topology in iteration 3
 
 | Kind | What | For | Why |
@@ -50,7 +44,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-20 atoms.
+14 atoms.
 
 ### Groups in iteration 4
 
@@ -68,17 +62,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | refuted-claim | Every infinite-dimensional space is isomorphic to its double dual by evaluation | What does a subspace become among the measurements? | The witness (cardinality of the dual) closes the reading. |
 | statement | Schur's bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4 \rfloor + 1$ | How large can a commuting family be? | The tangent asks for this number. |
 | statement | The Jordan–Chevalley parts of an operator and of its exponential correspond | How is a linear law of change solved? | Joins the exponential to normal forms. |
-
-### Fields in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields and restricted Lie subalgebras of derivations | What replaces symmetry when there are no automorphisms? | The tangent's question. The library has derivations of fields and no correspondence. |
-| refuted-claim | There is a formula for the roots of a quintic using radicals and also continuous single-valued functions | What do the roots do when the coefficients go round a loop? | Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New and independent of fields. |
-| proof | Abel–Ruffini by the monodromy of the coefficients (Arnold) | What do the roots do when the coefficients go round a loop? | See the line before; joins fields to coverings. |
-| proof | The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised) | Which fields are made of roots of unity? | nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions are proved; the last steps are missing. |
-| statement | Hilbert's irreducibility theorem over $\mathbb{Q}$ | Which groups come easily? | The atlas's question "how can a parameter be given a value without losing the group?" has no atom. |
-| statement | Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over $\mathbb{C}(t)$ | Which groups come easily? | Uses the coverings of the topology tree. |
 
 ### Homological algebra, Lie algebras and their relatives in iteration 4
 
@@ -99,7 +82,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-161 atoms.
+155 atoms.
 
 ### Groups
 
@@ -170,17 +153,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left ideals meet | When can fractions be formed without commutativity? | Nothing in the library touches this inquiry. |
 | example | The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it | When can fractions be formed without commutativity? | The two cases that make the condition visible. |
 | statement | Goldie's theorem (statement, and the proof for prime rings) | When can fractions be formed without commutativity? | What the condition becomes with zero divisors. |
-
-### Fields
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Liouville's theorem on elementary antiderivatives | Which integrals have no formula? | The question of an atlas inquiry; no atom. |
-| example | $e^{-x^2}$ has no elementary antiderivative | Which integrals have no formula? | The first use. |
-| statement | The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable closure | How do they form a group? | The library has crossed products and cocycles in different trees; this statement joins them. |
-| statement | The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$ | How do they form a group? | Uses unramified extensions, now in the library. |
-| statement | Galois descent for vector spaces: semilinear actions and forms correspond | What does a form of an object look like? | The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side of it. |
-| statement | Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms | What does a form of an object look like? | The general statement behind quaternions, conics and quadratic forms. |
 
 ### Homological algebra, Lie algebras and their relatives
 

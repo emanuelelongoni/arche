@@ -21,7 +21,7 @@ explanation: |-
 
   The second and the fourth fail in $S_3$ with $H = \lbrace e, (1\,2) \rbrace$, permutations composed from right to left. Take $a = e$, $a' = (1\,2)$ and $b = b' = (1\,3)$. Then $aH = H = a'H$, and $abH = (1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$, while $a'b = (1\,2)(1\,3) = (1\,3\,2)$, which is not in that coset. So $a'bH \ne abH$, and since $b' = b$ this is also a failure of the fourth statement.
 
-  This is the instance that the theorem names: the coset $H$ under its two names $e$ and $h$, multiplied by one element $b$. The third statement says where $a'b$ can be found, in $aHb$, and the question whether $aHb$ lies inside $abH$ for all $a$ and $b$ is the question whether $b^{-1}Hb \subseteq H$ for all $b$. When $H$ is normal all four statements hold, by the theorem.
+  So the rule already fails for the coset $H$ under its two names $e$ and $h$, multiplied by one element $b$. The third statement says where $a'b$ can be found, in $aHb$, and the question whether $aHb$ lies inside $abH$ for all $a$ and $b$ is the question whether $b^{-1}Hb \subseteq H$ for all $b$. When $H$ is normal all four statements hold.
 lean:
   path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check02.lean
   declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check02.certificate

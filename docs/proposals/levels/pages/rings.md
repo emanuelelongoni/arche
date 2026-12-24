@@ -272,7 +272,7 @@ An ideal as a place and a ring as the functions there.
 2. **What does a resolution say about the ring?** 5 atoms.
    - *Needs, traced:* [What is a regular sequence?](#depth) · [How can algebra tell that a point is smooth?](#dimension-ring) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [When do generators at one point generate?](#local) · [When does the chain of relations among relations stop?](#syzygies)
 3. **When does a ring have a duality with itself?** 1 atoms.
-   - *Needs, traced:* [What does an exact sequence say?](algebra.md#exact) · [Which modules lose nothing?](algebra.md#exact) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
+   - *Needs, traced:* [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [Which modules lose nothing?](algebra.md#exact) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
    - *Missing, statement:* Matlis duality over a complete local ring. The duality of dimension zero in general form; the reading has one theorem and needs the reason.
 
 ## Ideals as numbers
@@ -304,7 +304,7 @@ Where elements fail to factor, ideals succeed.
 ### When is a projective module free, and what does $K_0$ see of the difference?
 
 1. **Which projective modules are not free?** 3 atoms.
-   - *Needs, traced:* [Which rings have this property?](#dedekind) · [What does an exact sequence say?](algebra.md#exact)
+   - *Needs, traced:* [Which rings have this property?](#dedekind) · [What do maps and tensor products keep of an exact sequence?](algebra.md#exact) · [When does the middle fall apart into the two ends?](algebra.md#sequences)
 2. **When is a vector bundle a module?** 2 atoms.
    - *Needs, traced:* [What does a clutching map glue?](topology.md#bundles) · [Where do all bundles come from?](topology.md#bundles) · [What does an invertible derivative give?](analysis.md#implicit) · [Which projective modules are not free?](#k0)
 3. **What measures the failure to be free?** 0 atoms.

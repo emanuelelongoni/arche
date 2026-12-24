@@ -1,0 +1,51 @@
+id: x.mod.sequences.split.solution
+kind: solution
+cluster: mod-sequences
+status: draft
+title: Count maps from the quotient to the submodule
+gist: One section is found or excluded by looking at orders, and all others come by adding maps from the quotient
+  to the submodule.
+body: |-
+  *Answer*
+
+  (a) does not split. (b) splits with one section, $c\mapsto4c$. (c) splits, with the sections $c\mapsto(c+2kc,\,c+3kc)$ for $k\in\mathbb Z$. (d) splits with two sections, $c\mapsto(0,c)$ and $c\mapsto(c,c)$.
+
+  *The argument*
+
+  *Step 1.* In (a) there is no section. A linear map $s:\mathbb Z/2\to\mathbb Z$ satisfies $2s(1)=s(0)=0$, so $s=0$, and this is not a section.
+
+  *Step 2.* In (b) the only section is $s(c)=4c$. It is well defined, as $3\cdot4=0$ in $\mathbb Z/12$, and $4c\equiv c\pmod3$. The other sections differ from it by linear maps $\mathbb Z/3\to\mathbb Z/4$. The image $h$ of $1$ satisfies $3h=0$, and so $h=9h=0$, since $9\equiv1\pmod4$. So there is only the zero map.
+
+  *Step 3.* In (c) the sections are $c\mapsto(c+2kc,c+3kc)$ with $k\in\mathbb Z$. As $g(1,1)=1$, one section is $c\mapsto(c,c)$. The linear maps $\mathbb Z\to\mathbb Z$ are $c\mapsto kc$, and adding $f(kc)=(2kc,3kc)$ gives the list.
+
+  *Step 4.* In (d) the sections are $c\mapsto(0,c)$ and $c\mapsto(c,c)$. The first is one, and there are two linear maps $\mathbb Z/2\to\mathbb Z/2$, zero and the identity. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.mod.sequences.split
+requires:
+- atom: mod.sequences.sections
+  capability: apply
+  reason: All sections arise from one by adding maps from the quotient to the submodule.
+- atom: mod.sequences.coprime
+  capability: apply
+  reason: For 4 and 3 the sequence splits.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) there is no section.
+  title: No section
+- id: s2
+  output: In (b) the only section is $s(c)=4c$.
+  title: One section
+- id: s3
+  output: In (c) the sections are $c\mapsto(c+2kc,c+3kc)$ with $k\in\mathbb Z$.
+  title: A section for each integer
+- id: s4
+  output: In (d) the sections are $c\mapsto(0,c)$ and $c\mapsto(c,c)$.
+  title: Two sections

@@ -1,0 +1,73 @@
+id: mod.sequences.short-five.proof
+kind: proof
+cluster: mod-sequences
+status: draft
+title: The first chase
+gist: An element is moved along the arrows, and at each stop exactness or one of the hypotheses says where it can
+  go next.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\alpha$ and $\gamma$ are injective, so is $\beta$. Let $\beta(b)=0$.
+
+  - Go right: $\gamma(g(b))=g'(\beta(b))=0$. As $\gamma$ is injective, $g(b)=0$.
+  - Go left: by exactness at $B$ there is $a\in A$ with $f(a)=b$.
+  - Go down: $f'(\alpha(a))=\beta(f(a))=\beta(b)=0$. As $f'$ and $\alpha$ are injective, $a=0$.
+
+  So $b=f(a)=0$.
+
+  *Step 2.* If $\alpha$ and $\gamma$ are surjective, so is $\beta$. Let $b'\in B'$.
+
+  - Go right and up: there is $c\in C$ with $\gamma(c)=g'(b')$, and there is $b\in B$ with $g(b)=c$.
+  - Compare: $\beta(b)$ need not be $b'$. But $g'(\beta(b))=\gamma(g(b))=g'(b')$, so $g'(b'-\beta(b))=0$.
+  - Correct: by exactness at $B'$ there is $a'\in A'$ with $f'(a')=b'-\beta(b)$. There is $a\in A$ with $\alpha(a)=a'$. Then $\beta(f(a))=f'(\alpha(a))=b'-\beta(b)$.
+
+  So $\beta(b+f(a))=b'$.
+
+  *Step 3.* If $\alpha$ and $\gamma$ are isomorphisms, $\beta$ is injective and surjective. This is Step 1 and Step 2 together. $\blacksquare$
+
+  *Remarks*
+
+  The map $\beta$ is given in the diagram. If only $\alpha$ and $\gamma$ are given, there may be no $\beta$ at all: the middle modules need not be isomorphic, by [[mod.sequences.false-ends]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.sequences.short-five
+requires:
+- atom: mod.sequences.ends
+  capability: apply
+  reason: Exactness of the rows says that f and f' are injective and that g and g' are surjective.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\alpha$ and $\gamma$ are injective, so is $\beta$.
+  title: Injective ends
+- id: s2
+  output: If $\alpha$ and $\gamma$ are surjective, so is $\beta$.
+  title: Surjective ends
+- id: s3
+  output: If $\alpha$ and $\gamma$ are isomorphisms, $\beta$ is injective and surjective.
+  title: Both
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the diagram commutes
+  used_in:
+  - s1
+  - s2
+- hypothesis: the rows are exact
+  used_in:
+  - s1
+  - s2
+- hypothesis: the ends are injective, in (a) and (c)
+  used_in:
+  - s1
+- hypothesis: the ends are surjective, in (b) and (c)
+  used_in:
+  - s2

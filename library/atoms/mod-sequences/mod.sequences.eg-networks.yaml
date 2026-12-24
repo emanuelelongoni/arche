@@ -1,0 +1,42 @@
+id: mod.sequences.eg-networks
+kind: example
+cluster: mod-sequences
+status: draft
+title: A triangle, a bridge and two islands
+gist: For small networks the kernel of the boundary map can be written down, and it is spanned by walks round the
+  holes.
+body: |-
+  *A triangle*
+
+  Let $V=\{1,2,3\}$ with the edges $a:1\to2$, $b:2\to3$, $c:1\to3$. Then $d(a)=2-1$, $d(b)=3-2$, $d(c)=3-1$, where $1,2,3$ are basis vectors. An element $xa+yb+zc$ goes to
+  $$-(x+z)\cdot1+(x-y)\cdot2+(y+z)\cdot3.$$
+  It is in the kernel exactly if $y=x$ and $z=-x$. So $H_1$ is spanned by $a+b-c$: go along $a$ and $b$, and back along $c$. There is one component, and $3-3+1=1$.
+
+  *A square with a diagonal*
+
+  With four vertices, four sides and one diagonal the formula gives $5-4+1=2$. The two triangles give a basis of $H_1$. The walk round the square is the sum of the walks round the two triangles, in which the diagonal is passed once in each direction and cancels.
+
+  *Two islands*
+
+  Take the triangle, and beside it two vertices $4,5$ joined by one edge. Then $c=2$, and $\dim H_1=4-5+2=1$. The edge between $4$ and $5$ is a bridge: it takes part in no loop, and it has the coefficient $0$ in every element of the kernel.
+
+  *Electric networks*
+
+  Let the coefficient of an edge be the current that flows through it. Then $d(z)=0$ says that at each vertex as much flows in as out. So $H_1$ is the space of all currents without a source, and $\dim H_1$ of them can be chosen independently.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.sequences.graph
+  capability: apply
+  reason: Compute the two homology spaces of a graph.
+parts:
+- id: a-triangle
+  title: A triangle
+- id: a-square-with-a-diagonal
+  title: A square with a diagonal
+- id: two-islands
+  title: Two islands
+- id: electric-networks
+  title: Electric networks

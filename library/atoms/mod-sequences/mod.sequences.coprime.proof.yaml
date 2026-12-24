@@ -1,0 +1,42 @@
+id: mod.sequences.coprime.proof
+kind: proof
+cluster: mod-sequences
+status: draft
+title: Look for an element of order n over 1
+gist: A section has to send 1 to a number that is 1 modulo n and is killed by n, that is, divisible by m.
+body: |-
+  *The argument*
+
+  *Step 1.* The sequence is exact. The maps are well defined: if $a$ changes by a multiple of $m$, then $na$ changes by a multiple of $mn$, and $n$ divides $mn$. If $na$ is divisible by $mn$, then $a$ is divisible by $m$, so $f$ is injective. $g$ is surjective. Its kernel consists of the multiples of $n$, and this is the image of $f$.
+
+  *Step 2.* A section $s$ exists if and only if there is an integer $b$ with $b\equiv1\pmod n$ that is divisible by $m$. If $s:\mathbb Z/n\to\mathbb Z/mn$ is linear with $gs=\mathrm{id}$, let $b$ represent $s(1)$. Then $b\equiv1\pmod n$, and $nb$ is divisible by $mn$ because $n\cdot1=0$ in $\mathbb Z/n$. So $m$ divides $b$. Conversely, for such a $b$ the map $s(c)=cb$ is well defined, since $nb$ is divisible by $mn$, and $g(s(c))=c$.
+
+  *Step 3.* Such a $b$ exists if and only if $\gcd(m,n)=1$. If $b=mk$ and $b=1+nl$, then $mk-nl=1$, so a common divisor of $m$ and $n$ divides $1$. If $\gcd(m,n)=1$, there are integers $k,l$ with $mk+nl=1$, and $b=mk$ has the two properties. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.sequences.coprime
+requires:
+- atom: mod.exact.split
+  capability: apply
+  reason: Splitting is the existence of a section.
+- atom: mod.sequences.ends
+  capability: apply
+  reason: Check exactness at each place.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence is exact.
+  title: Exactness
+- id: s2
+  output: A section $s$ exists if and only if there is an integer $b$ with $b\equiv1\pmod n$ that is divisible by
+    $m$.
+  title: What a section needs
+- id: s3
+  output: Such a $b$ exists if and only if $\gcd(m,n)=1$.
+  title: When such a number exists
+  after:
+  - s2

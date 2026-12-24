@@ -1,0 +1,58 @@
+id: mod.sequences.ends.proof
+kind: proof
+cluster: mod-sequences
+status: draft
+title: Image on one side, kernel on the other
+gist: The image of the zero module is zero and the kernel of a map to the zero module is everything, and the rest
+  is read off.
+body: |-
+  *The argument*
+
+  *Step 1.* The equivalences in (a) hold. The image of $0\to A$ is $\{0\}$, so exactness at $A$ says $\ker f=\{0\}$, and this is injectivity. The kernel of $B\to0$ is $B$, so exactness at $B$ says $f(A)=B$. The third claim puts the two together. In $0\to A\to0$ exactness says $\{0\}=A$.
+
+  *Step 2.* The sequence in (b) is exact. The inclusion of $\ker f$ is injective and has the image $\ker f$. The kernel of the projection $B\to B/f(A)$ is $f(A)$, and the projection is surjective. By Step 1 this is exactness at all four places.
+
+  *Step 3.* In (c) there is exactly one $\bar h$. For $m\in M$ we have $g(h(m))=0$, so $h(m)\in\ker g=f(A)$. As $f$ is injective, there is exactly one $a\in A$ with $f(a)=h(m)$, and $\bar h(m)$ must be this $a$. The map $\bar h$ is linear: $f$ sends $\bar h(rm+m')$ and $r\bar h(m)+\bar h(m')$ to the same element $h(rm+m')$, and $f$ is injective.
+
+  *Step 4.* In (d) there is exactly one $\bar h$. Each $c\in C$ is $g(b)$ for some $b$, and $\bar h(c)$ must be $h(b)$. If $g(b)=g(b')$, then $b-b'\in\ker g=f(A)$, so $h(b-b')=0$ and $h(b)=h(b')$. So $\bar h$ is well defined. It is linear, since $g(rb+b')=rg(b)+g(b')$ and $h$ is linear. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.sequences.ends
+requires:
+- atom: mod.exact.sequence
+  capability: apply
+  reason: At each place the image of one map must be the kernel of the next.
+- atom: mod.kernel.image
+  capability: apply
+  reason: A map is constant on the classes of its kernel and so gives a map on the quotient.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The equivalences in (a) hold.
+  title: Zeros at the ends
+- id: s2
+  output: The sequence in (b) is exact.
+  title: The sequence of a map
+  after:
+  - s1
+- id: s3
+  output: In (c) there is exactly one $\bar h$.
+  title: Maps into the middle
+  after:
+  - s1
+- id: s4
+  output: In (d) there is exactly one $\bar h$.
+  title: Maps out of the middle
+  after:
+  - s1
+hypotheses:
+- hypothesis: gh = 0, in (c)
+  used_in:
+  - s3
+- hypothesis: hf = 0, in (d)
+  used_in:
+  - s4

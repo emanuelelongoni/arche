@@ -1,0 +1,46 @@
+id: top.dimension.false-continuous.witness
+kind: witness
+cluster: top-dimension
+status: draft
+title: A curve that fills a square
+gist: Peano's curve maps an interval onto a square, and a space of dimension zero can be mapped onto both.
+body: |-
+  *From dimension $1$ to dimension $2$*
+
+  By [[top.compact.peano-curve]] there is a continuous surjective map $[0,1]\to[0,1]^2$. By [[top.dimension.lebesgue]] $\dim[0,1]=1$ and $\dim[0,1]^2=2$.
+
+  *From dimension $0$ to any dimension*
+
+  The space $\{0,1\}^{\mathbb N}$ is compact and has dimension $0$ [[top.dimension.zero]]. By [[top.compact.cantor]] there is a continuous surjective map from it to $[0,1]^n$ for every $n$.
+
+  *What remains true*
+
+  If $f$ is also injective, then it is a homeomorphism, because $X$ is compact. Then the dimensions are equal.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.dimension.false-continuous
+requires:
+- atom: top.dimension.false-continuous
+  capability: read
+  reason: Know the claim that is tested.
+- atom: top.dimension.lebesgue
+  capability: apply
+  reason: Know the dimension of the interval and of the square.
+- atom: top.compact.peano-curve
+  capability: apply
+  reason: Know that a curve can fill a square.
+- atom: top.compact.cantor
+  capability: apply
+  reason: Map sequences of zeros and ones onto a compact space.
+- atom: top.dimension.zero
+  capability: apply
+  reason: Know that the space of sequences has dimension $0$.
+parts:
+- id: from-dimension-1-to-dimension-2
+  title: From dimension $1$ to dimension $2$
+- id: from-dimension-0-to-any-dimension
+  title: From dimension $0$ to any dimension
+- id: what-remains-true
+  title: What remains true

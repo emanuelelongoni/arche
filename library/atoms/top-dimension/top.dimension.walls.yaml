@@ -1,0 +1,25 @@
+id: top.dimension.walls
+kind: statement
+cluster: top-dimension
+status: draft
+title: Dimension and walls
+gist: In a space of dimension n one can put walls between n+1 pairs of closed sets so that no point is on all walls.
+body: |-
+  Let $X$ be a separable metric space and $n\ge0$. The following are equivalent.
+
+  (a) $\dim X\le n$.
+
+  (b) For all closed sets $A_0,B_0,\ldots,A_n,B_n$ in $X$ with $A_i\cap B_i=\varnothing$ there are open sets $V_i\supseteq A_i$ and $W_i\supseteq B_i$ with $V_i\cap W_i=\varnothing$ such that the walls $L_i=X\setminus(V_i\cup W_i)$ satisfy $L_0\cap\cdots\cap L_n=\varnothing$.
+
+  For $X=[0,1]^{n+1}$ and the pairs of opposite faces condition (b) fails: the walls between opposite faces always have a common point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know shrinkings of order at most $n+1$.
+- atom: top.dimension.separation
+  capability: read
+  reason: Know walls between two closed sets.

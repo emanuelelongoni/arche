@@ -1,0 +1,66 @@
+id: top.dimension.subspace.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Open sets are countable unions of closed sets
+gist: The first part follows from the sum theorem for an open set, and for the second part coverings of both parts
+  are put next to each other.
+body: |-
+  *The idea*
+
+  An open covering of a subset comes from an open covering of a larger open subset. For a union $Y\cup Z$ we extend good coverings of $Y$ and of $Z$ to open sets in $X$ and take all of them.
+
+  *The argument*
+
+  *Step 1.* If $U$ is an open subset of $X$, then $\dim U\le\dim X$. The set $U$ is the union of the sets $A_j=\{x\in X:\text{the open ball of radius }\frac1j\text{ around }x\text{ lies in }U\}$ for $j=1,2,\ldots$. Each $A_j$ is closed in $X$: if a point $z\notin U$ has a distance less than $\frac1j$ from $x$, this holds for all points near $x$. So $\dim A_j\le\dim X$ by [[top.dimension.closed]], and the claim follows from [[top.dimension.sum]].
+
+  *Step 2.* If $Y\subseteq X$ and $\dim X\le n$, then $\dim Y\le n$. Let $U_1,\ldots,U_k$ be an open covering of $Y$, and let $U_i'$ be open in $X$ with $U_i'\cap Y=U_i$. By the first step the union $U'$ of the $U_i'$ has $\dim U'\le n$. So $U_1',\ldots,U_k'$ has a shrinking $V_i'$ of order at most $n+1$ on $U'$. The sets $V_i'\cap Y$ are the shrinking we need.
+
+  *Step 3.* If $X=Y\cup Z$, $\dim Y\le m$ and $\dim Z\le n$, then $\dim X\le m+n+1$. Let $U_1,\ldots,U_k$ be an open covering of $X$. The covering $U_i\cap Y$ of $Y$ has a shrinking $V_i$ of order at most $m+1$. By [[top.dimension.shrinking]] there are open subsets $V_i'$ of $X$ of order at most $m+1$ with $V_i'\cap Y=V_i$. In the same way we get open subsets $W_i'$ of $X$ of order at most $n+1$ from $Z$. The sets $V_i'\cap U_i$ and $W_i'\cap U_i$ cover $X$, and each point is in at most $m+n+2$ of these $2k$ sets. So the sets $(V_i'\cup W_i')\cap U_i$ form a shrinking of order at most $m+n+2$.
+
+  *Step 4.* If $X=Z_0\cup\cdots\cup Z_n$ with $\dim Z_i\le0$ for all $i$, then $\dim X\le n$. For $n=0$ this is clear. Otherwise $\dim(Z_0\cup\cdots\cup Z_{n-1})\le n-1$ by induction, and the third step gives $\dim X\le(n-1)+0+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.subspace
+requires:
+- atom: top.dimension.subspace
+  capability: read
+  reason: Know the three parts of the statement.
+- atom: top.dimension.sum
+  capability: apply
+  reason: Bound the dimension of an open subset.
+- atom: top.dimension.closed
+  capability: apply
+  reason: Bound the dimension of closed subsets.
+- atom: top.dimension.shrinking
+  capability: apply
+  reason: Extend open subsets of a part to the space without new overlaps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U$ is an open subset of $X$, then $\dim U\le\dim X$.
+  title: Open subsets
+- id: s2
+  output: If $Y\subseteq X$ and $\dim X\le n$, then $\dim Y\le n$.
+  title: All subsets
+  after:
+  - s1
+- id: s3
+  output: If $X=Y\cup Z$, $\dim Y\le m$ and $\dim Z\le n$, then $\dim X\le m+n+1$.
+  title: Unions of two parts
+- id: s4
+  output: If $X=Z_0\cup\cdots\cup Z_n$ with $\dim Z_i\le0$ for all $i$, then $\dim X\le n$.
+  title: Unions of several parts
+  after:
+  - s3
+hypotheses:
+- hypothesis: X is a metric space
+  used_in:
+  - s1
+  - s3

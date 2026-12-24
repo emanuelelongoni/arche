@@ -1,0 +1,28 @@
+id: top.dimension.invariance
+kind: statement
+cluster: top-dimension
+status: draft
+title: The number of coordinates is a topological invariant
+gist: An open piece of a space with n coordinates does not fit into a space with fewer coordinates.
+body: |-
+  (a) Every subset of $\mathbb R^n$ that contains a nonempty open set has the dimension $n$.
+
+  (b) Let $U\subseteq\mathbb R^n$ be open and not empty, and let $f:U\to\mathbb R^m$ be continuous and injective. Then $n\le m$.
+
+  (c) If $\mathbb R^n$ and $\mathbb R^m$ are homeomorphic, then $n=m$.
+
+  In (b) it is not assumed that the inverse map is continuous. The word "injective" cannot be left out: there is a continuous map from $[0,1]$ onto $[0,1]^2$ [[top.compact.peano-curve]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know that the dimension is a topological invariant.
+- atom: top.dimension.lebesgue
+  capability: read
+  reason: Know the dimension of a cube.
+- atom: top.compact.peano-curve
+  capability: recognise
+  reason: See a map that is not injective.

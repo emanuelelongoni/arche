@@ -1,0 +1,57 @@
+id: top.dimension.zero.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Make countably many clopen sets disjoint
+gist: A clopen set can be removed from other clopen sets, so a countable covering by them can be made disjoint.
+body: |-
+  *The idea*
+
+  An open covering of order at most $1$ consists of disjoint sets. Each of them is clopen, because its complement is the union of the others.
+
+  *The argument*
+
+  *Step 1.* If $\dim X\le0$, then disjoint closed sets $A$ and $B$ are separated by a clopen set. The sets $X\setminus B$ and $X\setminus A$ are an open covering of $X$. It has a shrinking $C,D$ of order at most $1$. So $C$ and $D$ are disjoint, open, and have the union $X$. Hence $C$ is clopen and does not meet $B$. As $D$ does not meet $A$, $A\subseteq C$.
+
+  *Step 2.* If disjoint closed sets are separated by clopen sets, then the clopen sets are a base. Apply the condition to $A=\{x\}$ and $B=X\setminus U$.
+
+  *Step 3.* If $X$ is separable and the clopen sets are a base, then $\dim X\le0$. Let $U_1,\ldots,U_k$ be an open covering. Each point has a clopen neighbourhood that lies in some $U_i$. As $X$ has a countable base [[top.base.lists]], countably many of these sets $C_1,C_2,\ldots$ cover $X$: for each member of the countable base that lies in one of the neighbourhoods choose one such neighbourhood. The sets $D_j=C_j\setminus(C_1\cup\cdots\cup C_{j-1})$ are clopen, disjoint and cover $X$. Choose $i(j)$ with $C_j\subseteq U_{i(j)}$, and let $V_i$ be the union of the $D_j$ with $i(j)=i$. The sets $V_i$ are open, disjoint and cover $X$, and $V_i\subseteq U_i$.
+
+  *Step 4.* Countable metric spaces, the irrational numbers and $\{0,1\}^{\mathbb N}$ have dimension at most $0$, and a connected metric space with more than one point has not. All these spaces are separable, so we use the third step. In a countable space let $x\in U$. There are uncountably many small $r>0$, so for one of them no point has the distance $r$ from $x$. Then the ball of radius $r$ around $x$ is clopen. In the space of the irrational numbers the intervals with rational end points are clopen. In $\{0,1\}^{\mathbb N}$ the set of all sequences with given first $N$ terms is clopen, because its complement is a finite union of such sets. In a connected space only $\varnothing$ and the space itself are clopen. If there are points $x\ne y$, the clopen sets do not separate the closed sets $\{x\}$ and $\{y\}$, and the first step shows that the dimension is not at most $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.zero
+requires:
+- atom: top.dimension.zero
+  capability: read
+  reason: Know the three conditions and the examples.
+- atom: top.base.lists
+  capability: apply
+  reason: Choose countably many sets from a covering.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\dim X\le0$, then disjoint closed sets $A$ and $B$ are separated by a clopen set.
+  title: From coverings to separation
+- id: s2
+  output: If disjoint closed sets are separated by clopen sets, then the clopen sets are a base.
+  title: From separation to a base
+- id: s3
+  output: If $X$ is separable and the clopen sets are a base, then $\dim X\le0$.
+  title: From a base to coverings
+- id: s4
+  output: Countable metric spaces, the irrational numbers and $\{0,1\}^{\mathbb N}$ have dimension at most $0$,
+    and a connected metric space with more than one point has not.
+  title: The examples
+  after:
+  - s3
+hypotheses:
+- hypothesis: X is separable
+  used_in:
+  - s3

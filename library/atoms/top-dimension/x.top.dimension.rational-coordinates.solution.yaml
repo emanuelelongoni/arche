@@ -1,0 +1,52 @@
+id: x.top.dimension.rational-coordinates.solution
+kind: solution
+cluster: top-dimension
+status: draft
+title: Count rational coordinates
+gist: The number of rational coordinates divides the space in n+1 parts, and the theorem on unions shows that fewer
+  parts are not enough.
+body: |-
+  *Answer*
+
+  For (a) take the sets $D_k$ of all points with exactly $k$ rational coordinates, for $k=0,\ldots,n$. For (b) use that a union of $n$ sets of dimension $0$ has dimension at most $n-1$. For (c) use the same parts without the last one.
+
+  *The argument*
+
+  *Step 1.* The set $D_k$ of all points of $\mathbb R^n$ with exactly $k$ rational coordinates has the dimension $0$. It is not empty. Choose $k$ coordinates and a rational value for each of them. The points of $D_k$ with these values form a closed subset $D$ of $D_k$, and their other coordinates are irrational. Boxes with rational end points for the other coordinates give a base of clopen subsets of $D$. So $\dim D\le0$ by [[top.dimension.zero]]. The set $D_k$ is the union of countably many of these sets, so $\dim D_k\le0$ by [[top.dimension.sum]]. The sets $D_0,\ldots,D_n$ have the union $\mathbb R^n$.
+
+  *Step 2.* The space $\mathbb R^n$ is not a union of $n$ subsets of dimension $0$. Otherwise $\dim\mathbb R^n\le n-1$ by [[top.dimension.subspace]]. But $\dim\mathbb R^n=n$ by [[top.dimension.sum]].
+
+  *Step 3.* If $S=\mathbb Q^n$, then $\dim(\mathbb R^n\setminus S)=n-1$. The set $\mathbb R^n\setminus S$ is the union of the $n$ sets $D_0,\ldots,D_{n-1}$ of the first step. So its dimension is at most $n-1$ by [[top.dimension.subspace]]. If it were at most $n-2$, then $\dim\mathbb R^n\le(n-2)+0+1=n-1$ by the same theorem, because $S=D_n$ has the dimension $0$. This contradicts $\dim\mathbb R^n=n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.dimension.rational-coordinates
+requires:
+- atom: top.dimension.subspace
+  capability: apply
+  reason: Bound the dimension of a union.
+- atom: top.dimension.sum
+  capability: apply
+  reason: Combine countably many closed parts, and know the dimension of the space.
+- atom: top.dimension.zero
+  capability: apply
+  reason: Recognise dimension $0$ by clopen sets.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $D_k$ of all points of $\mathbb R^n$ with exactly $k$ rational coordinates has the dimension $0$.
+  title: The parts
+- id: s2
+  output: The space $\mathbb R^n$ is not a union of $n$ subsets of dimension $0$.
+  title: Fewer parts are not enough
+- id: s3
+  output: If $S=\mathbb Q^n$, then $\dim(\mathbb R^n\setminus S)=n-1$.
+  title: Without the rational points
+  after:
+  - s1
+  - s2

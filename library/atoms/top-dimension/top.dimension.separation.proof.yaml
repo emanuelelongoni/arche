@@ -1,0 +1,59 @@
+id: top.dimension.separation.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Cut the small set first
+gist: Cut the set of dimension zero in two parts, and let every point of the space join the nearer side.
+body: |-
+  *The idea*
+
+  The set $Z$ is a disjoint union of two clopen parts $C$ and $D$. One is far from $B$, the other is far from $A$. Points that are nearer to $A\cup C$ than to $B\cup D$ form $V$.
+
+  *The argument*
+
+  *Step 1.* There are open sets $A_1\supseteq A$ and $B_1\supseteq B$ with $\overline{A_1}\cap\overline{B_1}=\varnothing$. For a nonempty set $E$ let $d(x,E)$ be the distance, and let $d(x,\varnothing)=1$. The function $f(x)=d(x,A)-d(x,B)$ is continuous, negative on $A$ and positive on $B$. For $x\in A$ this holds because $x$ is not in the closed set $B$. The quotient $g=\frac f{d(x,A)+d(x,B)}$ is continuous, $-1$ on $A$ and $1$ on $B$. Let $A_1=\{g<-\frac12\}$ and $B_1=\{g>\frac12\}$.
+
+  *Step 2.* There are disjoint sets $C$ and $D$ with $Z=C\cup D$ that are open in $Z$ and satisfy $C\cap\overline{B_1}=\varnothing$ and $D\cap\overline{A_1}=\varnothing$. The sets $Z\setminus\overline{B_1}$ and $Z\setminus\overline{A_1}$ are open in $Z$ and cover $Z$ by the first step. As $\dim Z\le0$, this covering has a shrinking $C,D$ of order at most $1$.
+
+  *Step 3.* The sets $V=\{x:d(x,A\cup C)<d(x,B\cup D)\}$ and $W=\{x:d(x,B\cup D)<d(x,A\cup C)\}$ are open and disjoint, $A\cup C\subseteq V$ and $B\cup D\subseteq W$. The first assertion is clear. For $A\cup C\subseteq V$ we have to show that no point of $A\cup C$ is in the closure of $B\cup D$. A point of $A$ is not in $B=\overline B$, and it has the neighbourhood $A_1$, which does not meet $D$. A point of $C$ has a neighbourhood that meets $Z$ only in $C$, so it is not in $\overline D$. It is not in $B$, because $C\cap B_1=\varnothing$. The proof of $B\cup D\subseteq W$ is the same. So $Z=C\cup D\subseteq V\cup W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.separation
+requires:
+- atom: top.dimension.separation
+  capability: read
+  reason: Know the sets $V$ and $W$.
+- atom: top.dimension.covering
+  capability: apply
+  reason: Use coverings by two sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are open sets $A_1\supseteq A$ and $B_1\supseteq B$ with $\overline{A_1}\cap\overline{B_1}=\varnothing$.
+  title: Neighbourhoods of the closed sets
+- id: s2
+  output: There are disjoint sets $C$ and $D$ with $Z=C\cup D$ that are open in $Z$ and satisfy $C\cap\overline{B_1}=\varnothing$
+    and $D\cap\overline{A_1}=\varnothing$.
+  title: Cut Z in two parts
+  after:
+  - s1
+- id: s3
+  output: The sets $V=\{x:d(x,A\cup C)<d(x,B\cup D)\}$ and $W=\{x:d(x,B\cup D)<d(x,A\cup C)\}$ are open and disjoint,
+    $A\cup C\subseteq V$ and $B\cup D\subseteq W$.
+  title: Compare distances
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: A and B are closed and disjoint
+  used_in:
+  - s1
+- hypothesis: dim Z ≤ 0
+  used_in:
+  - s2

@@ -1,0 +1,58 @@
+id: top.dimension.shrinking.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Compare distances
+gist: Each set is described by an inequality between distances, and the inequality is chosen so that too many of
+  them cannot hold at once.
+body: |-
+  *The idea*
+
+  For a set $C$ the distance $d(x,C)$ is a continuous function of $x$, and it is $0$ exactly on $\overline C$. Open sets are given by strict inequalities between such functions. We put $d(x,\varnothing)=1$ for all $x$.
+
+  *The argument*
+
+  *Step 1.* Every open covering $U_1,\ldots,U_k$ has a shrinking with $\overline{V_i}\subseteq U_i$. Let $f_i(x)=d(x,X\setminus U_i)$. This is positive exactly on $U_i$. So $M(x)=\max_if_i(x)$ is positive everywhere. Let $V_i=\{x:2f_i(x)>M(x)\}$. These sets are open, and they cover $X$, since $f_i(x)=M(x)$ for some $i$. On $\overline{V_i}$ we have $2f_i\ge M>0$. So $\overline{V_i}\subseteq U_i$.
+
+  *Step 2.* If closed sets $F_i\subseteq U_i$ have order at most $m$, then there are open sets $W_i$ with $F_i\subseteq W_i\subseteq U_i$ of order at most $m$. If $k\le m$, take $W_i=U_i$. Let $k>m$. Let $s(x)$ be the number at place $m+1$ if the numbers $d(x,F_1),\ldots,d(x,F_k)$ are ordered by size. It is the minimum of the functions $\max_{i\in J}d(x,F_i)$ over all $J$ with $m+1$ elements, so $s$ is continuous. It is positive, because at most $m$ of the numbers are $0$. Let
+  $$W_i=\{x:d(x,F_i)<s(x)\text{ and }x\in U_i\}.$$
+  This set is open and contains $F_i$. At most $m$ of the numbers $d(x,F_i)$ are smaller than the number at place $m+1$. So the order is at most $m$.
+
+  *Step 3.* If subsets $V_i$ of $Y$ are open in $Y$ and have order at most $m$, then there are open subsets $W_i$ of $X$ with $W_i\cap Y=V_i$ of order at most $m$. For $y\in V_i$ let $r_i(y)=d(y,Y\setminus V_i)$, which is positive. Let $W_i$ be the set of all $x\in X$ for which there is $y\in V_i$ with $2d(x,y)<r_i(y)$. This is a union of open balls, and it contains $V_i$. We use this fact: if $y\in V_i$, $z\in Y$ and $d(y,z)<r_i(y)$, then $z\in V_i$. This also holds for $V_i=Y$. So $W_i\cap Y=V_i$. Suppose that $x$ is in $W_i$ for all $i$ in a set $J$ with $m+1$ elements. Choose $y_i\in V_i$ with $2d(x,y_i)<r_i(y_i)$ for $i\in J$, and let $j\in J$ be an index for which $r_j(y_j)$ is smallest. For every $i\in J$
+  $$d(y_i,y_j)\le d(x,y_i)+d(x,y_j)<\tfrac12r_i(y_i)+\tfrac12r_j(y_j)\le r_i(y_i).$$
+  So $y_j\in V_i$ for all $i\in J$. This contradicts the order of the $V_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.shrinking
+requires:
+- atom: top.dimension.shrinking
+  capability: read
+  reason: Know the three assertions.
+- atom: top.compact.urysohn-metric
+  capability: recognise
+  reason: See how distances from sets give continuous functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every open covering $U_1,\ldots,U_k$ has a shrinking with $\overline{V_i}\subseteq U_i$.
+  title: Smaller sets
+- id: s2
+  output: If closed sets $F_i\subseteq U_i$ have order at most $m$, then there are open sets $W_i$ with $F_i\subseteq
+    W_i\subseteq U_i$ of order at most $m$.
+  title: Larger sets
+- id: s3
+  output: If subsets $V_i$ of $Y$ are open in $Y$ and have order at most $m$, then there are open subsets $W_i$
+    of $X$ with $W_i\cap Y=V_i$ of order at most $m$.
+  title: Sets from a subspace
+hypotheses:
+- hypothesis: X is a metric space
+  used_in:
+  - s1
+  - s2
+  - s3

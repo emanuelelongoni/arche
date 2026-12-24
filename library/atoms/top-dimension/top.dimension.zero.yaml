@@ -1,0 +1,30 @@
+id: top.dimension.zero
+kind: statement
+cluster: top-dimension
+status: draft
+title: Dimension zero
+gist: A space has dimension zero if it can be cut anywhere without touching a point.
+body: |-
+  A subset of a space is called *clopen* if it is open and closed. For a separable metric space $X$ the following are equivalent.
+
+  (a) $\dim X\le0$.
+
+  (b) For any two disjoint closed subsets $A$ and $B$ there is a clopen set $C$ with $A\subseteq C$ and $B\cap C=\varnothing$.
+
+  (c) The clopen sets are a base: if $x\in U$ and $U$ is open, there is a clopen set $C$ with $x\in C\subseteq U$.
+
+  The following spaces have dimension at most $0$: every countable metric space; the space of all irrational numbers; the space $\{0,1\}^{\mathbb N}$ of sequences of zeros and ones. A connected metric space with more than one point does not have dimension $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know what $\dim X\le n$ means.
+- atom: top.base.lists
+  capability: read
+  reason: Know what a base is.
+- atom: top.base.dense
+  capability: read
+  reason: Know separable spaces.

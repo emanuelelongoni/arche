@@ -1,0 +1,59 @@
+id: top.dimension.closed.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Extend coverings and use one size for all points
+gist: An open covering of a closed subset becomes a covering of the space with the help of the complement, and in
+  a compact space small sets fit into every covering.
+body: |-
+  *The idea*
+
+  If all sets of a covering are small enough, each of them lies in a set of the given covering. So in a compact space the condition has to be tested only for coverings by small sets.
+
+  *The argument*
+
+  *Step 1.* If $A$ is closed in $X$ and $\dim X\le n$, then $\dim A\le n$. Let $U_1,\ldots,U_k$ be an open covering of $A$. There are open sets $U_i'$ in $X$ with $U_i'\cap A=U_i$. The sets $U_1',\ldots,U_k',X\setminus A$ form an open covering of $X$. It has a shrinking $V_1',\ldots,V_{k+1}'$ of order at most $n+1$. The last set does not meet $A$. So $V_1'\cap A,\ldots,V_k'\cap A$ is a shrinking of the given covering of $A$ of order at most $n+1$.
+
+  *Step 2.* If $X$ is compact and has open coverings of order at most $n+1$ by arbitrarily small sets, then $\dim X\le n$. Let $U_1,\ldots,U_k$ be an open covering of $X$. By [[top.compact.lebesgue-number]] there is $\delta>0$ such that each ball of radius $\delta$ lies in some $U_i$. Take an open covering $W_1,\ldots,W_l$ of order at most $n+1$ by sets of diameter less than $\delta$. We may leave out empty sets. Each $W_j$ lies in the ball of radius $\delta$ around one of its points, and so in some $U_i$. By the remark in the definition [[top.dimension.covering]] there is a shrinking of order at most $n+1$.
+
+  *Step 3.* If $X$ is compact and $\dim X\le n$, then for every $\varepsilon>0$ there is an open covering of order at most $n+1$ by sets of diameter less than $\varepsilon$. Finitely many balls of radius $\frac\varepsilon3$ cover $X$. A shrinking of this covering of order at most $n+1$ has the required property. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.closed
+requires:
+- atom: top.dimension.closed
+  capability: read
+  reason: Know what is claimed in (a), (b) and (c).
+- atom: top.dimension.covering
+  capability: apply
+  reason: Pass from small sets to a shrinking.
+- atom: top.compact.lebesgue-number
+  capability: apply
+  reason: Find a size of balls that fits into a covering.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is closed in $X$ and $\dim X\le n$, then $\dim A\le n$.
+  title: Closed subsets
+- id: s2
+  output: If $X$ is compact and has open coverings of order at most $n+1$ by arbitrarily small sets, then $\dim
+    X\le n$.
+  title: Small sets are enough
+- id: s3
+  output: If $X$ is compact and $\dim X\le n$, then for every $\varepsilon>0$ there is an open covering of order
+    at most $n+1$ by sets of diameter less than $\varepsilon$.
+  title: Small sets exist
+hypotheses:
+- hypothesis: A is closed
+  used_in:
+  - s1
+- hypothesis: X is compact
+  used_in:
+  - s2
+  - s3

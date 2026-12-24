@@ -1,0 +1,20 @@
+id: top.dimension.common-point
+kind: statement
+cluster: top-dimension
+status: draft
+title: Coverings of a simplex that avoid the opposite faces
+gist: If each corner has its own closed set that stays away from the opposite face, all these sets have a common
+  point.
+body: |-
+  Let $n\ge0$ and $\Delta=\{x\in\mathbb R^{n+1}:x_i\ge0,\ x_0+\cdots+x_n=1\}$. Let $F_0,\ldots,F_n$ be closed subsets of $\Delta$ with the union $\Delta$, and suppose that $x_i>0$ for all $x\in F_i$ and all $i$. Then
+  $$F_0\cap F_1\cap\cdots\cap F_n\ne\varnothing.$$
+
+  This is a form of the theorem of Knaster, Kuratowski and Mazurkiewicz.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.sperner
+  capability: read
+  reason: Know labels on a divided simplex.

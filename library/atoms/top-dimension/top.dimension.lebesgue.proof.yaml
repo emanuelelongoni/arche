@@ -1,0 +1,67 @@
+id: top.dimension.lebesgue.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Faces of a grid, and labels on a simplex
+gist: Neighbourhoods of the faces of a grid have n+1 colours, and a covering with fewer overlaps would contradict
+  Sperner's lemma.
+body: |-
+  *The idea*
+
+  For the upper bound we cover $\mathbb R^n$ by neighbourhoods of the open faces of a grid. Two different faces of the same dimension get disjoint neighbourhoods, and there are $n+1$ dimensions. For the lower bound we put the sets of a covering together to $n+1$ sets that avoid the faces of a simplex. These have a common point.
+
+  *The argument*
+
+  *Step 1.* The space $\mathbb R^n$ has a covering by open sets $U_\sigma$ of order at most $n+1$ such that $|x_i-y_i|\le1$ for all $x,y\in U_\sigma$ and all $i$. For a real number $t$ let $d(t)$ be its distance to the nearest integer. Let $\sigma=(E,m)$ consist of a subset $E$ of $\{1,\ldots,n\}$ and $m\in\mathbb Z^n$. Let $U_\sigma$ be the set of all $x$ with
+
+  - $|x_i-m_i|<\frac12$ for $i\in E$, and $m_i<x_i<m_i+1$ for $i\notin E$,
+  - $d(x_i)<d(x_j)$ for all $i\in E$ and $j\notin E$.
+
+  These sets are open, and the claim on $|x_i-y_i|$ is clear. Every $x$ is in $U_\sigma$ if $E$ is the set of all $i$ with $x_i\in\mathbb Z$ and $m_i$ is the largest integer that is at most $x_i$. For each number $e$ a point $x$ is in at most one $U_\sigma$ where $E$ has $e$ elements: by the second condition $E$ consists of the $e$ indices with the smallest $d(x_i)$, and by the first condition $m$ is determined by $x$ and $E$. As $0\le e\le n$, the order is at most $n+1$.
+
+  *Step 2.* We have $\dim[0,1]^n\le n$. Let $\varepsilon>0$, and let $N$ be an integer with $N\varepsilon>\sqrt n$. The sets $\{x\in[0,1]^n:Nx\in U_\sigma\}$ have a diameter of at most $\frac{\sqrt n}N<\varepsilon$. Only finitely many of them are not empty. By the first step they form an open covering of order at most $n+1$. The cube is compact, so the claim follows from [[top.dimension.closed]].
+
+  *Step 3.* Let $\Delta$ be the simplex of all $x\in\mathbb R^{n+1}$ with $x_i\ge0$ and $x_0+\cdots+x_n=1$. If a subset of $\Delta$ has a diameter less than $\frac1{n+1}$, then for some $i$ all its points have $x_i>0$. This is clear for the empty set. Let $y$ be a point of the subset. There is $i$ with $y_i\ge\frac1{n+1}$, because the sum of the coordinates is $1$. For any other point $x$ we have $|x_i-y_i|<\frac1{n+1}$. So $x_i>0$.
+
+  *Step 4.* We have $\dim[0,1]^n\ge n$. For $n=0$ this says that a point is not empty. Let $n\ge1$. Suppose that $\dim[0,1]^n\le n-1$. The simplex $\Delta$ is homeomorphic to the closed subset of all $(x_1,\ldots,x_n)\in[0,1]^n$ with $x_1+\cdots+x_n\le1$. So $\dim\Delta\le n-1$ by [[top.dimension.closed]], and $\Delta$ has an open covering $W_1,\ldots,W_l$ of order at most $n$ by sets of diameter less than $\frac1{n+1}$. By the third step we can choose for each $j$ an index $i(j)$ with $x_{i(j)}>0$ on $W_j$. Let $V_i$ be the union of the $W_j$ with $i(j)=i$. Then $V_0,\ldots,V_n$ cover $\Delta$, and $x_i>0$ on $V_i$. By [[top.dimension.shrinking]] there are closed sets $F_i\subseteq V_i$ that cover $\Delta$. By [[top.dimension.common-point]] there is a point in all $F_i$. It lies in $n+1$ of the sets $W_j$, for different indices $j$. This contradicts the order. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.lebesgue
+requires:
+- atom: top.dimension.lebesgue
+  capability: read
+  reason: Know the two inequalities to prove.
+- atom: top.dimension.closed
+  capability: apply
+  reason: Test small coverings, and pass to a closed subset.
+- atom: top.dimension.shrinking
+  capability: apply
+  reason: Replace open sets of a covering by closed ones.
+- atom: top.dimension.common-point
+  capability: apply
+  reason: Find a point in all sets of a covering of the simplex.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $\mathbb R^n$ has a covering by open sets $U_\sigma$ of order at most $n+1$ such that $|x_i-y_i|\le1$
+    for all $x,y\in U_\sigma$ and all $i$.
+  title: A covering of the space by small sets
+- id: s2
+  output: We have $\dim[0,1]^n\le n$.
+  title: The upper bound
+  after:
+  - s1
+- id: s3
+  output: Let $\Delta$ be the simplex of all $x\in\mathbb R^{n+1}$ with $x_i\ge0$ and $x_0+\cdots+x_n=1$.
+  title: Small sets miss a face of the simplex
+- id: s4
+  output: We have $\dim[0,1]^n\ge n$.
+  title: The lower bound
+  after:
+  - s3

@@ -1,0 +1,28 @@
+id: top.dimension.subspace
+kind: statement
+cluster: top-dimension
+status: draft
+title: Every subspace, and unions of two parts
+gist: No subset of a metric space has a larger dimension, and two parts together have at most the sum of the dimensions
+  plus one.
+body: |-
+  Let $X$ be a metric space.
+
+  (a) If $Y\subseteq X$, then $\dim Y\le\dim X$.
+
+  (b) If $X=Y\cup Z$ with $\dim Y\le m$ and $\dim Z\le n$, where $m,n\ge-1$, then $\dim X\le m+n+1$.
+
+  (c) If $X$ is a union of $n+1$ subsets of dimension at most $0$, then $\dim X\le n$.
+
+  In (b) and (c) the subsets need not be closed or open. The bound in (b) can be reached: the line is the union of the rational and the irrational numbers, which have the dimension $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know the definition by open coverings.
+- atom: top.dimension.sum
+  capability: read
+  reason: Know what holds for closed parts.

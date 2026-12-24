@@ -1,0 +1,82 @@
+id: top.dimension.inductive.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: Around the circle
+gist: The embedding divides the space by the number of rational coordinates, the parts give small boundaries, and
+  the sum theorem leads back to coverings.
+body: |-
+  *The idea*
+
+  We show that (a) implies (b), (b) implies (c), (c) implies (d) and (d) implies (a). The first implication is the embedding theorem.
+
+  *The argument*
+
+  *Step 1.* For $0\le k\le m$ let $D_k$ be the set of all points of $\mathbb R^m$ with exactly $k$ rational coordinates. Then $\dim D_k\le0$. Choose a set $S$ of $k$ coordinates and a rational number $q_i$ for each $i\in S$. Let $D$ be the set of all $x\in D_k$ with $x_i=q_i$ for $i\in S$. It is closed in $D_k$, and the other coordinates of its points are irrational. The sets of all $x\in D$ with $a_i<x_i<b_i$ for all $i\notin S$, with rational $a_i$ and $b_i$, are clopen in $D$ and form a base. So $\dim D\le0$ by [[top.dimension.zero]]. There are countably many sets $D$, and their union is $D_k$. The claim follows from [[top.dimension.sum]].
+
+  *Step 2.* Condition (a) implies (b), and (b) implies (c). The first implication is [[top.dimension.embedding]]. The set $N_n$ is the union of $D_0,\ldots,D_n$ for $m=2n+1$. So a subset of $N_n$ is a union of $n+1$ subsets of these sets. They have dimension at most $0$ by the first step and [[top.dimension.subspace]].
+
+  *Step 3.* Condition (c) implies (d). We use induction on $n$. Let $X=Z_0\cup\cdots\cup Z_n$ with $\dim Z_i\le0$, let $x\in U$, and let $U$ be open. By [[top.dimension.separation]] for the closed sets $\{x\}$ and $X\setminus U$ there are disjoint open sets $V\ni x$ and $W\supseteq X\setminus U$ with $Z_n\subseteq V\cup W$. The boundary $\partial V$ does not meet $V$, because $V$ is open, and it does not meet $W$, because $W$ is open and disjoint from $V$. So $V\subseteq U$, and $\partial V\subseteq Z_0\cup\cdots\cup Z_{n-1}$. If $n=0$, then $\partial V=\varnothing$. If $n\ge1$, then $\partial V$ is the union of the $n$ sets $Z_i\cap\partial V$ with $i<n$. These have dimension at most $0$ by [[top.dimension.subspace]], so $\operatorname{ind}\partial V\le n-1$ by induction.
+
+  *Step 4.* Condition (d) implies (a). We use induction on $n$. The open sets $V$ with $\operatorname{ind}\partial V\le n-1$ form a base of $X$. As $X$ has a countable base, countably many of them, $V_1,V_2,\ldots$, form a base: for each pair $O\subseteq O'$ of members of the countable base choose, if possible, one of our sets $V$ with $O\subseteq V\subseteq O'$. Let $Y$ be the union of the boundaries $\partial V_j$, and let $Z=X\setminus Y$. By induction $\dim\partial V_j\le n-1$, and for $n=0$ the boundaries are empty. The sets $\partial V_j$ are closed in $Y$, so $\dim Y\le n-1$ by [[top.dimension.sum]]. The sets $V_j\cap Z$ are open in $Z$ and also closed in $Z$, because $\overline{V_j}\cap Z=V_j\cap Z$. They form a base of $Z$. So $\dim Z\le0$ by [[top.dimension.zero]]. By [[top.dimension.subspace]] $\dim X\le(n-1)+0+1=n$.
+
+  *Step 5.* For every separable metric space $\dim X=\operatorname{ind}X$. By the steps before, $\dim X\le n$ and $\operatorname{ind}X\le n$ are equivalent for all $n\ge0$. For $n=-1$ both say that $X$ is empty. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.inductive
+requires:
+- atom: top.dimension.inductive
+  capability: read
+  reason: Know the four conditions.
+- atom: top.dimension.embedding
+  capability: apply
+  reason: Embed a space in $N_n$.
+- atom: top.dimension.zero
+  capability: apply
+  reason: Recognise dimension $0$ by clopen sets.
+- atom: top.dimension.sum
+  capability: apply
+  reason: Combine countably many closed parts.
+- atom: top.dimension.subspace
+  capability: apply
+  reason: Bound the dimension of subsets and unions.
+- atom: top.dimension.separation
+  capability: apply
+  reason: Find a boundary that avoids a set of dimension $0$.
+- atom: top.base.lists
+  capability: apply
+  reason: Choose a countable base from a base.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le k\le m$ let $D_k$ be the set of all points of $\mathbb R^m$ with exactly $k$ rational coordinates.
+  title: Points with a given number of rational coordinates
+- id: s2
+  output: Condition (a) implies (b), and (b) implies (c).
+  title: From the embedding to a division in parts
+  after:
+  - s1
+- id: s3
+  output: Condition (c) implies (d).
+  title: From parts to boundaries
+- id: s4
+  output: Condition (d) implies (a).
+  title: From boundaries to coverings
+- id: s5
+  output: For every separable metric space $\dim X=\operatorname{ind}X$.
+  title: The two dimensions
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: X is separable
+  used_in:
+  - s2
+  - s4

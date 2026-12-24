@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* For $0\le x\le1$ let $p_n(x)=\int_{-1}^1f(x+t)Q_n(t)\,dt$; then $p_n$ is a polynomial. As $f$ is $0$ outside $[0,1]$, only $t$ with $-x\le t\le1-x$ contribute, and $p_n(x)=\int_0^1f(s)Q_n(s-x)\,ds$. Expand $Q_n(s-x)$ in powers of $x$. The coefficients are polynomials in $s$. So $p_n(x)$ is a sum of powers $x^j$ with $0\le j\le2n$, multiplied by the integrals of $f$ with these coefficients.
 
-  *Step 4.* For every $\varepsilon>0$ we have $|p_n(x)-f(x)|\le\varepsilon$ for all $x\in[0,1]$, if $n$ is large. Let $|f|\le M$. By [[ana.cont.uniform]] there is $\delta$ with $0<\delta<1$ and $|f(x+t)-f(x)|\le\frac\varepsilon2$ for $|t|\le\delta$ and all $x$. As $Q_n\ge0$ has the integral $1$,
+  *Step 4.* For every $\varepsilon>0$ we have $|p_n(x)-f(x)|\le\varepsilon$ for all $x\in[0,1]$, if $n$ is large. Let $|f|\le M$. By [[ana.cont.uniform]], applied to $f$ on the interval $[-1,2]$, there is $\delta$ with $0<\delta<1$ and $|f(x+t)-f(x)|\le\frac\varepsilon2$ for $|t|\le\delta$ and all $x\in[0,1]$. As $Q_n\ge0$ has the integral $1$,
   $$|p_n(x)-f(x)|\le\int_{-1}^1|f(x+t)-f(x)|Q_n(t)\,dt\le\frac\varepsilon2+4M\sqrt n(1-\delta^2)^n.$$
   The last term tends to $0$, because $0<1-\delta^2<1$. $\blacksquare$
 source:
@@ -29,7 +29,7 @@ proves: ana.integral.weierstrass
 requires:
 - atom: ana.cont.uniform
   capability: apply
-  reason: Choose one distance for the whole line.
+  reason: Choose one distance for all points of an interval.
 parts:
 - id: idea
   title: The idea

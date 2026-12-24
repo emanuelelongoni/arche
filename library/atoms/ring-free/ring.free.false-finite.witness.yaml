@@ -26,6 +26,13 @@ requires:
 - atom: ring.residues.classes
   capability: apply
   reason: Compute modulo 4.
+relations:
+- relation: contrasts-with
+  target: ring.free.roots
+  reason: Over an infinite domain the claim is true.
+- relation: contrasts-with
+  target: ring.free.vanishing
+  reason: All polynomials with the value 0 everywhere on a finite field.
 parts:
 - id: where-the-argument-breaks
   title: Where the argument breaks

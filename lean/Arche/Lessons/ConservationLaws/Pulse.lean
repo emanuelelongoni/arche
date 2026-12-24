@@ -468,7 +468,7 @@ theorem pulse_entropy : IsEntropySolution burgers pulse₀ pulse := by
   rw [Real.volume_Icc, Real.volume_Icc, ← ENNReal.ofReal_add (by linarith) (by linarith)]
   exact ENNReal.ofReal_le_ofReal (by linarith)
 
-/-- The largest value is `1` until the time `2`. -/
+/-- The least upper bound is `1` until the time `2`. -/
 lemma largest_early {t : ℝ} (ht : 0 < t) (h2 : t ≤ 2) : IsLUB (range fun x => pulse (x, t)) 1 := by
   refine ⟨by rintro _ ⟨x, rfl⟩; exact (pulse_mem _ ht).2, fun b hb => ?_⟩
   refine (hb ⟨t, rfl⟩).trans' (le_of_eq ?_)
@@ -500,7 +500,7 @@ lemma largest_late {t : ℝ} (h2 : 2 < t) : IsLUB (range fun x => pulse (x, t)) 
     exact ((le_max_left _ _).trans_lt y1).trans_le this
 
 /-- x.ana.conservation.pulse.solution. The function `pulse` is an entropy solution, every other one is equal
-to it almost everywhere, the largest value is `1` until the time `2` and `√(2/t)` afterwards, and it tends to
+to it almost everywhere, the least upper bound of the values is `1` until the time `2` and `√(2/t)` afterwards, and it tends to
 `0`. -/
 theorem rectangular_pulse :
     IsEntropySolution burgers pulse₀ pulse ∧

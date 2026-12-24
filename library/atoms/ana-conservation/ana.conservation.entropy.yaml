@@ -20,7 +20,11 @@ body: |-
 
   *The meaning*
 
-  The amount $\int|u-k|\,dx$ may decrease in the course of time, but it is not created. For a smooth solution there is equality. For limits of solutions of $u_t+f(u)_x=\varepsilon u_{xx}$ with $\varepsilon\to0$ one gets the inequality: a small viscosity smooths $u$ and can only make the distance to a constant smaller. Which jumps are allowed is said by [[ana.conservation.entropy-jump]], and that there is at most one entropy solution by [[ana.conservation.kruzhkov]].
+  If $\int|u-k|\,dx$ is finite, it may decrease in the course of time, but it is not created. For a continuously differentiable solution there is equality in (a).
+
+  The inequality also holds for limits of solutions with a small viscosity. For $\varepsilon>0$ let $u_\varepsilon$ be a smooth solution of $u_t+f(u)_x=\varepsilon u_{xx}$ for $t>0$. For $\varepsilon\to0$ let the $u_\varepsilon$ be bounded together on each compact subset of $\mathbb R\times(0,\infty)$ and converge to $u$ in $L^1$ on each of them. For a smooth convex function $\eta$ and $Q$ with $Q'=\eta'f'$ we have
+  $$\eta(u_\varepsilon)_t+Q(u_\varepsilon)_x=\varepsilon\,\eta(u_\varepsilon)_{xx}-\varepsilon\,\eta''(u_\varepsilon)\,(u_\varepsilon)_x^2.$$
+  The last term is $\le0$ and can be left out. Multiply by $\varphi\ge0$ and move the derivatives to $\varphi$. This gives $\int\int\bigl(\eta(u_\varepsilon)\varphi_t+Q(u_\varepsilon)\varphi_x\bigr)\ge-\varepsilon\int\int\eta(u_\varepsilon)\varphi_{xx}$, and the right side tends to $0$. So the left side with $u$ in place of $u_\varepsilon$ is $\ge0$. For $\eta(a)=\sqrt{(a-k)^2+\delta^2}$ and $\delta\to0$ this becomes (a). Which jumps are allowed is said by [[ana.conservation.entropy-jump]], and that there is at most one entropy solution by [[ana.conservation.kruzhkov]].
 source:
   path: docs/commissions/atoms-2026-12/l-missing-analysis.md
   original: true

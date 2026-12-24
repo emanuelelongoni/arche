@@ -93,9 +93,11 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/ConservationLaws/Kruzhkov.lean
   declaration: Arche.Lessons.ConservationLaws.Kruzhkov.kruzhkov
-  scope: 'The inequality for almost every t > 0 and all R > 0, the uniqueness of the entropy solution, and the dependence
-    of u on [-R,R] at the time t only on u₀ on [-R-Lt,R+Lt]; L is the maximum of |f''| on [-M,M]. All three steps
-    follow the prose: the doubled variables with the kernel ρ_δρ_δ and the substitution (Doubling.lean), the test
-    function h(t)γ(|x|-R-L(T-t)) with the Lebesgue points of a (Shrinking.lean), and t₁ → 0, the decreasing γ, rational
-    R and T. The function h is a difference of two smooth steps, whose derivative is bounded by a constant times
-    1/δ in place of 2/δ. Existence, which the statement quotes without proof, is not formalised.'
+  scope: 'The inequality for almost every t > 0 and all R > 0, the uniqueness of the entropy solution, and for almost
+    every t > 0 and all R > 0 the equality of two solutions almost everywhere on [-R,R] at the time t if u₀ = v₀
+    on [-R-Lt,R+Lt] (in Lean at every point of this interval, in the prose almost everywhere); L is the maximum
+    of |f''| on [-M,M]. All three steps follow the prose: the doubled variables with the kernel ρ_δρ_δ and the substitution
+    (Doubling.lean), the test function h(t)γ(|x|-R-L(T-t)) with the Lebesgue points of a (Shrinking.lean), and t₁
+    → 0, the decreasing γ, rational R and T. The function h is a difference of two smooth steps, whose derivative
+    is bounded by a constant times 1/δ in place of 2/δ. Existence, which the statement quotes without proof, is
+    not formalised.'

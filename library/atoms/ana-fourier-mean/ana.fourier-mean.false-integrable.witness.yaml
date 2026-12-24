@@ -3,10 +3,10 @@ kind: witness
 cluster: ana-fourier-mean
 status: draft
 title: Concentrated functions are spread out by the partial sums
-gist: The averages of the Dirichlet kernels have mean one, but their partial sums come close to the Dirichlet kernels,
-  whose means grow without bound.
+gist: The averages of the Dirichlet kernels have norm one in the mean, but their partial sums come close to the
+  Dirichlet kernels, and the integrals of the absolute values of those grow without bound.
 body: |-
-  *The means of the partial sums are not bounded together*
+  *The norms $\|S_NF_M\|_1$ are not bounded, although $\|F_M\|_1=1$*
 
   Let $D_N(x)=\sum_{|n|\le N}e^{2\pi inx}$, and for $M\ge1$
   $$F_M(x)=\frac1M\sum_{N=0}^{M-1}D_N(x)=\sum_{|n|<M}\Bigl(1-\frac{|n|}M\Bigr)e^{2\pi inx}.$$
@@ -27,13 +27,13 @@ refutes: ana.fourier-mean.false-integrable
 requires:
 - atom: ana.fourier.uniform-boundedness
   capability: apply
-  reason: Find one function for which the means of the partial sums are not bounded.
+  reason: Find one function whose partial sums have unbounded norms.
 - atom: ana.fourier.divergence.proof
   capability: apply
   reason: Use that the integrals of the absolute values of the Dirichlet kernels are unbounded.
 parts:
-- id: the-means-of-the-partial-sums-are-not-bounded-together
-  title: The means of the partial sums are not bounded together
+- id: the-norms-s-nf-m-1-are-not-bounded-although-f-m-1-1
+  title: The norms $\|S_NF_M\|_1$ are not bounded, although $\|F_M\|_1=1$
 - id: one-function
   title: One function
 lean:

@@ -1,0 +1,73 @@
+id: nt.sumsets.bogolyubov.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: The large Fourier coefficients decide
+gist: The number of representations is a sum of fourth powers of coefficients, and the small ones cannot outweigh
+  the trivial character.
+body: |-
+  *The idea*
+
+  The number of ways to write $x$ as $a+b-c-d$ has the Fourier coefficients $|\hat1_A|^4$. The fourth power makes the small coefficients negligible.
+
+  *The argument*
+
+  Let $1_A$ be the function that is $1$ on $A$ and $0$ elsewhere, and write $c_\chi=|\hat1_A(\chi)|$. Then $c_\chi\le|A|$, with equality for the trivial character. By [[ana.finfourier.transform]] $\sum_\chi c_\chi^2=|G|\,|A|$.
+
+  *Step 1.* Let $r(x)$ be the number of the $(a,b,c,d)\in A^4$ with $a+b-c-d=x$. Then $r(x)=\frac1{|G|}\sum_\chi c_\chi^4\operatorname{Re}\chi(x)$. The function $r$ is the convolution of $1_A,1_A,1_{-A},1_{-A}$. The Fourier transform of $1_{-A}$ is the complex conjugate of $\hat1_A$. By [[ana.finfourier.convolution]] $\hat r(\chi)=c_\chi^4$. Now use the inversion formula. As $r(x)$ is real, one can take real parts.
+
+  *Step 2.* Let $\Gamma$ be the set of all $\chi$ with $c_\chi\ge\sqrt\alpha\,|A|$. It contains the trivial character, and $|\Gamma|\le\frac1{\alpha^2}$. The first claim holds because $\alpha\le1$. For the second one, $|\Gamma|\,\alpha|A|^2\le\sum_\chi c_\chi^2=|G||A|$, and $\frac{|G|}{\alpha|A|}=\frac1{\alpha^2}$.
+
+  *Step 3.* If $\operatorname{Re}\chi(x)\ge0$ for all $\chi\in\Gamma$, then $r(x)>0$, so $x\in2A-2A$. The trivial character contributes $|A|^4$ to $|G|\,r(x)$, and the other characters in $\Gamma$ contribute numbers $\ge0$. For $\chi\notin\Gamma$ we have $c_\chi^2<\alpha|A|^2$, so these characters contribute at least
+  $$-\sum_{\chi\notin\Gamma}c_\chi^4\ge-\alpha|A|^2\sum_{\chi\notin\Gamma}c_\chi^2\ge-\alpha|A|^2\bigl(|G||A|-|A|^2\bigr)=-|A|^4+\alpha|A|^4.$$
+  In the second inequality we used that the trivial character is in $\Gamma$. So $|G|\,r(x)\ge\alpha|A|^4>0$.
+
+  *Step 4.* The claim for $\mathbb Z/N$ holds. The characters are $\chi(x)=e^{2\pi i\xi x/N}$ with $\xi\in\mathbb Z/N$. If $\|\frac{\xi x}N\|\le\frac14$, then $\operatorname{Re}\chi(x)=\cos\frac{2\pi\xi x}N\ge0$. $\blacksquare$
+
+  *Remarks*
+
+  Two summands are not enough in the corresponding statement for the integers. There is a set $A\subseteq\mathbb Z$ with the following two properties. For some $\alpha>0$ there are arbitrarily long intervals $J$ with $|A\cap J|\ge\alpha|J|$. And for no $k\ge1$, no real numbers $\xi_1,\ldots,\xi_k$ and no $\varrho>0$ does $A-A$ contain all $x\in\mathbb Z$ with $\|\xi_jx\|\le\varrho$ for all $j$. This follows from a theorem of Kříž (*Large independent sets in shift-invariant graphs*, Graphs and Combinatorics 3, 1987), which is not proved here. It gives such an $A$ and a set $D$ of integers different from $0$ with $(A-A)\cap D=\varnothing$, such that for each colouring of $\mathbb Z$ with finitely many colours some two integers of the same colour have a difference in $D$. Cut the torus $(\mathbb R/\mathbb Z)^k$ into finitely many parts of a diameter of at most $\varrho$, and colour $x$ by the part that contains $(\xi_1x,\ldots,\xi_kx)$. So $D$ contains an $x$ with $\|\xi_jx\|\le\varrho$ for all $j$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.bogolyubov
+requires:
+- atom: ana.finfourier.convolution
+  capability: apply
+  reason: Write the number of representations by Fourier coefficients.
+- atom: ana.finfourier.transform
+  capability: apply
+  reason: Use the inversion formula and the sum of squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $r(x)$ be the number of the $(a,b,c,d)\in A^4$ with $a+b-c-d=x$.
+  title: The number of representations
+- id: s2
+  output: Let $\Gamma$ be the set of all $\chi$ with $c_\chi\ge\sqrt\alpha\,|A|$.
+  title: The large coefficients
+- id: s3
+  output: If $\operatorname{Re}\chi(x)\ge0$ for all $\chi\in\Gamma$, then $r(x)>0$, so $x\in2A-2A$.
+  title: The number is positive
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The claim for $\mathbb Z/N$ holds.
+  title: Integers modulo N
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Sumsets/Bogolyubov.lean
+  declaration: Arche.Lessons.Sumsets.Bogolyubov.bogolyubov
+  scope: 'Both claims in one theorem: for every finite abelian group, and the Bohr set B(Γ'',1/4) for ℤ/N with N
+    ≥ 1. The number of representations is a fourfold convolution, whose transform and inversion come from the certificate
+    of ana.finfourier.convolution; then the large coefficients, the positivity and the cosine follow as in the prose.
+    The remark on two summands (Kříž) is not formalised.'

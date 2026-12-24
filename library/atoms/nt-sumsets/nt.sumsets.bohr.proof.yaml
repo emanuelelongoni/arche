@@ -1,0 +1,54 @@
+id: nt.sumsets.bohr.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Two points in one small cube
+gist: Many points in a torus have two close together, and the multiples of their difference stay close to 0.
+body: |-
+  *The idea*
+
+  Each $x$ gives a point with the coordinates $\frac{\xi x}N$ modulo $1$, for $\xi\in\Gamma$. If two of these points lie in the same small cube, the difference of the two $x$ belongs to a Bohr set.
+
+  *The argument*
+
+  Let $\Gamma=\{\xi_1,\ldots,\xi_k\}$. For $x\in\mathbb Z/N$ let $\{\frac{\xi_ix}N\}\in[0,1)$ be the fractional part, and let $P(x)\in[0,1)^k$ be the point with these coordinates.
+
+  *Step 1.* Part (a) holds. For $t\in[0,1)^k$ let $n(t)$ be the number of the $x\in\mathbb Z/N$ such that for each $i$ the number $\frac{\xi_ix}N-t_i$ differs from a number in $[0,\varrho)$ by an integer. For each $x$ the set of these $t$ has the volume $\varrho^k$. So the integral of $n$ over $[0,1)^k$ is $\varrho^kN$, and there is $t$ with $n(t)\ge\varrho^kN$. Let $x_0$ be one of the elements counted by $n(t)$. For each other one, $x$, the number $\frac{\xi_i(x-x_0)}N$ differs by an integer from a number in $(-\varrho,\varrho)$. So $x-x_0\in B(\Gamma,\varrho)$, and different $x$ give different elements.
+
+  *Step 2.* Let $N=p$ be a prime, and let $m$ be the largest integer with $m<p^{1/k}$. Then $m\ge1$, $m\ge p^{1/k}-1$, and there is $q\ne0$ in $\mathbb Z/p$ with $\|\frac{\xi q}p\|<\frac1m$ for all $\xi\in\Gamma$. Divide $[0,1)^k$ into $m^k$ cubes with the side $\frac1m$, which contain their lower faces only. As $m^k<p$, there are $x\ne x'$ with $P(x)$ and $P(x')$ in the same cube. Take $q=x-x'$.
+
+  *Step 3.* Part (b) holds. Let $l$ be the largest integer with $l\le\varrho m$. For $|j|\le l$ we have $\|\frac{\xi jq}p\|\le|j|\cdot\|\frac{\xi q}p\|\le\frac lm\le\varrho$. So $jq\in B(\Gamma,\varrho)$. As $2l\le2\varrho m<m\le p-1$, the numbers $j$ are different modulo $p$. As $p$ is a prime and $q\ne0$, the elements $jq$ are different. If $\varrho m\ge1$, then $2l+1>2(\varrho m-1)+1\ge\varrho m$, and if $\varrho m<1$, then $2l+1\ge1>\varrho m$. Finally $\varrho m\ge\varrho(p^{1/k}-1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.bohr
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The number of elements
+- id: s2
+  output: Let $N=p$ be a prime, and let $m$ be the largest integer with $m<p^{1/k}$.
+  title: One very good element
+- id: s3
+  output: Part (b) holds.
+  title: Its multiples
+  after:
+  - s2
+hypotheses:
+- hypothesis: $N$ is a prime in (b)
+  used_in:
+  - s3
+  note: It is used only to see that the multiples are different.
+lean:
+  path: lean/Arche/Lessons/Sumsets/Bohr.lean
+  declaration: Arche.Lessons.Sumsets.Bohr.bohr_sets
+  scope: 'Parts (a) and (b), and that ‖ξx/N‖ does not depend on the representing integers, in one theorem; ‖t‖ is
+    |t - round t|. Part (a) is the mean of n(t) over the unit cube with Lebesgue measure and gives ϱᵏN. Part (b)
+    follows the prose: the largest m < p^{1/k}, two points in one of mᵏ cubes, and the multiples jq with |j| ≤ l,
+    where l is the largest integer ≤ ϱm.'

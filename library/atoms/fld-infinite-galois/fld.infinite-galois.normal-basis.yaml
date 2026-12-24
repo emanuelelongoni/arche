@@ -1,0 +1,22 @@
+id: fld.infinite-galois.normal-basis
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: A basis that a cyclic group permutes
+gist: For a cyclic group a normal basis exists over every field, also over a finite one.
+body: |-
+  Let $L/K$ be a finite Galois extension of degree $n$ whose group is cyclic with the generator $\sigma$. Then there is $b\in L$ such that
+  $$b,\ \sigma(b),\ \sigma^2(b),\ \ldots,\ \sigma^{n-1}(b)$$
+  is a basis of $L$ over $K$.
+
+  If $K$ is finite, then the group of every finite extension of $K$ is cyclic. So with [[fld.galois.normal-basis]] every finite Galois extension has such a basis. An infinite Galois extension has no element whose conjugates form a basis, because every element has only finitely many conjugates.
+
+  For $L=\mathbb F_4=\{0,1,\omega,\omega+1\}$ over $\mathbb F_2$ the conjugates of $\omega$ are $\omega$ and $\omega^2=\omega+1$, which form a basis. The element $1$ is fixed by the group, so its conjugates do not form a basis.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.normal-basis
+  capability: recognise
+  reason: Compare with the theorem for infinite base fields and any finite group.

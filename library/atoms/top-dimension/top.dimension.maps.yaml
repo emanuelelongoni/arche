@@ -1,0 +1,32 @@
+id: top.dimension.maps
+kind: statement
+cluster: top-dimension
+status: draft
+title: Dimension and maps to spheres
+gist: A separable metric space has dimension at most n exactly if every continuous map from a closed subset to the
+  n-dimensional sphere has a continuous extension to the space.
+body: |-
+  For $n\ge0$ let $S^n=\{y\in\mathbb R^{n+1}:|y|=1\}$. For a separable metric space $X$ the following are equivalent.
+
+  (a) $\dim X\le n$.
+
+  (b) For every closed subset $A$ of $X$ every continuous map $f:A\to S^n$ is the restriction of a continuous map $X\to S^n$.
+
+  For example let $X$ be the ball $|y|\le1$ in $\mathbb R^{n+1}$, and $A=S^n$. The ball has the dimension $n+1$, because it contains a nonempty open subset of $\mathbb R^{n+1}$ [[top.dimension.invariance]]. The identity map of $S^n$ has no continuous extension $h:X\to S^n$, because $-h$ would be a map $X\to X$ without a fixed point, against [[top.simplicial.brouwer]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know the definition by open coverings.
+- atom: top.compact.tietze
+  capability: recognise
+  reason: See the extension theorem for maps to an interval.
+- atom: top.simplicial.brouwer
+  capability: recognise
+  reason: See the example of the ball and its boundary.
+- atom: top.dimension.invariance
+  capability: recognise
+  reason: Know the dimension of the ball.

@@ -1,0 +1,27 @@
+id: cat.monoidal.coherence
+kind: statement
+cluster: cat-monoidal
+status: draft
+title: Mac Lane's coherence theorem
+gist: Brackets and units can be ignored in every monoidal category, because it is equivalent to a strict one.
+body: |-
+  Let $\mathcal C$ be a monoidal category.
+
+  (a) There are a strict monoidal category $\mathcal D$ and a monoidal functor $F:\mathcal C\to\mathcal D$ that is an equivalence of categories.
+
+  (b) Let $X_1,\ldots,X_n$ be objects of $\mathcal C$, $n\ge0$. A *bracketing* of $X_1,\ldots,X_n$ is an object that is written as a product of these objects in this order, with brackets and with any number of additional factors $1$. A *formal arrow* between two bracketings of the same objects is an expression that is built from $\alpha$, $\lambda$, $\rho$, their inverses and identities, for bracketings, by $\otimes$ and $\circ$. Any two formal arrows $P\to Q$ between the same bracketings are equal as arrows of $\mathcal C$.
+
+  There is always a formal arrow $P\to Q$. So all bracketings of the same objects are isomorphic in exactly one formal way. In the following atoms of this family we leave out brackets, units and the arrows $\alpha,\lambda,\rho$, as if the category were strict. By (a) and (b) every equation that is proved in this way holds with the arrows inserted.
+
+  The word formal is necessary in (b). In a special category two bracketings can be equal as objects by accident, and then there are more ways to combine the arrows.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.category
+  capability: read
+  reason: Know monoidal categories and monoidal functors.
+- atom: cat.adjunction.equivalence
+  capability: read
+  reason: Know equivalences of categories.

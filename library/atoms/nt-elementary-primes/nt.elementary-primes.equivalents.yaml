@@ -1,0 +1,31 @@
+id: nt.elementary-primes.equivalents
+kind: statement
+cluster: nt-elementary-primes
+status: draft
+title: Four forms of the prime number theorem
+gist: The theorem can be stated with the primes, with two weighted counts, or with the balance of the signs of the
+  Möbius function.
+body: |-
+  Let $\pi(x)$ be the number of primes $p\le x$. Each of the following four statements can be derived from each of the others by finite sums and simple estimates. All limits are for $x\to\infty$.
+
+  (1) $\displaystyle\frac{\pi(x)\ln x}x\to1$.
+
+  (2) $\displaystyle\frac{\vartheta(x)}x\to1$.
+
+  (3) $\displaystyle\frac{\psi(x)}x\to1$.
+
+  (4) $\displaystyle\frac{M(x)}x\to0$.
+
+  The fourth statement says that among the squarefree numbers up to $x$ those with an even number of prime factors and those with an odd number are almost equally frequent, compared with $x$. By the prime number theorem all four statements are true.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elementary-primes.mangoldt
+  capability: read
+  reason: Know the functions $\vartheta$, $\psi$ and $M$.
+relations:
+- relation: equivalent-to
+  target: nt.analytic.prime-number-theorem
+  reason: The first two forms are the held statement, and all four follow from one another by short arguments.

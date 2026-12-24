@@ -1,0 +1,76 @@
+id: ana.unbounded.hardy.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: A square with a vector field
+gist: Expand one square, and choose the vector field so that its divergence is large and its length is small.
+body: |-
+  *The idea*
+
+  For a real vector field $F$ the integral of $|\nabla u+uF|^2$ is not negative. The mixed term is a derivative of $|u|^2$, and integration by parts removes it.
+
+  *The argument*
+
+  *Step 1.* If $F:\mathbb R^3\to\mathbb R^3$ is continuously differentiable and bounded with bounded partial derivatives, then $\int|\nabla u|^2\ge\int(\operatorname{div}F-|F|^2)\,|u|^2$. Here $\operatorname{div}F=\partial_1F_1+\partial_2F_2+\partial_3F_3$ for $F=(F_1,F_2,F_3)$. We have
+  $$0\le\int\sum_j|\partial_ju+F_ju|^2=\int|\nabla u|^2+\int\sum_jF_j\cdot2\operatorname{Re}(\overline u\,\partial_ju)+\int|F|^2|u|^2.$$
+  Here $2\operatorname{Re}(\overline u\,\partial_ju)=\partial_j|u|^2$. By integration by parts in the variable $x_j$ we get $\int F_j\,\partial_j|u|^2=-\int(\partial_jF_j)|u|^2$. There are no boundary terms, because $u$ tends to $0$ at infinity.
+
+  *Step 2.* Part (a) holds. For $\varepsilon>0$ let $F(x)=\frac x{2(|x|^2+\varepsilon)}$. Then
+  $$\operatorname{div}F-|F|^2=\frac3{2(|x|^2+\varepsilon)}-\frac{|x|^2}{(|x|^2+\varepsilon)^2}-\frac{|x|^2}{4(|x|^2+\varepsilon)^2}=\frac{|x|^2+6\varepsilon}{4(|x|^2+\varepsilon)^2}\ge\frac{|x|^2}{4(|x|^2+\varepsilon)^2}.$$
+  By the first step $\int\frac{|x|^2|u|^2}{4(|x|^2+\varepsilon)^2}\le\int|\nabla u|^2$. For $\varepsilon\to0$ the integrand increases to $\frac{|u|^2}{4|x|^2}$ for all $x\ne0$. Use [[ana.measure.monotone]].
+
+  *Step 3.* Part (b) holds. For $\varepsilon>0$ let $F(x)=\frac Z2\cdot\frac x{\sqrt{|x|^2+\varepsilon}}$. Then $|F|^2\le\frac{Z^2}4$ and
+  $$\operatorname{div}F=\frac Z2\Bigl(\frac3{(|x|^2+\varepsilon)^{1/2}}-\frac{|x|^2}{(|x|^2+\varepsilon)^{3/2}}\Bigr)=\frac Z2\cdot\frac{2|x|^2+3\varepsilon}{(|x|^2+\varepsilon)^{3/2}}\ge\frac{Z}{(|x|^2+\varepsilon)^{1/2}}.$$
+  By the first step $\int|\nabla u|^2\ge Z\int\frac{|u|^2}{(|x|^2+\varepsilon)^{1/2}}-\frac{Z^2}4\int|u|^2$. For $\varepsilon\to0$ the integrand increases to $\frac{|u|^2}{|x|}$ for all $x\ne0$. Use [[ana.measure.monotone]] again. $\blacksquare$
+
+  *Remarks*
+
+  Both constants are the best possible ones. For (b) one sees this from $u(x)=e^{-Z|x|/2}$, for which $\nabla u=-\frac Z2\frac x{|x|}u$ and the square is $0$. This function is not differentiable at $0$, but it can be approximated by Schwartz functions. We do not prove this here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.hardy
+requires:
+- atom: ana.unbounded.hardy
+  capability: read
+  reason: Know the two inequalities.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass to the limit in the integrals.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Move a derivative from $\lvert u\rvert^2$ to the vector field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $F:\mathbb R^3\to\mathbb R^3$ is continuously differentiable and bounded with bounded partial derivatives,
+    then $\int|\nabla u|^2\ge\int(\operatorname{div}F-|F|^2)\,|u|^2$.
+  title: One inequality for every vector field
+- id: s2
+  output: Part (a) holds.
+  title: Hardy's inequality
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The attraction of a nucleus
+  after:
+  - s1
+hypotheses:
+- hypothesis: $u$ is a Schwartz function.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Unbounded/Hardy.lean
+  declaration: Arche.Lessons.Unbounded.Hardy.hardy
+  scope: Parts (a) and (b) for every complex-valued Schwartz function on ℝ³ and every Z > 0, with |∇u|² the sum
+    of the squares of the three partial derivatives and with the integrability of every integrand. The proof expands
+    the square of ∇u + uF for a bounded C¹ field F, integrates by parts, and takes the two fields of the prose with
+    ε = 1/(n+1) and monotone convergence; the remark on the best constants is not formalised.

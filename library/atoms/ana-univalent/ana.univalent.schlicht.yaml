@@ -1,0 +1,27 @@
+id: ana.univalent.schlicht
+kind: definition
+cluster: ana-univalent
+status: draft
+title: Normalised injective functions on the disc
+gist: Translation and scaling reduce every injective holomorphic function on the disc to one with value zero and
+  derivative one at the centre.
+body: |-
+  Let $D=\{z\in\mathbb C:|z|<1\}$. Let $S$ be the set of all injective holomorphic functions $f:D\to\mathbb C$ with $f(0)=0$ and $f'(0)=1$. For $f\in S$ we write
+  $$f(z)=z+a_2z^2+a_3z^3+\cdots.$$
+  Such functions are also called *schlicht*.
+
+  If $h:D\to\mathbb C$ is any injective holomorphic function, then $h'(0)\ne0$, and $\frac{h(z)-h(0)}{h'(0)}$ belongs to $S$. So statements about $S$ give statements about all injective holomorphic functions on $D$. Without the two conditions at $0$ no bound for the coefficients or the values could hold.
+
+  Two examples are $f(z)=z$ and the *Koebe function*
+  $$k(z)=\frac z{(1-z)^2}=\sum_{n\ge1}nz^n.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.analytic
+  capability: read
+  reason: Know the power series of a holomorphic function.
+- atom: ana.conformal.injective
+  capability: read
+  reason: Know that an injective holomorphic function has a derivative without zeros.

@@ -1,0 +1,28 @@
+id: ana.complex-dynamics.fatou-julia
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Bounded orbits and chaotic points
+gist: The points where the iterates of a polynomial do not behave uniformly form the boundary of the set of bounded
+  orbits.
+body: |-
+  Let $F_1,F_2,\ldots$ be holomorphic functions on an open set $U\subseteq\mathbb C$, and let $a\in U$. The sequence is *normal at* $a$ if there is a closed disc $V\subseteq U$ with the centre $a$ and a positive radius such that every subsequence has a further subsequence that converges uniformly on $V$ to a function $V\to\mathbb C$, or converges uniformly on $V$ to $\infty$. The last case means that $\min_V|F_{n_k}|\to\infty$.
+
+  Let $P$ be a polynomial with complex coefficients and the degree $d\ge2$, and let $P^n=P\circ\cdots\circ P$ be its $n$-th iterate. The *filled Julia set* $K(P)$ is the set of all $z\in\mathbb C$ for which the sequence $P^n(z)$ is bounded. The *Julia set* $J(P)$ is the boundary of $K(P)$.
+
+  (a) There is $R>0$ with $|P(z)|\ge2|z|$ for $|z|\ge R$. The set $K(P)$ is compact and not empty, it is the set of the $z$ with $|P^n(z)|\le R$ for all $n\ge0$, and $P^{-1}(K(P))=K(P)$. If $z\notin K(P)$, then $|P^n|\to\infty$ uniformly on a disc around $z$.
+
+  (b) (Fatou, Julia) $J(P)$ is the set of the points at which the sequence $P,P^2,P^3,\ldots$ is not normal.
+
+  (c) $J(P)$ is compact and not empty, $P(J(P))=J(P)=P^{-1}(J(P))$, and $J(P^k)=J(P)$ for $k\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know holomorphic functions of one variable.
+- atom: ana.conformal.montel
+  capability: recognise
+  reason: Know that bounded sequences of holomorphic functions have convergent subsequences.

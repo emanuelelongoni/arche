@@ -1,0 +1,23 @@
+id: ana.wavelets.concentration
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: A signal needs room in time or in frequency
+gist: If a function lives almost on one set and its transform almost on another, the product of the lengths cannot
+  be much smaller than one.
+body: |-
+  Let $f\in L^2(\mathbb R)$ with $f\ne0$ and the transform $\hat f$. Let $T,W\subseteq\mathbb R$ be measurable sets of finite measure $|T|$ and $|W|$, and let $\varepsilon,\eta\ge0$ with
+  $$\int_{\mathbb R\setminus T}|f|^2\le\varepsilon^2\int|f|^2,\qquad\int_{\mathbb R\setminus W}|\hat f|^2\le\eta^2\int|\hat f|^2.$$
+  Then $\sqrt{|T|\,|W|}\ge1-\varepsilon-\eta$. In particular $|T|\,|W|\ge1$ if $f=0$ almost everywhere outside $T$ and $\hat f=0$ almost everywhere outside $W$. (Donoho and Stark)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the transform and that it preserves the norm.
+relations:
+- relation: same-idea-as
+  target: ana.finfourier.uncertainty
+  reason: There the sets are the supports of a function on a finite group and of its transform.

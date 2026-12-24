@@ -1,0 +1,24 @@
+id: prob.gaussian.slepian
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Slepian's and Fernique's comparison
+gist: Gaussian variables that are less tied to each other have a larger maximum.
+body: |-
+  Let $X$ and $Y$ be Gaussian vectors in $\mathbb R^n$ with mean $0$.
+
+  (a) (Slepian) If $E(X_i^2)=E(Y_i^2)$ and $E(X_iX_j)\le E(Y_iY_j)$ for all $i,j$, then for all real $u_1,\ldots,u_n$
+  $$P(X_i\le u_i\text{ for all }i)\le P(Y_i\le u_i\text{ for all }i).$$
+  So $P(\max_iX_i>u)\ge P(\max_iY_i>u)$ for every real $u$.
+
+  (b) (Fernique) If $E((X_i-X_j)^2)\ge E((Y_i-Y_j)^2)$ for all $i,j$, then $E(\max_iX_i)\ge E(\max_iY_i)$.
+
+  In (b) the variances of $X_i$ and $Y_i$ may be different.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know Gaussian vectors and their covariances.

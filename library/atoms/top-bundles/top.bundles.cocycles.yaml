@@ -1,0 +1,27 @@
+id: top.bundles.cocycles
+kind: statement
+cluster: top-bundles
+status: draft
+title: Vector bundles from invertible matrices
+gist: A bundle is given by the matrices that compare its frames, and isomorphic bundles have matrices that differ
+  by a change of the frames.
+body: |-
+  (a) A bundle map $E\to F$ that is bijective on each fibre is an isomorphism.
+
+  Let $(U_i)$ be an open cover of $X$ and $k\ge0$. A *cocycle* consists of continuous maps $g_{ij}:U_i\cap U_j\to\mathrm{GL}_k(K)$ with $g_{ij}(x)\,g_{jl}(x)=g_{il}(x)$ for all $i,j,l$ and all $x\in U_i\cap U_j\cap U_l$.
+
+  (b) Let $E$ be a vector bundle of rank $k$ with frames $\varphi_i$ over all $U_i$. There is exactly one cocycle with $\varphi_j(x,v)=\varphi_i(x,g_{ij}(x)v)$ for all $x\in U_i\cap U_j$ and $v\in K^k$. Every cocycle belongs to such a vector bundle and frames.
+
+  (c) Two vector bundles with frames over all $U_i$ and with the cocycles $(g_{ij})$ and $(h_{ij})$ are isomorphic if and only if there are continuous maps $a_i:U_i\to\mathrm{GL}_k(K)$ with $h_{ij}(x)=a_i(x)\,g_{ij}(x)\,a_j(x)^{-1}$ for all $i,j$ and $x\in U_i\cap U_j$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.bundle
+  capability: read
+  reason: Know vector bundles and frames.
+relations:
+- relation: generalises
+  target: top.sheaves.line-bundles
+  reason: For rank one the matrices are functions without zeros, and the order of the factors does not matter.

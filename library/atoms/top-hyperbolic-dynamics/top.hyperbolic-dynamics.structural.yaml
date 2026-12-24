@@ -1,0 +1,29 @@
+id: top.hyperbolic-dynamics.structural
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Structural stability of hyperbolic toral automorphisms
+gist: Every map of the torus that is close to a hyperbolic automorphism together with its derivatives is the same
+  map in other coordinates.
+body: |-
+  Let $A$ be a hyperbolic $n$ by $n$ matrix with integer entries and the determinant $1$ or $-1$, and let $|\cdot|$ be an adapted norm. There is $\varepsilon>0$ with the following property. Let $\varphi:\mathbb R^n\to\mathbb R^n$ be continuously differentiable with
+  $$\varphi(x+m)=\varphi(x)\quad(m\in\mathbb Z^n),\qquad|\varphi(x)|\le\varepsilon,\qquad\|D\varphi(x)\|\le\varepsilon\qquad\text{for all }x,$$
+  and let $g$ be the map of the torus $\mathbb T^n$ that is induced by $x\mapsto Ax+\varphi(x)$. Then there is a homeomorphism $h$ of $\mathbb T^n$ with
+  $$h\circ g=f_A\circ h.$$
+  For $\varepsilon\to0$ the homeomorphisms $h$ tend uniformly to the identity.
+
+  Each map $g$ of the torus that is close enough to $f_A$ together with its first derivatives has this form: the difference $g-f_A$ is a map from the torus to a small neighbourhood of $0$ in the torus, so it is given by a small periodic map $\varphi$.
+
+  It follows that $g$ has as many periodic points of each period as $f_A$, and that they are dense.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.toral
+  capability: read
+  reason: Know hyperbolic automorphisms of the torus.
+relations:
+- relation: uses
+  target: top.hyperbolic-dynamics.global
+  reason: The maps are lifted to the whole space.

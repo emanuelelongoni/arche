@@ -1,0 +1,69 @@
+id: ana.wavelets.daubechies.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: The scaling equation determines the products
+gist: The inner products of the function with its translates satisfy linear equations that have only one solution.
+body: |-
+  *The idea*
+
+  Insert the scaling equation into $\int\varphi(x)\varphi(x-l)\,dx$. This expresses these numbers by each other.
+
+  *The argument*
+
+  *Step 1.* The functions $\varphi(x-k)$, $k\in\mathbb Z$, are orthonormal. Let $\alpha_l=\int\varphi(x)\varphi(x-l)\,dx$. Then $\alpha_{-l}=\alpha_l$, and $\alpha_l=0$ for $|l|\ge3$. Insert the scaling equation for both factors and substitute $2x$:
+  $$\alpha_l=\tfrac12\sum_{m,n}c_mc_n\,\alpha_{2l+n-m}=\tfrac12\sum_ja_j\,\alpha_{2l+j},\qquad a_j=\sum_mc_mc_{m+j}.$$
+  Here $a_0=\frac{(1+\sqrt3)^2+(3+\sqrt3)^2+(3-\sqrt3)^2+(1-\sqrt3)^2}{16}=2$, $a_{\pm2}=c_0c_2+c_1c_3=0$, $a_{\pm1}=c_0c_1+c_1c_2+c_2c_3=\frac98$ and $a_{\pm3}=c_0c_3=-\frac18$. For $l=0$ the equation is $\alpha_0=\alpha_0+\frac98\alpha_1-\frac18\alpha_3$. So $\alpha_1=0$. For $l=1$ it is
+  $$\alpha_1=\alpha_2+\tfrac12\bigl(\tfrac98(\alpha_1+\alpha_3)-\tfrac18(\alpha_{-1}+\alpha_5)\bigr).$$
+  So $\alpha_2=0$. The sum of all $\alpha_l$ is $\int\varphi(x)\sum_l\varphi(x-l)\,dx=\int\varphi=\int_0^1\sum_k\varphi(x-k)\,dx=1$. So $\alpha_0=1$.
+
+  *Step 2.* $\varphi$ is the scaling function of a multiresolution analysis, and $\psi$ is a continuous wavelet that is $0$ outside $[-1,2]$. By [[ana.wavelets.daubechies-function]] and the first step $\varphi$ satisfies the three conditions of [[ana.wavelets.compact]] with $N=3$. The wavelet there is $\sum_n(-1)^nc_{1-n}\varphi(2x-n)$. The terms with $n=1,0,-1,-2$ are those of $\psi$. The function $\varphi(2x-n)$ is $0$ outside $[\frac n2,\frac{n+3}2]$, so $\psi$ is $0$ outside $[-1,2]$.
+
+  *Step 3.* We have $\int\psi=0$ and $\int x\,\psi(x)\,dx=0$. By the first step $\int\varphi=1$. As $\int\varphi(2x-n)\,dx=\frac12$, the first integral is $\frac12(c_1-c_0-c_2+c_3)=0$. Let $\mu=\int t\varphi(t)\,dt$. Then $\int x\,\varphi(2x-n)\,dx=\frac14\int(t+n)\varphi(t)\,dt=\frac14(\mu+n)$. So the second integral is
+  $$\tfrac14\mu(c_1-c_0-c_2+c_3)+\tfrac14\bigl(-c_0+c_2-2c_3\bigr)=0,$$
+  since $c_2-c_0=\frac{1-\sqrt3}2=2c_3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.daubechies
+requires:
+- atom: ana.wavelets.daubechies-function
+  capability: apply
+  reason: Use the scaling equation and the two sums.
+- atom: ana.wavelets.compact
+  capability: apply
+  reason: Orthonormal translates are the last condition for a multiresolution analysis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functions $\varphi(x-k)$, $k\in\mathbb Z$, are orthonormal.
+  title: Orthonormal translates
+- id: s2
+  output: $\varphi$ is the scaling function of a multiresolution analysis, and $\psi$ is a continuous wavelet that
+    is $0$ outside $[-1,2]$.
+  title: The basis
+  after:
+  - s1
+- id: s3
+  output: We have $\int\psi=0$ and $\int x\,\psi(x)\,dx=0$.
+  title: Two integrals
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\varphi$ is continuous and $0$ outside $[0,3]$
+  used_in:
+  - s1
+  - s2
+  note: So only the translates by $0,\pm1,\pm2$ overlap.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Daubechies.lean
+  declaration: Arche.Lessons.Wavelets.Daubechies.certificate
+  scope: 'Parts (a), (b) and (c) for the function φ of the certified theorem on the scaling equation, whose existence
+    is part of the conclusion. The proof is that of the text: the linear equations for the products α_l with their
+    numerical coefficients give α₁ = α₂ = 0 and α₀ = 1, the theorem on functions with bounded support is applied
+    with N = 3, and the two integrals are computed from the integral and the first moment of φ.'

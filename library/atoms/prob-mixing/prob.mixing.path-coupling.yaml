@@ -1,0 +1,33 @@
+id: prob.mixing.path-coupling
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Couple only neighbours
+gist: If every two neighbouring states can be moved so that their mean distance shrinks, then all pairs of states
+  can.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$, and let $p_x$ be its row for the state $x$. Let $G$ be a connected graph with the set of vertices $S$. Let $\rho(x,y)$ be the length of a shortest path from $x$ to $y$ in $G$, and $D$ the largest of these numbers. Let $r\ge0$. Suppose that for every edge $xy$ of $G$ there is a joint distribution $w$ of $p_x$ and $p_y$ with
+  $$\sum_{u,v}w(u,v)\,\rho(u,v)\le r.$$
+
+  (a) For all $x,y\in S$ there is a joint distribution $w$ of $p_x$ and $p_y$ with $\sum_{u,v}w(u,v)\,\rho(u,v)\le r\,\rho(x,y)$.
+
+  (b) $\|P^t_x-P^t_y\|\le r^t\rho(x,y)$ for all $x,y$ and $t\ge0$.
+
+  (c) If $\pi$ is a stationary distribution, then $d(t)\le r^tD$.
+
+  The graph has nothing to do with the possible moves of the chain. It only says which states count as neighbours.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.distance
+  capability: read
+  reason: Know joint distributions.
+- atom: prob.mixing.time
+  capability: read
+  reason: Know what is bounded.
+relations:
+- relation: illuminates
+  target: prob.mixing.coupling
+  reason: It builds a coupling for all pairs from one for neighbours.

@@ -1,0 +1,25 @@
+id: geo.conics.dandelin-parabola
+kind: statement
+cluster: geo-conics
+status: draft
+title: A section parallel to a line of the cone is a parabola
+gist: When the plane is exactly as steep as the cone, only one sphere remains, and its circle gives the directrix.
+body: |-
+  Let $C$ be the cone with the axis $\mathbb Rn$, $|n|=1$, and the half angle $\alpha$, where $0<\alpha<\frac\pi2$. Let $E$ be the plane $\langle X,m\rangle=\delta$ with $|m|=1$ and $\delta>0$. Suppose that $\langle m,n\rangle=\sin\alpha$. Put $s=\frac\delta{2\sin\alpha}$.
+
+  (a) The sphere with the centre $sn$ and the radius $s\sin\alpha$ touches the cone in a circle and the plane $E$ in one point $F$.
+
+  (b) The plane $\langle X,n\rangle=s\cos^2\!\alpha$ of this circle meets $E$ in a line $\ell$, and $F$ is not on $\ell$. A point $X\in E$ lies on $C$ if and only if $|X-F|$ is equal to the distance from $X$ to $\ell$.
+
+  So $E\cap C$ is a parabola with the focus $F$ and the directrix $\ell$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.dandelin
+  capability: read
+  reason: Know the cone, the plane and the touching sphere.
+- atom: geo.conics.focal
+  capability: recognise
+  reason: See the set in (b) as a parabola with a given focus and directrix.

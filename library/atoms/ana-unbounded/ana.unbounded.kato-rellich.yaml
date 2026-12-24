@@ -1,0 +1,24 @@
+id: ana.unbounded.kato-rellich
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: Small perturbations of self-adjoint operators
+gist: Adding a symmetric operator that is smaller in the right sense keeps the domain and the self-adjointness.
+body: |-
+  Let $A$ and $B$ be symmetric operators in the complex Hilbert space $H$ with $D(A)\subseteq D(B)$. Let $0\le a<1$ and $b\ge0$ be numbers with
+  $$\|Bx\|\le a\|Ax\|+b\|x\|\qquad\text{for all }x\in D(A).$$
+  Let $A+B$ have the domain $D(A)$.
+
+  (a) (Kato and Rellich) If $A$ is self-adjoint, then $A+B$ is self-adjoint.
+
+  (b) If $A$ is essentially self-adjoint, then $A+B$ is essentially self-adjoint.
+
+  (c) Let $A$ be self-adjoint, and let there be a real number $m$ with $\langle Ax,x\rangle\ge m\|x\|^2$ for all $x\in D(A)$. Then there is a real number $m'$ with $\langle(A+B)x,x\rangle\ge m'\|x\|^2$ for all $x\in D(A)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.self-adjoint
+  capability: read
+  reason: Know self-adjoint and essentially self-adjoint operators.

@@ -1,0 +1,81 @@
+id: ring.differentials.etale.proof
+kind: proof
+cluster: ring-differentials
+status: draft
+title: One linear equation in each step
+gist: Modulo squares of small elements the condition for the root is linear with an invertible coefficient.
+body: |-
+  *The idea*
+
+  Put $b=a+n$ with $n\in N$. If $N^2=0$, then $f(a+n)=f(a)+f'(a)n$.
+
+  *The argument*
+
+  *Step 1.* If $N^m=0$, $f(a)\in N$ and $f'(a)$ is invertible modulo $N$, then there is exactly one $b\in a+N$ with $f(b)=0$. An element of $C$ that is invertible modulo $N$ is invertible: if $uv=1+n$ with $n\in N$, then $1+n$ has the inverse $1-n+n^2-\cdots$, a finite sum. Let first $N^2=0$. For $n\in N$ we have $f(a+n)=f(a)+f'(a)n$. This is $0$ exactly for $n=-f(a)/f'(a)$, and this element lies in $N$. In general we show by induction on $k$ that in $C/N^k$ there is exactly one root $b_k$ in the class of $a$ modulo $N$. For $k=1$ it is the class of $a$. The kernel of $C/N^{k+1}\to C/N^k$ is $N^k/N^{k+1}$, with the square $0$ for $k\ge1$. Take any element of $C/N^{k+1}$ over $b_k$. At it $f$ has a value in the kernel, and $f'$ is invertible, since it is invertible modulo $N$. So there is exactly one root over $b_k$. Each root in $C/N^{k+1}$ in the class of $a$ lies over $b_k$, by uniqueness there. For $k=m$ this is the claim.
+
+  *Step 2.* The algebra $B$ is étale over $R$, and $\Omega_{B/R}=0$. It is finitely presented by definition. A homomorphism $\varphi:B\to C/N$ of $R$-algebras is given by the image $\bar a$ of $x$, for which $f(\bar a)=0$ and $g(\bar a)$ is invertible; the image of $y$ is the inverse. Then $f'(\bar a)$ is invertible too, because $f'(x)$ is so in $B$. Let $N^2=0$. By the first step there is exactly one $b\in C$ in the class $\bar a$ with $f(b)=0$. And $g(b)$ is invertible, since it is so modulo $N$. So there is exactly one lifting. In particular there is at most one, and $\Omega_{B/R}=0$ by [[ring.differentials.square-zero]].
+
+  *Step 3.* If $R=K$ is a field and $f\ne0$, then $B$ is a finite product of finite extensions of $K$ with separable elements. If $f$ is a constant, then $K[x]/(f)=0$, so $B=0$ is the product of no factors. Otherwise let $f=u\,q_1^{e_1}\cdots q_k^{e_k}$ with a constant $u\ne0$ and different monic irreducible polynomials $q_i$. By [[ring.crt.family-product]] $K[x]/(f)$ is the product of the rings $K[x]/(q_i^{e_i})$. If $q_i$ divides $g$, then $g$ is nilpotent in the $i$-th factor, and this factor becomes $0$ when $g$ is made invertible. If $q_i$ does not divide $g$, then $g$ is already invertible there. So $B$ is the product of the remaining factors. Let $i$ be one of them. As $f'$ is invertible in this factor, $q_i$ does not divide $f'$. If $e_i\ge2$, then $q_i$ would divide $f'$. So $e_i=1$, and $f=q_ih$ with $f'=q_i'h+q_ih'$ shows that $q_i$ does not divide $q_i'$. So $q_i'\ne0$, and $q_i$ is separable by [[ring.multiple.irreducible]]. The factor is the field $K[x]/(q_i)$. It is finite over $K$, and it has no differentials over $K$ by the second step with $q_i$ and $1$ in place of $f$ and $g$. So all its elements are separable over $K$ by [[ring.differentials.separable]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.differentials.etale
+requires:
+- atom: ring.differentials.square-zero
+  capability: apply
+  reason: Without differentials there is at most one lifting, and conversely.
+- atom: ring.crt.family-product
+  capability: apply
+  reason: A product of coprime polynomials splits the quotient ring into factors.
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: An irreducible polynomial that divides its derivative is not separable.
+- atom: ring.differentials.separable
+  capability: read
+  reason: Know what it means for a field extension that the differentials vanish.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $N^m=0$, $f(a)\in N$ and $f'(a)$ is invertible modulo $N$, then there is exactly one $b\in a+N$ with
+    $f(b)=0$.
+  title: Small corrections
+- id: s2
+  output: The algebra $B$ is étale over $R$, and $\Omega_{B/R}=0$.
+  title: Liftings
+  after:
+  - s1
+- id: s3
+  output: If $R=K$ is a field and $f\ne0$, then $B$ is a finite product of finite extensions of $K$ with separable
+    elements.
+  title: Over a field
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f'(x)$ is invertible in $B$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $N^m=0$
+  used_in:
+  - s1
+  note: In a ring that is complete one can pass to the limit.
+- hypothesis: $f(a)\in N$, and $f'(a)$ is invertible modulo $N$
+  used_in:
+  - s1
+- hypothesis: $R$ is a field and $f\ne0$
+  used_in:
+  - s3
+  note: So $f$ is a product of finitely many irreducible polynomials.
+lean:
+  path: lean/Arche/Lessons/Differentials/EtaleField.lean
+  declaration: Arche.Lessons.Differentials.EtaleField.certificate
+  scope: Parts (a), (b) and (c), for B = R[x,y]/(f, gy - 1); etale means exactly one lifting (test algebras in every
+    universe) and finitely presented. Steps 1 and 2 are in Etale.lean; the induction of step 1 takes place in C
+    with congruences modulo N^k instead of in the rings C/N^k, and the case N^2 = 0 is not treated separately. Step
+    3 uses the Chinese remainder theorem for the prime powers in f, shows that the exponent is 1 where the prime
+    does not divide g, and gets separability from step 2 and the certificate of ring.differentials.separable.

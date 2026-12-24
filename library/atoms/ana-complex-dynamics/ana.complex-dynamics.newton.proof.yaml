@@ -1,0 +1,64 @@
+id: ana.complex-dynamics.newton.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: A coordinate in which the method is squaring
+gist: The quotient of the distances from the two zeros, taken as a complex number, is squared in each step.
+body: |-
+  *The idea*
+
+  Let $\varphi(z)=\frac{z-a}{z-b}$. The zeros $a$ and $b$ correspond to $0$ and $\infty$. In this coordinate a step of Newton's method is the map $w\mapsto w^2$.
+
+  *The argument*
+
+  *Step 1.* If $z\ne\frac{a+b}2$, then
+  $$N(z)-a=\frac{(z-a)^2}{2z-a-b},\qquad N(z)-b=\frac{(z-b)^2}{2z-a-b}.$$
+  So $N(z)=b$ only for $z=b$, and $\varphi(N(z))=\varphi(z)^2$ for $z\ne b$. The first formula holds because $z^2-ab-a(2z-a-b)=(z-a)^2$, and the second one follows by exchanging $a$ and $b$.
+
+  *Step 2.* Part (a) holds. Let $|z_0-a|<|z_0-b|$. Then $z_0\ne b$ and $|\varphi(z_0)|<1$. The point $\frac{a+b}2$ has $\varphi=-1$. By the first step and induction all $z_n$ are defined, are different from $b$, and $\varphi(z_n)=\varphi(z_0)^{2^n}\to0$. From $w=\frac{z-a}{z-b}$ with $w\ne1$ we get $z=\frac{a-bw}{1-w}$. So $z_n\to a$. The other claim follows by exchanging $a$ and $b$.
+
+  *Step 3.* Part (b) holds. The condition $|z-a|=|z-b|$ says $|\varphi(z)|=1$. By the first step it passes from $z_n$ to $z_{n+1}$. Suppose that $z_n\to z$ in $\mathbb C$. Then $|z-a|=|z-b|$, so $z\ne b$. By continuity $\varphi(z)=\varphi(z)^2$. As $|\varphi(z)|=1$, this gives $\varphi(z)=1$, so $z-a=z-b$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  On the line the method behaves like the map $w\mapsto w^2$ on the unit circle, which means like doubling an angle. Cayley also asked for the corresponding regions for polynomials of the degree $3$. There the boundaries are complicated Julia sets.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.newton
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $z\ne\frac{a+b}2$, then $N(z)-a=\frac{(z-a)^2}{2z-a-b},\qquad N(z)-b=\frac{(z-b)^2}{2z-a-b}$.
+  title: The new coordinate
+- id: s2
+  output: Part (a) holds.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The line in the middle
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a\ne b$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: If the two zeros are equal, each step halves the distance from the zero.
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Newton.lean
+  declaration: Arche.Lessons.ComplexDynamics.Newton.newton
+  scope: 'The formula for N (with P'' ≠ 0 off the midpoint) and parts (a) and (b), both cases of (a). A sequence
+    that stops at the midpoint is modelled by z : ℕ → ℂ with z(n+1) = N(z(n)) as long as none of z(0), …, z(n) is
+    the midpoint; z(n) counts as defined if no earlier term is the midpoint. The proof uses the coordinate (z-a)/(z-b),
+    in which a step is squaring, in the three steps of the prose. The remarks are not formalised.'

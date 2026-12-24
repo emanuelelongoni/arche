@@ -1,0 +1,30 @@
+id: logic.termination.well-quasi-order
+kind: statement
+cluster: logic-termination
+status: draft
+title: Well-quasi-orders
+gist: Three ways to say that an order has no infinite sequence without an increase, and why pairs keep this property.
+body: |-
+  A *quasi-order* on a set $X$ is a relation $\le$ with $x\le x$ for all $x$, and with $x\le z$ whenever $x\le y$ and $y\le z$. It is a *well-quasi-order* if for every infinite sequence $x_1,x_2,\ldots$ in $X$ there are $i<j$ with $x_i\le x_j$. A sequence without such a pair is called *bad*.
+
+  For a quasi-order $\le$ on $X$ the following are equivalent:
+
+  (a) it is a well-quasi-order;
+
+  (b) every infinite sequence has an infinite subsequence $x_{n_1}\le x_{n_2}\le x_{n_3}\le\cdots$ with $n_1<n_2<\cdots$;
+
+  (c) every subset $M$ of $X$ has a finite subset $F$ such that for each $y\in M$ there is $x\in F$ with $x\le y$.
+
+  (d) If $X$ and $Y$ have well-quasi-orders, then so has $X\times Y$ with $(x,y)\le(x',y')$ if $x\le x'$ and $y\le y'$. So $\mathbb N^n$ has a well-quasi-order for every $n\ge0$, where vectors are compared entry by entry.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.infinite
+  capability: read
+  reason: Know infinite subsets on which all pairs have one colour.
+relations:
+- relation: generalises
+  target: ring.groebner.dickson
+  reason: Part (c) for the vectors of natural numbers is Dickson's lemma.

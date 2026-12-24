@@ -1,0 +1,98 @@
+id: geo.classical-varieties.twenty-seven.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: Five planes through each line
+gist: Turn a plane about a line of the surface, and count when the rest of the section breaks into two lines.
+body: |-
+  *The idea*
+
+  A plane through $\ell$ cuts $S$ in $\ell$ and a conic. The conic consists of two lines if a determinant is $0$. The determinant is a form of degree five in the parameters of the plane, and smoothness makes its zeros simple.
+
+  *The argument*
+
+  Let $\ell$ be a line on $S$, and choose coordinates $x,y,z,t$ such that $\ell$ is given by $z=t=0$. As $F$ is $0$ on $\ell$,
+  $$F=Ax^2+Bxy+Cy^2+Dx+Ey+G,$$
+  where $A,B,C$ are forms of degree $1$, $D,E$ of degree $2$ and $G$ of degree $3$ in $z,t$. Let
+  $$\Delta=4ACG+BDE-AE^2-CD^2-B^2G,$$
+  which is a form of degree $5$ in $z,t$ or $0$.
+
+  *Step 1.* The plane through $\ell$ and the point $(0,0,\mu,\nu)$ contains further lines of $S$ if and only if $\Delta(\mu,\nu)=0$, and then it contains exactly two. On this plane $x,y,w$ are coordinates, with $(z,t)=(w\mu,w\nu)$. There
+  $$F=w\,(Ax^2+Bxy+Cy^2+Dxw+Eyw+Gw^2),$$
+  where $A,\ldots,G$ have their values at $(\mu,\nu)$. The bracket is a quadratic form $k$ in three variables. The determinant of its second partial derivatives is $2\Delta(\mu,\nu)$. So $k$ is a product of two linear forms exactly if $\Delta(\mu,\nu)=0$. If so, by (b) of [[geo.classical-varieties.plane-sections]] the two factors and $w$ are not $0$, and no two of them are proportional, so there are exactly two further lines. Conversely, if the plane contains a further line of $S$, then by (c) there $F$ is a product of three linear forms on the plane. One of them is $w$, so $k$ is a product.
+
+  *Step 2.* No zero of $\Delta$ is a double zero, and $\Delta$ is not the form $0$. We may change the coordinates $z,t$ and assume that $\Delta(1,0)=0$. It is enough to show that $t^2$ does not divide $\Delta$. We may also change the basis of $\ell$ and add vectors of $\ell$ to the other two basis vectors. As $2\Delta$ is the determinant of the second partial derivatives of $k$, this multiplies $\Delta$ only by a nonzero constant. By the first step the plane $t=0$ contains two further lines $m,m'$ of $S$. Let $P$ be their common point.
+
+  First let $P$ not be on $\ell$. Choose the coordinates $x,y,z$ in the plane $t=0$ such that $P=[0:0:1:0]$ and $m,m'$ are given by $x=0$ and $y=0$. Then $F(x,y,z,0)$ is a multiple of $xyz$, and we may scale to make it $xyz$. So $B=z+\beta t$ with $\beta\in K$, and $A,C,D,E,G$ are divisible by $t$. Modulo $t^2$ only one term of $\Delta$ remains, and $\Delta\equiv-z^2G$. At the point $P$ all partial derivatives of $F$ except $\partial_tF$ are $0$. So $\partial_tF(0,0,1,0)\ne0$. This number is the coefficient of $z^2t$ in $G$. So $t^2$ does not divide $\Delta$.
+
+  Now let $P$ be on $\ell$. Choose the coordinates such that $P=[1:0:0:0]$, that $\ell$ is still given by $z=t=0$ and that $m,m'$ are given in the plane $t=0$ by $y=0$ and $y=z$. Then after scaling $F(x,y,z,0)=zy(y-z)=y^2z-yz^2$. So $C\equiv z$ and $E\equiv-z^2$ modulo $t$, and $A,B,D,G$ are divisible by $t$. Modulo $t^2$ we get $\Delta\equiv-AE^2\equiv-Az^4$. As before $\partial_tF(1,0,0,0)\ne0$. This number is the coefficient of $x^2t$ in $F$, so $A=at$ with $a\ne0$. So $t^2$ does not divide $\Delta$.
+
+  As $K$ is algebraically closed, $\Delta$ has a zero $(\mu,\nu)\ne(0,0)$. By what was shown, $\Delta$ is not the form $0$.
+
+  *Step 3.* Part (b) holds. By the second step $\Delta$ is a form of degree $5$ with five different zeros $[\mu:\nu]$. By the first step exactly five planes through $\ell$ contain further lines of $S$, and each contains two. Two different planes through $\ell$ have only $\ell$ in common, so these are ten different lines. In a plane any two lines meet, so all ten meet $\ell$. Conversely a line that meets $\ell$ lies with $\ell$ in a plane.
+
+  *Step 4.* Part (a) holds. By [[geo.classical-varieties.cubic-line]] there is a line $\ell_1$ on $S$. By (b) there is a plane $E$ that contains $\ell_1$ and exactly two further lines $\ell_2,\ell_3$ of $S$. Let $m$ be any other line on $S$. It is not in $E$, so it meets $E$ in one point $P$. As $F$ is on $E$ a product of three linear forms that define $\ell_1,\ell_2,\ell_3$, $P$ lies on one of these lines. Suppose that it lies on two of them. By (a) of [[geo.classical-varieties.plane-sections]] these two lie in the tangent plane $T_P$, so $T_P=E$. But $m$ lies in $T_P$ too, a contradiction. So $m$ meets exactly one of $\ell_1,\ell_2,\ell_3$. By (b) each $\ell_i$ meets exactly ten other lines on $S$. Two of them are in $E$, so eight are not. So $S$ contains $3+3\cdot8=27$ lines. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.twenty-seven
+requires:
+- atom: geo.classical-varieties.cubic-line
+  capability: apply
+  reason: Start with one line on the surface.
+- atom: geo.classical-varieties.plane-sections
+  capability: apply
+  reason: Exclude double lines and describe the lines through a point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The plane through $\ell$ and the point $(0,0,\mu,\nu)$ contains further lines of $S$ if and only if $\Delta(\mu,\nu)=0$,
+    and then it contains exactly two.
+  title: The rest of a plane section
+- id: s2
+  output: No zero of $\Delta$ is a double zero, and $\Delta$ is not the form $0$.
+  title: The zeros are simple
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Ten lines meet a given line
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: All lines
+  after:
+  - s3
+hypotheses:
+- hypothesis: F is smooth
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: K is algebraically closed
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: the characteristic is not two
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/TwentySeven.lean
+  declaration: Arche.Lessons.ClassicalVarieties.TwentySeven.twenty_seven
+  scope: 'For every smooth cubic form in four variables over any algebraically closed field of characteristic 0:
+    (a) the set of the lines on the surface is finite with 27 elements; (b) for each line exactly five planes through
+    it contain further lines, each exactly two, and the ten lines of these planes are exactly the other lines that
+    meet it. The steps of the prose, in the files ResidualConic, FivePlanes, TenLines and TwentySeven: the residual
+    conic and Δ, simple zeros in the two cases for the common point P, five zeros, 3 + 3·8. Different from the prose:
+    in Step 2 the derivative of Δ is computed for a general basis, as a discriminant that is not 0 times the derivative
+    of F at P across the plane, instead of modulo t² in special coordinates.'

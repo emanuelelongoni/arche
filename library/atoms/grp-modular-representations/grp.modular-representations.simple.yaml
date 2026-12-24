@@ -1,0 +1,25 @@
+id: grp.modular-representations.simple
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: How many simple modules there are
+gist: Over an algebraically closed field of characteristic p the simple modules are counted by the conjugacy classes of elements whose order is not
+  divisible by p.
+body: (Brauer) Let $p$ be a prime number, $K$ an algebraically closed field of characteristic $p$, and $G$ a finite
+  group. An element of $G$ is *$p$-regular* if its order is not divisible by $p$. The number of simple $K[G]$-modules,
+  up to isomorphism, is equal to the number of conjugacy classes of $p$-regular elements of $G$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know what a simple module is.
+- atom: grp.chars.group-algebra
+  capability: read
+  reason: Compare with the count over the complex numbers.
+relations:
+- relation: generalises
+  target: grp.chars.group-algebra
+  reason: Over the complex numbers all conjugacy classes count.

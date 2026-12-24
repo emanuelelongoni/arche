@@ -1,0 +1,88 @@
+id: cat.monoidal.traces.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Slide an arrow around the loop
+gist: The trace is a closed string with a bead on it, and the bead can be moved through the bends.
+body: |-
+  *The idea*
+
+  Draw the trace as a loop. An arrow $f:X\to Y$ on the string can slide through a bend. On the other side of the bend it becomes an arrow $f^*:Y^*\to X^*$ in the other direction.
+
+  *The argument*
+
+  *Step 1.* For $f:X\to Y$ let $f^*=(\mathrm{ev}_Y\otimes1_{X^*})\circ(1_{Y^*}\otimes f\otimes1_{X^*})\circ(1_{Y^*}\otimes\mathrm{coev}_X):Y^*\to X^*$; then
+  $$(f\otimes1_{X^*})\,\mathrm{coev}_X=(1_Y\otimes f^*)\,\mathrm{coev}_Y,\qquad\mathrm{ev}_X\,(f^*\otimes1_X)=\mathrm{ev}_Y\,(1_{Y^*}\otimes f).$$
+  Insert the definition of $f^*$ and use interchange. The right side of the first equation is
+  $$\bigl([(1_Y\otimes\mathrm{ev}_Y)(\mathrm{coev}_Y\otimes1_Y)]\otimes1_{X^*}\bigr)(f\otimes1_{X^*})\,\mathrm{coev}_X=(f\otimes1_{X^*})\,\mathrm{coev}_X.$$
+  The left side of the second equation is $\mathrm{ev}_Y\,(1_{Y^*}\otimes f)\,\bigl(1_{Y^*}\otimes[(1_X\otimes\mathrm{ev}_X)(\mathrm{coev}_X\otimes1_X)]\bigr)=\mathrm{ev}_Y\,(1_{Y^*}\otimes f)$.
+
+  *Step 2.* Part (b) holds. By the first step, interchange, and the naturality of $c$
+  $$\begin{aligned}\operatorname{tr}(gf)&=\mathrm{ev}_X\,c_{X,X^*}\,(g\otimes1)(f\otimes1)\,\mathrm{coev}_X=\mathrm{ev}_X\,c_{X,X^*}\,(g\otimes1)(1\otimes f^*)\,\mathrm{coev}_Y\\&=\mathrm{ev}_X\,c_{X,X^*}\,(1\otimes f^*)(g\otimes1)\,\mathrm{coev}_Y=\mathrm{ev}_X\,(f^*\otimes1)\,c_{X,Y^*}\,(g\otimes1)\,\mathrm{coev}_Y\\&=\mathrm{ev}_Y\,(1\otimes f)\,c_{X,Y^*}\,(g\otimes1)\,\mathrm{coev}_Y=\mathrm{ev}_Y\,c_{Y,Y^*}\,(f\otimes1)(g\otimes1)\,\mathrm{coev}_Y=\operatorname{tr}(fg).\end{aligned}$$
+
+  *Step 3.* Part (a) holds. Let $(X',\mathrm{ev}',\mathrm{coev}')$ be another left dual and $\varphi:X^*\to X'$ the isomorphism in [[cat.monoidal.duals]] (a). So $\mathrm{coev}'=(1\otimes\varphi)\,\mathrm{coev}_X$ and $\mathrm{ev}'\,(\varphi\otimes1)=\mathrm{ev}_X$. As $c$ is natural,
+  $$\mathrm{ev}'\,c_{X,X'}\,(f\otimes1)(1\otimes\varphi)\,\mathrm{coev}_X=\mathrm{ev}'\,(\varphi\otimes1)\,c_{X,X^*}\,(f\otimes1)\,\mathrm{coev}_X=\operatorname{tr}(f).$$
+
+  *Step 4.* Part (c) holds. By (a) we can choose the left dual. Let $e_1,\ldots,e_n$ be a basis, $e_i^*$ the coordinate functions, and take the space of linear maps to $k$ with $\mathrm{ev}(\xi\otimes v)=\xi(v)$ and $\mathrm{coev}(1)=\sum e_i\otimes e_i^*$. This is a left dual, as in [[cat.monoidal.duals]] (c). The exchange is $v\otimes w\mapsto w\otimes v$. So $\operatorname{tr}(f)$ sends $1$ to $\sum_ie_i^*(f(e_i))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.traces
+requires:
+- atom: cat.monoidal.traces
+  capability: read
+  reason: Know the definition and the claims.
+- atom: cat.monoidal.duals
+  capability: apply
+  reason: Use the triangle identities and the comparison of two duals.
+- atom: cat.monoidal.braided
+  capability: apply
+  reason: Use that the exchange is natural.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f:X\to Y$ let $f^*=(\mathrm{ev}_Y\otimes1_{X^*})\circ(1_{Y^*}\otimes f\otimes1_{X^*})\circ(1_{Y^*}\otimes\mathrm{coev}_X):Y^*\to
+    X^*$; then $(f\otimes1_{X^*})\,\mathrm{coev}_X=(1_Y\otimes f^*)\,\mathrm{coev}_Y,\qquad\mathrm{ev}_X\,(f^*\otimes1_X)=\mathrm{ev}_Y\,(1_{Y^*}\otimes
+    f)$.
+  title: The transposed arrow
+- id: s2
+  output: Part (b) holds.
+  title: Two factors
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Another dual
+- id: s4
+  output: Part (c) holds.
+  title: Matrices
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ and $Y$ have left duals.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The exchange $c$ is natural.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $c_{Y,X}\circ c_{X,Y}=1$.
+  used_in: []
+  note: The proof uses only that the exchange is natural.
+- hypothesis: For (c), the dimension of the vector space is finite.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Monoidal/Traces.lean
+  declaration: Arche.Lessons.Monoidal.Traces.traces
+  scope: All parts, by the steps of the prose with the transposed arrow. Parts (a) and (b) hold in any symmetric
+    monoidal category for all choices of left duals (Mathlib's ExactPairing X X', the orientation of the atom).
+    Part (c) is proved for every left dual and every basis, with the diagonal entries of Mathlib's matrix of f;
+    the dimension of a vector space is n · 1.

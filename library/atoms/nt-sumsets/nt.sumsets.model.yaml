@@ -1,0 +1,21 @@
+id: nt.sumsets.model
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: A large part behaves like a set of residues
+gist: A set of integers with few sums has a large part that is an exact copy of a dense set of residues, as far
+  as short sums are concerned.
+body: |-
+  Let $s\ge2$ be an integer, let $A$ be a finite nonempty set of integers, and let $sA-sA$ be the set of all $a_1+\cdots+a_s-a_1'-\cdots-a_s'$ with members in $A$. Let $N\ge|sA-sA|$ be an integer.
+
+  (Ruzsa) There are $A'\subseteq A$ with $|A'|\ge\frac{|A|}s$ and a map $\varphi:A'\to\mathbb Z/N$ such that for all $a_1,\ldots,a_s,a_1',\ldots,a_s'\in A'$
+  $$a_1+\cdots+a_s=a_1'+\cdots+a_s'\quad\Longleftrightarrow\quad\varphi(a_1)+\cdots+\varphi(a_s)=\varphi(a_1')+\cdots+\varphi(a_s').$$
+  In particular $\varphi$ is injective.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.incidence.plunnecke
+  capability: recognise
+  reason: Know that few sums imply few longer sums and differences.

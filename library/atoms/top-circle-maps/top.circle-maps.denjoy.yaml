@@ -1,0 +1,23 @@
+id: top.circle-maps.denjoy
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Denjoy's theorem
+gist: A smooth circle map with irrational rotation number is conjugate to a rotation if its derivative has bounded
+  variation.
+body: |-
+  (Denjoy) Let $F$ be a lift of $f$ with a continuous derivative $F'>0$ and an irrational rotation number $\alpha$. Suppose that $F'$ has bounded variation on $[0,1]$: there is a number $W$ with $\sum_{i=1}^m|F'(t_i)-F'(t_{i-1})|\le W$ for all $0\le t_0\le\cdots\le t_m\le1$. Then $f$ is conjugate to the rotation by $\alpha$, and the orbit of every point of the circle is dense.
+
+  In particular this holds if $F$ has two continuous derivatives and $F'>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.semiconjugacy
+  capability: read
+  reason: Know what can go wrong for a map that is only continuous.
+relations:
+- relation: contrasts-with
+  target: top.circle-maps.counterexample
+  reason: A continuous derivative without bounded variation is not enough.

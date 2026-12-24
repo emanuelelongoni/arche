@@ -1,0 +1,27 @@
+id: comb.flows.global-cut
+kind: statement
+cluster: comb-flows
+status: draft
+title: How many smallest cuts can a network have?
+gist: Random contraction finds each smallest cut with a noticeable probability, so there cannot be many of them.
+body: |-
+  Let $V$ be a set with $n\ge2$ points and a symmetric capacity $c$. For $S\subseteq V$ let $d(S)=c(S,V\setminus S)$. Suppose that the network is *connected*: $d(S)>0$ if $S\ne\emptyset$ and $S\ne V$. A *division* of $V$ is a partition $\{S,V\setminus S\}$ into two nonempty sets, and it is a *smallest cut* if $d(S)$ has the smallest value of all divisions.
+
+  (Karger) *Random contraction* begins with the partition of $V$ into single points. As long as there are more than two classes, it chooses two different classes $A,B$ with a probability proportional to $c(A,B)$ and replaces them by $A\cup B$.
+
+  (a) Each smallest cut is the result of random contraction with a probability of at least $\frac2{n(n-1)}$.
+
+  (b) There are at most $\frac{n(n-1)}2$ smallest cuts.
+
+  (c) Let $n\ge3$, let the points be arranged in a circle, and let $c=1$ for neighbours and $c=0$ for all other pairs. Then there are exactly $\frac{n(n-1)}2$ smallest cuts.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.uncrossing
+  capability: read
+  reason: Know symmetric capacities and the function $d$.
+- atom: prob.finite.space
+  capability: read
+  reason: Know probabilities on a finite set.

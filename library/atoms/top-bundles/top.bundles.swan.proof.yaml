@@ -1,0 +1,63 @@
+id: top.bundles.swan.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: A matrix of functions is a function to matrices
+gist: A projection of a free module over the ring of functions is a continuous family of projections.
+body: |-
+  *The argument*
+
+  A continuous map $X\to M_{M\times N}(K)$ is the same as an $M\times N$ matrix over $C(X)$.
+
+  *Step 1.* For a continuous family $p:X\to M_N(K)$ with $p^2=p$ the module $\Gamma(E_p)$ is $p\,C(X)^N$, and for every vector bundle $E$ the module $\Gamma(E)$ is finitely generated and projective. A section of $E_p$ is a continuous map $s:X\to K^N$ with $p(x)s(x)=s(x)$ for all $x$. So it is an element of $C(X)^N$ with $ps=s$. We have $C(X)^N=p\,C(X)^N\oplus(1-p)\,C(X)^N$. So $\Gamma(E_p)$ is a summand of a free module with $N$ generators. By [[mod.exact.projective]] it is projective. By [[top.bundles.complement]] every $E$ is isomorphic to some $E_p$.
+
+  *Step 2.* For every $C(X)$-linear map $\Phi:\Gamma(E)\to\Gamma(F)$ there is exactly one bundle map $\varphi$ with $\Phi(s)=\varphi\circ s$ for all $s$. We may assume $E=E_p$ and $F=E_q$ with $p:X\to M_N(K)$ and $q:X\to M_M(K)$. The map $s\mapsto\Phi(ps)$ from $C(X)^N$ to $\Gamma(E_q)\subseteq C(X)^M$ is given by a matrix $B$ over $C(X)$. For $s\in\Gamma(E_p)$ we have $\Phi(s)=\Phi(ps)=Bs$, which means $\Phi(s)(x)=B(x)s(x)$. If $v$ is in the fibre of $E_p$ at $x$, then $y\mapsto p(y)v$ is a section with the value $v$ at $x$. So $B(x)v$ is in the fibre of $E_q$ at $x$, and $\varphi(x,v)=(x,B(x)v)$ is a bundle map with $\Phi(s)=\varphi\circ s$. It is the only one, because each $v$ is the value of a section. If $\Phi$ is bijective, the bundle map for $\Phi^{-1}$ is the inverse of $\varphi$ by the uniqueness.
+
+  *Step 3.* Every finitely generated projective module $P$ over $C(X)$ is isomorphic to $\Gamma(E_p)$ for some $p$. There is a surjective linear map $\beta:C(X)^N\to P$. As $P$ is projective, there is a linear map $\alpha:P\to C(X)^N$ with $\beta\circ\alpha=1$. The map $\alpha\circ\beta$ is given by a matrix $p$ over $C(X)$ with $p^2=p$, and $\alpha$ is an isomorphism from $P$ to its image $p\,C(X)^N$. By [[top.bundles.projections]] (a) $E_p$ is a vector bundle. By the first step $\Gamma(E_p)=p\,C(X)^N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.swan
+requires:
+- atom: top.bundles.complement
+  capability: apply
+  reason: Write a bundle by a family of projections.
+- atom: top.bundles.projections
+  capability: apply
+  reason: Obtain a bundle from a family of projections.
+- atom: mod.exact.projective
+  capability: apply
+  reason: Use that projective modules are the summands of free ones.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a continuous family $p:X\to M_N(K)$ with $p^2=p$ the module $\Gamma(E_p)$ is $p\,C(X)^N$, and for
+    every vector bundle $E$ the module $\Gamma(E)$ is finitely generated and projective.
+  title: The sections of the bundle of a family
+- id: s2
+  output: For every $C(X)$-linear map $\Phi:\Gamma(E)\to\Gamma(F)$ there is exactly one bundle map $\varphi$ with
+    $\Phi(s)=\varphi\circ s$ for all $s$.
+  title: Linear maps
+  after:
+  - s1
+- id: s3
+  output: Every finitely generated projective module $P$ over $C(X)$ is isomorphic to $\Gamma(E_p)$ for some $p$.
+  title: Every projective module
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is a compact Hausdorff space
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Swan.lean
+  declaration: Arche.Lessons.VectorBundles.Swan.swan
+  scope: 'Parts (a), (b) and (c) over ℝ and ℂ for a compact Hausdorff space; the rank may vary from point to point.
+    Γ(E) is the module of the continuous sections over C(X), built in Sections.lean. The three steps of the text:
+    Γ(E_p) = p C(X)^N is a summand of a free module, a linear map is a matrix of functions and gives exactly one
+    bundle map, and a projective module is the image of a matrix p with p² = p. That E ≅ F follows from an isomorphism
+    of modules is proved by the uniqueness, as in the text.'

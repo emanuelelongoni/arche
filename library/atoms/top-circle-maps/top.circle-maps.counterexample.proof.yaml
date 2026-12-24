@@ -1,0 +1,90 @@
+id: top.circle-maps.counterexample.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: Put a gap at every point of an orbit
+gist: Replace each point of one orbit of the rotation by a short interval and map these intervals to each other
+  with derivatives that tend to one.
+body: |-
+  *The idea*
+
+  Cut the circle at the points $n\alpha$ and insert an interval of length $\ell_n$ at each of them. The new map sends the interval with the number $n$ to the one with the number $n+1$. If $\frac{\ell_{n+1}}{\ell_n}\to1$, its derivative can be continuous.
+
+  *The argument*
+
+  For $n\in\mathbb Z$ let $\ell_n=\frac1{(|n|+2)(|n|+3)}$. Then $\sum_{n\in\mathbb Z}\ell_n=2\cdot\frac12-\frac16=\frac56$.
+
+  *Step 1.* The formula
+  $$A(x)=\frac x6+\sum_{n\in\mathbb Z}\ell_n\bigl(\lceil x-n\alpha\rceil-\lceil-n\alpha\rceil\bigr)$$
+  defines a strictly increasing function with $A(0)=0$, $A(x+1)=A(x)+1$ and
+  $$A(y)-A(x)=\frac{y-x}6+\sum_{n\in\mathbb Z}\ell_n\cdot\#\{m\in\mathbb Z:x\le n\alpha+m<y\}\qquad(x<y).$$
+  The brackets are at most $|x|+1$ in absolute value, so the series converges, and $\lceil y-n\alpha\rceil-\lceil x-n\alpha\rceil$ is the number of the integers $m$ with $x-n\alpha\le m<y-n\alpha$. For integers $n,m$ let $I_{n,m}=[A(n\alpha+m),A(n\alpha+m)+\ell_n]$. As $\alpha$ is irrational, the numbers $n\alpha+m$ are different. By the formula $A(y)>A(n\alpha+m)+\ell_n$ for all $y>n\alpha+m$. So the intervals $I_{n,m}$ are pairwise disjoint. The interval $I_{n,m}$ lies between $A(x)$ and $A(y)$ if $x\le n\alpha+m<y$. If $n\alpha+m<x$ it lies to the left of $A(x)$, and if $n\alpha+m\ge y$ to the right of $A(y)$ or it starts there.
+
+  *Step 2.* There is a continuous function $g>0$ with period $1$ that is $1$ outside of all $I_{n,m}$ and has the integral $\ell_{n+1}$ over $I_{n,m}$. For $t=A(n\alpha+m)+s$ with $0\le s\le\ell_n$ let
+  $$g(t)=1+\frac{6(\ell_{n+1}-\ell_n)}{\ell_n^3}\,s(\ell_n-s).$$
+  Since $\int_0^{\ell}s(\ell-s)\,ds=\frac{\ell^3}6$, the integral is as claimed. The second term is $0$ at both ends. Its absolute value is at most $\frac32\bigl|\frac{\ell_{n+1}}{\ell_n}-1\bigr|$. For $n\ge0$ we have $\frac{\ell_{n+1}}{\ell_n}=\frac{n+2}{n+4}\ge\frac12$, and for $n=-k<0$ it is $\frac{k+3}{k+1}>1$. So $g\ge\frac14$, and the bound is at most $\frac3{|n|+1}$ in all cases. For each $n$ the second terms for all $m$ together form a continuous function $\varphi_n$ with period $1$. So $g=1+\sum_n\varphi_n$ is the uniform limit of continuous functions, because at each point at most one $\varphi_n$ is not $0$, and $\max|\varphi_n|\to0$.
+
+  *Step 3.* Let $F(t)=A(\alpha)+\int_0^tg(u)\,du$. Then $F$ is a lift with the continuous derivative $g>0$, and $F(A(x))=A(x+\alpha)$ for all $x$. For $x<y$ the first two steps give
+  $$\int_{A(x)}^{A(y)}g(u)\,du=A(y)-A(x)+\sum_n(\ell_{n+1}-\ell_n)\cdot\#\{m:x\le n\alpha+m<y\}=\frac{y-x}6+\sum_n\ell_{n+1}\cdot\#\{m:x\le n\alpha+m<y\}.$$
+  The last number of integers is also the number of $m$ with $x+\alpha\le(n+1)\alpha+m<y+\alpha$. So the right side is $A(y+\alpha)-A(x+\alpha)$. The integral may be taken term by term, because the series for $g$ converges uniformly. With $x=0$ or $y=0$ we get $F(A(x))=A(x+\alpha)$. For $y=x+1$ the integral is $1$. As $g$ has period $1$, $F(t+1)=F(t)+1$ for all $t$.
+
+  *Step 4.* We have $\rho(F)=\alpha$, and no orbit of $f$ is dense. By the third step $F^n(0)=A(n\alpha)$. For $0\le x\le1$ both $x$ and $A(x)$ lie in $[0,1]$, so $|A(x)-x|\le1$ for all $x$. Hence $\rho(F)=\lim\frac{A(n\alpha)}n=\alpha$. No value of $A$ lies in the open interval $(0,\ell_0)$ or its translates by integers, because $A(x)\le0$ for $x\le0$ and $A(x)>\ell_0$ for $x>0$. So the orbit of the point $0$ of the circle never enters the arc of $(0,\ell_0)$, and it is not dense. If another orbit were dense, all orbits would be dense by [[top.circle-maps.semiconjugacy]] (c). So no orbit is dense. The rotation by an irrational number has dense orbits, so $f$ is not conjugate to it. If $f$ were conjugate to the rotation by a rational number, some power of $f$ would be the identity, and $\rho(F)$ would be rational by [[top.dynamics.rotation-number]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.counterexample
+requires:
+- atom: top.circle-maps.semiconjugacy
+  capability: apply
+  reason: Conclude that no orbit is dense.
+- atom: top.dynamics.rotation-number
+  capability: apply
+  reason: Exclude rotations by a rational number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'The formula $A(x)=\frac x6+\sum_{n\in\mathbb Z}\ell_n\bigl(\lceil
+    x-n\alpha\rceil-\lceil-n\alpha\rceil\bigr)$ defines a strictly increasing function with $A(0)=0$,
+    $A(x+1)=A(x)+1$ and $A(y)-A(x)=\frac{y-x}6+\sum_{n\in\mathbb Z}\ell_n\cdot\#\{m\in\mathbb Z:x\le n\alpha+m<y\}$
+    for $x<y$.'
+  title: A function with jumps
+- id: s2
+  output: There is a continuous function $g>0$ with period $1$ that is $1$ outside of all $I_{n,m}$ and has the
+    integral $\ell_{n+1}$ over $I_{n,m}$.
+  title: The derivative
+  after:
+  - s1
+- id: s3
+  output: 'The function $F(t)=A(\alpha)+\int_0^tg(u)\,du$ is a lift with the continuous derivative $g>0$, and
+    $F(A(x))=A(x+\alpha)$ for all $x$.'
+  title: The map moves the function by alpha
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $\rho(F)=\alpha$, and no orbit of $f$ is dense.
+  title: Rotation number and orbits
+  after:
+  - s3
+hypotheses:
+- hypothesis: alpha is irrational
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Counterexample.lean
+  declaration: Arche.Lessons.CircleMaps.Counterexample.counterexample
+  scope: 'For every irrational α there is a lift F with a continuous derivative F'' > 0 and ρ(F) = α such that no
+    forward orbit of the homeomorphism of ℝ/ℤ is dense, and no homeomorphism of ℝ/ℤ carries f to a rotation by any
+    angle. As in the prose: ℓ_n = 1/((|n|+2)(|n|+3)) with sum 5/6, the series A with the count of the points nα+m,
+    the function g = 1+Σφ_n as a uniform limit with at most one term not zero at each point, F(t) = A(α)+∫_0^t g with F(A(x))
+    = A(x+α), |A(x)-x| ≤ 1, the arc of (0,ℓ_0) that the orbit of 0 avoids, and the certified theorem of Poincaré
+    for all other orbits. Rotations by a rational angle are excluded as in the
+    prose, because a power of f would be the identity. One difference: the integral over [A(x),A(y)] is summed over
+    the φ_n by dominated convergence, and in the prose by uniform convergence. The last sentence of the statement, that F''
+    cannot have bounded variation, only cites Denjoy''s theorem and is not formalised here.'

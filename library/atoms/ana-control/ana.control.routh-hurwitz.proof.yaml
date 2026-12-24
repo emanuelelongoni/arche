@@ -1,0 +1,80 @@
+id: ana.control.routh-hurwitz.proof
+kind: proof
+cluster: ana-control
+status: draft
+title: No zero can cross the axis
+gist: Between the two polynomials there is a path of polynomials with the same zeros on the imaginary axis, so stability
+  cannot be lost on the way.
+body: |-
+  *The idea*
+
+  Subtract $sX\,h(X)$ from $p$, where $h$ consists of the second, the fourth and the following even-numbered terms of $p$, and let $s$ grow from $0$ to $\frac{a_0}{a_1}$. At the end one zero has gone to infinity.
+
+  *The argument*
+
+  *Step 1.* If $p$ is stable, then $a_0,\ldots,a_n$ are positive. Real zeros give factors $X+r$ with $r>0$. Pairs of conjugate zeros $-r\pm is$ give factors $X^2+2rX+r^2+s^2$ with $r>0$. A product of polynomials with only positive coefficients has only positive coefficients.
+
+  Now let $a_1>0$, let $h=a_1X^{n-1}+a_3X^{n-3}+\cdots$ and $g=p-h=a_0X^n+a_2X^{n-2}+\cdots$. For $0\le s\le s_1=\frac{a_0}{a_1}$ let $p_s=p-sXh$. So $p_0=p$ and $p_{s_1}=q$. The polynomial $p_s$ has the first two coefficients $a_0-sa_1$ and $a_1$.
+
+  *Step 2.* All $p_s$ with $0\le s\le s_1$ have the same zeros on the imaginary axis. Let $\omega\in\mathbb R$. The numbers $g(i\omega)$ and $i\omega h(i\omega)$ are real multiples of $i^n$, and $h(i\omega)$ is a real multiple of $i^{n-1}$. So $p_s(i\omega)=g(i\omega)-s\,i\omega h(i\omega)+h(i\omega)$ is $0$ exactly if $h(i\omega)=0$ and $g(i\omega)=0$. This does not depend on $s$.
+
+  *Step 3.* If $p_s$ is stable for one $s\in[0,s_1)$, then for all $s\in[0,s_1)$. We show that the set $Z$ of the $s\in[0,s_1)$ for which $p_s$ is stable is open and closed in $[0,s_1)$. Let $s\in Z$, and suppose that there are $s_k\to s$ in $[0,s_1)$ with zeros $z_k$ of $p_{s_k}$ and $\operatorname{Re}z_k\ge0$. The first coefficients $a_0-s_ka_1$ stay away from $0$ and the others are bounded, so the $z_k$ are bounded. A subsequence converges to a zero $z$ of $p_s$ with $\operatorname{Re}z\ge0$, a contradiction. So $Z$ is open. Let $s_k\in Z$ with $s_k\to s\in[0,s_1)$, and let $\operatorname{Re}z>0$. Each zero of $p_{s_k}$ has a distance of at least $\operatorname{Re}z$ from $z$. So $|p_{s_k}(z)|\ge(a_0-s_ka_1)(\operatorname{Re}z)^n$, and $p_s(z)\ne0$. If $Z$ is not empty, no $p_s$ has zeros on the imaginary axis by the second step. So $s\in Z$.
+
+  *Step 4.* $p$ is stable if and only if $q$ is stable. Let $q$ be stable. Suppose that there are $s_k<s_1$ with $s_k\to s_1$ and zeros $z_k$ of $p_{s_k}$ with $\operatorname{Re}z_k\ge0$. If a subsequence of the $z_k$ is bounded, there is a zero $z$ of $q$ with $\operatorname{Re}z\ge0$, a contradiction. So $|z_k|\to\infty$. Divide $p_{s_k}(z_k)=0$ by $z_k^{n-1}$. Then $(a_0-s_ka_1)z_k+a_1\to0$. But the real part of the left side is at least $a_1>0$. So $p_s$ is stable for $s$ near $s_1$, and by the third step $p=p_0$ is stable. Conversely let $p$ be stable. By the third step all $p_s$ with $s<s_1$ are stable, and by the second step $q$ has no zeros on the imaginary axis. Let $\operatorname{Re}z>0$. For each $\alpha$ with $\operatorname{Re}\alpha<0$ and each real $r>0$ we have $|z-\alpha|\ge\operatorname{Re}z$, so
+  $$|r-\alpha|\le|r-z|+|z-\alpha|\le\kappa\,|z-\alpha|,\qquad\kappa=1+\frac{|r-z|}{\operatorname{Re}z}.$$
+  Apply this to all zeros of $p_s$. This gives $|p_s(r)|\le\kappa^n|p_s(z)|$, and for $s\to s_1$ we get $|q(r)|\le\kappa^n|q(z)|$. As $q\ne0$, we can choose $r$ with $q(r)\ne0$. So $q(z)\ne0$.
+
+  *Step 5.* The statements in (c) hold. A polynomial $aX+b$ with $a>0$ is stable exactly if $b>0$. In each case $a>0$ is necessary by the first step. For $X^2+aX+b$ we have $q=aX+b$. For $X^3+aX^2+bX+c$ we have $q=aX^2+\bigl(b-\frac ca\bigr)X+c$. By the case of degree $2$ it is stable exactly if $b-\frac ca>0$ and $c>0$. For $X^4+aX^3+bX^2+cX+d$ we have $q=aX^3+\bigl(b-\frac ca\bigr)X^2+cX+d$. Let $e=b-\frac ca$. By the case of degree $3$, after division by $a$, it is stable exactly if $e>0$, $d>0$ and $ec>ad$. As $a,d>0$, these conditions are equivalent to $c>0$, $d>0$ and $ec>ad$: if $e>0$, the last one gives $c>0$, and if $c>0$, it gives $e>0$. The last one says $abc-c^2>a^2d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.control.routh-hurwitz
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Bounded sequences of zeros have convergent subsequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p$ is stable, then $a_0,\ldots,a_n$ are positive.
+  title: Positive coefficients
+- id: s2
+  output: All $p_s$ with $0\le s\le s_1$ have the same zeros on the imaginary axis.
+  title: Zeros on the axis
+- id: s3
+  output: If $p_s$ is stable for one $s\in[0,s_1)$, then for all $s\in[0,s_1)$.
+  title: Stability along the path
+  after:
+  - s2
+- id: s4
+  output: $p$ is stable if and only if $q$ is stable.
+  title: The end of the path
+  after:
+  - s3
+- id: s5
+  output: The statements in (c) hold.
+  title: Small degrees
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $a_1>0$
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: So $q$ is defined, and one zero leaves to the left.
+lean:
+  path: lean/Arche/Lessons/Control/RouthHurwitz.lean
+  declaration: Arche.Lessons.Control.RouthHurwitz.routhHurwitz
+  scope: 'Parts (a), (b) and (c) in full, for real polynomials of every degree n ≥ 2 with a₀ > 0; in (a) the positive
+    coefficients are a₀,…,aₙ. The route is that of the text: positive factors for (a), the path p - sXh with the
+    same zeros on the imaginary axis, stability as an open and closed condition on [0,a₀/a₁), and the passage to
+    the end with the constant κ (these steps are in RouthPath.lean); in step 4 the contradiction with |z_k| → ∞
+    is written as a bound for the zeros. The criteria for the degrees 2, 3 and 4 follow by the reduction step from
+    the case of degree 1.'

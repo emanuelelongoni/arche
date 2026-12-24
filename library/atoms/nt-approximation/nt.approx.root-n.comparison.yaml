@@ -2,13 +2,15 @@ id: nt.approx.root-n.comparison
 kind: comparison
 cluster: nt-approximation
 status: draft
-title: Prime divisors or the order of the numbers
-gist: One proof uses that primes divide factors, and the other uses only that a set of natural numbers has a least
-  element.
+title: Prime divisors, a least denominator or a lattice
+gist: One proof uses that primes divide factors, one uses only that a set of natural numbers has a least element, and
+  one stretches a row of points into itself.
 body: |-
   The proof by prime divisors [[nt.approx.root-n.proof-by-prime-divisors]] depends on the fact that a prime which divides a product divides a factor. It is a special case of [[nt.approx.rational-root]], applied to $X^2-n$. It extends to all rings in which factorisation into primes is unique.
 
   The proof by descent [[nt.approx.root-n.proof-by-descent]] is due to Dedekind. It uses nothing about primes. For $n=2$ it replaces the fraction $p/q$ by $(2q-p)/(p-q)$, which has the same value and smaller terms. In geometry this is the step from a square to a smaller one that is found by folding the side onto the diagonal.
+
+  The proof by a lattice [[nt.approx.root-n.proof-by-scaling-a-lattice]] looks at all numbers $a+b\sqrt n$ at once. If $\sqrt n$ is a fraction, they are equally spaced, and multiplication by $\sqrt n$ maps them into themselves. So the factor is whole. It does not use primes either. It applies without change to every rational root of a polynomial with integer coefficients and leading coefficient $1$.
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
@@ -16,6 +18,7 @@ references: []
 compares:
 - nt.approx.root-n.proof-by-prime-divisors
 - nt.approx.root-n.proof-by-descent
+- nt.approx.root-n.proof-by-scaling-a-lattice
 requires:
 - atom: nt.approx.root-n
   capability: read

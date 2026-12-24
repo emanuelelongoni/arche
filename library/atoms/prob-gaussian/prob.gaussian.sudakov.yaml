@@ -1,0 +1,19 @@
+id: prob.gaussian.sudakov
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: Sudakov's lower bound
+gist: If many Gaussian variables are far from each other in mean square, their maximum must be large.
+body: |-
+  Let $X=(X_1,\ldots,X_n)$ be a Gaussian vector with mean $0$, and let $a\ge0$ be a number with $E((X_i-X_j)^2)\ge a^2$ for all $i\ne j$. Then
+  $$E(\max_iX_i)\ge\frac a3\sqrt{\ln n}.$$
+
+  The order is right. If $X_1,\ldots,X_n$ are independent with variance $1$, one can take $a=\sqrt2$, and $E(\max_iX_i)\le\sqrt{2\ln n}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.slepian
+  capability: read
+  reason: Compare the maxima of two Gaussian vectors.

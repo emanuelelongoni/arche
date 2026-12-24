@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The right side is $\displaystyle\sum_{j=0}^n\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k$. By [[comb.hypergeometric.franel]] $\sum_j\binom kj^3=\sum_j\binom kj^2\binom{2j}k$. Exchange the two finite sums. For $k<j$ the terms are $0$.
 
-  *Step 2.* Let $0\le j\le n$. For $k=j+i$ with $0\le i\le j$ the term is
+  *Step 2.* For $0\le j\le n$ the terms of the inner sum are, up to a common factor, the terms of a hypergeometric series. For $k=j+i$ with $0\le i\le j$ the term is
   $$\frac{(n+j)!\,(2j)!}{j!^4\,(n-j)!}\cdot\frac{(n+j+1)_i\,(j-n)_i\,(-j)_i}{(j+1)_i\,(1)_i\,i!}.$$
-  For $i>j$ it is $0$, because $\binom{2j}k=0$. The product of the four binomial coefficients is
+  For $i>j$ it is $0$, because $\binom{2j}k=0$. For $i>n-j$ both sides are $0$, because $\binom nk=0$ and $(j-n)_i=0$. So we may sum over $0\le i\le j$. The product of the four binomial coefficients is
   $$\frac{(n+k)!}{k!^2(n-k)!}\cdot\frac{k!^2}{j!^2(k-j)!^2}\cdot\frac{(2j)!}{k!\,(2j-k)!}=\frac{(n+j+i)!\,(2j)!}{j!^2\,i!^2\,(j+i)!\,(n-j-i)!\,(j-i)!}.$$
   Now use $(n+j+i)!=(n+j)!\,(n+j+1)_i$ and $(j+i)!=j!\,(j+1)_i$, and $\frac1{(n-j-i)!}=\frac{(-1)^i(j-n)_i}{(n-j)!}$ and $\frac1{(j-i)!}=\frac{(-1)^i(-j)_i}{j!}$. The last two hold for all $i\ge0$ with the convention for negative factorials.
 
@@ -46,7 +46,8 @@ steps:
   output: The right side is $\displaystyle\sum_{j=0}^n\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k$.
   title: Another inner sum
 - id: s2
-  output: Let $0\le j\le n$.
+  output: For $0\le j\le n$ the terms of the inner sum are, up to a common factor, the terms of a hypergeometric
+    series.
   title: The parameters of the series
 - id: s3
   output: For $0\le j\le n$ we have $\displaystyle\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k=\binom
@@ -60,3 +61,10 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Strehl.lean
+  declaration: Arche.Lessons.Hypergeometric.Strehl.strehl
+  scope: 'The identity for all n ≥ 0, as an equation of natural numbers. As in the text: the certificate of comb.hypergeometric.franel
+    is inserted and the sums are exchanged; the inner term is written with rising products (including the case i
+    > n-j, where both sides are 0); the inner sum is the certified part (b) of comb.hypergeometric.saalschuetz with
+    m = j, a = n+j+1, b = j-n, c = 1.'

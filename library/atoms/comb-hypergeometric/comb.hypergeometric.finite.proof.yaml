@@ -13,7 +13,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $\sigma_n=\lambda\bigl(1-\frac3{2n}\bigr)$. Then $\sigma_n=P_n-\frac{Q_n}{\sigma_{n-1}}+O\bigl(\frac1{n^2}\bigr)$ for $n\ge3$. We have $\lambda+\frac1\lambda=34$, since $\frac1\lambda=17-12\sqrt2$. Further $\frac1{\sigma_{n-1}}=\frac1\lambda\bigl(1+\frac3{2n}\bigr)+O(\frac1{n^2})$. So
+  *Step 1.* The numbers $\sigma_n=\lambda\bigl(1-\frac3{2n}\bigr)$ satisfy $\sigma_n=P_n-\frac{Q_n}{\sigma_{n-1}}+O\bigl(\frac1{n^2}\bigr)$ for $n\ge3$. We have $\lambda+\frac1\lambda=34$, since $\frac1\lambda=17-12\sqrt2$. Further $\frac1{\sigma_{n-1}}=\frac1\lambda\bigl(1+\frac3{2n}\bigr)+O(\frac1{n^2})$. So
   $$P_n-\frac{Q_n}{\sigma_{n-1}}=34-\frac{51}n-\frac1\lambda\Bigl(1-\frac3n+\frac3{2n}\Bigr)+O\Bigl(\frac1{n^2}\Bigr)=\lambda-\frac1n\Bigl(51-\frac3{2\lambda}\Bigr)+O\Bigl(\frac1{n^2}\Bigr).$$
   As $51=\frac32\bigl(\lambda+\frac1\lambda\bigr)$, the bracket is $\frac32\lambda$.
 
@@ -40,7 +40,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $\sigma_n=\lambda\bigl(1-\frac3{2n}\bigr)$.
+  output: The numbers $\sigma_n=\lambda\bigl(1-\frac3{2n}\bigr)$ satisfy $\sigma_n=P_n-\frac{Q_n}{\sigma_{n-1}}+O\bigl(\frac1{n^2}\bigr)$
+    for $n\ge3$.
   title: An approximate solution
 - id: s2
   output: Part (a) holds.
@@ -52,3 +53,9 @@ steps:
   title: The product of the quotients
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Finite.lean
+  declaration: Arche.Lessons.Hypergeometric.Finite.certificate
+  scope: Part (a) as a bound C/n^2 for all n at least 1, the limit of the quotients, and part (b) with C > 0, from
+    the certified recurrence and by the three steps of the text with explicit constants. The remark that the recurrence
+    alone does not give the value of C is not formalised.

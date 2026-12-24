@@ -59,3 +59,13 @@ hypotheses:
 - hypothesis: the two products in the denominator are not 0, in part (b)
   used_in:
   - s3
+- hypothesis: the field has characteristic 0, in part (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Saalschuetz.lean
+  declaration: Arche.Lessons.Hypergeometric.Saalschuetz.saalschuetz
+  scope: Part (a) in every commutative ring and part (b) in every field of characteristic 0, with the remark on
+    the sum of the parameters. The proof uses the rule for T(m+1,k) from the text (with the places k = 0 and k =
+    m+1 treated apart), sums it, and divides by (c)_m (c-a-b)_m; it is also proved that no denominator in (b) is
+    0.

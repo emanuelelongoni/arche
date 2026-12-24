@@ -51,6 +51,8 @@ steps:
 - id: s2
   output: If one of $a,b,c$ is $0$, then $C(a,b,c)=\frac{(a+b+c)!}{a!\,b!\,c!}$.
   title: One of the numbers is 0
+  after:
+  - s1
 - id: s3
   output: For $a,b,c\ge1$ we have $C(a,b,c)=C(a-1,b,c)+C(a,b-1,c)+C(a,b,c-1)$.
   title: A recurrence
@@ -67,3 +69,12 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/DixonConstantTerm.lean
+  declaration: Arche.Lessons.Hypergeometric.DixonConstantTerm.dixon
+  scope: 'The same statement as for the first proof, by Good''s argument in the ring of Laurent polynomials in three
+    variables over the rational numbers (Mathlib''s AddMonoidAlgebra on triples of integers): the constant term
+    is the sum, it is invariant under a cyclic renaming of the variables, and it satisfies the recurrence of the
+    multinomial numbers. Two small differences: only cyclic renamings are used in Step 2, and the identity for three
+    fractions is used in the form without denominators, checked by multiplying out as the text allows; it is also
+    proved in every field, but Lagrange''s interpolation is not used.'

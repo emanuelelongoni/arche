@@ -17,7 +17,7 @@ body: |-
 
   (b) For all large $n$ we have $\displaystyle\sum_{i=0}^IA_i(n)S(n+i)=0$.
 
-  For example $\binom nk^2\binom{n+k}k^2=\frac{(n+k)!^2}{k!^4\,(n-k)!^2}$ is such a term. The theorem gives a recurrence of length at most $I=8$. The shortest one has the length $2$, see [[comb.hypergeometric.apery]].
+  For example $\binom nk^2\binom{n+k}k^2=\frac{(n+k)!^2}{k!^4\,(n-k)!^2}$ is such a term. The theorem gives a recurrence of length at most $I=8$. There is one of the length $2$, see [[comb.hypergeometric.apery]].
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -26,3 +26,7 @@ requires:
 - atom: comb.hypergeometric.term
   capability: read
   reason: Know factorials of negative numbers and hypergeometric terms.
+relations:
+- relation: illuminates
+  target: comb.hypergeometric.apery
+  reason: There the recurrence of one such sum is written down.

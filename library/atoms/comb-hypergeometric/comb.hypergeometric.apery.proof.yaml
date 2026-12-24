@@ -16,7 +16,7 @@ body: |-
 
   Let $n\ge1$.
 
-  *Step 1.* For $k\ge0$ let $h=\dfrac{(n+k-1)!}{k!^2\,(n+1-k)!}$, with $\frac1{m!}=0$ for $m<0$. Then
+  *Step 1.* For $k\ge0$ the four terms $F(n+1,k)$, $F(n,k)$, $F(n-1,k)$ and $F(n,k-1)$ are squares of polynomials times the square of one number $h$. Let $h=\dfrac{(n+k-1)!}{k!^2\,(n+1-k)!}$, with $\frac1{m!}=0$ for $m<0$. Then
   $$F(n+1,k)=\bigl((n+k)(n+k+1)\,h\bigr)^2,\qquad F(n,k)=\bigl((n+k)(n+1-k)\,h\bigr)^2,$$
   $$F(n-1,k)=\bigl((n+1-k)(n-k)\,h\bigr)^2,\qquad F(n,k-1)=\bigl(k^2h\bigr)^2.$$
   We have $\binom nk\binom{n+k}k=\frac{(n+k)!}{k!^2(n-k)!}$ for all $k\ge0$. Now use $\frac1{m!}=\frac{m+1}{(m+1)!}$ for all integers $m$. For $k=0$ the last equation says $0=0$.
@@ -45,7 +45,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $k\ge0$ let $h=\dfrac{(n+k-1)!}{k!^2\,(n+1-k)!}$, with $\frac1{m!}=0$ for $m<0$.
+  output: For $k\ge0$ the four terms $F(n+1,k)$, $F(n,k)$, $F(n-1,k)$ and $F(n,k-1)$ are squares of polynomials
+    times the square of one number $h$.
   title: A common factor
 - id: s2
   output: For all $k\ge0$ $(n+1)^3F(n+1,k)-(34n^3+51n^2+27n+5)F(n,k)+n^3F(n-1,k)=B(n,k)-B(n,k-1)$.
@@ -57,3 +58,14 @@ steps:
   title: The sum
   after:
   - s2
+hypotheses:
+- hypothesis: n is at least 1
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Apery.lean
+  declaration: Arche.Lessons.Hypergeometric.Apery.certificate
+  scope: The recurrence for all n at least 1 over the integers, with the values 1, 5, 73, 1445. The four terms are
+    written with the common factor h (lemma common_factor in Defs.lean, reciprocals of factorials of negative numbers
+    are 0), the certificate B(n,k) is checked as an identity of polynomials, and the difference is summed over k
+    from 0 to n+1.

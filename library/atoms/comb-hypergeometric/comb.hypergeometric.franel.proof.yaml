@@ -46,3 +46,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Franel.lean
+  declaration: Arche.Lessons.Hypergeometric.Franel.franel
+  scope: 'The identity for all n ≥ 0, and the first five values 1, 2, 10, 56, 346. The proof follows the three steps
+    of the text: expand binom(2k,n) by Vandermonde''s identity (a) (taken from Mathlib), exchange factors by the
+    committee equation (Mathlib''s Nat.choose_mul), and sum over k by Vandermonde''s identity again. The terms with
+    k < i, which are 0, are removed before the exchange.'

@@ -15,7 +15,7 @@ body: |-
   Let $F(a,k)$ be the term of the sum, and let
   $$G(a,k)=-\frac{(-1)^k}2\,(b+k)\binom{a+b}{a+k}\binom{b+c}{b+k}\binom{c+a}{c+k-1}.$$
 
-  *Step 1.* With the convention $\frac1{m!}=0$ for $m<0$ let
+  *Step 1.* The four numbers $F(a,k)$, $F(a+1,k)$, $G(a,k)$ and $G(a,k+1)$ are polynomials in $a,b,c,k$ times one common factor $H$. With the convention $\frac1{m!}=0$ for $m<0$ let
   $$H=\frac{(-1)^k(a+b)!\,(b+c)!\,(c+a)!}{(a+1+k)!\,(a+1-k)!\,(b+k)!\,(b-k)!\,(c+k)!\,(c-k)!}.$$
   Then for all integers $k$
   $$F(a,k)=(a+1+k)(a+1-k)H,\qquad F(a+1,k)=(a+b+1)(a+c+1)H,$$
@@ -45,7 +45,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: With the convention $\frac1{m!}=0$ for $m<0$ let $H=\frac{(-1)^k(a+b)!\,(b+c)!\,(c+a)!}{(a+1+k)!\,(a+1-k)!\,(b+k)!\,(b-k)!\,(c+k)!\,(c-k)!}$.
+  output: The four numbers $F(a,k)$, $F(a+1,k)$, $G(a,k)$ and $G(a,k+1)$ are polynomials in $a,b,c,k$ times one
+    common factor $H$.
   title: A common factor
 - id: s2
   output: We have $(a+1)F(a+1,k)-(a+b+c+1)F(a,k)=G(a,k+1)-G(a,k)$ for all integers $k$.
@@ -66,3 +67,10 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/DixonCertificate.lean
+  declaration: Arche.Lessons.Hypergeometric.DixonCertificate.dixon
+  scope: 'The identity for all a, b, c ≥ 0 with the sum over all integers k (binomial coefficients are 0 outside
+    their range), and the case of the cubes. The proof is the one of the text: the common factor H with 1/m! = 0
+    for m < 0, the four formulas for F and G, one polynomial identity, the sum over all k, and induction on a from
+    a = 0.'

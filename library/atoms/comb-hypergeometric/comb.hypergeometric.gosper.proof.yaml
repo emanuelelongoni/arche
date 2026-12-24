@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Let $s$ be a hypergeometric term with $s(k+1)=\varrho(k)s(k)$ and $s(k+1)-s(k)=t(k)$ for large $k$. Then $(\varrho(k)-1)s(k)=t(k)\ne0$. So $\varrho\ne1$, and $s(k)=R(k)t(k)$ with $R=\frac1{\varrho-1}$. Insert this into $s(k+1)-s(k)=t(k)$ and divide by $t(k)$. We get $r(k)R(k+1)-R(k)=1$ for all large $k$, so this is an equation of rational functions. Conversely let $R$ satisfy the equation, and let $s(k)=R(k)t(k)$. Then $s(k+1)-s(k)=(r(k)R(k+1)-R(k))t(k)=t(k)$. As $R\ne0$, $s$ is a hypergeometric term.
 
-  *Step 2.* Part (b) holds. Start with $r=\frac ab$ and $c=1$. If $\gcd(a(x),b(x+h))=d(x)$ is not constant for some $h\ge0$, replace
+  *Step 2.* Part (b) holds. As $t(k)\ne0$ for large $k$, we have $r\ne0$. Start with $r=\frac ab$ and $c=1$. If $\gcd(a(x),b(x+h))=d(x)$ is not constant for some $h\ge0$, replace
   $$a\text{ by }\frac{a(x)}{d(x)},\qquad b\text{ by }\frac{b(x)}{d(x-h)},\qquad c\text{ by }c(x)\,d(x-1)d(x-2)\cdots d(x-h).$$
   The quotient $\frac{c(x+1)}{c(x)}$ is multiplied by $\frac{d(x)}{d(x-h)}$, so the equation for $r$ still holds. The degree of $a$ becomes smaller. So this ends after finitely many steps.
 
@@ -29,7 +29,7 @@ body: |-
 
   Hence $a(x)$ and $b(x+N)$ have the common factor $d(x+1)$, a contradiction.
 
-  *Step 5.* Part (d) holds. Let $\varphi x^d$ be the leading term of $f$. In the first case the leading terms of $Af(x+1)$ and $Bf(x)$ do not cancel, so $\deg c=\max(\deg A,\deg B)+d$. In the second case the coefficients of $x^{m+d}$ cancel. As $f(x+1)=\varphi x^d+(d\varphi+\varphi')x^{d-1}+\cdots$, where $\varphi'$ is the next coefficient of $f$, the coefficient of $x^{m+d-1}$ in $c$ is $\varphi(\lambda d+\alpha-\beta)$. If it is not $0$, then $\deg c=m+d-1$. If it is $0$, then $d=\frac{\beta-\alpha}\lambda$. $\blacksquare$
+  *Step 5.* Part (d) holds. As $c\ne0$, also $f\ne0$. Let $\varphi x^d$ be the leading term of $f$. In the first case the leading terms of $Af(x+1)$ and $Bf(x)$ do not cancel, so $\deg c=\max(\deg A,\deg B)+d$. In the second case the coefficients of $x^{m+d}$ cancel. So $m+d\ge1$, because $c\ne0$. As $f(x+1)=\varphi x^d+(d\varphi+\varphi')x^{d-1}+\cdots$, where $\varphi'$ is the next coefficient of $f$, the coefficient of $x^{m+d-1}$ in $c$ is $\varphi(\lambda d+\alpha-\beta)$. If it is not $0$, then $\deg c=m+d-1$. If it is $0$, then $d=\frac{\beta-\alpha}\lambda$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -72,12 +72,20 @@ hypotheses:
 - hypothesis: K has characteristic 0
   used_in:
   - s1
-  - s2
   - s4
-  - s5
 - hypothesis: t(k) is not 0 for large k
   used_in:
   - s1
+  - s2
 - hypothesis: a(x) and b(x+h) have no common factor for h at least 0
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Gosper.lean
+  declaration: Arche.Lessons.Hypergeometric.Gosper.certificate
+  scope: 'Parts (a) to (d) over every field of characteristic 0, and the conclusion that without a solution f no
+    sequence with the difference t is a hypergeometric term, also with a constant added. The five steps are followed:
+    R = 1/(rho-1), the removal of common factors d(x), d(x-h) by induction on the degree of a, the equation for
+    f, the largest distance N between factors of a denominator, and the comparison of the two highest coefficients.
+    The rational functions are elements of K(x) with the shift x -> x+1; TauCeti''s file on Gosper''s equation is
+    not used. That the search for f is a finite linear system is not stated separately.'

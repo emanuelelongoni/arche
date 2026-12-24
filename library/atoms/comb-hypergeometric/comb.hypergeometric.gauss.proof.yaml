@@ -16,7 +16,7 @@ body: |-
   $$z(1+z)\prod_{j=2}^n\Bigl(1+\frac zj\Bigr)\Bigl(1-\frac1j\Bigr)^z.$$
   For large $j$ the logarithm of the factor with the number $j$ is $\frac zj-\frac zj+O(j^{-2})$, so the sum of these logarithms converges. Hence the product converges, and it is $0$ only if one of the factors is $0$. In particular $\frac{(z)_n}{(n-1)!\,n^z}\to\frac1{\Gamma(z)}$, because $\frac{z+n}n\to1$.
 
-  *Step 2.* Let $t_k(c)=\frac{(a)_k(b)_k}{(c)_kk!}$. There is $C$ with $|t_k(c)|\le Ck^{-1-\operatorname{Re}(c-a-b)}$ for all $k\ge1$. So the series converges absolutely, and $k\,t_k(c)\to0$. By Step 1 the numbers $\frac{(a)_k}{(k-1)!\,k^a}$ and $\frac{(b)_k}{(k-1)!\,k^b}$ are bounded, and $\frac{(c)_k}{(k-1)!\,k^c}$ has a limit that is not $0$ and is never $0$. So $t_k(c)$ is at most a constant times $|k^{a+b-c}|\cdot\frac{(k-1)!}{k!}$.
+  *Step 2.* The series converges absolutely, and its terms $t_k(c)=\frac{(a)_k(b)_k}{(c)_kk!}$ satisfy $k\,t_k(c)\to0$. We show that there is $C$ with $|t_k(c)|\le Ck^{-1-\operatorname{Re}(c-a-b)}$ for all $k\ge1$. This gives both claims. By Step 1 the numbers $\frac{(a)_k}{(k-1)!\,k^a}$ and $\frac{(b)_k}{(k-1)!\,k^b}$ are bounded, and $\frac{(c)_k}{(k-1)!\,k^c}$ has a limit that is not $0$ and is never $0$. So $t_k(c)$ is at most a constant times $|k^{a+b-c}|\cdot\frac{(k-1)!}{k!}$.
 
   *Step 3.* We have $c(c-a-b)S(c)=(c-a)(c-b)S(c+1)$. We claim that for all $k\ge0$
   $$c(c-a-b)\,t_k(c)-(c-a)(c-b)\,t_k(c+1)=c\,k\,t_k(c)-c\,(k+1)\,t_{k+1}(c).$$
@@ -28,7 +28,7 @@ body: |-
 
   *Step 5.* The theorem holds. By Step 3, used $m$ times,
   $$S(c)=\frac{(c-a)_m(c-b)_m}{(c)_m(c-a-b)_m}\,S(c+m).$$
-  The denominator is not $0$, because $\operatorname{Re}(c-a-b)>0$. Divide each factor $(z)_m$ by $(m-1)!\,m^z$. The powers of $m$ cancel, since $(c-a)+(c-b)=c+(c-a-b)$. By Steps 1 and 4 the right side tends to the claimed value for $m\to\infty$. $\blacksquare$
+  The denominator is not $0$, because $c$ is none of $0,-1,-2,\ldots$ and $\operatorname{Re}(c-a-b)>0$. Divide each factor $(z)_m$ by $(m-1)!\,m^z$. The powers of $m$ cancel, since $(c-a)+(c-b)=c+(c-a-b)$. By Steps 1 and 4 the right side tends to the claimed value for $m\to\infty$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -54,7 +54,7 @@ steps:
   output: The limit $\frac1{\Gamma(z)}$ exists for every complex $z$, and it is $0$ only for $z=0,-1,\ldots$.
   title: The limit for the Gamma function
 - id: s2
-  output: Let $t_k(c)=\frac{(a)_k(b)_k}{(c)_kk!}$.
+  output: The series converges absolutely, and its terms $t_k(c)=\frac{(a)_k(b)_k}{(c)_kk!}$ satisfy $k\,t_k(c)\to0$.
   title: The size of the terms
   after:
   - s1
@@ -80,9 +80,20 @@ hypotheses:
   used_in:
   - s2
   - s3
+  - s4
   - s5
 - hypothesis: c is not 0 or a negative integer
   used_in:
   - s2
   - s3
+  - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Gauss.lean
+  declaration: Arche.Lessons.Hypergeometric.Gauss.gauss
+  scope: 'For complex a, b, c with c not 0, -1, -2, … and Re(c-a-b) > 0: absolute convergence, the value, and the
+    value 0 if c-a or c-b is one of 0, -1, -2, …; also that the limit defining 1/Γ(z) exists for all complex z and
+    is 0 exactly at 0, -1, -2, …. Steps 2 to 5 follow the text (bound for the terms, telescoping difference, dominated
+    convergence for large c, m-fold use of Step 3). Step 1 differs: the limit is identified with the reciprocal
+    of Mathlib''s Gamma function by Mathlib''s Euler limit formula and its list of zeros, and the convergent infinite
+    product of the text is not formalised.'

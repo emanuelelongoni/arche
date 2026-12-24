@@ -44,6 +44,14 @@ hypotheses:
 - hypothesis: K has characteristic 0
   used_in:
   - s1
+  - s2
 - hypothesis: c is none of the excluded numbers, in part (b)
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Vandermonde.lean
+  declaration: Arche.Lessons.Hypergeometric.Vandermonde.vandermonde
+  scope: Parts (a) and (b) over every field of characteristic 0, with rising products written as finite products.
+    As in the text the terms are divided by factorials and become binomial coefficients with arbitrary upper numbers;
+    the cited general identity of Vandermonde is taken from Mathlib (Ring.add_choose_eq). Part (b) is (a) divided
+    by (c)_m; it is also proved that no denominator is 0.

@@ -52,8 +52,20 @@ hypotheses:
   used_in:
   - s2
   - s3
+- hypothesis: G(n,k) tends to 0 for large k, and the sum of F(0,k) converges, in part (b)
+  used_in:
+  - s2
+- hypothesis: the limits of F(n,k) for large n exist, in part (c)
+  used_in:
+  - s3
 techniques:
 - atom: tech.count-two-ways
   citation: The same double sum is computed by rows and by columns.
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/WZ.lean
+  declaration: Arche.Lessons.Hypergeometric.WZ.certificate
+  scope: 'Parts (a), (b) and (c) for functions with values in the real or complex numbers, by the three steps of
+    the text: the double sum over a rectangle, then the two limits. Convergence of a series means convergence of
+    its partial sums. The closing remark on how to look for G is not formalised.'

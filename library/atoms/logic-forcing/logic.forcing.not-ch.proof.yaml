@@ -74,3 +74,18 @@ hypotheses:
 - hypothesis: ZFC is free of contradiction
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/ModelsOfSetTheory/NotCH.lean
+  declaration: Arche.Lessons.ModelsOfSetTheory.NotCH.not_ch
+  scope: 'Part (a) in full, for every cardinal number κ of M (that κ is infinite is not needed): P is the set of
+    finite functions as an element of M, M[G] satisfies ZFC with the same cardinal numbers, ξ ↦ row of ξ is an injective
+    map in M[G] from κ to the set of its functions ω → {0, 1}, and for κ = ℵ₂ of M the sentence 2^ℵ₀ ≥ ℵ₂, written
+    in the language of set theory, is true and the continuum hypothesis false in M[G]. Steps 2 and 3 are those of
+    the prose. In step 1 the prose carries the theorem logic.forcing.ccc over to M; here the chain condition is
+    proved in M by another route, without Δ-systems: an antichain has only finitely many members with at most n
+    elements, and a linear order in M numbers them. Of part (b) only the semantic core is formalised: there is a
+    countable transitive set in which all axioms of ZFC and 2^ℵ₀ ≥ ℵ₂ are true, so the negation of 2^ℵ₀ ≥ ℵ₂ and
+    the continuum hypothesis are not consequences of ZFC. This replaces the finite lists and the reflection principle
+    of step 4 by the theorem of Löwenheim and Skolem for the universe of Lean, which is a stronger assumption than
+    ZFC. Not formalised: derivations, that the argument can be carried out in ZFC, and the implication from the
+    consistency of ZFC to that of ZFC with 2^ℵ₀ ≥ ℵ₂.'

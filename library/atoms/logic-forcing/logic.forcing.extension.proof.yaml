@@ -83,6 +83,7 @@ steps:
 hypotheses:
 - hypothesis: G is generic over M
   used_in:
+  - s1
   - s2
   - s3
   - s4
@@ -95,3 +96,12 @@ hypotheses:
   - s4
   - s5
   - s6
+lean:
+  path: lean/Arche/Lessons/ModelsOfSetTheory/Extension.lean
+  declaration: Arche.Lessons.ModelsOfSetTheory.Extension.extension
+  scope: Parts (a), (b) and (c), for a countable transitive ZFSet M in which TauCeti's theory ZF (separation and
+    replacement for all formulas with parameters) and the sentence "every set can be well-ordered" are true. The
+    seven steps are followed, and the names built in them are those of the prose. In step 5 the name of the power
+    set has all names d ⊆ dom a × P as members. In step 6 the map from ordinals onto dom a is given on a set of
+    ordinals in M, by a recursion in M along a well-order; in step 7 the values of the names are computed in N by
+    tables on the stages of N, and N needs only the axioms of ZF.

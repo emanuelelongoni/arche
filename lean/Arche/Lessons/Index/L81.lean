@@ -14,7 +14,9 @@ import Arche.Lessons.MachinesAndEquations.RegisterMachine
 import Arche.Lessons.MachinesAndEquations.Rewriting
 import Arche.Lessons.ModelsOfSetTheory.Cardinals
 import Arche.Lessons.ModelsOfSetTheory.Collapse
+import Arche.Lessons.ModelsOfSetTheory.Extension
 import Arche.Lessons.ModelsOfSetTheory.ForcingTheorem
+import Arche.Lessons.ModelsOfSetTheory.NotCH
 import Arche.Lessons.ModelsOfSetTheory.Reflection
 import Arche.Lessons.OrdinalsAndArithmetic.Gentzen
 import Arche.Lessons.OrdinalsAndArithmetic.GoodsteinLength

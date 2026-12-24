@@ -172,6 +172,76 @@ theorem reflection_a (W : Ordinal.{u} → ZFSet.{u}) (mono : ∀ α β, α ≤ �
   have := step3 (φ i).2 (fun b hb ↦ h4 ⟨i, b, hb⟩) v default
   rwa [Subsingleton.elim (incl W β ∘ default) default] at this
 
+/-- The theorem of Löwenheim and Skolem, and the collapse: an infinite structure `A` of sets with the
+relation `∈`, in which the axiom of extensionality is true, has the same true sentences as some
+countable transitive set. -/
+theorem countable_transitive {A : Type (u + 1)} [Language.set.Structure A] [Infinite A]
+    (ι : A → ZFSet.{u}) (hι : Function.Injective ι)
+    (hmem : ∀ x : Fin 2 → A, RelMap Language.mem x ↔ ι (x 0) ∈ ι (x 1))
+    (hext : A ⊨ set.extensionality) :
+    ∃ M : ZFSet.{u}, M.IsTransitive ∧ (M : Set ZFSet.{u}).Countable ∧ M.Nonempty ∧
+      ∀ σ : Language.set.Sentence, M ⊨ σ ↔ A ⊨ σ := by
+  -- the theorem of Löwenheim and Skolem
+  obtain ⟨S, -, hS⟩ := exists_elementarySubstructure_card_eq Language.set (M := A) ∅
+    (ℵ₀ : Cardinal.{0}) le_rfl (by simp) (by
+      have : Countable Language.set.Symbols := by
+        have : ∀ n, Countable (Language.set.Relations n) := fun n ↦ Finite.to_countable
+        have : ∀ n, Countable (Language.set.Functions n) := fun n ↦
+          inferInstanceAs (Countable Empty)
+        exact inferInstanceAs (Countable ((Σ n, Language.set.Functions n) ⊕
+          Σ n, Language.set.Relations n))
+      simpa [Language.card] using Cardinal.mk_le_aleph0 (α := Language.set.Symbols))
+    (by simp)
+  have hSc : Countable S := by
+    rw [← Cardinal.mk_le_aleph0_iff]
+    simpa using hS.le
+  -- the same substructure as a set
+  let N : ZFSet.{u} := range fun x : S ↦ ι x.1
+  have hN : ∀ x : S, ι x.1 ∈ N := fun x ↦ mem_range.2 ⟨x, rfl⟩
+  have hN' : ∀ x ∈ N, ∃ y : S, ι y.1 = x := fun x hx ↦ mem_range.1 hx
+  have hmemS : ∀ x y : S, RelMap Language.mem ![x, y] ↔ ι x.1 ∈ ι y.1 := fun x y ↦ by
+    rw [← S.subtype.map_rel]
+    exact hmem _
+  -- by extensionality in `N` different elements of `N` differ by an element of `N`
+  have hsep : ∀ x ∈ N, ∀ y ∈ N, x ≠ y →
+      ∃ z ∈ N, (z ∈ x ∧ z ∉ y) ∨ (z ∈ y ∧ z ∉ x) := by
+    intro x hx y hy hxy
+    obtain ⟨x, rfl⟩ := hN' x hx
+    obtain ⟨y, rfl⟩ := hN' y hy
+    have h := set.realize_extensionality.1 ((S.realize_sentence _).2 hext) x y
+    by_contra hz
+    refine hxy (congrArg (fun s : S ↦ ι s.1) (h fun z ↦ ?_))
+    rw [hmemS, hmemS]
+    by_contra hiff
+    exact hz ⟨ι z.1, hN z, by tauto⟩
+  obtain ⟨⟨M, ⟨f, hf⟩, -⟩, -, -⟩ := Collapse.collapse N hsep
+  have hfM : ∀ x, f x ∈ M := fun x ↦ (hf.image _).2 ⟨x, rfl⟩
+  let g : S → M := fun x ↦ ⟨f ⟨ι x.1, hN x⟩, hfM _⟩
+  have hg : Function.Bijective g := by
+    constructor
+    · intro x y h
+      have := hf.injective (congrArg Subtype.val h)
+      exact Subtype.ext (hι (congrArg (fun z : N ↦ z.1) this))
+    · rintro ⟨w, hw⟩
+      obtain ⟨x, rfl⟩ := (hf.image w).1 hw
+      obtain ⟨y, hy⟩ := hN' x.1 x.2
+      exact ⟨y, Subtype.ext (congrArg f (Subtype.ext hy))⟩
+  let E : S ≃[Language.set] M :=
+    { Equiv.ofBijective g hg with
+      map_fun' := fun {n} F ↦ by cases F
+      map_rel' := by
+        rintro _ ⟨⟩ x
+        have h1 := hmemS (x 0) (x 1)
+        have h2 : ![x 0, x 1] = x := by ext i; fin_cases i <;> rfl
+        rw [h2] at h1
+        exact (hf.mem_iff _ _).symm.trans h1.symm }
+  have hc : Countable M := hg.surjective.countable
+  refine ⟨M, hf.transitive, Set.countable_coe_iff.1 hc, ?_, fun σ ↦
+    (StrongHomClass.realize_sentence E σ).symm.trans (S.realize_sentence σ)⟩
+  have : Nonempty S := inferInstance
+  obtain ⟨x⟩ := this
+  exact ⟨_, (g x).2⟩
+
 /-- `logic.sets.reflection.proof`, part (b). -/
 theorem reflection_b {k : ℕ} (σ : Fin k → Language.set.Sentence)
     (true : ∀ i, ZFSet.{u} ⊨ σ i) (hext : ∃ i, σ i = set.extensionality) :
@@ -208,70 +278,9 @@ theorem reflection_b {k : ℕ} (σ : Fin k → Language.set.Sentence)
         rw [Ordinal.rank_toZFSet]; exact (Ordinal.natCast_lt_omega0 n).trans hβ)
     · intro m n h
       exact Nat.cast_injective (Ordinal.toZFSet_injective (congrArg Subtype.val h))
-  -- the theorem of Löwenheim and Skolem
-  obtain ⟨S, -, hS⟩ := exists_elementarySubstructure_card_eq Language.set (M := V β) ∅
-    (ℵ₀ : Cardinal.{0}) le_rfl (by simp) (by
-      have : Countable Language.set.Symbols := by
-        have : ∀ n, Countable (Language.set.Relations n) := fun n ↦ Finite.to_countable
-        have : ∀ n, Countable (Language.set.Functions n) := fun n ↦
-          inferInstanceAs (Countable Empty)
-        exact inferInstanceAs (Countable ((Σ n, Language.set.Functions n) ⊕
-          Σ n, Language.set.Relations n))
-      simpa [Language.card] using Cardinal.mk_le_aleph0 (α := Language.set.Symbols))
-    (by simp)
-  have hSc : Countable S := by
-    rw [← Cardinal.mk_le_aleph0_iff]
-    simpa using hS.le
-  have hSσ : ∀ i, S ⊨ σ i := fun i ↦ (S.realize_sentence (σ i)).2 (hV i)
-  -- the same substructure as a set
-  let N : ZFSet.{u} := (V β).sep fun x ↦ ∃ h : x ∈ V β, (⟨x, h⟩ : V β) ∈ S
-  have hN : ∀ x : S, x.1.1 ∈ N := fun x ↦ mem_sep.2 ⟨x.1.2, x.1.2, x.2⟩
-  have hN' : ∀ x ∈ N, ∃ y : S, y.1.1 = x := fun x hx ↦ by
-    obtain ⟨-, h, h'⟩ := mem_sep.1 hx
-    exact ⟨⟨⟨x, h⟩, h'⟩, rfl⟩
-  have hmemS : ∀ x y : S, RelMap Language.mem ![x, y] ↔ x.1.1 ∈ y.1.1 := fun x y ↦ by
-    rw [← S.subtype.map_rel]
-    exact Iff.rfl
-  -- by extensionality in `N` different elements of `N` differ by an element of `N`
-  have hsep : ∀ x ∈ N, ∀ y ∈ N, x ≠ y →
-      ∃ z ∈ N, (z ∈ x ∧ z ∉ y) ∨ (z ∈ y ∧ z ∉ x) := by
-    intro x hx y hy hxy
-    obtain ⟨x, rfl⟩ := hN' x hx
-    obtain ⟨y, rfl⟩ := hN' y hy
-    obtain ⟨i, hi⟩ := hext
-    have h := set.realize_extensionality.1 (hi ▸ hSσ i) x y
-    by_contra hz
-    refine hxy (congrArg (fun s : S ↦ s.1.1) (h fun z ↦ ?_))
-    rw [hmemS, hmemS]
-    by_contra hiff
-    exact hz ⟨z.1.1, hN z, by tauto⟩
-  obtain ⟨⟨M, ⟨f, hf⟩, -⟩, -, -⟩ := Collapse.collapse N hsep
-  have hfM : ∀ x, f x ∈ M := fun x ↦ (hf.image _).2 ⟨x, rfl⟩
-  let g : S → M := fun x ↦ ⟨f ⟨x.1.1, hN x⟩, hfM _⟩
-  have hg : Function.Bijective g := by
-    constructor
-    · intro x y h
-      have := hf.injective (congrArg Subtype.val h)
-      exact Subtype.ext (Subtype.ext (congrArg (fun z : N ↦ z.1) this))
-    · rintro ⟨w, hw⟩
-      obtain ⟨x, rfl⟩ := (hf.image w).1 hw
-      obtain ⟨y, hy⟩ := hN' x.1 x.2
-      exact ⟨y, Subtype.ext (congrArg f (Subtype.ext hy))⟩
-  let E : S ≃[Language.set] M :=
-    { Equiv.ofBijective g hg with
-      map_fun' := fun {n} F ↦ by cases F
-      map_rel' := by
-        rintro _ ⟨⟩ x
-        have h1 := hmemS (x 0) (x 1)
-        have h2 : ![x 0, x 1] = x := by ext i; fin_cases i <;> rfl
-        rw [h2] at h1
-        exact (hf.mem_iff _ _).symm.trans h1.symm }
-  have hMσ : ∀ i, M ⊨ σ i := fun i ↦ (StrongHomClass.realize_sentence E _).1 (hSσ i)
-  have hc : Countable M := hg.surjective.countable
-  refine ⟨M, hf.transitive, Set.countable_coe_iff.1 hc, ?_, hMσ⟩
-  have : Nonempty S := inferInstance
-  obtain ⟨x⟩ := this
-  exact ⟨_, (g x).2⟩
+  obtain ⟨M, h1, h2, h3, h4⟩ := countable_transitive (A := V β) Subtype.val Subtype.val_injective
+    relMap_mem_coe (by obtain ⟨i, hi⟩ := hext; exact hi ▸ hV i)
+  exact ⟨M, h1, h2, h3, fun i ↦ (h4 _).2 (hV i)⟩
 
 /-- `logic.sets.reflection.proof`. The reflection principle, parts (a) and (b). -/
 theorem reflection :

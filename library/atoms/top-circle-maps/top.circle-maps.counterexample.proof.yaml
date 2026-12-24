@@ -26,9 +26,9 @@ body: |-
 
   *Step 3.* Let $F(t)=A(\alpha)+\int_0^tg(u)\,du$. Then $F$ is a lift with the continuous derivative $g>0$, and $F(A(x))=A(x+\alpha)$ for all $x$. For $x<y$ the first two steps give
   $$\int_{A(x)}^{A(y)}g(u)\,du=A(y)-A(x)+\sum_n(\ell_{n+1}-\ell_n)\cdot\#\{m:x\le n\alpha+m<y\}=\frac{y-x}6+\sum_n\ell_{n+1}\cdot\#\{m:x\le n\alpha+m<y\}.$$
-  The last number of integers is also the number of $m$ with $x+\alpha\le(n+1)\alpha+m<y+\alpha$. So the right side is $A(y+\alpha)-A(x+\alpha)$. With $x=0$ or $y=0$ we get $F(A(x))=A(x+\alpha)$. For $y=x+1$ the integral is $1$. As $g$ has period $1$, $F(t+1)=F(t)+1$ for all $t$.
+  The last number of integers is also the number of $m$ with $x+\alpha\le(n+1)\alpha+m<y+\alpha$. So the right side is $A(y+\alpha)-A(x+\alpha)$. The integral may be taken term by term, because the series for $g$ converges uniformly. With $x=0$ or $y=0$ we get $F(A(x))=A(x+\alpha)$. For $y=x+1$ the integral is $1$. As $g$ has period $1$, $F(t+1)=F(t)+1$ for all $t$.
 
-  *Step 4.* We have $\rho(F)=\alpha$, and no orbit of $f$ is dense. By the third step $F^n(0)=A(n\alpha)$. For $0\le x\le1$ both $x$ and $A(x)$ lie in $[0,1]$, so $|A(x)-x|\le1$ for all $x$. Hence $\rho(F)=\lim\frac{A(n\alpha)}n=\alpha$. No value of $A$ lies in the open interval $(0,\ell_0)$ or its translates by integers, because $A(x)\le0$ for $x\le0$ and $A(x)>\ell_0$ for $x>0$. So the orbit of the point $0$ of the circle never enters the arc of $(0,\ell_0)$, and it is not dense. If another orbit were dense, all orbits would be dense by [[top.circle-maps.semiconjugacy]] (c). $\blacksquare$
+  *Step 4.* We have $\rho(F)=\alpha$, and no orbit of $f$ is dense. By the third step $F^n(0)=A(n\alpha)$. For $0\le x\le1$ both $x$ and $A(x)$ lie in $[0,1]$, so $|A(x)-x|\le1$ for all $x$. Hence $\rho(F)=\lim\frac{A(n\alpha)}n=\alpha$. No value of $A$ lies in the open interval $(0,\ell_0)$ or its translates by integers, because $A(x)\le0$ for $x\le0$ and $A(x)>\ell_0$ for $x>0$. So the orbit of the point $0$ of the circle never enters the arc of $(0,\ell_0)$, and it is not dense. If another orbit were dense, all orbits would be dense by [[top.circle-maps.semiconjugacy]] (c). So no orbit is dense. The rotation by an irrational number has dense orbits, so $f$ is not conjugate to it. If $f$ were conjugate to the rotation by a rational number, some power of $f$ would be the identity, and $\rho(F)$ would be rational by [[top.dynamics.rotation-number]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -38,6 +38,9 @@ requires:
 - atom: top.circle-maps.semiconjugacy
   capability: apply
   reason: Conclude that no orbit is dense.
+- atom: top.dynamics.rotation-number
+  capability: apply
+  reason: Exclude rotations by a rational number.
 parts:
 - id: idea
   title: The idea
@@ -68,3 +71,16 @@ hypotheses:
 - hypothesis: alpha is irrational
   used_in:
   - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Counterexample.lean
+  declaration: Arche.Lessons.CircleMaps.Counterexample.counterexample
+  scope: 'For every irrational α there is a lift F with a continuous derivative F'' > 0 and ρ(F) = α such that no
+    forward orbit of the homeomorphism of ℝ/ℤ is dense, and no homeomorphism of ℝ/ℤ carries f to a rotation by any
+    angle. As in the prose: ℓ_n = 1/((|n|+2)(|n|+3)) with sum 5/6, the series A with the count of the points nα+m,
+    the function g = 1+Σφ_n as a uniform limit with one term not zero at each point, F(t) = A(α)+∫_0^t g with F(A(x))
+    = A(x+α), |A(x)-x| ≤ 1, the arc of (0,ℓ_0) that the orbit of 0 avoids, and the certified theorem of Poincaré
+    for all other orbits. The integral over [A(x),A(y)] is computed for each φ_n and summed by dominated convergence,
+    a step that the prose does not mention. For rotations by a rational angle, which the prose does not discuss,
+    a short argument (a power of f would be the identity) is added. The last sentence of the statement, that F''
+    cannot have bounded variation, only cites Denjoy''s theorem and is not formalised here.'

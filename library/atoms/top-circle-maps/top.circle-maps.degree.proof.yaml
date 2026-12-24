@@ -64,6 +64,20 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s4
 - hypothesis: the map is expanding
   used_in:
   - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Degree.lean
+  declaration: Arche.Lessons.CircleMaps.Degree.degree
+  scope: 'For every integer d with |d| ≥ 2, also negative, and F continuous with F(x+1) = F(x)+d: the continuous
+    map f of ℝ/ℤ that F gives; (a) h = lim F^n/d^n is continuous, satisfies both equations, is the only such continuous
+    function, and gives a continuous map φ of the circle onto itself with φ∘f = d·φ; (b) if |F(x)-F(y)| ≥ λ|x-y|
+    with λ > 1, then h is strictly increasing and gives a homeomorphism φ of the circle with φ∘f = d·φ, also in
+    the form z ↦ z^d on the unit circle; (c) f^n has exactly |d^n-1| fixed points on ℝ/ℤ for n ≥ 1; and a continuous
+    derivative with |F''| > 1 gives the inequality. As in the prose: the bound C/|d|^(n+1) and the uniform limit,
+    u(F^n(x)) = d^n u(x) for the difference of two solutions, monotone h_n and points of distance more than 1 under
+    F^n, the fractions j/|d^n-1|, the least value of |F''| and the mean value theorem. The homeomorphism of the
+    circle is obtained as a continuous bijection of a compact space, not from the inverse of h.'

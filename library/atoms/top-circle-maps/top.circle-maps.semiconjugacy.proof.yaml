@@ -20,7 +20,7 @@ body: |-
   $$h(x)-\varepsilon<n\alpha+m<h(x)<n'\alpha+m'<h(x)+\varepsilon.$$
   As $h$ is nondecreasing, $F^n(0)+m\le x\le F^{n'}(0)+m'$. So $k(x)$ lies between $n\alpha+m$ and $n'\alpha+m'$, and $|k(x)-h(x)|<\varepsilon$.
 
-  *Step 4.* Part (c) holds. Suppose that $h$ is not strictly increasing. Then it is constant on an interval $[a,b]$ with $a<b$. On $F^n([a,b])+m$ it has the constant value $h(a)+n\alpha+m$. These values are different for different pairs $(n,m)$, so the open intervals $F^n((a,b))+m$ are pairwise disjoint. Hence an orbit $x,f(x),f^2(x),\ldots$ in the circle enters the arc of $(a,b)$ at most once, since $f^i(x)$ and $f^j(x)$ with $i<j$ in this arc would give a common point of two of the intervals. A dense orbit enters every arc infinitely often. So no orbit is dense. If $h$ is strictly increasing, it is a homeomorphism of $\mathbb R$ and gives a homeomorphism $\varphi$ of the circle as in (c). If there is such a $\varphi$, it maps orbits of $f$ to orbits of the rotation. These are all dense by [[nt.approx.kronecker]]. $\blacksquare$
+  *Step 4.* Part (c) holds. Suppose that $h$ is not strictly increasing. Then it is constant on an interval $[a,b]$ with $a<b$. On $F^n([a,b])+m$ it has the constant value $h(a)+n\alpha+m$. These values are different for different pairs $(n,m)$, so the open intervals $F^n((a,b))+m$ are pairwise disjoint. Hence an orbit $x,f(x),f^2(x),\ldots$ in the circle enters the arc of $(a,b)$ at most once, since $f^i(x)$ and $f^j(x)$ with $i<j$ in this arc would give a common point of two of the intervals. A dense orbit enters every arc infinitely often, because every arc contains infinitely many disjoint smaller arcs. So no orbit is dense. If $h$ is strictly increasing, it is a homeomorphism of $\mathbb R$ and gives a homeomorphism $\varphi$ of the circle as in (c). If there is such a $\varphi$, it maps orbits of $f$ to orbits of the rotation. These are all dense by [[nt.approx.kronecker]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -62,3 +62,15 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/CircleMaps/Semiconjugacy.lean
+  declaration: Arche.Lessons.CircleMaps.Semiconjugacy.semiconjugacy
+  scope: 'For a lift F with irrational rotation number α: a continuous nondecreasing solution h exists (a); and
+    for every such h, each nondecreasing k with the same two equations differs from h by a constant (b), the three
+    conditions of (c) are equivalent, with dense forward orbits and a homeomorphism φ of the honest circle ℝ/ℤ satisfying
+    φ(f(z)) = φ(z)+α, and then every forward orbit is dense; h induces a continuous surjection of the circle onto
+    itself that carries f to the rotation, which is the closing remark on the factor. As in the prose: the order
+    of the points F^n(x)+m for integers n, m from part (a) of the continuity theorem, h as a supremum with dense
+    image, squeezing of k between orbit points, and intervals F^n([a,b])+m without common points, so that an orbit
+    enters the arc at most once. That a dense orbit enters an arc again is used in the form that a dense set of
+    the circle stays dense without one point.'

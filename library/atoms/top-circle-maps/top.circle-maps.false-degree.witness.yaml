@@ -30,3 +30,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/CircleMaps/FalseDegree.lean
+  declaration: Arche.Lessons.CircleMaps.FalseDegree.falseDegree
+  scope: 'The negation of the claim: it is not true that for every continuous strictly increasing F with F(x+1)
+    = F(x)+2 and the map f of ℝ/ℤ that F gives there is a homeomorphism φ of ℝ/ℤ with φ(f(x)) = 2φ(x). As in the
+    prose, with F(x) = 2x-(3/(4π))sin 2πx: F'' ≥ 1/2, 0 < F(x) ≤ 3x/4 on (0,ε] from F''(0) = 1/2, F^n(x) → 0 there,
+    the open set U = φ((0,ε)) without 0, and a periodic point of the doubling map in U by the certified density
+    theorem. The paragraph "What is true" only cites the theorem on expanding maps, which is certified in Degree.lean,
+    and is not repeated.'

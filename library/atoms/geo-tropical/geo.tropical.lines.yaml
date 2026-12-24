@@ -1,0 +1,27 @@
+id: geo.tropical.lines
+kind: statement
+cluster: geo-tropical
+status: draft
+title: Two points and a tropical line
+gist: Two points in general position lie on exactly one tropical line, two lines in general position meet in one
+  point, and in special positions there is still a stable answer.
+body: |-
+  For real $a,b,c$ the *tropical line* $L(a,b,c)$ is the set of all $(x,y)\in\mathbb R^2$ for which the minimum of $a+x$, $b+y$, $c$ is attained at least twice. It does not change if the same number is added to $a,b,c$. Call $P,Q\in\mathbb R^2$ *special* if $Q-P$ is a multiple of $(1,0)$, $(0,1)$ or $(1,1)$.
+
+  (a) $L(a,b,c)$ is the union of the three rays that begin at the point $(c-a,c-b)$, its *vertex*, and have the directions $(1,0)$, $(0,1)$ and $(-1,-1)$.
+
+  (b) Let $L$ and $L'$ be tropical lines with the vertices $p\ne p'$. If $p$ and $p'$ are not special, $L\cap L'$ is a single point. If they are special, $L\cap L'$ is a ray.
+
+  (c) Let $P\ne Q$. If $P$ and $Q$ are not special, there is exactly one tropical line that contains both. If they are special, there are infinitely many.
+
+  (d) For $P=(p_1,p_2)$ and $Q=(q_1,q_2)$ let
+  $$L_{PQ}=L\bigl(\min(p_2,q_2),\ \min(p_1,q_1),\ \min(p_1+q_2,q_1+p_2)\bigr).$$
+  Then $P,Q\in L_{PQ}$ for all $P,Q$. If $P_k\to P$ and $Q_k\to Q$ and no pair $P_k,Q_k$ is special, then the vertices of the unique lines through $P_k$ and $Q_k$ converge to the vertex of $L_{PQ}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.curve
+  capability: read
+  reason: Know plane tropical curves.

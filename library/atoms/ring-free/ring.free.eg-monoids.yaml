@@ -6,7 +6,7 @@ title: Five kinds of exponents
 gist: Polynomials in one or many variables, Laurent polynomials, polynomials in variables that do not commute and
   group rings differ only in the monoid.
 body: |-
-  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is.
+  Let $R$ be a ring with $1$. In each case $\varphi:R\to S$ is a ring homomorphism, and the elements chosen in $S$ have to commute with all $\varphi(r)$. Then their products commute with all $\varphi(r)$ too, and so do the inverses of invertible ones. By [[ring.free.monoid]] it remains to see what a homomorphism from the monoid to $S$ under multiplication is.
 
   *One variable*
 
@@ -53,3 +53,12 @@ parts:
   title: Words
 - id: groups
   title: Groups
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/MonoidRing.lean
+  declaration: Arche.Lessons.First.W6Polynomials.MonoidRing.MonRing.egMonoids
+  scope: All five cases, with the ring of a monoid built in the same file. For the first three, isomorphisms with
+    the usual rings of polynomials and Laurent polynomials that keep the coefficients; for several variables over
+    a ring that is not commutative, the usual ring is Mathlib's ring of the additive monoid of exponents. For the
+    first four, both the homomorphisms from the monoid and the ring homomorphisms extending φ are described by the
+    chosen elements. For groups, the values are invertible, and the ring homomorphisms K[G] → End(V) extending φ
+    are in bijection with the actions by linear maps.

@@ -16,7 +16,7 @@ body: |-
 
   *Step 3.* If $f(0),\ldots,f(n)$ are integers, then all $c_k$ are integers. For $0\le j\le n$ we have $\binom jk=0$ for $k>j$ and $\binom jj=1$. Hence
   $$f(j)=c_j+\sum_{k<j}c_k\binom jk.$$
-  So $c_0=f(0)$, and if $c_0,\ldots,c_{j-1}$ are integers, then so is $c_j$. Together with Step 2 this proves (b).
+  So $c_0=f(0)$, and if $c_0,\ldots,c_{j-1}$ are integers, then so is $c_j$, since the numbers $\binom jk$ are integers by Step 1. Together with Step 2 this proves (b).
 
   *Step 4.* If $f$ has degree at most $n$ and is integral at $a,a+1,\ldots,a+n$, then $f(m)\in\mathbb Z$ for all $m\in\mathbb Z$. The polynomial $g=f(X+a)$ has degree at most $n$ too, and $g(0),\ldots,g(n)$ are integers. By (b) $g$ is a sum of integer multiples of the $\binom Xk$, so by Step 1 it has integer values at all integers. Now $f(m)=g(m-a)$. $\blacksquare$
 source:
@@ -55,3 +55,10 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/IntegerValues.lean
+  declaration: Arche.Lessons.First.W6Polynomials.IntegerValues.integer_values
+  scope: 'Parts (a), (b), (c); ''0 or of degree at most n'' is degree ≤ n. The four steps of the prose: subsets
+    and the reversal of signs, the coefficients over ℚ from the top degree down, their integrality from the values
+    at 0, …, n one after the other, and the shift X + a. Mathlib''s Ring.choose and integer-valued polynomials are
+    not used.'

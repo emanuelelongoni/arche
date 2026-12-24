@@ -11,7 +11,7 @@ body: |-
 
   *Where the argument breaks*
 
-  For polynomials one looks at the highest power of $X$. The highest powers of the two factors multiply to a term that nothing can cancel. In $G$ there is no highest element that multiplication respects. If $1<g$, then multiplying by $g$ would give $g<g^2=1$, and if $g<1$, it would give $1=g^2<g$.
+  For polynomials one looks at the highest power of $X$. The highest powers of the two factors multiply to a term that nothing can cancel. The group $G$ has no total order that multiplication respects. If $1<g$, then multiplying by $g$ would give $g<g^2=1$, and if $g<1$, it would give $1=g^2<g$.
 
   *What is true*
 
@@ -30,3 +30,11 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Ordered.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Ordered.falseDomain
+  scope: The negation of the claim for every field K, by the group of order two, and for every group {1, g} the
+    computation (1 − g)(1 + g) = 1 − g² = 0 with the coefficients 1 at the neutral element. Also that no total order
+    on {1, g} is respected, by the two cases of the text, that the highest coefficients of two polynomials multiply
+    to a nonzero coefficient, and both statements under "What is true", which are proved for groups that need not
+    be commutative.

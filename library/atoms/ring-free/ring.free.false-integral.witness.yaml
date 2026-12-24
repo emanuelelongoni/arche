@@ -3,9 +3,9 @@ kind: witness
 cluster: ring-free
 status: draft
 title: The number of pairs
-gist: Half of X times X − 1 counts pairs, so its values are integers although its coefficients are halves.
+gist: Half of X times X − 1 counts pairs, so its values are integers although two of its coefficients are not.
 body: |-
-  Let $f=\frac12X(X-1)=\frac12X^2-\frac12X$. For an integer $m$ one of $m$ and $m-1$ is even, so $f(m)=\frac{m(m-1)}2$ is an integer. For $m\ge0$ it is the number of pairs in a set with $m$ elements. The coefficients of $f$ are not integers.
+  Let $f=\frac12X(X-1)=\frac12X^2-\frac12X$. For an integer $m$ one of $m$ and $m-1$ is even, so $f(m)=\frac{m(m-1)}2$ is an integer. For $m\ge0$ it is the number of pairs in a set with $m$ elements. The coefficients $\frac12$ and $-\frac12$ of $f$ are not integers.
 
   *Where the argument breaks*
 
@@ -28,3 +28,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/IntegerValues.lean
+  declaration: Arche.Lessons.First.W6Polynomials.IntegerValues.false_integral
+  scope: The polynomial ½X(X-1), its integer values, the number of pairs, its two coefficients that are not integers,
+    and the negation of the claim. Also uniqueness from more values than the degree, Lagrange's formula with its
+    divisions by a - b (both from Mathlib), and the description of all integer-valued polynomials by the solution
+    of the exercise.

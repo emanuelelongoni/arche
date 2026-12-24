@@ -68,7 +68,7 @@ Good methods and the proofs that there are no better ones.
 ### Does tossing coins help a machine?
 
 1. **How can one test with chance?** 4 atoms.
-   - *Needs, traced:* [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [What is the characteristic?](rings.md#first-rings) · [When do the powers of an element come back?](groups.md#order-of-element) · [Which values determine a polynomial?](rings.md#polynomials) · [What do powers do modulo $n$?](numbers.md#remainders)
+   - *Needs, traced:* [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [What is the characteristic?](rings.md#first-rings) · [When do the powers of an element come back?](groups.md#order-of-element) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What do powers do modulo $n$?](numbers.md#remainders)
 2. **What does a function with yes and no look like as waves?** 4 atoms.
    - *Needs, traced:* [How does entropy count?](probability.md#entropy) · [Why may expectations always be added?](probability.md#independence)
 3. **Which coordinates matter?** 4 atoms.
@@ -94,7 +94,7 @@ Number theory at work.
 ### How can two strangers share a secret?
 
 1. **Why does decryption give the message back?** 3 atoms.
-   - *Needs, traced:* [When is a product of cyclic groups cyclic?](groups.md#direct) · [How many solutions does a system of linear equations have?](linear.md#elimination) · [Why may brackets be forgotten?](groups.md#group-laws) · [Which values determine a polynomial?](rings.md#polynomials) · [What do powers do modulo $n$?](numbers.md#remainders)
+   - *Needs, traced:* [When is a product of cyclic groups cyclic?](groups.md#direct) · [How many solutions does a system of linear equations have?](linear.md#elimination) · [Why may brackets be forgotten?](groups.md#group-laws) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What do powers do modulo $n$?](numbers.md#remainders)
 2. **How is a large prime found and certified?** 6 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What is the characteristic?](rings.md#first-rings) · [What do powers do modulo $n$?](numbers.md#remainders)
 3. **How hard is it to undo a power?** 5 atoms.
@@ -105,7 +105,7 @@ Number theory at work.
 ### How can one be convinced without being shown why?
 
 1. **What does an interactive proof add?** 1 atoms.
-   - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What does a binomial coefficient know about primes?](numbers.md#primes-first)
    - *Missing, definition:* An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring. No atom on the inquiry.
    - *Missing, statement:* The sum-check protocol. The one algebraic idea behind the strong theorems.
 

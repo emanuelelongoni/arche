@@ -41,3 +41,17 @@ hypotheses:
 - hypothesis: $R$ has no zero divisors
   used_in:
   - s1
+- hypothesis: $1\ne0$ in $R$
+  used_in:
+  - s3
+- hypothesis: $g\ne1$ has finite order (in part c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Ordered.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Ordered.ordered
+  scope: 'Parts (a), (b) and (c), for a ring and a monoid that need not be commutative. The three steps are those
+    of the prose: the largest exponents and the only pair with the product mn, the order by the first place of difference,
+    and the telescoping product (1 − g)(1 + g + … + gⁿ⁻¹). The ring of the monoid is Mathlib''s, with the same product,
+    and Mathlib''s theorems on zero divisors in it are not used. Polynomials and Laurent polynomials in n variables
+    are the rings of the additive monoids of families of n exponents in ℕ and in ℤ.'

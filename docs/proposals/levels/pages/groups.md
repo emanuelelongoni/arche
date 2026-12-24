@@ -1223,7 +1223,7 @@ Cycles, signs, blocks, and the groups that move points as they like.
 2. **Which groups are sharply transitive on triples?** 6 atoms.
    - *Needs, traced:* [What does a prime see of a group action?](#fixed-points) · [What are the motions of a space?](#rotations)
 3. **What is a group in which only the identity fixes two points?** 4 atoms.
-   - *Needs, traced:* [Is every transitive action an action on cosets?](#coset-actions) · [How does turning a word round prove Cauchy's theorem?](#fixed-points) · [What do characters prove about groups that counting does not?](#induction) · [How do you count orbits when the stabilisers differ?](#orbit-counting) · [Which values determine a polynomial?](rings.md#polynomials) · [What does a normal subgroup do in a primitive group?](#primitive) · [How many groups have order $pq$?](#small-groups)
+   - *Needs, traced:* [Is every transitive action an action on cosets?](#coset-actions) · [How does turning a word round prove Cauchy's theorem?](#fixed-points) · [What do characters prove about groups that counting does not?](#induction) · [How do you count orbits when the stabilisers differ?](#orbit-counting) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [What does a normal subgroup do in a primitive group?](#primitive) · [How many groups have order $pq$?](#small-groups)
    - *Missing, statement:* Zassenhaus's theorem on sharply 2-transitive finite groups: they come from near-fields (statement and the reduction to an elementary abelian normal subgroup). The library has the examples and Frobenius groups, not the reason the examples are all.
 
 <a id="outer-six"></a>

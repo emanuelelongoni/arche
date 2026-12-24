@@ -401,7 +401,7 @@ multiply/what-group-which-only-identity:
   fixed-points/cauchy: grp.permutation-groups.burnside-degree uses grp.actions.cauchy
   induction/what-characters-prove-about-groups: grp.permutation-groups.frobenius-groups uses grp.induction.frobenius-kernel
   orbit-counting/average: grp.permutation-groups.derangements uses grp.actions.orbit-counting
-  polynomials/which-values-determine-polynomial: grp.permutation-groups.burnside-degree uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: grp.permutation-groups.burnside-degree uses ring.poly.root-bound
   primitive/what-normal-subgroup-primitive-group: grp.permutation-groups.frobenius-groups uses grp.permutation-groups.multiply
   small-groups/order-pq: grp.sylow.affine-group-of-order-pq uses grp.sylow.roots-of-one-mod-q
 outer-six/when-automorphism-conjugation-by-permutation:
@@ -906,12 +906,12 @@ polynomials/when-two-polynomials-share-root:
   kill/polynomial-ring: ring.poly.field-independent uses ring.poly.induced, and 2 more
 polynomials/which-values-determine-polynomial:
   first-rings/what-can-said-from-one: ring.interpolation.lagrange uses ring.divisors.field, and 1 more
-  kill/polynomial-ring: ring.interpolation.value uses ring.poly.evaluation, and 2 more
+  polynomial-choices/when-do-values-decide: ring.interpolation.value uses ring.poly.evaluation, and 2 more
   polynomials/what-can-divided-when-coefficients: ring.interpolation.lagrange uses ring.poly.product-degree, and 2 more
 polynomials/what-can-divided-when-coefficients:
   unique-factorisation/how-division-with-remainder-make: ring.poly.field-failure uses ring.euclid.generator, and 1 more
 polynomials/how-integer-polynomial-factored-by:
-  kill/polynomial-ring: ring.content.cubic-test uses ring.poly.evaluation, and 3 more
+  polynomial-choices/when-do-values-decide: ring.content.cubic-test uses ring.poly.evaluation, and 3 more
   polynomials/what-can-divided-when-coefficients: ring.reduction.divisor-values uses ring.poly.remainder, and 1 more
   polynomials/why-unique-factorisation-pass-polynomials: ring.content.cubic-test uses ring.content.criterion, and 1 more
   unique-factorisation/how-division-with-remainder-make: ring.content.cubic-test uses ring.chains.integers, and 1 more
@@ -1102,15 +1102,16 @@ ore/when-every-element-fraction:
 adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
-  polynomials/what-can-divided-when-coefficients: ring.splitting.root uses ring.poly.product-degree
+  polynomial-choices/when-do-values-decide: ring.splitting.root uses ring.poly.product-degree
   ring-actions/how-many-basis-elements: ring.splitting.quotient uses ring.maximal.field
 adjoin/when-two-ways-adding-roots:
   adjoin/what-one-algebraic-number-generate: fld.choices.count uses fld.choices.powers, and 3 more
+  polynomial-choices/when-do-values-decide: ring.splitting.determined uses ring.poly.evaluation, and 2 more
 adjoin/there-field-where-nothing-missing:
   adjoin/what-one-algebraic-number-generate: ring.splitting.all-polynomials uses ring.splitting.root
   adjoin/when-two-ways-adding-roots: ring.splitting.all-polynomials uses ring.splitting.least
   choice/how-many-forms-choice-appear: fld.galois.closure uses grp.order.zorn
-  polynomials/what-can-divided-when-coefficients: ring.splitting.all-polynomials uses ring.poly.product-degree
+  polynomial-choices/when-do-values-decide: ring.splitting.all-polynomials uses ring.poly.product-degree
   polynomials/when-two-polynomials-share-root: ring.splitting.all-polynomials uses ring.splitting.irreducible
   unique-factorisation/what-prime-what-only-irreducible: ring.splitting.all-polynomials uses ring.factors.pid-prime
   unique-factorisation/why-principal-ideal-domains-factorial: ring.splitting.all-polynomials uses ring.factors.pid-unique
@@ -2303,7 +2304,7 @@ orthogonal-polys/what-moments-determine:
   orthogonal-polys/how-orthogonality-make-recursion: ana.orthogonal.hamburger uses ana.orthogonal.favard
   riemann-integral/why-area-slope-inverse-each: ana.integral.moments uses ana.integral.rules
 orthogonal-polys/where-should-one-sample-function:
-  polynomials/which-values-determine-polynomial: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
+  polynomial-choices/when-do-values-decide: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
 remainders/what-powers-modulo-n:
   polynomials/which-values-determine-polynomial: nt.modular.linear-factors uses ring.poly.too-many, and 1 more
 remainders/how-many-solutions-must-there:
@@ -2402,7 +2403,7 @@ primes-first/which-classes-contain-infinitely-many:
   primes-first/why-they-never-end: nt.primes.one-mod-four uses nt.primes.prime-divisor, and 1 more
   separable/what-derivative-detect: nt.primes.cyclotomic-divisor uses ring.multiple.test
 primes-first/how-large-can-gap:
-  polynomials/which-values-determine-polynomial: nt.primes.no-polynomial uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: nt.primes.no-polynomial uses ring.poly.root-bound
   primes-first/why-they-never-end: nt.primes.bounds uses nt.primes.prime-divisor
 arithmetic-functions/how-large-typical-value:
   arithmetic-functions/what-mobius-undo: nt.functions.perfect uses nt.functions.divisor-functions, and 2 more
@@ -2896,7 +2897,7 @@ coins-help/how-can-one-test-with:
   cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
   first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
   order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
-  polynomials/which-values-determine-polynomial: nt.computation.aks-counting uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: nt.computation.aks-counting uses ring.poly.root-bound
   remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler
 coins-help/what-function-with-yes-no:
   entropy/how-entropy-count: comb.boolean.influence uses prob.entropy.cube
@@ -2912,14 +2913,14 @@ share-secret/why-decryption-give-message-back:
   direct/cyclic: nt.computation.rsa uses grp.products.crt
   elimination/how-many-solutions: nt.computation.secret uses lin.systems.count
   group-laws/brackets: grp.foundations.diffie-hellman-keys-agree uses grp.foundations.laws-of-exponents
-  polynomials/which-values-determine-polynomial: nt.computation.secret uses ring.interpolation.lagrange
+  polynomial-choices/when-do-values-decide: nt.computation.secret uses ring.interpolation.lagrange
   remainders/what-powers-modulo-n: nt.computation.rsa uses grp.cosets.fermat-euler
 share-secret/how-large-prime-found-certified:
   cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
   remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
 convince/what-interactive-proof-add:
-  polynomials/which-values-determine-polynomial: logic.lower-bounds.equality uses ring.poly.root-bound
+  polynomial-choices/when-do-values-decide: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand
 action/what-equation-euler-lagrange-say:
   best-function/there-best-one-at-all: ana.variations.brachistochrone uses ana.variations.convex

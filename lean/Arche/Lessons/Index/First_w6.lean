@@ -12,5 +12,13 @@ import Arche.Lessons.First.W6Modules.Presented
 import Arche.Lessons.First.W6Modules.QuotientRing
 import Arche.Lessons.First.W6Modules.Rank
 import Arche.Lessons.First.W6Modules.Sum
+import Arche.Lessons.First.W6Polynomials.Fibonacci
+import Arche.Lessons.First.W6Polynomials.IntegerValues
+import Arche.Lessons.First.W6Polynomials.MonoidRing
+import Arche.Lessons.First.W6Polynomials.Ordered
+import Arche.Lessons.First.W6Polynomials.Shift
+import Arche.Lessons.First.W6Polynomials.Substitutions
+import Arche.Lessons.First.W6Polynomials.Universal
+import Arche.Lessons.First.W6Polynomials.Values
 
 -- Certificates of lane w6 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w6` writes the imports.

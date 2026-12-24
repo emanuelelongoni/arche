@@ -832,7 +832,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [What is a complement?](#complements): What is shown not to exist.
    - *Helped by* [What makes a section a homomorphism?](#complements): An order that cannot be lifted is the quickest reason.
    - *Leads to* [Why do coprime orders always split?](#cocycle): If $|N|$ and $|G/N|$ are coprime, there is always a copy.
-6. **When do two twists give the same group?** 8 atoms.
+6. **When do two twists give the same group?** **Exists:** `dev.grp.products.semidirect.same-twist`. 8 atoms.
    - *Answer:* Whenever one becomes the other by renaming $N$ and $H$. For finite cyclic $H$ it is enough that the two images in $\operatorname{Aut}(N)$ are conjugate. Conversely, suppose an isomorphism keeps $N$ and carries $H$ to a conjugate of $H$. Follow it by the conjugation that brings $H$ back, and the result is such a pair of renamings. This always applies if the orders of $N$ and $H$ are coprime and $|H|$ is a power of a prime. In general quite different actions, even a trivial and a nontrivial one, may give isomorphic groups.
    - *Opening:* Let $C_3$ act on $C_7$ by doubling, or by multiplying by four. Let $C_2$ act on $C_8$ by multiplying by $3$, by $5$ or by $7$. How many different groups are these five?
    - *Afterwards the reader can* prove two semidirect products isomorphic by an explicit map
@@ -843,7 +843,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Helped by* [What are all the homomorphisms out of a cyclic group?](#homs): An action of a cyclic group is one automorphism.
    - *Leads to* [How many groups have order $pq$?](#small-groups): There it is shown that every group of order $pq$ is such a product.
    - *For the writer:* The isomorphism itself need not be a pair of renamings. Conjugation by a three-cycle in $S_3$ keeps $C_3$ and moves the complement.
-7. **What are the centre and the classes of a semidirect product?** 5 atoms.
+7. **What are the centre and the classes of a semidirect product?** **Exists:** `dev.grp.products.semidirect-centre.centre-and-classes`. 5 atoms.
    - *Answer:* Both are read from the action. An element $(n,h)$ is central when $h$ is central in $H$, $n$ is fixed by $H$, and $h$ acts on $N$ as conjugation by $n^{-1}$. Take the maps $x \mapsto cx + k$ modulo a prime $q$, with $c$ in a group of $d$ multipliers. The translations other than the identity fall into $(q-1)/d$ classes of $d$ elements, and each multiplier other than $1$ gives one class of $q$ elements.
    - *Opening:* Let $C_4$ act on $C_5$ by inversion, or by doubling. Both groups have order $20$ and the same factors. In which of them does something besides the identity commute with everything?
    - *Afterwards the reader can* find the centre of a semidirect product, and compute powers in it
@@ -852,7 +852,7 @@ When it takes exactly one element from each coset of the normal subgroup $N$. Th
    - *Needs* [What does the twist of a semidirect product do?](#complements): The rule of multiplication.
    - *Needs* [What does a group learn by conjugating itself?](#fixed-points): Classes and their sizes.
    - *Needs* [How many groups have order $pq$?](#small-groups): Every non-abelian group of order $pq$ is a group of affine maps, so its class equation is known.
-8. **For which $n$ does the stabiliser of a point in $S_n$ have a normal complement?** *(tangent)* 2 atoms.
+8. **For which $n$ does the stabiliser of a point in $S_n$ have a normal complement?** *(tangent)* **Exists:** `dev.grp.products.point-stabiliser-normal-complement.which-n`. 2 atoms.
    - *Answer:* For $n \le 4$ only. A normal complement would have $n$ elements, one for each place to which the point can go. For $n = 4$ the Klein group does this. From $n = 5$ on, the stabiliser would act on the complement by automorphisms and still permute its elements other than the identity as it likes. But an automorphism that fixes $a$ and $b$ must fix $ab$.
    - *Opening:* In $S_4$ exactly one of the identity and the three double transpositions takes $4$ to each chosen place. Four elements replace the twenty-four as far as one point is concerned.
    - *Afterwards the reader can* split $S_n$ over $A_n$, and $S_4$ over the Klein group

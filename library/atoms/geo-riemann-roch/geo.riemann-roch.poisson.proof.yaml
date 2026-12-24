@@ -1,0 +1,88 @@
+id: geo.riemann-roch.poisson.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: A solution of least energy, which is smooth
+gist: Hilbert space gives a generalised solution, and Weyl's lemma shows that it is a smooth function.
+body: |-
+  *The idea*
+
+  Among all functions with mean $0$ one looks for the one with $\int du\wedge{*}dv=-\int v\rho$ for all $v$. The left side is an inner product, so a solution exists in the completion. That it is an honest function is the content of Weyl's lemma.
+
+  *The argument*
+
+  If $d{*}du=\rho$, then $\int_X\rho=0$, because the integral of a derivative is $0$. For the converse we may assume that $\rho$ is real; otherwise treat the real and the imaginary part separately. All functions in Steps 1 to 3 are real. For smooth $u,v$ let
+  $$D(u,v)=\int_Xdu\wedge{*}dv,\qquad\text{in a chart }\int(u_xv_x+u_yv_y)\,dx\,dy.$$
+  Fix a smooth form $\sigma$ of degree two that is a positive multiple of $dx\wedge dy$ in every chart, with $\int_X\sigma=1$: such forms exist, as one sees by adding positive pieces in charts. Let $V$ be the space of the smooth real functions $u$ with $\int_Xu\,\sigma=0$.
+
+  *Step 1.* There is a constant $C$ with $\int_Xu^2\sigma\le C\,D(u,u)$ for all $u\in V$. Cover $X$ by the interiors of finitely many sets $Q_1,\ldots,Q_n$, each of which is a closed square in a chart whose domain contains a neighbourhood of the square. In the chart of $Q_i$ let $m_i$ be the mean of $u$. By [[ana.sobolev.poincare]] (b) $\int_{Q_i}(u-m_i)^2dx\,dy\le C_1D(u,u)$. Here and in what follows $C_1,C_2,\ldots$ do not depend on $u$. On $Q_i$ the form $\sigma$ is at most a constant times $dx\wedge dy$, so $\int_{Q_i}(u-m_i)^2\sigma\le C_2D(u,u)$. If the interiors of $Q_i$ and $Q_j$ have a common point, their intersection $W$ satisfies $\int_W\sigma>0$, and
+  $$(m_i-m_j)^2\int_W\sigma\le2\int_W(u-m_i)^2\sigma+2\int_W(u-m_j)^2\sigma\le4C_2D(u,u).$$
+  As $X$ is connected, any two of the squares are connected by a chain in which the interiors of neighbours meet. So $(m_i-m_1)^2\le C_3D(u,u)$ for all $i$, and $\int_X(u-m_1)^2\sigma\le C_4D(u,u)$. Since $\int u\,\sigma=0$, we have $\int(u-m_1)^2\sigma=\int u^2\sigma+m_1^2\ge\int u^2\sigma$.
+
+  *Step 2.* There are $u_n\in V$ and a function $u$ with $\int(u_n-u)^2\sigma\to0$ such that $\int_Xu\,d{*}dv=\int_Xv\rho$ for all smooth functions $v$. By Step 1 $D$ is an inner product on $V$. Let $H$ be the completion of $V$ for it. The map $v\mapsto-\int v\rho$ is continuous on $V$ for the norm $D(v,v)^{1/2}$: we have $\rho=r\sigma$ with a bounded function $r$, so $|\int v\rho|\le C_5(\int v^2\sigma)^{1/2}\le C_6D(v,v)^{1/2}$. By [[ana.hilbert.lax-milgram]] there is an element of $H$, that is, a sequence $u_n\in V$ that is a Cauchy sequence for $D$, with $D(u_n,v)\to-\int v\rho$ for all $v\in V$. By Step 1 $u_n$ converges in the square mean with respect to $\sigma$ to a function $u$. For smooth $v$ we have $d(u_n{*}dv)=du_n\wedge{*}dv+u_n\,d{*}dv$, so $\int u_n\,d{*}dv=-D(u_n,v)$. For $n\to\infty$ this gives the claim for $v\in V$. Both sides do not change if a constant is added to $v$, because $\int\rho=0$. So it holds for all smooth $v$.
+
+  *Step 3.* After a change on a set of measure zero $u$ is smooth. Let $x\in X$ and let $z$ be a chart at $x$ that maps a neighbourhood to the disc $|z|<2$, with $\rho=f\,dx\wedge dy$. Multiply $f$ by a smooth function with compact support in the disc that is $1$ for $|z|<1$. By [[ana.distributions.fundamental]] (a) and (c) there is a smooth function $w$ on $\mathbb C$ with $\Delta w=f$ for $|z|<1$. For every smooth $\varphi$ with compact support in $|z|<1$ Step 2 gives $\int u\,\Delta\varphi\,dx\,dy=\int f\varphi\,dx\,dy=\int w\,\Delta\varphi\,dx\,dy$. By [[ana.pde.weyl-lemma]] $u-w$ is almost everywhere equal to a harmonic function, which is smooth. So $u$ is almost everywhere equal to a smooth function on this disc. On intersections of two discs the two smooth functions agree almost everywhere, and hence everywhere, by continuity.
+
+  *Step 4.* The theorem holds. For the smooth function $u$ and all smooth $v$ two integrations by parts give $\int v\,d{*}du=-\int dv\wedge{*}du=-\int du\wedge{*}dv=\int u\,d{*}dv=\int v\rho$. As $v$ is arbitrary, $d{*}du=\rho$. If $u$ and $u'$ are two solutions, let $w$ be the real or the imaginary part of $u-u'$. Then $d{*}dw=0$ and $D(w,w)=-\int w\,d{*}dw=0$. So $dw=0$, and $w$ is constant, since $X$ is connected. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.poisson
+requires:
+- atom: geo.riemann-roch.forms
+  capability: apply
+  reason: Integrate by parts on the closed surface.
+- atom: ana.sobolev.poincare
+  capability: apply
+  reason: Control a function by its derivative on each square.
+- atom: ana.hilbert.lax-milgram
+  capability: apply
+  reason: Represent a continuous linear function by a vector.
+- atom: ana.pde.weyl-lemma
+  capability: apply
+  reason: Conclude that the generalised solution is smooth.
+- atom: ana.distributions.fundamental
+  capability: apply
+  reason: Solve the equation on a small disc.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a constant $C$ with $\int_Xu^2\sigma\le C\,D(u,u)$ for all $u\in V$.
+  title: The energy controls the function
+- id: s2
+  output: There are $u_n\in V$ and a function $u$ with $\int(u_n-u)^2\sigma\to0$ such that $\int_Xu\,d{*}dv=\int_Xv\rho$
+    for all smooth functions $v$.
+  title: A generalised solution
+  after:
+  - s1
+- id: s3
+  output: After a change on a set of measure zero $u$ is smooth.
+  title: It is smooth
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Conclusion
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: It gives finitely many charts and integrals without boundary terms.
+- hypothesis: $X$ is connected
+  used_in:
+  - s1
+  - s4
+  note: This is part of the definition of a Riemann surface.
+- hypothesis: $\int_X\rho=0$
+  used_in:
+  - s2
+  - s4

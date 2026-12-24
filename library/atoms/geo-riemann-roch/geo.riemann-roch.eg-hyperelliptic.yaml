@@ -1,0 +1,25 @@
+id: geo.riemann-roch.eg-hyperelliptic
+kind: example
+cluster: geo-riemann-roch
+status: draft
+title: The surface of a square root
+gist: For the square root of a polynomial all holomorphic forms can be written down, and their number is the genus.
+body: |-
+  Let $g\ge1$ and let $F\in\mathbb C[x]$ have the degree $2g+1$ and only simple zeros $a_1,\ldots,a_{2g+1}$. The equation $y^2=F(x)$ defines a compact Riemann surface $X$ by [[geo.riemann-surfaces.algebraic]]. The function $x:X\to\widehat{\mathbb C}$ has the degree $2$. Over each $a_i$ lies one point $P_i$, where $y$ is a chart. Over $\infty$ lies one point $P_\infty$: as $F$ has odd degree, $y$ changes its sign along a large circle, so the two sheets are connected there. At $P_\infty$ the function $x$ has a pole of order $2$ and $y$ one of order $2g+1$.
+
+  *The forms.* The form $dx$ has a zero of order $1$ at each $P_i$, a pole of order $3$ at $P_\infty$, and no other zeros or poles. The function $y$ has simple zeros at the $P_i$. So the form $\frac{dx}y$ has no zeros or poles except at $P_\infty$, where its order is $-3+2g+1=2g-2$. So
+  $$\frac{dx}y,\ \frac{x\,dx}y,\ \ldots,\ \frac{x^{g-1}dx}y$$
+  are holomorphic, since $x^k$ has a pole of order $2k\le2g-2$ at $P_\infty$. They are linearly independent. The divisor $(2g-2)P_\infty$ of $\frac{dx}y$ is canonical, so by [[geo.riemann-roch.theorem]] (b) the dimension of $\Omega(X)$ is $g$, and these forms are a basis.
+
+  *Functions with a pole at $P_\infty$ only.* Let $g=2$. The dimensions $\ell(nP_\infty)$ for $n=0,1,2,3,4,5,6$ are $1,1,2,2,3,4,5$. For $n\ge3=2g-1$ the formula is $\ell=n-1$. For $n=2$ it would give $1$, but the function $x$ has a pole of order $2$. Here the forms correct the count: $i(2P_\infty)=1$, because $\frac{dx}y$ vanishes to the order $2$ at $P_\infty$. The first function besides the powers of $x$ is $y$, with a pole of order $5$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.theorem
+  capability: recognise
+  reason: See genus, canonical divisor and special divisors in a family of surfaces.
+- atom: geo.riemann-surfaces.algebraic
+  capability: apply
+  reason: Obtain the compact surface from the equation.

@@ -1,0 +1,87 @@
+id: geo.riemann-roch.theorem.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: Count conditions on principal parts
+gist: For allowed poles the theorem counts the residue conditions, and a symmetry between functions and forms gives
+  the rest.
+body: |-
+  *The idea*
+
+  Let $D\ge0$. A function in $L(D)$ is known up to a constant from its principal parts. There are $\deg D$ free coefficients, and each holomorphic form gives one condition. A form gives no condition if it vanishes so strongly that all the residues are $0$ anyway. These forms are counted by $i(D)$.
+
+  *The argument*
+
+  *Step 1.* If $D\ge0$, then $\ell(D)$ is finite and $\ell(D)-i(D)=\deg D+1-g$. For each $x$ with $D(x)>0$ choose a chart $z$ at $x$. Let $P$ be the space of the families $(r_x)$ with $r_x=\sum_{n=1}^{D(x)}c_{x,n}z^{-n}$. Its dimension is $\deg D$. Sending a function to its principal parts defines a linear map $L(D)\to P$. Its kernel consists of the holomorphic functions, that is, of the constants. By [[geo.riemann-roch.principal-parts]] (a) its image consists of the $(r_x)$ with $\sum_x\operatorname{Res}_x(r_x\omega)=0$ for all $\omega\in\Omega(X)$. A form $\omega\in\Omega(X)$ gives the zero condition on $P$ exactly if the coefficients of $1,z,\ldots,z^{D(x)-1}$ in $\omega$ vanish at each $x$, that is, if $\omega\in I(D)$. As $D\ge0$, we have $I(D)\subseteq\Omega(X)$. So there are exactly $g-i(D)$ linearly independent conditions, and $\ell(D)-1=\deg D-(g-i(D))$.
+
+  *Step 2.* There is a meromorphic form $\omega_0\ne0$ on $X$, and $\deg K=2g-2$ for every canonical divisor $K$. There is a nonconstant meromorphic function $f$ by [[geo.riemann-roch.principal-parts]], and $df\ne0$. As canonical divisors are equivalent, they have the same degree. Let $g\ge1$ and choose $\omega_0\in\Omega(X)$, $\omega_0\ne0$. Then $K=(\omega_0)\ge0$, and Step 1 applies. $L(K)$ is isomorphic to $I(0)=\Omega(X)$, so $\ell(K)=g$. A form $\omega\in I(K)$ is $f\omega_0$ with a holomorphic function $f$, so $i(K)=1$. This gives $g-1=\deg K+1-g$. Now let $g=0$, and let $x$ be a point. By Step 1 for $D=x$ we have $\ell(x)=2+i(x)=2$. So there is a function whose only pole is a simple one at $x$. It is a map $X\to\widehat{\mathbb C}$ of degree $1$ and so an isomorphism, by [[geo.riemann-surfaces.degree]]. By [[geo.riemann-surfaces.canonical]] (b) $\deg K=-2$.
+
+  *Step 3.* For every divisor $D$ the number $\ell(D)$ is finite and $\ell(D)\ge\deg D+1-g$. Write $D=A-B$ with $A,B\ge0$. The space $L(A)$ has a finite dimension, and $L(D)$ consists of the functions in $L(A)$ that satisfy $\deg B$ further linear conditions: at each point certain coefficients of the Laurent series must vanish. So $\ell(D)\ge\ell(A)-\deg B\ge\deg A+1-g-\deg B$ by Step 1.
+
+  *Step 4.* Part (a) holds for every divisor $D$. Let $K$ be the divisor of a form, so $i(D)=\ell(K-D)$, which is finite by Step 3.
+
+  Suppose first that $\ell(D)>0$, and let $h\in L(D)$, $h\ne0$. Then $D'=D+(h)\ge0$. The maps $f\mapsto\frac fh$ and $\omega\mapsto h\omega$ are isomorphisms $L(D)\to L(D')$ and $I(D)\to I(D')$, and $\deg D'=\deg D$. So the equation for $D$ follows from Step 1 for $D'$.
+
+  Suppose next that $\ell(K-D)>0$. By the first case, applied to $K-D$, we have $\ell(K-D)-\ell(D)=\deg(K-D)+1-g=(2g-2-\deg D)+1-g$. This is the equation for $D$, multiplied by $-1$.
+
+  Finally let $\ell(D)=\ell(K-D)=0$. Step 3 for $D$ gives $\deg D\le g-1$, and for $K-D$ it gives $2g-2-\deg D\le g-1$. So $\deg D=g-1$, and both sides of the equation are $0$.
+
+  *Step 5.* Parts (b), (c) and (d) hold. (b) is Step 2 and Step 4. If $f\in L(D)$, $f\ne0$, then $0=\deg(f)\ge-\deg D$. So $\ell(D)=0$ for $\deg D<0$. If $\deg D\ge2g-1$, then $\deg(K-D)<0$, so $i(D)=0$. For (d) let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function. By [[geo.riemann-surfaces.riemann-hurwitz]] the preimages of the triangles of a suitable division of the sphere divide $X$ into triangles with $\chi(X)=2\deg f-\sum(e_p-1)$. By [[geo.riemann-surfaces.canonical]] (b) and (c) $\deg K=-2\deg f+\sum(e_p-1)$. So $\chi(X)=-\deg K=2-2g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.theorem
+requires:
+- atom: geo.riemann-roch.principal-parts
+  capability: apply
+  reason: Know which principal parts belong to functions.
+- atom: geo.riemann-surfaces.degree
+  capability: apply
+  reason: Recognise a surface with a function that has one simple pole.
+- atom: geo.riemann-surfaces.canonical
+  capability: apply
+  reason: Know the degree of a form on the sphere.
+- atom: geo.riemann-surfaces.riemann-hurwitz
+  capability: apply
+  reason: Compare the degree of a form with the number of triangles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $D\ge0$, then $\ell(D)$ is finite and $\ell(D)-i(D)=\deg D+1-g$.
+  title: Effective divisors
+- id: s2
+  output: There is a meromorphic form $\omega_0\ne0$ on $X$, and $\deg K=2g-2$ for every canonical divisor $K$.
+  title: The degree of a form
+  after:
+  - s1
+- id: s3
+  output: For every divisor $D$ the number $\ell(D)$ is finite and $\ell(D)\ge\deg D+1-g$.
+  title: An inequality for all divisors
+  after:
+  - s1
+- id: s4
+  output: Part (a) holds for every divisor $D$.
+  title: The equation for all divisors
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: Parts (b), (c) and (d) hold.
+  title: Consequences
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5

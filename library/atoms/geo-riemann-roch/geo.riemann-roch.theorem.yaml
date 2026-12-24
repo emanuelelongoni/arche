@@ -1,0 +1,32 @@
+id: geo.riemann-roch.theorem
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: The theorem of Riemann and Roch
+gist: The number of independent functions with prescribed poles is the number of allowed poles, corrected by the
+  genus and by a number of forms.
+body: |-
+  Let $X$ be a compact Riemann surface, $g=\dim\Omega(X)$, and let $D$ be a divisor on $X$. Then $\ell(D)$ and $i(D)$ are finite, and
+
+  (a) $\ell(D)-i(D)=\deg D+1-g$.
+
+  (b) Every canonical divisor $K$ has the degree $2g-2$, and $\ell(D)-\ell(K-D)=\deg D+1-g$.
+
+  (c) If $\deg D<0$, then $\ell(D)=0$. If $\deg D\ge2g-1$, then $\ell(D)=\deg D+1-g$.
+
+  (d) $X$ can be divided into triangles, and the number of vertices minus edges plus triangles is $2-2g$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.divisor
+  capability: read
+  reason: Know divisors and the two spaces that belong to them.
+- atom: geo.riemann-roch.dbar
+  capability: read
+  reason: Know the genus as the dimension of the space of holomorphic forms.
+relations:
+- relation: illuminates
+  target: geo.riemann-surfaces.false-constant
+  reason: It says exactly how many functions with given poles there are.

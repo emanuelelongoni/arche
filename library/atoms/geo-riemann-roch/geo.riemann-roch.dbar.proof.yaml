@@ -1,0 +1,61 @@
+id: geo.riemann-roch.dbar.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: Subtract a solution of Poisson's equation
+gist: After a correction by the solution of a Poisson equation the rest is the conjugate of a holomorphic form,
+  and it is perpendicular to itself.
+body: |-
+  *The argument*
+
+  For forms $\omega,\omega'\in\Omega(X)$ let $\langle\omega,\omega'\rangle=\frac i2\int_X\omega\wedge\overline{\omega'}$. For $\omega=a\,dz$ and $\omega'=a'dz$ the integrand is $a\overline{a'}\,dx\wedge dy$. So this is an inner product.
+
+  *Step 1.* Part (a) holds. Suppose that there is an infinite orthonormal sequence $\omega_1,\omega_2,\ldots$ in $\Omega(X)$. Cover $X$ by finitely many discs $|z|<1$ of charts that are defined for $|z|<3$. In such a chart let $\omega_n=a_n\,dz$. For $|z|<2$ the value $a_n(z)$ is the mean of $a_n$ over the disc of radius $\frac12$ around $z$, by [[ana.complex.cauchy-formula]]. So $|a_n(z)|^2\le\frac4\pi\iint|a_n|^2dx\,dy\le\frac4\pi$. By [[ana.conformal.montel]] a subsequence of $(a_n)$ converges uniformly on $|z|\le1$. After finitely many choices of subsequences this holds in all charts. So $\langle\omega_n-\omega_m,\omega_n-\omega_m\rangle\to0$ along the subsequence. But this number is $2$ for $n\ne m$. So $\Omega(X)$ has a finite dimension.
+
+  *Step 2.* If $\eta=\bar\partial h$, then $\int\eta\wedge\omega=0$ for all $\omega\in\Omega(X)$. As $\omega$ has the type $(1,0)$ and $d\omega=0$, we have $\bar\partial h\wedge\omega=dh\wedge\omega=d(h\omega)$, and the integral of a derivative is $0$.
+
+  *Step 3.* If $\int\eta\wedge\omega=0$ for all $\omega\in\Omega(X)$, there is a smooth $h$ with $\bar\partial h=\eta$. The integral of $d\eta$ is $0$. By [[geo.riemann-roch.poisson]] there is a smooth $u$ with $d{*}du=2i\,d\eta$, that is, $\partial\bar\partial u=d\eta$. Since $d(\bar\partial u)=\partial\bar\partial u$, the form $\theta=\eta-\bar\partial u$ has the type $(0,1)$ and is closed. So $\bar\theta\in\Omega(X)$. By assumption and Step 2
+  $$\int_X\theta\wedge\bar\theta=\int_X\eta\wedge\bar\theta-\int_X\bar\partial u\wedge\bar\theta=0.$$
+  With $\theta=b\,d\bar z$ we have $\theta\wedge\bar\theta=|b|^2d\bar z\wedge dz=2i|b|^2dx\wedge dy$. So $b=0$, $\theta=0$, and $h=u$ is a solution.
+
+  *Step 4.* Part (c) holds. Let $\eta$ be the part of type $(0,1)$ of $\psi$. The map $(\omega,\omega')\mapsto\int\overline{\omega'}\wedge\omega$ is, up to a constant factor, an inner product on the space $\Omega(X)$ of finite dimension. So there is $\omega_2\in\Omega(X)$ with $\int\overline{\omega_2}\wedge\omega=\int\eta\wedge\omega$ for all $\omega\in\Omega(X)$. By Step 3 there is $h$ with $\bar\partial h=\eta-\overline{\omega_2}$. Then $\psi-\overline{\omega_2}-dh$ is closed and has the type $(1,0)$, so it is a holomorphic form $\omega_1$. If $\omega_1+\overline{\omega_2}+dh=0$, then $\overline{\omega_2}=-\bar\partial h$, and Step 2 gives $\int\overline{\omega_2}\wedge\omega_2=0$, so $\omega_2=0$. Then $\omega_1=-\partial h$. The conjugate $\overline{\omega_1}=-\bar\partial\bar h$ is $0$ for the same reason. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.dbar
+requires:
+- atom: geo.riemann-roch.poisson
+  capability: apply
+  reason: Solve a second order equation with the same derivative.
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Find convergent subsequences of holomorphic functions.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Bound a holomorphic function by its mean square.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finite dimension
+- id: s2
+  output: If $\eta=\bar\partial h$, then $\int\eta\wedge\omega=0$ for all $\omega\in\Omega(X)$.
+  title: The condition is necessary
+- id: s3
+  output: If $\int\eta\wedge\omega=0$ for all $\omega\in\Omega(X)$, there is a smooth $h$ with $\bar\partial h=\eta$.
+  title: The condition is sufficient
+- id: s4
+  output: Part (c) holds.
+  title: Closed forms
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

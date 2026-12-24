@@ -1,0 +1,80 @@
+id: geo.riemann-roch.serre.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: Compare a divisor with a larger one
+gist: For effective divisors the duality is linear algebra with holomorphic forms, and the theorem of Riemann and
+  Roch counts the difference to an arbitrary divisor.
+body: |-
+  *The idea*
+
+  We have to show: if a family $r$ pairs to zero with all forms in $I(D)$, then it is a sum of a global function and a family in $R(D)$. For $D=0$ this is the theorem on principal parts. A change of $D$ by finitely many orders changes everything by spaces of finite dimension, which can be counted.
+
+  *The argument*
+
+  *Step 1.* The pairing is well defined on $H^1(D)\times I(D)$. Only finitely many residues are not $0$, since $r_x$ and $\omega$ are holomorphic at all but finitely many points. If $r\in R(D)$ and $\omega\in I(D)$, then $r_x\omega$ is holomorphic at $x$, so the sum is $0$. For $f\in M$ it is the sum of the residues of $f\omega$, which is $0$ by [[geo.riemann-surfaces.residues]].
+
+  *Step 2.* Let $\omega\ne0$ be a meromorphic form and $E$ a divisor such that $\langle r,\omega\rangle=0$ for all $r\in R(E)$; then $\omega\in I(E)$. Suppose that $m=\operatorname{ord}_x\omega<E(x)$. Let $z$ be a chart at $x$, and let $r$ be $z^{-m-1}$ at $x$ and $0$ at all other points. Since $-m-1\ge-E(x)$, we have $r\in R(E)$. But $\langle r,\omega\rangle$ is the lowest coefficient of $\omega$ at $x$, which is not $0$.
+
+  *Step 3.* Let $A\ge0$ and let $r\in R$ satisfy $\langle r,\omega\rangle=0$ for all $\omega\in I(A)$; then $r\in R(A)+M$. Let $\Omega^*$ be the dual space of $\Omega(X)$, and $\lambda:R\to\Omega^*$ the map $r\mapsto\langle r,\cdot\rangle$. By [[geo.riemann-roch.principal-parts]] (a) its kernel is $R(0)+M$. Let $U=\lambda(R(A))$. The forms $\omega\in\Omega(X)$ on which all elements of $U$ vanish are those of $I(A)$, by Step 2 and Step 1. As $\Omega(X)$ has a finite dimension, $U$ consists of all elements of $\Omega^*$ that vanish on $I(A)$. So $\lambda(r)\in U$, and there is $r'\in R(A)$ with $r-r'\in R(0)+M$. Since $R(0)\subseteq R(A)$, the claim follows.
+
+  *Step 4.* Let $D$ be any divisor and let $r\in R$ satisfy $\langle r,\omega\rangle=0$ for all $\omega\in I(D)$; then $r\in R(D)+M$. Choose $A\ge0$ with $A\ge D$. Then $I(A)\subseteq I(D)$. By Step 3 we may subtract a function in $M$ and assume $r\in R(A)$. Let $V=R(A)/R(D)$. It has the dimension $\deg A-\deg D$. The pairing defines a bilinear map on $V\times I(D)/I(A)$. By Step 2 with $E=A$ no element of $I(D)/I(A)$ except $0$ pairs to zero with all of $V$. So the subspace $V_0\subseteq V$ of the elements that pair to zero with $I(D)$ has the dimension
+  $$\deg A-\deg D-\bigl(i(D)-i(A)\bigr)=\ell(A)-\ell(D),$$
+  by [[geo.riemann-roch.theorem]] (a) for $A$ and for $D$. The image of $L(A)$ in $V$ lies in $V_0$, by Step 1. The kernel of $L(A)\to V$ is $L(D)$. So the image has the dimension $\ell(A)-\ell(D)$ too, and it is $V_0$. As the class of $r$ lies in $V_0$, we get $r\in L(A)+R(D)$.
+
+  *Step 5.* The pairing is perfect. By Step 4 an element of $H^1(D)$ that pairs to zero with $I(D)$ is $0$. So $H^1(D)$ is embedded in the dual space of $I(D)$, which has a finite dimension by [[geo.riemann-roch.theorem]]. A form in $I(D)$ that pairs to zero with all of $R$ is $0$, by Step 2 with divisors $E$ of arbitrarily large value at one point. So $I(D)$ is embedded in the dual space of $H^1(D)$. Comparing dimensions, both embeddings are bijective, and $\dim H^1(D)=i(D)$. The last equation is [[geo.riemann-roch.theorem]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.serre
+requires:
+- atom: geo.riemann-roch.principal-parts
+  capability: apply
+  reason: Settle the case of the divisor zero.
+- atom: geo.riemann-roch.theorem
+  capability: apply
+  reason: Compare dimensions for two divisors.
+- atom: geo.riemann-surfaces.residues
+  capability: apply
+  reason: See that global functions pair to zero with forms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The pairing is well defined on $H^1(D)\times I(D)$.
+  title: The pairing
+- id: s2
+  output: Let $\omega\ne0$ be a meromorphic form and $E$ a divisor such that $\langle r,\omega\rangle=0$ for all
+    $r\in R(E)$; then $\omega\in I(E)$.
+  title: A form is detected
+- id: s3
+  output: Let $A\ge0$ and let $r\in R$ satisfy $\langle r,\omega\rangle=0$ for all $\omega\in I(A)$; then $r\in
+    R(A)+M$.
+  title: Effective divisors
+  after:
+  - s2
+- id: s4
+  output: Let $D$ be any divisor and let $r\in R$ satisfy $\langle r,\omega\rangle=0$ for all $\omega\in I(D)$;
+    then $r\in R(D)+M$.
+  title: All divisors
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The pairing is perfect.
+  title: Conclusion
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s5

@@ -1,48 +1,67 @@
 import Mathlib.GroupTheory.PGroup
-import Mathlib.Data.Fintype.Perm
-import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Data.ZMod.Basic
 
 namespace Arche.Developments.ActionsFixedPointCongruenceModuloP.Check04
 open MulAction
 
-abbrev S := Equiv.Perm (Fin 3)
+-- Translation in each block. The generator advances one place cyclically.
+def FreeExample (n : ℕ) {Y : Type} (size : ℕ) (f : ZMod n → Y → Y) : Prop :=
+  Nat.card (ZMod n) = n ∧ Nat.card Y = size ∧
+  (∀ x, f 0 x = x) ∧ (∀ i j x, f (i+j) x = f i (f j x)) ∧ ∀ x, f 1 x ≠ x
 
-theorem triangle : Nat.card S = 6 ∧ Nat.card (fixedPoints S (Fin 3)) = 0 := by
-  constructor
-  · rw [Nat.card_eq_fintype_card, Fintype.card_perm, Fintype.card_fin]; rfl
-  · have empty : fixedPoints S (Fin 3) = ∅ := by
-      apply Set.eq_empty_of_forall_notMem
-      intro x hx
-      obtain ⟨y, hy⟩ := exists_ne x
-      have h : Equiv.swap x y x = x := hx (Equiv.swap x y)
-      exact hy (by simpa using h)
-    simp [empty]
+def shift {n p : ℕ} (h : p ∣ n) (i : ZMod n) (x : ZMod p) :=
+  ZMod.castHom h (ZMod p) i + x
 
--- Generator 1 exchanges the two labels.
-def flip (k : Fin 4) (x : Fin 2) : Fin 2 := x + ⟨k.val % 2, by omega⟩
+theorem blocks {n p : ℕ} [NeZero n] [NeZero p] (hne : (1 : ZMod p) ≠ 0)
+    (h : p ∣ n) (k : ℕ) :
+    FreeExample n (k*p) (fun i (x : Fin k × ZMod p) => (x.1, shift h i x.2)) := by
+  refine ⟨by simp [Nat.card_eq_fintype_card, ZMod.card],
+    by simp [Nat.card_eq_fintype_card, ZMod.card], ?_, ?_, ?_⟩
+  · simp [shift]
+  · simp [shift, -ZMod.castHom_apply, add_assoc]
+  · simp [shift, -ZMod.castHom_apply, hne]
 
-def swaps : Prop := (∀ x, flip 0 x = x) ∧ (∀ i j x, flip (i+j) x = flip i (flip j x)) ∧
-  (∀ x, flip 1 x ≠ x) ∧ (Finset.univ.filter fun x => ∀ k, flip k x = x).card = 0 ∧
-  (Finset.univ.image fun k => flip k 0).card = 2
+variable (G X : Type*) [Group G] [MulAction G X] [Finite X]
 
-instance : Decidable swaps := by unfold swaps; infer_instance
-
-theorem certificate (G X : Type*) [Group G] [MulAction G X] [Finite X]
-    {p n : ℕ} (hp : p.Prime) (hg : Nat.card G = p^n) :
-    (Nat.card (fixedPoints G X) ≡ Nat.card X [MOD p] ∧
-      ∀ x : X, ∃ t ≤ n, Nat.card (orbit G x) = p^t) ∧
-    (Nat.card S = 6 ∧ Nat.card (fixedPoints S (Fin 3)) = 0) ∧
-    (2 ∣ (6:ℕ) ∧ ¬ 2 ∣ (3:ℕ) ∧ (∀ x : Fin 3, 1 + x ≠ x) ∧ ¬ 0 ≡ 3 [MOD 2]) ∧
-    (swaps ∧ Fintype.card (Fin 4) = 2^2 ∧ ¬ 0 ≡ 2 [MOD 4] ∧
-      2 ≠ (1:ℕ) ∧ 2 ≠ (2:ℕ)^2 ∧
-      (Finset.univ.image fun k : Fin 4 => k + 0).card = 4 ∧ 4 ≠ (1:ℕ) ∧ 4 ≠ (2:ℕ)) := by
+theorem residue {p n : ℕ} (hp : p.Prime) (hg : Nat.card G = p^n) :
+    Nat.card X % p = Nat.card (fixedPoints G X) % p := by
   let : Fact p.Prime := ⟨hp⟩
-  refine ⟨⟨((IsPGroup.of_card hg).card_modEq_card_fixedPoints X).symm, ?_⟩,
-    triangle, by decide +kernel, by decide +kernel⟩
-  intro x
-  apply (Nat.dvd_prime_pow hp).mp
-  rw [← hg, Nat.card_congr (orbitEquivQuotientStabilizer G x)]
-  exact (stabilizer G x).index_dvd_card
+  exact (IsPGroup.of_card hg).card_modEq_card_fixedPoints X
+
+def mixed (i : ZMod 12) := Sum.map (shift (by decide : 3 ∣ 12) i) (shift (by decide : 4 ∣ 12) i)
+
+theorem certificate :
+    (Nat.card G = 125 → Nat.card X = 625 → 0 < Nat.card (fixedPoints G X) →
+      5 ≤ Nat.card (fixedPoints G X)) ∧
+    (Nat.card G = 7 → Nat.card (fixedPoints G X) = 3 → Nat.card X ≡ 3 [MOD 7]) ∧
+    (Nat.card G = 81 → Nat.card X = 100 → 0 < Nat.card (fixedPoints G X)) ∧
+    FreeExample 9 12 (fun i (x : Fin 4 × ZMod 3) => (x.1, shift (by decide : 3 ∣ 9) i x.2)) ∧
+    FreeExample 12 7 mixed ∧ ¬ 2 ∣ (7:ℕ) ∧ ¬ 3 ∣ (7:ℕ) ∧
+    (∀ p n : ℕ, p.Prime → 12 ≠ p^n) ∧
+    -- The arithmetic premises that separate reading (a) from the others.
+    (125 = 5^3 ∧ 5 ∣ (625:ℕ)) ∧ (81 = 3^4 ∧ ¬ 3 ∣ (100:ℕ)) ∧ (9 = 3^2 ∧ 3 ∣ (12:ℕ)) := by
+  refine ⟨?_, ?_, ?_, blocks (by decide) (by decide : 3 ∣ 9) 4, ?_, by decide, by decide, ?_,
+    by decide, by decide, by decide⟩
+  · intro h hx hf
+    have := residue G X (p := 5) (n := 3) (by decide) h
+    omega
+  · intro h hf
+    rw [← hf]
+    exact residue G X (p := 7) (n := 1) (by decide) h
+  · intro h hx
+    have := residue G X (n := 4) Nat.prime_three h
+    omega
+  · refine ⟨by simp [Nat.card_eq_fintype_card, ZMod.card],
+      by simp [Nat.card_eq_fintype_card, ZMod.card], ?_, ?_, ?_⟩
+    · rintro (x|x) <;> simp [mixed, shift]
+    · rintro i j (x|x) <;> simp [mixed, shift, add_assoc]
+    · rintro (x|x) <;> simp [mixed, shift]; decide
+  · intro p n hp h
+    have a := Nat.prime_two.dvd_of_dvd_pow (show 2 ∣ p^n by rw [← h]; decide)
+    have b := Nat.prime_three.dvd_of_dvd_pow (show 3 ∣ p^n by rw [← h]; decide)
+    have := (Nat.prime_dvd_prime_iff_eq Nat.prime_two hp).mp a
+    have := (Nat.prime_dvd_prime_iff_eq Nat.prime_three hp).mp b
+    omega
 
 #print axioms certificate
 end Arche.Developments.ActionsFixedPointCongruenceModuloP.Check04

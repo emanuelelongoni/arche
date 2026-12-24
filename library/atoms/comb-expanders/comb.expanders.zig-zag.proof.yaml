@@ -44,6 +44,8 @@ steps:
   output: Let $f\perp\mathbf 1$ be a function on $V\times I$ and write $f=g+h$, where $g(v,i)=\bar f(v)$ is the
     mean of $f(v,\cdot)$; then $|f|^2=|g|^2+|h|^2$, $Bg=g$, $|Bh|\le\lambda(H)|h|$ and $|\langle Pg,g\rangle|\le\lambda(G)|g|^2$.
   title: Two parts of a function
+  after:
+  - s1
 - id: s3
   output: The bound for $\lambda(G\diamond H)$ holds.
   title: The estimate
@@ -54,3 +56,13 @@ hypotheses:
 - hypothesis: The vertices of $H$ are the labels of $G$
   used_in:
   - s1
+- hypothesis: $D\ge2$
+  used_in:
+  - s2
+  note: It is needed for the number $\lambda(H)$ to be defined.
+lean:
+  path: lean/Arche/Lessons/CombExpanders/ZigZag.lean
+  declaration: Arche.Lessons.CombExpanders.ZigZag.zig_zag
+  scope: 'The product is defined by the three steps and is a labelled graph with the stated degree and number of
+    vertices, and the bound for λ holds. The proof is that of the prose: M = BPB, f = g + h with g the means on
+    the clouds, and the three terms of ⟨Mf,f⟩.'

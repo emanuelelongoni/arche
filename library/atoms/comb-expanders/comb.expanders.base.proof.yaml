@@ -48,5 +48,11 @@ hypotheses:
   - s3
   note: It is used in the form that the integers modulo $q$ are a field.
 - hypothesis: $k\ge1$
-  used_in:
-  - s3
+  used_in: []
+  note: It is not needed. For $k=0$ the operator is the mean over all vertices, and $\lambda=0$.
+lean:
+  path: lean/Arche/Lessons/CombExpanders/Base.lean
+  declaration: Arche.Lessons.CombExpanders.Base.base_gap
+  scope: Labelled graph, degree q^2, q^(k+1) vertices and λ ≤ k/q, for every k (k ≥ 1 is not needed). The characters
+    are shown to be orthogonal, hence a basis, and to be eigenvectors with eigenvalue (zeros of p_c)/q; an eigenvalue
+    of M on the real functions with sum 0 is one of those with c ≠ 0.

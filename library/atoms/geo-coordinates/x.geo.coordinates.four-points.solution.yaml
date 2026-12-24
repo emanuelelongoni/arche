@@ -26,8 +26,8 @@ references: []
 solves: x.geo.coordinates.four-points
 requires:
 - atom: geo.coordinates.rigid
-  capability: apply
-  reason: Conclude that a dilatation with two fixed points is the identity.
+  capability: read
+  reason: Know dilatations, translations and their groups.
 parts:
 - id: answer
   title: The answer
@@ -47,3 +47,10 @@ steps:
   title: The ring
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/GeoCoordinates/FourPoints.lean
+  declaration: Arche.Lessons.GeoCoordinates.FourPoints.four_points
+  scope: 'All answers: the affine plane with its three classes of two complementary lines, the four dilatations
+    (all translations), K = {0,1}, and the 24 bijections that preserve lines, of which 4 are dilatations. The points
+    are named 0 to 3; to form the ring, commutativity of the translations is taken from (D1), which holds here because
+    a class has only two lines.'

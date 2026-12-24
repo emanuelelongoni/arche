@@ -3,7 +3,7 @@ kind: example
 cluster: comb-expanders
 status: draft
 title: Nine points with three directions
-gist: In the smallest case the graph can be drawn, and all its eigenvalues are written down.
+gist: In a small case the graph can be drawn, and all its eigenvalues are written down.
 body: |-
   Let $q=3$ and $k=1$. The vertices are the nine points of the plane over the field with three elements. The edges at $a$ lead to $a+y(1,x)$ with $x,y\in\{0,1,2\}$. For $y=0$ these are three edges from $a$ to itself. For $y\ne0$ they lead to the six other points on the three lines through $a$ with the directions $(1,0),(1,1),(1,2)$. The two points on the line through $a$ with the direction $(0,1)$ are not neighbours of $a$.
 
@@ -15,4 +15,10 @@ references: []
 requires:
 - atom: comb.expanders.base
   capability: recognise
-  reason: See the construction for the smallest numbers.
+  reason: See the construction for small numbers.
+lean:
+  path: lean/Arche/Lessons/CombExpanders/Base.lean
+  declaration: Arche.Lessons.CombExpanders.Base.nine
+  scope: Nine points, loops exactly for y = 0, six different neighbours and not a ± (0,1), a basis of eigenvectors
+    with eigenvalues 1, 1/3, 0 occurring once, six times and twice, trace 3 with three loops at each vertex, and
+    λ = 1/3. Finite counts are done by evaluation; the word "smallest" is not formalised.

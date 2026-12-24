@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. The integer $k=\lfloor\frac{\log N}{\log(5/2)}\rfloor+1$ satisfies $k>\frac{\log N}{\log(5/2)}$, so $\bigl(\frac25\bigr)^k<\frac1N$. By [[comb.expanders.boundary]] (b) there is a walk with exactly $k$ steps between any two vertices.
 
-  *Step 2.* Part (b) holds. The number of the walks from a vertex $v$ with at most $m$ steps is $1+D+\cdots+D^m<D^{m+1}$. If all vertices can be reached with at most $m$ steps, then $N<D^{m+1}$, so $m>\frac{\log N}{\log D}-1$. So for an integer $m$ with $0\le m\le\frac{\log N}{\log D}-1$ some vertex cannot be reached from $v$ with at most $m$ steps. $\blacksquare$
+  *Step 2.* Part (b) holds. If $\frac{\log N}{\log D}\le1$, there is nothing to show, because no walk has fewer than $0$ steps. The number of the walks from a vertex $v$ with at most $m$ steps is $1+D+\cdots+D^m<D^{m+1}$. If all vertices can be reached with at most $m$ steps, then $N<D^{m+1}$, so $m>\frac{\log N}{\log D}-1$. So for an integer $m$ with $0\le m\le\frac{\log N}{\log D}-1$ some vertex cannot be reached from $v$ with at most $m$ steps. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/n-missing-geometry.md
   original: true
@@ -35,3 +35,9 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Shorter ones do not
+lean:
+  path: lean/Arche/Lessons/CombExpanders/Boundary.lean
+  declaration: Arche.Lessons.CombExpanders.Boundary.diameter
+  scope: Both parts, with the same k = ⌊log N/log(5/2)⌋+1 and the same count 1+D+...+D^m < D^(m+1). The case log
+    N/log D < 1, which the prose passes over, is included; the closing remark "up to a constant factor (a) cannot
+    be improved" is not formalised.

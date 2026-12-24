@@ -14,7 +14,7 @@ body: |-
 
   A rooted tree with one possible label is a root with a list of branches, which are again such trees. We say that a vertex $t'$ lies *below* $t$ if the path from the root to $t'$ contains $t$; so $t$ lies below itself.
 
-  *Step 1.* Let $S\le T$ in the order of [[logic.termination.kruskal]] for rooted trees with one label. Then there is a map $f$ from the vertices of $S$ to those of $T$ such that all values lie below $f(r)$, where $r$ is the root of $S$, and such that the $f(s)$ are the branch vertices of a subdivision of $S$ in $T$, in which the path for an edge from $s$ to a vertex $s'$ of one of its branches goes downwards from $f(s)$ to $f(s')$. We use induction on the number of vertices of $S$ and $T$ together. If $S\le T_i$ for a branch $T_i$ of $T$, take the map for $S$ and $T_i$. Otherwise the branches $S_1,\ldots,S_l$ of $S$ satisfy $S_j\le T_{p_j}$ for different branches $T_{p_j}$ of $T$. Let $f_j$ be the maps for them. Let $f(r)$ be the root of $T$ and $f=f_j$ on $S_j$. The path from the root of $T$ to $f_j(r_j)$, where $r_j$ is the root of $S_j$, has its vertices except the first in $T_{p_j}$. All branch vertices and paths of the subdivision of $S_j$ lie below $f_j(r_j)$. So the new path meets them only in its end. Paths for different $j$ lie in different branches, except for the root of $T$. So the union is a subdivision of $S$.
+  *Step 1.* If $S\le T$ in the order of [[logic.termination.kruskal]] for rooted trees with one label, then $T$ contains a subdivision of $S$ all of which lies below the image of the root of $S$. More exactly, there is a map $f$ from the vertices of $S$ to those of $T$ such that all values lie below $f(r)$, where $r$ is the root of $S$, and such that the $f(s)$ are the branch vertices of a subdivision of $S$ in $T$, in which the path for an edge from $s$ to a vertex $s'$ of one of its branches goes downwards from $f(s)$ to $f(s')$. We use induction on the number of vertices of $S$ and $T$ together. If $S\le T_i$ for a branch $T_i$ of $T$, take the map for $S$ and $T_i$. Otherwise the branches $S_1,\ldots,S_l$ of $S$ satisfy $S_j\le T_{p_j}$ for different branches $T_{p_j}$ of $T$. Let $f_j$ be the maps for them. Let $f(r)$ be the root of $T$ and $f=f_j$ on $S_j$. The path from the root of $T$ to $f_j(r_j)$, where $r_j$ is the root of $S_j$, has its vertices except the first in $T_{p_j}$. All branch vertices and paths of the subdivision of $S_j$ lie below $f_j(r_j)$. So the new path meets them only in its end. Paths for different $j$ lie in different branches, except for the root of $T$. So the union is a subdivision of $S$.
 
   *Step 2.* The theorem holds. Choose in each $T_i$ a vertex as the root and an order of the branches at each vertex. A set with one element is a well-quasi-order. So by [[logic.termination.kruskal]] there are $i<j$ with $T_i\le T_j$ as rooted trees. Use Step 1. A subdivision gives a minor by [[comb.minors.minor]]. $\blacksquare$
 
@@ -42,7 +42,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $S\le T$ in the order of [[logic.termination.kruskal]] for rooted trees with one label.
+  output: If $S\le T$ in the order of [[logic.termination.kruskal]] for rooted trees with one label, then $T$ contains
+    a subdivision of $S$ all of which lies below the image of the root of $S$.
   title: An embedding gives paths
 - id: s2
   output: The theorem holds.
@@ -57,3 +58,10 @@ hypotheses:
 - hypothesis: The sequence is infinite
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/CombWqo/Trees.lean
+  declaration: Arche.Lessons.CombWqo.Trees.trees
+  scope: For every sequence of finite trees there are i < j with a subdivision of T_i in T_j, and T_i a minor of
+    T_j. Roots and orders are chosen, the certified theorem of Kruskal is applied with one label, and Step 1 is
+    an induction over the embedding. "Lies below f(r)" is expressed by a path from the root to f(r) that meets the
+    subdivision only in f(r); that paths of the subdivision go downwards is not stated separately.

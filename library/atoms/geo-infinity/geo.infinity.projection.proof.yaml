@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* If $u\in U\cap U'$, then $\pi(u)=u$. So common points are fixed.
 
-  *Step 4.* Let the hyperplanes be the completions of hyperplanes $E,E'$ of an affine space $X$, and let $z$ be a point at infinity. If $p$ is a point at infinity, the line through $z$ and $p$ lies in the hyperplane at infinity, so $p'$ is at infinity, too. The same holds for the inverse map, which is the central projection from $z$ in the other direction. So the map sends the points at infinity of $E$ onto those of $E'$. By part (b) of [[geo.infinity.affine-maps]] it is affine on $E$. If $E$ has dimension $0$, this is trivial. $\blacksquare$
+  *Step 4.* Let the hyperplanes be the completions of hyperplanes $E,E'$ of an affine space $X$, and let $z$ be a point at infinity. If $p$ is a point at infinity, the line through $z$ and $p$ lies in the hyperplane at infinity, so $p'$ is at infinity, too. The same holds for the inverse map, which is the central projection from $z$ in the other direction. So the map sends the points at infinity of $E$ onto those of $E'$. By part (b) of [[geo.infinity.affine-maps]] it is affine on $E$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -60,3 +60,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/Projection.lean
+  declaration: Arche.Lessons.First.G1Infinity.Projection.projection
+  scope: Hyperplanes are kernels of non-zero linear forms, in any dimension over any field. The unique point p',
+    the projective map given by the linear bijection of Step 1, and the fixed common points are certified. For completions
+    of two hyperplanes E, E' of an affine space and a point at infinity K(0,e) on neither completion, the rays are
+    the lines Q+Ke and the projection is a bijective affine map from E to E', by part (b) of the statement on affine
+    maps as in Step 4. Dimension 0 needs no separate case.

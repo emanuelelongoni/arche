@@ -101,13 +101,13 @@ The study of what everybody finds, wherever they put zero. Differences of points
 
 ### What can be done to the plane without changing any distance?
 
-Only shifts, turns, reflections and glides. A map that keeps distances is affine, although nothing was asked about lines, and three mirrors are enough for each of them. The finite groups of such maps are the symmetry groups of the regular polygons and their rotations. In space there are five more figures, and no others.
+Only shifts, turns, reflections and glides. A map that keeps distances is affine, although nothing was asked about lines, and three mirrors are enough for each of them. Each finite group of such maps consists of the turns by the parts of a full turn around one point, alone or together with mirrors through this point. In space there are five regular solids, and they add only three groups of rotations.
 
 *What belongs here.* A reading belongs if its statements use lengths and right angles, and follow from the inner product.
 
 1. **Which maps keep distances?** 5 atoms.
-   - *Answer:* Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two figures with the same distances can be laid on each other, by a mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
-   - *Opening:* Two people have each marked the same seven trees on a map, and they have measured all distances between them. The lists agree. Must the maps agree, too?
+   - *Answer:* Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two lists of finitely many points with the same distances can be laid on each other, with at most one mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
+   - *Opening:* Two friends have the same list of all distances between seven trees, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
    - *Afterwards the reader can* prove that a map that keeps distances is affine, in two ways
    - *Afterwards the reader can* find the reflection that exchanges two points
    - *Afterwards the reader can* lay a figure on a congruent one with the help of mirrors
@@ -118,21 +118,20 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Leads to* [Which groups can a figure in the plane have?](#plane-motions): The maps that keep one figure form a group.
    - *Leads to* [How many mirrors does a symmetry need?](linear.md#form-symmetries): The least number of mirrors for a given map.
    - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Maps that make all distances smaller by a factor.
-   - *For the writer:* Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it adds to an affine space: lengths in different directions can be compared. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
-2. **Which groups can a figure in the plane have?** 4 atoms.
+   - *For the writer:* Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it adds to an affine space: lengths in different directions can be compared. The older atoms geo.plane.isometry and grp.linear.isometry-determined-by-three-points are the cases of coordinates and of the plane; say so. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
+2. **Which groups can a figure in the plane have?** 5 atoms.
    - *Answer:* Every map of the plane that keeps distances is a shift, a turn, a reflection or a glide, or does nothing. The shifts form a normal subgroup, and what is left after they are forgotten is the part that fixes a point. If a figure has only finitely many symmetries, they have a common fixed point, and the group is cyclic or dihedral.
    - *Opening:* A figure in the plane can be turned into itself by a third of a full turn around one point and by a half turn around another point. Then it is not bounded. Why?
    - *Afterwards the reader can* find the kind of a map from its fixed points and from whether it turns the plane over
    - *Afterwards the reader can* find the common fixed point of a finite group as a centre
    - *Afterwards the reader can* list the possible groups of a bounded figure with finitely many symmetries
-   - *Afterwards the reader can* compose two turns around different points
    - *Needs* [Which maps keep distances?](#plane-motions): Isometries are affine, and three mirrors are enough.
-   - *Helped by* [What does the twist of a semidirect product do?](groups.md#complements): How the shifts and the maps with a fixed point make up the group.
+   - *Needs* [What does the twist of a semidirect product do?](groups.md#complements): Normal subgroups, and a group that is put together from two others with a twist.
    - *Leads to* [Which regular solids are there, and why no others?](#plane-motions): The same question in space.
    - *Leads to* [How many patterns can fill the plane?](groups.md#rotations): Groups with shifts in two directions, as on a wallpaper.
-   - *For the writer:* Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an affine map keeps averages. The opening is answered by this: the group cannot be finite, and the commutator of the two turns is a shift.
+   - *For the writer:* Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a point of the figure as far as one likes. Do this computation in the text. That a finite group has a common fixed point shows only that this group is infinite. The words cyclic, dihedral and orbit come from the first readings on groups; recall them.
 3. **What does the right angle prove?** 4 atoms.
-   - *Answer:* That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, an inequality for four points, and the fact that no triangle with three equal sides has its corners on squared paper.
+   - *Answer:* That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has its corners on squared paper.
    - *Opening:* Try to draw a triangle with three equal sides on squared paper with all corners at crossings of the lines. With larger and larger triangles one comes as close as one likes, and one never succeeds.
    - *Afterwards the reader can* prove the theorem of Pythagoras by moving four triangles and by similar triangles, and say what each proof assumes
    - *Afterwards the reader can* find all points from which a segment is seen at a right angle
@@ -140,12 +139,12 @@ Only shifts, turns, reflections and glides. A map that keeps distances is affine
    - *Needs* [Which maps keep distances?](#plane-motions): The inner product and its two rules.
    - *Leads to* [How is the shadow of a vector computed?](linear.md#nearest): The foot of a perpendicular in any space with an inner product.
    - *Leads to* [When is a prime a sum of two squares?](numbers.md#sums-squares): Which lengths occur on squared paper.
-   - *For the writer:* Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
+   - *For the writer:* With an inner product the theorem of Pythagoras is one line. The proofs by triangles start from areas, congruence and similarity instead; say what each of them takes for granted. The area of a triangle with corners on squared paper needs a line of its own. The inequality of Ptolemy and the theorem of Varignon stand beside this as facts on four points; the second uses no length at all. Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
 4. **Which regular solids are there, and why no others?** *(bridge)* 4 atoms.
-   - *Answer:* Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces shows the same without angles, and so does the count of the poles of a finite group of rotations.
-   - *Opening:* Six equal triangles around a point lie flat, and so do four squares and three hexagons. What remains if one takes fewer?
-   - *Afterwards the reader can* find the five cases in two ways
-   - *Afterwards the reader can* say what the count by groups shows in addition
+   - *Answer:* Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces leaves the same five without angles. The five solids exist, and their rotations form only three groups, which appear again in the list of all finite groups of rotations.
+   - *Opening:* Six equal triangles around a point lie flat, and so do four squares and three hexagons. Three regular pentagons leave a gap. What can be folded up from such corners?
+   - *Afterwards the reader can* find the five cases by a count of corners, edges and faces
+   - *Afterwards the reader can* match the solids with the groups of rotations
    - *Needs* [Which groups can a figure in the plane have?](#plane-motions): Finite groups of isometries.
    - Joins: [Which groups can be the symmetries of a pattern or a solid?](groups.md#rotations) · [How can someone inside a surface know that it is curved?](#inside-surface) · [What does an alternating sum know about a space?](topology.md#euler)
 
@@ -189,13 +188,13 @@ Projective geometry and conics.
 
 ### What survives when only straight lines are kept?
 
-Neither lengths nor midpoints nor parallels, but the cross ratio of four points on a line. To say this without exceptions one adds to every affine space its directions as points at infinity. Then two lines of a plane always meet, a photograph of a plane is given by a linear map with one dimension more, four points take the place of three, and points and hyperplanes may change places in every theorem. Conversely, the figures of Pappus and Desargues decide whether a plane that is made only of points and lines comes from numbers.
+Neither lengths nor midpoints nor parallels. Under projective maps the cross ratio of four points on a line is kept, and over the real numbers every bijection that keeps lines is a projective map. To say this without exceptions one adds to every affine space its directions as points at infinity. Then two lines of a plane always meet, a photograph of a plane is given by a linear map with one dimension more, four points take the place of three, and in every theorem on all such spaces of one finite dimension over a field points and hyperplanes may change places. Conversely, the figures of Pappus and Desargues decide whether a plane that is made only of points and lines comes from numbers.
 
 *What belongs here.* A reading belongs if its statements are about points, lines and flats and stay true under every projective map. Curves of degree two have an inquiry of their own.
 
-1. **What is a point at infinity?** 5 atoms.
+1. **What is a point at infinity?** 4 atoms.
    - *Answer:* A direction. Put a plane at the height 1 above the zero of a space. Every point of the plane is a line through zero, and the lines through zero that never reach the plane are its directions. So all lines through zero together are the plane with its points at infinity, one for each class of parallel lines. With them the formula for the dimension of an intersection has no exceptions.
-   - *Opening:* Two rails run straight and parallel to the horizon. On a drawing they meet there. The drawing is right, but where is this point?
+   - *Opening:* Two parallel rails run straight towards the horizon. On a drawing they meet there. On the ground they never do. So of what is that point the picture?
    - *Afterwards the reader can* find the points at infinity of a flat
    - *Afterwards the reader can* pass from equations with a constant term to homogeneous equations and back
    - *Afterwards the reader can* compute the dimension of the intersection of two flats from that of their join
@@ -205,9 +204,9 @@ Neither lengths nor midpoints nor parallels, but the cross ratio of four points 
    - *Leads to* [What does a photograph of a plane keep?](#projective): The maps between such planes.
    - *Leads to* [Why do distances, cones and equations give the same curves?](#conics): Circle, parabola and hyperbola differ only in their points at infinity.
    - *Leads to* [How does one count a meeting point?](#bezout): With points at infinity the number of common points of curves can be counted.
-   - *For the writer:* Picture: a plane at the height 1 over a point, with one line through the point that meets the plane and one that does not; beside it two parallel lines of the plane and the two planes through the point that contain them, which meet in a line of height 0. The height is the sum of the weights from the reading on averages: height 1 is a point, height 0 a shift. This is the place to see why. A projective space is a quotient, namely of the vectors different from 0 by the factors; name it. The axioms of a projective plane come second here, as what remains true if one forgets the numbers. Tools from elsewhere: the dimension formula for subspaces.
+   - *For the writer:* Picture: a plane at the height 1 over a point, with one line through the point that meets the plane and one that does not; beside it two parallel lines of the plane and the two planes through the point that contain them, which meet in a line of height 0. The height is the sum of the weights from the reading on averages: height 1 is a point, height 0 a shift. This is the place to see why. A projective space is a quotient, namely of the vectors different from 0 by the factors; name it. The axioms of a projective plane come second here, as what remains true if one forgets the numbers. Tools from elsewhere: the dimension formula for subspaces. The height is written first in the new atoms and last in geo.projective.plane. Choose one order for the reading and say so.
 2. **What does a photograph of a plane keep?** 4 atoms.
-   - *Answer:* Straight lines, and on each line the cross ratio of four points. Taking a picture is a linear map between spaces of three dimensions, seen on the lines through zero. It keeps ratios exactly if it leaves infinity where it is, and then it is an affine map. The ratio of an affine line is itself a cross ratio, with the point at infinity as one of the four points.
+   - *Answer:* Straight lines, and on each line the cross ratio of four points. Taking a picture is a linear map between spaces of three dimensions, seen on the lines through zero. If it sends infinity to infinity, it is an affine map, and then it also keeps ratios. The ratio of an affine line is itself a cross ratio, with the point at infinity as one of the four points.
    - *Opening:* On a photograph of a straight railway line the first three sleepers are at 0, 10 and 15 millimetres. Where is the fourth? And where does the line end?
    - *Afterwards the reader can* compute the picture of a point under a central projection
    - *Afterwards the reader can* decide whether a projective map is affine
@@ -219,10 +218,10 @@ Neither lengths nor midpoints nor parallels, but the cross ratio of four points 
    - *Leads to* [How much of a projective map must one know to know all of it?](#projective): Three points of a line are enough to know such a map. How many of a plane?
    - *Leads to* [Which maps of the sphere are these?](#circles): On the line of complex numbers these maps send circles to circles.
    - *Leads to* [What lies between two points, and between many?](#positive-weights): What a photograph does to the points between two others.
-   - *For the writer:* Picture: an eye, two planes and the ray through both; and a quadrilateral with its two diagonal points and the four harmonic points on the line through them. Say why the ratio is not kept: the point at infinity moves, and it is one of the four points of the cross ratio. The refuted claim breaks at exactly this step. The quadrilateral also constructs midpoints with a ruler if a parallel to the segment is given; let the reader do it. Problems: x.geo.infinity.sleepers, x.geo.infinity.conics, x.geo.infinity.convex.
+   - *For the writer:* Picture: an eye, two planes and the ray through both; and a quadrilateral with its two diagonal points and the four harmonic points on the line through them. Say why the ratio is not kept: the point at infinity moves, and it is one of the four points of the cross ratio. The refuted claim breaks at exactly this step. The quadrilateral also constructs midpoints with a ruler if a parallel to the segment is given; the remark after the proof says how, and the reader should do it. In the cross ratio the letters A to D are points of one line, in the quadrilateral they are its corners: use other letters in one of the two. Problems: x.geo.infinity.sleepers, x.geo.infinity.conics, and for readers of `positive-weights` x.geo.infinity.convex.
 3. **How much of a projective map must one know to know all of it?** 2 atoms.
    - *Answer:* In a plane, the images of four points of which no three lie on one line, and they may be chosen freely. So the lists of such points are a torsor under the group of projective maps. And from dimension 2 on one need not even know that the map is projective: over the real numbers every bijection that sends lines to lines is.
-   - *Opening:* A painting hangs in a hall, and a photograph shows it from the side. One can compute how it looks from the front, without knowing where the camera stood. What must one know?
+   - *Opening:* A painting hangs in a hall, and a photograph shows it from the side. One wants to compute how it looks from the front, and nobody knows where the camera stood. Is it enough to know the width of the frame? Is the height needed, too?
    - *Afterwards the reader can* find the projective map with given images of four points
    - *Afterwards the reader can* explain why the fourth point is needed, and why it is enough
    - *Afterwards the reader can* deduce the theorem on maps that keep lines from the one for affine spaces
@@ -231,7 +230,7 @@ Neither lengths nor midpoints nor parallels, but the cross ratio of four points 
    - *Helped by* [How much of a map must one know to know all of it?](#affine): The same question for affine maps, with three points.
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): If a plane is given by its lines alone, the numbers must be found first.
    - *Leads to* [Which groups are sharply transitive on triples?](groups.md#multiply): A group that moves as many points as possible to as many places as possible, in one way only.
-   - *For the writer:* Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The step from "every three span" to "one common factor" is the whole proof for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
+   - *For the writer:* Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The atom on frames writes n for the dimension of the vector space, one more than that of our projective space, and its frames have n+1 points where we count one more than the dimension plus 1, and PGL is the group of projective maps; translate it. The computation for the kite in geo.infinity.false-four-points.witness is the example. The step from "every three span" to "one common factor" is the whole proof for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
 4. **What if points and equations change places?** *(bridge)* 4 atoms.
    - *Answer:* A hyperplane is a linear equation up to a factor, and so it is a point of another projective space. Every relation between flats is turned round: contained becomes contains, and the join becomes the intersection. So each theorem on points and lines of the plane gives a second one. The theorem of Desargues gives its own converse. In linear algebra this is the passage from a space to its dual.
    - *Opening:* Two points determine a line, and two lines determine a point. The sentences differ only by an exchange of two words. Can one always do this?
@@ -244,21 +243,23 @@ Neither lengths nor midpoints nor parallels, but the cross ratio of four points 
    - *Leads to* [What certifies that there is none?](linear.md#inequalities): Duality for inequalities, where also the signs count.
    - *Leads to* [What do Pappus and Desargues know about numbers?](#projective): The theorem of Desargues as a law of calculation.
    - Joins: [What do the linear measurements of a space know about it?](linear.md#dual)
-   - *For the writer:* This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators. Picture: the figure of Desargues, ten points and ten lines, drawn twice, the second time with every point replaced by a line. Name duality. Say that the space and its dual are not the same: a choice is needed to compare them, and the group acts differently on both. Problem: x.geo.infinity.dual-desargues.
+   - *For the writer:* This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators. Recall from lin.further.annihilators what is used, and translate the matrix language of grp.linear.points-and-hyperplanes. Picture: the figure of Desargues, ten points and ten lines, drawn twice, the second time with every point replaced by a line. Name duality. Say that the space and its dual are not the same: a choice is needed to compare them, and the group acts differently on both. Problem: x.geo.infinity.dual-desargues.
 5. **What do Pappus and Desargues know about numbers?** 4 atoms.
-   - *Answer:* In a plane made only of points and lines, the theorem of Desargues holds exactly if the plane comes from numbers that can be added, multiplied and divided, and the theorem of Pappus says that their multiplication is commutative. There are planes without either. That three diagonal points lie on one line says that 1 + 1 = 0.
+   - *Answer:* The theorem of Pappus says that the multiplication of the numbers is commutative. The theorem of Desargues says that there are numbers at all, as the next reading shows: there are planes made only of points and lines in which it is false. That three diagonal points lie on one line says that 1 + 1 = 0.
    - *Opening:* Bend some of the lines of the plane at the vertical axis, all by the same rule. Two points still determine one line. Which theorem of geometry is now false?
    - *Afterwards the reader can* translate a figure into a law of calculation
    - *Afterwards the reader can* find in the plane of Moulton a figure of Desargues that does not close
    - *Needs* [What if points and equations change places?](#projective): The theorem of Desargues over a field.
    - *Helped by* [Where do the numbers of a plane come from?](#affine): The same in the affine plane, with the construction of the numbers.
-6. **When does a plane made only of points and lines have coordinates?** 3 atoms.
+6. **When does a plane made only of points and lines have coordinates?** 4 atoms.
    - *Answer:* If the theorem of Desargues holds in it. A finite plane has n squared plus n plus 1 points for some number n. If n is a power of a prime, there is one. For other n none is known, and for some, such as 6, there is a proof that there is none.
-   - *Opening:* Thirty-six officers from six regiments and of six ranks are to stand in a square so that every row and every column contains every regiment and every rank once. It cannot be done. If it could be done often enough at once, there would be a plane with 43 points.
+   - *Opening:* There is a plane with 7 points and 7 lines, one with 13, one with 21 and one with 31, and in each of them any two lines meet and any two points are joined. The next number would be 43. Is there one?
    - *Afterwards the reader can* translate between finite planes and families of Latin squares
    - *Afterwards the reader can* use the theorem of Bruck and Ryser to exclude an order
    - *Needs* [What is a point at infinity?](#projective): The axioms of a projective plane and its order.
    - *Needs* [What do Pappus and Desargues know about numbers?](#projective): What the theorem of Desargues means for the numbers.
+   - *Needs* [Where do the numbers of a plane come from?](#affine): The shifts of a plane without coordinates.
+   - *For the writer:* The theorem on coordinates and the one on Latin squares are about affine planes. Say that a projective plane without one of its lines is an affine plane, and that geo.projective.completion leads back. The proof of the theorem of Bruck and Ryser uses the theorems on sums of two and of four squares; state them.
 
 <a id="conics"></a>
 
@@ -334,37 +335,38 @@ Flat walls and what they force.
 
 ### What changes when the weights must not be negative?
 
-Lines shrink to segments, and flats become convex sets, of which there are very many more. What is lost is the easy way to describe them by equations. What is gained is a second side: a hyperplane now has two sides, and to change sides one must cross it. So a convex set can be described from inside, by averages of its points, and from outside, by the walls that it does not cross. That the two descriptions fit together is a theorem, and it uses the real numbers.
+Lines shrink to segments, and flats become convex sets, of which there are very many more. What is lost is the easy way to describe them by equations. What is gained is a second side: a hyperplane now has two sides, and to change sides one must cross it. A convex set is described from inside, by averages of its points. A closed convex set in a real space of finite dimension is also described from outside, by its walls: for every point outside there is one that cuts it off. This is a theorem, and it uses the real numbers.
 
 *What belongs here.* A reading belongs if its statements use the order of the numbers and averages, and need neither the theorem of Helly nor extreme points. These have an inquiry of their own, for which this one is the preparation.
 
 1. **What lies between two points, and between many?** 5 atoms.
-   - *Answer:* The averages with weights that are not negative. Together they form the smallest convex set around the given points, the hull. Shadows of hulls are hulls of shadows. A hyperplane cuts the space into two convex sides, and a closed path crosses it an even number of times. The three lines through the sides of a triangle cut the plane into seven parts and not into eight, because three negative numbers cannot have the sum 1.
+   - *Answer:* The averages with weights that are not negative. Together they form the smallest convex set around the given points, the hull. Shadows of hulls are hulls of shadows. A hyperplane cuts the space into two convex sides, and a closed path with no corner on it crosses it an even number of times. The three lines through the sides of a triangle cut the plane into seven parts and not into eight, because three negative numbers cannot have the sum 1, and all other patterns of signs occur.
    - *Opening:* Draw a closed path with twenty corners, as tangled as you like, and a straight line that avoids the corners. Count how often the path crosses the line. The number is even. Why?
    - *Afterwards the reader can* find the convex hull of a few points, and write each of its points as an average
    - *Afterwards the reader can* prove that a set is convex, or find a segment that leaves it
    - *Afterwards the reader can* tell from the values of an affine function where a segment crosses a hyperplane
-   - *Afterwards the reader can* read the position of a point from the signs of its barycentric coordinates
+   - *Afterwards the reader can* say which patterns of signs the barycentric coordinates can have, and where each of them lies
    - *Needs* [What can one do with points when none of them is zero?](#affine): Averages, and taking them step by step.
    - *Needs* [How much of a map must one know to know all of it?](#affine): Barycentric coordinates.
-   - *Helped by* [When do two flat pieces of a space meet?](#affine): The same questions without a condition on the signs.
+   - *Needs* [When do two flat pieces of a space meet?](#affine): Flats and hyperplanes, and one equation for a hyperplane.
    - *Leads to* [When does a wall fit between two sets?](#positive-weights): A hyperplane has two sides. When can two sets be put on different sides?
    - *Leads to* [What do few points decide?](#helly): How many points does one need for an average?
    - *Leads to* [What does a photograph of a plane keep?](#projective): Betweenness is also kept by a photograph, as long as nothing disappears at infinity.
-   - *For the writer:* Picture: a triangle with its three lines, each of the seven parts marked with its three signs. The hull is a closure: the smallest set of a kind around a given one, as for subgroups and flats. Name it so, and compare the two descriptions, from above by an intersection and from below by averages. Say what an ordered field is by the rational and the real numbers, and that the complex numbers cannot be ordered, so that "between" has no meaning there. Tools from elsewhere: induction. The proof for the closed path is a product of signs in which every sign occurs twice. Let the reader find it before it is told. For triangles the statement was found missing in Euclid by Pasch. Problems: x.geo.between.four-points, x.geo.between.midpoints, x.geo.between.keep-segments.
+   - *For the writer:* Picture: a triangle with its three lines, each of the seven parts marked with its three signs. Give one hull with numbers, one set that is not convex with a segment that leaves it, and one crossing computed from two values. The hull is a closure: the smallest set of a kind around a given one, as for subgroups and flats. Name it so, and compare the two descriptions, from above by an intersection and from below by averages. Say what an ordered field is by the rational and the real numbers, and that the complex numbers cannot be ordered, so that "between" has no meaning there. Tools from elsewhere: induction. The proof for the closed path is a product of signs in which every sign occurs twice. Let the reader find it before it is told. For triangles the statement was found missing in Euclid by Pasch. Problems: x.geo.between.four-points, and for readers who know closed sets x.geo.between.midpoints. x.geo.between.keep-segments needs the theorem of affine/maps-that-keep-lines; offer it only to those who have read it.
 2. **When does a wall fit between two sets?** 3 atoms.
-   - *Answer:* For two convex sets without a common point in a real space of finite dimension, always. Over any ordered field and in any dimension the space can at least be divided into two convex parts, one around each set. But the border of these parts may be missing. It is missing at the square root of 2 on the line of rational numbers, and in a space of polynomials there is no hyperplane between the zero and the positive ones. Between two closed sets there need not be any room.
-   - *Opening:* On the line of rational numbers paint red every number whose square is less than 2, and every negative number, and paint the rest blue. No red number lies between two blue ones, and no blue one between two red ones. Where is the border?
+   - *Answer:* For two convex sets that are not empty and have no common point, in a real space of finite dimension, always, if they may touch the wall. Over any ordered field and in any dimension the space can at least be divided into two convex parts, one around each set. But the border of these parts may be missing. It is missing at the square root of 2 on the line of rational numbers, and in a space of polynomials there is no hyperplane between zero and the polynomials with a positive leading coefficient. Between two closed sets there need not be any room.
+   - *Opening:* Take the half of the plane below the horizontal axis, with the axis, and the region above the curve y = 1/x for positive x. They never meet. Draw a straight line between them that touches neither.
    - *Afterwards the reader can* find the hull of two convex sets by drawing segments
    - *Afterwards the reader can* follow the construction of a largest convex set that avoids another one
    - *Afterwards the reader can* find a separating hyperplane from the differences of points
-   - *Afterwards the reader can* say where finite dimension, completeness and compactness are used, with an example for each
+   - *Afterwards the reader can* say where finite dimension, the real numbers and compactness are used, with an example for each
+   - *Afterwards the reader can* describe a closed convex set by half-spaces
    - *Needs* [What lies between two points, and between many?](#positive-weights): Hulls, and the two sides of a hyperplane.
-   - *Helped by* [When can a wall be put between?](#helly): The separation of one point from a closed convex set, by the nearest point.
+   - *Helped by* [What is left of distance when only the open sets are kept?](topology.md#opens): Closed sets.
    - *Leads to* [When can a wall be put between?](#helly): What walls say about the points of a convex set, and which of them are corners.
    - *Leads to* [What certifies that there is none?](linear.md#inequalities): A wall is a proof that a system of inequalities has no solution.
    - *Leads to* [What is left of distance when only the open sets are kept?](topology.md#opens): Closed and compact sets decide here whether there is room between two sets.
-   - *For the writer:* Picture: a half-plane and a branch of a hyperbola with the only line that fits between them; and the triangle of three points with a segment entering it, for the proof of the division. Tools from elsewhere: Zorn's lemma, which may be replaced by adding one point after another if the space is countable; compactness of the sphere; least upper bounds. The first of them needs a sentence. The four refuted claims each remove one assumption. Put each beside the step where the assumption is used. The division of the rational line in the opening is a cut in the sense of Dedekind. Say so. The proof that takes a wall for finitely many steps and then for all is a compactness argument; name it. The separation of a point from a closed convex set (geo.convex.separation) is used as known and proved in `helly`, by the nearest point; say in one sentence how. Problem: x.geo.between.half-spaces.
+   - *For the writer:* Picture: a half-plane and a branch of a hyperbola with the only line that fits between them; and the triangle of three points with a segment entering it, for the proof of the division. Tools from elsewhere: Zorn's lemma, which may be replaced by adding one point after another if the space is countable; compactness of the sphere; least upper bounds. State each of them in the text before it is used, with "if any finitely many of the closed sets meet, all of them meet". Three of the refuted claims remove one assumption each: put each beside the step where the assumption is used. The fourth, on the hull of a closed set, belongs to the step in which the hull of finitely many points is closed. A second surprise after the opening: on the rational line paint red every negative number and every number whose square is less than 2, and the rest blue. No red number lies between two blue ones, and no blue one between two red ones, and there is no border. This division is a cut in the sense of Dedekind. Say so. The proof that takes a wall for finitely many steps and then for all is a compactness argument; name it. The separation of a point from a closed convex set (geo.convex.separation) is taken up in `helly`. Prove it here in a few lines by the nearest point, since otherwise the case of one point looks circular. Say that "wall" means a hyperplane that separates, and that both sets may lie in the wall. Problem: x.geo.between.half-spaces.
 
 <a id="helly"></a>
 

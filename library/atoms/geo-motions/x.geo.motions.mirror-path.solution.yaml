@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Let $s$ be the reflection in $\ell$ and $B'=s(B)$. For $P\in\ell$ we have $|PB|=|s(P)s(B)|=|PB'|$. So $|AP|+|PB|=|AP|+|PB'|\ge|AB'|$.
 
-  *Step 2.* The reflection changes the sign of $n\cdot(P-M)$, so $B'$ lies on the other side of $\ell$ than $B$ and $A$. By [[geo.between.crossing]] the segment $[A,B']$ meets $\ell$ in exactly one point $P_0$. For $P_0$ the inequality in Step 1 is an equality, since $P_0$ lies on the segment.
+  *Step 2.* The segment $[A,B']$ meets $\ell$ in exactly one point $P_0$, and there the inequality is an equality. The midpoint of $B$ and $B'$ lies on $\ell$, and $B$ does not. So $B'$ lies on the other side of $\ell$ than $B$ and $A$. By [[geo.between.crossing]] the segment $[A,B']$ meets $\ell$ in exactly one point $P_0$. For $P_0$ the inequality in Step 1 is an equality, since $P_0$ lies on the segment.
 
   *Step 3.* Let $P\in\ell$ with $|AP|+|PB'|=|AB'|$. With $v=P-A$ and $w=B'-P$ this says $|v+w|=|v|+|w|$. So $v\cdot w=|v||w|$, and
   $$\bigl||w|v-|v|w\bigr|^2=2|v|^2|w|^2-2|v||w|\,v\cdot w=0.$$
@@ -46,8 +46,7 @@ steps:
   output: Let $s$ be the reflection in $\ell$ and $B'=s(B)$.
   title: The mirror image
 - id: s2
-  output: The reflection changes the sign of $n\cdot(P-M)$, so $B'$ lies on the other side of $\ell$ than $B$ and
-    $A$.
+  output: The segment $[A,B']$ meets $\ell$ in exactly one point $P_0$, and there the inequality is an equality.
   title: The shortest way
   after:
   - s1
@@ -61,3 +60,11 @@ hypotheses:
   used_in:
   - s2
   note: If they lie on different sides, the straight way already meets the line.
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/MirrorPath.lean
+  declaration: Arche.Lessons.First.G1Motions.MirrorPath.mirror_path
+  scope: 'For a line in a space of dimension 2 and two points on the same side: the segment from A to B'' meets
+    the line in exactly one point, this point is the only one with the smallest value, and the value is the distance
+    from A to B''. The three steps of the prose are separate lemmas, and the crossing point is computed in the file.
+    The remark is included, as equal inner products of the two unit vectors along the way with each vector of the
+    line.'

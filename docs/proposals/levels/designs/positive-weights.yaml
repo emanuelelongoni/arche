@@ -2,8 +2,8 @@ title: Between two points
 question: What changes when the weights must not be negative?
 answer: >-
   Lines shrink to segments, and flats become convex sets, of which there are very many more. What is lost is the easy way to describe them by equations. What is gained is
-  a second side: a hyperplane now has two sides, and to change sides one must cross it. So a convex set can be described from inside, by averages of its
-  points, and from outside, by the walls that it does not cross. That the two descriptions fit together is a theorem, and it uses the real numbers.
+  a second side: a hyperplane now has two sides, and to change sides one must cross it. A convex set is described from inside, by averages of its
+  points. A closed convex set in a real space of finite dimension is also described from outside, by its walls: for every point outside there is one that cuts it off. This is a theorem, and it uses the real numbers.
 belongs: >-
   A reading belongs if its statements use the order of the numbers and averages, and need neither the theorem of Helly nor extreme points. These have an inquiry of
   their own, for which this one is the preparation.
@@ -13,8 +13,8 @@ readings:
     role: spine
     answer: >-
       The averages with weights that are not negative. Together they form the smallest convex set around the given points, the hull. Shadows of hulls are hulls of
-      shadows. A hyperplane cuts the space into two convex sides, and a closed path crosses it an even number of times. The three lines through the sides
-      of a triangle cut the plane into seven parts and not into eight, because three negative numbers cannot have the sum 1.
+      shadows. A hyperplane cuts the space into two convex sides, and a closed path with no corner on it crosses it an even number of times. The three lines through the sides
+      of a triangle cut the plane into seven parts and not into eight, because three negative numbers cannot have the sum 1, and all other patterns of signs occur.
     opening: >-
       Draw a closed path with twenty corners, as tangled as you like, and a straight line that avoids the corners. Count how often the path crosses the line. The number
       is even. Why?
@@ -22,12 +22,11 @@ readings:
       - find the convex hull of a few points, and write each of its points as an average
       - prove that a set is convex, or find a segment that leaves it
       - tell from the values of an affine function where a segment crosses a hyperplane
-      - read the position of a point from the signs of its barycentric coordinates
+      - say which patterns of signs the barycentric coordinates can have, and where each of them lies
     needs:
       affine/averages-need-no-origin: Averages, and taking them step by step.
       affine/three-points: Barycentric coordinates.
-    helps:
-      affine/flats: The same questions without a condition on the signs.
+      affine/flats: Flats and hyperplanes, and one equation for a hyperplane.
     atoms: [geo.between.hull, geo.between.images, geo.between.crossing, geo.between.polygon, geo.between.regions]
     shows:
       terms: [geo.between.convex, geo.between.sides]
@@ -37,35 +36,36 @@ readings:
       helly/what-few-points-decide: How many points does one need for an average?
       projective/what-photograph-keeps: Betweenness is also kept by a photograph, as long as nothing disappears at infinity.
     note: >-
-      Picture: a triangle with its three lines, each of the seven parts marked with its three signs. The hull is a closure: the smallest set of a kind around a
+      Picture: a triangle with its three lines, each of the seven parts marked with its three signs. Give one hull with numbers, one set that is not convex with a segment that leaves it, and one crossing computed from two values. The hull is a closure: the smallest set of a kind around a
       given one, as for subgroups and flats. Name it so, and compare the two descriptions, from above by an intersection and from below by averages. Say what an ordered field is
       by the rational and the real numbers, and that the complex numbers cannot be ordered, so that "between" has no meaning there. Tools from elsewhere: induction. The
       proof for the closed path is a product of signs in which every sign occurs twice. Let the reader find it before it is told. For triangles the
-      statement was found missing in Euclid by Pasch. Problems: x.geo.between.four-points, x.geo.between.midpoints, x.geo.between.keep-segments.
+      statement was found missing in Euclid by Pasch. Problems: x.geo.between.four-points, and for readers who know closed sets x.geo.between.midpoints. x.geo.between.keep-segments
+      needs the theorem of affine/maps-that-keep-lines; offer it only to those who have read it.
 
   - id: when-does-wall-fit
     question: When does a wall fit between two sets?
     role: spine
     answer: >-
-      For two convex sets without a common point in a real space of finite dimension, always. Over any ordered field and in any dimension the space can at least be divided into two
+      For two convex sets that are not empty and have no common point, in a real space of finite dimension, always, if they may touch the wall. Over any ordered field and in any dimension the space can at least be divided into two
       convex parts, one around each set. But the border of these parts may be missing. It is missing at the square root of 2 on the line of rational numbers, and in
-      a space of polynomials there is no hyperplane between the zero and the positive ones. Between two closed sets there need not be any room.
+      a space of polynomials there is no hyperplane between zero and the polynomials with a positive leading coefficient. Between two closed sets there need not be any room.
     opening: >-
-      On the line of rational numbers paint red every number whose square is less than 2, and every negative number, and paint the rest blue. No red number lies between two blue ones, and no blue one between
-      two red ones. Where is the border?
+      Take the half of the plane below the horizontal axis, with the axis, and the region above the curve y = 1/x for positive x. They never meet. Draw a straight line between them that touches neither.
     able:
       - find the hull of two convex sets by drawing segments
       - follow the construction of a largest convex set that avoids another one
       - find a separating hyperplane from the differences of points
-      - say where finite dimension, completeness and compactness are used, with an example for each
+      - say where finite dimension, the real numbers and compactness are used, with an example for each
+      - describe a closed convex set by half-spaces
     needs:
       positive-weights/what-lies-between: Hulls, and the two sides of a hyperplane.
     helps:
-      helly/when-can-wall-put-between: The separation of one point from a closed convex set, by the nearest point.
+      opens/what-open-sets-keep: Closed sets.
     atoms: [geo.between.join, geo.between.partition, geo.between.separation]
     shows:
       terms: [geo.between.convex, geo.between.sides]
-      proofs: [geo.between.partition.proof, geo.between.separation.proof]
+      proofs: [geo.between.join.proof, geo.between.partition.proof, geo.between.separation.proof]
       examples: [geo.between.false-rational-wall.witness, geo.between.false-every-dimension.witness, geo.between.false-gap.witness, geo.between.false-closed-hull.witness]
       refutes: [geo.between.false-rational-wall, geo.between.false-every-dimension, geo.between.false-gap, geo.between.false-closed-hull]
     leads:
@@ -75,7 +75,9 @@ readings:
     note: >-
       Picture: a half-plane and a branch of a hyperbola with the only line that fits between them; and the triangle of three points with a segment entering it, for the
       proof of the division. Tools from elsewhere: Zorn's lemma, which may be replaced by adding one point after another if the space is countable; compactness of the
-      sphere; least upper bounds. The first of them needs a sentence. The four refuted claims each remove one assumption. Put each beside the step where the assumption is used.
-      The division of the rational line in the opening is a cut in the sense of Dedekind. Say so. The proof that takes a wall for finitely many steps and then for all is a compactness argument; name it.
-      The separation of a point from a closed convex set (geo.convex.separation) is used as known and proved in `helly`, by the nearest point; say in one sentence how.
+      sphere; least upper bounds. State each of them in the text before it is used, with "if any finitely many of the closed sets meet, all of them meet". Three of the refuted claims remove one assumption
+      each: put each beside the step where the assumption is used. The fourth, on the hull of a closed set, belongs to the step in which the hull of finitely many points is closed. A second surprise after the opening: on the rational line paint red every negative number and every number whose square is less than 2, and the rest blue.
+      No red number lies between two blue ones, and no blue one between two red ones, and there is no border. This division is a cut in the sense of Dedekind. Say so. The proof that takes a wall for finitely many steps and then for all is a compactness argument; name it.
+      The separation of a point from a closed convex set (geo.convex.separation) is taken up in `helly`. Prove it here in a few lines by the nearest point, since otherwise the case of one point looks
+      circular. Say that "wall" means a hyperplane that separates, and that both sets may lie in the wall.
       Problem: x.geo.between.half-spaces.

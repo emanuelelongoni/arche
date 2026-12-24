@@ -13,9 +13,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Three points of an affine space over $\mathbb R$ lie on one line exactly when one of them lies between the other two. If they are on a line, order them by their parameters. The converse is clear, because $[P,Q]$ lies on every line that contains $P$ and $Q$.
+  *Step 1.* Three points of an affine space over $\mathbb R$ of dimension at least $1$ lie on one line exactly when one of them lies between the other two. If they are on a line, order them by their parameters. The converse is clear, because $[P,Q]$ lies on every line that contains $P$ and $Q$.
 
-  *Step 2.* The image of the line $PQ$ is the line through $f(P)$ and $f(Q)$. For every point $R$ the following statements are equivalent, by Step 1 and the assumption on $f$: $P,Q,R$ lie on one line; one of them is between the other two; one of $f(P),f(Q),f(R)$ is between the other two; $f(P),f(Q),f(R)$ lie on one line. In the third equivalence we use that $f$ is injective: if $f(R)\in[f(P),f(Q)]=f([P,Q])$, then $R\in[P,Q]$. Since $f$ is surjective, every point of the line through $f(P)$ and $f(Q)$ is some $f(R)$.
+  *Step 2.* The image of the line $PQ$ is the line through $f(P)$ and $f(Q)$. These points are different, because $f$ is injective, so $Y$ also has at least the dimension $1$. For every point $R$ the following statements are equivalent, by Step 1 and the assumption on $f$: $P,Q,R$ lie on one line; one of them is between the other two; one of $f(P),f(Q),f(R)$ is between the other two; $f(P),f(Q),f(R)$ lie on one line. In the third equivalence we use that $f$ is injective: if $f(R)\in[f(P),f(Q)]=f([P,Q])$, then $R\in[P,Q]$. Since $f$ is surjective, every point of the line through $f(P)$ and $f(Q)$ is some $f(R)$.
 
   *Step 3.* So $f$ satisfies the conditions of [[geo.affine.lines]]. The identity is the only automorphism of the field $\mathbb R$. By part (c) of this theorem $f$ is affine.
 
@@ -39,8 +39,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Three points of an affine space over $\mathbb R$ lie on one line exactly when one of them lies between
-    the other two.
+  output: Three points of an affine space over $\mathbb R$ of dimension at least $1$ lie on one line exactly when
+    one of them lies between the other two.
   title: Three points on a line
 - id: s2
   output: The image of the line $PQ$ is the line through $f(P)$ and $f(Q)$.
@@ -63,3 +63,10 @@ hypotheses:
   used_in:
   - s3
   note: It has no automorphism except the identity.
+lean:
+  path: lean/Arche/Lessons/First/G1Between/KeepSegments.lean
+  declaration: Arche.Lessons.First.G1Between.KeepSegments.certificate
+  scope: Part (a) for real affine spaces X and Y with the dimension of X at least 2, infinite included, and part
+    (b) by the cube on the real line. Steps 1 to 4 follow the prose, and Step 3 uses the certificate of geo.affine.lines,
+    part (c), and that the real numbers have no automorphism except the identity. Step 1 is stated for spaces whose
+    direction is not 0, since a single point contains no line; for Y this is derived from the injectivity of f.

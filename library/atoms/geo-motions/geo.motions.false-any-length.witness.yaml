@@ -15,7 +15,7 @@ body: |-
 
   *What is true*
 
-  The theorem holds for lengths that come from an inner product [[geo.motions.isometry]]. For the length used here it holds for maps of $\mathbb R^2$ onto itself. This is a case of a theorem of Mazur and Ulam: a surjective map between two real vector spaces with a norm that keeps distances is affine.
+  The theorem holds for lengths that come from an inner product [[geo.motions.isometry]]. For the length used here it holds for maps of $\mathbb R^2$ onto itself. This is a case of a theorem of Mazur and Ulam: a surjective map between two real vector spaces that keeps distances is affine, if the length satisfies $\|v+w\|\le\|v\|+\|w\|$, $\|tv\|=|t|\|v\|$ and $\|v\|>0$ for $v\ne0$ in both.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -34,3 +34,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/AnyLength.lean
+  declaration: Arche.Lessons.First.G1Motions.AnyLength.witness
+  scope: The map sending t to the pair of t and its absolute value keeps distances for the larger-coordinate length,
+    has the three values of the prose, and is not affine because the midpoint (0,1) is not the image of 0, so the
+    claim is false. The two points (0,0) and (0,1) with distance 1 from both (-1,1) and (1,1) are included. The
+    section "What is true" (maps of the plane onto itself and the theorem of Mazur and Ulam) is not formalised.

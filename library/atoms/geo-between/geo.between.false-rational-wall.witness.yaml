@@ -19,7 +19,7 @@ body: |-
 
   *What is true*
 
-  Over every ordered field the space can still be divided into two convex parts that contain $A$ and $B$, by [[geo.between.partition]]. Over $\mathbb R$ and in finite dimension the border of such a division is a hyperplane, by [[geo.between.separation]].
+  Over every ordered field the space can still be divided into two convex parts that contain $A$ and $B$, by [[geo.between.partition]]. Over $\mathbb R$ and in finite dimension the border of such a division into two non-empty parts is a hyperplane. By [[geo.between.separation]] there is an affine function $f$, not constant, with $f\le0$ on one part and $f\ge0$ on the other. So the first part contains all points with $f<0$, and the second all points with $f>0$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -41,3 +41,12 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Between/RationalWall.lean
+  declaration: Arche.Lessons.First.G1Between.RationalWall.certificate
+  scope: 'The two sets of rational numbers are convex, not empty, disjoint and fill the line, and no affine function
+    that is not constant has them on its two closed sides. The proof is that of the prose: the function has exactly
+    one zero r, A contains all negative numbers, and r'' = (2r+2)/(r+2) contradicts both cases. That A has no least
+    upper bound is included, and claim_false in the same file is the negation of the claim for all ordered fields
+    and finite dimensions; the comments on the proof over the real numbers and the section on what is true are not
+    formalised here.'

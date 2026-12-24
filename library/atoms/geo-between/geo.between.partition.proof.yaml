@@ -2,17 +2,17 @@ id: geo.between.partition.proof
 kind: proof
 cluster: geo-between
 status: draft
-title: A largest convex set that avoids B
+title: A convex set that cannot be enlarged
 gist: Enlarge the first set as far as possible; if the rest were not convex, three segments would force a common
   point.
 body: |-
   *The idea*
 
-  Let $C$ be as large as possible. A point $P$ outside $C$ cannot be added. So a segment from $P$ to a point of $C$ must meet $B$. If a segment between two points outside $C$ passed through $C$, two such points of $B$ would have a point of $C$ between them.
+  Let $C$ be a convex set around $A$ that avoids $B$ and cannot be enlarged. There may be many. A point $P$ outside $C$ cannot be added. So a segment from $P$ to a point of $C$ must meet $B$. If a segment between two points outside $C$ passed through $C$, two such points of $B$ would have a point of $C$ between them.
 
   *The argument*
 
-  *Step 1.* Among the convex sets that contain $A$ and do not meet $B$ there is one, $C$, that is not contained in a larger one. By Zorn's lemma it is enough to look at a non-empty collection of such sets in which of any two sets one contains the other. Its union contains $A$ and does not meet $B$. It is convex, because two points of the union lie in one common set of the collection.
+  *Step 1.* Among the convex sets that contain $A$ and do not meet $B$ there is one, $C$, that is not contained in a larger one. Zorn's lemma says that there is one if every collection of such sets, in which of any two sets one contains the other, has a union of the same kind. So let us look at a non-empty collection of such sets in which of any two sets one contains the other. Its union contains $A$ and does not meet $B$. It is convex, because two points of the union lie in one common set of the collection.
 
   *Step 2.* Suppose that $C$ is not empty. For every point $P\notin C$ there is a point $D\in C$ such that $[P,D]$ meets $B$. The convex set $\operatorname{conv}(C\cup\{P\})$ is larger than $C$ and contains $A$. So it meets $B$. By [[geo.between.join]] it is the union of the segments $[P,D]$ with $D\in C$.
 
@@ -20,7 +20,7 @@ body: |-
   $$F=(1-s)P+sD,\qquad G=(1-t)Q+tE,\qquad 0\le s,t\le1.$$
   Here $s\ne1$ and $t\ne1$, because $D$ and $E$ are not in $B$. Put $a=(1-r)(1-t)$ and $b=r(1-s)$. Then $a,b\ge0$, and $N=a+b>0$, since $r$ and $1-r$ are not both $0$. Consider the point $Z=\frac aNF+\frac bNG$. It lies in $B$, because $B$ is convex. On the other hand, $a(1-s)=(1-s)(1-t)(1-r)$ and $b(1-t)=(1-s)(1-t)r$. So
   $$Z=\frac{(1-s)(1-t)}NR+\frac{as}ND+\frac{bt}NE.$$
-  The weights are at least $0$ and have the sum $1$, and $R,D,E\in C$. So $Z\in C$. This contradicts $B\cap C=\emptyset$. $\blacksquare$
+  The weights are at least $0$ and have the sum $1$, and $R,D,E\in C$. So $Z\in C$ by part (a) of [[geo.between.hull]]. This contradicts $B\cap C=\emptyset$. $\blacksquare$
 
   *Remarks*
 
@@ -37,6 +37,9 @@ requires:
 - atom: geo.between.convex
   capability: apply
   reason: Show that a union of a chain of convex sets is convex.
+- atom: geo.between.hull
+  capability: apply
+  reason: A convex set contains the averages of three of its points with weights at least 0.
 parts:
 - id: idea
   title: The idea
@@ -48,7 +51,7 @@ steps:
 - id: s1
   output: Among the convex sets that contain $A$ and do not meet $B$ there is one, $C$, that is not contained in
     a larger one.
-  title: There is a largest set
+  title: There is a set that cannot be enlarged
 - id: s2
   output: Suppose that $C$ is not empty.
   title: Every other point is tied to B
@@ -64,3 +67,12 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Between/Partition.lean
+  declaration: Arche.Lessons.First.G1Between.Partition.certificate
+  scope: 'The whole statement, for an affine space of any dimension over any ordered field; A and B may be empty.
+    Steps 1 to 3 are separate lemmas and follow the prose: Zorn''s lemma for the convex sets that contain A and
+    avoid B, the segment from an outside point to C that meets B, and the point Z with the same weights a and b,
+    which lies in both B and C. The case of geo.between.join that is needed, the hull of a convex set and one more
+    point, is proved in the file directly, not through averages of any number of points; the remark about the picture
+    in a plane is not formalised.'

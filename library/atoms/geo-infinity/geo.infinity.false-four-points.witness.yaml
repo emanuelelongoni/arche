@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  There is exactly one projective map of the completed planes that sends the first four points to the second four, by [[grp.linear.projective-frames]]. In the example it is
+  There is exactly one projective map of the completed planes that sends the first four points to the second four, by [[grp.linear.projective-frames]]. To find it, write the height first. The four points have the vectors $a=(1,0,0)$, $b=(1,1,0)$, $c=(1,0,1)$ and $d=(1,1,1)$, and $d=-a+b+c$. For the goals $d'=(1,2,2)=-3a+2b+2c$. So the linear map with $a\mapsto3a$, $b\mapsto2b$, $c\mapsto2c$ is suitable. It is
   $$(x,y)\mapsto\Bigl(\frac{2x}{3-x-y},\ \frac{2y}{3-x-y}\Bigr).$$
   It sends the line $x+y=3$ to infinity.
 source:
@@ -31,3 +31,11 @@ relations:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/FalseFourPoints.lean
+  declaration: Arche.Lessons.First.G1Infinity.FalseFourPoints.witness
+  scope: 'Both lists are in general position, the fourth corner is the average with the weights 1, 1, -1, every
+    affine map with the first three images sends it to (1,1), and the claim for all real planes is false. The remark
+    is included: the projective map with the given formula sends the first four points to the second four, and exactly
+    the points of the completed line x+y=3 go to infinity. Its uniqueness is proved by a direct computation for
+    these points, not from the general theorem on projective frames that the prose cites.'

@@ -11,6 +11,8 @@ body: |-
 
   *The argument*
 
+  The case of a convex set and a point is contained in this, because a single point is a convex set.
+
   *Step 1.* If $P\in A$ and $Q\in B$, then $[P,Q]\subseteq\operatorname{conv}(A\cup B)$. The hull is convex and contains $P$ and $Q$.
 
   *Step 2.* Every point $R$ of $\operatorname{conv}(A\cup B)$ lies on such a segment. By [[geo.between.hull]] $R$ is an average, with weights at least $0$, of points of $A$ and points of $B$. Let $s$ be the sum of the weights that belong to points of $A$, and $t$ the sum of the others, so that $s+t=1$. If $t=0$, all weights at points of $B$ are $0$, and $R$ is an average of points of $A$. So $R\in A$ by part (a) of [[geo.between.hull]], and $R$ is an end point of $[R,Q]$ for any $Q\in B$. In the same way $R\in B$ if $s=0$. If $s$ and $t$ are positive, let $P$ be the average of the points of $A$, with the weights divided by $s$, and $Q$ the average of the points of $B$, with the weights divided by $t$. Then $P\in A$ and $Q\in B$, and $R=sP+tQ$ by [[geo.affine.grouping]]. So $R\in[P,Q]$. $\blacksquare$
@@ -46,3 +48,10 @@ hypotheses:
   used_in:
   - s2
   note: Otherwise there are no segments between them.
+lean:
+  path: lean/Arche/Lessons/First/G1Between/Join.lean
+  declaration: Arche.Lessons.First.G1Between.Join.certificate
+  scope: The hull of the union of two non-empty convex sets, and the special case of a convex set and a point, over
+    any linearly ordered field. As in the prose, the indices are divided into those of points of A and the others,
+    with the cases t=0, s=0 and both positive, the last by grouping. Points in both sets are counted with A; the
+    special case, which the prose does not argue, uses that a single point is convex.

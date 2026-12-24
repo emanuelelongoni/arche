@@ -23,7 +23,9 @@ body: |-
 
   *Remarks*
 
-  Four points $P,Q,R,S$ of a line with $\operatorname{cr}(P,Q,R,S)=-1$ are called *harmonic*. The point $S$ is determined by the other three. The figure constructs it with a ruler alone.
+  Four points $P,Q,R,S$ of a line with $\operatorname{cr}(P,Q,R,S)=-1$ are called *harmonic*. The point $S$ is determined by the other three, and it can be constructed from them with a ruler alone. Choose a point $A$ outside the line and a point $C$ on the line $RA$, different from $R$ and $A$. Then $B$ is the common point of $PA$ and $QC$, $D$ that of $QA$ and $PC$, and $S$ that of $BD$ and the line $PQ$.
+
+  If $1+1\ne0$, the two pairs can be exchanged: $\operatorname{cr}(R,S,P,Q)=-1$, because $(p-q)+(p+q)=2p$ and $-(p-q)+(p+q)=2q$. So if $R$ and $S$ and a parallel to the line $RS$ are given, that is, if $P$ is at infinity, the same construction gives the midpoint $Q$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -77,3 +79,11 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/Harmonic.lean
+  declaration: Arche.Lessons.First.G1Infinity.Harmonic.harmonic
+  scope: Both parts, with the existence and uniqueness of the points P, Q, R, S and with PQ different from AC and
+    BD. Part (a) holds over any field, and the proof uses four vectors with the sum 0 as the prose does. In (b)
+    the plane is the completion K x V of an affine plane, 2 is invertible, and Q is the midpoint of R and S. That
+    AB and CD are parallel is proved if A, B, C, D are not at infinity, since otherwise AB or CD can be the line
+    at infinity. The remark on harmonic points is not formalised.

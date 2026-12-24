@@ -61,3 +61,14 @@ hypotheses:
 - hypothesis: $C$ is convex.
   used_in:
   - s1
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  note: For $n=0$ there are no half-spaces, and the empty set is not an intersection of them.
+lean:
+  path: lean/Arche/Lessons/First/G1Between/HalfSpaces.lean
+  declaration: Arche.Lessons.First.G1Between.HalfSpaces.half_spaces
+  scope: Part (a) for every dimension at least 1, with the empty set treated separately and the strict separation
+    from a point otherwise. Part (b) finds the strip and the hull, shows that they differ exactly in the points
+    (x,1) with x not 0, and that these are limits of points of the hull. The conditions on a, b and c in Step 2
+    are the separate lemmas contains_axis and contains_S.

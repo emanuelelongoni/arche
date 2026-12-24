@@ -7,7 +7,7 @@ gist: One proof computes with inner products, the other uses only when a detour 
 body: |-
   The proof by inner products [[geo.motions.isometry.proof-by-inner-products]] is short, and its trick can be used again and again: to show that two vectors are equal, compute the length of the difference. It gets the inner products first and the linear map from them.
 
-  The proof by betweenness [[geo.motions.isometry.proof-by-betweenness]] shows what is behind the theorem. Distances determine which points lie between two others, and in what ratio. A map that keeps this is affine, by a theorem that knows nothing of lengths. This proof uses the inner product at one place only: if a way from $P$ to $Q$ through $S$ is no detour, $S$ lies on the segment. So it also works for every way to measure lengths in which this holds. The example [[geo.motions.false-any-length.witness]] shows what happens if it does not hold.
+  The proof by betweenness [[geo.motions.isometry.proof-by-betweenness]] shows what is behind the theorem. Distances determine which points lie between two others, and in what ratio. A map that keeps this is affine, by a theorem that knows nothing of lengths. To show that the map is affine, this proof uses the inner product at one place only: if a way from $P$ to $Q$ through $S$ is no detour, $S$ lies on the segment. So this part also works for every way to measure lengths in which this holds. The example [[geo.motions.false-any-length.witness]] shows what happens if it does not hold.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -19,3 +19,6 @@ requires:
 - atom: geo.motions.isometry
   capability: read
   reason: Both proofs are proofs of this theorem.
+- atom: geo.motions.false-any-length.witness
+  capability: read
+  reason: It shows what happens if a detour need not be longer.

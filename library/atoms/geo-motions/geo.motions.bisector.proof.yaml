@@ -18,7 +18,7 @@ body: |-
   $$|L(v)|^2=|v|^2-4\frac{(n\cdot v)^2}{n\cdot n}+4\frac{(n\cdot v)^2}{(n\cdot n)^2}\,n\cdot n=|v|^2.$$
   So $s$ is an isometry. We have $s(P)=P$ exactly if $n\cdot(P-M)=0$. For $s(P)$ in place of $P$ the number $n\cdot(P-M)$ becomes $n\cdot(P-M)-2n\cdot(P-M)=-n\cdot(P-M)$. So $s(s(P))=s(P)+2\frac{n\cdot(P-M)}{n\cdot n}n=P$. For $P=A$ we have $n\cdot(A-M)=-\frac12n\cdot n$, so $s(A)=A+n=B$.
 
-  *Step 3.* The midpoint of $M-\frac12n$ and $M+\frac12n$ is $M$, and their difference is $n$. So the hyperplane $\{P:n\cdot(P-M)=0\}$ is their perpendicular bisector. Let $X$ have finite dimension and let $H$ be a hyperplane with the direction $U$. As $\dim U<\dim V$, there is a vector $n\ne0$ that is perpendicular to all vectors of $U$: subtract from a vector outside $U$ its perpendicular projection to $U$. The vectors that are perpendicular to $n$ form a subspace of dimension $\dim V-1$ that contains $U$, so it is $U$. With $M\in H$ we get $H=\{P:n\cdot(P-M)=0\}$. $\blacksquare$
+  *Step 3.* The midpoint of $M-\frac12n$ and $M+\frac12n$ is $M$, and their difference is $n$. So the hyperplane $\{P:n\cdot(P-M)=0\}$ is their perpendicular bisector. Let $X$ have finite dimension and let $H$ be a hyperplane with the direction $U$. As $\dim U<\dim V$, there is a vector $n\ne0$ that is perpendicular to all vectors of $U$: for a basis $u_1,\ldots,u_k$ of $U$ the linear map $V\to\mathbb R^k$, $v\mapsto(u_1\cdot v,\ldots,u_k\cdot v)$ has a kernel different from $\{0\}$, because $k<\dim V$ [[grp.linear.rank-nullity]]. The vectors that are perpendicular to $n$ form a subspace of dimension $\dim V-1$ that contains $U$, so it is $U$. With $M\in H$ we get $H=\{P:n\cdot(P-M)=0\}$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -31,6 +31,9 @@ requires:
 - atom: geo.between.sides
   capability: apply
   reason: Recognise a hyperplane and its sides from an affine function.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: A linear map to a space of smaller dimension has a kernel.
 parts:
 - id: idea
   title: The idea
@@ -55,3 +58,11 @@ hypotheses:
 - hypothesis: The dimension is finite, in the last sentence.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/Bisector.lean
+  declaration: Arche.Lessons.First.G1Motions.Bisector.bisector
+  scope: 'Parts (a) and (b) in any dimension, and the closing paragraph of the statement, by the three steps of
+    the prose: the two distances computed from the midpoint, the linear part that keeps lengths, and a normal vector
+    found by subtracting the perpendicular projection. That H is a hyperplane is stated with an affine function
+    that is not constant. In finite dimension both kinds of hyperplanes are treated, flats of dimension dim V -
+    1 and sets of zeros of affine functions.'

@@ -1,8 +1,8 @@
 title: Distances
 question: What can be done to the plane without changing any distance?
 answer: >-
-  Only shifts, turns, reflections and glides. A map that keeps distances is affine, although nothing was asked about lines, and three mirrors are enough for each of them. The
-  finite groups of such maps are the symmetry groups of the regular polygons and their rotations. In space there are five more figures, and no others.
+  Only shifts, turns, reflections and glides. A map that keeps distances is affine, although nothing was asked about lines, and three mirrors are enough for each of them. Each
+  finite group of such maps consists of the turns by the parts of a full turn around one point, alone or together with mirrors through this point. In space there are five regular solids, and they add only three groups of rotations.
 belongs: >-
   A reading belongs if its statements use lengths and right angles, and follow from the inner product.
 readings:
@@ -10,10 +10,10 @@ readings:
     question: Which maps keep distances?
     role: spine
     answer: >-
-      Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two figures with the same distances can be laid on each other, by
-      a mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
+      Affine maps whose linear part keeps the inner product, and no others. For distances show which points lie between two others. Two lists of finitely many points with the same distances can be laid on each other, with
+      at most one mirror for each point: the mirror between a point and its goal leaves alone everything that is already in place. So in the plane three mirrors are enough.
     opening: >-
-      Two people have each marked the same seven trees on a map, and they have measured all distances between them. The lists agree. Must the maps agree, too?
+      Two friends have the same list of all distances between seven trees, and each of them draws a plan from it. Can one plan always be laid on the other? And may one have to turn the paper over?
     able:
       - prove that a map that keeps distances is affine, in two ways
       - find the reflection that exchanges two points
@@ -37,7 +37,8 @@ readings:
     note: >-
       Picture: a triangle laid on a congruent one with three mirrors, one after the other. The two proofs differ in what they see: one computes the length of an error, the other
       asks when a detour is longer. Put the example with the corner beside the second. Tools from elsewhere: the inner product; do not assume more than its three laws. Say once what it
-      adds to an affine space: lengths in different directions can be compared. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
+      adds to an affine space: lengths in different directions can be compared. The older atoms geo.plane.isometry and
+      grp.linear.isometry-determined-by-three-points are the cases of coordinates and of the plane; say so. Problems: x.geo.motions.two-mirrors, x.geo.motions.mirror-path.
 
   - id: which-figures-have-which-groups
     question: Which groups can a figure in the plane have?
@@ -51,29 +52,28 @@ readings:
       - find the kind of a map from its fixed points and from whether it turns the plane over
       - find the common fixed point of a finite group as a centre
       - list the possible groups of a bounded figure with finitely many symmetries
-      - compose two turns around different points
     needs:
       plane-motions/which-maps-keep-distances: Isometries are affine, and three mirrors are enough.
-    helps:
-      complements/twist: How the shifts and the maps with a fixed point make up the group.
-    atoms: [grp.zoo.euclidean-plane-classification, geo.plane.finite-group, grp.linear.euclidean-group-decomposition, grp.linear.translations-normal-in-euclidean-group]
+      complements/twist: Normal subgroups, and a group that is put together from two others with a twist.
+    atoms: [grp.zoo.euclidean-plane-classification, geo.plane.finite-group, grp.linear.finite-subgroups-of-o2, grp.linear.euclidean-group-decomposition, grp.linear.translations-normal-in-euclidean-group]
     shows:
       terms: [grp.linear.plane-isometry]
-      proofs: [geo.plane.finite-group.proof]
-      examples: [grp.linear.eg-glide-reflection]
+      proofs: [grp.zoo.euclidean-plane-classification.proof-split-by-orientation-and-fixed-points, geo.plane.finite-group.proof]
+      examples: [grp.linear.eg-glide-reflection, grp.linear.false-euclidean-group-is-a-direct-product.witness]
       refutes: [grp.linear.false-euclidean-group-is-a-direct-product]
     leads:
       plane-motions/which-regular-solids-there-why: The same question in space.
       rotations/how-many-patterns-fill-plane: Groups with shifts in two directions, as on a wallpaper.
     note: >-
       Picture: the pinwheel and the regular pentagon, a group without and one with mirrors; and a row of footprints for the glide. The common fixed point is an average, the centre of one orbit, and an
-      affine map keeps averages. The opening is answered by this: the group cannot be finite, and the commutator of the two turns is a shift.
+      affine map keeps averages. The opening is answered by the commutator of the two turns: it is a shift, and it is not trivial because the centres are different. Repeated, it carries a
+      point of the figure as far as one likes. Do this computation in the text. That a finite group has a common fixed point shows only that this group is infinite. The words cyclic, dihedral and orbit come from the first readings on groups; recall them.
 
   - id: what-right-angle-prove
     question: What does the right angle prove?
     role: spine
     answer: >-
-      That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, an inequality for four points, and the fact that no triangle with three equal sides has its corners
+      That squares of lengths add up. From this follow the circle over a segment, the construction of square roots, and the fact that no triangle with three equal sides has its corners
       on squared paper.
     opening: >-
       Try to draw a triangle with three equal sides on squared paper with all corners at crossings of the lines. With larger and larger triangles one comes as close as one
@@ -92,7 +92,9 @@ readings:
       nearest/how-shadow-vector-computed: The foot of a perpendicular in any space with an inner product.
       sums-squares/when-prime-sum-two-squares: Which lengths occur on squared paper.
     note: >-
-      Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
+      With an inner product the theorem of Pythagoras is one line. The proofs by triangles start from areas, congruence and similarity instead; say
+      what each of them takes for granted. The area of a triangle with corners on squared paper needs a line of its own. The inequality of Ptolemy and the theorem of Varignon stand beside this as facts on four points; the second uses
+      no length at all. Picture: the circle over a segment with one right angle in it, and its foot. Problem: x.geo.motions.right-angle.
 
   - id: which-regular-solids-there-why
     question: Which regular solids are there, and why no others?
@@ -100,13 +102,12 @@ readings:
     joins: [rotations, inside-surface, euler]
     atoms: [grp.reflections.platonic, grp.reflections.rotations, geo.surfaces.polyhedra, comb.graphs.genus]
     answer: >-
-      Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces shows the same without angles, and so does the count of the
-      poles of a finite group of rotations.
+      Five. Around each corner there must be room for at least three equal regular polygons, which leaves five cases. A count of corners, edges and faces leaves the same five without angles. The five solids exist, and their rotations form only three groups, which appear again in the list of all finite groups of rotations.
     opening: >-
-      Six equal triangles around a point lie flat, and so do four squares and three hexagons. What remains if one takes fewer?
+      Six equal triangles around a point lie flat, and so do four squares and three hexagons. Three regular pentagons leave a gap. What can be folded up from such corners?
     able:
-      - find the five cases in two ways
-      - say what the count by groups shows in addition
+      - find the five cases by a count of corners, edges and faces
+      - match the solids with the groups of rotations
     needs:
       plane-motions/which-figures-have-which-groups: Finite groups of isometries.
     shows:

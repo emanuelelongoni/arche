@@ -53,10 +53,14 @@ hypotheses:
 - hypothesis: $f$ is bijective.
   used_in:
   - s1
-- hypothesis: The dimension is at least $1$.
-  used_in:
-  - s2
-  note: Otherwise there are no points at infinity, and the statement is trivial.
 - hypothesis: $g$ keeps the points at infinity.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/AffineMaps.lean
+  declaration: Arche.Lessons.First.G1Infinity.AffineMaps.affine_maps
+  scope: 'Parts (a) and (b), for affine spaces of any dimension over any field: existence and uniqueness of the
+    projective extension, its effect K(0,v) to K(0,L(v)) on the points at infinity, and the converse for a projective
+    map that sends the hyperplane at infinity onto the other one. The three steps are separate lemmas with the matrices,
+    the case of two elements and the division by s of the prose. The hypothesis that the dimension is at least 1
+    is not needed and is left out.'

@@ -18,6 +18,8 @@ body: |-
 
   *Step 2.* Part (b) holds. Points of $G\cap H$ are fixed by both reflections. Suppose $t(s(R))=R$. Then $s(R)=t(R)$, since $t\circ t=\mathrm{id}$. So $\bigl(m\cdot(R-P)\bigr)m=\bigl(n\cdot(R-Q)\bigr)n$. The vectors $m$ and $n$ are linearly independent, because $G$ and $H$ are not parallel. So both coefficients are $0$, and $R$ lies in $G$ and in $H$.
 
+  In case (a) no point is fixed, since $Q-P\ne0$. So $t\circ s$ is never a reflection: its fixed points do not form a hyperplane.
+
   *Step 3.* Part (c) holds. If $G$ and $H$ are parallel and different, then $t\circ s$ is the translation by a vector $2cn\ne0$ and $s\circ t$ is the translation by $-2cn$. So they do not commute, and $m\cdot n=\pm1$. Let $G$ and $H$ be not parallel. Then they have a common point $O$, by [[geo.affine.meet]]. Computed from $O$,
   $$t(s(O+v))=O+v-2(m\cdot v)m-2(n\cdot v)n+4(m\cdot v)(n\cdot m)n,$$
   and $s(t(O+v))$ is the same with $m$ and $n$ exchanged. The two are equal for all $v$ exactly if $(m\cdot n)\bigl((m\cdot v)n-(n\cdot v)m\bigr)=0$ for all $v$. For $v=m$ the vector in the bracket is $n-(n\cdot m)m\ne0$. So this holds exactly if $m\cdot n=0$. $\blacksquare$
@@ -54,5 +56,11 @@ steps:
 hypotheses:
 - hypothesis: The hyperplanes are different.
   used_in:
-  - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/TwoMirrors.lean
+  declaration: Arche.Lessons.First.G1Motions.TwoMirrors.two_mirrors
+  scope: All three parts for two different hyperplanes of a Euclidean space of finite dimension, by the three steps
+    of the prose with normal vectors of length 1; the common point comes from the certificate of geo.affine.meet.proof.
+    In (a) it is also proved that there is exactly one point Q. In (c) the condition is proved for all normal vectors
+    that are not 0, of any length.

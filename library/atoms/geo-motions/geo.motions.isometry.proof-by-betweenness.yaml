@@ -11,15 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $P\ne Q$, $0\le t\le1$ and $R=(1-t)P+tQ$. Then $R$ is the only point with $|PR|=t|PQ|$ and $|RQ|=(1-t)|PQ|$. It has these distances. Let $S$ be a point with these distances, and put $v=S-P$, $w=Q-S$ and $d=|PQ|=|v+w|$, so that $|v|=td$ and $|w|=(1-t)d$. From $|v+w|^2=|v|^2+2\,v\cdot w+|w|^2$ we get $v\cdot w=t(1-t)d^2$. Hence
+  *Step 1.* For $0\le t\le1$ the average $R=(1-t)P+tQ$ is the only point with $|PR|=t|PQ|$ and $|RQ|=(1-t)|PQ|$. It has these distances. Let $S$ be a point with these distances, and put $v=S-P$, $w=Q-S$ and $d=|PQ|=|v+w|$, so that $|v|=td$ and $|w|=(1-t)d$. From $|v+w|^2=|v|^2+2\,v\cdot w+|w|^2$ we get $v\cdot w=t(1-t)d^2$. Hence
   $$|(1-t)v-tw|^2=(1-t)^2t^2d^2-2t(1-t)\,t(1-t)d^2+t^2(1-t)^2d^2=0.$$
   So $(1-t)v=tw$, that is, $v=t(v+w)=t(Q-P)$, and $S=R$.
 
-  *Step 2.* We have $f\bigl((1-t)P+tQ\bigr)=(1-t)f(P)+tf(Q)$ for $0\le t\le1$. For $P=Q$ this is clear. Otherwise the image of $R$ has the distances $t|f(P)f(Q)|$ from $f(P)$ and $(1-t)|f(P)f(Q)|$ from $f(Q)$. By Step 1, used in $Y$, it is the point on the right.
+  *Step 2.* We have $f\bigl((1-t)P+tQ\bigr)=(1-t)f(P)+tf(Q)$ for $0\le t\le1$. The image of $R$ has the distances $t|f(P)f(Q)|$ from $f(P)$ and $(1-t)|f(P)f(Q)|$ from $f(Q)$. By Step 1, used in $Y$, it is the point on the right.
 
   *Step 3.* The same equation holds for all $t\in\mathbb R$. Let $t>1$ and $R=(1-t)P+tQ$. Then $Q=\frac{t-1}tP+\frac1tR$ is an average with weights between $0$ and $1$. By Step 2 $f(Q)=\frac{t-1}tf(P)+\frac1tf(R)$. Solve this for $f(R)$. For $t<0$ exchange $P$ and $Q$. So $f$ respects all averages of two points, and by part (b) of [[geo.affine.map-averages]] it is affine.
 
-  *Step 4.* Let $L$ be the linear part of $f$. Then $|L(v)|=|f(P+v)-f(P)|=|v|$ for all $v$. Since $2\,v\cdot w=|v|^2+|w|^2-|v-w|^2$, the map $L$ keeps inner products. If $f(P)=f(Q)$, then $|PQ|=0$. So $f$ and $L$ are injective, and if $X=Y$ has finite dimension, $L$ and $f$ are bijective. $\blacksquare$
+  *Step 4.* The linear part $L$ of $f$ keeps inner products, and $f$ is injective, and bijective if $X=Y$ has finite dimension. We have $|L(v)|=|f(P+v)-f(P)|=|v|$ for all $v$. Since $2\,v\cdot w=|v|^2+|w|^2-|v-w|^2$, the map $L$ keeps inner products. If $f(P)=f(Q)$, then $|PQ|=0$. So $f$ and $L$ are injective. If $X=Y$ has finite dimension, the injective linear map $L$ is bijective, and so is $f$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,7 +28,7 @@ proves: geo.motions.isometry
 requires:
 - atom: geo.motions.space
   capability: apply
-  reason: Decide when the triangle inequality is an equality.
+  reason: Compute the length of a sum from inner products.
 - atom: geo.affine.map-averages
   capability: apply
   reason: A map that respects averages of two points is affine.
@@ -42,7 +42,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $P\ne Q$, $0\le t\le1$ and $R=(1-t)P+tQ$.
+  output: For $0\le t\le1$ the average $R=(1-t)P+tQ$ is the only point with $|PR|=t|PQ|$ and $|RQ|=(1-t)|PQ|$.
   title: The point with given distances
 - id: s2
   output: We have $f\bigl((1-t)P+tQ\bigr)=(1-t)f(P)+tf(Q)$ for $0\le t\le1$.
@@ -55,7 +55,8 @@ steps:
   after:
   - s2
 - id: s4
-  output: Let $L$ be the linear part of $f$.
+  output: The linear part $L$ of $f$ keeps inner products, and $f$ is injective, and bijective if $X=Y$ has finite
+    dimension.
   title: Inner products, injectivity, bijectivity
   after:
   - s3
@@ -67,4 +68,13 @@ hypotheses:
 - hypothesis: Lengths come from an inner product.
   used_in:
   - s1
+  - s4
   note: For other ways to measure lengths there may be several points with the same distances.
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/IsometryBetween.lean
+  declaration: Arche.Lessons.First.G1Motions.IsometryBetween.isometry_by_betweenness
+  scope: 'The same statement by the second route: the point (1-t)P+tQ is the only one with its two distances, so
+    f respects averages with weights from 0 to 1, then all averages of two points by solving for R, and part (b)
+    of geo.affine.map-averages gives an affine map. Step 1 is proved without the assumption that P and Q differ,
+    so the case P = Q needs no separate argument in Step 2. The formula for 2 v·w, injectivity and the last step
+    on bijectivity are lemmas shared with the first proof.'

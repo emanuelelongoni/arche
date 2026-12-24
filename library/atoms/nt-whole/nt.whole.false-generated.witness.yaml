@@ -1,0 +1,48 @@
+id: nt.whole.false-generated.witness
+kind: witness
+cluster: nt-whole
+status: draft
+title: Half of a sum and a third of a sum
+gist: The golden number is whole and is missed by the square root of five, and a third of a sum of powers of the
+  cube root of ten is whole as well.
+body: |-
+  *A square root*
+
+  Take $\theta=\sqrt5$. It is a root of $X^2-5$. Since $\theta^2=5$, every polynomial in $\theta$ with integer coefficients is $a+b\sqrt5$ with integers $a,b$. The number $\frac{1+\sqrt5}2$ lies in $\mathbb Q(\sqrt5)$ and is a root of $X^2-X-1$, so it is an algebraic integer. Its coordinates $\frac12,\frac12$ are not integers.
+
+  *A cube root*
+
+  This is not a peculiarity of square roots or of the number $2$. Take $\theta=\sqrt[3]{10}$ and
+  $$\alpha=\frac{1+\theta+\theta^2}3.$$
+  From $(\theta-1)(1+\theta+\theta^2)=\theta^3-1=9$ we get $\alpha=\frac3{\theta-1}$, so $\theta=1+\frac3\alpha$. Put this into $\theta^3=10$ and multiply by $\frac{\alpha^3}9$:
+  $$\alpha^3-\alpha^2-3\alpha-3=0.$$
+  So $\alpha$ is an algebraic integer. The polynomial $X^3-10$ has no rational root, so it is irreducible and $1,\theta,\theta^2$ is a basis. The coordinates $\frac13,\frac13,\frac13$ of $\alpha$ are not integers, while every integer polynomial in $\theta$ has integer coordinates.
+
+  *Where the claim breaks*
+
+  The numbers one can see are whole, because sums and products of whole numbers are whole. But a fraction of such a number can be whole too, and the way it is written does not show it.
+
+  *What is true*
+
+  The integer polynomials in $\theta$ have finite index in the ring of all whole numbers of $\mathbb Q(\theta)$, and the discriminant tells which primes can divide this index [[nt.whole.index]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: nt.whole.false-generated
+requires:
+- atom: nt.whole.number-field
+  capability: apply
+  reason: Show that a number is whole by writing down its equation.
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: Coordinates with respect to the powers of a generator are unique.
+parts:
+- id: a-square-root
+  title: A square root
+- id: a-cube-root
+  title: A cube root
+- id: where-the-claim-breaks
+  title: Where the claim breaks
+- id: what-is-true
+  title: What is true

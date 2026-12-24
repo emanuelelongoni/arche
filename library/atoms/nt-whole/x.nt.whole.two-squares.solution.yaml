@@ -1,0 +1,51 @@
+id: x.nt.whole.two-squares.solution
+kind: solution
+cluster: nt-whole
+status: draft
+title: Choose one factor from each pair
+gist: A Gaussian integer of this norm takes one of two conjugate primes over each of three prime numbers, and a
+  unit.
+body: |-
+  *The answer*
+
+  There are four pairs: $1105=4^2+33^2=9^2+32^2=12^2+31^2=23^2+24^2$.
+
+  *The argument*
+
+  *Step 1.* Up to units there are exactly $8$ Gaussian integers of norm $1105$, the products of one member of each of the pairs $2\pm i$, $3\pm2i$, $4\pm i$. Let $N(z)=1105$. The Gaussian prime factors of $z$ divide $z\bar z=1105$, so by [[nt.whole.gaussian-table]] they are associated to these six numbers, whose norms are $5,5,13,13,17,17$. The norms of the factors have the product $5\cdot13\cdot17$. So there is one factor over each of the three prime numbers. By unique factorisation different choices give numbers that are not associated.
+
+  *Step 2.* There are exactly $32$ pairs of integers $(x,y)$, with any signs and in any order, such that $x^2+y^2=1105$. Each of the $8$ products can be multiplied by $4$ units, and $x+yi$ determines the pair.
+
+  *Step 3.* There are exactly $4$ pairs with $0\le x\le y$. The number $1105$ is not a square and not twice a square, so $x\ne0$, $y\ne0$ and $|x|\ne|y|$. So by changing signs and the order each pair gives $8$ different ones, and exactly one of these has $0<x<y$. This gives $\frac{32}8=4$ pairs. The four pairs in the answer are different, and $16+1089$, $81+1024$, $144+961$ and $529+576$ are all $1105$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.whole.two-squares
+requires:
+- atom: nt.whole.gaussian-table
+  capability: apply
+  reason: The Gaussian primes over 5, 13 and 17 are three pairs of conjugates.
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Gaussian integers factor in one way up to units and order.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Up to units there are exactly $8$ Gaussian integers of norm $1105$, the products of one member of each
+    of the pairs $2\pm i$, $3\pm2i$, $4\pm i$.
+  title: Eight products up to a unit
+- id: s2
+  output: There are exactly $32$ pairs of integers $(x,y)$, with any signs and in any order, such that $x^2+y^2=1105$.
+  title: Thirty-two pairs with signs
+  after:
+  - s1
+- id: s3
+  output: There are exactly $4$ pairs with $0\le x\le y$.
+  title: Four pairs in order
+  after:
+  - s2

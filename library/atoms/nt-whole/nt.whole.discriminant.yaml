@@ -1,0 +1,41 @@
+id: nt.whole.discriminant
+kind: definition
+cluster: nt-whole
+status: draft
+title: The discriminant of a list of numbers
+gist: The traces of all products of two members of a list form a matrix, and its determinant is the discriminant
+  of the list.
+body: |-
+  Let $K$ be a number field of degree $n$, and let $b_1,\ldots,b_n\in K$. The *discriminant* of the list is the rational number
+  $$\operatorname{disc}(b_1,\ldots,b_n)=\det\big(\operatorname{Tr}(b_ib_j)\big)_{1\le i,j\le n}.$$
+  The order of the list does not matter: exchanging two members exchanges two rows and two columns.
+
+  *Two bases of one field*
+
+  Let $K=\mathbb Q(\sqrt5)$. Here $\operatorname{Tr}(x+y\sqrt5)=2x$. So
+  $$\operatorname{disc}(1,\sqrt5)=\det\begin{pmatrix}2&0\\0&10\end{pmatrix}=20,\qquad\operatorname{disc}\Big(1,\tfrac{1+\sqrt5}2\Big)=\det\begin{pmatrix}2&1\\1&3\end{pmatrix}=5.$$
+  The second list generates more numbers by integer combinations, and its discriminant is smaller, by the factor $4$.
+
+  *A picture*
+
+  If all homomorphisms $K\to\mathbb C$ have real values, they send $b_1,\ldots,b_n$ to $n$ vectors in $\mathbb R^n$, and the discriminant is the square of the volume of the box that they span. This follows from [[nt.whole.trace-form]] (c). If other values occur, the discriminant can be negative.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.norm
+  capability: read
+  reason: Know the trace of an element.
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant of a square matrix.
+relations:
+- relation: illuminates
+  target: ring.roots.discriminant
+  reason: For the powers of one number the two discriminants are the same number, by a theorem.
+parts:
+- id: two-bases-of-one-field
+  title: Two bases of one field
+- id: a-picture
+  title: A picture

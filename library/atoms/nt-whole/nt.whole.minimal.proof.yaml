@@ -1,0 +1,57 @@
+id: nt.whole.minimal.proof
+kind: proof
+cluster: nt-whole
+status: draft
+title: The other roots are whole as well
+gist: All roots of the minimal polynomial satisfy the same integer equation, so its coefficients are both whole
+  and rational.
+body: |-
+  *The idea*
+
+  A polynomial is known if its roots are known. The coefficients of $m$ are built from its roots by adding and multiplying. So it is enough to know that all roots are algebraic integers, not only $\alpha$.
+
+  *The argument*
+
+  *Step 1.* If all coefficients of $m$ are integers, then $\alpha$ and all other complex roots of $m$ are algebraic integers. For $m$ has leading coefficient $1$, so it is a polynomial of the kind that the definition asks for.
+
+  *Step 2.* If $\alpha$ is an algebraic integer, then all complex roots of $m$ are algebraic integers. Let $f$ be a polynomial with integer coefficients and leading coefficient $1$ such that $f(\alpha)=0$. By [[fld.extensions.one-element]] $m$ divides $f$ in $\mathbb Q[X]$. So every root of $m$ is a root of $f$.
+
+  *Step 3.* If $\alpha$ is an algebraic integer, then all coefficients of $m$ are integers. Over $\mathbb C$ we have $m=(X-\alpha_1)\cdots(X-\alpha_d)$. If one multiplies this out, each coefficient is a sum of products of the numbers $-\alpha_i$. By the second step and [[grp.chars.integers]] (b) the coefficients are algebraic integers. They are also rational numbers. So they are integers by [[grp.chars.integers]] (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.whole.minimal
+requires:
+- atom: grp.chars.integers
+  capability: apply
+  reason: Sums and products of algebraic integers are algebraic integers, and the rational ones among them are integers.
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: The minimal polynomial divides every rational polynomial that vanishes at the number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all coefficients of $m$ are integers, then $\alpha$ and all other complex roots of $m$ are algebraic
+    integers.
+  title: Integer coefficients suffice
+- id: s2
+  output: If $\alpha$ is an algebraic integer, then all complex roots of $m$ are algebraic integers.
+  title: The other roots
+  after:
+  - s1
+- id: s3
+  output: If $\alpha$ is an algebraic integer, then all coefficients of $m$ are integers.
+  title: The coefficients
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ is algebraic and $m$ is its minimal polynomial
+  used_in:
+  - s1
+  - s2
+  - s3

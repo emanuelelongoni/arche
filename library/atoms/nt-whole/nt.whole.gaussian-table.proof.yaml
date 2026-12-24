@@ -1,0 +1,66 @@
+id: nt.whole.gaussian-table.proof
+kind: proof
+cluster: nt-whole
+status: draft
+title: Each Gaussian prime lies over one prime number
+gist: Known tests decide the three cases, and every Gaussian prime divides exactly one prime number, so it occurs
+  in the list.
+body: |-
+  *The argument*
+
+  *Step 1.* If $p\equiv3\pmod4$, then $p$ is a Gaussian prime. This is one half of [[ring.gauss.integer]].
+
+  *Step 2.* If $p\equiv1\pmod4$, then $p=\pi\bar\pi$ with a Gaussian prime $\pi$ that is not associated to $\bar\pi$. By [[ring.gauss.integer]] $p$ is not a Gaussian prime. So by [[ring.gauss.alternative]] $p=\pi\bar\pi=N(\pi)$ for a Gaussian prime $\pi$. Suppose that $\pi$ and $\bar\pi$ were associated. By [[ring.gauss.conjugate]] $\pi$ would be associated to a prime number $q$, or be one of $\pm1\pm i$. Its norm would be $q^2$ or $2$, and not $p$.
+
+  *Step 3.* We have $2=-i(1+i)^2$, and $1+i$ is a Gaussian prime. For $(1+i)^2=2i$, and $N(1+i)=2$ is a prime number, so [[ring.gauss.prime-norm]] applies.
+
+  *Step 4.* Every Gaussian prime $\rho$ is associated to exactly one member of the list. By [[ring.gauss.one-prime]] $\rho$ divides exactly one prime number $p$. In all three cases $p$ is a unit times a product of members of the list. Since $\rho$ is prime, it divides one of these members, $\pi'$. As $\pi'$ is a Gaussian prime, $\pi'=\rho\varepsilon$ implies that $\varepsilon$ is a unit. So $\rho$ is associated to $\pi'$. Two different members of the list are not associated: if they divide different prime numbers, a common associate would divide both, against [[ring.gauss.one-prime]]. If they divide the same one, they are $\pi$ and $\bar\pi$ of the second step.
+
+  *Step 5.* If $p\equiv1\pmod4$ and $p=x^2+y^2=u^2+v^2$ with positive integers, then $\{x,y\}=\{u,v\}$. The numbers $x+yi$ and $u+vi$ have the norm $p$, so they are Gaussian primes that divide $p$. By the fourth step $u+vi$ is associated to $x+yi$ or to $x-yi$. Multiplication by a unit changes the signs of the two coordinates or exchanges them. As all four integers are positive, the claim follows. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.whole.gaussian-table
+requires:
+- atom: ring.gauss.integer
+  capability: apply
+  reason: A prime number is a Gaussian prime exactly if it leaves the remainder 3 modulo 4.
+- atom: ring.gauss.alternative
+  capability: apply
+  reason: A prime number that does not stay prime is the norm of a Gaussian prime.
+- atom: ring.gauss.conjugate
+  capability: apply
+  reason: Decide when a Gaussian prime is associated to its conjugate.
+- atom: ring.gauss.one-prime
+  capability: apply
+  reason: Each Gaussian prime divides exactly one prime number.
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: A Gaussian integer whose norm is a prime number is a Gaussian prime.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p\equiv3\pmod4$, then $p$ is a Gaussian prime.
+  title: Three modulo four
+- id: s2
+  output: If $p\equiv1\pmod4$, then $p=\pi\bar\pi$ with a Gaussian prime $\pi$ that is not associated to $\bar\pi$.
+  title: One modulo four
+- id: s3
+  output: We have $2=-i(1+i)^2$, and $1+i$ is a Gaussian prime.
+  title: The prime two
+- id: s4
+  output: Every Gaussian prime $\rho$ is associated to exactly one member of the list.
+  title: The list is complete
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: If $p\equiv1\pmod4$ and $p=x^2+y^2=u^2+v^2$ with positive integers, then $\{x,y\}=\{u,v\}$.
+  title: The two squares
+  after:
+  - s2
+  - s4

@@ -1,0 +1,26 @@
+id: nt.whole.embeddings
+kind: statement
+cluster: nt-whole
+status: draft
+title: A number field of degree n has n images in the complex numbers
+gist: A homomorphism from a smaller number field to the complex numbers can be continued to a larger one in as many
+  ways as the degree says.
+body: |-
+  Let $F\subseteq K$ be number fields, and let $\tau:F\to\mathbb C$ be a homomorphism of rings that sends $1$ to $1$. Then there are exactly $[K:F]$ homomorphisms $\sigma:K\to\mathbb C$ with $\sigma(x)=\tau(x)$ for all $x\in F$.
+
+  In particular a number field of degree $n$ has exactly $n$ homomorphisms to $\mathbb C$, because $\mathbb Q$ has only one. They are injective, as all homomorphisms from a field to a field are. For $\mathbb Q(\sqrt[3]2)$ they send $\sqrt[3]2$ to the three complex numbers with the cube $2$. Only one of the three images lies in $\mathbb R$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.number-field
+  capability: read
+  reason: Know what a number field is.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Know what the degree of an extension is.
+relations:
+- relation: illuminates
+  target: nt.units.integers
+  reason: The theorem about the lattice of integers uses that there are exactly n homomorphisms.

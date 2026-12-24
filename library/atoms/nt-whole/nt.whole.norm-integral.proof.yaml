@@ -1,0 +1,65 @@
+id: nt.whole.norm-integral.proof
+kind: proof
+cluster: nt-whole
+status: draft
+title: The constant term is a multiple of the root
+gist: The equation of a number writes its norm as the number times an integer polynomial in it.
+body: |-
+  *The idea*
+
+  In the equation $\chi_\alpha(\alpha)=0$ every term except the last has a factor $\alpha$. So the last one, which is the norm up to a sign, is a multiple of $\alpha$.
+
+  *The argument*
+
+  *Step 1.* We have $\alpha\in\mathcal O_K$ if and only if all coefficients of $\chi_\alpha$ are integers. Let $m$ be the minimal polynomial of $\alpha$. By [[fld.extensions.multiplication]] (c) $\chi_\alpha$ is a power of $m$ with a positive exponent. If $\alpha\in\mathcal O_K$, then $m$ has integer coefficients by [[nt.whole.minimal]], and so has $\chi_\alpha$. Conversely $\alpha$ is a root of $\chi_\alpha$, which has leading coefficient $1$. For $n=2$ the coefficients other than the first are $-\operatorname{Tr}(\alpha)$ and $N(\alpha)$. This proves (a).
+
+  *Step 2.* For $\alpha\in\mathcal O_K$ there is $\beta\in\mathcal O_K$ with $N(\alpha)=\alpha\beta$. Write $\chi_\alpha=X^n+c_{n-1}X^{n-1}+\cdots+c_1X+c_0$. The $c_i$ are integers by the first step, and $c_0=(-1)^nN(\alpha)$. From $\chi_\alpha(\alpha)=0$ we get
+  $$c_0=-\alpha\,(\alpha^{n-1}+c_{n-1}\alpha^{n-2}+\cdots+c_1).$$
+  The bracket is a sum of products of elements of $\mathcal O_K$, so it lies in $\mathcal O_K$. This is (b), with $\beta$ equal to the bracket or to its negative.
+
+  *Step 3.* An element $\alpha\in\mathcal O_K$ has an inverse in $\mathcal O_K$ if and only if $N(\alpha)=\pm1$. If $\alpha\beta=1$ with $\beta\in\mathcal O_K$, then $N(\alpha)N(\beta)=N(1)=1$ with integers $N(\alpha)$ and $N(\beta)$, so both are $1$ or both are $-1$. If $N(\alpha)=\pm1$, the second step gives $\alpha\beta=\pm1$ with $\beta\in\mathcal O_K$, and $\beta$ or $-\beta$ is the inverse. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.whole.norm-integral
+requires:
+- atom: fld.extensions.multiplication
+  capability: apply
+  reason: The characteristic polynomial is a power of the minimal polynomial, and the element is a root of it.
+- atom: nt.whole.minimal
+  capability: apply
+  reason: The minimal polynomial of an algebraic integer has integer coefficients.
+- atom: nt.whole.norm
+  capability: apply
+  reason: The norm is multiplicative and is the last coefficient up to a sign.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\alpha\in\mathcal O_K$ if and only if all coefficients of $\chi_\alpha$ are integers.
+  title: Integer coefficients
+- id: s2
+  output: For $\alpha\in\mathcal O_K$ there is $\beta\in\mathcal O_K$ with $N(\alpha)=\alpha\beta$.
+  title: The number divides its norm
+  after:
+  - s1
+- id: s3
+  output: An element $\alpha\in\mathcal O_K$ has an inverse in $\mathcal O_K$ if and only if $N(\alpha)=\pm1$.
+  title: Units
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is a number field of degree $n$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\alpha\in\mathcal O_K$, in (b) and (c)
+  used_in:
+  - s2
+  - s3

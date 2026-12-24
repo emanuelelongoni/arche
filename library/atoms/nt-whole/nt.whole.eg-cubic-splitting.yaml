@@ -1,0 +1,54 @@
+id: nt.whole.eg-cubic-splitting
+kind: example
+cluster: nt-whole
+status: draft
+title: Four prime numbers in one cubic field
+gist: Modulo each prime the same cubic polynomial falls apart in another way, and the ideals over the prime do the
+  same.
+body: |-
+  Let $f=X^3-X-1$, $f(\theta)=0$ and $K=\mathbb Q(\theta)$. The powers $1,\theta,\theta^2$ are an integral basis [[nt.whole.eg-cubic-fields]]. So [[nt.frobenius.factorisation]] applies to every prime number $p$: factor $f$ modulo $p$.
+
+  *The prime 2 is inert*
+
+  We have $f(0)=-1$ and $f(1)=-1$, so $f$ has no root modulo $2$. A polynomial of degree $3$ without a root is irreducible. So $2\mathcal O_K$ is a prime ideal, and $\mathcal O_K/2\mathcal O_K$ is a field with $8$ elements.
+
+  *The prime 5 splits, but not completely*
+
+  Modulo $5$ we have $f\equiv(X-2)(X^2+2X+3)$. The second factor has no root, because its discriminant $4-12\equiv2$ is not a square modulo $5$. So $5\mathcal O_K=Q_1Q_2$ with the residue degrees $1$ and $2$.
+
+  *The prime 23 is ramified*
+
+  Modulo $23$ we have $f\equiv(X-3)(X-10)^2$. So $23\mathcal O_K=Q_1Q_2^2$, and both residue degrees are $1$. The prime $23$ splits and is ramified at the same time. It is the only prime number for which $f$ has a multiple root, because the discriminant of $f$ is $-23$.
+
+  *The prime 59 splits completely*
+
+  Modulo $59$ we have $f\equiv(X-4)(X-13)(X-42)$. So $59\mathcal O_K$ is a product of three different prime ideals.
+
+  *The equation of the degree*
+
+  In each case $e_1f_1+\cdots+e_gf_g=3$: it reads $1\cdot3$, then $1\cdot1+1\cdot2$, then $1\cdot1+2\cdot1$, and then $1+1+1$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.frobenius.factorisation
+  capability: apply
+  reason: Read the prime ideals off the factors of a polynomial modulo p.
+- atom: nt.whole.eg-cubic-fields
+  capability: read
+  reason: The powers of a root of this cubic polynomial are an integral basis.
+- atom: nt.whole.splitting
+  capability: apply
+  reason: Name what becomes of a prime number.
+parts:
+- id: the-prime-2-is-inert
+  title: The prime 2 is inert
+- id: the-prime-5-splits-but-not-completely
+  title: The prime 5 splits, but not completely
+- id: the-prime-23-is-ramified
+  title: The prime 23 is ramified
+- id: the-prime-59-splits-completely
+  title: The prime 59 splits completely
+- id: the-equation-of-the-degree
+  title: The equation of the degree

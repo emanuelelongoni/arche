@@ -1,0 +1,38 @@
+id: nt.whole.eg-cubic-fields
+kind: example
+cluster: nt-whole
+status: draft
+title: A cubic field where nothing is missing and one where something is
+gist: The discriminant of one polynomial has no square factor, and that of the other one leaves room for the missing
+  numbers.
+body: |-
+  *Nothing is missing*
+
+  Let $\theta$ be a root of $X^3-X-1$ and $K=\mathbb Q(\theta)$. The only candidates for rational roots are $1$ and $-1$, and neither is a root. So the polynomial is irreducible, and $1,\theta,\theta^2$ is a basis of $K$ that consists of algebraic integers. By [[nt.whole.trace-form]] (d) and the formula $-4p^3-27q^2$ for $X^3+pX+q$ we have
+  $$\operatorname{disc}(1,\theta,\theta^2)=4-27=-23.$$
+  As $23$ is a prime number, no square of a prime divides this. So $1,\theta,\theta^2$ is an integral basis, and the discriminant of $K$ is $-23$. We know all whole numbers of this field without having looked for others.
+
+  *Something is missing*
+
+  Let $\theta=\sqrt[3]{10}$. Then
+  $$\operatorname{disc}(1,\theta,\theta^2)=-27\cdot10^2=-2700=-2^2\cdot3^3\cdot5^2.$$
+  So the index $f$ is composed of the primes $2$, $3$ and $5$, each at most once: $f$ divides $30$. The number $\frac{1+\theta+\theta^2}3$ is an algebraic integer, as the witness of [[nt.whole.false-generated]] shows. Its class modulo the combinations of $1,\theta,\theta^2$ has order $3$. So $3$ divides $f$, and $f$ is $3$, $6$, $15$ or $30$. The discriminant alone does not say which.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.whole.index
+  capability: apply
+  reason: Compare the discriminant of a basis with its square factors.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: Compute the discriminant of a cubic polynomial.
+- atom: nt.whole.false-generated
+  capability: read
+  reason: Know a whole number that the cube root of ten misses.
+parts:
+- id: nothing-is-missing
+  title: Nothing is missing
+- id: something-is-missing
+  title: Something is missing

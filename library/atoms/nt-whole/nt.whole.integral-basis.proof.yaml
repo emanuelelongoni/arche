@@ -1,0 +1,71 @@
+id: nt.whole.integral-basis.proof
+kind: proof
+cluster: nt-whole
+status: draft
+title: Take a basis with the least discriminant
+gist: If a basis of whole numbers misses one, the fractional part of a coordinate gives a basis with a smaller discriminant.
+body: |-
+  *The idea*
+
+  Start with any basis that consists of whole numbers. If it misses a whole number, that number has a coordinate which is not an integer. Keep only its fractional part. This makes the basis finer and the discriminant smaller. As the discriminants are integers, this must end.
+
+  *The argument*
+
+  *Step 1.* The field $K$ has a basis over $\mathbb Q$ whose members lie in $\mathcal O_K$. Take any basis and multiply each member by a positive integer that makes it an algebraic integer, by [[nt.whole.powers]] (a).
+
+  *Step 2.* Among all these bases there is one, $\omega_1,\ldots,\omega_n$, for which $|\operatorname{disc}(\omega_1,\ldots,\omega_n)|$ is least. By [[nt.whole.trace-form]] (a) and (c) these numbers are positive integers.
+
+  *Step 3.* Every $\alpha\in\mathcal O_K$ is a combination of $\omega_1,\ldots,\omega_n$ with integer coefficients. Let $\alpha=x_1\omega_1+\cdots+x_n\omega_n$ with rational $x_i$. Suppose that some $x_i$ is not an integer. After a change of the order it is $x_1$. Let $q$ be the greatest integer below $x_1$ and $r=x_1-q$, so $0<r<1$. Replace $\omega_1$ by
+  $$\omega_1'=\alpha-q\omega_1=r\omega_1+x_2\omega_2+\cdots+x_n\omega_n\in\mathcal O_K.$$
+  The matrix that writes $\omega_1',\omega_2,\ldots,\omega_n$ in terms of the old basis has the determinant $r$. As $r\ne0$, the new list is a basis, and by [[nt.whole.trace-form]] (b) its discriminant is $r^2$ times the old one. This contradicts the choice in the second step. The coefficients are unique, because the $\omega_i$ are independent over $\mathbb Q$.
+
+  *Step 4.* Two integral bases have the same discriminant. Each is written in terms of the other by a matrix with integer entries. The product of the two matrices is the identity, so their determinants are integers with the product $1$, and hence $\pm1$. By [[nt.whole.trace-form]] (b) the discriminant is multiplied by $(\pm1)^2=1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.whole.integral-basis
+requires:
+- atom: nt.whole.trace-form
+  capability: apply
+  reason: The discriminant of whole numbers is an integer, is not zero for a basis, and changes by the square of
+    a determinant.
+- atom: nt.whole.powers
+  capability: apply
+  reason: Every element of the field has a positive multiple that is whole.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The field $K$ has a basis over $\mathbb Q$ whose members lie in $\mathcal O_K$.
+  title: There are bases of whole numbers
+- id: s2
+  output: Among all these bases there is one, $\omega_1,\ldots,\omega_n$, for which $|\operatorname{disc}(\omega_1,\ldots,\omega_n)|$
+    is least.
+  title: The least one
+  after:
+  - s1
+- id: s3
+  output: Every $\alpha\in\mathcal O_K$ is a combination of $\omega_1,\ldots,\omega_n$ with integer coefficients.
+  title: It misses nothing
+  after:
+  - s2
+- id: s4
+  output: Two integral bases have the same discriminant.
+  title: The discriminant does not depend on the choice
+hypotheses:
+- hypothesis: $K$ is a number field of degree $n$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Among the bases that consist of whole numbers choose one with the least absolute discriminant
+  span:
+  - s2
+  - s3

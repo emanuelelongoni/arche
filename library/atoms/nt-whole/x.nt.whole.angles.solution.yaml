@@ -1,0 +1,47 @@
+id: x.nt.whole.angles.solution
+kind: solution
+cluster: nt-whole
+status: draft
+title: A sum of two roots of unity
+gist: Twice the cosine is the sum of a root of unity and its inverse, and there are only five integers between minus
+  two and two.
+body: |-
+  *The answer*
+
+  (b) The values are $0$, $\pm\frac12$ and $\pm1$. (c) No.
+
+  *The argument*
+
+  *Step 1.* For a rational number $r$ the number $2\cos(2\pi r)$ is an algebraic integer. Let $r=\frac ab$ with $b\ge1$, and let $\zeta=\cos(2\pi r)+i\sin(2\pi r)$. Then $\zeta^b=1$, and also $(\zeta^{-1})^b=1$. So $\zeta$ and $\zeta^{-1}$ are roots of $X^b-1$ and are algebraic integers. Their sum is $2\cos(2\pi r)$, and it is an algebraic integer by [[grp.chars.integers]] (b).
+
+  *Step 2.* The rational numbers that occur as $\cos(2\pi r)$ with a rational $r$ are $0,\pm\frac12,\pm1$. If $\cos(2\pi r)$ is rational, then $2\cos(2\pi r)$ is an integer by the first step and [[grp.chars.integers]] (c). It lies between $-2$ and $2$. So there are at most the five values. They occur for $r=\frac14,\frac16,\frac13,0,\frac12$, in the order $0,\frac12,-\frac12,1,-1$.
+
+  *Step 3.* No positive integer $k$ makes $k$ angles of the tetrahedron a whole number of full turns. Otherwise the angle would be $2\pi\frac lk$ with an integer $l$, and its cosine $\frac13$ would be one of the five values. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.nt.whole.angles
+requires:
+- atom: grp.chars.integers
+  capability: apply
+  reason: A sum of algebraic integers is one, and a rational one is an integer.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a rational number $r$ the number $2\cos(2\pi r)$ is an algebraic integer.
+  title: Twice the cosine is whole
+- id: s2
+  output: The rational numbers that occur as $\cos(2\pi r)$ with a rational $r$ are $0,\pm\frac12,\pm1$.
+  title: The five values
+  after:
+  - s1
+- id: s3
+  output: No positive integer $k$ makes $k$ angles of the tetrahedron a whole number of full turns.
+  title: The tetrahedron
+  after:
+  - s2

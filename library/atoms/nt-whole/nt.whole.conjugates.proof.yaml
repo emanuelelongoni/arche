@@ -1,0 +1,49 @@
+id: nt.whole.conjugates.proof
+kind: proof
+cluster: nt-whole
+status: draft
+title: Count how often each root occurs
+gist: Both polynomials are the same power of the minimal polynomial.
+body: |-
+  *The idea*
+
+  The field $\mathbb Q(\alpha)$ lies in $K$. On $\mathbb Q(\alpha)$ each root of $m$ belongs to one homomorphism. In $K$ each of these is repeated equally often, and the matrix of $\alpha$ consists of equally many equal blocks.
+
+  *The argument*
+
+  *Step 1.* We have $\chi_\alpha=m^{n/d}$. This is [[fld.extensions.multiplication]] (c).
+
+  *Step 2.* Each complex root of $m$ is $\sigma_k(\alpha)$ for exactly $\frac nd$ of the $k$, and $m$ has $d$ different roots. By [[nt.whole.embeddings]] $\mathbb Q(\alpha)$ has exactly $d$ homomorphisms to $\mathbb C$. A homomorphism on $\mathbb Q(\alpha)$ is determined by the image of $\alpha$, and this image is a root of $m$. As $m$ has at most $d$ roots, there are $d$ different ones, and each belongs to one homomorphism. By the same theorem each of these is the restriction of exactly $[K:\mathbb Q(\alpha)]=\frac nd$ of the $\sigma_k$.
+
+  *Step 3.* The product of all $X-\sigma_k(\alpha)$ is $\chi_\alpha$. By the second step it is the product of the $X-r$ over the roots $r$ of $m$, each to the power $\frac nd$. As the roots of $m$ are simple and $m$ has leading coefficient $1$, this is $m^{n/d}$, and the first step applies. The coefficient at $X^{n-1}$ and the constant term give the formulas for the trace and the norm. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.whole.conjugates
+requires:
+- atom: fld.extensions.multiplication
+  capability: apply
+  reason: The characteristic polynomial of an element is a power of its minimal polynomial.
+- atom: nt.whole.embeddings
+  capability: apply
+  reason: Each homomorphism of the smaller field has equally many continuations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\chi_\alpha=m^{n/d}$.
+  title: One polynomial is a power
+- id: s2
+  output: Each complex root of $m$ is $\sigma_k(\alpha)$ for exactly $\frac nd$ of the $k$, and $m$ has $d$ different
+    roots.
+  title: Each root occurs equally often
+- id: s3
+  output: The product of all $X-\sigma_k(\alpha)$ is $\chi_\alpha$.
+  title: The two agree
+  after:
+  - s1
+  - s2

@@ -1,0 +1,23 @@
+id: ring.lie-representations.highest
+kind: statement
+cluster: ring-lie-representations
+status: draft
+title: Vectors of highest weight for 3 by 3 matrices
+gist: A vector that is killed by the raising matrices generates an irreducible part, and two natural numbers describe
+  its weight.
+body: |-
+  Let $E_{ij}$ be the $3$ by $3$ matrix with the entry $1$ in the place $(i,j)$ and $0$ elsewhere. In $\mathfrak{sl}_3(\mathbb C)$ let
+  $$h_1=E_{11}-E_{22},\quad h_2=E_{22}-E_{33},\quad e_1=E_{12},\quad e_2=E_{23},\quad f_1=E_{21},\quad f_2=E_{32}.$$
+  Let $V\ne0$ be a representation of $\mathfrak{sl}_3(\mathbb C)$ of finite dimension. A vector $v\ne0$ of $V$ has the *weight* $(a,b)\in\mathbb C^2$ if $h_1v=av$ and $h_2v=bv$. It is a *vector of highest weight* if also $e_1v=0$ and $e_2v=0$.
+
+  (a) $V$ contains a vector of highest weight. If $(a,b)$ is the weight of such a vector, then $a$ and $b$ are integers with $a,b\ge0$.
+
+  (b) Let $v$ be a vector of highest weight, and let $W$ be the span of all vectors that arise from $v$ by applying $f_1$ and $f_2$ any number of times in any order. Then $W$ is invariant and irreducible. Every vector of highest weight in $W$ is a multiple of $v$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.sl2
+  capability: read
+  reason: Know the operators h, e, f and their eigenvectors.

@@ -1,0 +1,49 @@
+id: ring.quivers.eg-kronecker
+kind: example
+cluster: ring-quivers
+status: draft
+title: Two arrows side by side
+gist: A pair of linear maps between the same two spaces already has as many indecomposable forms as the field has
+  points on a projective line.
+body: |-
+  *The quiver*
+
+  The *Kronecker quiver* has two vertices $1,2$ and two arrows $a,b:1\to2$. A representation is a pair of linear maps $A,B:V_1\to V_2$. Two pairs are isomorphic if $A'=PAQ^{-1}$ and $B'=PBQ^{-1}$ with the same invertible $P$ and $Q$. Its form is $q(x,y)=x^2+y^2-2xy=(x-y)^2$. It is $0$ at $(1,1)$. So the condition of Gabriel's theorem fails.
+
+  *Dimension vector $(1,1)$*
+
+  Here $V_1=V_2=K$, and $A,B$ are two numbers. If both are $0$, the representation is a sum of two smaller ones. Otherwise it is indecomposable, because a decomposition would have a summand of dimension vector $(1,0)$ and one of $(0,1)$, and then both maps would be $0$. The pairs $(A,B)$ and $(A',B')$ are isomorphic exactly if one is a multiple of the other by a nonzero number. So the indecomposable representations with the dimension vector $(1,1)$ correspond to the points $(A:B)$ of the projective line over $K$. If $K$ is infinite, there are infinitely many. Over a field with $q$ elements there are $q+1$.
+
+  *Dimension vector $(n,n)$*
+
+  Let $n\ge1$ and $\lambda\in K$. Let $R_n(\lambda)$ have $V_1=V_2=K^n$, $A=I$ and $B=J_n(\lambda)$, the Jordan block with $\lambda$ on the diagonal and $1$ next to it. An endomorphism of $R_n(\lambda)$ is a pair $(Q,P)$ with $P=Q$, because of $A=I$, and $PJ_n(\lambda)=J_n(\lambda)P$. So $P$ is a polynomial in $N=J_n(0)$. If $P$ is a projection, $P^2=P$, then its constant coefficient $c$ satisfies $c^2=c$. For $c=0$ the matrix $P$ is nilpotent, so $P=P^n=0$. For $c=1$ the same applies to $I-P$, and $P=I$. So $R_n(\lambda)$ is indecomposable. An isomorphism $R_n(\lambda)\cong R_n(\mu)$ gives a matrix $P$ with $PJ_n(\lambda)P^{-1}=J_n(\mu)$, so $\lambda=\mu$. We get one family with a parameter for each $n$. The point of the projective line that is missing belongs to $A=J_n(0)$, $B=I$.
+
+  *The other ones*
+
+  For $n\ge0$ let $P_n$ have $V_1=K^n$ and $V_2=K^{n+1}$, with $A(x)=(x,0)$ and $B(x)=(0,x)$. Let $I_n$ have $V_1=K^{n+1}$ and $V_2=K^n$ with the transposed matrices.
+
+  *Quoted* (Kronecker). If $K$ is algebraically closed, every indecomposable representation is isomorphic to exactly one of the $P_n$, the $I_n$, the $R_n(\lambda)$ with $n\ge1$ and $\lambda\in K$, and the $R_n(\infty)$ with $n\ge1$. So for each dimension vector $d$ with $q(d)=1$ and $d\ge0$ there is one, for each $(n,n)$ with $n\ge1$ there is a family indexed by a projective line, and there are no others.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.representation
+  capability: read
+  reason: Representations and dimension vectors of a quiver are used as defined there.
+- atom: ring.quivers.tits-form
+  capability: recognise
+  reason: The form of this quiver takes the value zero, so infinitely many forms are to be expected.
+relations:
+- relation: contrasts-with
+  target: ring.quivers.gabriel
+  reason: There finitely many indecomposable representations occur, one for each vector with q(d) = 1.
+parts:
+- id: the-quiver
+  title: The quiver
+- id: dimension-vector-1-1
+  title: Dimension vector $(1,1)$
+- id: dimension-vector-n-n
+  title: Dimension vector $(n,n)$
+- id: the-other-ones
+  title: The other ones

@@ -1,0 +1,69 @@
+id: ring.hopf.eg-quantum-sl-two
+kind: example
+cluster: ring-hopf
+status: draft
+title: Quantum sl₂ and Kauffman's bracket
+gist: The two-dimensional module of a deformed enveloping algebra carries an operator that satisfies the rules of
+  the bracket polynomial of knots.
+body: |-
+  *The algebra*
+
+  Let $k$ be a field and $q\in k$ with $q\ne0$ and $q^2\ne1$. The algebra $U_q(\mathfrak{sl}_2)$ has the generators $E,F,K,K^{-1}$ and the relations
+  $$KK^{-1}=1=K^{-1}K,\quad KE=q^2EK,\quad KF=q^{-2}FK,\quad EF-FE=\frac{K-K^{-1}}{q-q^{-1}}.$$
+  It is a Hopf algebra with
+  $$\Delta(K)=K\otimes K,\quad\Delta(E)=E\otimes1+K\otimes E,\quad\Delta(F)=F\otimes K^{-1}+1\otimes F,$$
+  $$\varepsilon(K)=1,\quad\varepsilon(E)=\varepsilon(F)=0,\quad S(K)=K^{-1},\quad S(E)=-K^{-1}E,\quad S(F)=-FK.$$
+  The only relation that takes some work is the last one. In $\Delta(E)\Delta(F)-\Delta(F)\Delta(E)$ the mixed terms $E\otimes F$ cancel, and $KF\otimes EK^{-1}=q^{-2}FK\otimes q^2K^{-1}E=FK\otimes K^{-1}E$ cancels too. What remains is
+  $$(EF-FE)\otimes K^{-1}+K\otimes(EF-FE)=\frac{K\otimes K-K^{-1}\otimes K^{-1}}{q-q^{-1}}.$$
+  The antipode is extended to products in the opposite order, and its axiom need only be checked on generators, for example $S(E)\cdot1+S(K)E=-K^{-1}E+K^{-1}E=0$. The algebra is not cocommutative, since $\Delta(E)$ is not symmetric.
+
+  *A module of dimension two*
+
+  On $V=k^2$ with the basis $v_1,v_2$ let $Kv_1=qv_1$, $Kv_2=q^{-1}v_2$, $Ev_2=v_1$, $Ev_1=0$, $Fv_1=v_2$, $Fv_2=0$. The relations hold: $(EF-FE)v_1=v_1$ and $(EF-FE)v_2=-v_2$.
+
+  *Maps between the tensor square and the trivial module*
+
+  In $V\otimes V$ write $v_{ij}=v_i\otimes v_j$. Let
+  $$\omega=v_{12}-q\,v_{21},\qquad\theta(v_{12})=-q^{-1},\quad\theta(v_{21})=1,\quad\theta(v_{11})=\theta(v_{22})=0.$$
+  Then $E\omega=qv_{11}-qv_{11}=0$, $F\omega=qv_{22}-qv_{22}=0$ and $K\omega=\omega$. So $1\mapsto\omega$ is a homomorphism of modules $k\to V\otimes V$. The map $\theta:V\otimes V\to k$ is one as well: $\theta(Ev_{22})=\theta(v_{12}+q^{-1}v_{21})=0$ and $\theta(Fv_{11})=\theta(q^{-1}v_{21}+v_{12})=0$, and the other conditions follow by the eigenvalues of $K$. We have
+  $$\theta(\omega)=-q-q^{-1},\qquad(\theta\otimes1)(1\otimes\omega)=1_V=(1\otimes\theta)(\omega\otimes1),$$
+  where $1\otimes\omega$ is the map $v\mapsto v\otimes\omega$ and $\omega\otimes1$ the map $v\mapsto\omega\otimes v$. The last two equations say that a strand with a bend can be pulled straight.
+
+  *The operator of a crossing*
+
+  Suppose $q=A^2$ with $A\in k$. Let $U(x)=\theta(x)\omega$ on $V\otimes V$, and let
+  $$\sigma=A\cdot1+A^{-1}U.$$
+  In the basis $v_{11},v_{12},v_{21},v_{22}$
+  $$\sigma=\begin{pmatrix}A&0&0&0\\0&A-A^{-3}&A^{-1}&0\\0&A^{-1}&0&0\\0&0&0&A\end{pmatrix}.$$
+  It commutes with the action of $U_q(\mathfrak{sl}_2)$. Since $U^2=\delta U$ with $\delta=\theta(\omega)=-A^2-A^{-2}$, the inverse is $\sigma^{-1}=A^{-1}\cdot1+AU$. On $V\otimes V\otimes V$ let $U_1=U\otimes1$, $U_2=1\otimes U$ and in the same way $\sigma_1,\sigma_2$. The equations for a bend give $U_1U_2U_1=U_1$ and $U_2U_1U_2=U_2$. With them
+  $$\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2.$$
+  Indeed both sides contain $A^3+A(U_1+U_2)+A^{-1}(U_1U_2+U_2U_1)$. The left side has in addition $(A+A^{-1}\delta+A^{-3})U_1=0$, and the right side the same multiple of $U_2$, which is $0$.
+
+  *Read as a picture*
+
+  Draw $1$ as two vertical strands and $U$ as a cup over a cap. Then $\sigma=A\cdot1+A^{-1}U$ is the rule of [[top.knots.bracket]] for a crossing, and a closed curve counts $\delta$. A diagram, cut into cups, caps and crossings, becomes a composition of the maps $\omega$, $\theta$ and $\sigma^{\pm1}$, and this is a number $k\to k$. By the same rules it is $\delta\langle D\rangle$. So the bracket is computed by homomorphisms of modules, and the moves II and III are the equations $\sigma\sigma^{-1}=1$ and $\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2$. The operator $\sigma$ is, up to a scalar and an exchange of the factors, the action of an element called the *universal $R$-matrix*, which lies in a completion of $U_q(\mathfrak{sl}_2)\otimes U_q(\mathfrak{sl}_2)$. Its existence is quoted here from Drinfeld and is not used.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: The four families of formulas are checked against its axioms.
+- atom: ring.hopf.representations
+  capability: apply
+  reason: The tensor square of the module is again a module.
+- atom: top.knots.bracket
+  capability: recognise
+  reason: The operator found here satisfies the same rule for a crossing.
+parts:
+- id: the-algebra
+  title: The algebra
+- id: a-module-of-dimension-two
+  title: A module of dimension two
+- id: maps-between-the-tensor-square-and-the-trivial-module
+  title: Maps between the tensor square and the trivial module
+- id: the-operator-of-a-crossing
+  title: The operator of a crossing
+- id: read-as-a-picture
+  title: Read as a picture

@@ -1,0 +1,28 @@
+id: ring.morita.theorem
+kind: statement
+cluster: ring-morita
+status: draft
+title: Morita's theorem
+gist: Two rings have the same modules, as categories, exactly if one is the endomorphism ring of a progenerator
+  over the other.
+body: |-
+  Let $R$ and $S$ be rings with $1$. The following are equivalent.
+
+  (a) The categories $\operatorname{Mod}R$ and $\operatorname{Mod}S$ of right modules are equivalent.
+
+  (b) There is a progenerator $P$ in $\operatorname{Mod}R$ with $\operatorname{End}_R(P)\cong S$.
+
+  If $P$ is a progenerator and $S=\operatorname{End}_R(P)$, then $M\mapsto\operatorname{Hom}_R(P,M)$ is an equivalence $\operatorname{Mod}R\to\operatorname{Mod}S$. The functor $N\mapsto N\otimes_SP$ is an equivalence in the opposite direction.
+
+  Rings with the property (a) are called *Morita equivalent*.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.morita.progenerator
+  capability: read
+  reason: It defines progenerators and the module structure on the maps out of one.
+- atom: cat.adjunction.equivalence
+  capability: state
+  reason: Equivalence of categories is meant in this sense.

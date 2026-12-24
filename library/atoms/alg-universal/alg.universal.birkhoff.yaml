@@ -1,0 +1,24 @@
+id: alg.universal.birkhoff
+kind: statement
+cluster: alg-universal
+status: draft
+title: Birkhoff's theorem on varieties
+gist: Being described by equations is the same as being closed under three constructions.
+body: |-
+  Let $\mathcal K$ be a class of algebras of one signature. We assume that it contains with each algebra all algebras isomorphic to it. The following are equivalent.
+
+  (a) $\mathcal K$ is a variety: there is a set of identities such that $\mathcal K$ consists of all algebras in which they hold.
+
+  (b) $\mathcal K$ is closed under homomorphic images, subalgebras and products of families indexed by sets, also of the empty family.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: state
+  reason: The statement characterises the classes defined there.
+relations:
+- relation: illuminates
+  target: cat.monads.varieties
+  reason: There the same classes are recognised by their forgetful functor.

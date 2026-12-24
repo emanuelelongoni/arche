@@ -1,0 +1,29 @@
+id: alg.universal.free.proof
+kind: proof
+cluster: alg-universal
+status: draft
+title: One witness for each pair that can be told apart
+gist: For every two terms that differ somewhere in the class, one algebra with one evaluation is put into a product.
+body: |-
+  *The argument*
+
+  *Step 1.* The relation $\sim$ is a congruence, and (a) holds. It is the intersection of the kernels of all evaluations $T(X)\to A$ with $A\in\mathcal K$, and an intersection of congruences is one. Let all identities of $\mathcal K$ hold in $A$, and let $a:X\to A$ be a map. If $t\sim t'$, then $t(a)=t'(a)$. So the evaluation factors through $F$. The homomorphism is unique, since the $\bar x$ generate $F$. For $A\in\mathcal K$ this applies.
+
+  *Step 2.* $F$ is isomorphic to a subalgebra of a product of members of $\mathcal K$. The pairs $(t,t')$ with $t\not\sim t'$ form a set. For each of them choose $A_{t,t'}\in\mathcal K$ and $a:X\to A_{t,t'}$ with $t(a)\ne t'(a)$. By Step 1 these maps give homomorphisms $F\to A_{t,t'}$, and together a homomorphism to the product. Two different elements $\bar t\ne\bar t'$ have different images in the component $(t,t')$. So it is injective. If there are no such pairs, $F$ has at most one element. The product of the empty family has one element, and the claim holds too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: alg.universal.free
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Evaluation is a homomorphism, which makes the relation a congruence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation $\sim$ is a congruence, and (a) holds.
+- id: s2
+  output: $F$ is isomorphic to a subalgebra of a product of members of $\mathcal K$.

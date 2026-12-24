@@ -1,0 +1,36 @@
+id: comb.order.lefschetz.proof
+kind: proof
+cluster: comb-order
+status: draft
+title: Count the exchanges
+gist: Adding and then removing differs from removing and then adding only by a multiple of the set itself.
+body: |-
+  *The argument*
+
+  *Step 1.* The three relations in (a) hold. The operator $e$ raises the number of elements by one, so $2|S|-n$ by $2$. This is $[h,e]=2e$, and $[h,f]=-2f$ in the same way. In $efS$ one removes $x\in S$ and adds $y\notin S\setminus\{x\}$. The choice $y=x$ gives $S$, which occurs $|S|$ times. The other choices give each set $(S\setminus\{x\})\cup\{y\}$ with $x\in S$, $y\notin S$ once. In $feS$ one gets $S$ exactly $n-|S|$ times, and the same exchanged sets once each. So $(ef-fe)S=(2|S|-n)S=hS$.
+
+  *Step 2.* For $m\ge0$ the operator $e^m$ maps the eigenspace of $h$ for $-m$ bijectively to that for $m$. By [[ring.lie.sl2-reducible]] $V$ is a direct sum of ladders $V_j$ with a basis $v_0,\ldots,v_j$, where $hv_i=(j-2i)v_i$ and $ev_i=i(j-i+1)v_{i-1}$. The eigenvalue $-m$ occurs in $V_j$ if $j\ge m$ and $j-m$ is even, once, for $i=(j+m)/2$. Applying $e$ successively $m$ times leads to a multiple of $v_{(j-m)/2}$. The factors $i(j-i+1)$ are different from $0$ for $1\le i\le j$, so the multiple is not $0$.
+
+  *Step 3.* The assertions (b) and (c) hold. The space $V_k$ is the eigenspace of $h$ for $2k-n$. With $m=n-2k$ Step 2 is (b). If $2k<n$, then $e^{n-2k}$ is injective on $V_k$ with a positive exponent, so its first factor $e:V_k\to V_{k+1}$ is injective. If $k<n$ and $2k\ge n-1$, let $l=n-k-1$. Then $l\ge0$ and $2l\le n-1$. The bijective map $e^{n-2l}:V_l\to V_{n-l}=V_{k+1}$ has $e:V_k\to V_{k+1}$ as its last factor. So this factor is surjective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: comb.order.lefschetz
+requires:
+- atom: ring.lie.sl2-reducible
+  capability: apply
+  reason: The representation is a sum of ladders, and on a ladder the claim can be read off.
+- atom: ring.lie.sl2
+  capability: apply
+  reason: It lists the ladders with the action of all three operators.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three relations in (a) hold.
+- id: s2
+  output: For $m\ge0$ the operator $e^m$ maps the eigenspace of $h$ for $-m$ bijectively to that for $m$.
+- id: s3
+  output: The assertions (b) and (c) hold.

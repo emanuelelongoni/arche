@@ -1,0 +1,29 @@
+id: ring.morita.eg-matrices
+kind: example
+cluster: ring-morita
+status: draft
+title: Matrices have the modules of their entries
+gist: A module over a matrix ring is a power of a module over the ring of entries, and this translation loses nothing.
+body: |-
+  Let $R$ be a ring with $1$, $n\ge1$ and $S=M_n(R)$. With the progenerator $P=R^n$ of columns we have $\operatorname{End}_R(P)=S$. A linear map $R^n\to M$ is the row $(m_1,\ldots,m_n)$ of the images of the basis. So the equivalence takes a right $R$-module $M$ to the set $M^n$ of rows, on which matrices act by the usual product from the right.
+
+  *Back again.* Let $E_{ij}$ be the matrix units. For a right $S$-module $N$ the group $NE_{11}$ is a right $R$-module, by the action of the matrices $rE_{11}$. The rows are recovered by $x\mapsto(xE_{11},xE_{21},\ldots,xE_{n1})$, a bijection $N\to(NE_{11})^n$: from $x_j=xE_{j1}$ one gets $x=\sum_jx_jE_{1j}$, since $\sum_jE_{jj}=1$.
+
+  *What follows.* Properties of modules that are expressed by maps can be carried over.
+
+  - If $R=k$ is a field, every right module over $M_n(k)$ is a direct sum of copies of the module $k^n$ of rows, because every vector space is a sum of copies of $k$. So $M_n(k)$ has exactly one simple module up to isomorphism.
+  - The centre of $M_n(R)$ is isomorphic to the centre of $R$. It consists of the matrices $zI$ with $z\in Z(R)$.
+  - $M_2(k)$ and $k$ are Morita equivalent and not isomorphic. So part (c) of the statement on centres needs both rings to be commutative.
+
+  *What does not follow.* The number of elements, the dimension over $k$, and the property of having no zero divisors are not preserved. The module $R$ itself does not go to $S$, but to $R^n$, one row.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.morita.theorem
+  capability: apply
+  reason: With the free module of rank n as progenerator it gives the equivalence.
+- atom: ring.morita.centre
+  capability: apply
+  reason: It says what the centre of a matrix ring must be.

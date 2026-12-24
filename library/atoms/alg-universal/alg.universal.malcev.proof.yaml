@@ -1,0 +1,44 @@
+id: alg.universal.malcev.proof
+kind: proof
+cluster: alg-universal
+status: draft
+title: Test on the free algebra with three generators
+gist: The term is found by letting two congruences permute in the most general algebra where they have to.
+body: |-
+  *The argument*
+
+  *Step 1.* If all congruences in $\mathcal V$ permute, there is a term $p$ as in (b). Let $F$ be the free algebra of $\mathcal V$ on $x,y,z$. It belongs to $\mathcal V$, because $\mathcal V$ is closed under subalgebras and products. Let $G$ be the free algebra on $u,v$. Let $\alpha$ be the kernel of the homomorphism $F\to G$ with $x,y\mapsto u$, $z\mapsto v$, and $\beta$ the kernel of the one with $x\mapsto u$, $y,z\mapsto v$. Then $x\mathrel\alpha y\mathrel\beta z$. As the congruences permute, there is $w\in F$ with $x\mathrel\beta w\mathrel\alpha z$. The element $w$ is the class of a term $p(x,y,z)$. From $x\mathrel\beta w$ we get $u=p(u,v,v)$ in $G$, and from $w\mathrel\alpha z$ we get $p(u,u,v)=v$ in $G$. An equation between terms that holds for the generators of $G$ holds in all algebras of $\mathcal V$.
+
+  *Step 2.* If there is a term $p$ as in (b), all congruences permute. Let $a\mathrel\alpha b\mathrel\beta c$ in $A$, and let $d=p(a,b,c)$. Congruences respect terms. So $d\mathrel\beta p(a,b,b)=a$ and $d\mathrel\alpha p(a,a,c)=c$, where in the first case $c$ was replaced by $b$ and in the second $b$ by $a$. So $a\mathrel\beta d\mathrel\alpha c$. This shows $\alpha\circ\beta\subseteq\beta\circ\alpha$, and the other inclusion follows by exchanging the names.
+
+  *Step 3.* If $\alpha$ and $\beta$ permute, $\alpha\circ\beta$ is the smallest congruence that contains both. It contains $\alpha$ and $\beta$, since both are reflexive. It is reflexive and respects the operations. It is symmetric, since the reversed relation is $\beta\circ\alpha$. It is transitive: $\alpha\circ\beta\circ\alpha\circ\beta=\alpha\circ\alpha\circ\beta\circ\beta=\alpha\circ\beta$. Every congruence that contains $\alpha$ and $\beta$ contains $\alpha\circ\beta$ by transitivity. $\blacksquare$
+
+  *Remarks*
+
+  The isomorphism theorems hold for all algebras with congruences in the place of normal subgroups. What is special about groups, rings and modules is that the join of two congruences needs only one intermediate step. This makes the formula $MN/N\cong M/(M\cap N)$ look as it does, and it gives the theorem of Jordan and Hölder for these algebras.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: alg.universal.malcev
+requires:
+- atom: alg.universal.free
+  capability: apply
+  reason: The free algebra on three generators belongs to the variety, and maps out of it can be prescribed on the
+    generators.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If all congruences in $\mathcal V$ permute, there is a term $p$ as in (b).
+- id: s2
+  output: If there is a term $p$ as in (b), all congruences permute.
+- id: s3
+  output: If $\alpha$ and $\beta$ permute, $\alpha\circ\beta$ is the smallest congruence that contains both.
+hypotheses:
+- hypothesis: Condition (a) for the free algebra on three generators
+  used_in:
+  - s1

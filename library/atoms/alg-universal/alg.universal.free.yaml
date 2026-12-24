@@ -1,0 +1,21 @@
+id: alg.universal.free
+kind: statement
+cluster: alg-universal
+status: draft
+title: The free algebra of a class
+gist: Dividing the terms by everything that a class of algebras cannot distinguish gives the most general algebra
+  on given generators.
+body: |-
+  Let $\mathcal K$ be a class of algebras of one signature and $X$ a set. For terms $t,t'\in T(X)$ let $t\sim t'$ if the identity $t\approx t'$ holds in all members of $\mathcal K$. Then $\sim$ is a congruence. Let $F=F_{\mathcal K}(X)=T(X)/{\sim}$, and write $\bar t$ for the class of $t$.
+
+  (a) For each $A$ in $\mathcal K$ and each map $a:X\to A$ there is exactly one homomorphism $F\to A$ with $\bar x\mapsto a(x)$ for $x\in X$. It sends $\bar t$ to $t(a)$. The same holds for every algebra $A$ in which all identities of $\mathcal K$ hold.
+
+  (b) $F$ is isomorphic to a subalgebra of a product of members of $\mathcal K$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Terms, evaluations, identities and congruences are defined there.

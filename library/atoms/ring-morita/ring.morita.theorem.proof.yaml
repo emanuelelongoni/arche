@@ -1,0 +1,74 @@
+id: ring.morita.theorem.proof
+kind: proof
+cluster: ring-morita
+status: draft
+title: Check on the ring, then build everything else
+gist: Two natural maps are isomorphisms for one module, and every module is a cokernel between sums of copies of
+  that module.
+body: |-
+  *The idea*
+
+  Both functors preserve cokernels and direct sums. A natural map between such functors is an isomorphism for all modules as soon as it is one for a single module from which all others arise by sums and cokernels.
+
+  *The argument*
+
+  *Step 1.* The functors $F(M)=\operatorname{Hom}_R(P,M)$ and $G(N)=N\otimes_SP$ come with natural maps $\varepsilon_M:G(F(M))\to M$, $u\otimes p\mapsto u(p)$, and $\eta_N:N\to F(G(N))$, $n\mapsto(p\mapsto n\otimes p)$. The first is well defined, since $us\otimes p$ and $u\otimes sp$ both go to $u(s(p))$. Both are linear and natural.
+
+  *Step 2.* $F$ preserves cokernels and all direct sums, and so does $G$. For $G$ this holds for every tensor product. As $P$ is projective, $F$ takes exact sequences to exact sequences. A linear map from $P$ to a direct sum $\bigoplus M_i$ takes the finitely many generators of $P$ into finitely many summands. So it is a finite sum of maps $P\to M_i$, and $\bigoplus F(M_i)\to F(\bigoplus M_i)$ is an isomorphism.
+
+  *Step 3.* $\varepsilon_M$ is an isomorphism for every $M$. For $M=P$ it is the map $S\otimes_SP\to P$, $s\otimes p\mapsto sp$, which is an isomorphism. By Step 2 it is an isomorphism for each direct sum of copies of $P$. As $P$ is a generator, there is a surjective map from a sum of copies of $P$ onto a sum of copies of $R$, and from there onto $M$. The same holds for the kernel of this map. So there is an exact sequence $P^{(J)}\to P^{(I)}\to M\to0$. Here $GF$ gives an exact sequence again, by Step 2. The map $\varepsilon$ from the one to the other is an isomorphism at the first two places, so also at the third by the five lemma.
+
+  *Step 4.* $\eta_N$ is an isomorphism for every $N$. For $N=S$ it is the map $S\to\operatorname{Hom}_R(P,S\otimes_SP)=\operatorname{Hom}_R(P,P)=S$, which is the identity. By Step 2 it is an isomorphism for free modules, and $N$ has an exact sequence $S^{(J)}\to S^{(I)}\to N\to0$. As in Step 3 the five lemma finishes the proof. So $F$ and $G$ are equivalences, inverse to each other, and (b) implies (a).
+
+  *Step 5.* An equivalence $T:\operatorname{Mod}S\to\operatorname{Mod}R$ gives the progenerator $P=T(S)$ with $\operatorname{End}_R(P)\cong S$. An equivalence preserves products and the zero module. The sum of two maps $f,g:M\to N$ is the composition of $M\to N\times N$ with the map $N\times N\cong N\oplus N\to N$ that is the identity on both summands, so $T$ respects sums of maps. It gives an isomorphism of rings $\operatorname{End}_S(S)\to\operatorname{End}_R(P)$, and $\operatorname{End}_S(S)\cong S$ by multiplication from the left.
+
+  It remains to see that $S$ is a progenerator for reasons that an equivalence respects. Surjective linear maps are the epimorphisms, so *projective* is such a property. A module $X$ is finitely generated if and only if each family of submodules $X_i$ with the sum $X$ contains a finite subfamily with the sum $X$. An equivalence respects the ordered set of submodules, so this is such a property too. Finally, for each linear map $f:M\to N$ with $f\ne0$ there is $g:S\to M$ with $fg\ne0$. So $P$ has the same property in $\operatorname{Mod}R$. Let $T_0\subseteq R$ be the sum of the images of all linear maps $P\to R$. The map $R\to R/T_0$ becomes $0$ after every $g:P\to R$. So it is $0$, and $T_0=R$. Hence $1=g_1(p_1)+\cdots+g_n(p_n)$ for some $g_i:P\to R$ and $p_i\in P$, and $(g_1,\ldots,g_n):P^n\to R$ is surjective. So $P$ is a generator, and (a) implies (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: ring.morita.theorem
+requires:
+- atom: ring.morita.progenerator
+  capability: apply
+  reason: All three properties of a progenerator enter, each at its own place.
+- atom: mod.tensor.curry
+  capability: apply
+  reason: It gives the adjunction between the tensor product and Hom.
+- atom: mod.exact.hom
+  capability: apply
+  reason: A map out of a cokernel is known, which gives exactness of the first functor for a projective module.
+- atom: mod.exact.tensor
+  capability: apply
+  reason: The tensor product preserves cokernels.
+- atom: mod.exact.five
+  capability: apply
+  reason: It passes from sums of copies to an arbitrary module.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functors $F(M)=\operatorname{Hom}_R(P,M)$ and $G(N)=N\otimes_SP$ come with natural maps $\varepsilon_M:G(F(M))\to
+    M$, $u\otimes p\mapsto u(p)$, and $\eta_N:N\to F(G(N))$, $n\mapsto(p\mapsto n\otimes p)$.
+- id: s2
+  output: $F$ preserves cokernels and all direct sums, and so does $G$.
+- id: s3
+  output: $\varepsilon_M$ is an isomorphism for every $M$.
+- id: s4
+  output: $\eta_N$ is an isomorphism for every $N$.
+- id: s5
+  output: An equivalence $T:\operatorname{Mod}S\to\operatorname{Mod}R$ gives the progenerator $P=T(S)$ with $\operatorname{End}_R(P)\cong
+    S$.
+hypotheses:
+- hypothesis: $P$ is finitely generated
+  used_in:
+  - s2
+- hypothesis: $P$ is projective
+  used_in:
+  - s2
+- hypothesis: $P$ is a generator
+  used_in:
+  - s3

@@ -1,0 +1,50 @@
+id: grp.chars.tannaka.proof
+kind: proof
+cluster: grp-characters
+status: draft
+title: Look at the functions on the group
+gist: The functions on the group form a representation with a multiplication, and its symmetries are permutations
+  of the points.
+body: |-
+  *The idea*
+
+  One representation is large enough to contain all the information: the space $A$ of all functions $a:G\to K$ with $(ga)(x)=a(xg)$. The product of functions is a homomorphism $A\otimes A\to A$. So the condition on tensor products says that $\eta_A$ respects products.
+
+  *The argument*
+
+  *Step 1.* $\eta_A$ is a homomorphism of rings $A\to A$ with $\eta_A(1)=1$. The multiplication $\mu:A\otimes A\to A$, $\mu(a\otimes b)=ab$, is a homomorphism of representations, since $(g(ab))(x)=a(xg)b(xg)$. By 1 and 2 we get $\eta_A(ab)=\eta_A\mu(a\otimes b)=\mu(\eta_Aa\otimes\eta_Ab)=\eta_A(a)\eta_A(b)$. The map $K\to A$ that sends $c$ to the constant function $c$ is a homomorphism from the trivial representation. By 1 and 3, $\eta_A(1)=1$.
+
+  *Step 2.* There is a map $\pi:G\to G$ with $(\eta_Aa)(x)=a(\pi(x))$ for all $a\in A$ and $x\in G$. Fix $x$ and let $\chi(a)=(\eta_Aa)(x)$. This is a linear map $A\to K$ that respects products and $1$. Let $\delta_y$ be the function with the value $1$ at $y$ and $0$ elsewhere. The numbers $\chi(\delta_y)$ satisfy $\chi(\delta_y)^2=\chi(\delta_y)$, $\chi(\delta_y)\chi(\delta_z)=0$ for $y\ne z$ and $\sum_y\chi(\delta_y)=1$. So exactly one of them is $1$, for $y=\pi(x)$, and the others are $0$. As $a=\sum_ya(y)\delta_y$, we get $\chi(a)=a(\pi(x))$.
+
+  *Step 3.* With $g=\pi(1)$ we have $\eta_A(a)=ga$ for all $a\in A$. For $h\in G$ let $(\ell_ha)(x)=a(hx)$. This is a homomorphism $A\to A$ of representations, since $(\ell_h(ga))(x)=a(hxg)=(g(\ell_ha))(x)$. By 1 the maps $\eta_A$ and $\ell_h$ commute. So $a(h\pi(x))=(\eta_A\ell_ha)(x)=(\ell_h\eta_Aa)(x)=a(\pi(hx))$ for all $a$. Hence $\pi(hx)=h\pi(x)$, and with $x=1$ we get $\pi(h)=hg$. So $(\eta_Aa)(x)=a(xg)=(ga)(x)$.
+
+  *Step 4.* $\eta_V(v)=gv$ for every representation $V$. Let $\lambda:V\to K$ be linear. The map $c_\lambda:V\to A$, $c_\lambda(v)(x)=\lambda(xv)$, is a homomorphism, since $c_\lambda(hv)(x)=\lambda(xhv)=(h\,c_\lambda(v))(x)$. By 1 and Step 3, $c_\lambda(\eta_Vv)=\eta_Ac_\lambda(v)=g\,c_\lambda(v)=c_\lambda(gv)$. The value at $x=1$ is $\lambda(\eta_Vv)=\lambda(gv)$. This holds for all $\lambda$, so $\eta_Vv=gv$.
+
+  *Step 5.* The element $g$ is unique, and the families form a group isomorphic to $G$. If $g$ and $g'$ act in the same way on $A$, then $\delta_g(xg)=\delta_g(xg')$ for $x=1$ gives $g'=g$. Conversely the action of each $g\in G$ on all $V$ has the three properties, and products of elements correspond to compositions. $\blacksquare$
+
+  *Remarks*
+
+  Neither the characteristic nor the size of $K$ matters, and complete reducibility is not used. Condition 2 is needed: without it the families form the group algebra $K[G]$. There are groups that are not isomorphic but have the same table of characters. So the characters contain less than the system of representations with its tensor products.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: grp.chars.tannaka
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\eta_A$ is a homomorphism of rings $A\to A$ with $\eta_A(1)=1$.
+- id: s2
+  output: There is a map $\pi:G\to G$ with $(\eta_Aa)(x)=a(\pi(x))$ for all $a\in A$ and $x\in G$.
+- id: s3
+  output: With $g=\pi(1)$ we have $\eta_A(a)=ga$ for all $a\in A$.
+- id: s4
+  output: $\eta_V(v)=gv$ for every representation $V$.
+- id: s5
+  output: The element $g$ is unique, and the families form a group isomorphic to $G$.

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
+import { Reading } from "../../../components/Reading";
 import { Header } from "../../../components/Mark";
 import { Sheet } from "../../../components/Sheet";
 import { Answer } from "../../../components/study/Answer";
@@ -11,6 +12,7 @@ import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
 import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
+import { pageOf } from "../../../lib/pages";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 import { familyTitle } from "../../../lib/subjects";
@@ -109,7 +111,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const { from } = await searchParams;
   const a = loadAtom(id);
   if (!a) notFound();
-  const near = incoming(id);
+  const near = { ...incoming(id) };
   const devs = shownIn(id);
   const plans = [...gathered().values()].filter((d) => d.has(id));
   const inPlant = devs.length + plans.length > 0;
@@ -117,22 +119,37 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const places = entriesOf(id);
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
+  // Six atoms have a page that teaches; what the library lists about them stands below it.
+  const page = pageOf(id);
   const ties = compassOf(a);
+  if (page) {
+    near.examples = near.examples.filter((x) => !page.named.has(x));
+    near.falseClaims = near.falseClaims.filter((x) => !page.named.has(x));
+    for (const side of Object.keys(ties) as (keyof typeof ties)[]) ties[side] = ties[side].filter((t) => !page.named.has(t.id));
+  }
   const proofs = near.proofs.map(proofView);
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
-  const problems = problemsOf(id);
+  const problems = problemsOf(id).filter((p) => !page?.named.has(p.id));
   const uses = usesOf(id);
   const back = reading ? `/read/${reading.id}#${id}` : inPlant ? `/?at=${id}` : "/";
   const title = labelHtml(id);
   // Without a title of its own it is not given its first words twice.
   const bare = isUntitled(id);
 
+  const certified = page
+    ? [
+        ...page.blocks.flatMap((b, i) => (b.type === "pile" ? b.pile.lean.map((l, j) => ({ key: `${i}.${j}`, name: b.pile.title, scope: l.scope, declaration: l.declaration })) : [])),
+        ...[...page.claims].map(([key, c]) => ({ key, name: c.name, scope: c.lean.scope, declaration: c.lean.declaration })),
+      ]
+    : [];
+
   const parts = [
-    proofs.length && { id: "proofs", html: proofs.length > 1 ? "Proofs" : "The proof" },
-    ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: "Its neighbours" },
+    ...(page?.sections ?? []),
+    proofs.length && { id: "proofs", html: page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? "Proofs" : "The proof" },
+    ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: page ? "Other neighbours" : "Its neighbours" },
     near.examples.length && { id: "examples", html: "Examples" },
     near.falseClaims.length && { id: "false", html: "False claims nearby" },
-    problems.length && { id: "exercises", html: "Exercises" },
+    problems.length && { id: "exercises", html: page ? "More exercises" : "Exercises" },
     requires.length + uses.length && { id: "place", html: "Before and after it" },
   ].filter((p) => !!p);
 
@@ -150,7 +167,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         </nav>
       </Header>
       {parts.length > 1 && <Way title={title} parts={parts} />}
-      <main className="page page--folio" id="top">
+      <main className={page ? "page page--reading page--taught" : "page page--folio"} id="top">
         <header className="folio__head">
           {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
           <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
@@ -161,8 +178,21 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </p>
           )}
         </header>
-        <Html className="atom__body folio__says" html={bodyUnderTitle(id)} />
+        <Html className="atom__body folio__says" html={page?.says || bodyUnderTitle(id)} />
+        {page?.says && (
+          <details className="more">
+            <summary>The statement in full</summary>
+            <Html className="atom__body" html={bodyUnderTitle(id)} />
+          </details>
+        )}
         <Lean lean={a.lean} />
+        {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
+        {page && <Reading blocks={page.blocks} id={id} page={page} />}
+        {page?.reading && (
+          <p className="taught__from">
+            How one comes to this, step by step: <Link href={`/read/${page.reading.id}`} dangerouslySetInnerHTML={{ __html: page.reading.title }} />
+          </p>
+        )}
         {a.kind === "problem" && <Answer id={id} title={plainTitle(id)} signs={signsIn(a.body)} />}
         {near.solutions.length > 0 && (
           <details className="solution">
@@ -178,10 +208,10 @@ export default async function AtomPage({ params, searchParams }: Props) {
 
         {proofs.length > 0 && (
           <section className="folio__part" id="proofs">
-            <h2>{proofs.length > 1 ? `${["Two", "Three", "Four", "Five", "Six"][proofs.length - 2] ?? proofs.length} proofs` : "The proof"}</h2>
+            <h2>{page ? `The proof${proofs.length > 1 ? "s" : ""}, step by step` : proofs.length > 1 ? `${["Two", "Three", "Four", "Five", "Six"][proofs.length - 2] ?? proofs.length} proofs` : "The proof"}</h2>
             <div className="routes">
               {proofs.map((p) => (
-                <Proof key={p.id} p={p} open={proofs.length === 1} named={proofs.length > 1} />
+                <Proof key={p.id} p={p} open={proofs.length === 1 && !page} named={proofs.length > 1} />
               ))}
             </div>
             {comparisons.length > 0 && (
@@ -195,7 +225,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
           </section>
         )}
 
-        <Compass title={title} ties={ties} />
+        <Compass title={title} ties={ties} heading={page ? "Other neighbours" : undefined} />
 
         {near.examples.length > 0 && (
           <section className="folio__part" id="examples">
@@ -211,7 +241,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         )}
         {problems.length > 0 && (
           <section className="folio__part" id="exercises">
-            <h2>Exercises</h2>
+            <h2>{page ? "More exercises" : "Exercises"}</h2>
             <ol className="tasks">
               {problems.slice(0, 6).map((p) => (
                 <li key={p.id}>
@@ -285,6 +315,18 @@ export default async function AtomPage({ params, searchParams }: Props) {
                 </li>
               ))}
             </ul>
+          )}
+          {certified.length > 0 && (
+            <details className="lean">
+              <summary>What on this page a computer has proved</summary>
+              <ul>
+                {certified.map((c) => (
+                  <li key={c.key}>
+                    <em dangerouslySetInnerHTML={{ __html: c.name }} />. {c.scope} <code>{c.declaration}</code>
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </footer>
       </main>

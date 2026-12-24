@@ -1,0 +1,84 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: only-cosets
+  place: '"There is no other way"'
+  claim: Let ~ be an equivalence relation on a group G such that a ~ b implies ga ~ gb for all g. Then the class of
+    e is a subgroup H, and the class of every a is the left coset aH. Conversely, for each subgroup H the relation
+    aH = bH is such a relation.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.only_cosets
+    scope: 'Proved for every group and every equivalence relation that left multiplication respects: the class of
+      e is a subgroup H and the class of each a is aH. Conversely, for every subgroup H the relation aH = bH is an
+      equivalence relation, is respected by left multiplication, and has aH as the class of a.'
+- id: left-is-right
+  place: problem "Every left coset is a right coset"
+  claim: For H ≤ G and g in G, the only subgroup K with gH = Kg is gHg⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.left_is_right
+    scope: For every group G, subgroup H and element g, the set gHg⁻¹ is a subgroup K with gH = Kg, and every subgroup
+      K with gH = Kg is equal to it as a set.
+- id: coset-without-subgroup
+  place: neighbours
+  claim: A non-empty subset S of a group is a left coset of some subgroup exactly when ab⁻¹c is in S for all a, b,
+    c in S, and then s⁻¹S is that subgroup for every s in S.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.coset_without_subgroup
+    scope: 'For every non-empty subset S of every group: S is a left coset of some subgroup exactly when ab⁻¹c is
+      in S for all a, b, c in S. In that case s⁻¹S is a subgroup of which S is the left coset by s, for every s in
+      S. If S is a left coset of H, then s⁻¹S = H for every s in S.'
+- id: not-a-fibre
+  place: neighbours
+  claim: Every non-empty fibre of a group homomorphism is a left coset of its kernel. If H ≤ G is not normal, then
+    no left coset of H is a fibre of a homomorphism from G.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.not_a_fibre
+    scope: For every homomorphism between any two groups, each non-empty fibre is a left coset of the kernel. If H
+      is not normal in G, no left coset of H is a fibre of any homomorphism from G to any group.
+- id: not-a-subgroup-no-relation
+  place: table of rivals
+  claim: For a subset S of a group, if “a⁻¹b is in S” is an equivalence relation then S is a subgroup.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.not_a_subgroup_no_relation
+    scope: 'For every subset S of every group: if "a⁻¹b is in S" is an equivalence relation, then S is a subgroup.
+      If S is not a subgroup, at least one of reflexivity, symmetry and transitivity fails.'
+- id: two-sided
+  place: the text
+  claim: If an equivalence relation on a group is respected by multiplication on both sides, then the class of e is
+    a normal subgroup.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.two_sided
+    scope: For every equivalence relation on a group that multiplication on both sides respects, the class of e is
+      a normal subgroup N, and the class of each a is aN. That the classes can then be multiplied is not part of the
+      theorem.
+- id: conjugates
+  place: neighbours, here and on the page All cosets have the same size
+  claim: All conjugates gHg⁻¹ contain e, and they partition G exactly when H = G. And haH = aH exactly when a⁻¹ha
+    is in H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.conjugates
+    scope: 'For every subgroup H of every group: all conjugates contain e, so no two are disjoint; they partition
+      G exactly when H = G; and haH = aH exactly when a⁻¹ha is in H. That a conjugate is a subgroup is proved in left_is_right.'
+- id: right-mirror
+  place: table of rivals
+  claim: Let ~ be an equivalence relation on a group that right multiplication respects. Then its classes are the
+    right cosets of a subgroup, and conversely. Left multiplication need not respect them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.right_mirror
+    scope: For every group and every equivalence relation that right multiplication respects, the class of e is a
+      subgroup H and the class of each a is Ha. Conversely, for every subgroup H the relation Ha = Hb is such a relation.
+      For H = {e, (1 2)} in S3 left multiplication does not respect it.

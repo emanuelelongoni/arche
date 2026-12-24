@@ -80,7 +80,7 @@ Coset, same size, when equal, partition, uniform fibres, Lagrange. They need eac
 
 ## What was checked, and what was not
 
-- **Lean.** All 51 fixed drills, the 10 families with changing numbers (1848 cases) and the 34 claims in [claims.yaml](claims.yaml) have certificates in `lean/Arche/Drills/`, written by Opus 5.6 subagents. Each `scope` says what the theorem covers. The printed text of a case is not part of a theorem.
+- **Lean.** All 51 fixed drills, the 10 families with changing numbers (1848 cases) and the 34 claims of the prose (in [claims.yaml](claims.yaml), and for the six pages in [library/pages](../../../library/pages/README.md)) have certificates in `lean/Arche/Drills/`, written by Opus 5.6 subagents. Each `scope` says what the theorem covers. The printed text of a case is not part of a theorem.
 - **A second computation.** `tools/drills.py` works out every case again from the definitions. `prototype/check.py` does so for 22 statements in the prose and for the tilings of $\mathbb{Z}/12$.
 - **On the page.** Every fixed drill and 1846 of the 1848 cases were answered through the page, at 1280 and at 390 pixels, and every key was accepted.
 - **Reviewed.** Codex (GPT-6) reviewed the mathematics at `2f219ed99` on pull request 1215 and asked for corrections in 22 points, which have been made. Nobody but the writer and its subagents has read the corrected version.
@@ -88,8 +88,8 @@ Coset, same size, when equal, partition, uniform fibres, Lagrange. They need eac
 
 ## On the site
 
-The reading `dev.grp.cosets.lagrange.equal-cosets` has these additions in its own source now, and the site shows them (`web/DESIGN.md`, "Drills"). The three proposed problems and the six pages are not there yet: the problems need atoms, and the pages need their places on the pages of the statements.
+The reading `dev.grp.cosets.lagrange.equal-cosets` has these additions in its own source now, and the site shows them (`web/DESIGN.md`, "Drills"). The six pages are on the site too, on the pages of their atoms: their text is in [library/pages](../../../library/pages/README.md), and what is changed there is not changed in `prototype/pages.js`. The three proposed problems are not there yet, because they need atoms.
 
 ## Files
 
-`claims.yaml` the claims of the prose; in `prototype/`: `reading.js` what is added to the reading; `assignments.js` the end of the inquiry; `pages.js` the six pages; `engine.js` the exercise, the pile, the bubble, the input; `app.js` the rooms and the margin; `text.js` and `drills.js` written by `build.py`; `check.py` the second computation for the prose. The figures are drawn by `tools/drill_figures.py`.
+`claims.yaml` the claims of the prose, without those of the six pages; in `prototype/`: `reading.js` what is added to the reading; `assignments.js` the end of the inquiry; `pages.js` the six pages; `engine.js` the exercise, the pile, the bubble, the input; `app.js` the rooms and the margin; `text.js` and `drills.js` written by `build.py`; `check.py` the second computation for the prose. The figures are drawn by `tools/drill_figures.py`.

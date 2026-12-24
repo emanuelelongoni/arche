@@ -1,0 +1,24 @@
+id: x.comb.tally.primes
+kind: problem
+cluster: comb-tally
+status: draft
+title: Counting primes without finding them
+gist: The primes up to a bound are to be counted from the small primes alone.
+body: |-
+  (a) How many of the numbers $1,2,\ldots,120$ are divisible by none of the primes $2,3,5,7$?
+
+  (b) Use (a) to find the number of primes up to $120$. Why is it enough to look at these four primes?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: The numbers that no small prime divides lie outside several sets.
+exercises:
+- atom: comb.count.inclusion-exclusion
+  capability: select
+cue: hinted
+difficulty:
+- coordination

@@ -1,0 +1,33 @@
+id: x.lin.spaces.unit-law
+kind: problem
+cluster: lin-spaces
+status: draft
+title: The law that seems to say nothing
+gist: What is left of a vector space if one forgets to ask that one times a vector is the vector.
+body: |-
+  Let $K$ be a field. Let $V$ be a commutative group, written additively, with a scaling $K\times V\to V$ that satisfies
+  $$(rs)v=r(sv),\qquad(r+s)v=rv+sv,\qquad r(v+w)=rv+rw$$
+  for all $r,s\in K$ and $v,w\in V$. The law $1v=v$ is not required.
+
+  (a) Give an example in which $1v=v$ fails.
+
+  (b) Let $V_1=\{v\in V:1v=v\}$ and $V_0=\{v\in V:rv=0\text{ for all }r\in K\}$. Show that every $v\in V$ is $v=a+b$ with exactly one $a\in V_1$ and exactly one $b\in V_0$.
+
+  (c) What does the law $1v=v$ exclude?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know the list of laws from which one is removed.
+- atom: lin.maps.direct
+  capability: read
+  reason: Know what it means that a space is the direct sum of two subspaces.
+exercises:
+- atom: lin.maps.vector-laws
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

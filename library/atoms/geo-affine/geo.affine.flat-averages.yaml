@@ -1,0 +1,28 @@
+id: geo.affine.flat-averages
+kind: statement
+cluster: geo-affine
+status: draft
+title: Flats are the sets that contain all averages of their points
+gist: A set of points is a flat as soon as no average of its points leads out of it, and usually lines are enough
+  to test this.
+body: |-
+  Let $F$ be a non-empty set of points in an affine space over a field $K$.
+
+  (a) $F$ is a flat if and only if every average of points of $F$ lies in $F$.
+
+  (b) If $K$ has more than two elements, $F$ is a flat if and only if it contains with any two different points the line through them.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.flat
+  capability: read
+  reason: Know what has to be shown for a set of points.
+- atom: geo.affine.average
+  capability: read
+  reason: The condition speaks of averages.
+relations:
+- relation: contrasts-with
+  target: geo.convex.hull
+  reason: For convex sets only the averages with weights that are at least 0 are required.

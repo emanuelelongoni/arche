@@ -34,7 +34,7 @@ body: |-
 
   The second equality exchanges $k$ and $h'$, an element of $K$ and an element of $H$, which commute by hypothesis. The third exchanges $h$ with $h'$ and $k$ with $k'$: by (b), $H$ and $K$ are abelian, being subgroups other than $Q_8$. The fourth exchanges $h$ and $k'$, again an element of $H$ and an element of $K$. So any two elements of $Q_8$ commute. But $AB = C$ and $BA = -C$ by part 2 of [[grp.zoo.q8-multiplication]], and $C \ne -C$. This contradiction shows $HK \ne Q_8$.
 
-  *Step 4.* The consequences. An internal direct product and an internal semidirect product of $H$ and $K$ both require $H \cap K = \lbrace I \rbrace$ and $HK = Q_8$, which Step 2 excludes when both subgroups are different from $Q_8$. An internal central product requires $HK = Q_8$ with $H$ and $K$ commuting elementwise, which Step 3 excludes. $\blacksquare$
+  *Step 4.* The consequences. An internal direct product ([[grp.products.direct-factor]]) and an internal semidirect product ([[grp.products.semidirect-decomposition]]) of $H$ and $K$ both require $H \cap K = \lbrace I \rbrace$ and $HK = Q_8$, which Step 2 excludes when both subgroups are different from $Q_8$. An internal central product ([[grp.pgroups.central-product]]) requires $HK = Q_8$ with $H$ and $K$ commuting elementwise, which Step 3 excludes. $\blacksquare$
 
   *Remarks*
 
@@ -99,11 +99,23 @@ requires:
 - atom: grp.foundations.cyclic-is-abelian
   capability: apply
   reason: Each proper subgroup is cyclic, and part 2 needs it to be abelian.
+- atom: grp.products.direct-factor
+  capability: apply
+  reason: Step 4 takes from its conditions the trivial intersection and HK = Q_8, the pair that Step 2 excludes.
+- atom: grp.products.semidirect-decomposition
+  capability: apply
+  reason: Step 4 takes from its two conditions the same trivial intersection and HK = Q_8, excluded by Step 2 without using normality.
+- atom: grp.pgroups.central-product
+  capability: apply
+  reason: Step 4 takes from the internal form that HK = Q_8 with H and K commuting elementwise, the pair that Step 3 excludes; no trivial intersection is asked.
 references:
 - grp.zoo.q8
 - grp.zoo.q8-subgroup-lattice
 - grp.foundations.cyclic-is-abelian
 - grp.zoo.q8-multiplication
+- grp.products.direct-factor
+- grp.products.semidirect-decomposition
+- grp.pgroups.central-product
 source:
   path: library/migration/source/blueprint/grp.products.yaml
   first: 778

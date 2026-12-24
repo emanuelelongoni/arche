@@ -10,6 +10,11 @@ import Arche.Lessons.DynamicsTwo.Kneading
 import Arche.Lessons.DynamicsTwo.Mahler
 import Arche.Lessons.DynamicsTwo.PeriodDoubling
 import Arche.Lessons.DynamicsTwo.VariationalSubshift
+import Arche.Lessons.LogicTwo.Components
+import Arche.Lessons.LogicTwo.GoodsteinHardy
+import Arche.Lessons.LogicTwo.HilbertTenth
+import Arche.Lessons.LogicTwo.SecondIncompleteness
+import Arche.Lessons.LogicTwo.StronglyMinimal
 import Arche.Lessons.Shor.FactorFromOrder
 import Arche.Lessons.Shor.Fifteen
 import Arche.Lessons.Shor.FourierGates

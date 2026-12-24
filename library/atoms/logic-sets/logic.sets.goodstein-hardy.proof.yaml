@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* For $x\ge1$ and $\varepsilon>0$ we have $P_x(\omega^\varepsilon)=\omega^{P_x(\varepsilon)}\cdot(x-1)+P_x(\omega^{P_x(\varepsilon)})$. Use induction on $\varepsilon$. If $\varepsilon=\delta+1$, then $\omega^\varepsilon[x]=\omega^\delta\cdot x=\omega^\delta\cdot(x-1)+\omega^\delta$, so by the first step $P_x(\omega^\varepsilon)=\omega^\delta(x-1)+P_x(\omega^\delta)$, and $\delta=P_x(\varepsilon)$. Here $P_x(\omega^0)=P_x(1)=0$. If $\varepsilon$ is a limit, then $P_x(\omega^\varepsilon)=P_x(\omega^{\varepsilon[x]})$ and $P_x(\varepsilon)=P_x(\varepsilon[x])$, and the claim for $\varepsilon[x]<\varepsilon$ gives it for $\varepsilon$.
 
-  *Step 3.* For $x\ge2$ and $M\ge1$ we have $o_x(M-1)=P_x(o_x(M))$. Use induction on $M$. Let $x^e$ be the lowest power of $x$ with a nonzero digit in $M$, and $M=R+x^e$. All terms of $R$ in base $x$ have exponents at least $e$, so $o_x(M)=o_x(R)+\omega^{o_x(e)}$ is a normal form. Moreover $M-1=R+(x^e-1)$, and $x^e-1$ has only exponents below $e$, so $o_x(M-1)=o_x(R)+o_x(x^e-1)$. By the first step it suffices to show $o_x(x^e-1)=P_x(\omega^{o_x(e)})$. For $e=0$ both sides are $0$. For $e\ge1$ we have $x^e-1=(x-1)x^{e-1}+(x^{e-1}-1)$, so $o_x(x^e-1)=\omega^{o_x(e-1)}(x-1)+o_x(x^{e-1}-1)$. By induction, as $e<M$ and $x^{e-1}\le M$, we have $o_x(e-1)=P_x(o_x(e))$ and $o_x(x^{e-1}-1)=P_x(\omega^{o_x(e-1)})$. The second step with $\varepsilon=o_x(e)$ gives the claim.
+  *Step 3.* For $x\ge2$ and $M\ge1$ we have $o_x(M-1)=P_x(o_x(M))$. Use induction on $M$. Let $x^e$ be the lowest power of $x$ with a nonzero digit in $M$, and $M=R+x^e$. All terms of $R$ in base $x$ have exponents at least $e$, so $o_x(M)=o_x(R)+\omega^{o_x(e)}$ is a normal form. Moreover $M-1=R+(x^e-1)$, and $x^e-1$ has only exponents below $e$, so $o_x(M-1)=o_x(R)+o_x(x^e-1)$. By the first step it suffices to show $o_x(x^e-1)=P_x(\omega^{o_x(e)})$. For $e=0$ both sides are $0$. For $e\ge1$ we have $x^e-1=(x-1)x^{e-1}+(x^{e-1}-1)$, so $o_x(x^e-1)=\omega^{o_x(e-1)}(x-1)+o_x(x^{e-1}-1)$. By induction, as $e<M$ and $x^{e-1}<x^e\le M$, we have $o_x(e-1)=P_x(o_x(e))$ and $o_x(x^{e-1}-1)=P_x(\omega^{o_x(e-1)})$. The second step with $\varepsilon=o_x(e)$ gives the claim.
 
   *Step 4.* For $0<\alpha<\varepsilon_0$ and every $x$ we have $H_\alpha(x)=H_{P_x(\alpha)}(x+1)$. Follow the recursion of $P_x$. For $\alpha=\beta+1$ this is the definition. For a limit, $H_\alpha(x)=H_{\alpha[x]}(x)$ and $P_x(\alpha)=P_x(\alpha[x])$.
 
@@ -65,3 +65,13 @@ steps:
   after:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/LogicTwo/GoodsteinHardy.lean
+  declaration: Arche.Lessons.LogicTwo.GoodsteinHardy.goodsteinHardy
+  scope: Fundamental sequences, the Hardy functions and P_x are formalised as their graphs (inductive relations
+    on ordinals), with the normal form γ + ω^β expressed by ω^β ∣ γ; the theorem proves α[x] unique and below α,
+    H a function, and that the Goodstein sequence of n (seq of logic.sets.goodstein.proof, ordinals o_b by its Rep)
+    first reaches 0 at step H_{o_2(n)}(3) − 3. Steps 1 to 5 follow the prose (step 1 by induction on the recursion
+    of P_x, step 3 by strong induction on M with M = R + x^e and the base-x additivity of o_x, step 5 by induction
+    on the ordinal); ε₀ is not named, since the relations need no bound, and the worked examples (H_n, H_ω, H_{ω²},
+    n = 3) are not formalised.

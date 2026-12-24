@@ -1,0 +1,39 @@
+id: logic.types.strongly-minimal
+kind: statement
+cluster: logic-types
+status: draft
+title: Theories in which one can count dimensions
+gist: If every definable set of elements is finite or has a finite complement, each model has a dimension that determines
+  it.
+body: |-
+  Let $T$ be a complete theory in a countable language, all of whose models are infinite. $T$ is called *strongly minimal* if for every model $M$ of $T$, every formula $\varphi(x,y_1,\ldots,y_m)$ and every $c\in M^m$ the set
+  $$\varphi(M,c)=\{x\in M:M\models\varphi(x,c)\}$$
+  is finite or has a finite complement in $M$.
+
+  Let $M$ be a model of a strongly minimal theory $T$. For $A\subseteq M$ let $\operatorname{acl}(A)$ be the union of all finite sets $\varphi(M,c)$, where $c$ consists of elements of $A$. A set $B\subseteq M$ is *independent* if $b\notin\operatorname{acl}(B\setminus\{b\})$ for all $b\in B$. An independent set $B$ with $\operatorname{acl}(B)=M$ is a *basis* of $M$.
+
+  (a) (Exchange) If $A\subseteq M$ and $b,c\in M$ with $c\in\operatorname{acl}(A\cup\{b\})$ and $c\notin\operatorname{acl}(A)$, then $b\in\operatorname{acl}(A\cup\{c\})$.
+
+  (b) $M$ has a basis, and any two bases have the same cardinality. It is called the *dimension* of $M$.
+
+  (c) Two models of $T$ with the same dimension are isomorphic.
+
+  (d) For every uncountable cardinal $\kappa$ the theory $T$ has a model with $\kappa$ elements, and any two such models are isomorphic.
+
+  *Examples*
+
+  The theory of infinite vector spaces over a fixed countable field $K$, with a function symbol for the multiplication by each element of $K$, is strongly minimal. Here $\operatorname{acl}(A)$ is the subspace that $A$ generates. The theory $ACF_p$ of the algebraically closed fields of characteristic $p$ is strongly minimal, and there the dimension is the transcendence degree.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.types.type
+  capability: read
+  reason: Use formulas with parameters and the description of an element by all formulas that hold for it.
+- atom: logic.models.structure
+  capability: read
+  reason: Use structures, complete theories and elementary substructures.
+parts:
+- id: examples
+  title: Examples

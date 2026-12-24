@@ -1,0 +1,50 @@
+id: top.cells.complex
+kind: definition
+cluster: top-cells
+status: draft
+title: Cell complexes
+gist: A cell complex is built from points by attaching balls along their borders, in the order of the dimension.
+body: |-
+  *Attaching cells*
+
+  Let $D^n$ be the closed unit ball in $\mathbb R^n$ and $S^{n-1}$ its border, so $D^0$ is a point and $S^{-1}=\emptyset$. Let $Y$ be a space and $\varphi_\alpha:S^{n-1}\to Y$ continuous maps for $\alpha$ in a set $J$. The space
+  $$Y\cup_\varphi\bigcup_{\alpha\in J}e_\alpha$$
+  is the disjoint union of $Y$ and one copy $D^n_\alpha$ of $D^n$ for each $\alpha$, where each $x\in S^{n-1}_\alpha$ is identified with $\varphi_\alpha(x)$. A set in it is open if its preimages in $Y$ and in all $D^n_\alpha$ are open. The image $e_\alpha$ of the open ball in $D^n_\alpha$ is an *open cell* of dimension $n$. The map $\varphi_\alpha$ is its *attaching map*, and the map $\Phi_\alpha:D^n\to Y\cup_\varphi\bigcup e_\alpha$ is its *characteristic map*. The space $Y$ is a closed subspace.
+
+  *The definition*
+
+  A *CW complex* is a space $X$ with subspaces $X^0\subseteq X^1\subseteq X^2\subseteq\cdots$ such that
+
+  1. $X^0$ is a discrete space, its points are the cells of dimension $0$,
+  2. $X^n$ arises from $X^{n-1}$ by attaching cells of dimension $n$, possibly none,
+  3. $X$ is the union of all $X^n$, and a set $A\subseteq X$ is closed if and only if $A\cap X^n$ is closed in $X^n$ for all $n$.
+
+  The space $X^n$ is the *$n$-skeleton*. As a set, $X$ is the disjoint union of its open cells. A map $f:X\to Y$ is continuous if and only if all $f\circ\Phi_\alpha:D^n\to Y$ are continuous. The complex is *finite* if it has finitely many cells. Then it is compact. It has the *dimension* $\le n$ if $X=X^n$. We quote that every CW complex is a Hausdorff space, and that $X\times[0,1]$ is again a CW complex, with the cells $e\times\{0\}$, $e\times\{1\}$ and $e\times(0,1)$.
+
+  A *subcomplex* $A$ is a union of open cells of $X$ that contains with each cell $e_\alpha$ the set $\Phi_\alpha(D^n)$. It is closed in $X$ and is itself a CW complex. The pair $(X,A)$ is called a *CW pair*.
+
+  *Examples*
+
+  - $S^n$ has one cell of dimension $0$ and one of dimension $n$. The attaching map is constant.
+  - $S^n$ also has two cells in each dimension $0,\ldots,n$. The equator $S^{n-1}$ is the $(n-1)$-skeleton, and the open hemispheres are the cells of dimension $n$.
+  - For a finite simplicial complex $K$ the space $|K|$ has one cell for each simplex.
+  - Let $\mathbb{CP}^n$ be the space of the lines in $\mathbb C^{n+1}$. The lines in $\mathbb C^n$ form $\mathbb{CP}^{n-1}$. Every other line contains exactly one vector $(z,\sqrt{1-|z|^2})$ with $|z|<1$. So $\mathbb{CP}^n$ arises from $\mathbb{CP}^{n-1}$ by attaching one cell of dimension $2n$, with the attaching map $S^{2n-1}\to\mathbb{CP}^{n-1}$ that sends a unit vector to its line. So it has one cell in each of the dimensions $0,2,\ldots,2n$. In the same way the real projective space $\mathbb{RP}^n$ has one cell in each of the dimensions $0,1,\ldots,n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: recognise
+  reason: The space of a finite simplicial complex is an example.
+relations:
+- relation: generalises
+  target: top.simplicial.complex
+  reason: A cell may be attached by any continuous map of its border.
+parts:
+- id: attaching-cells
+  title: Attaching cells
+- id: the-definition
+  title: The definition
+- id: examples
+  title: Examples

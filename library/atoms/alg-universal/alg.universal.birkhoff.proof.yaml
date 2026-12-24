@@ -1,0 +1,56 @@
+id: alg.universal.birkhoff.proof
+kind: proof
+cluster: alg-universal
+status: draft
+title: Every algebra is an image of the free one
+gist: An algebra that satisfies all identities of the class is a quotient of the free algebra on its own elements,
+  and the free algebra belongs to the class.
+body: |-
+  *The argument*
+
+  *Step 1.* A variety is closed under the three constructions. Let $t\approx t'$ hold in $A$, and let $f:A\to B$ be a surjective homomorphism. A map $b:X\to B$ is $f\circ a$ for some $a:X\to A$, and $t(b)=f(t(a))=f(t'(a))=t'(b)$. For a subalgebra the evaluations are among those of $A$. In a product, terms are evaluated in each component.
+
+  *Step 2.* If $\mathcal K$ satisfies (b), it contains the algebra $F_{\mathcal K}(X)$ for every set $X$. By [[alg.universal.free]] this algebra is isomorphic to a subalgebra of a product of members of $\mathcal K$.
+
+  *Step 3.* If $\mathcal K$ satisfies (b), it is the class of all algebras in which all identities of $\mathcal K$ hold. Here identities over the countable set $\{x_1,x_2,\ldots\}$ are meant, and they form a set. Let $A$ be an algebra in which they hold. Then every identity over any set of variables that holds in $\mathcal K$ holds in $A$, since it contains only finitely many variables, and these can be renamed. Let $X=A$ as a set, and let $a:X\to A$ be the identity map. By [[alg.universal.free]] there is a homomorphism $F_{\mathcal K}(X)\to A$ with $\bar x\mapsto x$. It is surjective. By Step 2 and closure under images, $A$ belongs to $\mathcal K$. $\blacksquare$
+
+  *Remarks*
+
+  Fields are not closed under products, so no set of identities describes them. Finite groups are closed under images and subalgebras, but only under finite products. Torsion-free commutative groups are closed under subalgebras and products, and not under images.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: alg.universal.birkhoff
+requires:
+- atom: alg.universal.free
+  capability: apply
+  reason: It places the free algebra into a product of members of the class and lets it map onto the given algebra.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A variety is closed under the three constructions.
+- id: s2
+  output: If $\mathcal K$ satisfies (b), it contains the algebra $F_{\mathcal K}(X)$ for every set $X$.
+- id: s3
+  output: If $\mathcal K$ satisfies (b), it is the class of all algebras in which all identities of $\mathcal K$
+    hold.
+hypotheses:
+- hypothesis: $\mathcal K$ is closed under products and subalgebras
+  used_in:
+  - s2
+- hypothesis: $\mathcal K$ is closed under homomorphic images
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/UniversalAlgebra/Birkhoff.lean
+  declaration: Arche.Lessons.UniversalAlgebra.Birkhoff.birkhoff
+  scope: 'The equivalence of (a) and (b) for a class of algebras, by Steps 1 to 3: closure, the free algebra as
+    a member, and each algebra as an image of the free algebra on its own elements, with the renaming of the finitely
+    many variables written out. Signature, algebras and index sets lie in one universe; closure under isomorphism
+    is not needed as a hypothesis, because it follows from either condition; identities over any set of variables
+    are shown to give the same classes. The remarks are not formalised.'

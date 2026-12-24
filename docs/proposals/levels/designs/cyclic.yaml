@@ -12,6 +12,7 @@ readings:
   - id: integers
     question: What are the subgroups of the integers?
     role: spine
+    exists: dev.grp.foundations.subgroups-of-z.least-element
     answer: >-
       The multiples of one number, $n\mathbb{Z}$ with $n \ge 0$. If a subgroup is not zero, its smallest positive
       element generates it, by division with remainder. Containing means dividing: $m\mathbb{Z} \supseteq n\mathbb{Z}$
@@ -46,6 +47,7 @@ readings:
   - id: every-divisor
     question: Why has a cyclic group one subgroup for each divisor?
     role: spine
+    exists: dev.grp.foundations.subgroups-of-cyclic.every-divisor
     answer: >-
       Let $g$ have finite order $n$. The subgroups of $\langle g \rangle$ are those of the integers that contain
       $n\mathbb{Z}$, seen through $k \mapsto g^k$, and these belong to the positive divisors of $n$. The subgroup of
@@ -81,6 +83,7 @@ readings:
   - id: counts
     question: Which counts betray a cyclic group?
     role: spine
+    exists: dev.grp.foundations.cyclic-by-counting.counts
     answer: >-
       The numbers of solutions of $x^d = e$. A finite group is cyclic exactly when for each $d \ge 1$ there are at
       most $d$ solutions. Elements of order $d$ come in blocks of $\varphi(d)$, one block for each cyclic subgroup of
@@ -115,6 +118,7 @@ readings:
   - id: units-prime
     question: Why are the units modulo a prime cyclic?
     role: spine
+    exists: dev.grp.foundations.primitive-root-mod-p.units-of-a-prime
     answer: >-
       Because modulo a prime a polynomial of degree $d$ whose leading coefficient is not zero has at most $d$ roots.
       So $x^d = 1$ never has more than $d$ solutions, and the count does the rest. The same holds for every finite
@@ -147,6 +151,7 @@ readings:
   - id: units-general
     question: For which $n$ are the units modulo $n$ cyclic?
     role: bridge
+    exists: dev.grp.homs.cyclic-unit-groups.which-moduli
     joins: [direct, split-ring]
     answer: >-
       For $1$, $2$, $4$, and for $p^e$ and $2p^e$ with an odd prime $p$ and $e \ge 1$. The units modulo $n$ split into

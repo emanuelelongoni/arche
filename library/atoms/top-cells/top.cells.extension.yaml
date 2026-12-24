@@ -1,0 +1,32 @@
+id: top.cells.extension
+kind: statement
+cluster: top-cells
+status: draft
+title: Deformations and cell complexes
+gist: Deformations extend from a subcomplex to the whole complex, and maps can be moved off the cells of too large
+  dimension.
+body: |-
+  Let $X$ be a CW complex and $A\subseteq X$ a subcomplex.
+
+  (a) A compact subset of $X$ meets only finitely many open cells. So it lies in some $X^n$.
+
+  (b) *Homotopies extend.* Let $f:X\to Y$ be continuous and $h:A\times[0,1]\to Y$ a homotopy with $h(a,0)=f(a)$ for $a\in A$. There is a homotopy $H:X\times[0,1]\to Y$ with $H(x,0)=f(x)$ for $x\in X$ and $H=h$ on $A\times[0,1]$.
+
+  (c) *Maps can be moved into the skeleton.* Let $P$ be a CW complex of dimension $\le n$ and $Q$ a subcomplex of $P$, and let $g:P\to X$ be continuous with $g(Q)\subseteq X^n$. There is a homotopy from $g$ to a map into $X^n$ that is constant on $Q$.
+
+  (d) *The attaching map matters only up to homotopy.* Let $Y$ be a space, and let $\varphi,\psi:S^{n-1}\to Y$ be homotopic. Then there is a homotopy equivalence $Y\cup_\varphi e^n\to Y\cup_\psi e^n$ that is the identity on $Y$. If $u:Y\to Y'$ is a homotopy equivalence, then $u$ extends to a homotopy equivalence $Y\cup_\varphi e^n\to Y'\cup_{u\varphi}e^n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.cells.complex
+  capability: state
+  reason: It defines cells, skeletons and pairs.
+- atom: top.homotopy.equivalence
+  capability: state
+  reason: It defines homotopies and homotopy equivalences.
+relations:
+- relation: generalises
+  target: top.fibrations.low-spheres
+  reason: A map from a space of small dimension can be deformed until it misses a point in each large cell.

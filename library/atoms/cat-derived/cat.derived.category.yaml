@@ -1,0 +1,46 @@
+id: cat.derived.category
+kind: definition
+cluster: cat-derived
+status: draft
+title: The derived category
+gist: Every map of complexes that is an isomorphism on cohomology is declared invertible.
+body: |-
+  Let $\mathcal A$ be an abelian category. A *complex* $X$ in $\mathcal A$ consists of objects $X^n$ and morphisms $d:X^n\to X^{n+1}$ with $dd=0$, for $n\in\mathbb Z$. Its *shift* $X[1]$ has $X[1]^n=X^{n+1}$ and the differential $-d$.
+
+  *First step: homotopy*
+
+  The category $K(\mathcal A)$ has the complexes as objects. Its morphisms are the maps of complexes modulo homotopy: $f\sim g$ if $f-g=dh+hd$ for morphisms $h:X^n\to Y^{n-1}$. Cohomology $H^n$ is a functor on $K(\mathcal A)$. A morphism $s$ of $K(\mathcal A)$ is a *quasi-isomorphism* if all $H^n(s)$ are isomorphisms.
+
+  *Second step: fractions*
+
+  The *derived category* $D(\mathcal A)$ has the same objects, and a functor $K(\mathcal A)\to D(\mathcal A)$ that sends every quasi-isomorphism to an isomorphism, such that every functor on $K(\mathcal A)$ with this property factors through it in exactly one way. A morphism $X\to Y$ in $D(\mathcal A)$ is written as a *roof*
+  $$X\xleftarrow{\ s\ }X'\xrightarrow{\ f\ }Y,\qquad s\text{ a quasi-isomorphism},$$
+  and is thought of as $fs^{-1}$. Two roofs are equal if a third one lies over both. So a morphism is a class of roofs, and the classes between two objects need not form a set. They do if $\mathcal A$ is small. They also do if $Y^n=0$ for $n<0$ and $\mathcal A$ has enough injectives, although the roofs themselves need not form a set: there is a quasi-isomorphism $j:Y\to J$ into a complex of injective objects with $J^n=0$ for $n<0$, and every morphism $X\to Y$ is $j^{-1}g$ for exactly one $g\in\operatorname{Hom}_{K(\mathcal A)}(X,J)$. We quote this. An isomorphism in $D(\mathcal A)$ is more than an isomorphism of all cohomology objects, and a morphism can be $0$ on all $H^n$ without being $0$: an example is the morphism $\mathbb Z/2\to\mathbb Z[1]$ that belongs to the extension $0\to\mathbb Z\xrightarrow2\mathbb Z\to\mathbb Z/2\to0$.
+
+  *Triangles*
+
+  For a map of complexes $f:X\to Y$ the *cone* $C(f)$ has
+  $$C(f)^n=X^{n+1}\oplus Y^n,\qquad d=\begin{pmatrix}-d&0\\f&d\end{pmatrix}.$$
+  With the inclusion $Y\to C(f)$ and the projection $C(f)\to X[1]$ it gives the sequence
+  $$X\xrightarrow{f}Y\to C(f)\to X[1].$$
+  A *distinguished triangle* in $K(\mathcal A)$ or in $D(\mathcal A)$ is a sequence $X\to Y\to Z\to X[1]$ that is isomorphic there to one of this kind.
+
+  An object $A$ of $\mathcal A$ is regarded as the complex with $A$ in the degree $0$ and $0$ elsewhere. A resolution $0\to A\to J^0\to J^1\to\cdots$ is then a quasi-isomorphism $A\to J^\bullet$. So in $D(\mathcal A)$ an object is isomorphic to each of its resolutions.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: read
+  reason: Complexes are formed in an abelian category as defined there.
+- atom: mod.cone.homotopic-homology
+  capability: read
+  reason: Homotopic maps of complexes agree on cohomology, which is why the homotopy category is a good first step.
+parts:
+- id: first-step-homotopy
+  title: 'First step: homotopy'
+- id: second-step-fractions
+  title: 'Second step: fractions'
+- id: triangles
+  title: Triangles

@@ -17,7 +17,7 @@ choice:
   - 'In $\mathbb{Z}$: the set $\lbrace 0 \rbrace$'
   answer: [4, 5]
 explanation: |-
-  A subset can be the kernel of a ring map exactly when it is a two-sided ideal.
+  A subset can be the kernel of a ring map exactly when it is an ideal.
 
   The empty set is not one, since every ring map sends $0$ to $0$.
 
@@ -25,9 +25,11 @@ explanation: |-
 
   The integers are a subgroup of $\mathbb{Q}$ under addition, but they do not absorb: $\tfrac12 \cdot 1 \notin \mathbb{Z}$.
 
-  The matrices whose first column is zero absorb on the left and not on the right, as the witness in this section shows.
+  The matrices whose first column is zero form a left ideal, but not a right ideal. For example
 
-  The matrices with even entries are closed under sums and negatives. If $A$ has even entries and $B$ is any integer matrix, then each entry of $AB$ and of $BA$ is a sum of products in which one factor is an entry of $A$, so it is even. This is a two-sided ideal $I$, and it is the kernel of the projection $M_2(\mathbb{Z}) \to M_2(\mathbb{Z})/I$.
+  $$\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} .$$
+
+  The matrices with even entries are closed under sums and negatives. If $A$ has even entries and $B$ is any integer matrix, then each entry of $AB$ and of $BA$ is a sum of products in which one factor is an entry of $A$, so it is even. This is an ideal $I$, and it is the kernel of the projection $M_2(\mathbb{Z}) \to M_2(\mathbb{Z})/I$.
 
   The set $\lbrace 0 \rbrace$ is the kernel of the identity map of $\mathbb{Z}$.
 lean:

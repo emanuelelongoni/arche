@@ -1,0 +1,37 @@
+id: top.bundles.characteristic-classes
+kind: statement
+cluster: top-bundles
+status: draft
+title: Stiefel–Whitney classes and Chern classes
+gist: The relation between the powers of one class on the bundle of lines defines the characteristic classes of
+  a vector bundle.
+body: |-
+  Let $K=\mathbb R$, $R=\mathbb F_2$, $d=1$, or let $K=\mathbb C$, $R=\mathbb Z$, $d=2$. Let $X$ be a compact Hausdorff space and $E$ a $K$-vector bundle of rank $k$ over $X$. For $k\ge1$ there are by [[top.bundles.projective-bundle]] (c) unique elements $c_i(E)\in H^{di}(X;R)$, $1\le i\le k$, with
+  $$a_E^k+\pi^*c_1(E)\cup a_E^{k-1}+\cdots+\pi^*c_{k-1}(E)\cup a_E+\pi^*c_k(E)=0\quad\text{in }H^{dk}(P(E);R).$$
+  Let $c_0(E)=1$ and $c_i(E)=0$ for $i>k$, and let $c(E)=1+c_1(E)+\cdots+c_k(E)$. In the real case one writes $w_i(E)$ and $w(E)$ and speaks of the *Stiefel–Whitney classes*. In the complex case these are the *Chern classes*. If $X$ is not connected and the rank is not constant, this is done on each of the finitely many open and closed sets where the rank is constant.
+
+  (a) If $E\cong F$, then $c(E)=c(F)$. For every continuous map $f:X'\to X$ of compact Hausdorff spaces $c(f^*E)=f^*c(E)$.
+
+  (b) $c(E\oplus F)=c(E)\cup c(F)$.
+
+  (c) For a line bundle $L$ the class $c_1(L)$ is that of [[top.bundles.line-classes]]. So $w(\gamma)=1+a$ for the bundle $\gamma$ of the lines over $\mathbb{RP}^n$, where $a$ generates $H^1(\mathbb{RP}^n;\mathbb F_2)$ for $n\ge1$. For a trivial bundle $c(E)=1$.
+
+  (d) A rule that assigns to each vector bundle $E$ over a compact Hausdorff space $X$ an element $c'(E)$ of $\bigoplus_iH^i(X;R)$ and that satisfies (a), (b) and $c'(L)=1+c_1(L)$ for all line bundles $L$ is equal to $c$ on all bundles of rank $\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.projective-bundle
+  capability: state
+  reason: The classes are the coefficients of a relation in the cohomology of the bundle of lines.
+- atom: top.bundles.line-classes
+  capability: state
+  reason: It defines the first class of a line bundle.
+relations:
+- relation: illuminates
+  target: top.bundles.stiefel-whitney
+  reason: It constructs the classes whose existence is quoted there.
+- relation: uses
+  target: top.bundles.complement
+  reason: The uniqueness needs that a line bundle in a vector bundle has a complement.

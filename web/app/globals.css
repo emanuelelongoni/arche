@@ -861,6 +861,11 @@ summary::marker {
   font-weight: 400;
   text-align: left;
 }
+/* A long answer must not push its menu out of the card. */
+.match td:last-child {
+  width: 56%;
+  max-width: 0;
+}
 .match td[aria-hidden] {
   color: var(--ink-4);
 }
@@ -1002,6 +1007,10 @@ summary::marker {
   }
   .match tr {
     padding: 8px 0;
+  }
+  .match td:last-child {
+    width: auto;
+    max-width: none;
   }
   .match td[aria-hidden] {
     display: none;

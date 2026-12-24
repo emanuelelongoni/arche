@@ -1,0 +1,42 @@
+id: logic.proof-theory.gentzen
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Gentzen's consistency proof
+gist: If proofs in arithmetic are written as infinite trees without induction, all detours can be removed at the
+  price of larger ordinals, and then a contradiction is visibly impossible.
+body: |-
+  Let $\omega_0(\alpha)=\alpha$ and $\omega_{k+1}(\alpha)=\omega^{\omega_k(\alpha)}$. Let $\varepsilon_0$ be the least upper bound of $\omega_0(\omega),\omega_1(\omega),\omega_2(\omega),\ldots$. It is the smallest ordinal $\varepsilon$ with $\omega^\varepsilon=\varepsilon$.
+
+  We consider formulas of $\mathrm{PA}$ without free variables and do not distinguish formulas that differ only in terms with the same value. The *rank* of a formula is the number of the signs $\land,\lor,\forall,\exists$ in it. For a finite set $\Gamma$ of such formulas, an ordinal $\alpha$ and $r\in\mathbb N$ define $\vdash^\alpha_r\Gamma$ by recursion on $\alpha$. It holds if one of the following cases applies.
+
+  - $\Gamma$ contains a true equation or a true negated equation.
+  - $A\land B\in\Gamma$, and $\vdash^\beta_r\Gamma,A$ and $\vdash^\gamma_r\Gamma,B$ for some $\beta,\gamma<\alpha$.
+  - $A\lor B\in\Gamma$, and $\vdash^\beta_r\Gamma,A$ or $\vdash^\beta_r\Gamma,B$ for some $\beta<\alpha$.
+  - $\forall x\,A(x)\in\Gamma$, and for every $n\in\mathbb N$ there is $\beta_n<\alpha$ with $\vdash^{\beta_n}_r\Gamma,A(\overline n)$.
+  - $\exists x\,A(x)\in\Gamma$, and $\vdash^\beta_r\Gamma,A(\overline n)$ for some $n\in\mathbb N$ and $\beta<\alpha$.
+  - (Cut) There are a formula $C$ of a rank smaller than $r$ and $\beta,\gamma<\alpha$ with $\vdash^\beta_r\Gamma,C$ and $\vdash^\gamma_r\Gamma,\neg C$.
+
+  (a) If $\mathrm{PA}\vdash A$ for a formula $A$ without free variables, there are $m,r\in\mathbb N$ with $\vdash^{\omega+m}_r\{A\}$.
+
+  (b) If $\vdash^\alpha_{r+1}\Gamma$, then $\vdash^{\omega^\alpha}_r\Gamma$.
+
+  (c) So everything that $\mathrm{PA}$ proves has a derivation without cuts of a height smaller than $\varepsilon_0$. There is no derivation without cuts of the empty set. Hence $\mathrm{PA}$ does not prove $0=S0$.
+
+  *What Gentzen's theorem says about the means of proof*
+
+  That $\mathrm{PA}$ is free of contradiction also follows at once from the fact that its axioms are true in $\mathbb N$. The point is that the proof described here can be carried out with much weaker means. The infinite trees that occur are given by finite descriptions, and the only step that goes beyond simple computations with finite objects is the induction along the ordinals smaller than $\varepsilon_0$, written in normal form, for a decidable property. We quote this. By [[logic.diagonal.second-incompleteness]] this induction can therefore not be proved in $\mathrm{PA}$. Gentzen also showed that $\mathrm{PA}$ proves the induction along the ordinals smaller than $\alpha$ for each single $\alpha<\varepsilon_0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the theory and its formulas.
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Use sums of powers of ω.
+parts:
+- id: what-gentzen-s-theorem-says-about-the-means-of-proof
+  title: What Gentzen's theorem says about the means of proof

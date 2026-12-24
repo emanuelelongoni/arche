@@ -1,0 +1,27 @@
+id: ana.conformal.mandelbrot-connected
+kind: statement
+cluster: ana-conformal
+status: draft
+title: The Mandelbrot set is connected
+gist: The outside of the Mandelbrot set is a disc with the centre at infinity, so the set has no separate parts.
+body: |-
+  For $c\in\mathbb C$ let $f_c(z)=z^2+c$. The *Mandelbrot set* $M$ is the set of all $c$ for which the sequence $0,f_c(0),f_c(f_c(0)),\ldots$ is bounded.
+
+  (a) $M$ consists of the $c$ for which all members of this sequence have at most the absolute value $2$. It is compact.
+
+  (b) (Douady and Hubbard) Let $\varphi_c$ be Böttcher's coordinate of $f_c$. The function $\Phi(c)=\varphi_c(c)$ is a bijective holomorphic map from $\mathbb C\setminus M$ to $\{w:|w|>1\}$, and $\frac{\Phi(c)}c\to1$ for $|c|\to\infty$.
+
+  (c) $M$ is connected, and $\mathbb C\setminus M$ is connected.
+
+  Part (a) and the second claim of (c) are also in [[ana.complex-dynamics.mandelbrot]], with a different proof for the complement. New here are the coordinate in (b) and the connectedness of $M$ itself.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.boettcher
+  capability: read
+  reason: Use the rate of escape and the coordinate near infinity.
+- atom: ana.complex-dynamics.mandelbrot
+  capability: read
+  reason: Know the test with the number two, compactness and the connected complement.

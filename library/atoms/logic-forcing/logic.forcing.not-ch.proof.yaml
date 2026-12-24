@@ -1,0 +1,91 @@
+id: logic.forcing.not-ch.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Many new sequences, and no cardinal lost
+gist: The generic filter is a table with a row for each ordinal below a large cardinal, any two rows are different,
+  and the chain condition keeps the cardinal large.
+body: |-
+  *The idea*
+
+  Each condition is a finite part of a table of zeros and ones with $\kappa$ rows. A finite part never prevents two rows from being different. So in the extension there are $\kappa$ different rows. The danger is that $\kappa$ is no longer a large cardinal there, and the chain condition excludes this.
+
+  *The argument*
+
+  *Step 1.* The set $P$ lies in $M$ and satisfies the countable chain condition in $M$. Every finite function between elements of $M$ lies in $M$, and "finite" is absolute. The theorem [[logic.forcing.ccc]] follows from the axioms, so it is true in $M$.
+
+  *Step 2.* The set $g=\bigcup G$ is a function $\kappa\times\omega\to\{0,1\}$, and for $\alpha\ne\beta$ in $\kappa$ the rows $n\mapsto g(\alpha,n)$ and $n\mapsto g(\beta,n)$ are different. For each $\alpha,n$ the set of all $p$ that are defined at $(\alpha,n)$ is dense and lies in $M$. So $g$ is defined everywhere. For $\alpha\ne\beta$ the set of all $p$ for which there is $n$ with $p(\alpha,n)\ne p(\beta,n)$, both being defined, lies in $M$. It is dense: for a given $p$ take an $n$ that does not occur in the domain of $p$, and add the values $0$ and $1$. As $G$ meets this set, the rows are different.
+
+  *Step 3.* Part (a) holds. By [[logic.forcing.extension]] the axioms are true in $M[G]$, and $g\in M[G]$. So $M[G]$ contains an injective map from $\kappa$ to the set of the functions $\omega\to\{0,1\}$ of $M[G]$. By the first step and [[logic.forcing.cardinals]] the cardinal numbers are the same. So $\kappa$ is a cardinal number of $M[G]$, and $2^{\aleph_0}\ge\kappa$ is true there. For $\kappa=\aleph_2^M$ we have $\kappa=\aleph_2^{M[G]}$.
+
+  *Step 4.* Part (b) holds. Suppose that a contradiction can be derived from $\mathrm{ZFC}$ and $2^{\aleph_0}\ge\aleph_2$. The derivation uses a finite set $T$ of axioms of $\mathrm{ZFC}$. The proof that the axioms in $T$ and the sentence $2^{\aleph_0}\ge\aleph_2$ are true in $M[G]$ uses that certain axioms are true in $M$, and also only finitely many. Let $T'$ be a finite set that contains them. It contains extensionality, the axioms that give $\aleph_2$, and the instances of separation and replacement for finitely many formulas: the members of $T$, the sentence $2^{\aleph_0}\ge\aleph_2$, their parts, and the formulas that say in $M$ which conditions force them. For these fixed formulas the argument is one finite proof. We do not assume that there is a transitive set in which all axioms of $\mathrm{ZFC}$ are true. All these arguments can be carried out in $\mathrm{ZFC}$. By [[logic.sets.reflection]](b) $\mathrm{ZFC}$ proves that there is a countable transitive set $M$ in which $T'$ is true, and so that there is a set $M[G]$ in which $T$ and $2^{\aleph_0}\ge\aleph_2$ are true. What is derived from true sentences is true. So $\mathrm{ZFC}$ would prove that a contradiction is true in a set, and $\mathrm{ZFC}$ would not be free of contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The continuum hypothesis cannot be refuted either. This was shown before by Gödel, with the opposite method: he made the universe of sets as small as possible, see [[logic.sets.constructible-gch]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.forcing.not-ch
+requires:
+- atom: logic.forcing.extension
+  capability: apply
+  reason: Know that the extension satisfies the axioms.
+- atom: logic.forcing.cardinals
+  capability: apply
+  reason: Keep the cardinals.
+- atom: logic.forcing.ccc
+  capability: apply
+  reason: Check the chain condition for finite functions.
+- atom: logic.sets.reflection
+  capability: apply
+  reason: Replace a model of all axioms by one of finitely many.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $P$ lies in $M$ and satisfies the countable chain condition in $M$.
+  title: The chain condition
+- id: s2
+  output: The set $g=\bigcup G$ is a function $\kappa\times\omega\to\{0,1\}$, and for $\alpha\ne\beta$ in $\kappa$
+    the rows $n\mapsto g(\alpha,n)$ and $n\mapsto g(\beta,n)$ are different.
+  title: Different rows
+- id: s3
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s3
+hypotheses:
+- hypothesis: κ is a cardinal number of M
+  used_in:
+  - s3
+- hypothesis: ZFC is free of contradiction
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/ModelsOfSetTheory/NotCH.lean
+  declaration: Arche.Lessons.ModelsOfSetTheory.NotCH.not_ch
+  scope: 'Part (a) in full, for every cardinal number κ of M (that κ is infinite is not needed): P is the set of
+    finite functions as an element of M, M[G] satisfies ZFC with the same cardinal numbers, ξ ↦ row of ξ is an injective
+    map in M[G] from κ to the set of its functions ω → {0, 1}, and for κ = ℵ₂ of M the sentence 2^ℵ₀ ≥ ℵ₂, written
+    in the language of set theory, is true and the continuum hypothesis false in M[G]. Steps 2 and 3 are those of
+    the prose. In step 1 the prose carries the theorem logic.forcing.ccc over to M; here the chain condition is
+    proved in M by another route, without Δ-systems: an antichain has only finitely many members with at most n
+    elements, and a linear order in M numbers them. Of part (b) only the semantic core is formalised: there is a
+    countable transitive set in which all axioms of ZFC and 2^ℵ₀ ≥ ℵ₂ are true, so the negation of 2^ℵ₀ ≥ ℵ₂ and
+    the continuum hypothesis are not consequences of ZFC. This replaces the finite lists and the reflection principle
+    of step 4 by the theorem of Löwenheim and Skolem for the universe of Lean, which is a stronger assumption than
+    ZFC. Not formalised: derivations, that the argument can be carried out in ZFC, and the implication from the
+    consistency of ZFC to that of ZFC with 2^ℵ₀ ≥ ℵ₂.'

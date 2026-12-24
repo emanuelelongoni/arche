@@ -1,0 +1,51 @@
+id: geo.manifolds.stokes
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Stokes' theorem on manifolds
+gist: The integral of a derivative over an oriented manifold is an integral over its boundary.
+body: |-
+  *Orientation*
+
+  Let $M$ be a manifold with boundary of dimension $m\ge1$; the boundary may be empty. An *oriented atlas* consists of charts that cover $M$ and whose changes of charts $g$ satisfy $\det Dg>0$. An *orientation* of $M$ is a maximal oriented atlas, and $M$ is then *oriented*. Its charts are the *positive* charts. For $m=1$ we also allow charts onto open subsets of $\{x\in\mathbb R:x\le0\}$. The boundary $\partial M$ is a manifold of dimension $m-1$: the charts of $M$ map its points to points with the last coordinate $0$, and the other $m-1$ coordinates are its charts. For $m\ge2$ it has this orientation: a basis $v_2,\ldots,v_m$ of $T_p\partial M$ is positive if $(u,v_2,\ldots,v_m)$ is positive in $T_pM$ for a vector $u$ that points out of $M$, that is, whose last coordinate is negative in the charts with values in $\{x_m\ge0\}$. This does not depend on the chart, since a change of charts $g$ maps the half space to itself, and so the last coordinate of $g$ has a positive derivative in the last direction and derivative $0$ in the others. For $m=1$ a point of $\partial M$ has the sign $+1$ if the positive direction at this point leads out of $M$, and $-1$ otherwise.
+
+  *Integrals*
+
+  Let $\omega\in\Omega^m(M)$ have compact support. If the support lies in the domain of a positive chart $\varphi$ and $(\varphi^{-1})^*\omega=g\,dx_1\wedge\cdots\wedge dx_m$, let $\int_M\omega=\int g\,dx$. In general let $(\rho_i)$ be a partition of unity subordinate to a cover by domains of positive charts, and let $\int_M\omega=\sum_i\int_M\rho_i\omega$. For $m=1$ the integral of a function over $\partial M$ is the sum of its values with the signs of the points.
+
+  *The theorem*
+
+  (a) The integral $\int_M\omega$ does not depend on the charts and on the partition of unity.
+
+  (b) (Stokes) Let $M$ be an oriented manifold with boundary and $\omega\in\Omega^{m-1}(M)$ with compact support. Then
+  $$\int_Md\omega=\int_{\partial M}\omega,$$
+  where $\omega$ on the right is the pullback to $\partial M$. In particular the integral is $0$ if $\partial M=\emptyset$.
+
+  (c) Let $M$ be compact, oriented and not empty, with $\partial M=\emptyset$. There is $\omega\in\Omega^m(M)$ with $\int_M\omega=1$. This form is closed, but it is not exact.
+
+  (d) Let $M$ be a compact oriented manifold with boundary $\partial M\ne\emptyset$. There is no smooth map $r:M\to\partial M$ with $r(p)=p$ for all $p\in\partial M$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.forms
+  capability: state
+  reason: It defines forms and their derivative on a manifold.
+- atom: geo.manifolds.manifold
+  capability: state
+  reason: It defines manifolds with boundary.
+- atom: geo.manifolds.partition
+  capability: read
+  reason: The integral is defined with a partition of unity.
+relations:
+- relation: generalises
+  target: ana.forms.stokes
+  reason: A cube is replaced by a manifold with boundary.
+parts:
+- id: orientation
+  title: Orientation
+- id: integrals
+  title: Integrals
+- id: the-theorem
+  title: The theorem

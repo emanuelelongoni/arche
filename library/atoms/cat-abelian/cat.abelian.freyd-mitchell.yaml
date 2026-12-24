@@ -1,0 +1,25 @@
+id: cat.abelian.freyd-mitchell
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Small abelian categories are made of modules
+gist: The theorem of Freyd and Mitchell says that a chase with elements in a small abelian category can be done
+  with elements of modules.
+body: |-
+  *Quoted* (Freyd, Mitchell). Let $\mathcal A$ be an abelian category whose objects form a set. There are a ring $R$ with $1$ and a functor $F:\mathcal A\to R\text{-}\mathrm{Mod}$ that is full, faithful and exact. We do not prove it here.
+
+  *What it gives.* A faithful exact functor preserves and reflects exact sequences, commuting diagrams, monomorphisms, epimorphisms, isomorphisms, and finite limits and colimits. So a statement of the form "if certain finite diagrams commute and certain sequences are exact, then certain others are, or a certain morphism between given objects exists" holds in $\mathcal A$ when it holds for modules. Fullness is needed for the existence of a morphism, such as the connecting map of the snake lemma.
+
+  *What it does not give.* The embedding need not preserve infinite products or sums, and it need not send projective or injective objects to modules of the same kind. So statements about infinite limits or about enough injectives do not follow from the case of modules.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: read
+  reason: It defines abelian categories and exact sequences.
+relations:
+- relation: contrasts-with
+  target: cat.abelian.elements
+  reason: Generalised elements allow a chase without an embedding, but the elements are then arrows.

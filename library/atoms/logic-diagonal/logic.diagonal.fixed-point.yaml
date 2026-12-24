@@ -1,0 +1,22 @@
+id: logic.diagonal.fixed-point
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Sentences that speak about themselves
+gist: For every property of numbers that arithmetic can express there is a sentence that says that its own number
+  has this property.
+body: |-
+  Number the formulas of $\mathrm{PA}$ in a computable way, and let $\ulcorner A\urcorner$ be the numeral of the number of $A$. The numbering is chosen such that simple operations with formulas, like inserting a numeral for a variable, are primitive recursive functions of the numbers.
+
+  (a) If $t$ is a term without variables with the value $n$, then $\mathrm{PA}\vdash t=\overline n$. So every true equation between terms without variables is provable.
+
+  (b) For each formula $B(x)$ with at most the free variable $x$ there is a sentence $G$ with
+  $$\mathrm{PA}\vdash G\leftrightarrow B(\ulcorner G\urcorner).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the theory, its function symbols and numerals.

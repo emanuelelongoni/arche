@@ -1,0 +1,62 @@
+id: x.lin.systems.rises.solution
+kind: solution
+cluster: lin-systems
+status: draft
+title: Each round trip must add up to zero
+gist: Two round trips give two conditions, and these are enough.
+body: |-
+  *The answer*
+
+  (a) Exactly when $a+b=e$ and $c+d+e=0$. (b) By adding the same number to all four heights. (c) The sum of the first four equations, multiplied by $-1$.
+
+  *The argument*
+
+  *Step 1.* If there are such heights, then $a+b=e$ and $c+d+e=0$. The stairs from the first landing to the second and on to the third rise by $(h_2-h_1)+(h_3-h_2)=h_3-h_1$ in all, and this is $e$. The stairs from the third landing to the fourth, to the first and back to the third rise by $(h_4-h_3)+(h_1-h_4)+(h_3-h_1)=0$ in all.
+
+  *Step 2.* If heights satisfy the first three equations and $h_1=t$, then they are $t,\ t+a,\ t+a+b,\ t+a+b+c$. Each of the three equations gives the next height from the one before.
+
+  *Step 3.* If $a+b=e$ and $c+d+e=0$, then for every $t$ in $K$ these four heights satisfy all five equations. The first three hold by the choice of the heights. For the fourth, $h_1-h_4=-(a+b+c)=-(e+c)=d$. For the fifth, $h_3-h_1=a+b=e$. So there is one solution for each $t$, and two solutions differ by the same number at all four landings.
+
+  *Step 4.* In the example the first four equations add up to $0=-1$. On the left every height occurs once with each sign, and on the right $3+2-1-5=-1$. Multiplying by $-1$ gives $0=1$. $\blacksquare$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+solves: x.lin.systems.rises
+requires:
+- atom: lin.systems.system
+  capability: apply
+  reason: Test a column of heights in all five equations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there are such heights, then $a+b=e$ and $c+d+e=0$.
+  title: Two conditions are necessary
+- id: s2
+  output: If heights satisfy the first three equations and $h_1=t$, then they are $t,\ t+a,\ t+a+b,\ t+a+b+c$.
+  title: The height of the first landing decides the others
+- id: s3
+  output: If $a+b=e$ and $c+d+e=0$, then for every $t$ in $K$ these four heights satisfy all five equations.
+  title: The two conditions are enough
+  after:
+  - s2
+- id: s4
+  output: In the example the first four equations add up to $0=-1$.
+  title: Find the contradiction in the example
+hypotheses:
+- hypothesis: The heights and the rises lie in a field.
+  used_in: []
+  note: Only addition and subtraction are used, so the argument holds in every abelian group.
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Rises.lean
+  declaration: Arche.Lessons.LinearSystems.Rises.rises
+  scope: 'All three parts, for the system written with its 5 by 4 matrix, which is proved equivalent to the five
+    equations: the two conditions in every field; two solutions differ by one number added to all four heights,
+    every such shift is a solution, and there is exactly one solution for each height t of the first landing; over
+    the rationals, minus the sum of the first four equations has left side 0 and right side 1. The four steps are
+    the lemmas necessary, determined, enough and sumOfFour, with the round trips and heights of the text. The remark
+    that the argument holds in every abelian group is not formalised.'

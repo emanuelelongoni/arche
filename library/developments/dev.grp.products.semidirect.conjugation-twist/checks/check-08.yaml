@@ -5,7 +5,7 @@ about:
 capability: apply
 form: table
 question: |-
-  In the dihedral group $D_7$, of order $14$, let $r$ be the rotation and $s$ the reflection of the statement, so that $s r s^{-1} = r^{-1}$ and every element is $r^a s^b$ for exactly one $a \in \lbrace 0, 1, \dots, 6 \rbrace$ and one $b \in \lbrace 0, 1 \rbrace$. Write each product in this form. Give $a$ as one of $0, \dots, 6$ and $b$ as $0$ or $1$.
+  In the dihedral group $D_7$, of order $14$, let $r$ be the rotation by one seventh of a turn and $s$ a reflection, so that $s r s^{-1} = r^{-1}$ and every element is $r^a s^b$ for exactly one $a \in \lbrace 0, 1, \dots, 6 \rbrace$ and one $b \in \lbrace 0, 1 \rbrace$. Write each product in this form. Give $a$ as one of $0, \dots, 6$ and $b$ as $0$ or $1$.
 table:
   columns: ['$a$', '$b$']
   rows:
@@ -18,7 +18,7 @@ table:
   - label: '$s\,r$'
     answers: [6, 1]
 explanation: |-
-  By conclusion 2, $(r^i s^j)(r^k s^l) = r^{\,i + (-1)^j k}\, s^{\,j + l}$, with the exponent of $r$ read modulo $7$ and that of $s$ modulo $2$.
+  The rule is $(r^i s^j)(r^k s^l) = r^{\,i + (-1)^j k}\, s^{\,j + l}$, with the exponent of $r$ read modulo $7$ and that of $s$ modulo $2$.
 
   $(r^3 s)\,r^5$: $i = 3$, $j = 1$, $k = 5$, $l = 0$, so the exponents are $3 - 5 = -2 = 5$ and $1$.
 

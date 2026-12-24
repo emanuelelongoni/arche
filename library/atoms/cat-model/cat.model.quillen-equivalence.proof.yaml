@@ -1,0 +1,40 @@
+id: cat.model.quillen-equivalence.proof
+kind: proof
+cluster: cat-model
+status: draft
+title: Units and counits that become invertible
+gist: An adjunction whose unit and counit are weak equivalences becomes an equivalence once weak equivalences are
+  inverted.
+body: |-
+  *The argument*
+
+  *Step 1.* The unit and the counit are the maps described in (a). Under the adjunction a continuous $u:|X|\to T$ corresponds to the map that sends $x\in X_n$ to $t\mapsto u([(x,t)])$. For $u=1$ this is $\eta_X$. A map $v:X\to\operatorname{Sing}T$ corresponds to $[(x,t)]\mapsto v(x)(t)$. For $v=1$ this is $\varepsilon_T$.
+
+  *Step 2.* The two functors induce equivalences of the localised categories. We use (b). Let $W$ be the class of the maps $f$ of simplicial sets for which $|f|$ is a homotopy equivalence, and $W'$ the class of the maps of spaces described in (c). Homotopy equivalences belong to $W'$, so $|\cdot|$ sends $W$ into $W'$. Let $g:T\to T'$ be in $W'$. In the commutative square $g\,\varepsilon_T=\varepsilon_{T'}|\operatorname{Sing}g|$ three maps are in $W'$, so $|\operatorname{Sing}g|$ is in $W'$. Realisations of simplicial sets are CW complexes, and by [[top.cells.whitehead]] a map between CW complexes that is in $W'$ is a homotopy equivalence. So $\operatorname{Sing}g\in W$. Both functors therefore pass to the localisations. The unit is a natural transformation all of whose components are in $W$, and the counit one with components in $W'$. In the localisations they become natural isomorphisms $1\cong\operatorname{Sing}|\cdot|$ and $|\operatorname{Sing}(\cdot)|\cong1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.model.quillen-equivalence
+requires:
+- atom: cat.simplicial.realisation
+  capability: apply
+  reason: It gives the bijection whose unit and counit are computed.
+- atom: top.cells.whitehead
+  capability: apply
+  reason: It says that a weak equivalence between CW complexes is a homotopy equivalence.
+- atom: cat.adjoint.unit-counit
+  capability: apply
+  reason: The unit and counit satisfy the two triangle identities.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The unit and the counit are the maps described in (a).
+- id: s2
+  output: The two functors induce equivalences of the localised categories.
+hypotheses:
+- hypothesis: The quoted theorem in (b)
+  used_in:
+  - s2

@@ -1,0 +1,27 @@
+id: top.knots.seifert
+kind: statement
+cluster: top-knots
+status: draft
+title: Every knot is the border of a surface
+gist: If the crossings of a diagram are cut in the direction of the knot, discs and twisted bands form an oriented
+  surface.
+body: |-
+  In this atom a *knot* is a simple closed polygon $K$ in $\mathbb R^3$. A *spanning surface* of $K$ is a compact connected surface in $\mathbb R^3$, made of finitely many triangles, that is orientable and whose border is $K$. Such a surface is homeomorphic to a closed orientable surface with $g$ handles from which an open disc is removed. The number $g\ge0$ is its *genus*, and its Euler characteristic is $1-2g$.
+
+  (a) (Seifert) Every knot has a spanning surface. More precisely, let $D$ be an oriented diagram of $K$ with $c$ crossings. Replace each crossing by two arcs that do not cross and that go on in the direction of $D$. This gives $s$ simple closed curves in the plane, the *Seifert circles* of $D$. Then $K$ has a spanning surface of genus $\frac12(c-s+1)$. Here we quote that every polygon with the diagram $D$ is carried to $K$ by a bijection of $\mathbb R^3$ that is affine on each of finitely many pieces and keeps the orientation.
+
+  (b) Let $g(K)$ be the smallest genus of a spanning surface of $K$. Then $g(K)=0$ if and only if $K$ is trivial, that is, if $K$ is the border of a disc made of finitely many triangles.
+
+  (c) $g(K)=1$ for the trefoil.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: state
+  reason: It defines oriented diagrams and their crossings.
+relations:
+- relation: illuminates
+  target: top.knots.linking
+  reason: The linking number counts how often another curve passes through the surface.

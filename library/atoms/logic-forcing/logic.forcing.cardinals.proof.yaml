@@ -1,0 +1,71 @@
+id: logic.forcing.cardinals.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Different values need incompatible conditions
+gist: Collect all values that some condition allows; two different values cannot be forced by compatible conditions.
+body: |-
+  *The idea*
+
+  In $M$ we do not know $f(x)$. But we can list the values that are possible. If two values are possible, the conditions that force them contradict each other, so by the chain condition there are only countably many.
+
+  *The argument*
+
+  *Step 1.* There is $F\in M$ with $f(x)\in F(x)\subseteq Y$ for all $x\in X$. Let $f=a_G$ with a name $a\in M$. By [[logic.forcing.theorem]] there is $p\in G$ that forces "$a$ is a function from $\check X$ to $\check Y$". Let
+  $$F(x)=\{y\in Y:\text{there is }q\le p\text{ with }q\Vdash(\check x,\check y)\in a\}.$$
+  As forcing can be defined in $M$, we have $F\in M$. If $y=f(x)$, then $(x,y)\in a_G$ is true in $M[G]$, so some $q'\in G$ forces it, and a common extension $q$ of $q'$ and $p$ does too. So $f(x)\in F(x)$.
+
+  *Step 2.* Part (a) holds. In $M$ choose for each $y\in F(x)$ a condition $q_y\le p$ that forces $(\check x,\check y)\in a$. If $y\ne y'$, then $q_y$ and $q_{y'}$ are not compatible. Suppose $r\le q_y,q_{y'}$. Let $H$ be generic over $M$ with $r\in H$. Then $p,q_y,q_{y'}\in H$. In $M[H]$ the set $a_H$ is a function, and it contains $(x,y)$ and $(x,y')$, which is impossible. So the $q_y$ form an antichain in $M$, and $y\mapsto q_y$ is injective. By the countable chain condition in $M$ the set $F(x)$ is countable in $M$.
+
+  *Step 3.* Part (b) holds. By [[logic.forcing.extension]] $M$ and $M[G]$ have the same ordinals. A surjective map in $M$ also lies in $M[G]$. So a cardinal number in $M[G]$ is one in $M$. Let $\kappa$ be a cardinal number in $M$. If $\kappa\le\omega$, it is one in $M[G]$, since a finite set cannot be mapped onto a larger set. Let $\kappa>\omega$, and suppose there is a surjective $f:\lambda\to\kappa$ in $M[G]$ with $\lambda<\kappa$. We may assume $\lambda\ge\omega$. With $F$ from (a) we have $\kappa=\bigcup_{\beta<\lambda}F(\beta)$. In $M$ this is a union of $|\lambda|$ countable sets. So by [[set.size.square]] it has at most $|\lambda|\cdot\aleph_0=|\lambda|<\kappa$ elements, a contradiction. The infinite cardinal numbers are the same in $M$ and $M[G]$, and so is the way in which they are numbered by the ordinals. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.forcing.cardinals
+requires:
+- atom: logic.forcing.theorem
+  capability: apply
+  reason: Choose a condition that forces the given name to be a function.
+- atom: logic.forcing.extension
+  capability: apply
+  reason: Know that the extension has the same ordinals and satisfies the axioms.
+- atom: set.size.square
+  capability: apply
+  reason: Compute the size of a union of countable sets inside the small model.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $F\in M$ with $f(x)\in F(x)\subseteq Y$ for all $x\in X$.
+  title: The possible values
+- id: s2
+  output: Part (a) holds.
+  title: There are only countably many
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s2
+hypotheses:
+- hypothesis: P satisfies the countable chain condition in M
+  used_in:
+  - s2
+- hypothesis: X and Y lie in M
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ModelsOfSetTheory/Cardinals.lean
+  declaration: Arche.Lessons.ModelsOfSetTheory.Cardinals.cardinals
+  scope: Parts (a) and (b), for a countable transitive ZFSet M in which TauCeti's theory ZF and the sentence "every
+    set can be well-ordered" are true. "Countable in M", the chain condition in M and "cardinal number of N" are
+    written out with functions and sets that are elements of the model. Steps 1 and 2 are those of the prose. In
+    step 3 the equation |λ|·ℵ₀ = |λ| in M, which the prose cites, is replaced by an explicit map in M (δ + k ↦ (δ
+    + m, n) for limit δ and an enumeration k ↦ (m, n) of pairs; file Counting.lean). That M and M[G] have the same
+    ordinals is proved here, and the alephs are compared as the infinite cardinal numbers with a given order type
+    below them. That M[G] satisfies ZFC is not used.

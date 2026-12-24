@@ -1,0 +1,32 @@
+id: top.cells.whitehead
+kind: statement
+cluster: top-cells
+status: draft
+title: When homotopy groups decide
+gist: A map between cell complexes that is bijective on the path components and on all homotopy groups can be inverted
+  up to homotopy.
+body: |-
+  A continuous map $f:X\to Y$ is a *weak equivalence* if it induces a bijection between the path components of $X$ and of $Y$ and isomorphisms $f_*:\pi_n(X,x)\to\pi_n(Y,f(x))$ for all $x\in X$ and all $n\ge1$.
+
+  (a) Let $f:X\to Y$ be a weak equivalence between arbitrary spaces, and let $(P,Q)$ be a CW pair. Let $v:P\to Y$ and $u:Q\to X$ be continuous with $v=f\circ u$ on $Q$. Then $u$ extends to a continuous map $w:P\to X$ such that $f\circ w$ is homotopic to $v$ by a homotopy that is constant on $Q$.
+
+  (b) Let $f:X\to Y$ be a weak equivalence and $P$ a CW complex. The map $[w]\mapsto[f\circ w]$ from the homotopy classes of maps $P\to X$ to those of maps $P\to Y$ is bijective.
+
+  (c) (Whitehead) A weak equivalence between CW complexes is a homotopy equivalence.
+
+  The map $f$ must be given. It is not enough that the homotopy groups of $X$ and $Y$ are isomorphic: $\mathbb{RP}^2\times S^3$ and $S^2\times\mathbb{RP}^3$ both have the fundamental group $\mathbb Z/2$ and the universal covering $S^2\times S^3$, so all their homotopy groups are isomorphic. But $H_5$ with coefficients in $\mathbb Z$ is $0$ for the first and $\mathbb Z$ for the second one. We quote this example.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.cells.complex
+  capability: state
+  reason: The theorem is about spaces that are built from cells.
+- atom: top.fibrations.groups
+  capability: state
+  reason: It defines the homotopy groups and the maps between them.
+relations:
+- relation: contrasts-with
+  target: top.homotopy.equivalence
+  reason: An inverse up to homotopy is found without a formula for it.

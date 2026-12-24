@@ -1,0 +1,21 @@
+id: nt.computation.pratt
+kind: statement
+cluster: nt-computation
+status: draft
+title: A number that proves that n is prime
+gist: One residue of the largest possible order shows that all smaller residues are units.
+body: |-
+  Let $n\ge2$ be an integer. Then $n$ is prime if and only if there is an integer $a$ with
+  $$a^{n-1}\equiv1\pmod n\qquad\text{and}\qquad a^{(n-1)/q}\not\equiv1\pmod n\ \text{ for every prime divisor $q$ of }n-1.$$
+
+  For $n=2$ there is no prime divisor of $n-1=1$, and $a=1$ satisfies the condition.
+
+  For $n=31$ take $a=3$. The prime divisors of $30$ are $2,3,5$, and modulo $31$ one finds $3^{15}\equiv-1$, $3^{10}\equiv25$, $3^6\equiv16$ and $3^{30}\equiv1$. So $31$ is prime. Such an $a$ may be hard to find, but it is easy to check once the prime divisors of $n-1$ are known.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: recognise
+  reason: See the residue $a$ as a primitive root.

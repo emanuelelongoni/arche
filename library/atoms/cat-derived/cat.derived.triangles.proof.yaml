@@ -1,0 +1,50 @@
+id: cat.derived.triangles.proof
+kind: proof
+cluster: cat-derived
+status: draft
+title: The connecting map of a cone is the map itself
+gist: The cone sits in a short exact sequence whose connecting map is the map one started from.
+body: |-
+  *The argument*
+
+  *Step 1.* The sequence in (a) is exact. The inclusion and the projection form an exact sequence of complexes $0\to Y\to C(f)\to X[1]\to0$. It splits in each degree. The snake lemma gives a long exact sequence with $H^n(X[1])=H^{n+1}(X)$. Its connecting map $H^{n+1}(X)\to H^{n+1}(Y)$ is found as follows. Take $x$ in $X^{n+1}$ with $dx=0$, lift it to $(x,0)$ in $C(f)^n$ and apply the differential. The result is $(-dx,f(x))=(0,f(x))$. So the connecting map is $H^{n+1}(f)$. By [[cat.abelian.elements]] this computation is allowed in every abelian category.
+
+  *Step 2.* $f$ is a quasi-isomorphism if and only if $C(f)$ has no cohomology. If all $H^n(f)$ are isomorphisms, then in (a) the map $H^n(Y)\to H^n(C(f))$ is $0$ and $H^n(C(f))\to H^{n+1}(X)$ is $0$. So $H^n(C(f))=0$. If all $H^n(C(f))=0$, then (a) says that all $H^n(f)$ are isomorphisms.
+
+  *Step 3.* The map $q=(0,g):C(f)\to Z$ is a quasi-isomorphism. It is a map of complexes: $q\,d(x,y)=g(f(x)+dy)=d\,g(y)$. It is an epimorphism in each degree. Its kernel $N$ consists of the $(x,y)$ with $g(y)=0$. Since $f$ is a kernel of $g$, we have $N^n\cong X^{n+1}\oplus X^n$ through $(x,f(x'))\leftrightarrow(x,x')$, with the differential $(x,x')\mapsto(-dx,x+dx')$. So $N\cong C(\mathrm{id}_X)$. By Step 2 it has no cohomology. The long exact sequence of $0\to N\to C(f)\to Z\to0$ shows that $q$ is a quasi-isomorphism. In the derived category $Z$ may therefore be put in the place of $C(f)$, and $Z\to X[1]$ is $C(f)\to X[1]$ after the inverse of $q$.
+
+  *Step 4.* Compositions of neighbours are homotopic to $0$. The composition $X\to Y\to C(f)$ is $x\mapsto(0,f(x))$. With $h(x)=(x,0)$, a map $X^n\to C(f)^{n-1}$, we get $dh(x)+h(dx)=(-dx,f(x))+(dx,0)=(0,f(x))$. The composition $Y\to C(f)\to X[1]$ is $0$. For $C(f)\to X[1]\to Y[1]$, $(x,y)\mapsto f(x)$, let $h(x,y)=y$, a map $C(f)^n\to Y^n=Y[1]^{n-1}$. The differential of $Y[1]$ is $-d$, so $-dy+h(d(x,y))=-dy+f(x)+dy=f(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.derived.triangles
+requires:
+- atom: cat.abelian.snake
+  capability: apply
+  reason: It gives the long exact sequence of cohomology for a short exact sequence of complexes.
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Generalised elements allow the computation of the connecting map as with modules.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence in (a) is exact.
+- id: s2
+  output: $f$ is a quasi-isomorphism if and only if $C(f)$ has no cohomology.
+- id: s3
+  output: The map $q=(0,g):C(f)\to Z$ is a quasi-isomorphism.
+- id: s4
+  output: Compositions of neighbours are homotopic to $0$.
+hypotheses:
+- hypothesis: The sequence in (c) is exact in each degree
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Spectral/Triangles.lean
+  declaration: Arche.Lessons.Spectral.Triangles.triangles
+  scope: All four parts for integer-graded cochain complexes in an abelian category, following the prose with the
+    mapping cone and generalised elements for the connecting map. The third map of the cone is the projection (x,y)
+    ↦ x of the prose, the negative of Mathlib's, so distinguished triangles are defined in the file with that sign.

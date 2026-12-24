@@ -1,0 +1,30 @@
+id: comb.order.lefschetz
+kind: statement
+cluster: comb-order
+status: draft
+title: Adding a point and removing a point
+gist: The operators that add and remove one element make the subsets of a finite set into a representation of the
+  smallest simple Lie algebra.
+body: |-
+  Let $n\ge0$ and let $V$ be the complex vector space with the subsets of $\{1,\ldots,n\}$ as a basis. Let $V_k$ be the span of the subsets with $k$ elements. For a subset $S$ let
+  $$eS=\sum_{x\notin S}S\cup\{x\},\qquad fS=\sum_{x\in S}S\setminus\{x\},\qquad hS=(2|S|-n)S.$$
+
+  (a) $[h,e]=2e$, $[h,f]=-2f$ and $[e,f]=h$. So $V$ is a representation of $\mathfrak{sl}_2(\mathbb C)$.
+
+  (b) For $0\le k\le n/2$ the map $e^{n-2k}:V_k\to V_{n-k}$ is bijective.
+
+  (c) $e:V_k\to V_{k+1}$ is injective if $2k<n$, and surjective if $2k\ge n-1$ and $k<n$.
+
+  Part (b) has the form of the *hard Lefschetz theorem* on the cohomology of projective varieties. Here $V$ takes the place of the cohomology of a product of $n$ projective lines.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.sl2
+  capability: read
+  reason: It fixes the basis h, e, f and the relations.
+relations:
+- relation: illuminates
+  target: comb.order.sperner
+  reason: The injective map between neighbouring levels gives a proof of Sperner's theorem.

@@ -47,3 +47,13 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/RandomBits/Search.lean
+  declaration: Arche.Lessons.RandomBits.Search.solution
+  scope: 'The full statement for finite sets of clauses written as binary words: from SAT in BPP one gets a function
+    of the clauses and the random bits that is computed in polynomial time (by Mathlib''s machine with several stacks,
+    which decides the same class P as the Turing machines), with an explicit polynomial number of random bits. Its
+    output is always empty (no) if the clauses cannot be made true, it never contains wrong truth values, and with
+    probability at least 2/3 it gives truth values that make all clauses true if there are any. The algorithm is
+    that of the prose: one question for each variable, answered by the majority of 18(n+2) runs with new random
+    bits, and a final check.'

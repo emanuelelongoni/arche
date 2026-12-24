@@ -1,0 +1,38 @@
+id: ring.points.false-pullback.witness
+kind: witness
+cluster: ring-points
+status: draft
+title: The integers inside the fractions
+gist: In a field zero is a maximal ideal, and its inverse image in the integers is zero, which is not maximal.
+body: |-
+  Let $f:\mathbb Z\to\mathbb Q$ be the inclusion and $M=\{0\}$. This is a maximal ideal, since $\mathbb Q$ has only the ideals $\{0\}$ and $\mathbb Q$. The inverse image is the ideal $\{0\}$ of $\mathbb Z$. It is contained in the proper ideal of the even numbers, so it is not maximal.
+
+  *Where the argument breaks*
+
+  $M$ is the kernel of a surjective map $T\to K$ to a field. The composite $R\to T\to K$ has the kernel $f^{-1}(M)$, but it need not be surjective. Here it is the inclusion of $\mathbb Z$ in $\mathbb Q$.
+
+  *What is true*
+
+  The inverse image of a prime ideal is prime, since the composite with a map to a field is a map to a field. If $f$ is surjective, then inverse images of maximal ideals are maximal. This is why one takes the prime ideals of a ring as its points, and not only the maximal ones: a ring homomorphism $R\to T$ then gives a map from the points of $T$ to the points of $R$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ring.points.false-pullback
+requires:
+- atom: ring.points.false-pullback
+  capability: read
+  reason: Look for a ring inside a field.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Kernels.lean
+  declaration: Arche.Lessons.First.W6Points.Kernels.false_pullback
+  scope: The ideals of ℚ, the inverse image {0} in ℤ, the larger proper ideal of the even numbers and the negation
+    of the claim. Also that the composite R → T → K has the kernel f⁻¹(M) and is here the inclusion of ℤ in ℚ, which
+    is not surjective, and both statements under "What is true", proved by composing with a map to a field. The
+    remark on why prime ideals are taken as points is not formalised beyond the statement on inverse images of prime
+    ideals.

@@ -25,7 +25,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
-| `library/placement/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
+| `library/placement/groups.yaml`, `library/placement/steps/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
 
 The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
@@ -67,7 +67,7 @@ Progress, comments, analytics, dark mode. What the owner sets up for accounts an
 
 ## Reviews
 
-A reader may ask for a review of a typed answer. A model looks for faults in it. It never says that an answer is correct. Only the readers named in `REVIEW_READERS` have reviews, until the reviewer has been measured, and nobody has them without `ANTHROPIC_API_KEY`.
+A reader may ask for a review of an answer, typed or written by hand. A model looks for faults in it. It never says that an answer is correct. Only the readers named in `REVIEW_READERS` have reviews, until the reviewer has been measured, and nobody has them without `ANTHROPIC_API_KEY`.
 
 - `lib/review/exercise.ts` finds the question, a good answer and the rubric ([library/rubrics](../library/rubrics/README.md)) by the exercise's id. The browser sends only the id and what was typed.
 - `lib/review/judge.ts` holds the instructions, the request to Claude and the checks on its reply. A remark must quote the answer; one that quotes something else is dropped. The outcome is worked out from the remarks that are left. A refusal, a reply cut short or one out of form is no review.
@@ -76,6 +76,21 @@ A reader may ask for a review of a typed answer. A model looks for faults in it.
 - `node scripts/eval-review.mjs` runs the same code on answers whose faults are known, and says first what that would cost. See [docs/proposals/ai-review](../docs/proposals/ai-review/README.md). Run it whenever the model or the instructions change.
 
 The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
+
+## Handwriting
+
+The strokes are what is kept. What a model reads in them is a proposal beside them, which the reader checks line by line; why it is so is in [docs/proposals/handwriting](../docs/proposals/handwriting/README.md). Whoever has reviews has this too.
+
+- `components/study/Pad.tsx` is the paper: pencil, eraser, room between lines, undo. An undo takes back one's own step and leaves what another device wrote meanwhile.
+- `lib/handwriting/lines.ts` sorts the strokes into rows and ties each line that was read to the names of its strokes. A line stays as the reader left it for as long as its strokes stay. Any new or missing stroke makes the reading out of date.
+- `lib/handwriting/page.ts` draws the rows with numbers in the margin, in the browser. The model names the rows of each line, so nothing depends on it finding places in a picture.
+- `lib/handwriting/transcribe.ts` holds the instructions and the request, and `app/api/handwriting/route.ts` lets in who may ask, 40 times in 24 hours. Neither pictures nor words are kept there; the table `study_handwriting` counts the requests.
+- `components/study/InkRead.tsx` shows each line under its ink. Only confirmed words go to a review (`inWords`), and `Review.tsx` shows the ink of the passage a remark quotes.
+- `node scripts/measure-reading.mjs <copy>` counts what a reader had to put right, from a copy downloaded from the desk.
+
+## The connector
+
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`. `npm run build` puts the index they search into the pack. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
 
 ## Accounts
 

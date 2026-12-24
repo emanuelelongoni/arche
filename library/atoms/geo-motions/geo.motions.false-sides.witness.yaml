@@ -1,0 +1,41 @@
+id: geo.motions.false-sides.witness
+kind: witness
+cluster: geo-motions
+status: draft
+title: A square that is pushed over
+gist: Four equal rods with joints at the corners can be a square or a flat rhombus.
+body: |-
+  Let $A,B,C,D$ be $(0,0),(5,0),(5,5),(0,5)$ and $A',B',C',D'$ be $(0,0),(5,0),(8,4),(3,4)$. All sides of both quadrilaterals have the length $5$, since $3^2+4^2=5^2$. But $|AC|^2=25+25=50$ and $|A'C'|^2=64+16=80$. An isometry would keep the distance of $A$ and $C$.
+
+  *Where the argument breaks*
+
+  For a triangle the sides are all the distances between the corners. A quadrilateral has six distances, and the four sides are only a part of them.
+
+  *What is true*
+
+  If one diagonal agrees in addition, the triangles $ABC$ and $ACD$ have equal sides with $A'B'C'$ and $A'C'D'$. This is still not enough, because $D$ and $D'$ may lie on different sides of the diagonal. If both diagonals agree, all six distances agree, and [[geo.motions.congruence]] gives the isometry.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.motions.false-sides
+requires:
+- atom: geo.motions.congruence
+  capability: read
+  reason: The theorem speaks of all distances, also of those between opposite corners.
+relations:
+- relation: illuminates
+  target: geo.motions.congruence
+  reason: It is not enough to compare some of the distances.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/Quadrilaterals.lean
+  declaration: Arche.Lessons.First.G1Motions.Quadrilaterals.witness
+  scope: In the Euclidean plane the square and the rhombus of the prose have all sides 5 and squared diagonals 50
+    and 80, no map that keeps distances sends one to the other, and the claim is false. The theorem one_diagonal_not_enough
+    in the same file gives an example, not in the prose, for the remark that one equal diagonal is not enough. The
+    remark that two equal diagonals are enough rests on geo.motions.congruence and is not formalised here.

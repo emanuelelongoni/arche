@@ -1,0 +1,35 @@
+id: lin.invariant.false-complement.witness
+kind: witness
+cluster: lin-invariant
+status: draft
+title: A shear keeps only one line
+gist: The horizontal line stays, and every other line is tilted.
+body: |-
+  Let $K$ be any field, $V=K^2$ and $T(x,y)=(x+y,y)$. The line $U=\{(x,0)\}$ is invariant. A subspace $W$ with $V=U\oplus W$ is a line spanned by some $w=(x,y)$ with $y\ne0$. If it were invariant, we would have $Tw=\lambda w$. The second entries give $y=\lambda y$, so $\lambda=1$. The first entries then give $x+y=x$, so $y=0$, a contradiction.
+
+  *What is true*
+
+  If $V$ has a basis of eigenvectors of $T$, every invariant subspace $U$ has an invariant complement. For $U$ then has a basis of eigenvectors as well [[lin.operator.diagonalisable]], and this can be completed to a basis of $V$ by eigenvectors of $T$. The added vectors span an invariant complement.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.invariant.false-complement
+requires:
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Restrict an operator with a basis of eigenvectors to an invariant subspace.
+- atom: lin.invariant.false-complement
+  capability: read
+  reason: 'Know the claim that this example refutes: has every invariant subspace an invariant partner?'
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Basics.lean
+  declaration: Arche.Lessons.First.L2Invariant.Basics.false_complement
+  scope: 'Over every field K, the map (x,y) ↦ (x+y,y): the horizontal line is invariant, each complement is a line
+    spanned by some (x,y) with y ≠ 0, and none is invariant, by comparing the entries in Tw = λw. Also the true
+    statement, in finite dimension: with a basis of eigenvectors every invariant subspace has an invariant complement,
+    by completing eigenvectors that form a basis of U; that U is spanned by eigenvectors is taken from Mathlib,
+    where the prose cites lin.operator.diagonalisable.'

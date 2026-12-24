@@ -1,0 +1,22 @@
+id: ring.points.false-cross
+kind: refuted-claim
+cluster: ring-points
+status: draft
+title: Are two fractions equal when the cross products agree?
+gist: For ordinary fractions a/s = b/t means at = bs, and one might define fractions over any ring in this way.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $S\subseteq R$ a multiplicative set. Then the relation
+  $$(a,s)\sim(b,t)\quad\Longleftrightarrow\quad at=bs$$
+  is an equivalence relation on $R\times S$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: state
+  reason: The denominators form a multiplicative set.
+relations:
+- relation: contrasts-with
+  target: ring.localisation.relation
+  reason: The definition there has an additional factor, and this claim says that it is not needed.

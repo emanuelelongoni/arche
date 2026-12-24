@@ -1,0 +1,28 @@
+id: x.comb.tally.letters
+kind: problem
+cluster: comb-tally
+status: draft
+title: The letters of a river
+gist: Words with prescribed letters are to be counted, first freely and then with a condition on neighbours.
+body: |-
+  The word MISSISSIPPI has one letter M, four letters I, four letters S and two letters P.
+
+  (a) How many different words can be written with exactly these eleven letters?
+
+  (b) In how many of them are no two letters S next to each other?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.multinomial
+  capability: apply
+  reason: It counts the words with prescribed letters.
+exercises:
+- atom: comb.tally.multinomial
+  capability: apply
+- atom: comb.count.binomial
+  capability: select
+cue: unnamed
+difficulty:
+- idea

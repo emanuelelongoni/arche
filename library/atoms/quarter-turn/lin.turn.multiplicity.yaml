@@ -2,8 +2,11 @@ id: lin.turn.multiplicity
 kind: definition
 cluster: quarter-turn
 status: draft
-body: For an eigenvalue λ of a finite matrix A the algebraic multiplicity is the number of copies
-  of t − λ in χA(t), counted with repetition.
+title: The algebraic multiplicity of an eigenvalue
+gist: How often the eigenvalue is a root of the characteristic polynomial.
+body: Let $\lambda$ be an eigenvalue of a square matrix $A$ over a field. Its *algebraic multiplicity* is the largest
+  $m$ for which $(t-\lambda)^m$ divides the characteristic polynomial $\chi_A(t)$. It is at least $1$, because $\lambda$
+  is a root of $\chi_A$.
 source:
   path: library/sources/L.p183-186.multiplicity.json
   part: multiplicity

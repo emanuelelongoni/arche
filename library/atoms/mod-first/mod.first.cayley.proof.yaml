@@ -1,0 +1,48 @@
+id: mod.first.cayley.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: Look at the value at 1
+gist: A map that commutes with multiplication from the right is known as soon as its value at 1 is known.
+body: |-
+  *The idea*
+
+  The ring acts on itself. If two elements $r$ and $s$ act in the same way, then their maps have the same value at $1$. These values are $r$ and $s$.
+
+  *The argument*
+
+  *Step 1.* The map $\lambda$ is an injective ring homomorphism. The additive group of $R$ is a left $R$-module by multiplication, so $\lambda$ is a ring homomorphism by [[mod.first.action]]. If $\lambda_r=\lambda_s$, then $r=\lambda_r(1)=\lambda_s(1)=s$.
+
+  *Step 2.* An additive map $f$ is some $\lambda_r$ exactly if $f(xs)=f(x)s$ for all $x$ and $s$. We have $\lambda_r(xs)=r(xs)=(rx)s=\lambda_r(x)s$ by the associative law. Conversely let $f(xs)=f(x)s$ for all $x,s$, and put $r=f(1)$. Then $f(s)=f(1\cdot s)=f(1)s=rs$ for every $s$, so $f=\lambda_r$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.first.cayley
+requires:
+- atom: mod.first.action
+  capability: apply
+  reason: The ring acts on its own additive group by multiplication from the left.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\lambda$ is an injective ring homomorphism.
+  title: A representation without loss
+- id: s2
+  output: An additive map $f$ is some $\lambda_r$ exactly if $f(xs)=f(x)s$ for all $x$ and $s$.
+  title: Which maps occur
+hypotheses:
+- hypothesis: $R$ has an identity $1$
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Action.lean
+  declaration: Arche.Lessons.First.W6Modules.Action.cayley
+  scope: Parts (a) and (b), including the isomorphism of R with a subring of End(R,+) and r = f(1). The homomorphism
+    comes from the construction of mod.first.action applied to R acting on itself, and both steps compare values
+    at 1 as in the prose.

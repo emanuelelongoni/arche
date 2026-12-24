@@ -1,0 +1,51 @@
+id: fld.extensions.eg-matrix
+kind: example
+cluster: fld-extensions
+status: draft
+title: The matrix of a sum of two square roots
+gist: Multiplication by the sum of the square roots of 2 and 3 is a matrix with four rows, and its characteristic
+  polynomial is the equation of the sum.
+body: |-
+  *The matrix*
+
+  Let $L=\mathbb Q(\sqrt2,\sqrt3)$ with the basis $1,\sqrt2,\sqrt3,\sqrt6$ of [[fld.extensions.eg-four-numbers]], and let $s=\sqrt2+\sqrt3$. Then
+  $$\begin{aligned}
+  s\cdot1&=\sqrt2+\sqrt3,&s\cdot\sqrt2&=2+\sqrt6,\\
+  s\cdot\sqrt3&=3+\sqrt6,&s\cdot\sqrt6&=3\sqrt2+2\sqrt3.
+  \end{aligned}$$
+  The coordinates of these products are the columns of
+  $$M_s=\begin{pmatrix}0&2&3&0\\1&0&0&3\\1&0&0&2\\0&1&1&0\end{pmatrix}.$$
+
+  *The equation*
+
+  The characteristic polynomial $\det(XI-M_s)$ is $X^4-10X^2+1$. So $s^4-10s^2+1=0$. One can check this directly: $s^2=5+2\sqrt6$, and $(s^2-5)^2=24$.
+
+  *Is it the minimal polynomial?*
+
+  By [[fld.extensions.multiplication]] the characteristic polynomial is a power of the minimal polynomial, with the exponent $[L:\mathbb Q(s)]$. We have $s^3=11\sqrt2+9\sqrt3$. So $\sqrt2=\frac12(s^3-9s)$ lies in $\mathbb Q(s)$, and then so does $\sqrt3=s-\sqrt2$. So $\mathbb Q(s)=L$, the exponent is $1$, and $X^4-10X^2+1$ is the minimal polynomial of $s$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.extensions.eg-four-numbers
+  capability: apply
+  reason: The numbers $1,\sqrt2,\sqrt3,\sqrt6$ are a basis of the field over $\mathbb Q$.
+- atom: fld.extensions.multiplication
+  capability: apply
+  reason: The characteristic polynomial of the matrix is a power of the minimal polynomial.
+parts:
+- id: the-matrix
+  title: The matrix
+- id: the-equation
+  title: The equation
+- id: is-it-the-minimal-polynomial
+  title: Is it the minimal polynomial?
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/SumMatrix.lean
+  declaration: Arche.Lessons.First.W7Extensions.SumMatrix.sum_matrix
+  scope: 'Every formula of the example for real square roots: the four products, the matrix of multiplication by
+    s in the basis 1, √2, √3, √6, its characteristic polynomial computed from the determinant, the equation of s
+    with the direct check, ℚ(s) = L, and the minimal polynomial. As in the prose the last follows from the certified
+    theorem that the characteristic polynomial is a power of the minimal polynomial, with the exponent [L:ℚ(s)]
+    = 1; the basis is taken from the certificate of fld.extensions.eg-four-numbers.'

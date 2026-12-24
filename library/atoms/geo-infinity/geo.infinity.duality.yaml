@@ -1,0 +1,35 @@
+id: geo.infinity.duality
+kind: statement
+cluster: geo-infinity
+status: draft
+title: Points and hyperplanes change places
+gist: The hyperplanes of a projective space are the points of another one, and all relations between flats are turned
+  round.
+body: |-
+  Let $W$ be a vector space of finite dimension $n+1$ over a field $K$, and let $W^*$ be its dual space. For a flat $F=\mathbb P(U)$ of $\mathbb P(W)$ let $F^\perp=\mathbb P(U^0)$, a flat of $\mathbb P(W^*)$, where $U^0$ consists of the linear functions $W\to K$ that are $0$ on $U$.
+
+  (a) The map $F\mapsto F^\perp$ is a bijection from the flats of $\mathbb P(W)$ to the flats of $\mathbb P(W^*)$. We have $F\subseteq G$ if and only if $G^\perp\subseteq F^\perp$.
+
+  (b) If $F$ has the dimension $d$, then $F^\perp$ has the dimension $n-1-d$. In particular hyperplanes become points and points become hyperplanes.
+
+  (c) The join of two flats becomes the intersection of $F^\perp$ and $G^\perp$, and the intersection becomes the join.
+
+  So from a theorem on points, hyperplanes and flats that holds in all projective spaces of dimension $n$ over $K$ one gets another one. In it "contained in" is replaced by "contains", "join" by "intersection", and the dimension $d$ by $n-1-d$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: It says what points, hyperplanes and flats are.
+- atom: lin.further.annihilators
+  capability: read
+  reason: Each subspace has a space of linear functions that vanish on it.
+relations:
+- relation: generalises
+  target: geo.projective.duality
+  reason: There any projective plane is considered, and points and lines are exchanged.
+- relation: generalises
+  target: grp.linear.projective-hyperplane-duality
+  reason: There the points and the hyperplanes are matched, and the action of the matrices is compared.

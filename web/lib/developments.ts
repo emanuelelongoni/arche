@@ -97,21 +97,31 @@ const figure = (dev: string, name: string) => {
 };
 
 /** The figures of a reading, and those of the drills. */
-export const figures = (dev: string) => (name: string) => figure(dev, name) ?? drillFigure(name);
+export const figures = (devs: string[]) => (name: string) => {
+  for (const d of devs) {
+    const f = figure(d, name);
+    if (f) return f;
+  }
+  return drillFigure(name);
+};
+
+/** The file of a map of proofs: a page has its own, and may show one of a reading that leads to it. */
+const mapFile = (devs: string[], name: string) =>
+  [...devs.map((d) => path.join(ROOT, DIR, d, "figures", `${name}.yaml`)), path.join(ROOT, "library", "pages", "figures", `${name}.yaml`)].find(existsSync);
 
 /** What is written in the form of a reading: a reading, or the page of an atom. */
 export interface Written {
   id: string;
   title: string;
   source: string;
-  /** The reading whose figures it may use, if that is not itself. */
-  figuresOf?: string;
+  /** The readings whose figures it may use, if that is not itself. */
+  figuresOf?: string[];
 }
 
 /** A renderer that sets each note beside the phrase it belongs to, and the source without the notes. */
 function notesOf(dev: Written) {
   const notes = new Map<string, string>();
-  const pic = figures(dev.figuresOf ?? dev.id);
+  const pic = figures(dev.figuresOf ?? [dev.id]);
   const source = dev.source.replace(NOTE, (_, name: string, text: string) => {
     notes.set(name, text.replace(/^ {2}/gm, ""));
     return "";
@@ -155,7 +165,7 @@ function sectionsIn(html: string, sections: Section[]): string {
 
 export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] } {
   const { source, render } = notesOf(dev);
-  const pic = figures(dev.figuresOf ?? dev.id);
+  const pic = figures(dev.figuresOf ?? [dev.id]);
   const blocks: Block[] = [];
   const sections: Section[] = [];
   let prose: string[] = [];
@@ -237,8 +247,8 @@ export function readingOf(dev: Written): { blocks: Block[]; sections: Section[] 
       continue;
     }
     if (type === "proofs") {
-      const file = path.join(ROOT, DIR, dev.id, "figures", `${name}.yaml`);
-      blocks.push(existsSync(file) ? { type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, (f) => figure(dev.id, f)) } : { type: "missing", what: `the map of proofs ${name}` });
+      const file = mapFile(dev.figuresOf ?? [dev.id], name);
+      blocks.push(file ? { type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, pic) } : { type: "missing", what: `the map of proofs ${name}` });
       continue;
     }
     const a = loadAtom(name);

@@ -1,0 +1,90 @@
+id: nt.division.coins.proof
+kind: proof
+cluster: nt-division
+status: draft
+title: Turn the amounts around
+gist: Each integer has one standard representation in which only the sign of one number decides, and a symmetry
+  reverses this sign.
+body: |-
+  *The idea*
+
+  If change could be given, every amount could be paid, because $a$ and $b$ are coprime. So write $n=ax+by$ with any integers and ask whether both can be made nonnegative. If $x$ is brought into the range $0\le x<b$, then $x$ is determined by $n$, and so is $y$. The sign of $y$ gives the answer.
+
+  *The argument*
+
+  *Step 1.* Every integer $n$ has exactly one representation $n=ax+by$ with integers $x,y$ and $0\le x<b$. Since $\gcd(a,b)=1$, there is a representation by [[nt.division.linear-equation]], and all representations are $(x+kb,y-ka)$. By division with remainder exactly one $k$ brings the first number into the range from $0$ to $b-1$. We call it the standard representation of $n$.
+
+  *Step 2.* The integer $n$ is payable if and only if $y\ge0$ in its standard representation. If $y\ge0$, then $n$ is payable. Conversely let $n=ax'+by'$ with $x',y'\ge0$. Division with remainder gives $x'=x+kb$ with $0\le x<b$, and $k\ge0$ because $x'\ge0$. Then $n=ax+b(y'+ka)$ is the standard representation, and $y'+ka\ge0$.
+
+  *Step 3.* Exactly one of $n$ and $ab-a-b-n$ is payable. Let $n=ax+by$ be the standard representation. Then
+  $$ab-a-b-n=a(b-1-x)+b(-1-y),$$
+  and $0\le b-1-x<b$, so this is the standard representation of the integer on the left. By the second step that integer is payable if and only if $-1-y\ge0$, that is, $y<0$. This is the case exactly if $n$ is not payable. This is (a).
+
+  *Step 4.* The integer $ab-a-b$ is not payable, and every $n\ge(a-1)(b-1)$ is payable. The integer $0$ is payable, so by (a) its partner $ab-a-b$ is not. If $n\ge(a-1)(b-1)=ab-a-b+1$, then the partner $ab-a-b-n$ is negative. A negative integer is not payable, so $n$ is. This is (b).
+
+  *Step 5.* Exactly $\frac{(a-1)(b-1)}2$ of the integers $n\ge0$ are not payable. By (b) they lie among the $(a-1)(b-1)$ integers from $0$ to $ab-a-b$. The map $n\mapsto ab-a-b-n$ sends this set to itself, and by (a) it exchanges the payable members with the others. So there are equally many of both kinds. For $a=1$ or $b=1$ the set is empty, and the number is $0$. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: nt.division.coins
+requires:
+- atom: nt.division.linear-equation
+  capability: apply
+  reason: All representations of n come from one by exchanging b coins of value a for a coins of value b.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Bring the number x into the range from 0 to b − 1.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every integer $n$ has exactly one representation $n=ax+by$ with integers $x,y$ and $0\le x<b$.
+  title: One standard representation
+- id: s2
+  output: The integer $n$ is payable if and only if $y\ge0$ in its standard representation.
+  title: The sign of y decides
+  after:
+  - s1
+- id: s3
+  output: Exactly one of $n$ and $ab-a-b-n$ is payable.
+  title: The symmetry
+  after:
+  - s2
+- id: s4
+  output: The integer $ab-a-b$ is not payable, and every $n\ge(a-1)(b-1)$ is payable.
+  title: The bound
+  after:
+  - s3
+- id: s5
+  output: Exactly $\frac{(a-1)(b-1)}2$ of the integers $n\ge0$ are not payable.
+  title: Half of the amounts
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $a$ and $b$ are coprime
+  used_in:
+  - s1
+- hypothesis: $a,b\ge1$
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The map that sends n to ab − a − b − n pairs each payable integer with one that is not
+  span:
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/W8Division/Coins.lean
+  declaration: Arche.Lessons.First.W8Division.Coins.coins
+  scope: All three parts, by the standard representation, the sign of y, the symmetry and the exchange of the two
+    halves of 0, ..., ab-a-b; the set counted in (c) is also shown to be finite. The remarks at the end of the statement,
+    on 3 and 5 and on a common divisor greater than 1, are the separate theorems `three_five` and `common_divisor`
+    in the same file.

@@ -1,0 +1,60 @@
+id: x.geo.motions.right-angle.solution
+kind: solution
+cluster: geo-motions
+status: draft
+title: A sphere around the midpoint
+gist: Measured from the midpoint, the product of the two vectors is a difference of two squares.
+body: |-
+  *The answer*
+
+  (a) Exactly the points with $|PM|=|AM|$. They form the sphere with the centre $M$ that contains $A$ and $B$. In a plane it is a circle.
+
+  (b) The point is $F=A+\frac{(P-A)\cdot(B-A)}{|AB|^2}(B-A)$, and the product $(A-F)\cdot(B-F)$ is $-|PF|^2$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p=P-M$ and $a=A-M$. Then $B-M=-a$. So $(A-P)\cdot(B-P)=(a-p)\cdot(-a-p)=|p|^2-|a|^2$. This is $0$ exactly if $|PM|=|AM|$.
+
+  *Step 2.* Part (b) holds. For $F=A+t(B-A)$ we have $(P-F)\cdot(B-A)=(P-A)\cdot(B-A)-t|AB|^2$, and this is $0$ for exactly one $t$. Write $A-P=(A-F)+(F-P)$ and $B-P=(B-F)+(F-P)$. The vector $F-P$ is perpendicular to $A-F$ and $B-F$, since these are multiples of $B-A$. So
+  $$0=(A-P)\cdot(B-P)=(A-F)\cdot(B-F)+|PF|^2.$$
+  With $F=A+t(B-A)$ we have $A-F=-t(B-A)$ and $B-F=(1-t)(B-A)$, so $t(1-t)|AB|^2=|PF|^2\ge0$. Hence $0\le t\le1$, and $F$ lies between $A$ and $B$. Further $|AF|\cdot|FB|=t(1-t)|AB|^2=|PF|^2$. $\blacksquare$
+
+  *Remarks*
+
+  If $|AF|=1$ and $|FB|=c$, then $|PF|=\sqrt c$. So a circle and a right angle are enough to draw square roots.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.motions.right-angle
+requires:
+- atom: geo.motions.space
+  capability: apply
+  reason: Multiply out inner products.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The product
+- id: s2
+  output: Part (b) holds.
+  title: The foot of the perpendicular
+hypotheses:
+- hypothesis: $M$ is the midpoint.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/G1Motions/RightAngle.lean
+  declaration: Arche.Lessons.First.G1Motions.RightAngle.right_angle
+  scope: 'Both parts in a Euclidean space of any dimension: the points of (a) are exactly the sphere around M through
+    A and B, computed from M as in Step 1, and in (b) the foot F has (A-F)·(B-F) equal to minus the square of the
+    distance PF, lies between A and B, and the square of PF is the product of the distances AF and FB, by the splitting
+    of Step 2. It is also proved that there is exactly one such F, which the problem takes for granted. The remark
+    on √c is the separate theorem remark, and the words on a circle in a plane and on drawing square roots are not
+    formalised.'

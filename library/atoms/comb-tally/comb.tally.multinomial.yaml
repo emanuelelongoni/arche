@@ -1,0 +1,17 @@
+id: comb.tally.multinomial
+kind: statement
+cluster: comb-tally
+status: draft
+title: A formula for multinomial coefficients
+gist: Dividing a factorial by one factorial for each letter counts the words with prescribed letters.
+body: |-
+  Let $r\ge1$, let $k_1,\ldots,k_r\ge0$ be whole numbers, and let $n=k_1+\cdots+k_r$. Then
+  $$\binom n{k_1,\ldots,k_r}=\frac{n!}{k_1!\,k_2!\cdots k_r!}.$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.multinomial-coefficient
+  capability: read
+  reason: It defines the number that is computed.

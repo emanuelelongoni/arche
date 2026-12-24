@@ -5,9 +5,11 @@ status: draft
 body: |-
   **Answer.** Step (2). The claim is false.
 
-  $N$ objects placed in a set of $N$ elements need not have a repetition: they may fill the set exactly once each. The pigeonhole principle needs at least $N + 1$ objects. With $g^0 = e$ added to the list there are $N + 1$ powers, and the argument then works, but it gives $1 \le i - j \le N$, which is [[grp.foundations.finite-group-is-torsion]].
+  If one puts $N$ things into $N$ places, there may be one in each place. To be sure that two things share a place, one needs at least $N + 1$ things. If $g^0 = e$ is added to the list, there are $N + 1$ powers, and the argument works. But then it gives only $1 \le i - j \le N$. This is the true statement [[grp.foundations.finite-group-is-torsion]].
 
-  *Witness that the claim is false.* In the residues modulo $N$ under addition, with $N \ge 2$, the multiples $1, 2, \dots, N$ of the residue $1$ are all different, and the least $k \ge 1$ with $k \cdot 1 \equiv 0$ is $k = N$. For $N = 1$ the claim asks for a $k$ with $1 \le k \le 0$, and there is none. Steps (3), (4) and (5) are correct deductions from (2).
+  *The claim is false.* In the residues modulo $N$ under addition, with $N \ge 2$, the multiples $1, 2, \dots, N$ of the residue $1$ are all different, and the least $k \ge 1$ with $k \cdot 1 \equiv 0$ is $k = N$. For $N = 1$ the claim asks for a $k$ with $1 \le k \le 0$, and there is none.
+
+  Steps (3), (4) and (5) follow correctly from (2).
 source:
   path: lessons/groups/foundations/04-order-of-element.md
   first: 479

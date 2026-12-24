@@ -1,0 +1,32 @@
+id: ring.points.finite-functions
+kind: statement
+cluster: ring-points
+status: draft
+title: The ideals of the ring of functions on a finite set
+gist: For functions on finitely many points an ideal corresponds to the set of points where all its functions vanish,
+  and the prime ideals correspond to single points.
+body: |-
+  Let $K$ be a field, $X$ a finite set, and let $K^X$ be the ring of all functions $X\to K$, with sums and products taken value by value. For $Y\subseteq X$ let
+  $$I(Y)=\{f\in K^X:f(y)=0\text{ for all }y\in Y\}.$$
+
+  (a) $Y\mapsto I(Y)$ is a bijection from the subsets of $X$ to the ideals of $K^X$. It reverses inclusions.
+
+  (b) For an ideal $J$ of $K^X$ the following are equivalent: $J$ is prime, $J$ is maximal, $J=I(\{x\})$ for one point $x\in X$. Different points give different ideals.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: state
+  reason: Know prime ideals.
+- atom: ring.maximal.definition
+  capability: state
+  reason: Know maximal ideals.
+relations:
+- relation: same-idea-as
+  target: ring.ideals.product-ring
+  reason: There a product of two arbitrary rings, here finitely many copies of one field.
+- relation: contrasts-with
+  target: ring.points.false-only-points
+  reason: For infinitely many points there are more ideals.

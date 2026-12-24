@@ -1,0 +1,23 @@
+id: comb.tally.well-defined
+kind: statement
+cluster: comb-tally
+status: draft
+title: The number does not depend on the way of counting
+gist: A larger initial piece of the whole numbers does not fit into a smaller one, so two counts of one set end
+  at the same number.
+body: |-
+  Let $m,n\ge0$ be whole numbers.
+
+  (a) If there is an injective map $\{1,\ldots,m\}\to\{1,\ldots,n\}$, then $m\le n$.
+
+  (b) If there is a surjective map $\{1,\ldots,m\}\to\{1,\ldots,n\}$, then $m\ge n$.
+
+  (c) If a set has a count up to $m$ and a count up to $n$, then $m=n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.number
+  capability: read
+  reason: It says what a count is, and leaves open whether two counts of one set can end differently.

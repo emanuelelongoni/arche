@@ -1,0 +1,41 @@
+id: ring.free.false-integral.witness
+kind: witness
+cluster: ring-free
+status: draft
+title: The number of pairs
+gist: Half of X times X − 1 counts pairs, so its values are integers although two of its coefficients are not.
+body: |-
+  Let $f=\frac12X(X-1)=\frac12X^2-\frac12X$. For an integer $m$ one of $m$ and $m-1$ is even, so $f(m)=\frac{m(m-1)}2$ is an integer. For $m\ge0$ it is the number of pairs in a set with $m$ elements. The coefficients $\frac12$ and $-\frac12$ of $f$ are not integers.
+
+  *Where the argument breaks*
+
+  The values determine the coefficients, since a polynomial over $\mathbb Q$ is known from its values at more points than its degree. But the coefficients are computed from the values by division, for example by differences $a_i-a_j$ in the formula of Lagrange.
+
+  *What is true*
+
+  The polynomials in $\mathbb Q[X]$ with integer values at all integers are the sums of integer multiples of the binomial polynomials $\binom Xk=\frac{X(X-1)\cdots(X-k+1)}{k!}$. This is shown in [[x.ring.free.integer-values.solution]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ring.free.false-integral
+requires:
+- atom: ring.free.false-integral
+  capability: read
+  reason: Look for a formula that counts something and has a denominator.
+relations:
+- relation: contrasts-with
+  target: x.ring.free.integer-values.solution
+  reason: All polynomials with integer values on the integers.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/IntegerValues.lean
+  declaration: Arche.Lessons.First.W6Polynomials.IntegerValues.false_integral
+  scope: The polynomial ½X(X-1), its integer values, the number of pairs, its two coefficients that are not integers,
+    and the negation of the claim. Also uniqueness from more values than the degree, Lagrange's formula with its
+    divisions by a - b (both from Mathlib), and the description of all integer-valued polynomials by the solution
+    of the exercise.

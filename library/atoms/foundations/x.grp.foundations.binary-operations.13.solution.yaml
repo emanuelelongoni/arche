@@ -9,7 +9,7 @@ body: |-
 
   An injective map from a finite set to itself is surjective, because its image has as many elements as the set. So $e = \lambda_b(c) = bc$ for some $c \in M$. Now $b$ has the left inverse $a$ and the right inverse $c$, so $a = c$: explicitly, $a = ae = a(bc) = (ab)c = ec = c$. Hence $ba = bc = e$. $\blacksquare$
 
-  (b) In $\mathrm{Map}(\mathbb{N})$ let $s(n) = n + 1$ and $t(n) = \max(n - 1, 0)$. Then $t \circ s = \mathrm{id}$ and $s \circ t \ne \mathrm{id}$, since $s(t(0)) = 1$ ([[grp.foundations.false-one-sided-inverse-is-two-sided]]). In the proof above, $\lambda_s$ is injective and the step "injective, hence surjective" is the one that fails.
+  (b) The maps from $\mathbb{N} = \lbrace 0, 1, 2, \ldots \rbrace$ to itself form an infinite monoid with composition. In it let $s(n) = n + 1$ and $t(n) = \max(n - 1, 0)$. Then $t \circ s = \mathrm{id}$ and $s \circ t \ne \mathrm{id}$, since $s(t(0)) = 1$. In the proof above, $\lambda_s$ is injective and the step "injective, hence surjective" is the one that fails.
 source:
   path: lessons/groups/foundations/01-binary-operations.md
   first: 794

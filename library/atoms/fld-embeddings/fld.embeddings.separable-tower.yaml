@@ -1,0 +1,26 @@
+id: fld.embeddings.separable-tower
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: Separable elements form a field, and separable steps compose
+gist: Sums, products and quotients of separable elements are separable, and a tower is separable exactly if both
+  of its steps are.
+body: |-
+  (a) Let $L/K$ be an extension of fields. The elements of $L$ that are separable over $K$ form a field that contains $K$.
+
+  (b) Let $K\subseteq M\subseteq L$ be fields. Then $L/K$ is separable if and only if both $M/K$ and $L/M$ are separable.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.separable
+  capability: read
+  reason: The statement is about separable elements and extensions.
+relations:
+- relation: illuminates
+  target: fld.extensions.transitive
+  reason: The same two facts for algebraic elements.
+- relation: illuminates
+  target: fld.galois.false-tower
+  reason: Normal steps do not compose in this way.

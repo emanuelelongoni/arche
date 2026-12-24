@@ -1,0 +1,77 @@
+id: lin.spaces.span-closure.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: From the smallest subspace to the three rules
+gist: Being the smallest subspace around a set already gives all the rules of closing.
+body: |-
+  *The idea*
+
+  A combination of combinations is a combination. This gives a subspace. That it is the smallest one gives everything else without another calculation.
+
+  *The argument*
+
+  *Step 1.* The set $\langle S\rangle$ is the smallest subspace that contains $S$, and it is the intersection of all subspaces that contain $S$. It contains the empty sum $0$. If $x$ and $y$ are finite sums of multiples of vectors of $S$ and $r$ is a scalar, then $x+ry$ is such a sum too. So $\langle S\rangle$ is a subspace by [[lin.spaces.subspace-test]]. It contains each $s=1s$. A subspace that contains $S$ contains all multiples of vectors of $S$ and all finite sums of these. So it contains $\langle S\rangle$. The intersection of all subspaces that contain $S$ therefore contains $\langle S\rangle$, and it is contained in it, because $\langle S\rangle$ is one of them.
+
+  *Step 2.* If $S\subseteq T$, then $\langle S\rangle\subseteq\langle T\rangle$. The subspace $\langle T\rangle$ contains $T$, hence $S$. By the first step it contains $\langle S\rangle$.
+
+  *Step 3.* If $U$ is a subspace, then $\langle U\rangle=U$. The smallest subspace that contains $U$ is $U$. With $U=\langle S\rangle$ this gives $\langle\langle S\rangle\rangle=\langle S\rangle$. Conversely, if $\langle S\rangle=S$, then $S$ is a subspace by the first step.
+
+  *Step 4.* If $v\in\langle S\rangle$, then $\langle S\cup\{v\}\rangle=\langle S\rangle$. The subspace $\langle S\rangle$ contains $S\cup\{v\}$, so it contains $\langle S\cup\{v\}\rangle$. The other inclusion is the second step. $\blacksquare$
+
+  *Remarks*
+
+  A rule that assigns to every subset $S$ a subset $c(S)$, with $S\subseteq c(S)$, with $c(S)\subseteq c(T)$ whenever $S\subseteq T$, and with $c(c(S))=c(S)$, is called a closure operator. Another example assigns to a set of elements of a group the subgroup that it generates.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.span-closure
+requires:
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Add and scale finite combinations of vectors of $S$.
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Recognise the span as a subspace.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The set $\langle S\rangle$ is the smallest subspace that contains $S$, and it is the intersection of all
+    subspaces that contain $S$.
+  title: The smallest subspace
+- id: s2
+  output: If $S\subseteq T$, then $\langle S\rangle\subseteq\langle T\rangle$.
+  title: Larger sets
+  after:
+  - s1
+- id: s3
+  output: If $U$ is a subspace, then $\langle U\rangle=U$.
+  title: Closing twice
+  after:
+  - s1
+- id: s4
+  output: If $v\in\langle S\rangle$, then $\langle S\cup\{v\}\rangle=\langle S\rangle$.
+  title: A vector that is already reached
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $V$ is a vector space over a field.
+  used_in:
+  - s1
+- hypothesis: $S$ is finite, or not empty.
+  used_in: []
+  note: Neither is assumed. A combination uses finitely many vectors, and for the empty set only the empty sum remains.
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Spans.lean
+  declaration: Arche.Lessons.First.L1Spaces.Spans.span_closure
+  scope: Parts (a) to (d), for arbitrary subsets of a vector space over a field, with the span defined as the set
+    of all finite linear combinations. The four steps of the prose are separate lemmas in the same order; the closing
+    remark on closure operators is not formalised.

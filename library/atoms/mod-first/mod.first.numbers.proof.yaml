@@ -1,0 +1,76 @@
+id: mod.first.numbers.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: Where 1 must go, everything follows
+gist: A ring map sends 1 to 1, and this already decides its value at each integer, each residue and each fraction.
+body: |-
+  *The idea*
+
+  By [[mod.first.action]] an action of $R$ on $A$ is a ring homomorphism $R\to E$ into the ring $E=\operatorname{End}(A)$ of additive maps. Such a map sends $1$ to the identity map. For the three rings in question, this leaves no choice for the other elements.
+
+  *The argument*
+
+  Write $\nu_n\in E$ for the map $a\mapsto na$.
+
+  *Step 1.* The only action of $\mathbb Z$ on $A$ is by the usual multiples, additive maps are $\mathbb Z$-linear, and the submodules are the subgroups. An additive map $f$ satisfies $f(0)=0$ and $f(-a)=-f(a)$, so $f(na)=nf(a)$ follows by induction for $n\ge0$ and by taking negatives for $n<0$. This is $\mathbb Z$-linearity. The rules $(m+n)a=ma+na$, $(mn)a=m(na)$, $m(a+b)=ma+mb$ and $1a=a$ hold for multiples in an abelian group, so $A$ is a $\mathbb Z$-module. If $\rho:\mathbb Z\to E$ is any ring homomorphism, then $\rho(1)=\nu_1$. Hence $\rho(n)=n\rho(1)=\nu_n$, because $\rho$ is additive. A subgroup contains all multiples of its elements, so it is a submodule.
+
+  *Step 2.* A $\mathbb Z/n$-module structure on $A$ exists exactly if $na=0$ for all $a$, and it is $[k]a=ka$. In a $\mathbb Z/n$-module we have $[1]a=a$, so $[k]a=ka$ by adding, for $k\ge0$, and for $k<0$ by taking negatives. In particular $na=[n]a=[0]a=0$. Conversely let $na=0$ for all $a$. If $[k]=[l]$, then $k-l$ is a multiple of $n$, so $ka=la$. Thus $[k]a=ka$ is well defined, and it inherits the laws from the action of $\mathbb Z$.
+
+  *Step 3.* In a $\mathbb Q$-module each $\nu_q$ with $q\ge1$ is bijective, and $\frac pqa$ is the only $b$ with $qb=pa$. Restricted to the integers in $\mathbb Q$ the action is the one of Step 1, so $n\in\mathbb Z$ acts as $\nu_n$. The action of $\frac1q$ is inverse to $\nu_q$, since $\frac1q\cdot q=q\cdot\frac1q=1$. For $b=\frac pqa$ we get $qb=pa$, and since $\nu_q$ is injective there is only one such $b$. So there is at most one action.
+
+  *Step 4.* If all $\nu_q$ with $q\ge1$ are bijective, then $\frac pq\mapsto\nu_q^{-1}\nu_p$ is a ring homomorphism $\mathbb Q\to E$. The inverse of an additive bijection is additive, so $\nu_q^{-1}\in E$. All $\nu_n$ commute with each other because $\nu_m\nu_n=\nu_{mn}$. Therefore they commute with all $\nu_q^{-1}$ too. If $\frac pq=\frac{p'}{q'}$ with $q,q'\ge1$, then $pq'=p'q$. So $\nu_{q'}\nu_p=\nu_q\nu_{p'}$, and composing with $\nu_q^{-1}\nu_{q'}^{-1}$ gives $\nu_q^{-1}\nu_p=\nu_{q'}^{-1}\nu_{p'}$. The map is well defined. It sends $1$ to the identity map. For products,
+  $$\nu_q^{-1}\nu_p\,\nu_{q'}^{-1}\nu_{p'}=\nu_{qq'}^{-1}\nu_{pp'}.$$
+  For sums, $\nu_q^{-1}\nu_p=\nu_{qq'}^{-1}\nu_{pq'}$ and $\nu_{q'}^{-1}\nu_{p'}=\nu_{qq'}^{-1}\nu_{p'q}$. Their sum is $\nu_{qq'}^{-1}\nu_{pq'+p'q}$, which is the image of $\frac pq+\frac{p'}{q'}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.first.numbers
+requires:
+- atom: mod.first.action
+  capability: apply
+  reason: Replace actions by ring maps into the ring of additive maps.
+- atom: mod.balance.linear
+  capability: read
+  reason: Know what linear maps and submodules have to respect.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The only action of $\mathbb Z$ on $A$ is by the usual multiples, additive maps are $\mathbb Z$-linear,
+    and the submodules are the subgroups.
+  title: Integers
+- id: s2
+  output: A $\mathbb Z/n$-module structure on $A$ exists exactly if $na=0$ for all $a$, and it is $[k]a=ka$.
+  title: Residues
+  after:
+  - s1
+- id: s3
+  output: In a $\mathbb Q$-module each $\nu_q$ with $q\ge1$ is bijective, and $\frac pqa$ is the only $b$ with $qb=pa$.
+  title: Fractions must act by dividing
+  after:
+  - s1
+- id: s4
+  output: If all $\nu_q$ with $q\ge1$ are bijective, then $\frac pq\mapsto\nu_q^{-1}\nu_p$ is a ring homomorphism
+    $\mathbb Q\to E$.
+  title: Dividing is an action
+  after:
+  - s1
+hypotheses:
+- hypothesis: $na=0$ for all $a$ (in part b)
+  used_in:
+  - s2
+- hypothesis: Multiplication by each $q\ge1$ is bijective (in part c)
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Numbers.lean
+  declaration: Arche.Lessons.First.W6Modules.Numbers.numbers
+  scope: 'Parts (a), (b), (c) with existence, uniqueness and the formulas for the action, and the statements on
+    additive maps and subgroups in (a). The steps are those of the prose: ρ(n) = nρ(1), the well defined product
+    [k]a = ka, the inverse of ν_q for fractions, and the ring homomorphism p/q ↦ ν_q⁻¹ν_p with its formulas for
+    products and sums.'

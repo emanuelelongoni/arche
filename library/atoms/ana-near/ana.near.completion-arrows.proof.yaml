@@ -1,0 +1,82 @@
+id: ana.near.completion-arrows.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Extend from the dense image, and fold back what is too much
+gist: The extension theorem gives the map. If the space had points far from the image, a map could be extended in
+  two ways.
+body: |-
+  *The idea*
+
+  Since $i$ preserves distances, $X$ may be regarded as the subset $i(X)$ of $Y$. A continuous map is determined by its values on a dense subset. For the converse look at the closure of $i(X)$. It is already a completion, and $Y$ can be compared with it.
+
+  *The argument*
+
+  *Step 1.* In (a) there is exactly one continuous $F$, and it is uniformly continuous. The map $i$ is injective, so $f$ gives a map $i(X)\to Z$, $i(x)\mapsto f(x)$. It is uniformly continuous, because $i$ preserves distances. By [[top.compact.extension]] it has exactly one continuous extension to $Y$, and this extension is uniformly continuous.
+
+  *Step 2.* If $f$ is Lipschitz with the constant $L$, so is $F$. For $y,y'\in Y$ choose $x_n,x_n'\in X$ with $i(x_n)\to y$ and $i(x_n')\to y'$. Then $d(F(i(x_n)),F(i(x_n')))=d(f(x_n),f(x_n'))\le L\,d(x_n,x_n')=L\,d(i(x_n),i(x_n'))$. By [[ana.near.limits]] the inequality passes to the limit: $d(F(y),F(y'))\le L\,d(y,y')$.
+
+  *Step 3.* If $(Y,i)$ has the property in (b), then $i(X)$ is dense in $Y$. Let $Y_0$ be the closure of $i(X)$ in $Y$. It is complete by [[ana.near.closed]]. Let $i_0:X\to Y_0$ be the map $x\mapsto i(x)$. By the property for $Z=Y_0$ there is a continuous $r:Y\to Y_0$ with $r\circ i=i_0$. Now regard $r$ as a map $Y\to Y$. It satisfies $r(i(x))=i(x)$ for all $x\in X$, and so does the identity of $Y$. By the property for $Z=Y$ and $f=i$ there is only one such continuous map. So $r$ is the identity, and every point of $Y$ lies in $Y_0$.
+
+  *Step 4.* Part (c) holds. The map $i'\circ f:X\to Y'$ is uniformly continuous, and $Y'$ is complete. So $\hat f$ exists and is unique by Step 1. The identity of $Y$ has the property that is asked of $\hat f$ for the identity of $X$. The map $\hat g\circ\hat f$ is continuous, and $\hat g\circ\hat f\circ i=\hat g\circ i'\circ f=i''\circ g\circ f$. By uniqueness it is $\widehat{g\circ f}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.completion-arrows
+requires:
+- atom: top.compact.extension
+  capability: apply
+  reason: Extend a uniformly continuous map from a dense subset.
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of a complete space is complete.
+- atom: ana.near.limits
+  capability: apply
+  reason: Inequalities between distances pass to the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) there is exactly one continuous $F$, and it is uniformly continuous.
+  title: The extension exists and is unique
+- id: s2
+  output: If $f$ is Lipschitz with the constant $L$, so is $F$.
+  title: The constant is kept
+  after:
+  - s1
+- id: s3
+  output: If $(Y,i)$ has the property in (b), then $i(X)$ is dense in $Y$.
+  title: The property forces a dense image
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Maps between completions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $i(X)$ is dense in $Y$, in (a) and (c)
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $Z$ is complete
+  used_in:
+  - s1
+- hypothesis: $f$ is uniformly continuous
+  used_in:
+  - s1
+- hypothesis: $Y$ is complete
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Completion.lean
+  declaration: Arche.Lessons.First.W5Near.Completion.completionArrows
+  scope: 'Parts (a), (b) and (c) for an arbitrary complete space Y with a distance-preserving map i, in the steps
+    of the prose: extension from the subset i(X) by the certified theorem top.compact.extension, the Lipschitz inequality
+    in the limit, and the comparison of Y with the closure of i(X). In (b) the spaces Z range over the universe
+    of Y; in (a) and (c) all universes are free.'

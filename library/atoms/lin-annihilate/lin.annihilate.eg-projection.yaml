@@ -1,0 +1,47 @@
+id: lin.annihilate.eg-projection
+kind: example
+cluster: lin-annihilate
+status: draft
+title: Operators that do nothing the second time
+gist: The equation in which the square equals the operator describes the projections, and nothing else.
+body: |-
+  Let $P$ be an operator on a vector space $V$ over a field, of any dimension, with $P^2=P$.
+
+  *The space splits*
+
+  Every $v\in V$ is $Pv+(v-Pv)$. The first part lies in the image of $P$, and the second in the kernel, because $P(v-Pv)=Pv-P^2v=0$. If $v$ lies in both, then $v=Pu$ for some $u$, and $v=Pu=P^2u=Pv=0$. So $V$ is the direct sum of the image and the kernel. On the image $P$ is the identity, and on the kernel it is $0$. This is the *projection* onto the image along the kernel.
+
+  *Its equations*
+
+  The polynomial $t^2-t=t(t-1)$ vanishes at $P$. If $V\ne\{0\}$, the minimal polynomial is $t$ for $P=0$, it is $t-1$ for $P=1$, and it is $t^2-t$ in all other cases. In these cases $P\ne0$ and $P-1\ne0$, although the product $P(P-1)$ is $0$. So in an equation between operators one may not cancel a factor that is not $0$.
+
+  *The trace counts*
+
+  Let $V$ have finite dimension. In a basis made of a basis of the image and one of the kernel, the matrix of $P$ is diagonal with ones and zeros. So the trace of $P$ is the dimension of the image, read as an element of the field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.annihilate.equation
+  capability: apply
+  reason: Read eigenvalues and the smallest equation from a given equation.
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Know the operator that a map gives on an invariant subspace.
+parts:
+- id: the-space-splits
+  title: The space splits
+- id: its-equations
+  title: Its equations
+- id: the-trace-counts
+  title: The trace counts
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Examples.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Examples.projection
+  scope: The splitting in any dimension, with P the identity on the image and 0 on the kernel, and the converse
+    that every projection onto U along W satisfies P² = P; the three minimal polynomials for V ≠ 0, with P(P-1)
+    = 0 although both factors are not 0; in finite dimension the diagonal matrix with ones and zeros and the trace.
+    The minimal polynomials of 0 and 1 are taken from Mathlib; for the third case the prose gives only the reason
+    P ≠ 0, P ≠ 1, and the Lean proof excludes polynomials of degree less than 2 by their values on the image and
+    the kernel.

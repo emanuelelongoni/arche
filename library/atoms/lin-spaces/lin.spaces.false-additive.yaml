@@ -1,0 +1,17 @@
+id: lin.spaces.false-additive
+kind: refuted-claim
+cluster: lin-spaces
+status: draft
+title: Does a map that respects sums respect multiples?
+gist: Twice a vector is a sum, and so is three times a vector, which suggests that nothing about scaling needs to
+  be asked.
+body: Let $V$ and $Y$ be vector spaces over a field $K$, and let $T\colon V\to Y$ satisfy $T(v+w)=T(v)+T(w)$ for
+  all $v,w\in V$. Then $T(rv)=rT(v)$ for all $r\in K$ and $v\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Compare the two conditions in the definition of a linear map.

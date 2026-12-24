@@ -3,11 +3,11 @@ kind: solution
 cluster: classification
 status: draft
 body: |-
-  *(a)* Let $P$ be the normal subgroup of order $p$ ([[grp.classification.order-4p]], part 1) and $Q$ a Sylow $2$-subgroup, of order $4$. As $P \cap Q = \lbrace e \rbrace$ by the orders, the map $Q \to G/P$, $q \mapsto qP$, is an injective homomorphism between groups of order $4$, so $G/P \cong Q$.
+  *(a)* Let $P$ be the subgroup of order $p$. It is the only one, since their number divides $4$ and is $1$ modulo $p$, so it is normal. Let $Q$ be a Sylow $2$-subgroup, of order $4$. As $P \cap Q = \lbrace e \rbrace$ by the orders, the map $Q \to G/P$, $q \mapsto qP$, is an injective homomorphism between groups of order $4$, so $G/P \cong Q$.
 
   A subgroup $H$ of index $2$ contains $P$. Indeed $H$ is normal ([[grp.cosets.index-two-normal]]) and $G/H$ has order $2$, so $g^2 \in H$ for every $g \in G$. Every element of $P$ is a square, because $p$ is odd: for $v \in P$, $v = v^{p+1} = (v^{(p+1)/2})^2$. So $P \le H$.
 
-  By the correspondence theorem ([[grp.homs.correspondence]]), $H \mapsto H/P$ is a bijection from the subgroups of $G$ containing $P$ to the subgroups of $G/P$, and $[G : H] = [G/P : H/P]$. So the subgroups of index $2$ of $G$ match the subgroups of index $2$, that is of order $2$, of $G/P \cong Q$. If $Q \cong C_4$ there is one, its only subgroup of order $2$; if $Q \cong V_4$ there are three. For the groups of [[grp.classification.order-4p]]: $C_{4p}$, $\mathrm{Dic}_p$ and $F_{4p}$ have one subgroup of index $2$, and $C_{2p} \times C_2$ and $D_{2p}$ have three.
+  By [[grp.homs.correspondence]], $H \mapsto H/P$ is a bijection from the subgroups of $G$ containing $P$ to the subgroups of $G/P$, and $[G : H] = [G/P : H/P]$. So the subgroups of index $2$ of $G$ match the subgroups of index $2$, that is of order $2$, of $G/P \cong Q$. If $Q \cong C_4$ there is one, its only subgroup of order $2$; if $Q \cong V_4$ there are three. For example, $C_{4p}$, $\mathrm{Dic}_p$ and $F_{4p}$ have one subgroup of index $2$, and $C_{2p} \times C_2$ and $D_{2p}$ have three.
 
   *(b)* $A_4$ has no subgroup of index $2$. Suppose $H \le A_4$ has index $2$. Then, as in (a), $H$ contains the square of every element. Every $3$-cycle $c$ is a square, $c = (c^2)^2$, since $c^3 = e$; so $H$ contains all eight $3$-cycles and the identity, at least $9$ elements, more than $6$. This is a contradiction. The step of (a) that fails for $A_4$ is the first: its subgroup of order $3$ is not normal, so there is no quotient $G/P$ of order $4$.
 source:

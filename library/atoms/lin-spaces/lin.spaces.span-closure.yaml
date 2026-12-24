@@ -1,0 +1,27 @@
+id: lin.spaces.span-closure
+kind: statement
+cluster: lin-spaces
+status: draft
+title: The span is the smallest subspace
+gist: Adding all combinations closes a set, and closing it again adds nothing.
+body: |-
+  Let $V$ be a vector space over a field and let $S,T\subseteq V$. Write $\langle S\rangle$ for the span of $S$.
+
+  (a) $\langle S\rangle$ is a subspace that contains $S$, and every subspace that contains $S$ contains $\langle S\rangle$. So $\langle S\rangle$ is the intersection of all subspaces that contain $S$.
+
+  (b) If $S\subseteq T$, then $\langle S\rangle\subseteq\langle T\rangle$.
+
+  (c) $\langle\langle S\rangle\rangle=\langle S\rangle$. A set $S$ is a subspace if and only if $\langle S\rangle=S$.
+
+  (d) If $v\in\langle S\rangle$, then $\langle S\cup\{v\}\rangle=\langle S\rangle$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Know the span as the set of all finite combinations.
+- atom: lin.spaces.subspace-test
+  capability: read
+  reason: Know that an intersection of subspaces is a subspace.

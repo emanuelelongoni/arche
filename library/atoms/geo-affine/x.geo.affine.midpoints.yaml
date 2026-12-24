@@ -1,0 +1,30 @@
+id: x.geo.affine.midpoints
+kind: problem
+cluster: geo-affine
+status: draft
+title: A polygon from the midpoints of its sides
+gist: The corners of a polygon have been erased and only the midpoints of the sides are left.
+body: |-
+  Let $X$ be an affine space of finite dimension over a field $K$ with $1+1\ne0$, let $n\ge2$, and let $M_1,\ldots,M_n$ be points of $X$. We look for points $P_1,\ldots,P_n$ such that $M_i$ is the midpoint of $P_i$ and $P_{i+1}$ for $1\le i<n$, and $M_n$ is the midpoint of $P_n$ and $P_1$.
+
+  (a) Show that for odd $n$ there is exactly one such list $P_1,\ldots,P_n$.
+
+  (b) What happens for even $n$? For which $M_1,\ldots,M_n$ is there a solution, and which points can $P_1$ be?
+
+  *Hint.* Try $n=3$ and $n=4$ first. Choose any point as $P_1$, go round once, and compare the point at which you arrive with the one from which you started.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.average
+  capability: read
+  reason: The given points are averages of two unknown ones.
+exercises:
+- atom: geo.affine.fixed
+  capability: select
+- atom: geo.affine.map
+  capability: apply
+cue: hinted
+difficulty:
+- idea

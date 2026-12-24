@@ -3,6 +3,11 @@ title: Analysis
 shape: 'A river: one source, the line without gaps; three channels, the derivative, the integral and the complex variable;
   and a delta where the equations are.'
 treatises:
+  - id: first-analysis
+    title: First words
+    about: Distances, limits and linear approximation, from their definitions.
+    inquiries:
+      - id: nearness
   - id: line
     title: The line and its limits
     about: The source.
@@ -404,10 +409,10 @@ treatises:
             atoms:
               - ana.gamma.reflection
               - ana.complex.residue
-            missing:
-              - kind: example
-                what: 'Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers'
-                why: The reading exists to teach a method and has no worked cases.
+              - ana.complex.eg-line-integral
+              - ana.complex.eg-fourier-integral
+              - ana.complex.eg-keyhole
+              - ana.complex.eg-integer-sum
       - id: continuation
         question: How far can a function be continued beyond its power series?
         readings:
@@ -445,11 +450,8 @@ treatises:
           - id: when-two-paths-agree
             question: When do two paths continue a function to the same value?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: The monodromy theorem for analytic continuation along paths
-                why: The word "continued" in the question has no theorem.
+            atoms:
+              - ana.complex.monodromy
       - id: conformal
         question: When can one region be carried onto another without changing angles?
         readings:
@@ -526,11 +528,8 @@ treatises:
           - id: what-growth-and-zeros-decide
             question: How much of an entire function do its zeros and its growth decide?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Hadamard's factorisation of entire functions of finite order
-                why: Needed for the zeta function and for the sine; the library has Weierstrass products only.
+            atoms:
+              - ana.conformal.hadamard
       - id: several-complex
         question: What changes with a second complex variable?
         readings:
@@ -627,11 +626,11 @@ treatises:
           - id: does-it-converge-almost-everywhere
             question: Does the series converge at almost every point?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved)
-                why: The question's answer in the mean; the Hilbert transform is held.
+            atoms:
+              - ana.fourier-mean.maximal
+              - ana.fourier-mean.carleson
+              - ana.hardy.conjugate
+              - ana.fourier-mean.false-integrable
       - id: fourier-transform
         question: What becomes of the waves on the whole line?
         readings:
@@ -748,11 +747,11 @@ treatises:
           - id: how-rough-may-multiplier-be
             question: How rough may a multiplier be?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: The multiplier theorem of Mikhlin and Hörmander
-                why: The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition.
+            atoms:
+              - ana.multipliers.kernel
+              - ana.multipliers.mikhlin
+              - ana.multipliers.eg-second-derivatives
+              - ana.multipliers.false-bounded
       - id: oscillation
         question: What does curvature do to a wave?
         readings:
@@ -775,11 +774,10 @@ treatises:
           - id: can-transform-be-restricted
             question: Can a Fourier transform be restricted to a sphere?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: The restriction theorem of Stein and Tomas for the circle or sphere
-                why: The atlas's question about curvature; oscillating integrals prepare it.
+            atoms:
+              - ana.restriction.stein-tomas
+              - ana.restriction.knapp
+              - ana.restriction.false-segment
   - id: infinite-dim
     title: Infinitely many dimensions
     about: Linear algebra with limits.
@@ -962,10 +960,11 @@ treatises:
             role: spine
             atoms:
               - ana.pde.burgers
-            missing:
-              - kind: statement
-                what: 'Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed'
-                why: The last reading ends at the breaking and cannot go on.
+              - ana.conservation.jump
+              - ana.conservation.entropy-jump
+              - ana.conservation.viscous-profile
+              - ana.conservation.kruzhkov
+              - ana.conservation.false-unique
           - id: what-charge-want
             question: What does a charge want?
             role: tangent
@@ -1023,10 +1022,8 @@ treatises:
             atoms:
               - ana.pde.weyl-lemma
               - ana.distributions.weyl
-            missing:
-              - kind: statement
-                what: Interior regularity for weak solutions of the Laplace equation with a source in $H^k$
-                why: The last reading has the harmonic case only.
+              - ana.sobolev.interior-regularity
+              - ana.sobolev.many-derivatives
       - id: evolution
         question: When does an operator generate a motion?
         readings:

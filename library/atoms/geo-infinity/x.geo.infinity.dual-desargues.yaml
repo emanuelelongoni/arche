@@ -1,0 +1,30 @@
+id: x.geo.infinity.dual-desargues
+kind: problem
+cluster: geo-infinity
+status: draft
+title: The dual of the theorem of Desargues
+gist: A theorem on points and lines of the plane gives a second one for nothing, and here the second one is the
+  converse of the first.
+body: |-
+  Let $a,b,c$ and $a',b',c'$ be lines in a projective plane over a field. Suppose that there are three different points on one line $o$, namely a common point of $a$ and $a'$, one of $b$ and $b'$ and one of $c$ and $c'$, and that $o,a,a'$ are different, and so are $o,b,b'$ and $o,c,c'$.
+
+  (a) Write down what the theorem of Desargues says in the dual plane about these six lines.
+
+  (b) Deduce the converse of the theorem of Desargues: Let $ABC$ and $A'B'C'$ be two triangles in the plane, that is, three points not on one line each. Let corresponding sides be different, and let their three common points be different and lie on one line that is not a side of either triangle. Then $A\ne A'$, $B\ne B'$, $C\ne C'$, and the lines $AA'$, $BB'$, $CC'$ have a common point.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.desargues
+  capability: read
+  reason: This theorem is to be dualised.
+- atom: geo.infinity.space
+  capability: read
+  reason: Points and lines of a projective plane.
+exercises:
+- atom: geo.infinity.duality
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

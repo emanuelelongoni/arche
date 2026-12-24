@@ -2,8 +2,11 @@ id: grp.foundations.totient
 kind: definition
 cluster: foundations
 status: draft
+title: Euler's function
+gist: The function counts the numbers up to n that are coprime to n, which is the number of invertible classes modulo
+  n.
 body: |-
-  **Definition (Euler's function).** For an integer $n \ge 1$, $\varphi(n)$ is the number of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$. The first values are
+  For an integer $n \ge 1$, $\varphi(n)$ is the number of integers $a$ with $1 \le a \le n$ and $\gcd(a, n) = 1$. The first values are
 
   | $n$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ |
   |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -15,7 +18,7 @@ body: |-
   2. *The unit group.* $\varphi(n)$ is the order of the group $(\mathbb{Z}/n)^\times$ of invertible classes mod $n$. This is statement 3 of [[grp.foundations.units-mod-n-form-a-group]].
   3. *The range $1, \dots, n - 1$, for $n \ge 2$ only.* For $n \ge 2$ the integer $n$ is not coprime to $n$, so $\varphi(n)$ is the number of integers $a$ with $1 \le a \le n - 1$ and $\gcd(a, n) = 1$. For $n = 1$ this count is $0$, not $\varphi(1) = 1$: the range is empty. The set of such $a$ is then empty and is not a group under multiplication mod $1$, although the unit group of $\mathbb{Z}/1$ is the trivial group, of order $1$ ([[grp.foundations.false-coprime-residues-below-n-for-every-n]]).
 
-  A fourth reading, as the number of generators of a cyclic group of order $n$, is the theorem that follows.
+  A fourth reading, as the number of generators of a cyclic group of order $n$, is proved in [[grp.foundations.generators-of-cyclic]].
 source:
   path: lessons/groups/foundations/12-generators-and-totient.md
   first: 104
@@ -23,3 +26,7 @@ source:
 references:
 - grp.foundations.false-coprime-residues-below-n-for-every-n
 - grp.foundations.units-mod-n-form-a-group
+relations:
+- relation: illuminates
+  target: grp.foundations.generators-of-cyclic
+  reason: The same number counts the generators of a cyclic group of order n.

@@ -1,0 +1,26 @@
+id: ana.sparse.setting
+kind: definition
+cluster: ana-sparse
+status: draft
+title: Sparse vectors and the smallest sum of absolute values
+gist: A vector with few nonzero entries is looked for among all solutions of a system with fewer equations than
+  unknowns.
+body: |-
+  Let $x\in\mathbb R^n$. The *support* of $x$ is the set of the indices $i$ with $x_i\ne0$. For an integer $s\ge0$ the vector is *$s$-sparse* if its support has at most $s$ elements. For a set $S$ of indices, $x_S$ is the vector that agrees with $x$ on $S$ and is $0$ elsewhere, and $S^c$ is the set of the other indices. We write
+  $$\|x\|_1=\sum_{i=1}^n|x_i|,\qquad|x|=\Bigl(\sum_{i=1}^nx_i^2\Bigr)^{1/2}.$$
+
+  Let $A$ be a real $m$ by $n$ matrix. The vector $y=Ax$ is the list of $m$ *measurements* of $x$. If $m<n$, many vectors have the same measurements. One looks for $x$ among them in two ways:
+
+  (a) as the sparsest vector $z$ with $Az=y$;
+
+  (b) as a vector $z$ with $Az=y$ for which $\|z\|_1$ is least.
+
+  The second problem is a linear program: minimise $\sum_it_i$ under the conditions $Az=y$ and $-t_i\le z_i\le t_i$. We say that $x$ is *recovered* by the smallest sum of absolute values if $\|z\|_1>\|x\|_1$ for every $z\ne x$ with $Az=Ax$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: The measurements are the right side of a system of linear equations.

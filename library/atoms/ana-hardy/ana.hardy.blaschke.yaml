@@ -1,0 +1,24 @@
+id: ana.hardy.blaschke
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Zeros of functions in a Hardy space
+gist: The zeros come close to the circle so fast that they can be divided out by a product of absolute value one
+  on the circle.
+body: |-
+  For $a\in D$ let $b_a(z)=\frac{|a|}a\cdot\frac{a-z}{1-\bar az}$ if $a\ne0$, and $b_0(z)=z$.
+
+  (a) Let $a_1,a_2,\ldots$ be finitely or infinitely many points of $D$ with $\sum(1-|a_k|)<\infty$. The *Blaschke product* $B=\prod_kb_{a_k}$ converges uniformly on every disc $|z|\le r<1$. It is holomorphic with $|B|\le1$, and its zeros are the $a_k$, each with the order that is the number of times it appears. For almost every $\zeta\in\mathbb T$ the limit $\lim_{r\to1}B(r\zeta)$ exists and has the absolute value $1$. For no factors let $B=1$.
+
+  (b) Let $0<p\le\infty$, let $f\in H^p$ be not constant $0$, and let $a_1,a_2,\ldots$ be its zeros, each as often as its order says. Then $\sum(1-|a_k|)<\infty$. Let $B$ be their Blaschke product. Then $f=Bg$ with $g\in H^p$, $g$ has no zeros, and $\|g\|_p=\|f\|_p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know functions with bounded means over circles.
+- atom: ana.complex.disc-automorphisms
+  capability: read
+  reason: Know the factors of the product.

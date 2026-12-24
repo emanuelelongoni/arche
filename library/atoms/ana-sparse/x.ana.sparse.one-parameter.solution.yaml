@@ -1,0 +1,68 @@
+id: x.ana.sparse.one-parameter.solution
+kind: solution
+cluster: ana-sparse
+status: draft
+title: One line of kernel vectors
+gist: The kernel is spanned by one vector, and everything can be read from the sizes of its entries.
+body: |-
+  *The answer*
+
+  (a) For all $b>0$. (b) Exactly for $b<2$. (c) $z=\bigl(-\frac13,0,\frac13\bigr)$, with the sum $\frac23$.
+
+  *The argument*
+
+  *Step 1.* The kernel of $A$ consists of the multiples of $(1,b,-1)$. The equations are $v_1=-v_3$ and $v_2=-bv_3$.
+
+  *Step 2.* For every $b>0$ a vector with at most one nonzero entry is the only one of this kind with its measurements. All three entries of $(1,b,-1)$ are different from $0$. So no kernel vector except $0$ has at most two nonzero entries. Use [[ana.sparse.spark]] with $s=1$.
+
+  *Step 3.* Every vector with at most one nonzero entry is recovered if and only if $b<2$. By [[ana.sparse.null-space]] with $s=1$ the condition is that in $(1,b,-1)$ the absolute value of each entry is smaller than the sum of the two others. This means $1<b+1$, which is true, and $b<2$.
+
+  *Step 4.* For $b=3$ and $x=(0,1,0)$ the sum is least for $z=\bigl(-\frac13,0,\frac13\bigr)$ only. By Step 1 the solutions are $z=(-t,1-3t,t)$ with $t\in\mathbb R$, and $\|z\|_1=2|t|+|1-3t|$. If $t\ge\frac13$, this is $5t-1\ge\frac23$. If $0\le t\le\frac13$, it is $1-t\ge\frac23$. If $t<0$, it is greater than $1$. Equality holds only for $t=\frac13$. $\blacksquare$
+
+  *Remarks*
+
+  The sparse solution $(0,1,0)$ has the sum $1$. The smallest sum prefers two entries of the size $\frac13$, because the third column is long: its length is $\sqrt{10}$. This is one reason why the columns are usually given the length $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.sparse.one-parameter
+requires:
+- atom: ana.sparse.null-space
+  capability: apply
+  reason: Compare each entry of the kernel vector with the sum of the two others.
+- atom: ana.sparse.spark
+  capability: apply
+  reason: Look for kernel vectors with at most two nonzero entries.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The kernel of $A$ consists of the multiples of $(1,b,-1)$.
+  title: The kernel
+- id: s2
+  output: For every $b>0$ a vector with at most one nonzero entry is the only one of this kind with its measurements.
+  title: Uniqueness
+  after:
+  - s1
+- id: s3
+  output: Every vector with at most one nonzero entry is recovered if and only if $b<2$.
+  title: Recovery
+  after:
+  - s1
+- id: s4
+  output: For $b=3$ and $x=(0,1,0)$ the sum is least for $z=\bigl(-\frac13,0,\frac13\bigr)$ only.
+  title: One example
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Sparse/OneParameter.lean
+  declaration: Arche.Lessons.Sparse.OneParameter.oneParameter
+  scope: All of (a), (b), (c), with the uniqueness of the minimiser in (c). The kernel is computed first; (a) uses
+    the certified theorem on sparse solutions, (b) the certified null space theorem, and (c) the three cases for
+    the parameter t. The remark on the length of the third column is not formalised.

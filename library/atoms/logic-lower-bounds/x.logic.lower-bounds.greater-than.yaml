@@ -1,0 +1,29 @@
+id: x.logic.lower-bounds.greater-than
+kind: problem
+cluster: logic-lower-bounds
+status: draft
+title: Whose number is larger?
+gist: Without coins two people must send almost everything to compare their numbers, and with coins they need little.
+body: |-
+  Alice and Bob have integers $x$ and $y$ with $0\le x,y<2^n$, where $n\ge1$. They want to know whether $x\ge y$.
+
+  (a) Show that the least cost of a protocol without coins is $n+1$.
+
+  (b) Let $n=2^m$ with $m\ge0$, and let $k\ge0$. Find a protocol with public coins, a cost of at most $m(k+1)+2$ and an error of at most $m2^{-k}$. Look for the first binary digit at which $x$ and $y$ differ.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.fooling
+  capability: read
+  reason: Know how to bound the number of the leaves.
+- atom: logic.lower-bounds.equality
+  capability: read
+  reason: Know how to compare words with public coins.
+exercises:
+- atom: logic.lower-bounds.fooling
+  capability: apply
+cue: hinted
+difficulty:
+- idea

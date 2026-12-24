@@ -1,0 +1,92 @@
+id: top.metrisation.hahn-mazurkiewicz.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: Fill the gaps of the Cantor set
+gist: The Cantor set can be mapped onto the space, and over each gap the two ends are joined by a short path.
+body: |-
+  *The idea*
+
+  Every compact metric space is an image of the Cantor set $C\subset[0,1]$. The complement of $C$ consists of countably many open intervals, the gaps. The map can be extended over them if the images of the two ends can be joined by paths that become short for short gaps. Local connectedness provides these paths.
+
+  *The argument*
+
+  *Step 1.* If $f:[0,1]\to X$ is continuous and surjective, then $X$ is compact and connected, and its topology comes from a metric. The first two properties pass to continuous images. For $A\subseteq[0,1]$ closed, $f(A)$ is compact, hence closed in the Hausdorff space $X$. Let $\mathcal W$ be the countable family of all finite unions of open subintervals of $[0,1]$ with rational ends, where intervals $[0,b)$ and $(a,1]$ and $[0,1]$ count as open. For $W\in\mathcal W$ the set $X\setminus f([0,1]\setminus W)$ is open. These sets form a basis: let $O\subseteq X$ be open and $x\in O$. The compact set $f^{-1}(x)$ is covered by finitely many of the intervals inside $f^{-1}(O)$. Let $W$ be their union. Then $x\in X\setminus f([0,1]\setminus W)$, and this set is contained in $f(W)\subseteq O$. A compact Hausdorff space is regular. So [[top.compact.metrisation]] applies.
+
+  *Step 2.* If $f:[0,1]\to X$ is continuous and surjective, then $X$ is locally connected. By [[top.windows.criterion]] it is enough to show that a component $K$ of an open set $O\subseteq X$ is open. A component $J$ of $f^{-1}(O)$ is open in $[0,1]$, because the interval is locally connected. The set $f(J)$ is connected and contained in $O$, so it lies in one component of $O$. So $f^{-1}(K)$ is a union of components of $f^{-1}(O)$, and it is open. Hence $X\setminus K=f\bigl([0,1]\setminus f^{-1}(K)\bigr)$ is closed.
+
+  Now let $X$ be a compact, connected and locally connected metric space that is not empty.
+
+  *Step 3.* There is a continuous surjective map $\varphi:C\to X$, where $C$ is the set of all numbers $\sum_{k\ge1}a_k3^{-k}$ with $a_k\in\{0,2\}$. By [[ana.measure.cantor-set]] $C$ is compact, and different sequences give different numbers. So the map $(b_k)\mapsto\sum_k2b_k3^{-k}$ is a continuous bijection from the compact space $\{0,1\}^{\mathbb N}$ to $C$. It is a homeomorphism, because it maps closed sets to closed sets. By [[top.compact.cantor]] there is a continuous surjective map $\{0,1\}^{\mathbb N}\to X$. Compose it with the inverse of the homeomorphism.
+
+  *Step 4.* For every gap $G=(a,b)$, which means a component of $[0,1]\setminus C$, there is a continuous $f_G:[a,b]\to X$ with $f_G(a)=\varphi(a)$ and $f_G(b)=\varphi(b)$ such that for every $\varepsilon>0$ all but finitely many $f_G$ satisfy $d(f_G(s),f_G(t))\le\varepsilon$ for all $s,t$. As $0,1\in C$, the ends of a gap are in $C$. For $n\ge1$ let $\delta_n$ be the number that belongs to $\varepsilon=\frac1n$ in part (b) of [[top.metrisation.small-paths]]. If $d(\varphi(a),\varphi(b))<\delta_n$ for some $n$, let $n(G)$ be the largest $n\le\frac1{b-a}+1$ with this property, if there is one, and choose $f_G$ such that all distances are at most $\frac1{n(G)}$. Otherwise choose any path, which exists by part (a) for $V=X$. Now fix $n$. As $\varphi$ is uniformly continuous, $d(\varphi(a),\varphi(b))<\delta_n$ if $b-a$ is small enough, and then also $n\le\frac1{b-a}+1$. The gaps are disjoint, so only finitely many are longer than a given number. So $n(G)\ge n$ for all but finitely many $G$.
+
+  *Step 5.* Let $f=\varphi$ on $C$ and $f=f_G$ on each gap $G$; then $f:[0,1]\to X$ is continuous and surjective. It is surjective because $\varphi$ is. It is continuous at the points of the gaps, which are open. Let $c\in C$ and $\varepsilon>0$. There is $\eta>0$ with $d(\varphi(c'),\varphi(c))\le\varepsilon$ for $c'\in C$ with $|c'-c|<\eta$. There are only finitely many gaps with a pair of points for which $d(f_G(s),f_G(t))>\varepsilon$. Make $\eta$ smaller, such that for each of these gaps either $c$ has a distance of at least $\eta$ from it, or $c$ is an end of it and $d(f_G(s),\varphi(c))\le\varepsilon$ for $s\in G$ with $|s-c|<\eta$. Let $|s-c|<\eta$. If $s$ is in $C$ or in one of these finitely many gaps, then $d(f(s),f(c))\le\varepsilon$. If $s$ is in another gap $G$, let $a$ be the end of $G$ that lies between $c$ and $s$. Then $|a-c|<\eta$, so $d(f(s),f(c))\le d(f_G(s),f_G(a))+d(\varphi(a),\varphi(c))\le2\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.hahn-mazurkiewicz
+requires:
+- atom: top.compact.cantor
+  capability: apply
+  reason: Map the sequences of zeros and ones onto a compact metric space.
+- atom: ana.measure.cantor-set
+  capability: apply
+  reason: Find these sequences again as a compact subset of the interval.
+- atom: top.metrisation.small-paths
+  capability: apply
+  reason: Join the images of the two ends of a gap by a short path.
+- atom: top.compact.metrisation
+  capability: apply
+  reason: Get a metric from a countable basis.
+- atom: top.windows.criterion
+  capability: apply
+  reason: Recognise local connectedness by the components of open sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f:[0,1]\to X$ is continuous and surjective, then $X$ is compact and connected, and its topology comes
+    from a metric.
+  title: An image has a metric
+- id: s2
+  output: If $f:[0,1]\to X$ is continuous and surjective, then $X$ is locally connected.
+  title: An image is locally connected
+- id: s3
+  output: There is a continuous surjective map $\varphi:C\to X$, where $C$ is the set of all numbers $\sum_{k\ge1}a_k3^{-k}$
+    with $a_k\in\{0,2\}$.
+  title: A map from the Cantor set
+- id: s4
+  output: For every gap $G=(a,b)$, which means a component of $[0,1]\setminus C$, there is a continuous $f_G:[a,b]\to
+    X$ with $f_G(a)=\varphi(a)$ and $f_G(b)=\varphi(b)$ such that for every $\varepsilon>0$ all but finitely many
+    $f_G$ satisfy $d(f_G(s),f_G(t))\le\varepsilon$ for all $s,t$.
+  title: Paths over the gaps
+  after:
+  - s3
+- id: s5
+  output: Let $f=\varphi$ on $C$ and $f=f_G$ on each gap $G$; then $f:[0,1]\to X$ is continuous and surjective.
+  title: Continuity
+  after:
+  - s4
+hypotheses:
+- hypothesis: $X$ is a Hausdorff space.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $X$ is not empty.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Metrisation/HahnMazurkiewicz.lean
+  declaration: Arche.Lessons.Metrisation.HahnMazurkiewicz.hahnMazurkiewicz
+  scope: The full equivalence for a nonempty Hausdorff space, by the five steps of the text. The countable basis
+    comes from finite unions of rational intervals, local connectedness from components of open sets, and the map
+    from the Cantor set is extended over the gaps by paths that all but finitely many times are short (HahnMazurkiewiczGaps.lean,
+    for any compact subset of the interval that contains 0 and 1). The map onto X from the sequences of zeros and
+    ones, the metrisation theorem and the uniqueness of the ternary digits are the certified theorems the text cites.
+    In Step 4 the numbers 1/(n+1) with n from 0 up to the integral part of 1/(b − a) replace the numbers 1/n with
+    n from 1 up to 1/(b − a) + 1.

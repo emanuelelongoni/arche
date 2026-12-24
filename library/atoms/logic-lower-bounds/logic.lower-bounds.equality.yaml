@@ -1,0 +1,26 @@
+id: logic.lower-bounds.equality
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Coins make the comparison of long words cheap
+gist: Two words can be compared with very few bits if a small probability of error is allowed.
+body: |-
+  Let $n\ge1$. Alice and Bob want to know whether their words $x,y\in\{0,1\}^n$ are equal.
+
+  (a) For every $k\ge0$ there is a protocol with public coins, the cost $k+1$ and an error of at most $2^{-k}$.
+
+  (b) There is a protocol with private coins, the cost $2\lceil\log_2(6n)\rceil+1$ and an error of less than $\frac13$.
+
+  Both protocols never err if $x=y$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.randomised
+  capability: state
+  reason: Say which coins are used and what the error means.
+relations:
+- relation: contrasts-with
+  target: logic.lower-bounds.disjointness
+  reason: Without coins the comparison of two words of length $n$ costs $n+1$ bits.

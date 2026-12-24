@@ -1,0 +1,26 @@
+id: geo.riemannian.bonnet-myers
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: The theorem of Bonnet and Myers
+gist: If the Ricci curvature has a positive lower bound, the manifold closes up at a definite distance.
+body: |-
+  Let $M$ be a complete connected Riemannian manifold of dimension $n\ge2$, and let $k>0$ be a number with
+  $$\operatorname{Ric}(v)\ge(n-1)\,k\,|v|^2\qquad\text{for all tangent vectors }v .$$
+  Then $d(p,q)\le\frac\pi{\sqrt k}$ for all $p,q\in M$. So $M$ is compact, and its fundamental group is finite.
+
+  The sphere of the radius $\frac1{\sqrt k}$ satisfies the assumption, and opposite points have the distance $\frac\pi{\sqrt k}$. So the bound cannot be improved.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the Ricci curvature.
+- atom: geo.riemannian.hopf-rinow
+  capability: read
+  reason: Know what completeness means.
+- atom: geo.riemannian.eg-sphere
+  capability: read
+  reason: Know the example in which the bound is reached.

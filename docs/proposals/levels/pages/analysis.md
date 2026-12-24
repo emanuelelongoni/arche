@@ -36,7 +36,7 @@ The source.
 2. **What does a closed interval give?** 2 atoms.
    - *Needs, traced:* [In how many ways can one say it?](#line-gaps)
 3. **How bad can a function be?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [In how many ways can one say it?](#line-gaps) · [What is missing between the fractions?](#line-gaps)
+   - *Needs, traced:* [What is missing between the fractions?](#line-gaps)
 
 <a id="function-limits"></a>
 
@@ -167,7 +167,7 @@ The second channel.
 1. **What are the three theorems?** 4 atoms.
    - *Needs, traced:* [What is length for a complicated set?](#measure)
 2. **How close is almost everywhere to everywhere?** 4 atoms.
-   - *Needs, traced:* [How bad can a function be?](#continuity) · [In how many ways can one say it?](#line-gaps) · [What is length for a complicated set?](#measure)
+   - *Needs, traced:* [How bad can a function be?](#continuity) · [Can a space be found again in its ring of functions?](rings.md#ideal-points) · [What is length for a complicated set?](#measure)
 3. **May one integrate in either order?** 4 atoms.
    - *Needs, traced:* [Why do the coefficients determine the function?](#fourier-series) · [What does convexity give for nothing?](#inequalities-ana) · [What are the three theorems?](#limit-integral) · [What is length for a complicated set?](#measure)
 

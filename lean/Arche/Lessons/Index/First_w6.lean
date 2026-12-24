@@ -12,6 +12,16 @@ import Arche.Lessons.First.W6Modules.Presented
 import Arche.Lessons.First.W6Modules.QuotientRing
 import Arche.Lessons.First.W6Modules.Rank
 import Arche.Lessons.First.W6Modules.Sum
+import Arche.Lessons.First.W6Points.AdjoinInverse
+import Arche.Lessons.First.W6Points.Between
+import Arche.Lessons.First.W6Points.Continuous
+import Arche.Lessons.First.W6Points.Fractions
+import Arche.Lessons.First.W6Points.Functions
+import Arche.Lessons.First.W6Points.Kernels
+import Arche.Lessons.First.W6Points.LocalPrime
+import Arche.Lessons.First.W6Points.Primes
+import Arche.Lessons.First.W6Points.RealPolynomials
+import Arche.Lessons.First.W6Points.Six
 import Arche.Lessons.First.W6Polynomials.Fibonacci
 import Arche.Lessons.First.W6Polynomials.IntegerValues
 import Arche.Lessons.First.W6Polynomials.MonoidRing

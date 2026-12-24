@@ -1,0 +1,54 @@
+id: x.ring.points.between.solution
+kind: solution
+cluster: ring-points
+status: draft
+title: A ring is known by the primes it can divide by
+gist: If a fraction in lowest terms is in the ring, then each prime factor of its denominator is invertible there.
+body: |-
+  *The answer*
+
+  (b) The set $\pi$ corresponds to the ring $T_\pi$ of the fractions $\frac ab$ with $b\ge1$ such that all prime factors of $b$ are in $\pi$. There are as many as there are sets of prime numbers, so more than countably many. (a), (c) See the argument.
+
+  *The argument*
+
+  *Step 1.* If $\frac ab\in T$ in lowest terms, then $\frac1b\in T$. By division with remainder there are integers $u,v$ with $ua+vb=1$, because $a$ and $b$ have no common prime factor: the smallest positive number of the form $ua+vb$ divides both. So $\frac1b=u\cdot\frac ab+v\in T$.
+
+  *Step 2.* The maps $T\mapsto\pi(T)=\{p\text{ prime}:\frac1p\in T\}$ and $\pi\mapsto T_\pi$ are inverse to each other. $T_\pi$ is a subring of $\mathbb Q$. It contains $1$ and negatives, and sums and products of two such fractions can be written with the product of the denominators. Let $T$ be a subring. If all prime factors of $b$ are in $\pi(T)$, then $\frac1b$ is a product of elements of $T$, so $\frac ab\in T$. Conversely let $\frac ab\in T$ in lowest terms, and let $p$ be a prime factor of $b$. By Step 1 $\frac1p=\frac bp\cdot\frac1b\in T$. Thus $T=T_{\pi(T)}$. Now let $\pi$ be a set of primes. If $p\in\pi$, then $\frac1p\in T_\pi$. If $\frac1p\in T_\pi$, then $\frac1p=\frac ab$ where $b$ has prime factors in $\pi$ only. From $b=ap$ we see $p\in\pi$. Thus $\pi(T_\pi)=\pi$. There are infinitely many primes, and the subsets of an infinite set are not countable.
+
+  *Step 3.* Every ideal $I$ of $T$ is $Tn$ for some integer $n\ge0$. The set $I\cap\mathbb Z$ is an ideal of $\mathbb Z$, so it consists of the multiples of some $n\ge0$: if it is not $\{0\}$, take its smallest positive element and divide with remainder. Since $n\in I$, $Tn\subseteq I$. Let $\frac ab\in I$ in lowest terms. Then $a=b\cdot\frac ab\in I\cap\mathbb Z$, so $a=kn$ with $k\in\mathbb Z$. By Step 1 $\frac1b\in T$, and $\frac ab=\frac kb\,n\in Tn$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ring.points.between
+requires:
+- atom: ring.localisation.fractions
+  capability: read
+  reason: The rational numbers are the fractions of the integers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\frac ab\in T$ in lowest terms, then $\frac1b\in T$.
+  title: Denominators
+- id: s2
+  output: The maps $T\mapsto\pi(T)=\{p\text{ prime}:\frac1p\in T\}$ and $\pi\mapsto T_\pi$ are inverse to each other.
+  title: Sets of primes
+  after:
+  - s1
+- id: s3
+  output: Every ideal $I$ of $T$ is $Tn$ for some integer $n\ge0$.
+  title: Ideals
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Between.lean
+  declaration: Arche.Lessons.First.W6Points.Between.between
+  scope: 'The inclusion of the integers and parts (a), (b), (c) for every subring of the rational numbers. The steps
+    are those of the prose: 1/b = u(a/b) + v, the maps T ↦ π(T) and π ↦ T_π checked to be inverse to each other,
+    and I = Tn where n generates the intersection of I with the integers. "How many" is answered by this bijection
+    and by the theorem that the set of subrings is not countable. The infinity of the primes, Cantor''s theorem
+    and that ideals of the integers are principal are taken from Mathlib.'

@@ -1,0 +1,93 @@
+id: ana.conformal.hadamard.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Divide by the zeros in a disc and compare coefficients
+gist: Dividing by the zeros in a large disc leaves a function with a logarithm of bounded real part, and this makes
+  all high coefficients of the exponent vanish.
+body: |-
+  *The idea*
+
+  After division by the product a function $e^Q$ without zeros is left. One has to see that $Q$ has no coefficients with a large index. If one divides $f$ by the factors $1-\frac z{a_n}$ of the zeros in a large disc only, the quotient is easy to bound, and its logarithm has almost the same high coefficients as $Q$.
+
+  *The argument*
+
+  *Step 1.* The sum $\sum_n|a_n|^{-p-1}$ is finite. Let there be infinitely many $a_n$, and order them so that $|a_1|\le|a_2|\le\cdots$. The function $f(z)/z^m$ is holomorphic on $\mathbb C$ and not $0$ at $0$. For $|z|\ge1$ it is at most $|f(z)|$, and for $|z|\le1$ it is bounded. So it satisfies a bound of the same form, and by [[ana.conformal.jensen]] (b) there is $B\geq1$ such that at most $B(1+r^\rho)$ of the $a_n$ have $|a_n|\le r$. With $r=|a_n|$ we get $n\le B(1+|a_n|^\rho)$. For $n\ge2B$ this gives $|a_n|^\rho\ge\frac nB-1\ge\frac n{2B}$, so
+  $$|a_n|^{-p-1}\le\Bigl(\frac{2B}n\Bigr)^{(p+1)/\rho}.$$
+  The exponent is greater than $1$, so the sum is finite.
+
+  *Step 2.* The product $P(z)=\prod_nE_p\bigl(\frac z{a_n}\bigr)$ converges uniformly on each disc, and there is a holomorphic $Q:\mathbb C\to\mathbb C$ with $f(z)=z^me^{Q(z)}P(z)$. By the first step of [[ana.conformal.weierstrass.proof]] $|1-E_p(w)|\le|w|^{p+1}$ for $|w|\le1$. So for $|z|\le R$ and all $n$ with $|a_n|\ge R$ the factor differs from $1$ by at most $R^{p+1}|a_n|^{-p-1}$. By the first step and [[ana.conformal.products]] the product converges, and its zeros are the $a_n$ with the right orders. So $\frac{f(z)}{z^mP(z)}$ is holomorphic without zeros on $\mathbb C$, and by [[ana.conformal.star]] it is $e^Q$.
+
+  *Step 3.* For $R\ge1$ let $f_R(z)=\frac{f(z)}{z^m}\prod_{|a_n|\le R}\bigl(1-\frac z{a_n}\bigr)^{-1}$. There is a holomorphic $h_R$ on $|z|<R$ with $f_R=e^{h_R}$ there, with $\operatorname{Re}h_R(z)\le\ln C+c(2R)^\rho$ and with $\operatorname{Re}h_R(0)=\operatorname{Re}Q(0)$. The product is finite, and $f_R$ is holomorphic on $\mathbb C$ without zeros for $|z|\le R$. For $|z|=2R$ and $|a_n|\le R$ we have $\bigl|1-\frac z{a_n}\bigr|\ge2-1=1$, and $|z^m|\ge1$. So $|f_R(z)|\le|f(z)|\le Ce^{c(2R)^\rho}$ for $|z|=2R$. The mean value property gives the same bound for $|z|\le2R$: a holomorphic function takes the maximum of its absolute value over a closed disc on the boundary circle. By [[ana.conformal.star]] there is $h_R$ with $e^{h_R}=f_R$ for $|z|<R$. Then $\operatorname{Re}h_R=\ln|f_R|$, which has the stated bound. At $0$ all factors $1-\frac z{a_n}$ and $E_p(\frac z{a_n})$ are $1$, so $e^{h_R(0)}=f_R(0)=e^{Q(0)}$.
+
+  *Step 4.* The function $Q$ is a polynomial of degree at most $p$. Let $k\ge p+1$, let $q_k$ be the coefficient of $z^k$ in $Q$, and let $c_k$ be the one in $h_R$. For $|w|<1$ let $\ell(w)=-\sum_{j\ge1}\frac{w^j}j$, so that $e^{\ell(w)}=1-w$. For $|z|<\min(R,\min_n|a_n|)$ we have two expressions for $f(z)/z^m$:
+  $$e^{Q(z)}\prod_nE_p\Bigl(\frac z{a_n}\Bigr)=e^{h_R(z)}\prod_{|a_n|\le R}\Bigl(1-\frac z{a_n}\Bigr).$$
+  Here $E_p(w)=e^{\ell_p(w)}$ with $\ell_p(w)=-\sum_{j>p}\frac{w^j}j$, and $|\ell_p(w)|\le2|w|^{p+1}$ for $|w|\le\frac12$. So for small $|z|$ the sum $\sum_n\ell_p\bigl(\frac z{a_n}\bigr)$ converges uniformly. The function
+  $$Q(z)+\sum_n\ell_p\Bigl(\frac z{a_n}\Bigr)-h_R(z)-\sum_{|a_n|\le R}\ell\Bigl(\frac z{a_n}\Bigr)$$
+  is holomorphic near $0$, and its values are multiples of $2\pi i$. So it is constant. The polynomials $\ell-\ell_p$ have a degree of at most $p$. Comparing the coefficients of $z^k$ for $k\ge p+1$ gives
+  $$q_k=c_k+\sum_{|a_n|>R}\frac1{k\,a_n^k}.$$
+  By [[ana.conformal.real-part]] and the third step
+  $$|c_k|\le\frac{2\bigl(\ln C+c(2R)^\rho-\operatorname{Re}Q(0)\bigr)}{R^k},$$
+  and this tends to $0$ for $R\to\infty$, as $k\ge p+1>\rho$. The sum over $|a_n|>R$ tends to $0$ by the first step. As $q_k$ does not depend on $R$, it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.conformal.hadamard
+requires:
+- atom: ana.conformal.jensen
+  capability: apply
+  reason: Bound the number of zeros in a disc by the growth.
+- atom: ana.conformal.real-part
+  capability: apply
+  reason: Bound the coefficients of a logarithm by its real part.
+- atom: ana.conformal.products
+  capability: apply
+  reason: Show that the product converges and has the right zeros.
+- atom: ana.conformal.weierstrass.proof
+  capability: apply
+  reason: Use the bound for the elementary factors.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Write a function without zeros as an exponential.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum $\sum_n|a_n|^{-p-1}$ is finite.
+  title: The zeros are sparse
+- id: s2
+  output: The product $P(z)=\prod_nE_p\bigl(\frac z{a_n}\bigr)$ converges uniformly on each disc, and there is a
+    holomorphic $Q:\mathbb C\to\mathbb C$ with $f(z)=z^me^{Q(z)}P(z)$.
+  title: The product and the exponent
+  after:
+  - s1
+- id: s3
+  output: For $R\ge1$ let $f_R(z)=\frac{f(z)}{z^m}\prod_{|a_n|\le R}\bigl(1-\frac z{a_n}\bigr)^{-1}$.
+  title: The zeros in a disc
+  after:
+  - s2
+- id: s4
+  output: The function $Q$ is a polynomial of degree at most $p$.
+  title: The exponent is a polynomial
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $f$ is holomorphic on $\mathbb C$ and not $0$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $|f(z)|\le Ce^{c|z|^\rho}$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p\le\rho<p+1$
+  used_in:
+  - s1
+  - s4

@@ -1,0 +1,49 @@
+id: ana.conformal.eg-sine
+kind: example
+cluster: ana-conformal
+status: draft
+title: The sine as a product over its zeros
+gist: The growth of the sine leaves only a linear polynomial in the exponent, and symmetry removes it.
+body: |-
+  Let $f(z)=\sin\pi z=\frac{e^{i\pi z}-e^{-i\pi z}}{2i}$.
+
+  *Growth and zeros*
+
+  We have $|f(z)|\le e^{\pi|z|}$. So [[ana.conformal.hadamard]] applies with $\rho=1$ and $p=1$. We have $f(z)=0$ exactly if $e^{2\pi iz}=1$, so exactly if $z$ is an integer. There $f'(z)=\pi\cos\pi z=\pm\pi\ne0$. So all zeros have the order $1$.
+
+  *The product*
+
+  There are numbers $\alpha,\beta$ with
+  $$\sin\pi z=z\,e^{\alpha+\beta z}\prod_{n\ne0}\Bigl(1-\frac zn\Bigr)e^{z/n},$$
+  where $n$ runs through all integers except $0$. The product converges absolutely, so the factors for $n$ and $-n$ may be put together. Their product is $1-\frac{z^2}{n^2}$. So
+  $$\sin\pi z=z\,e^{\alpha+\beta z}\prod_{n=1}^\infty\Bigl(1-\frac{z^2}{n^2}\Bigr).$$
+
+  *The two constants*
+
+  The function $\frac{\sin\pi z}z$ does not change if $z$ is replaced by $-z$, and neither does the product. So $e^{\beta z}=e^{-\beta z}$ for all $z$, and $\beta=0$. For $z\to0$ the left side divided by $z$ tends to $\pi$, so $e^\alpha=\pi$. The result is
+  $$\sin\pi z=\pi z\prod_{n=1}^\infty\Bigl(1-\frac{z^2}{n^2}\Bigr)\qquad\text{for all }z\in\mathbb C.$$
+
+  *What was used*
+
+  Only the position of the zeros, the bound $e^{\pi|z|}$, the symmetry and one value. Without the bound the exponent could be any odd or even entire function: $e^{z^2}\sin\pi z$ has the same zeros and the same symmetry.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.hadamard
+  capability: apply
+  reason: Write the sine as a product with a polynomial of degree one in the exponent.
+relations:
+- relation: illuminates
+  target: ana.gamma.sine
+  reason: That proof integrates the cotangent and speaks of real numbers.
+parts:
+- id: growth-and-zeros
+  title: Growth and zeros
+- id: the-product
+  title: The product
+- id: the-two-constants
+  title: The two constants
+- id: what-was-used
+  title: What was used

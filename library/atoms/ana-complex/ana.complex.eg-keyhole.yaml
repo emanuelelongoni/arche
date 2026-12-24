@@ -1,0 +1,49 @@
+id: ana.complex.eg-keyhole
+kind: example
+cluster: ana-complex
+status: draft
+title: A power under the integral, by a keyhole
+gist: A power of the variable changes by a constant factor when one runs around zero, and so the two sides of a
+  cut do not cancel.
+body: |-
+  Let $-1<s<1$ and $s\ne0$. We compute $\displaystyle I=\int_0^\infty\frac{x^s}{(1+x)^2}\,dx$. It converges, since the integrand is at most $x^s$ for $x\le1$ and at most $x^{s-2}$ for $x\ge1$.
+
+  *The function*
+
+  Let $U$ be the plane without the numbers $x\ge0$. It contains all segments from $-1$ to its points. So there is a holomorphic $L$ on $U$ with $e^{L(z)}=z$ and $L(-1)=i\pi$, by [[ana.conformal.star]]. This is $L(z)=\ln|z|+i\arg z$ with $0<\arg z<2\pi$. Let $z^s=e^{sL(z)}$ on $U$, and $f(z)=\frac{z^s}{(1+z)^2}$. Near a number $x>0$, $z^s$ is close to $x^s$ on the upper side and close to $e^{2\pi is}x^s$ on the lower side.
+
+  *The path*
+
+  Let $0<\delta<1<R$ and let $\varepsilon>0$ be small. The path $\gamma$ lies in $U$ and has four parts: the segment from $\delta e^{i\varepsilon}$ to $Re^{i\varepsilon}$, the circle $|z|=R$ from the angle $\varepsilon$ to $2\pi-\varepsilon$, the segment from $Re^{-i\varepsilon}$ to $\delta e^{-i\varepsilon}$, and the circle $|z|=\delta$ from the angle $2\pi-\varepsilon$ back to $\varepsilon$. For $\varepsilon\to0$ the two segments give for the function $\frac1{z+1}$ integrals that cancel, and the two circles give $2\pi i$ and $0$. So $n(\gamma,-1)\to1$. As it is an integer, it is $1$ for small $\varepsilon$.
+
+  *The residue*
+
+  At $-1$ we have $z^s=(-1)^s+(z+1)\,(z^s)'(-1)+\cdots$, and $(z^s)'=\frac szz^s$. So the residue of $f$ at $-1$ is $\frac s{-1}e^{sL(-1)}=-se^{i\pi s}$. By [[ana.complex.residue-paths]] $\int_\gamma f\,dz=-2\pi is\,e^{i\pi s}$ for small $\varepsilon$.
+
+  *The result*
+
+  Let first $\varepsilon\to0$. On the segments the convergence is uniform. The two segments give together $(1-e^{2\pi is})\int_\delta^R\frac{x^s}{(1+x)^2}dx$. The circles contribute at most
+  $$2\pi R\,\frac{R^s}{(R-1)^2}\qquad\text{and}\qquad2\pi\delta\,\frac{\delta^s}{(1-\delta)^2}.$$
+  For $R\to\infty$ the first one tends to $0$ because $s<1$, and for $\delta\to0$ the second one because $s>-1$. So $(1-e^{2\pi is})I=-2\pi is\,e^{i\pi s}$. Divide by $-e^{i\pi s}$ and use $e^{i\pi s}-e^{-i\pi s}=2i\sin\pi s$:
+  $$\int_0^\infty\frac{x^s}{(1+x)^2}\,dx=\frac{\pi s}{\sin\pi s}.$$
+  For $s=\frac12$ this is $\frac\pi2$. For $s\to0$ it tends to $1=\int_0^\infty\frac{dx}{(1+x)^2}$. For $s=0$ itself the method gives $0=0$, because then the two sides of the cut cancel.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue-paths
+  capability: apply
+  reason: Compute the integral over a path in the plane without a ray.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find a logarithm on the plane without a ray.
+parts:
+- id: the-function
+  title: The function
+- id: the-path
+  title: The path
+- id: the-residue
+  title: The residue
+- id: the-result
+  title: The result

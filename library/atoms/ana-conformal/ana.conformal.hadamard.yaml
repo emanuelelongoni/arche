@@ -1,0 +1,33 @@
+id: ana.conformal.hadamard
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Hadamard's factorisation
+gist: An entire function of bounded growth is determined by its zeros up to the exponential of a polynomial whose
+  degree is bounded by the growth.
+body: |-
+  For an integer $p\ge0$ let
+  $$E_p(w)=(1-w)\,e^{w+w^2/2+\cdots+w^p/p},$$
+  so that $E_0(w)=1-w$. Let $f:\mathbb C\to\mathbb C$ be holomorphic and not the constant $0$, and let $\rho,C,c>0$ be numbers with
+  $$|f(z)|\le Ce^{c|z|^\rho}\qquad\text{for all }z.$$
+  Let $m\ge0$ be the order of the zero of $f$ at $0$, where $m=0$ if $f(0)\ne0$. Let $a_1,a_2,\ldots$ be the other zeros of $f$, finitely or infinitely many, each as often as its order says. Let $p$ be the largest integer with $p\le\rho$.
+
+  Then $\sum_n|a_n|^{-p-1}$ is finite, the product $\prod_nE_p\bigl(\frac z{a_n}\bigr)$ converges uniformly on each disc, and there is a polynomial $Q$ of degree at most $p$ with
+  $$f(z)=z^me^{Q(z)}\prod_nE_p\Bigl(\frac z{a_n}\Bigr)\qquad\text{for all }z.$$
+
+  The infimum of the numbers $\rho>0$ for which there are such $C$ and $c$ is called the *order* of $f$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.weierstrass
+  capability: read
+  reason: Know that there are entire functions with given zeros.
+- atom: ana.conformal.jensen
+  capability: read
+  reason: Know that the growth bounds the number of zeros.
+relations:
+- relation: strengthens
+  target: ana.conformal.weierstrass
+  reason: There nothing is said about the factor without zeros, which may be the exponential of any entire function.

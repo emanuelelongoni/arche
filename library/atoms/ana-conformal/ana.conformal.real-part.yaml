@@ -1,0 +1,23 @@
+id: ana.conformal.real-part
+kind: statement
+cluster: ana-conformal
+status: draft
+title: A bound for the real part bounds the coefficients
+gist: An upper bound for the real part alone controls all coefficients of a holomorphic function except the first.
+body: |-
+  (Borel, Carathéodory) Let $R>0$, let $h(z)=\sum_{k\ge0}c_kz^k$ be holomorphic for $|z|<R$, and let $\operatorname{Re}h(z)\le M$ for $|z|<R$. Then
+  $$|c_k|\le\frac{2\,(M-\operatorname{Re}c_0)}{R^k}\qquad\text{for all }k\ge1.$$
+
+  So if $h$ is holomorphic on $\mathbb C$ and $\operatorname{Re}h(z)\le C(1+|z|^\rho)$ for all $z$, with real numbers $C,\rho\ge0$, then $h$ is a polynomial of degree at most $\rho$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.analytic
+  capability: read
+  reason: Know the power series of a holomorphic function on a disc.
+relations:
+- relation: strengthens
+  target: ana.complex.analytic
+  reason: There the bound is one for the absolute value.

@@ -1,0 +1,45 @@
+id: ana.complex.eg-integer-sum
+kind: example
+cluster: ana-complex
+status: draft
+title: A sum over the integers by residues
+gist: The cotangent has a pole with residue one at every integer, so an integral around a large circle turns a series
+  into two residues.
+body: |-
+  Let $a>0$. We compute $\displaystyle\sum_{n=-\infty}^\infty\frac1{n^2+a^2}$.
+
+  *The function*
+
+  Let $f(z)=\frac{\pi\cot\pi z}{z^2+a^2}$ with $\cot\pi z=\frac{\cos\pi z}{\sin\pi z}$. The zeros of $\sin\pi z$ are the integers, and near an integer $n$ we have $\sin\pi z=(-1)^n\pi(z-n)+\cdots$ and $\cos\pi z=(-1)^n+\cdots$. So $\pi\cot\pi z$ has a pole at $n$ with the residue $1$, and the residue of $f$ at $n$ is $\frac1{n^2+a^2}$. There are two more poles at $ia$ and $-ia$. As $\cot(iy)=-i\,\frac{e^y+e^{-y}}{e^y-e^{-y}}=-i\coth y$ and the cotangent is odd, both residues are
+  $$\frac{\pi\cot(\pi ia)}{2ia}=-\frac\pi{2a}\coth\pi a.$$
+
+  *The cotangent is bounded on suitable circles*
+
+  Let $N\ge2$ be an integer and $r=N+\frac12$. There is a number $M$, the same for all $N$, with $|\cot\pi z|\le M$ for $|z|=r$. For $z=x+iy$ with $|y|\ge1$ we have
+  $$|\cot\pi z|=\Bigl|\frac{e^{2\pi iz}+1}{e^{2\pi iz}-1}\Bigr|\le\frac{1+e^{-2\pi|y|}}{1-e^{-2\pi|y|}}\le2.$$
+  If $|y|\le1$, then $r-|x|=\frac{y^2}{r+|x|}\le\frac1r<\frac12$. More exactly, $|x|\ge\sqrt{r^2-1}>2$, so $r-|x|\le\frac1{r+2}<\frac14$. So $x$ has a distance of at most $\frac14$ from $r$ or $-r$, which are integers plus $\frac12$. As $\cot\pi z$ has the period $1$, its value is one that it takes on the compact set $\bigl|x-\frac12\bigr|\le\frac14$, $|y|\le1$. This set contains no integer, so $|\cot\pi z|$ is bounded there.
+
+  *The result*
+
+  For $r>a$ the integral of $f$ over $|z|=r$ is at most $2\pi r\cdot\frac{\pi M}{r^2-a^2}$ and tends to $0$ for $N\to\infty$. By [[ana.complex.residue]] it is $2\pi i$ times the sum of the residues inside. In the limit
+  $$\sum_{n=-\infty}^\infty\frac1{n^2+a^2}=\frac\pi a\coth\pi a.$$
+  For $a=1$ this is $\pi\coth\pi\approx3.153$. If one takes away $\frac1{a^2}$, the member with $n=0$, and lets $a\to0$, then $x\coth x=1+\frac{x^2}3+\cdots$ with $x=\pi a$ gives $2\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}3$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.residue
+  capability: apply
+  reason: Sum the residues inside a large circle.
+relations:
+- relation: illuminates
+  target: ana.gamma.zeta-even
+  reason: The limit for a small parameter is the sum of the reciprocal squares.
+parts:
+- id: the-function
+  title: The function
+- id: the-cotangent-is-bounded-on-suitable-circles
+  title: The cotangent is bounded on suitable circles
+- id: the-result
+  title: The result

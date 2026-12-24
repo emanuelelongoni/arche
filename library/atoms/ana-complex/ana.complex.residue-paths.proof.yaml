@@ -1,0 +1,69 @@
+id: ana.complex.residue-paths.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Take away the principal parts
+gist: Without its principal parts the function has an antiderivative, and of the parts only the terms with exponent
+  minus one leave a trace.
+body: |-
+  *The idea*
+
+  A function with an antiderivative has the integral $0$ over every closed path. All powers $(z-a)^{-k}$ with $k\ge2$ have one, and only $\frac1{z-a}$ has none.
+
+  *The argument*
+
+  *Step 1.* The number $n(\gamma,a)$ is an integer. For $\alpha\le t\le\beta$ let $\phi(t)=\int_\alpha^t\frac{\gamma'(s)}{\gamma(s)-a}\,ds$. Except at finitely many points, the function $(\gamma(t)-a)e^{-\phi(t)}$ has the derivative $\gamma'e^{-\phi}-(\gamma-a)\frac{\gamma'}{\gamma-a}e^{-\phi}=0$. It is continuous, so it is constant. As $\gamma(\alpha)=\gamma(\beta)\ne a$ and $\phi(\alpha)=0$, it follows that $e^{\phi(\beta)}=1$. So $\phi(\beta)=2\pi i\,n(\gamma,a)$ is a multiple of $2\pi i$ by an integer.
+
+  *Step 2.* The number $n(\gamma,a)$ is constant on each connected set that does not meet $\gamma$, and it is $0$ for $a\notin U$. The image of $\gamma$ is compact, so $\frac1{\gamma(t)-b}\to\frac1{\gamma(t)-a}$ uniformly in $t$ for $b\to a$, if $a$ is not on $\gamma$. So $n(\gamma,a)$ depends continuously on $a$. A continuous function with integer values is constant on a connected set. If $a\notin U$, then $\frac1{z-a}$ is holomorphic on $U$. By [[ana.conformal.star]] it has an antiderivative there, and the integral over a closed path is $0$.
+
+  *Step 3.* The formula in (b) holds. Let $P_j(z)=\sum_{k=1}^{m_j}\frac{c_{j,k}}{(z-a_j)^k}$ be the part of $f$ with negative exponents at $a_j$, so that $c_{j,1}=\operatorname{Res}_{a_j}f$. Near $a_j$ the function $f-P_j$ agrees with a holomorphic function, and the other $P_l$ are holomorphic there. So $g=f-P_1-\cdots-P_n$ becomes a holomorphic function on $U$ if it gets suitable values at the $a_j$. By [[ana.conformal.star]] $g$ has an antiderivative on $U$, so $\int_\gamma g\,dz=0$. For $k\ge2$ the function $(z-a_j)^{-k}$ is the derivative of $\frac{(z-a_j)^{1-k}}{1-k}$, so its integral over $\gamma$ is $0$. What is left is $\int_\gamma f\,dz=\sum_jc_{j,1}\int_\gamma\frac{dz}{z-a_j}=2\pi i\sum_jc_{j,1}\,n(\gamma,a_j)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.complex.residue-paths
+requires:
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find an antiderivative on the region for what is left of the function.
+- atom: ana.complex.residue
+  capability: read
+  reason: Use the form of a function near a pole.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $n(\gamma,a)$ is an integer.
+  title: The winding number is an integer
+- id: s2
+  output: The number $n(\gamma,a)$ is constant on each connected set that does not meet $\gamma$, and it is $0$
+    for $a\notin U$.
+  title: Where it is constant, and where it is zero
+  after:
+  - s1
+- id: s3
+  output: The formula in (b) holds.
+  title: The formula
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\gamma$ is closed
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $U$ contains all segments from $c$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\gamma$ avoids the points in question
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $f$ has at most poles at the $a_j$
+  used_in:
+  - s3

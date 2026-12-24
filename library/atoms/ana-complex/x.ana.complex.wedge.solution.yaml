@@ -1,0 +1,55 @@
+id: x.ana.complex.wedge.solution
+kind: solution
+cluster: ana-complex
+status: draft
+title: One pole in a sector
+gist: Close the path along a ray on which the function repeats its values, so that a single pole is inside.
+body: |-
+  *The answer*
+
+  $$\int_0^\infty\frac{dx}{1+x^n}=\frac{\pi/n}{\sin(\pi/n)}.$$
+
+  *The argument*
+
+  Let $I$ be the integral and $a=e^{i\pi/n}$, so that $a^n=-1$.
+
+  *Step 1.* For $R>1$ let $\gamma$ run from $0$ to $R$ on the real axis, then on the circle $|z|=R$ to $Ra^2$, and back to $0$ on the segment; then $\int_\gamma\frac{dz}{1+z^n}\to(1-a^2)I$ for $R\to\infty$. On the ray $z=a^2x$ we have $z^n=a^{2n}x^n=x^n$ and $dz=a^2dx$. So the segment back gives $-a^2\int_0^R\frac{dx}{1+x^n}$. The arc contributes at most $\frac{2\pi R}n\cdot\frac1{R^n-1}$, which tends to $0$ because $n\ge2$.
+
+  *Step 2.* We have $n(\gamma,a)=1$, and $\gamma$ does not run around the other zeros of $1+z^n$. The zeros are $a^{2k+1}$ with $0\le k\le n-1$. For $k\ge1$ the plane without the ray $\{sa^{2k+1}:s\ge1\}$ contains $\gamma$ and all segments from $0$ to its points. So by [[ana.complex.residue-paths]] (a) the winding number around $a^{2k+1}$ is $0$. The whole circle $|z|=R$ runs once around $a$. Its integral of $\frac1{z-a}$ is the sum of the one over $\gamma$ and the one over the path that goes from $0$ to $Ra^2$, on the circle through the angles from $\frac{2\pi}n$ to $2\pi$, and back to $0$. This path lies in the plane without the ray $\{sa:s\ge1\}$. So it contributes $0$.
+
+  *Step 3.* The integral is $\frac{\pi/n}{\sin(\pi/n)}$. The residue of $\frac1{1+z^n}$ at $a$ is $\frac1{na^{n-1}}=\frac a{na^n}=-\frac an$. By the first two steps and [[ana.complex.residue-paths]] $(1-a^2)I=-2\pi i\frac an$. Divide by $-a$: $\bigl(a-\frac1a\bigr)I=\frac{2\pi i}n$, and $a-\frac1a=2i\sin\frac\pi n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+solves: x.ana.complex.wedge
+requires:
+- atom: ana.complex.residue-paths
+  capability: apply
+  reason: Find the winding numbers of a sector and the value of the integral over it.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $R>1$ let $\gamma$ run from $0$ to $R$ on the real axis, then on the circle $|z|=R$ to $Ra^2$, and
+    back to $0$ on the segment; then $\int_\gamma\frac{dz}{1+z^n}\to(1-a^2)I$ for $R\to\infty$.
+  title: The path
+- id: s2
+  output: We have $n(\gamma,a)=1$, and $\gamma$ does not run around the other zeros of $1+z^n$.
+  title: The winding numbers
+  after:
+  - s1
+- id: s3
+  output: The integral is $\frac{\pi/n}{\sin(\pi/n)}$.
+  title: The value
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n\ge2$
+  used_in:
+  - s1
+  - s3

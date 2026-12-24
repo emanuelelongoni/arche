@@ -1,0 +1,58 @@
+id: ana.conformal.real-part.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: The integral of a nonnegative function
+gist: The difference between the bound and the real part is nowhere negative, so its mean controls all its Fourier
+  coefficients.
+body: |-
+  *The idea*
+
+  On a circle, $h$ has only the frequencies $k\ge0$ and $\overline h$ only the frequencies $k\le0$. So for $k\ge1$ the real part has the same coefficient as $h$, up to the factor $\frac12$.
+
+  *The argument*
+
+  *Step 1.* For $0<r<R$ and $k\ge1$ we have $c_kr^k=\frac1\pi\int_0^{2\pi}\operatorname{Re}h(re^{it})\,e^{-ikt}\,dt$. The series $h(re^{it})=\sum_lc_lr^le^{ilt}$ converges uniformly in $t$, so $\frac1{2\pi}\int_0^{2\pi}h(re^{it})e^{-ikt}dt=c_kr^k$. In the same way $\frac1{2\pi}\int_0^{2\pi}\overline{h(re^{it})}e^{-ikt}dt=0$, because only the frequencies $-l-k<0$ occur. Add the two equations.
+
+  *Step 2.* We have $|c_k|\le2(M-\operatorname{Re}c_0)R^{-k}$ for $k\ge1$. Let $u(t)=M-\operatorname{Re}h(re^{it})\ge0$. The constant $M$ has no frequency $k\ge1$, so by the first step
+  $$|c_k|r^k=\Bigl|\frac1\pi\int_0^{2\pi}u(t)e^{-ikt}\,dt\Bigr|\le\frac1\pi\int_0^{2\pi}u(t)\,dt=2(M-\operatorname{Re}c_0),$$
+  since the mean of $\operatorname{Re}h$ on the circle is $\operatorname{Re}c_0$. Let $r\to R$.
+
+  *Step 3.* If $\operatorname{Re}h(z)\le C(1+|z|^\rho)$ on $\mathbb C$, then $h$ is a polynomial of degree at most $\rho$. For $k\ge1$ and each $R>0$ the second step gives $|c_k|\le2\bigl(C(1+R^\rho)-\operatorname{Re}c_0\bigr)R^{-k}$. For $k>\rho$ the right side tends to $0$ for $R\to\infty$. So $c_k=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.conformal.real-part
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Integrate the power series over a circle inside the disc.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<r<R$ and $k\ge1$ we have $c_kr^k=\frac1\pi\int_0^{2\pi}\operatorname{Re}h(re^{it})\,e^{-ikt}\,dt$.
+  title: Coefficients from the real part
+- id: s2
+  output: We have $|c_k|\le2(M-\operatorname{Re}c_0)R^{-k}$ for $k\ge1$.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: If $\operatorname{Re}h(z)\le C(1+|z|^\rho)$ on $\mathbb C$, then $h$ is a polynomial of degree at most
+    $\rho$.
+  title: Functions on the whole plane
+  after:
+  - s2
+hypotheses:
+- hypothesis: $h$ is holomorphic for $|z|<R$
+  used_in:
+  - s1
+- hypothesis: $\operatorname{Re}h\le M$
+  used_in:
+  - s2
+  - s3

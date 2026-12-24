@@ -1,0 +1,208 @@
+import Mathlib.GroupTheory.RegularWreathProduct
+import Mathlib.GroupTheory.NoncommPiCoprod
+import Mathlib.GroupTheory.PresentedGroup
+import Mathlib.Tactic
+
+/-!
+The restricted regular wreath product `W = A ≀ Q`: the pairs `(f, q)` in Mathlib's unrestricted
+product for which `f : Q → A` is `1` outside a finite set. The main result is its presentation.
+-/
+
+namespace Arche.Lessons.Wreath.Restricted
+
+open Subgroup RegularWreathProduct
+open scoped Classical commutatorElement
+
+variable (A Q : Type*) [Group A] [Group Q]
+
+/-- The restricted regular wreath product. -/
+def W : Subgroup (A ≀ᵣ Q) where
+  carrier := {w | (Function.mulSupport w.left).Finite}
+  one_mem' := by simp
+  mul_mem' := fun {v w} hv hw => by
+    refine (hv.union (hw.preimage (f := fun x => v.right⁻¹ * x)
+      (mul_right_injective _).injOn)).subset ?_
+    exact Function.mulSupport_mul _ _
+  inv_mem' := fun {v} hv => by
+    refine (hv.preimage (f := fun x => v.right * x) (mul_right_injective _).injOn).subset ?_
+    intro x hx
+    simpa using hx
+
+variable {A Q}
+
+lemma W_ext {v w : W A Q} (h : ∀ x, v.1.left x = w.1.left x) (h' : v.1.right = w.1.right) : v = w :=
+  Subtype.ext (RegularWreathProduct.ext (funext h) h')
+
+/-- The projection to `Q`. -/
+def pr : W A Q →* Q := rightHom.comp (W A Q).subtype
+
+/-- The copy of `A` at the point `1`. -/
+noncomputable def inA : A →* W A Q := MonoidHom.mk'
+  (fun a => ⟨⟨Pi.mulSingle 1 a, 1⟩, (Set.finite_singleton 1).subset Pi.mulSupport_mulSingle_subset⟩)
+  fun a b => W_ext (fun x => by
+    show Pi.mulSingle (M := fun _ => A) 1 (a * b) x =
+      Pi.mulSingle (M := fun _ => A) 1 a x * Pi.mulSingle (M := fun _ => A) 1 b (1⁻¹ * x)
+    rw [inv_one, one_mul, Pi.mulSingle_mul]; rfl) (one_mul 1).symm
+
+lemma inA_left_one (a : A) : (inA a : W A Q).1.left 1 = a :=
+  Pi.mulSingle_eq_same (M := fun _ => A) 1 a
+
+lemma inA_left_ne (a : A) {x : Q} (h : x ≠ 1) : (inA a : W A Q).1.left x = 1 :=
+  Pi.mulSingle_eq_of_ne (M := fun _ => A) h a
+
+/-- The copy of `Q`. -/
+def inQ : Q →* W A Q := MonoidHom.mk'
+  (fun q => ⟨inl q, by show (Function.mulSupport (1 : Q → A)).Finite; simp⟩)
+  fun q r => Subtype.ext (map_mul inl q r)
+
+/-- The conjugate `q a q⁻¹` is the function with the value `a` at `q`. -/
+lemma conj_eq (q : Q) (a : A) :
+    ((inQ q * inA a * (inQ q)⁻¹ : W A Q) : A ≀ᵣ Q) = ⟨Pi.mulSingle q a, 1⟩ := by
+  rw [← map_inv]
+  apply RegularWreathProduct.ext
+  · funext x
+    show 1 * Pi.mulSingle (M := fun _ => A) 1 a (q⁻¹ * x) * 1 = Pi.mulSingle (M := fun _ => A) q a x
+    rw [one_mul, mul_one, Pi.mulSingle_apply, Pi.mulSingle_apply]
+    simp only [inv_mul_eq_one, eq_comm]
+  · show q * 1 * q⁻¹ = 1
+    group
+
+/-- Copies at different points commute. -/
+lemma conj_comm {q : Q} (hq : q ≠ 1) (a b : A) :
+    Commute (inQ q * inA a * (inQ q)⁻¹ : W A Q) (inA b) := by
+  apply Subtype.ext
+  show ((inQ q * inA a * (inQ q)⁻¹ : W A Q) : A ≀ᵣ Q) * (inA b : W A Q).1 =
+    (inA b : W A Q).1 * ((inQ q * inA a * (inQ q)⁻¹ : W A Q) : A ≀ᵣ Q)
+  rw [conj_eq]
+  apply RegularWreathProduct.ext
+  · funext x
+    show Pi.mulSingle (M := fun _ => A) q a x * Pi.mulSingle (M := fun _ => A) 1 b (1⁻¹ * x) =
+      Pi.mulSingle (M := fun _ => A) 1 b x * Pi.mulSingle (M := fun _ => A) q a (1⁻¹ * x)
+    rw [inv_one, one_mul]
+    exact congrFun (Pi.mulSingle_commute (f := fun _ => A) hq a b).eq x
+  · rfl
+
+/-- The copies of `A` and `Q` generate `W`. -/
+lemma generate (K : Subgroup (W A Q)) (hA : ∀ a, inA a ∈ K) (hQ : ∀ q, inQ q ∈ K) (w : W A Q) :
+    w ∈ K := by
+  have base (S : Finset Q) : ∀ v : W A Q, v.1.right = 1 → (∀ x ∉ S, v.1.left x = 1) → v ∈ K := by
+    induction S using Finset.induction_on with
+    | empty => intro v h1 h2; rw [W_ext (w := 1) (fun x => h2 x (by simp)) h1]; exact one_mem _
+    | insert q S hq ih =>
+      intro v h1 h2
+      let s : W A Q := inQ q * inA (v.1.left q) * (inQ q)⁻¹
+      have hs : s ∈ K := mul_mem (mul_mem (hQ _) (hA _)) (inv_mem (hQ _))
+      have es : s⁻¹.1 = ⟨Pi.mulSingle q (v.1.left q)⁻¹, 1⟩ := by
+        have : s⁻¹ = inQ q * inA (v.1.left q)⁻¹ * (inQ q)⁻¹ := by
+          simp only [s, map_inv]; group
+        rw [this, conj_eq]
+      have : s⁻¹ * v ∈ K := by
+        apply ih
+        · show s⁻¹.1.right * v.1.right = 1
+          rw [es, h1, one_mul]
+        · intro x hx
+          show s⁻¹.1.left x * v.1.left (s⁻¹.1.right⁻¹ * x) = 1
+          rw [es]
+          show Pi.mulSingle (M := fun _ => A) q (v.1.left q)⁻¹ x * v.1.left (1⁻¹ * x) = 1
+          rw [inv_one, one_mul]
+          by_cases h : x = q
+          · subst h; simp
+          · rw [Pi.mulSingle_eq_of_ne h, one_mul]; exact h2 x (by simp [h, hx])
+      simpa using mul_mem hs this
+  have : w * (inQ (pr w))⁻¹ ∈ K := by
+    rw [← map_inv]
+    apply base w.2.toFinset
+    · exact mul_inv_cancel _
+    · intro x hx
+      show w.1.left x * 1 = 1
+      rw [mul_one]
+      by_contra h
+      exact hx ((Set.Finite.mem_toFinset _).mpr h)
+  simpa using mul_mem this (hQ (pr w))
+
+/-- The homomorphism from the direct sum: a group `P` that is generated by images of `A` and `Q` whose
+conjugates commute, and that maps to `W` compatibly, maps isomorphically. -/
+lemma recognise {P : Type*} [Group P] (ι : A →* P) (σ : Q →* P)
+    (comm : ∀ q ≠ 1, ∀ a b, Commute (σ q * ι a * (σ q)⁻¹) (ι b))
+    (gen : closure (Set.range ι ∪ Set.range σ) = ⊤) (f : P →* W A Q)
+    (fι : ∀ a, f (ι a) = inA a) (fσ : ∀ q, f (σ q) = inQ q) : Function.Bijective f := by
+  let φ (q : Q) : A →* P := (MulAut.conj (σ q)).toMonoidHom.comp ι
+  have φ_def (q a) : φ q a = σ q * ι a * (σ q)⁻¹ := rfl
+  -- by conjugation all the copies commute
+  have comm' (p q : Q) (h : p ≠ q) (a b : A) : Commute (φ p a) (φ q b) := by
+    have := (comm (q⁻¹ * p) (fun e => h (inv_mul_eq_one.mp e).symm) a b).map
+      (MulAut.conj (σ q)).toMonoidHom
+    convert this using 1
+    show σ p * ι a * (σ p)⁻¹ = σ q * (σ (q⁻¹ * p) * ι a * (σ (q⁻¹ * p))⁻¹) * (σ q)⁻¹
+    rw [map_mul, map_inv]; group
+  -- every element is a product of an element of the sum and an element of `Q`
+  let N : Subgroup P := ⨆ q, (φ q).range
+  have form (p : P) : ∃ n ∈ N, ∃ q, p = n * σ q := by
+    have step {p : P} (h : ∃ n ∈ N, ∃ q, p = n * σ q) (y : P)
+        (hy : y ∈ Set.range ι ∪ Set.range σ) : ∃ n ∈ N, ∃ q, p * y = n * σ q := by
+      obtain ⟨n, hn, q, rfl⟩ := h
+      rcases hy with ⟨a, rfl⟩ | ⟨r, rfl⟩
+      · exact ⟨n * φ q a, mul_mem hn (mem_iSup_of_mem q ⟨a, rfl⟩), q, by rw [φ_def]; group⟩
+      · exact ⟨n, hn, q * r, by rw [map_mul, mul_assoc]⟩
+    have hp : p ∈ closure (Set.range ι ∪ Set.range σ) := gen ▸ mem_top p
+    induction hp using closure_induction_right with
+    | one => exact ⟨1, one_mem _, 1, by simp⟩
+    | mul_right p _ y hy ih => exact step ih y hy
+    | mul_inv_cancel p _ y hy ih =>
+      refine step ih y⁻¹ ?_
+      rcases hy with ⟨a, rfl⟩ | ⟨r, rfl⟩
+      · exact .inl ⟨a⁻¹, map_inv _ _⟩
+      · exact .inr ⟨r⁻¹, map_inv _ _⟩
+  constructor
+  · rw [injective_iff_map_eq_one]
+    intro p hp
+    obtain ⟨n, hn, q, rfl⟩ := form p
+    -- the first part has a finite set of points
+    obtain ⟨S, hS⟩ : ∃ S : Finset Q, n ∈ ⨆ i ∈ S, (φ i).range := by
+      have hn : n ∈ ⨆ S : Finset Q, ⨆ i ∈ S, (φ i).range := by
+        rwa [← iSup_eq_iSup_finset]
+      refine (mem_iSup_of_directed (Monotone.directed_le fun S T h => ?_)).mp hn
+      exact biSup_mono h
+    have hc : Pairwise fun i j : S => ∀ a b, Commute (φ i a) (φ j b) :=
+      fun i j h a b => comm' i j (fun e => h (Subtype.ext e)) a b
+    let Θ : (S → A) →* P := MonoidHom.noncommPiCoprod (fun i : S => φ i) hc
+    have : n ∈ Θ.range := by
+      rw [MonoidHom.noncommPiCoprod_range]
+      rwa [iSup_subtype'] at hS
+    obtain ⟨g, rfl⟩ := this
+    let E : (S → A) →* W A Q := MonoidHom.mk'
+      (fun g => ⟨⟨fun x => if h : x ∈ S then g ⟨x, h⟩ else 1, 1⟩, S.finite_toSet.subset (by
+        intro x hx; by_contra h; exact hx (by simp only [Finset.mem_coe] at h; simp [h]))⟩)
+      fun g g' => W_ext (fun x => by
+        show (if h : x ∈ S then (g * g') ⟨x, h⟩ else 1) = (if h : x ∈ S then g ⟨x, h⟩ else 1) *
+          (if h : 1⁻¹ * x ∈ S then g' ⟨1⁻¹ * x, h⟩ else 1)
+        simp only [inv_one, one_mul]
+        split <;> simp) (one_mul 1).symm
+    have fΘ : f.comp Θ = E := by
+      refine MonoidHom.pi_ext fun i a => ?_
+      rw [MonoidHom.comp_apply, MonoidHom.noncommPiCoprod_mulSingle, φ_def, map_mul, map_mul,
+        map_inv, fι, fσ]
+      apply Subtype.ext
+      rw [conj_eq]
+      refine RegularWreathProduct.ext (funext fun x => ?_) rfl
+      show Pi.mulSingle (M := fun _ => A) (i : Q) a x =
+        if h : x ∈ S then Pi.mulSingle (M := fun _ => A) i a ⟨x, h⟩ else 1
+      by_cases h : x ∈ S
+      · simp only [h, dite_true, Pi.mulSingle_apply, Subtype.ext_iff]
+      · have : x ≠ i := fun e => h (e ▸ i.2)
+        simp [h, Pi.mulSingle_eq_of_ne this]
+    rw [map_mul, fσ, ← MonoidHom.comp_apply, fΘ] at hp
+    have q1 : q = 1 := by
+      have := congrArg (fun w : W A Q => w.1.right) hp
+      exact (one_mul q).symm.trans this
+    subst q1
+    rw [map_one, mul_one] at hp
+    have g1 : g = 1 := funext fun i => by
+      have := congrArg (fun w : W A Q => w.1.left i) hp
+      have : (if h : (i : Q) ∈ S then g ⟨i, h⟩ else 1) = 1 := this
+      simpa using this
+    rw [g1, map_one, map_one, mul_one]
+  · intro w
+    exact generate f.range (fun a => ⟨ι a, fι a⟩) (fun q => ⟨σ q, fσ q⟩) w
+
+end Arche.Lessons.Wreath.Restricted

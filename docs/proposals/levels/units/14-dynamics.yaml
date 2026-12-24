@@ -1,0 +1,313 @@
+id: dynamics
+title: Dynamics
+shape: One map, repeated.
+treatises:
+  - id: orbits
+    title: Orbits
+    about: Points, circles and intervals.
+    inquiries:
+      - id: fixed
+        question: What happens near a point that stays put?
+        readings:
+          - id: what-eigenvalues-promise
+            question: What do the eigenvalues promise?
+            role: spine
+            atoms:
+              - ana.ode.linearise
+              - ana.ode.stability
+              - ana.plane-flows.instability
+              - ana.plane-flows.linear
+              - ana.plane-flows.lyapunov
+              - lin.positive.powers-vanish
+          - id: when-map-same-as-linear
+            question: When is a map the same as its linear part?
+            role: spine
+            atoms:
+              - top.hyperbolic-dynamics.hartman
+              - top.hyperbolic-dynamics.splitting
+              - top.hyperbolic-dynamics.stable
+              - ana.complex-dynamics.koenigs
+              - ana.complex-dynamics.boettcher
+      - id: circle
+        question: When is a map of the circle a rotation in disguise?
+        readings:
+          - id: where-irrational-rotation-send-point
+            question: Where does an irrational rotation send a point?
+            role: spine
+            atoms:
+              - nt.approx.kronecker
+              - nt.approx.equidistribution
+              - ana.measure.rotation
+              - nt.equidistribution.three-gaps
+          - id: what-rotation-number
+            question: What is a rotation number?
+            role: spine
+            atoms:
+              - top.dynamics.rotation-number
+              - top.circle-maps.continuity
+              - top.circle-maps.semiconjugacy
+          - id: when-there-change-coordinates
+            question: When is there a change of coordinates?
+            role: spine
+            atoms:
+              - top.circle-maps.denjoy
+              - top.circle-maps.distortion
+              - top.circle-maps.counterexample
+          - id: what-families-circle-maps
+            question: What do families of circle maps do?
+            role: tangent
+            atoms:
+              - top.circle-maps.arnold
+              - top.circle-maps.commuting
+              - top.circle-maps.degree
+      - id: interval
+        question: How does a simple family of maps pass from order to chaos?
+        readings:
+          - id: what-period-three-imply
+            question: What does period three imply?
+            role: spine
+            atoms:
+              - top.dynamics.period-three
+              - top.dynamics.tent
+              - top.dynamics.doubling
+              - top.dynamics.shift
+            missing:
+              - kind: statement
+                what: Period doubling in a one-parameter family of interval maps (the bifurcation theorem)
+                why: The library has the start and the end of the passage.
+              - kind: statement
+                what: The kneading sequence decides the order of the quadratic family (statement, first cases)
+                why: Links intervals to symbols.
+      - id: plane-flow
+        question: What can happen on a plane?
+        readings:
+          - id: where-bounded-solution-end-up
+            question: Where does a bounded solution end up?
+            role: spine
+            atoms:
+              - ana.plane-flows.limit-sets
+              - ana.plane-flows.transversal
+              - ana.plane-flows.index
+              - ana.plane-flows.inside
+              - ana.plane-flows.bendixson
+              - ana.plane-flows.lasalle
+          - id: when-system-oscillate-for-ever
+            question: When does a system oscillate for ever?
+            role: spine
+            atoms:
+              - ana.plane-flows.lienard
+              - ana.plane-flows.oscillation
+              - ana.plane-flows.poincare-bendixson
+              - ana.plane-flows.predator
+              - ana.plane-flows.hopf
+              - ana.plane-flows.averaging
+            nearby:
+              - ana.ode.sturm
+  - id: recurrence
+    title: Coming back
+    about: Measure and time.
+    inquiries:
+      - id: return
+        question: Must a system come back to where it started?
+        readings:
+          - id: why-almost-every-point-return
+            question: Why does almost every point return?
+            role: spine
+            atoms:
+              - ana.measure.recurrence
+              - prob.chains.kac
+              - top.dynamics.minimal
+              - top.dynamics.recurrent
+          - id: when-must-patterns-repeat
+            question: When must patterns repeat?
+            role: spine
+            atoms:
+              - top.dynamics.multiple-recurrence
+              - comb.ramsey.van-der-waerden
+              - ana.ergodic.squares
+              - ana.ergodic.van-der-corput
+          - id: what-furstenberg-s-idea-say
+            question: What does Furstenberg's idea say about numbers?
+            role: bridge
+            joins:
+              - additive
+            atoms:
+              - ana.ergodic.squares
+              - top.dynamics.multiple-recurrence
+              - nt.additive.roth
+            missing:
+              - kind: statement
+                what: Furstenberg's correspondence principle
+                why: The bridge between dense sets of integers and measure-preserving systems.
+      - id: ergodic
+        question: When does the average over time equal the average over space?
+        readings:
+          - id: which-averages-along-orbit-converge
+            question: Which averages along an orbit converge?
+            role: spine
+            atoms:
+              - ana.ergodic.birkhoff
+              - ana.ergodic.ergodic
+              - ana.ergodic.invariant-mean
+              - ana.measure.mean-ergodic
+              - ana.measure.rotation
+              - ana.semigroups.ergodic
+          - id: which-digits-typical
+            question: Which digits are typical?
+            role: spine
+            atoms:
+              - ana.ergodic.gauss-map
+              - ana.ergodic.digits
+              - prob.limits.normal-numbers
+              - nt.equidistribution.champernowne
+          - id: what-stronger-than-ergodic
+            question: What is stronger than ergodic?
+            role: spine
+            atoms:
+              - ana.ergodic.mixing
+              - ana.ergodic.torus
+  - id: disorder
+    title: Disorder
+    about: Symbols, entropy, stretching.
+    inquiries:
+      - id: symbols
+        question: How can a motion be written as a sequence of symbols?
+        readings:
+          - id: what-subshift
+            question: What is a subshift?
+            role: spine
+            atoms:
+              - top.symbolic.edge-shifts
+              - top.symbolic.hedlund
+              - top.symbolic.language
+              - top.symbolic.sofic
+              - top.dynamics.golden
+          - id: how-complicated-must-sequence
+            question: How complicated must a sequence be?
+            role: spine
+            atoms:
+              - top.symbolic.morse-hedlund
+              - top.symbolic.sturmian
+              - top.symbolic.substitution
+              - top.symbolic.thue-morse
+              - top.symbolic.toeplitz
+          - id: when-two-shifts-same
+            question: When are two shifts the same?
+            role: spine
+            atoms:
+              - top.symbolic.strong-shift
+              - top.symbolic.perron
+      - id: entropy-dyn
+        question: How is disorder measured?
+        readings:
+          - id: how-fast-orbits-separate
+            question: How fast do orbits separate?
+            role: spine
+            atoms:
+              - top.dynamics.entropy
+              - top.symbolic.perron
+              - ana.ergodic.entropy
+            nearby:
+              - ana.series.fekete
+            missing:
+              - kind: statement
+                what: 'The variational principle: topological entropy is the supremum of the measure entropies'
+                why: Both entropies are held and never compared.
+      - id: hyperbolic-dyn
+        question: What must happen when a map stretches and folds?
+        readings:
+          - id: what-horseshoe-contain
+            question: What does a horseshoe contain?
+            role: spine
+            atoms:
+              - top.hyperbolic-dynamics.horseshoe
+              - top.hyperbolic-dynamics.homoclinic
+              - top.hyperbolic-dynamics.shadowing
+          - id: why-chaos-survive-small-changes
+            question: Why does chaos survive small changes?
+            role: spine
+            atoms:
+              - top.hyperbolic-dynamics.global
+              - top.hyperbolic-dynamics.structural
+              - top.hyperbolic-dynamics.toral
+              - top.hyperbolic-dynamics.markov
+              - top.hyperbolic-dynamics.zeta
+      - id: complex-dyn
+        question: What does iterating a quadratic polynomial draw?
+        readings:
+          - id: what-julia-set
+            question: What is the Julia set?
+            role: spine
+            atoms:
+              - ana.complex-dynamics.fatou-julia
+              - ana.complex-dynamics.blow-up
+              - ana.complex-dynamics.perfect
+              - ana.complex-dynamics.periodic
+          - id: what-critical-point-decide
+            question: What does the critical point decide?
+            role: spine
+            atoms:
+              - ana.complex-dynamics.critical
+              - ana.complex-dynamics.dichotomy
+              - ana.complex-dynamics.mandelbrot
+              - ana.complex-dynamics.boettcher
+          - id: which-starting-point-finds-which
+            question: Which starting point finds which root?
+            role: tangent
+            atoms:
+              - ana.complex-dynamics.newton
+          - id: which-parameters-connected
+            question: What does the map of all the parameters look like?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The Mandelbrot set is connected (Douady and Hubbard)
+                why: The family has the dichotomy and the definition; this is the theorem of the picture.
+      - id: fractals
+        question: What dimension has a set that repeats itself?
+        readings:
+          - id: how-boxes-counted
+            question: How are boxes counted?
+            role: spine
+            atoms:
+              - ana.fractals.box
+              - ana.fractals.rules
+              - ana.fractals.mass
+          - id: what-self-similarity-give
+            question: What does self-similarity give?
+            role: spine
+            atoms:
+              - ana.fractals.self-similar
+              - ana.fractals.frostman
+              - ana.fractals.projections
+              - top.dynamics.hutchinson
+      - id: lattices-flow
+        question: What can a flow on a space of lattices say about numbers?
+        readings:
+          - id: what-space-lattices
+            question: What is the space of lattices?
+            role: spine
+            atoms:
+              - geo.lattice.half-plane
+              - geo.lattice.half-plane-unique
+              - geo.hyperbolic.modular
+              - nt.modforms.generators
+            missing:
+              - kind: statement
+                what: Mahler's compactness criterion
+                why: The first theorem on the space of lattices.
+              - kind: statement
+                what: 'Dani''s correspondence: a number is badly approximable exactly when an orbit is bounded'
+                why: The answer to the question; nt-continued-fractions/2 is the other side.
+      - id: small-divisors
+        question: What survives when a regular motion is disturbed?
+        missing:
+          - kind: statement
+            what: Siegel's theorem on linearisation near an irrationally indifferent fixed point, for Diophantine rotation
+              numbers
+            why: No atom on small divisors. This is the simplest complete case.
+          - kind: statement
+            what: The theorem of Kolmogorov, Arnold and Moser (statement for the standard map, quoted)
+            why: Where the road leads.
+        readings: []

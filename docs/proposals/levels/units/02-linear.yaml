@@ -1,0 +1,717 @@
+id: linear
+title: Linear algebra
+shape: 'A wheel. The hub is one map between two spaces; each spoke changes what one may choose: both bases, one basis, a length,
+  a sign, an order.'
+treatises:
+  - id: spaces
+    title: Spaces and maps
+    about: What a basis allows one to say, and what it hides.
+    inquiries:
+      - id: basis
+        question: What does a choice of basis let one say, and what does it hide?
+        readings:
+          - id: when-family-give-every-vector
+            question: When does a family give every vector exactly one name?
+            role: spine
+            atoms:
+              - lin.coords.desks
+              - lin.coords.independent
+              - lin.coords.missed
+              - lin.coords.recover
+              - lin.coords.solo
+              - lin.coords.test
+              - lin.coords.tracks
+          - id: why-there-always-basis
+            question: Why is there always a basis?
+            role: spine
+            atoms:
+              - lin.coords.adjoin
+              - lin.coords.between
+              - lin.coords.empty
+              - lin.coords.gather
+              - lin.coords.maximal
+              - lin.coords.minimal
+              - grp.linear.regular-action-on-bases
+          - id: what-may-map-on-basis
+            question: What may a map do on a basis?
+            role: spine
+            atoms:
+              - lin.maps.agreement
+              - lin.maps.concatenate
+              - lin.maps.directions
+              - lin.maps.existence
+              - lin.maps.extension
+              - lin.maps.glue
+          - id: what-if-scalars-cannot-divided
+            question: What if the scalars cannot be divided?
+            role: spine
+            atoms:
+              - mod.free.coordinates
+              - mod.free.dual
+              - mod.free.dual-sum
+              - mod.free.extension
+              - mod.free.matrix
+              - lin.exterior.surjective-injective
+      - id: dimension
+        question: Why do all bases have the same size?
+        readings:
+          - id: how-one-basis-exchanged-for
+            question: How is one basis exchanged for another?
+            role: spine
+            atoms:
+              - lin.dimension.complement
+              - lin.dimension.grassmann
+              - lin.dimension.quotient
+              - lin.coords.between
+              - grp.series.finite-bases-have-the-same-cardinality
+          - id: what-equal-dimension-buy
+            question: What does equal dimension buy?
+            role: spine
+            atoms:
+              - lin.dimension.injective-iff-surjective
+              - lin.dimension.complement-count
+              - lin.dimension.union
+              - grp.linear.rank-nullity
+              - grp.linear.range-basis-from-kernel
+            nearby:
+              - grp.linear.orthogonal-complement-decomposition
+            missing:
+              - kind: proof
+                what: Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports
+                why: coordinates and s/47 cover the finite case.
+      - id: dual
+        question: What do the linear measurements of a space know about it?
+        readings:
+          - id: which-basis-measures-basis
+            question: Which basis measures a basis?
+            role: spine
+            atoms:
+              - cat.bidual.finite
+              - cat.bidual.matching
+              - cat.bidual.linear
+              - cat.bidual.invertible
+              - lin.maps.dual-kernel
+          - id: why-only-second-dual-come
+            question: Why does only the second dual come for free?
+            role: spine
+            atoms:
+              - cat.bidual.square
+              - cat.bidual.natural
+              - cat.bidual.journey
+              - cat.bidual.split
+              - cat.bidual.forward
+              - cat.bidual.variance
+          - id: what-subspace-become-among-measurements
+            question: What does a subspace become among the measurements?
+            role: spine
+            atoms:
+              - lin.maps.dual-kernel
+              - mod.free.dual
+              - mod.free.dual-sum
+            missing:
+              - kind: statement
+                what: 'Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0
+                  + W^0$, $U^{00} = U$ in finite dimension'
+                why: The reading's main theorem. The library has the kernel of the dual map only.
+              - kind: refuted-claim
+                what: Every infinite-dimensional space is isomorphic to its double dual by evaluation
+                why: The witness (cardinality of the dual) closes the reading.
+  - id: elimination-t
+    title: Elimination and rank
+    about: One procedure, and what stays the same while it runs.
+    inquiries:
+      - id: elimination
+      - id: rank
+        question: What is left of a map when both bases may be chosen?
+        readings:
+          - id: why-row-rank-column-rank
+            question: Why is the row rank the column rank?
+            role: spine
+            atoms:
+              - lin.rank.row-is-column
+              - lin.rank.normal-form
+              - lin.rank.equivalence
+              - lin.rank.factorisation
+          - id: how-rank-behave-under-sums
+            question: How does rank behave under sums and products?
+            role: spine
+            atoms:
+              - lin.rank.frobenius
+              - lin.rank.product
+              - lin.rank.sum
+          - id: how-rank-seen-without-choosing
+            question: How is rank seen without choosing?
+            role: spine
+            atoms:
+              - lin.rank.extension-field
+              - lin.rank.minors
+              - lin.rank.count
+      - id: determinant
+        question: What does a determinant measure?
+        readings:
+          - id: why-there-only-one-alternating
+            question: Why is there only one alternating volume?
+            role: spine
+            atoms:
+              - lin.exterior.characterised
+              - lin.exterior.multiplicative
+              - lin.pivot.adjust
+              - lin.pivot.alternating
+              - lin.pivot.exchange
+              - lin.pivot.linear
+              - lin.pivot.scale
+              - lin.pivot.unit
+              - lin.pivot.two
+            nearby:
+              - lin.pivot.clear
+              - lin.pivot.fall
+          - id: how-determinant-computed-cleverly
+            question: How is a determinant computed cleverly?
+            role: spine
+            atoms:
+              - lin.exterior.adjugate
+              - lin.exterior.block-triangular
+              - lin.exterior.cauchy-binet
+              - lin.exterior.vandermonde
+              - lin.exterior.weinstein
+              - lin.exterior.rank-one-change
+          - id: what-if-all-signs-plus
+            question: What if all the signs are plus?
+            role: tangent
+            atoms:
+              - lin.exterior.permanent
+              - comb.tilings.determinant
+              - prob.entropy.permanent
+  - id: one-operator
+    title: One operator
+    about: What an operator keeps, and the few numbers that name it.
+    inquiries:
+      - id: invariant
+        question: Which lines and subspaces does an operator keep?
+        readings:
+          - id: what-eigenvalue-depend-on
+            question: What does an eigenvalue depend on?
+            role: spine
+            atoms:
+              - lin.turn.families
+              - lin.turn.spectrum
+              - lin.turn.preserve
+              - lin.turn.plane
+              - lin.turn.characteristic
+              - lin.charpoly.ab-ba
+              - lin.charpoly.trace-sum
+          - id: when-there-basis-eigenvectors
+            question: When is there a basis of eigenvectors?
+            role: spine
+            atoms:
+              - lin.operator.diagonalisable
+              - lin.operator.simultaneous
+              - lin.operator.finite-order
+              - lin.charpoly.triangular
+          - id: which-triangles-can-reached
+            question: Which triangles can be reached?
+            role: spine
+            atoms:
+              - lin.charpoly.triangular
+              - lin.second.flag
+              - grp.extensions.commutators-depend-on-cosets
+      - id: annihilate
+        question: Which polynomial equations does an operator satisfy?
+        readings:
+          - id: why-operator-satisfy-own-polynomial
+            question: Why does an operator satisfy its own polynomial?
+            role: spine
+            atoms:
+              - lin.charpoly.cayley-hamilton
+              - lin.charpoly.minimal-divides
+              - lin.channels.charpoly
+              - lin.channels.polynomial
+              - lin.channels.power
+          - id: what-powers-nilpotent-matrix-show
+            question: What do the powers of a nilpotent matrix show?
+            role: spine
+            atoms:
+              - lin.charpoly.nilpotent
+              - lin.charpoly.nilpotent-traces
+              - lin.charpoly.commutator
+              - lin.operator.nilpotent-form
+              - lin.operator.chain-lengths
+          - id: when-one-vector-carry-whole
+            question: When does one vector carry the whole operator?
+            role: spine
+            atoms:
+              - lin.charpoly.companion
+              - lin.cyclic.image
+              - lin.cyclic.quotient
+              - mod.operator.maps
+              - mod.operator.structure
+              - lin.operator.commutant
+      - id: canonical
+        question: When are two operators the same up to a change of basis?
+        readings:
+          - id: how-factors-polynomial-split-space
+            question: How do the factors of a polynomial split a space?
+            role: spine
+            atoms:
+              - lin.operator.coprime-kernels
+              - lin.operator.primary
+              - lin.operator.jordan-chevalley
+          - id: what-chains-nilpotent-operator
+            question: What are the chains of a nilpotent operator?
+            role: spine
+            atoms:
+              - lin.operator.nilpotent-form
+              - lin.operator.chain-lengths
+              - lin.operator.jordan
+              - lin.channels.collect
+              - lin.channels.count
+              - lin.channels.drops
+              - lin.channels.fill
+              - lin.channels.rises
+              - lin.channels.twice
+            nearby:
+              - lin.channels.iterate
+              - lin.channels.sign
+          - id: there-normal-form-over-every
+            question: Is there a normal form over every field?
+            role: spine
+            atoms:
+              - mod.pid.rational-form
+              - mod.pid.structure
+              - lin.turn.answer
+              - lin.turn.independent
+              - lin.turn.least
+            nearby:
+              - lin.turn.repeated
+          - id: which-operators-have-square-roots
+            question: Which operators have square roots?
+            role: bridge
+            atoms:
+              - lin.operator.square-root
+              - lin.second.transpose
+      - id: several
+        question: When can several operators be made simple at once?
+        readings:
+          - id: what-commuting-operators-share
+            question: What do commuting operators share?
+            role: spine
+            atoms:
+              - lin.operator.simultaneous
+              - lin.second.flag
+              - lin.spectral.commuting
+              - lin.spectral.normal-commuting
+          - id: how-large-can-commuting-family
+            question: How large can a commuting family be?
+            role: tangent
+            atoms:
+              - lin.operator.commutant
+            missing:
+              - kind: statement
+                what: 'Schur''s bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4
+                  \rfloor + 1$'
+                why: The tangent asks for this number.
+      - id: exponential
+        question: What does it mean to take the exponential of an operator?
+        readings:
+          - id: how-linear-law-change-solved
+            question: How is a linear law of change solved?
+            role: spine
+            atoms:
+              - ana.ode.exponential
+              - ana.ode.determinant
+              - ana.ode.constant-coefficients
+              - ana.ode.variation
+            nearby:
+              - ana.ode.logarithm
+            missing:
+              - kind: statement
+                what: The Jordan–Chevalley parts of an operator and of its exponential correspond
+                why: Joins the exponential to normal forms.
+          - id: what-powers-matrix-long-run
+            question: What do the powers of a matrix do in the long run?
+            role: spine
+            atoms:
+              - lin.positive.powers-vanish
+              - ana.ode.stability
+              - ana.ode.linearise
+  - id: lengths
+    title: Lengths and angles
+    about: 'What an inner product adds: a nearest point, an adjoint, a spectrum.'
+    inquiries:
+      - id: nearest
+        question: What is the nearest point of a subspace?
+        readings:
+          - id: how-shadow-vector-computed
+            question: How is the shadow of a vector computed?
+            role: spine
+            atoms:
+              - lin.rail.closest
+              - lin.rail.coefficient
+              - lin.rail.probes
+              - lin.rail.pythagoras
+              - lin.rail.return
+              - lin.rail.slide
+              - lin.spectral.orthonormal-basis
+          - id: what-gram-schmidt-s-procedure
+            question: What does Gram and Schmidt's procedure give?
+            role: spine
+            atoms:
+              - lin.svd.gram
+              - lin.svd.hadamard
+              - lin.rail.next
+              - lin.rail.represent
+          - id: which-solution-best-when-none
+            question: Which solution is best when none exists?
+            role: spine
+            atoms:
+              - lin.svd.least-squares
+              - lin.svd.pseudo-inverse
+      - id: spectral
+        question: Which operators have perpendicular eigenvectors?
+        readings:
+          - id: what-adjoint-operator
+            question: What is the adjoint of an operator?
+            role: spine
+            atoms:
+              - lin.spectral.adjoint
+              - lin.spectral.kernel-image
+              - lin.spectral.riesz
+              - lin.spectral.self-adjoint-real
+              - lin.rail.move
+              - lin.rail.slots
+              - lin.rail.swapped
+            nearby:
+              - lin.rail.twice
+          - id: why-has-symmetric-matrix-orthonormal
+            question: Why has a symmetric matrix an orthonormal basis of eigenvectors?
+            role: spine
+            atoms:
+              - lin.spectral.real-spectral
+              - lin.spectral.schur
+              - lin.spectral.normal-criterion
+              - lin.spectral.normal-commuting
+              - lin.channels.adjoint
+              - lin.channels.closed
+              - lin.channels.conjugate
+              - lin.channels.spectral
+            nearby:
+              - lin.channels.equal-norms
+              - lin.channels.return
+              - lin.channels.separate
+          - id: what-orthogonal-map-look-like
+            question: What does an orthogonal map look like?
+            role: spine
+            atoms:
+              - lin.spectral.orthogonal-form
+              - grp.linear.fixed-space-trace
+              - grp.linear.fixed-vectors-of-orthogonal-matrices
+              - grp.linear.euler-rotation-theorem
+          - id: what-square-root-positive-operator
+            question: What is the square root of a positive operator?
+            role: spine
+            atoms:
+              - lin.spectral.positive
+              - lin.spectral.square-root
+              - lin.inequalities.root-monotone
+      - id: svd
+        question: What does a linear map do to the unit sphere?
+        readings:
+          - id: which-axes-map-prefer
+            question: Which axes does a map prefer?
+            role: spine
+            atoms:
+              - lin.svd.existence
+              - lin.svd.norm
+              - lin.svd.uniqueness
+              - lin.svd.polar
+          - id: how-well-can-matrix-compressed
+            question: How well can a matrix be compressed?
+            role: spine
+            atoms:
+              - lin.svd.low-rank
+              - ana.sparse.matrix
+              - ana.sparse.matrix-mean
+              - lin.singular.choices
+              - lin.singular.classify
+              - lin.singular.integer
+              - lin.singular.line
+              - lin.singular.repairs
+              - lin.singular.response
+              - lin.singular.tensor
+      - id: perturb
+        question: How far can eigenvalues move when a matrix moves?
+        readings:
+          - id: how-extremal-principle-find-eigenvalue
+            question: How does an extremal principle find an eigenvalue?
+            role: spine
+            atoms:
+              - lin.spectral.courant-fischer
+              - lin.spectral.interlacing
+              - lin.inequalities.ky-fan
+              - lin.inequalities.weyl
+          - id: which-diagonals-can-symmetric-matrix
+            question: Which diagonals can a symmetric matrix have?
+            role: spine
+            atoms:
+              - lin.inequalities.schur-horn
+              - lin.inequalities.majorisation
+              - lin.inequalities.trace
+          - id: where-must-eigenvalues-lie
+            question: Where must the eigenvalues lie?
+            role: spine
+            atoms:
+              - lin.positive.gershgorin
+              - lin.positive.dominant
+              - lin.inequalities.hoffman-wielandt
+              - lin.inequalities.numerical-range
+  - id: forms
+    title: Forms
+    about: 'Pairings without length: squares, signs and symplectic pairs.'
+    inquiries:
+      - id: quadratic
+        question: When are two quadratic forms the same?
+        readings:
+          - id: how-form-made-diagonal
+            question: How is a form made diagonal?
+            role: spine
+            atoms:
+              - lin.forms.diagonal
+              - lin.forms.polarisation
+              - lin.forms.orthogonal-split
+          - id: what-signs-real-form-mean
+            question: What do the signs of a real form mean?
+            role: spine
+            atoms:
+              - lin.forms.inertia
+              - lin.forms.definite-minors
+          - id: what-forms-over-finite-field
+            question: What are the forms over a finite field?
+            role: spine
+            atoms:
+              - lin.forms.finite-classification
+              - lin.forms.finite-values
+              - lin.forms.conic-count
+      - id: witt
+        question: What remains of a form when its trivial planes are removed?
+        readings:
+          - id: when-may-part-cancelled
+            question: When may a part be cancelled?
+            role: spine
+            atoms:
+              - lin.forms.cancellation
+              - lin.forms.extension
+              - lin.forms.reflections-move
+              - lin.second.witt
+            missing:
+              - kind: definition
+                what: The Witt ring of a field
+                why: What is left becomes a ring, and the inquiry on fields needs it.
+              - kind: statement
+                what: 'Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is a sum of
+                  hyperbolic planes and an anisotropic form, unique up to isometry'
+                why: Cancellation is in the library; the decomposition itself is not stated.
+      - id: symplectic
+        question: How does an alternating form pair off the vectors?
+        readings:
+          - id: why-there-only-even-dimensions
+            question: Why are there only even dimensions?
+            role: spine
+            atoms:
+              - lin.forms.alternating
+              - lin.exterior.odd-alternating
+          - id: what-symplectic-matrices-preserve
+            question: What do symplectic matrices preserve?
+            role: bridge
+            atoms:
+              - geo.mechanics.eigenvalues
+              - geo.mechanics.symplectic-determinant
+      - id: form-symmetries
+        question: What are the symmetries of a form made of?
+        readings:
+          - id: how-many-mirrors-symmetry-need
+            question: How many mirrors does a symmetry need?
+            role: spine
+            atoms:
+              - lin.forms.reflections-generate
+              - lin.second.reflections
+              - grp.reflections.at-most-n
+              - grp.linear.reflections-generate-orthogonal-groups
+          - id: what-algebra-quadratic-form-generate
+            question: In which algebra does a vector square to its own length?
+            role: bridge
+            joins:
+              - clifford
+              - circles
+            atoms:
+              - ring.clifford.universal
+              - ring.clifford.graded
+              - ring.clifford.modules
+              - ring.clifford.small
+              - geo.inversion.touching
+  - id: many-factors
+    title: Several factors
+    about: Tensors, exterior powers and the space of subspaces.
+    inquiries:
+      - id: tensors
+        question: What does a bilinear map become when it is made linear?
+        readings:
+          - id: what-tensor
+            question: What is a tensor?
+            role: spine
+            atoms:
+              - lin.tensor.spans
+              - lin.tensor.unique
+              - mod.tensor.curry
+              - mod.tensor.hom
+              - lin.singular.classify
+              - lin.singular.tensor
+            missing:
+              - kind: statement
+                what: A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^* \otimes
+                  W$ in finite dimension
+                why: tensor/1,2 span and separate; the basis is not stated.
+              - kind: example
+                what: A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$
+                  matrices is at most $7$
+                why: Joins tensors to Strassen's algorithm.
+      - id: grassmann
+        question: How can a whole subspace be written as one vector?
+        readings:
+          - id: what-product-vectors-remember
+            question: What does a product of vectors remember?
+            role: spine
+            atoms:
+              - lin.exterior.decomposable
+              - lin.exterior.power
+              - geo.varieties.grassmannian
+          - id: how-many-lines-meet-four
+            question: How many lines meet four lines?
+            role: bridge
+            joins:
+              - varieties-dict
+            atoms:
+              - geo.classical-varieties.four-lines
+      - id: tensor-symmetry
+        question: How do the symmetries of a space act on its tensors?
+        readings:
+          - id: what-permutations-factors-see
+            question: What do permutations of the factors see?
+            role: bridge
+            joins:
+              - symmetric-reps
+              - tableaux
+            atoms:
+              - grp.symmetric.schur-weyl
+              - comb.tableaux.schur
+            missing:
+              - kind: construction
+                what: 'Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions
+                  by semistandard tableaux'
+                why: The bridge uses them without a name.
+  - id: order-positivity
+    title: Inequalities and positivity
+    about: Linear algebra over an ordered field.
+    inquiries:
+      - id: inequalities
+        question: When does a system of linear inequalities have a solution?
+        readings:
+          - id: what-certifies-there-none
+            question: What certifies that there is none?
+            role: spine
+            atoms:
+              - geo.convex.farkas
+              - geo.convex.infeasible
+              - geo.convex.cone-closed
+          - id: what-best-value-linear-function
+            question: What is the best value of a linear function?
+            role: spine
+            atoms:
+              - geo.convex.duality
+              - geo.convex.minimax
+              - ana.optimisation.simplex
+              - ana.optimisation.ellipsoid
+          - id: how-often-best-value-certified
+            question: How often is a best value certified by a wall?
+            role: bridge
+            joins:
+              - helly
+              - network
+              - matching-c
+              - banach
+              - together-c
+            atoms:
+              - geo.convex.separation
+              - geo.convex.farkas
+              - geo.convex.duality
+              - comb.order.max-flow
+              - comb.order.hall
+              - ana.duality.separation
+              - comb.cooperation.core
+      - id: positive-matrices
+        question: What does a matrix with positive entries do in the long run?
+        readings:
+          - id: why-there-one-dominant-direction
+            question: Why is there one dominant direction?
+            role: spine
+            atoms:
+              - lin.positive.perron
+              - lin.positive.perron-dominant
+              - top.loops.perron
+          - id: when-chain-settle
+            question: When does a chain settle?
+            role: spine
+            atoms:
+              - lin.positive.convergence
+              - lin.positive.detailed-balance
+              - lin.positive.graph-walk
+              - lin.positive.stationary
+              - geo.convex.birkhoff
+          - id: what-becomes-this-when-plus
+            question: What becomes of this when plus is maximum?
+            role: tangent
+            atoms:
+              - geo.tropical.eigenvalue
+              - geo.tropical.determinant
+          - id: what-chain-chances-know-as
+            question: What does a chain of chances know as a matrix?
+            role: bridge
+            joins:
+              - exponential
+              - chains
+              - spectra
+            atoms:
+              - lin.positive.stationary
+              - lin.positive.convergence
+              - lin.positive.detailed-balance
+              - lin.positive.powers-vanish
+              - prob.chains.aperiodic
+              - comb.spectra.walks
+              - top.loops.perron
+      - id: numerics
+        question: What does rounding do to an answer?
+        readings:
+          - id: how-errors-enlarged
+            question: How are errors enlarged?
+            role: spine
+            atoms:
+              - ana.approx.condition
+              - lin.positive.neumann
+          - id: how-can-eigenvalues-found-at
+            question: How can eigenvalues be found at all?
+            role: spine
+            atoms:
+              - ana.approx.power-iteration
+            missing:
+              - kind: statement
+                what: 'The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute
+                  values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below
+                  the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep
+                  changing phase'
+                why: The library has the power method only.
+          - id: how-large-system-solved-by
+            question: How is a large system solved by walking downhill?
+            role: spine
+            atoms:
+              - ana.optimisation.conjugate
+              - ana.optimisation.gradient
+              - ana.optimisation.lower-bound

@@ -1,5 +1,7 @@
 # Ring theory: the inquiries and the order of work
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again. On the same day the owner followed all the recommendations of section 7.** This page gathers four maps. Each map plans the spine of one inquiry (level 2), its developments (level 1), and the atoms (level 0) that neither the library nor the tickets of issue 408 supply. No atom, development or ticket was written.
 
 The words "inquiry", "development", "spine", "connection" and "tangent" are used as in [the map of the first inquiry](../level-2-map.md).

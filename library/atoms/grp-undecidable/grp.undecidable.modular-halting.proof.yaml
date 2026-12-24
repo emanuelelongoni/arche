@@ -1,0 +1,64 @@
+id: grp.undecidable.modular-halting.proof
+kind: proof
+cluster: grp-undecidable
+status: draft
+title: Two halves of a tape are two numbers
+gist: The digits of the two numbers are the symbols on the two sides of a Turing machine, and the state is one more
+  digit.
+body: |-
+  *What is quoted*
+
+  A Turing machine has a tape that is infinite in both directions, finitely many symbols, one of which is the blank, and finitely many states. An instruction $(q,a,a',D,q')$ says: in the state $q$ on a field with the symbol $a$, write $a'$, move one field in the direction $D\in\{R,L\}$, and change to the state $q'$. For each pair $(q,a)$ there is at most one instruction. We quote that every computable partial function is computed by a Turing machine. We also use that the machine can clean the tape before it stops. So by [[logic.diagonal.halting]] there is a Turing machine with a state $q_0$ such that $q_0$ has no instructions, the state $q_0$ is reached only when the tape is blank, and the set of the inputs for which $q_0$ is reached is not decidable. Inputs are finite words on an otherwise blank tape, and the machine starts in a state $q_1\ne q_0$ on a field of this tape.
+
+  *The argument*
+
+  *Step 1.* To a configuration of the Turing machine belong one or two pairs of numbers. Let the symbols and the states be different numbers in $\{0,\ldots,m-1\}$, where the blank is $0$. For a configuration in the state $q$ let $a_0,a_1,\ldots$ be the symbols to the left of the machine, beginning with the nearest one, and $b_0,b_1,\ldots$ those to the right; the field on which the machine stands is counted as $b_0$ in the first way and as $a_0$ in the second way. Let $u=\sum a_im^i$ and $v=\sum b_im^i$. The configuration is represented in the first way by the pair $(um+q,\,v)$, and in the second way by $(u,\,vm+q)$.
+
+  *Step 2.* For each instruction $(q,a,a',D,q')$ let the modular machine have the quadruples $(q,a,a'm+q',D)$ and $(a,q,a'm+q',D)$; then one step of the modular machine leads from a pair for a configuration to a pair for the next configuration. The conditions on the quadruples hold because a state is never equal to a symbol. Consider a pair of the first kind, $(um+q,\,v'm+a)$. For $D=R$ the step gives $(um^2+a'm+q',\,v')=((um+a')m+q',\,v')$. This is a pair of the first kind: the symbol $a'$ is now next to the machine on its left, and the machine stands on the first field of $v'$. For $D=L$ the step gives $(u,\,v'm^2+a'm+q')=(u,\,(v'm+a')m+q')$. This is a pair of the second kind: the machine stands on the first field of $u$, and $a'$ is on its right.
+
+  For a pair of the second kind, $(u'm+a,\,vm+q)$, the case $D=L$ gives $(u',\,(vm+a')m+q')$, which is of the second kind, and $D=R$ gives $((u'm+a')m+q',\,v)$, which is of the first kind. If there is no instruction for $(q,a)$, there is no quadruple, and the modular machine stops too.
+
+  *Step 3.* If we add the quadruples $(q_0,0,0,R)$ and $(0,q_0,0,L)$, then $H_0(M)$ is not decidable. There is no quadruple for $(0,0)$, because $0$ is not a state. So the machine stops at $(0,0)$. A configuration in the state $q_0$ with a blank tape has the pairs $(q_0,0)$ and $(0,q_0)$, and from them one step leads to $(0,0)$. Conversely, let the machine start at the pair for a configuration in the state $q_1$ and reach $(0,0)$. All pairs before the new quadruples are used belong to configurations. They contain a state, which is not $0$, as a digit, so they are not $(0,0)$. So a new quadruple was used, and the Turing machine has reached $q_0$. Hence the Turing machine reaches $q_0$ for an input if and only if the pair for its initial configuration is in $H_0(M)$. This pair can be computed from the input. If $H_0(M)$ were decidable, the set of these inputs would be decidable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.undecidable.modular-halting
+requires:
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: The halting problem is not decidable.
+- atom: grp.undecidable.modular-machine
+  capability: apply
+  reason: Construct the quadruples.
+parts:
+- id: what-is-quoted
+  title: What is quoted
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: To a configuration of the Turing machine belong one or two pairs of numbers.
+  title: Numbers for a configuration
+- id: s2
+  output: For each instruction $(q,a,a',D,q')$ let the modular machine have the quadruples $(q,a,a'm+q',D)$ and
+    $(a,q,a'm+q',D)$; then one step of the modular machine leads from a pair for a configuration to a pair for the
+    next configuration.
+  title: One step of the Turing machine
+  after:
+  - s1
+- id: s3
+  output: If we add the quadruples $(q_0,0,0,R)$ and $(0,q_0,0,L)$, then $H_0(M)$ is not decidable.
+  title: Reaching zero
+  after:
+  - s2
+hypotheses:
+- hypothesis: the Turing machine is deterministic
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Undecidable/ModularHalting.lean
+  declaration: Arche.Lessons.Undecidable.ModularHalting.modularHalting
+  scope: There is a modular machine that stops at (0,0) and whose set of pairs that lead to (0,0) is not computable.
+    The coding of a Turing machine by pairs of numbers follows the text; the quoted facts, a machine with undecidable
+    halting that stops on a clean tape, are proved from Mathlib's undecidability of halting, with a two-sided tape.

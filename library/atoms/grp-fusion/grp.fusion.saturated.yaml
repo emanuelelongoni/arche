@@ -1,0 +1,26 @@
+id: grp.fusion.saturated
+kind: statement
+cluster: grp-fusion
+status: draft
+title: The fusion system of a finite group is saturated
+gist: Sylow's theorem for normalisers gives the two conditions that make a fusion system behave like one that comes
+  from a group.
+body: |-
+  Let $G$ be a finite group, $p$ a prime number and $P$ a Sylow $p$-subgroup of $G$. Then the fusion system $\mathcal F_P(G)$ is saturated.
+
+  More precisely, each subgroup of $P$ is conjugate in $G$ to a subgroup $Q\le P$ for which $N_P(Q)$ is a Sylow $p$-subgroup of $N_G(Q)$, and every such $Q$ has the properties (S1) and (S2) of [[grp.fusion.system]].
+
+  *The converse fails*
+
+  There are saturated fusion systems that are not of the form $\mathcal F_P(G)$ for any finite group $G$ with $P$ as a Sylow subgroup. They are called *exotic*. We quote this fact without proof. It shows that saturated fusion systems are objects of their own, and not only another way to speak about groups.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.fusion.system
+  capability: read
+  reason: Know the two conditions of saturation.
+parts:
+- id: the-converse-fails
+  title: The converse fails

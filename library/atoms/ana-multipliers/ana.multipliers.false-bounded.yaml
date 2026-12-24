@@ -1,0 +1,21 @@
+id: ana.multipliers.false-bounded
+kind: refuted-claim
+cluster: ana-multipliers
+status: draft
+title: A bounded multiplier need not be bounded for other exponents
+gist: Boundedness of the factor is enough for square integrable functions and for no other exponent.
+body: Let $m:\mathbb R\to\mathbb C$ be continuous and bounded, and for $f\in\mathcal S$ let $T_mf\in L^2(\mathbb
+  R)$ be the function whose Fourier transform is $m\hat f$. Then for each $p$ with $1<p<\infty$ there is a number
+  $C$ with $\|T_mf\|_p\le C\|f\|_p$ for all $f\in\mathcal S$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know why the claim is true for the exponent two.
+relations:
+- relation: contrasts-with
+  target: ana.multipliers.mikhlin
+  reason: There also the derivatives of the factor are bounded at each scale.

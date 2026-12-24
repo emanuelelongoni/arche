@@ -1,5 +1,7 @@
 # A map of the first level-2 unit
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: 20 December 2026. A proposal, written by Fable as planning for level 2 and as a commission to level 0. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows [the vision](vision.md) (section 5), [the strategy](strategy.md#building-by-levels) and [the gluing trial](gluing-trial.md). "Level-2 unit" is used for the thing being mapped, since its name is open (vision, open question 7).
 
 The one development that exists, [`dev.grp.cosets.product-formula.ambiguity`](../../library/developments/dev.grp.cosets.product-formula.ambiguity.md), and the 23 atoms it shows are being revised in another session. They appear below as they stood at commit `3c77a46de` and are marked †. No development, atom or ticket was written for this map.

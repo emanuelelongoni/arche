@@ -1,0 +1,48 @@
+id: ana.restriction.false-segment.witness
+kind: witness
+cluster: ana-restriction
+status: draft
+title: Stretch the function across the line
+gist: A function that is stretched in the direction across the segment keeps its transform on the segment while
+  its norm tends to zero.
+body: |-
+  Let $p>1$. Let $g(x)=e^{-\pi x^2}$ for $x\in\mathbb R$, and for $\varepsilon>0$ let
+  $$f_\varepsilon(x_1,x_2)=g(x_1)\cdot\varepsilon\,g(\varepsilon x_2).$$
+
+  *The transform on the segment*
+
+  The function $f_\varepsilon$ is a product of functions of single variables, so its transform is the product of their transforms. By [[ana.multipliers.transform]] (e) for $n=1$ we have $\hat f_\varepsilon(\xi_1,\xi_2)=\hat g(\xi_1)\,\hat g\bigl(\frac{\xi_2}\varepsilon\bigr)$. So $\hat f_\varepsilon(s,0)=\hat g(s)\hat g(0)=e^{-\pi s^2}$ for every $\varepsilon$, and
+  $$\int_0^1|\hat f_\varepsilon(s,0)|^2\,ds\ge e^{-2\pi}>0.$$
+
+  *The norm*
+
+  By substitution
+  $$\|f_\varepsilon\|_p=\|g\|_p\cdot\varepsilon^{1-1/p}\|g\|_p,$$
+  and this tends to $0$ for $\varepsilon\to0$, since $p>1$. So no $C$ is possible.
+
+  *Why the circle is different*
+
+  The transform of $f_\varepsilon$ lives near the first axis, in a strip whose width is about $\varepsilon$. A segment of the axis lies in the strip for all $\varepsilon$. An arc of the circle leaves every thin strip after a short distance.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+refutes: ana.restriction.false-segment
+requires:
+- atom: ana.multipliers.transform
+  capability: apply
+  reason: Compute the transform of a stretched function.
+parts:
+- id: the-transform-on-the-segment
+  title: The transform on the segment
+- id: the-norm
+  title: The norm
+- id: why-the-circle-is-different
+  title: Why the circle is different
+lean:
+  path: lean/Arche/Lessons/FourierMeans/Segment.lean
+  declaration: Arche.Lessons.FourierMeans.Segment.no_restriction
+  scope: For no p > 1, the exponent ∞ included, and no real C does the bound over the segment hold for all Schwartz
+    functions on the plane. The proof uses the same stretched bell curves, their transform on the segment and the
+    formula ε^(1-1/p) for the norm. For p = ∞, where the prose is read with 1/p = 0, the bound by ε replaces the
+    formula. The remark on why the circle is different is not formalised.

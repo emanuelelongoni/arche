@@ -21,7 +21,9 @@ body: |-
 
   *Step 3.* Part (c) holds. A linear map $k[G]\to k$ is given by its values on $G$. As $\Delta(g)=g\otimes g$, $(ff')(g)=f(g)f'(g)$. At $u\otimes v$ with $u,v\in G$ the value of $\Delta(e_g)$ is $e_g(uv)$. This is $1$ if $uv=g$, and $0$ otherwise. The counit is the value at $1\in G$. And $e_g(S(u))=e_g(u^{-1})$ is $1$ exactly for $u=g^{-1}$.
 
-  *Step 4.* If the dimension of $H$ is infinite, the map $H^*\otimes H^*\to(H\otimes H)^*$ is not surjective. An element $\sum_{i=1}^mf_i\otimes g_i$ gives the bilinear form $\beta(a,b)=\sum_if_i(a)g_i(b)$. For every $a$ the linear map $\beta(a,\cdot)$ lies in the span of $g_1,\dots,g_m$. Let $(b_i)$ be a basis of $H$, and let $\beta$ be the bilinear form with $\beta(b_i,b_j)=1$ for $i=j$ and $0$ otherwise. The maps $\beta(b_i,\cdot)$ are independent, and there are infinitely many of them. So this form does not come from $H^*\otimes H^*$. $\blacksquare$
+  *Step 4.* If the dimension of $H$ is infinite, the map $H^*\otimes H^*\to(H\otimes H)^*$ is not surjective. An element $\sum_{i=1}^mf_i\otimes g_i$ gives the bilinear form $\beta(a,b)=\sum_if_i(a)g_i(b)$. For every $a$ the linear map $\beta(a,\cdot)$ lies in the span of $g_1,\dots,g_m$. Let $(b_i)$ be a basis of $H$, and let $\beta$ be the bilinear form with $\beta(b_i,b_j)=1$ for $i=j$ and $0$ otherwise. The maps $\beta(b_i,\cdot)$ are independent, and there are infinitely many of them. So this form does not come from $H^*\otimes H^*$.
+
+  One cannot define the comultiplication of $H^*$ by $\sum f_1(a)f_2(b)=f(ab)$ in general. Let $H=k[\mathbb Z]$, where $u^n$ with $n\in\mathbb Z$ are the elements of the group. Let $f(h)$ be the coefficient of $1=u^0$ in $h$. For $a=u^n$ the map $b\mapsto f(ab)$ takes $b$ to its coefficient of $u^{-n}$. These maps are independent for different $n$. So the form $(a,b)\mapsto f(ab)$ does not come from $H^*\otimes H^*$ either. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -64,5 +66,5 @@ lean:
     the convolution is an algebra is taken from Mathlib, as the prose cites it. In (b) the antipodes are compared
     directly by values instead of by the cited theorem. The last remark of the statement is formalised as far as
     it is exact: in infinite dimension H*⊗H* → (H⊗H)* is not surjective, for every vector space, by the argument
-    with finite rank of the prose. The words "in general one cannot define the comultiplication in this way" are
-    not formalised.'
+    with finite rank of the prose. The words "in general one cannot define the comultiplication in this way" and
+    the example with the group algebra of the integers are not formalised.'

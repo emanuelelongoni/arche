@@ -8,7 +8,7 @@ gist: An integral turns every linear projection into a homomorphism of modules, 
 body: |-
   *The idea*
 
-  For a group one replaces a projection $p$ by $\frac1{|G|}\sum_ggpg^{-1}$. The element $\frac1{|G|}\sum_gg$ is an integral with the counit $1$, and $g^{-1}$ is $S(g)$.
+  For a finite group $G$ whose order is not $0$ in $k$ one replaces a projection $p$ by $\frac1{|G|}\sum_ggpg^{-1}$. The element $\frac1{|G|}\sum_gg$ is an integral with the counit $1$, and $g^{-1}$ is $S(g)$.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
   $$\sum ht_1\otimes S(t_2)=\sum t_1\otimes S(t_2)h.$$
   From $\Delta(ht)=\varepsilon(h)\Delta(t)$ we have $\sum h_1t_1\otimes h_2t_2=\varepsilon(h)\sum t_1\otimes t_2$. And $\sum h_1\otimes S(h_2)h_3=h\otimes1$. So
   $$\sum ht_1\otimes S(t_2)=\sum h_1t_1\otimes S(t_2)S(h_2)h_3=\sum h_1t_1\otimes S(h_2t_2)h_3=\sum t_1\otimes S(t_2)h,$$
-  because $S(h_2t_2)=S(t_2)S(h_2)$ and $\sum\varepsilon(h_1)h_2=h$.
+  because $S(h_2t_2)=S(t_2)S(h_2)$ by part (a) of [[ring.hopf.antipode]] and $\sum\varepsilon(h_1)h_2=h$.
 
   *Step 2.* If (b) holds, then (a) holds. Let $p:M\to N$ be a linear map with $p(n)=n$ for $n\in N$, and let
   $$q(m)=\sum t_1p(S(t_2)m).$$
@@ -32,6 +32,9 @@ requires:
 - atom: ring.hopf.hopf-algebra
   capability: apply
   reason: Use the rules for the antipode and the counit.
+- atom: ring.hopf.antipode
+  capability: apply
+  reason: Reverse a product under the antipode.
 - atom: ring.hopf.integral
   capability: apply
   reason: Use that the integral is unique up to a factor for a finite dimension.

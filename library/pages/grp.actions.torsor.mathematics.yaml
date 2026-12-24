@@ -1,0 +1,99 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: origin
+  place: the claim
+  claim: Let X be a G-torsor and x₀ in X. Then g ↦ g·x₀ is a bijection from G to X. For x₁ = a·x₀ the point g·x₀ is
+    (ga⁻¹)·x₁. If two points are g·x₀ and g′·x₀, then g′g⁻¹ carries the first to the second, and (g′a⁻¹)(ga⁻¹)⁻¹ =
+    g′g⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.origin
+    scope: The whole claim for every group and every torsor, finite or not. Also proved is that ga⁻¹ is the only name
+      of g·x₀ for the new origin, and that g′g⁻¹ is the only element that carries g·x₀ to g′·x₀.
+- id: antiderivatives
+  place: first table
+  claim: For a continuous f on R the functions F with F′ = f exist, and for any two of them exactly one constant c
+    has F₂ = F₁ + c.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.antiderivatives
+    scope: The whole claim for every continuous function on R. Also proved is that adding a constant to an antiderivative
+      gives an antiderivative.
+- id: shifted-zero
+  place: first question
+  claim: If c is added to x, y and z, then y − x does not change, (x + y)/2 and x + y − z change by c, and x + y by
+    2c.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.shifted_zero
+    scope: The four identities for all real numbers x, y, z and c.
+- id: without-exactly-one
+  place: second table
+  claim: S3 acting on three points has exactly two elements that carry 1 to 2. If for any two points at most one element
+    of G carries one to the other, each orbit is a torsor for G.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.without_exactly_one
+    scope: Exactly two permutations of three points carry the first to the second, and every point is carried to every
+      point. For every action in which at most one element carries a given point to a given point, each orbit is a
+      torsor.
+- id: differences
+  place: calculating
+  claim: In a torsor δ(z, y)δ(y, x) = δ(z, x) and δ(x, y) = δ(y, x)⁻¹, where δ(y, x) is the element that carries x
+    to y.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.differences
+    scope: In every G-torsor there is exactly one function δ for which δ(y, x) carries x to y, and it satisfies both
+      identities.
+- id: pairs
+  place: neighbours, the same
+  claim: A non-empty set X with an action of G is a torsor exactly when (g, x) ↦ (g·x, x) is a bijection from G ×
+    X to X × X.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.pairs
+    scope: The equivalence for every group acting on every non-empty set, finite or not.
+- id: coset
+  place: neighbours, special case
+  claim: h·x = xh⁻¹ is an action of H on the left coset aH, and it makes aH a torsor for H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.coset
+    scope: For every subgroup H of every group and every a, there is an action of H on aH given by h·x = xh⁻¹, and
+      with it aH is a torsor for H.
+- id: maps
+  place: problem
+  claim: A map between two G-torsors that respects the action is a bijection, and two such maps that agree at one
+    point are equal.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.maps
+    scope: Both statements for all pairs of G-torsors, finite or not. That such a map exists is not part of the claim
+      and is not proved.
+- id: one-more-solution
+  place: problem
+  claim: If Ax = b and Ay = b for a linear map A, then A(2x − y) = b, and A(x + y) = b only if b = 0.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.one_more_solution
+    scope: For linear maps between modules over any ring, so also for matrices over a field, A(2x - y) = b, and A(x
+      + y) = b exactly when b = 0.
+- id: free-not-transitive
+  place: neighbours, easily confused
+  claim: The even numbers act on Z by adding, at most one carries a given number to another, and none carries 0 to
+    1.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Torsor.lean
+    declaration: Arche.Drills.Claims.Torsor.free_not_transitive
+    scope: The even numbers form a subgroup of Z that acts on Z by adding, at most one of them carries a given number
+      to another, and none carries 0 to 1.

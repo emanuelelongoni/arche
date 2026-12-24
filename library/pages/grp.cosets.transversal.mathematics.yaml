@@ -1,0 +1,76 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: four-examples
+  place: first table
+  claim: 'Each of these is a left transversal: 0, …, n − 1 for nZ in Z with n > 0; the x with 0 ≤ x < 1 for Z in R;
+    the positive numbers for {1, −1} in the non-zero real numbers under multiplication; e, (1 4), (2 4), (3 4) for
+    the stabiliser of 4 in S4.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.four_examples
+    scope: All four sets contain exactly one element of each left coset, the first for every n > 0. The last column
+      of the table, how a g is written, is not part of the certificate.
+- id: both-halves
+  place: first question
+  claim: For any subset T of G and g in G, the pairs (t, h) in T × H with th = g correspond one to one to the elements
+    of T in gH, by (t, h) ↦ t.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.both_halves
+    scope: For every subgroup H, every subset T and every g, the map (t, h) ↦ t is a bijection from the pairs in T
+      × H with th = g onto the elements of T in gH. Nothing is assumed finite.
+- id: mirror
+  place: left and right
+  claim: T is a left transversal of H exactly when the set of the inverses of its elements is a right transversal.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.mirror
+    scope: Both directions, for every subset T of every group, finite or not.
+- id: closed
+  place: the claim
+  claim: A finite left transversal T of H that is closed under products is a subgroup. More generally a finite non-empty
+    subset of a group closed under products is a subgroup.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.closed
+    scope: A finite non-empty subset of any group that is closed under products is the set of elements of a subgroup,
+      and so is a finite left transversal closed under products. The group may be infinite.
+- id: digits
+  place: what a choice costs
+  claim: '7 + 5 = 2 + 10, and Z has no subgroup with ten elements: a subgroup of Z with a non-zero element is infinite.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.digits
+    scope: 7 + 5 = 2 + 10 with 10 in 10Z, every subgroup of Z with a non-zero element is infinite, and Z has no subgroup
+      with ten elements.
+- id: index-two
+  place: problem
+  claim: If [G:H] = 2, a subset of G is a left transversal of H exactly when it is a right transversal of H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.index_two
+    scope: For every subgroup of index 2, in a group that may be infinite, a subset is a left transversal exactly
+      when it is a right transversal.
+- id: sections
+  place: neighbours, the same
+  claim: If σ sends each left coset C to an element of C, the values of σ form a left transversal, and every left
+    transversal is the set of values of exactly one such σ.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.sections
+    scope: The values of any choice of one element from each left coset form a left transversal, and each left transversal
+      is the set of values of exactly one such choice. That a choice always exists is not part of the certificate.
+- id: shown-in-the-figure
+  place: the figure
+  claim: '{0, 1, −1} contains exactly one element of each coset of 3Z in Z.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Transversal.lean
+    declaration: Arche.Drills.Claims.Transversal.shown_in_the_figure
+    scope: The set {0, 1, −1} contains exactly one element of each coset of 3Z in Z.

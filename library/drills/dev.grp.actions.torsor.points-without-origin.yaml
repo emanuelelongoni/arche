@@ -1,0 +1,185 @@
+owner: dev.grp.actions.torsor.points-without-origin
+piles:
+- name: degrees
+  title: Two scales
+  show: 2
+  place: after "nobody has marked a zero"
+  note: '*Let the other person check.* Fahrenheit is $\tfrac95$ of Celsius plus $32$. Do not recall a rule here. Translate, and see
+    who agrees.'
+  items:
+  - id: dev.grp.actions.torsor.points-without-origin/mean-in-both
+    marks: {purpose: what-both-scales-agree-on, capability: apply, about: [grp.actions.torsor], needs: [], world: temperatures, load: 1, belief: To take a mean one has to go back to the original scale.}
+    form: numbers
+    question: 'To get Fahrenheit from Celsius, multiply by $\tfrac95$ and add $32$.'
+    rows: ['$5$ degrees Celsius in Fahrenheit', '$25$ degrees Celsius in Fahrenheit', 'The mean of these two Fahrenheit numbers', 'The mean of $5$ and $25$ degrees Celsius, in Fahrenheit']
+    answer: [41, 77, 59, 59]
+    explanation: '$9 + 32 = 41$ and $45 + 32 = 77$, with the mean $59$. In Celsius the mean is $15$, and $27 + 32 = 59$. The added $32$ appears twice in the sum and is halved again.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.mean_in_both
+      scope: "The four numbers, and that for any two temperatures the mean may be taken in either scale."
+  - id: dev.grp.actions.torsor.points-without-origin/which-agree
+    marks: {purpose: what-both-scales-agree-on, capability: recognise, about: [grp.actions.torsor], needs: [], world: temperatures, load: 2, belief: Every statement about temperatures is independent of the scale.}
+    form: choice
+    many: true
+    question: 'Which of these statements is true in Celsius exactly when it is true in Fahrenheit, whatever the temperatures are?'
+    options: ['Today''s number is twice yesterday''s number', 'It has risen twice as much today as yesterday', 'Tuesday''s temperature is the mean of Monday''s and Wednesday''s', 'The numbers of three days add up to $0$']
+    notes: ['Try $10$ and $20$ degrees Celsius.', '', '', 'Try three days with $0$ degrees Celsius.']
+    answer: [1, 2]
+    explanation: 'In a difference the added $32$ cancels, and both rises are multiplied by $\tfrac95$. For a mean, $x = \tfrac12(y + z)$ says that $z - x$ and $x - y$ are equal, so this too is a statement about differences.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.which_agree
+      scope: "For all real numbers as temperatures, the second and third statements are true in one scale exactly when they are in the other. The first and the last are not, by the examples in the notes."
+- name: weights
+  title: Point, shift or neither?
+  show: 2
+  place: after "All other sums depend on the origin"
+  note: '*Add up the weights first.* It takes a second, and it finds most wrong formulas with points. In the second question, do the
+    work of both people.'
+  items:
+  - id: dev.grp.actions.torsor.points-without-origin/which-points
+    marks: {purpose: weights-add-up-to-one, capability: recognise, about: [grp.actions.torsor], needs: [], world: any, load: 1, belief: Weights must be positive.}
+    form: choice
+    many: true
+    question: '$A$, $B$, $C$ are points of a plane without an origin. Which of these are points, the same for everybody?'
+    options: ['$\tfrac12A + \tfrac12B$', '$3A - 2B$', '$A + B - 2C$', '$A + B + C$']
+    notes: ['', '', 'Add up the weights. What is it instead?', 'Divide it by $3$, and it becomes one.']
+    answer: [0, 1]
+    explanation: 'The weights add up to $1$, $1$, $0$ and $3$. The second is reached from $B$ by three times the shift from $B$ to $A$. The third is a shift, $(A - C) + (B - C)$. The last depends on the origin.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.which_points
+      scope: "In every real affine space the first two expressions are the same point for every origin. The third is the same shift for every origin. The last changes whenever the origin does, and a third of it does not."
+  - id: dev.grp.actions.torsor.points-without-origin/two-people
+    marks: {purpose: weights-add-up-to-one, capability: apply, about: [grp.actions.torsor], needs: [], world: plane, load: 2, belief: Two people with different origins must get different coordinates for different points.}
+    form: numbers
+    question: 'For Ann the points are $A = (1, 2)$, $B = (5, 4)$, $C = (3, 0)$. Ben''s axes have the same directions and the same units, but his origin is at Ann''s $(1, 1)$. Each computes $A + B - C$ in their own coordinates.'
+    rows: ['Ann, first coordinate', 'Ann, second coordinate', 'Ben, first coordinate', 'Ben, second coordinate']
+    answer: [3, 6, 2, 5]
+    explanation: 'Ann finds $(3, 6)$. For Ben $A = (0, 1)$, $B = (4, 3)$, $C = (2, -1)$, and he finds $(2, 5)$. What Ann calls $(3, 6)$ Ben calls $(2, 5)$: it is the same point.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.two_people
+      scope: "The four coordinates, and that both name the same point. The two agree in this way for any three points."
+- name: masses
+  title: Put masses together
+  show: 2
+  place: after "one half of"
+  note: '*Two at a time.* Replace two masses by one, and remember its weight. The second question is what happens to those who forget
+    it.'
+  items:
+  - id: dev.grp.actions.torsor.points-without-origin/balance-point
+    marks: {purpose: average-step-by-step, capability: apply, about: [grp.actions.torsor], needs: [], world: line, load: 2, belief: The balance point is the midpoint.}
+    form: numbers
+    question: 'On a ruler there are masses $1$ at the mark $0$, $2$ at the mark $6$ and $3$ at the mark $12$.'
+    rows: ['Balance point of the first two', 'Balance point of all three']
+    answer: [4, 8]
+    explanation: 'The first two balance at $\frac{0 + 2 \cdot 6}{3} = 4$. They count as the mass $3$ at $4$. Together with the mass $3$ at $12$ they balance in the middle, at $8$. Directly: $\frac{0 + 12 + 36}{6} = 8$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.balance_point
+      scope: "4 and 8 are the only points at which the pulls of the masses cancel."
+  - id: dev.grp.actions.torsor.points-without-origin/mean-of-means
+    marks: {purpose: average-step-by-step, capability: explain, about: [grp.actions.torsor], needs: [], world: plane, load: 2, belief: The mean of means is the mean of all.}
+    form: choice
+    question: 'In a triangle $ABC$, let $M$ be the midpoint of $A$ and $B$, and let $N$ be the midpoint of $M$ and $C$. Which average of $A$, $B$, $C$ is $N$?'
+    options: ['$\tfrac13A + \tfrac13B + \tfrac13C$', '$\tfrac14A + \tfrac14B + \tfrac12C$', '$\tfrac12A + \tfrac12B + \tfrac12C$', '$\tfrac14A + \tfrac14B + \tfrac14C$']
+    notes: ['That is the mean of $M$ with mass $2$ and $C$ with mass $1$.', '', 'Add up the weights.', 'Add up the weights.']
+    answer: 1
+    explanation: '$\tfrac12M + \tfrac12C = \tfrac12\left(\tfrac12A + \tfrac12B\right) + \tfrac12C$. For the centre of the triangle, $M$ would have to count twice, since it stands for two points.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.mean_of_means
+      scope: "For all A, B, C the second option is N for every origin. The first is N only when C is the midpoint of A and B, so for no triangle. The last two depend on the origin."
+- name: triples
+  title: Three weights
+  show: 2
+  place: after "on the other side negative"
+  note: '*Each weight watches one side.* The weight $a$ is $0$ along the line through $B$ and $C$, $1$ at $A$, and grows
+    evenly in between.'
+  items:
+  - id: dev.grp.actions.torsor.points-without-origin/find-triple
+    marks: {purpose: weights-as-coordinates, capability: apply, about: [grp.actions.torsor], needs: [], world: plane, load: 2, belief: The three weights can be chosen in several ways.}
+    form: numbers
+    question: 'Let $A = (0, 0)$, $B = (4, 0)$, $C = (0, 4)$, and $P = (1, 2) = aA + bB + cC$ with $a + b + c = 1$.'
+    rows: ['$4a$', '$4b$', '$4c$']
+    answer: [1, 1, 2]
+    explanation: 'The first coordinate gives $1 = 4b$, the second $2 = 4c$. The rest belongs to $A$: $a = 1 - \tfrac14 - \tfrac12 = \tfrac14$. Without the condition $a + b + c = 1$, the weight of $A$ would be hidden, because $A$ happens to be this person''s zero.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.find_triple
+      scope: "The two conditions hold for a, b, c exactly when 4a = 1, 4b = 1, 4c = 2."
+  - id: dev.grp.actions.torsor.points-without-origin/where-is-it
+    marks: {purpose: weights-as-coordinates, capability: recognise, about: [grp.actions.torsor], needs: [], world: plane, load: 2, belief: Every point with weights of sum 1 lies in the triangle.}
+    form: choice
+    question: 'Where does the point $-A + B + C$ lie, for a triangle $ABC$?'
+    options: ['inside the triangle', 'on the line $BC$', 'on the other side of the line $BC$ from $A$', 'on the same side of the line $BC$ as $A$, but outside the triangle']
+    notes: ['There all three weights are positive.', 'There the weight of $A$ is $0$.', '', 'There the weight of $A$ is positive.']
+    answer: 2
+    explanation: 'The weight of $A$ is negative, so the point lies beyond $BC$. It is the fourth corner of the parallelogram with the sides $AB$ and $AC$, and the midpoint of $BC$ is halfway from $A$ to it.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.where_is_it
+      scope: "For every three points not on one line the point lies strictly on the other side of BC from A, so the other options are wrong. The signs of a are shown to tell the side, and the point is the fourth corner of the parallelogram."
+- name: maps
+  title: Known from two points
+  show: 2
+  place: after "came out by itself"
+  note: '*What does the map have to respect?* On a line, every point is an average of any two different ones. So two values say a
+    great deal.'
+  items:
+  - id: dev.grp.actions.torsor.points-without-origin/two-values
+    marks: {purpose: affine-maps, capability: apply, about: [grp.actions.torsor], needs: [], world: real line, load: 2, belief: An affine map is determined by one value.}
+    form: numbers
+    question: 'An affine map $f$ of the real line to itself has $f(1) = 5$ and $f(3) = 9$.'
+    rows: ['$f(2)$', '$f(0)$', '$f(10)$']
+    answer: [7, 3, 23]
+    explanation: '$2$ is the midpoint of $1$ and $3$, so $f(2) = 7$. Next, $0 = \tfrac32 \cdot 1 - \tfrac12 \cdot 3$, so $f(0) = \tfrac{15}2 - \tfrac92 = 3$. In all, $f(x) = 2x + 3$. The linear part is multiplication by $2$, and $f(0)$ is not $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.two_values
+      scope: "Every map of the real line that respects averages and has the two values is 2x + 3, and there is one."
+  - id: dev.grp.actions.torsor.points-without-origin/which-affine
+    marks: {purpose: affine-maps, capability: recognise, about: [grp.actions.torsor], needs: [], world: real line, load: 2, belief: A map that respects averages sends 0 to 0.}
+    form: choice
+    many: true
+    question: 'Which of these maps of the real line respect all averages?'
+    options: ['$x \mapsto 7 - x$', '$x \mapsto |x|$', '$x \mapsto 5$', '$x \mapsto x^2$']
+    notes: ['', 'Compare $-1$, $1$ and their midpoint.', '', 'Compare $-1$, $1$ and their midpoint.']
+    answer: [0, 2]
+    explanation: 'The first and the third have the form $x \mapsto Lx + t$, with $L = -1$ and $L = 0$. The other two send $-1$ and $1$ to $1$, but the midpoint $0$ to $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.which_affine
+      scope: "The first and third maps respect all averages, as does every Lx + t. The other two fail for -1, 1 and their midpoint."
+- name: height
+  title: The account
+  show: 1
+  place: after "all along"
+  note: '*Read off the height.* In the larger space nothing is forbidden, and the height tells what you have made. Here $T$ is the height.'
+  items:
+  - id: dev.grp.actions.torsor.points-without-origin/solutions
+    marks: {purpose: solutions-as-points, capability: recognise, about: [grp.actions.eg-linear-equation-as-a-torsor], needs: [], world: linear equations, load: 2, belief: The sum of two solutions of a linear equation is a solution.}
+    form: choice
+    many: true
+    question: 'Let $x$, $y$, $z$ be solutions of the linear equation $T(v) = b$, where $b \ne 0$. Which of these are always solutions too?'
+    options: ['$x + y$', '$x + y - z$', '$x - y$', '$\tfrac13(x + y + z)$']
+    notes: ['Apply $T$ to it.', '', 'Apply $T$ to it.', '']
+    answer: [1, 3]
+    explanation: 'Since $T$ is linear, $T$ of a combination is $b$ times the sum of the weights. The four sums of weights are $2$, $1$, $0$ and $1$. The difference $x - y$ solves the equation with $0$ on the right. It is a shift, not a point.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/PointsWithoutOrigin.lean
+      declaration: Arche.Drills.Items.PointsWithoutOrigin.solutions
+      scope: "For every linear map between real vector spaces, every b other than 0 and all solutions x, y, z, the second and fourth are solutions, and the first and third never are."

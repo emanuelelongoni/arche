@@ -1,6 +1,6 @@
 # Accounts and review: what the owner sets up
 
-Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **Parts 1 and 2 were done on 24 December 2026: the site is online with accounts (see "Online" and "Accounts" in [README.md](README.md)). Nobody has followed part 3 yet**, the code that uses it is not written, and `/api/review` answers 501.
+Written by Opus 5.6 from the documentation of Neon, Vercel and Anthropic as it stood on 22 December 2026. **Parts 1 and 2 were done on 24 December 2026: the site is online with accounts (see "Online" and "Accounts" in [README.md](README.md)). Nobody has followed part 3 yet**, and until then `/api/review` answers 501.
 
 Parts 1 to 3 are for the owner, because they need sign-ins, consent, payment details and secrets. They take one sitting. Part 4 is for the agent who writes the code afterwards.
 
@@ -36,18 +36,20 @@ Done. `https://www.arche.academy/api/account` answers `"on":true` when both sett
 
 Before strangers can sign up, three more things: your own mail sender (**Custom SMTP provider**; the shared one is rate-limited), your own Google credentials if you want "Sign in with Google", and **Allow Localhost** off.
 
-## 3. Claude: the review of written solutions
+## 3. Claude: the review of written answers
 
-This is billed to a Claude Console account, separately from a claude.ai plan.
+The code is written and waits for two settings. This is billed to an organisation in the Claude Console. A subscriber's monthly API credits can pay for it once they are claimed, on claude.ai under **Settings → Billing → API credits**. Choose the Console organisation with care: it can be changed later only through support.
 
-1. In the [Claude Console](https://platform.claude.com/settings/workspaces) choose **Create workspace** and name it `arche-review`. A workspace of its own keeps this spending apart from everything else.
-2. On [Spend limits](https://platform.claude.com/spending/spend-limits), under **Workspace limits**, select it and set a **Monthly spend limit**. Do this before making the key. Twenty dollars is a sensible first limit; see the estimate below.
+1. In that organisation, in the [Claude Console](https://platform.claude.com/settings/workspaces), choose **Create workspace** and name it `arche-review`. A workspace of its own keeps this spending apart from everything else.
+2. On [Spend limits](https://platform.claude.com/spending/spend-limits), under **Workspace limits**, select it and set a **Monthly spend limit**. Do this before making the key. Twenty dollars is a sensible first limit.
 3. On [API keys](https://platform.claude.com/keys/api-keys) choose **Create key**. **Scope**: the workspace `arche-review`, not the organisation. **Linked account**: a service account if the page offers one, otherwise yourself. Choose an expiry and put it in your calendar.
-4. The key is shown once. Paste it into Vercel as `ANTHROPIC_API_KEY`, marked Sensitive, for Production and Preview.
+4. The key is shown once. In Vercel, under **Settings → Environment Variables**, paste it as `ANTHROPIC_API_KEY`, marked Sensitive, for Production.
+5. There too, add `REVIEW_READERS`: the email addresses of the accounts that may ask for reviews, with commas between them. Begin with your own, the one you sign in with.
+6. Redeploy (**Deployments**, the newest one, **Redeploy**): settings reach only deployments made after them. Then sign in, type an answer and press *Ask for a review*.
 
-**What it may cost.** An estimate, not a measurement: a review reads some 6,000 to 8,000 tokens (the rules, the problem, the library's solution, the reader's text or a picture of their hand) and writes some 3,000 to 6,000, most of it thinking. With Claude Opus 5.6 at $4 and $20 per million tokens that is roughly 10 to 15 cents a review. The first real reviews will say what it is.
+**What it may cost.** An estimate, not a measurement: with Claude Sonnet 5.6, at $2 and $10 per million tokens, about 5 cents a review. `node scripts/eval-review.mjs --go` will say what it is.
 
-**What happens to a reader's work.** Claude Opus 5.6 requires that Anthropic keep requests for 30 days. Readers have to be told so where they press the button, and a request must carry nothing that says who they are.
+**What happens to a reader's work.** What was typed goes to Anthropic with the exercise and without the reader's name or address, and the page says so at the button. How long Anthropic keeps it has to be looked up and told to readers before anyone but the owner has reviews.
 
 ## 4. When that is done
 
@@ -55,8 +57,7 @@ Tell the agent: "the three parts of `web/SETUP.md` are done", with the region an
 
 - **Deploying.** Done. `regions` in `web/vercel.json` should be the region beside the database; it is Frankfurt now, and nobody has checked it against Neon's.
 - **Accounts** and **keeping the work.** Done; see "Accounts" in [README.md](README.md). Open: deleting the account itself, not only what is in it, and the sender and limits named at the end of part 2.
-- **Review.** `app/api/review/route.ts` with `@anthropic-ai/sdk`, `claude-opus-5-6`, an explicit effort, structured output in the shape of `lib/study/review.ts`, and server-side fallbacks. Only for someone signed in, with a number of reviews per day and a limit on size. Handle a refusal, a reply that was cut off and one that breaks the schema as "no review this time". The page keeps saying that a machine wrote it.
-- **Judging the reviewer** before readers have it: some thirty solutions whose faults are known (right, right by another route, a gap, an error, illegible), written by us and checked by GPT-6.3 Astra. The worst fault is to praise a wrong proof; the next is to reject a right one because it is not the library's.
+- **Reviews.** Done, for typed answers and the readers named in the settings; see "Reviews" in [README.md](README.md). Open: handwriting, and opening them to more readers once the reviewer has passed the test in [docs/proposals/ai-review](../docs/proposals/ai-review/README.md).
 
 ## Sources
 

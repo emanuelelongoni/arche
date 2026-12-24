@@ -40,7 +40,7 @@ Hilbert space as a place where things happen.
    - *Needs, traced:* [Why do unitary motions come from self-adjoint operators?](analysis.md#evolution) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana) · [What does the spectral theorem say for all of them?](analysis.md#spectral-ana) · [What is the square root of a positive operator?](linear.md#spectral)
 2. **Why can position and momentum not both be sharp?** 3 atoms.
 3. **Why does matter not collapse?** 3 atoms.
-   - *Needs, traced:* [Why has a contraction a fixed point?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What are the three theorems?](analysis.md#limit-integral) · [What can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
+   - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [How is a function recovered from its transform?](analysis.md#fourier-transform) · [What are the three theorems?](analysis.md#limit-integral) · [What can be calculated?](analysis.md#riemann-integral) · [What is a self-adjoint operator when it is not bounded?](analysis.md#spectral-ana)
 
 <a id="entangled"></a>
 

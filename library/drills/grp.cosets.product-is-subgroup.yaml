@@ -1,0 +1,163 @@
+owner: grp.cosets.product-is-subgroup
+piles:
+- name: condition
+  title: What does $HK = KH$ say?
+  show: 4
+  note: '*An equation between sets.* It is easy to read more into it than it says. Ask each time which letters may
+    change.'
+  items:
+  - id: grp.cosets.product-is-subgroup/meaning
+    marks:
+      purpose: permute-or-commute
+      capability: explain
+      about:
+      - grp.cosets.product-is-subgroup
+      needs:
+      - permutations
+      world: any
+      load: 2
+      belief: Permuting subgroups commute element by element.
+    form: choice
+    question: $H$ and $K$ are subgroups of $G$. Which condition is necessary and sufficient for $HK$ to be a subgroup?
+    options:
+    - $hk = kh$ for all $h \in H$ and $k \in K$
+    - For all $h \in H$ and $k \in K$ there are $h' \in H$ and $k' \in K$ with $kh = h'k'$
+    - $H$ or $K$ is normal in $G$
+    notes:
+    - Sufficient, not necessary. In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and let $K$ consist of the powers of
+      $(1\,2\,3)$. Then $HK = S_3$, but $(1\,2)$ and $(1\,2\,3)$ do not commute.
+    - ''
+    - Sufficient, not necessary. In $S_4$ take the permutations that leave $4$ alone and the powers of $(1\,2\,3\,4)$.
+      The product is all of $S_4$, and neither is normal.
+    answer: 1
+    explanation: This is $KH \subseteq HK$. The letters $h'$ and $k'$ may be others than $h$ and $k$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSubgroup.lean
+      declaration: Arche.Drills.Items.ProductSubgroup.meaning
+      scope: In every group, HK is a subgroup exactly when each kh is some h'k', and both commuting element by element
+        and normality of H or of K suffice. The two examples of the notes, in S3 and S4, have the whole group as product
+        and show that neither is necessary.
+  - id: grp.cosets.product-is-subgroup/other-order
+    marks:
+      purpose: permute-or-commute
+      capability: explain
+      about:
+      - grp.cosets.product-is-subgroup
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: $H$ and $K$ are subgroups, and $HK$ is a subgroup too. Must $KH$ be the same subgroup?
+    answer: true
+    explanation: $KH$ is the set of the inverses of the elements of $HK$. A subgroup is its own set of inverses.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSubgroup.lean
+      declaration: Arche.Drills.Items.ProductSubgroup.other_order
+      scope: In every group KH is the set of inverses of HK, and a subgroup is its own set of inverses. So if HK is
+        a subgroup, KH is the same one.
+  - id: grp.cosets.product-is-subgroup/one-inclusion
+    marks:
+      purpose: permute-or-commute
+      capability: explain
+      about:
+      - grp.cosets.product-is-subgroup
+      needs: []
+      world: any
+      load: 1
+    form: choice
+    question: $H$ and $K$ are subgroups of an infinite group, and you have shown $KH \subseteq HK$. What is still
+      missing for $HK = KH$?
+    options:
+    - Nothing
+    - A proof that $H$ or $K$ is finite
+    - A proof of $HK \subseteq KH$ by other means
+    answer: 0
+    explanation: Take the inverses of all elements on both sides. $KH$ becomes $HK$, $HK$ becomes $KH$, and the inclusion
+      becomes $HK \subseteq KH$. No counting was needed.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSubgroup.lean
+      declaration: Arche.Drills.Items.ProductSubgroup.one_inclusion
+      scope: In every group, KH ⊆ HK alone gives HK ⊆ KH and so equality; the inverses of KH are HK and the other
+        way round. No finiteness is assumed, and in Z the hypothesis holds with both subgroups infinite.
+- name: tests
+  title: Test it
+  show: 4
+  note: '*Look at the number first.* A size can say no. Can it also say yes?'
+  items:
+  - id: grp.cosets.product-is-subgroup/size-says-no
+    marks:
+      purpose: size-says-no
+      capability: apply
+      about:
+      - grp.cosets.product-is-subgroup
+      - grp.cosets.product-formula
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: A group has $40$ elements. Its subgroups $H$ and $K$ have $8$ and $4$, and $H \cap K$ has $2$. Can $HK$
+      be a subgroup?
+    answer: false
+    explanation: $|HK| = 8 \cdot 4 / 2 = 16$, and $16$ does not divide $40$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSubgroup.lean
+      declaration: Arche.Drills.Items.ProductSubgroup.size_says_no
+      scope: In every group with 40 elements and subgroups of the given sizes, HK has 16 elements and is no subgroup,
+        as 16 does not divide 40. Such subgroups exist in the symmetry group of the regular 20-gon.
+  - id: grp.cosets.product-is-subgroup/size-says-yes
+    marks:
+      purpose: size-says-no
+      capability: explain
+      about:
+      - grp.cosets.product-is-subgroup
+      - grp.cosets.false-product-size-divides-means-subgroup
+      needs:
+      - permutations
+      world: S4
+      load: 2
+      belief: A set of the right size is a subgroup.
+    form: yesno
+    question: $|HK|$ divides $|G|$, for two subgroups $H$ and $K$ of a finite group $G$. Must $HK$ be a subgroup?
+    answer: false
+    explanation: In $S_4$ take $H = \lbrace e, (1\,2) \rbrace$ and $K = \lbrace e, (1\,3) \rbrace$. Then $HK$ has
+      $4$ elements and $4$ divides $24$. But $HK$ contains $(1\,2)(1\,3)$, a $3$-cycle, and no subgroup with $4$ elements
+      contains an element of order $3$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSubgroup.lean
+      declaration: Arche.Drills.Items.ProductSubgroup.size_says_yes
+      scope: In S4 the product of {e, (1 2)} and {e, (1 3)} has 4 elements, 4 divides 24, and it is no subgroup. It
+        contains the 3-cycle (1 2)(1 3) of order 3, and no subgroup with 4 elements of any group contains an element
+        of order 3.
+  - id: grp.cosets.product-is-subgroup/fault-same-letters
+    marks:
+      purpose: find-the-fault
+      capability: explain
+      about:
+      - grp.cosets.product-is-subgroup
+      needs: []
+      world: any
+      load: 2
+      belief: Permuting subgroups commute element by element.
+    form: fault
+    question: 'Someone shows: *if $HK = KH$, then $HK$ is closed under products.* The result is true. Which is the
+      first line that does not follow?'
+    lines:
+    - Let $x = hk$ and $y = h'k'$ be in $HK$. Then $xy = h(kh')k'$.
+    - Since $KH = HK$, we have $kh' = h'k$.
+    - So $xy = h(h'k)k' = (hh')(kk')$.
+    - This is in $HK$, because $hh' \in H$ and $kk' \in K$.
+    answer: 1
+    explanation: '$HK = KH$ gives $kh'' = h''''k''''$ with *some* $h'''' \in H$ and $k'''' \in K$, not with the same
+      letters. With these the proof can be saved: $x y = h h'''' k'''' k''$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/ProductSubgroup.lean
+      declaration: Arche.Drills.Items.ProductSubgroup.fault_same_letters
+      scope: In every group with HK = KH the first line holds, the third follows from the second, and the last holds.
+        In S3 with H = {e, (1 2)} and K the powers of (1 2 3), HK = KH but the second and the third line fail. With
+        other letters h'' and k'' the product is (hh'')(k''k'), which is in HK.

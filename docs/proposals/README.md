@@ -6,6 +6,7 @@ Plans to think about. Nothing here is decided, and no agent builds from this fol
 |---|---|
 | [mathematics/](mathematics/README.md) | The atlas: how each field might grow, how the fields are joined, and in what order to build |
 | [levels/](levels/README.md) | Units of levels 1 to 6 drawn from the atoms, and the atoms still to be written for them. Adopted by the owner on 24 December 2026 as the one frame above the atoms (R18) |
+| [ai-review/](ai-review/README.md) | How to measure an AI that reviews written answers, with a first set of answers whose faults are known |
 | [course-of-work.md](course-of-work.md) | How we get there: small iterations that grow three to five times after each success |
 
 The older plans are in [docs/vision](../vision/), chiefly [the strategy](../vision/strategy.md).

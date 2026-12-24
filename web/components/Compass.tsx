@@ -25,13 +25,13 @@ function Side({ at, name, ties }: { at: string; name: string; ties: Tie[] }) {
 }
 
 /** A statement among its neighbours: what says more stands above it, what says less below. */
-export function Compass({ title, ties }: { title: string; ties: Ties }) {
+export function Compass({ title, ties, heading = "Its neighbours" }: { title: string; ties: Ties; heading?: string }) {
   const { stronger, weaker, same, apart, light } = ties;
   if (!stronger.length && !weaker.length && !same.length && !apart.length && !light.length) return null;
   const has = [stronger.length && "n", weaker.length && "s", same.length && "w", apart.length && "e"].filter(Boolean).join(" ");
   return (
     <section className="folio__part" id="neighbours">
-      <h2>Its neighbours</h2>
+      <h2>{heading}</h2>
       {has && (
         <div className="compass" data-has={has}>
           <Side at="n" name="Stronger" ties={stronger} />

@@ -1,0 +1,100 @@
+id: nt.approx.zeta-three-integrals.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Integrate by parts twice
+gist: Expanding the polynomials shows the arithmetic of the integral, and moving the derivatives away from them
+  shows its size.
+body: |-
+  *The idea*
+
+  (Beukers) The polynomials $P_n$ have integer coefficients, so $I_n$ is a combination of integrals of monomials, which are easy to compute. On the other hand $P_n$ is an $n$-th derivative. After integration by parts the integrand contains the small factor $x^n(1-x)^n$ and similar ones.
+
+  *The argument*
+
+  *Step 1.* For integers $r\ge s\ge0$ let $J_{rs}=\int_0^1\int_0^1\frac{-\ln(xy)}{1-xy}x^ry^s\,dx\,dy$; then
+  $$J_{rr}=2\Bigl(\zeta(3)-\sum_{j=1}^r\frac1{j^3}\Bigr),\qquad J_{rs}=\frac1{r-s}\sum_{j=s+1}^r\frac1{j^2}\quad(r>s).$$
+  All integrands are positive, so by [[ana.measure.monotone]] we may expand $\frac1{1-xy}=\sum_{k\ge1}(xy)^{k-1}$ and integrate term by term. With $\int_0^1x^{m-1}dx=\frac1m$ and $\int_0^1-\ln(x)x^{m-1}dx=\frac1{m^2}$ we get
+  $$J_{rs}=\sum_{k=1}^\infty\Bigl(\frac1{(k+r)^2(k+s)}+\frac1{(k+r)(k+s)^2}\Bigr).$$
+  For $r=s$ this is $2\sum_{k\ge1}\frac1{(k+r)^3}$. For $r>s$ we use $\frac1{(k+r)(k+s)}=\frac1{r-s}\bigl(\frac1{k+s}-\frac1{k+r}\bigr)$. The member for $k$ is then
+  $$\frac1{r-s}\Bigl(\frac1{k+s}-\frac1{k+r}\Bigr)\Bigl(\frac1{k+s}+\frac1{k+r}\Bigr)=\frac1{r-s}\Bigl(\frac1{(k+s)^2}-\frac1{(k+r)^2}\Bigr).$$
+  In the sum over $k$ only the members $\frac1{j^2}$ with $s<j\le r$ remain. In particular $J_{00}=2\zeta(3)$, and all these integrals are finite.
+
+  *Step 2.* Part (a) holds. By symmetry $J_{rs}=J_{sr}$. The coefficient of $x^k$ in $x^n(1-x)^n$ differentiated $n$ times and divided by $n!$ is $(-1)^k\binom nk\binom{n+k}n$, so $P_n$ has the integer coefficients $c_k=(-1)^k\binom nk\binom{n+k}k$. So $I_n=\sum_{r,s\le n}c_rc_sJ_{rs}$. By Step 1 $\zeta(3)$ occurs in it with the coefficient $2\sum_kc_k^2$. The rest is an integer combination of the numbers $\frac2{j^3}$ and $\frac1{(r-s)j^2}$ with $1\le j\le n$ and $1\le r-s\le n$. The number $d_n^3$ is a multiple of all these denominators.
+
+  *Step 3.* For $0<x,y<1$ we have $\dfrac{-\ln(xy)}{1-xy}=\displaystyle\int_0^1\frac{dz}{1-(1-xy)z}$. An antiderivative is $-\frac{\ln(1-(1-xy)z)}{1-xy}$.
+
+  *Step 4.* We have
+  $$I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1\frac{(1-x)^n(1-w)^nP_n(y)}{1-(1-xy)w}\,dx\,dy\,dw.$$
+  Let $y,z\in(0,1)$ be fixed. The function $g(x)=\frac1{1-z+xyz}$ is smooth for $0\le x\le1$, and its $n$-th derivative is $(-1)^nn!\frac{(yz)^n}{(1-z+xyz)^{n+1}}$. The derivatives of $x^n(1-x)^n$ of order less than $n$ vanish at $0$ and $1$. So $n$ integrations by parts give
+  $$\int_0^1P_n(x)g(x)\,dx=\int_0^1\frac{(xyz)^n(1-x)^n}{(1-(1-xy)z)^{n+1}}\,dx.$$
+  Now fix $x$ and $y$ instead, and substitute $z=\frac{1-w}{1-(1-xy)w}$. Put $Q=1-(1-xy)w$. Then $w$ runs from $1$ to $0$, $1-(1-xy)z=\frac{xy}Q$ and $dz=-\frac{xy}{Q^2}dw$. So
+  $$\int_0^1\frac{(xyz)^n}{(1-(1-xy)z)^{n+1}}\,dz=\int_0^1\frac{(xy)^n(1-w)^n}{Q^n}\cdot\frac{Q^{n+1}}{(xy)^{n+1}}\cdot\frac{xy}{Q^2}\,dw=\int_0^1\frac{(1-w)^n}Q\,dw.$$
+  Multiply by $(1-x)^nP_n(y)$ and integrate over $x$ and $y$. The changes of the order of integration are allowed by [[ana.measure.fubini]]. Indeed $P_n$ is bounded on $[0,1]$, and by Steps 1 and 3 the integral of $\frac1{1-(1-xy)w}$ over the cube is $J_{00}<\infty$. The integrand in the middle is, up to the bounded factor $P_n(y)$, non-negative, and its integral is computed by the same substitution, so it is finite too.
+
+  *Step 5.* We have
+  $$I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1\frac{x^n(1-x)^n\,y^n(1-y)^n\,w^n(1-w)^n}{(1-(1-xy)w)^{n+1}}\,dx\,dy\,dw.$$
+  Fix $x,w\in(0,1)$ in the formula of Step 4. As a function of $y$ the factor $\frac1{1-w+xyw}$ has the $n$-th derivative $(-1)^nn!\frac{(xw)^n}{(1-w+xyw)^{n+1}}$. Integrate by parts $n$ times with respect to $y$, as in Step 4.
+
+  *Step 6.* Part (b) holds. The integrand of Step 5 is positive inside the cube, so $I_n>0$. By the inequality of the arithmetic and the geometric mean $1-(1-xy)w=(1-w)+xyw\ge2\sqrt{(1-w)\,xyw}$. Therefore
+  $$\frac{x(1-x)\,y(1-y)\,w(1-w)}{1-(1-xy)w}\le\tfrac12\cdot\sqrt x(1-x)\cdot\sqrt y(1-y)\cdot\sqrt{w(1-w)}\le\frac12\cdot\frac2{3\sqrt3}\cdot\frac2{3\sqrt3}\cdot\frac12=\frac1{27}.$$
+  Here $\sqrt x(1-x)$ is largest at $x=\frac13$, with the value $\frac2{3\sqrt3}$. So the integrand of Step 5 is at most $27^{-n}\frac1{1-(1-xy)w}$, and the integral of the last factor is $J_{00}=2\zeta(3)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.approx.zeta-three-integrals
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: It allows changing the order of integration in the triple integrals.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: A geometric series with positive terms is integrated term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For integers $r\ge s\ge0$ let $J_{rs}=\int_0^1\int_0^1\frac{-\ln(xy)}{1-xy}x^ry^s\,dx\,dy$; then $J_{rr}=2\Bigl(\zeta(3)-\sum_{j=1}^r\frac1{j^3}\Bigr),\qquad
+    J_{rs}=\frac1{r-s}\sum_{j=s+1}^r\frac1{j^2}\quad(r>s)$.
+  title: The integrals of monomials
+- id: s2
+  output: Part (a) holds.
+  title: Denominators
+  after:
+  - s1
+- id: s3
+  output: For $0<x,y<1$ we have $\dfrac{-\ln(xy)}{1-xy}=\displaystyle\int_0^1\frac{dz}{1-(1-xy)z}$.
+  title: A third variable
+- id: s4
+  output: We have $I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1\frac{(1-x)^n(1-w)^nP_n(y)}{1-(1-xy)w}\,dx\,dy\,dw$.
+  title: Derivatives with respect to x
+  after:
+  - s3
+- id: s5
+  output: We have $I_n=\int_0^1\!\!\int_0^1\!\!\int_0^1\frac{x^n(1-x)^n\,y^n(1-y)^n\,w^n(1-w)^n}{(1-(1-xy)w)^{n+1}}\,dx\,dy\,dw$.
+  title: Derivatives with respect to y
+  after:
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: The size
+  after:
+  - s5
+  - s1
+hypotheses:
+- hypothesis: $n\ge0$ is an integer
+  used_in:
+  - s2
+  - s5
+lean:
+  path: lean/Arche/Lessons/Approximation/ZetaThreeIntegrals.lean
+  declaration: Arche.Lessons.Approximation.ZetaThreeIntegrals.integrals
+  scope: 'All of (a) and (b) for the iterated integral I_n over the open unit interval, with P_n both as the n-th
+    derivative and as the sum, a_n in the closed form of the statement and d_n the least common multiple. The proof
+    has the six steps of the prose: the geometric series integrated term by term and the telescoping sum for J_rs,
+    the denominators, the third variable, n integrations by parts in x with the substitution z = (1-w)/(1-(1-xy)w),
+    n integrations by parts in y, and the bound 1/27 by the two means. All integrability needed for Fubini is proved.'

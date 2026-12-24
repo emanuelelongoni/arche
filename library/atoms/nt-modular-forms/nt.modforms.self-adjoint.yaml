@@ -1,0 +1,24 @@
+id: nt.modforms.self-adjoint
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Hecke operators commute and are self-adjoint
+gist: The operators attached to the primes can be exchanged with each other and moved from one factor of the inner
+  product to the other.
+body: |-
+  Let $k\ge1$, and for a prime $p$ let $T_p:M_k\to M_k$ be the operator with $T_pf=\sum_{n\ge0}\bigl(a_{pn}+p^{k-1}a_{n/p}\bigr)q^n$ for $f=\sum a_nq^n$, where $a_{n/p}=0$ if $p\nmid n$.
+
+  (a) $T_pT_\ell=T_\ell T_p$ for all primes $p$ and $\ell$.
+
+  (b) $\langle T_pf,g\rangle=\langle f,T_pg\rangle$ for all $f,g\in S_k$, where $\langle\ ,\ \rangle$ is the Petersson inner product.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.hecke
+  capability: state
+  reason: It defines the operator for a prime and shows that it maps cusp forms to cusp forms.
+- atom: nt.modforms.petersson
+  capability: state
+  reason: Self-adjoint refers to this inner product.

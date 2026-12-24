@@ -1,0 +1,71 @@
+id: nt.lcf.change-uniformiser.proof
+kind: proof
+cluster: nt-lcf
+status: draft
+title: Solve one equation for each coefficient
+gist: Over an algebraically closed residue field the equations that the coefficients have to satisfy can always
+  be solved.
+body: |-
+  *The argument*
+
+  The residue field $\bar k$ of $\widehat K$ is that of $K^{ur}$, which is an algebraic closure of $k$, and $\varphi$ acts on it by $x\mapsto x^q$. The element $\pi$ is a uniformiser of $\widehat K$ with $\varphi(\pi)=\pi$.
+
+  *Step 1.* For every $c\in\widehat{\mathcal O}$ there is $a\in\widehat{\mathcal O}$ with $\varphi(a)-a=c$, for every unit $c$ of $\widehat{\mathcal O}$ there is a unit $a$ with $\frac{\varphi(a)}a=c$, and an $a\in\widehat{\mathcal O}$ with $\varphi(a)=a$ belongs to $\mathcal O$. The equation $x^q-x=\bar c$ has a solution in $\bar k$. So there is $a_0$ with $c-(\varphi(a_0)-a_0)=\pi c_1$ and $c_1\in\widehat{\mathcal O}$. Continue with $c_1$. This gives $a=a_0+a_1\pi+a_2\pi^2+\cdots$. For a unit $c$ the equation $x^{q-1}=\bar c$ has a solution $\ne0$ in $\bar k$, so there is a unit $a_0$ with $c\,\frac{a_0}{\varphi(a_0)}=1+\pi c_1$. If $c\equiv1$ modulo $\pi^m$, write $c=1+\pi^mc_m$ and choose $a_m$ with $\varphi(a_m)-a_m-c_m\in\pi\widehat{\mathcal O}$. Then $c\,\frac{1+\pi^ma_m}{\varphi(1+\pi^ma_m)}\equiv1$ modulo $\pi^{m+1}$. The product of $a_0$ and all $1+\pi^ma_m$ converges to a solution. For the last claim let $\varphi(a)=a$. The class of $a$ in $\bar k$ satisfies $x^q=x$, so it is in $k$, and there is $b_0\in\mathcal O$ with $a=b_0+\pi a'$. Then $\varphi(a')=a'$. Continue. So $a$ is a limit of elements of $\mathcal O$, and $\mathcal O$ is complete.
+
+  *Step 2.* There is a series $\theta_0=\varepsilon X+\cdots$ over $\widehat{\mathcal O}$ with a unit $\varepsilon$ and $\theta_0^\varphi=\theta_0\circ[u]$. By Step 1 there is a unit $\varepsilon$ with $\varphi(\varepsilon)=u\varepsilon$. So $\theta=\varepsilon X$ satisfies the equation up to terms of degree $2$. Suppose that a polynomial $\theta$ of degree at most $r$ satisfies it up to terms of degree $r+1$, and let $cX^{r+1}$ be the term of degree $r+1$ of $\theta\circ[u]-\theta^\varphi$. For $\theta+bX^{r+1}$ the terms of degree $r+1$ agree if
+  $$\varphi(b)-u^{r+1}b=c.$$
+  Put $b=a\varepsilon^{r+1}$. As $\varphi(\varepsilon^{r+1})=u^{r+1}\varepsilon^{r+1}$, the condition is $\varphi(a)-a=\frac c{(u\varepsilon)^{r+1}}$, and this can be solved by Step 1. Continue with $r+1$.
+
+  *Step 3.* There is a series $\theta$ as claimed. As $\varepsilon$ is a unit, $\theta_0$ has an inverse series $\theta_0^{-1}$ over $\widehat{\mathcal O}$ for the composition. Let
+  $$g=\theta_0\circ[\pi']\circ\theta_0^{-1}.$$
+  The series $[a]$ have coefficients in $\mathcal O$ and commute with each other. So $g^\varphi=\theta_0\circ[u]\circ[\pi']\circ[u]^{-1}\circ\theta_0^{-1}=g$, and $g$ has coefficients in $\mathcal O$ by Step 1. Its linear term is $\pi'X$. As $[\pi']=[u]\circ[\pi]=[u]\circ f$, we have $g=\theta_0^\varphi\circ f\circ\theta_0^{-1}$. Modulo $\pi$ the series $f$ is $X^q$, and $\theta_0^\varphi(X^q)\equiv\theta_0(X)^q$. So $g\equiv(\theta_0\circ\theta_0^{-1})^q=X^q$. So $g$ and $f'$ both belong to the set $\mathcal F_{\pi'}$ of [[nt.local-fields.lubin-tate-series]], and there is a series $\psi=X+\cdots$ over $\mathcal O$ with $f'\circ\psi=\psi\circ g$. Let $\theta=\psi\circ\theta_0$. Its linear term is $\varepsilon X$. We have $\theta^\varphi=\psi\circ\theta_0^\varphi=\theta\circ[u]$ and $f'\circ\theta=\psi\circ g\circ\theta_0=\psi\circ\theta_0\circ[\pi']=\theta\circ[\pi']$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.lcf.change-uniformiser
+requires:
+- atom: nt.local-fields.lubin-tate-series
+  capability: apply
+  reason: It compares two series that lift the Frobenius map for the same uniformiser.
+- atom: nt.local-fields.lubin-tate-group
+  capability: apply
+  reason: It gives the rules for the series $[a]$.
+- atom: nt.local-fields.unramified
+  capability: apply
+  reason: The residue field of $K^{ur}$ is the union of all finite extensions of $k$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $c\in\widehat{\mathcal O}$ there is $a\in\widehat{\mathcal O}$ with $\varphi(a)-a=c$, for every
+    unit $c$ of $\widehat{\mathcal O}$ there is a unit $a$ with $\frac{\varphi(a)}a=c$, and an $a\in\widehat{\mathcal
+    O}$ with $\varphi(a)=a$ belongs to $\mathcal O$.
+  title: Equations with the Frobenius map
+- id: s2
+  output: There is a series $\theta_0=\varepsilon X+\cdots$ over $\widehat{\mathcal O}$ with a unit $\varepsilon$
+    and $\theta_0^\varphi=\theta_0\circ[u]$.
+  title: The first equation
+  after:
+  - s1
+- id: s3
+  output: There is a series $\theta$ as claimed.
+  title: The second equation
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $u$ is a unit and $\pi'=u\pi$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/LocalClassFields/ChangeUniformiser.lean
+  declaration: Arche.Lessons.LocalClassFields.ChangeUniformiser.changeUniformiser
+  scope: 'The series θ = εX + ⋯ with a unit ε, θ^φ = θ∘[u] and f''∘θ = θ∘[π''], for K^ur with its valuation, any
+    completion of it and the extension of the Frobenius automorphism that preserves the values. The theorem exists_data
+    in the same file shows that such a completion and extension exist, and residue_closed that the residue field
+    is algebraically closed. Steps 1-3 are followed: the equations φ(a)-a = c and φ(a) = ca solved modulo powers
+    of π, one coefficient of θ_0 after the other, and g = θ_0∘[π'']∘θ_0⁻¹ with coefficients in 𝒪 and congruent to
+    X^q, compared with f'' by the uniqueness theorem of Lubin and Tate.'

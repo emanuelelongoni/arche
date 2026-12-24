@@ -1,0 +1,29 @@
+id: nt.lcf.reciprocity-homomorphism
+kind: statement
+cluster: nt-lcf
+status: draft
+title: Norms of uniformisers define a homomorphism
+gist: To an automorphism one attaches the norm of a uniformiser of the fixed field of a lift, and products go to
+  products.
+body: |-
+  Let $L/K$ be a finite Galois extension of local fields. For $\sigma\in\operatorname{Gal}(L/K)$ choose a Frobenius lift $\tau$ with $\tau|_L=\sigma$, let $\Sigma_\tau$ be its fixed field as in [[nt.lcf.frobenius-lifts]], and choose a uniformiser $\pi_\tau$ of $\Sigma_\tau$. Let
+  $$r_{L/K}(\sigma)=N_{\Sigma_\tau/K}(\pi_\tau)\cdot N_{L/K}L^\times\in K^\times/N_{L/K}L^\times.$$
+
+  (a) $r_{L/K}(\sigma)$ depends only on $\sigma$, and $r_{L/K}:\operatorname{Gal}(L/K)\to K^\times/N_{L/K}L^\times$ is a homomorphism.
+
+  (b) Let $K\subseteq M\subseteq L$ be a field with $M/K$ Galois. Then $r_{M/K}(\sigma|_M)$ is the class of $r_{L/K}(\sigma)$ modulo $N_{M/K}M^\times$.
+
+  (c) Let $K\subseteq E\subseteq L$ be any field. For $\sigma\in\operatorname{Gal}(L/E)$ the norm $N_{E/K}$ maps $r_{L/E}(\sigma)$ to $r_{L/K}(\sigma)$.
+
+  (d) For $L=K_n$ the class $r_{K_n/K}(\varphi_K)$ is that of a uniformiser of $K$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.lcf.frobenius-lifts
+  capability: read
+  reason: Know Frobenius lifts and their fixed fields.
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know uniformisers and norms in extensions of local fields.

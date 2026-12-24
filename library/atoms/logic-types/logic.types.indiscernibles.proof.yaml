@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $M$ be an infinite model of $T$ with different elements $m_0,m_1,\ldots$, and let $\varphi_1,\ldots,\varphi_r$ be formulas in at most $n$ variables. There is an infinite subsequence on which the truth of each $\varphi_j$ for increasing tuples does not depend on the tuple. Regard each $\varphi_j$ as a formula in $x_1,\ldots,x_n$. Colour each set of $n$ indices, written in increasing order, with the list of the $r$ truth values. By Ramsey's theorem for $n$-element sets there is an infinite set of indices for which all $n$-element subsets have the same colour. For a formula that uses only the first $k$ variables, each increasing $k$-tuple can be completed to an $n$-tuple.
+  *Step 1.* If $M$ is an infinite model of $T$ with different elements $m_0,m_1,\ldots$ and $\varphi_1,\ldots,\varphi_r$ are formulas in at most $n$ variables, then there is an infinite subsequence on which the truth of each $\varphi_j$ for increasing tuples does not depend on the tuple. Regard each $\varphi_j$ as a formula in $x_1,\ldots,x_n$. Colour each set of $n$ indices, written in increasing order, with the list of the $r$ truth values. By Ramsey's theorem for $n$-element sets there is an infinite set of indices for which all $n$-element subsets have the same colour. For a formula that uses only the first $k$ variables, each increasing $k$-tuple can be completed to an $n$-tuple.
 
   *Step 2.* Part (a) holds. Add constants $c_i$ for $i\in I$, and consider $T$ together with the sentences $c_i\ne c_j$ for $i\ne j$ and $\varphi(c_{i_1},\ldots,c_{i_n})\leftrightarrow\varphi(c_{j_1},\ldots,c_{j_n})$ for all formulas and increasing tuples. Finitely many of these sentences contain finitely many formulas and finitely many $c_i$. By the first step they are true in $M$, if these $c_i$ are given values in the subsequence in the right order. Use [[logic.models.compactness]].
 
@@ -38,8 +38,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $M$ be an infinite model of $T$ with different elements $m_0,m_1,\ldots$, and let $\varphi_1,\ldots,\varphi_r$
-    be formulas in at most $n$ variables.
+  output: If $M$ is an infinite model of $T$ with different elements $m_0,m_1,\ldots$ and $\varphi_1,\ldots,\varphi_r$
+    are formulas in at most $n$ variables, then there is an infinite subsequence on which the truth of each $\varphi_j$
+    for increasing tuples does not depend on the tuple.
   title: Finitely many formulas
 - id: s2
   output: Part (a) holds.

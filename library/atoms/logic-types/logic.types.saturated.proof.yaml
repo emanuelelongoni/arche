@@ -3,7 +3,8 @@ kind: proof
 cluster: logic-types
 status: draft
 title: Back and forth with types
-gist: A partial map that preserves types can always be extended by one more element, on both sides in turn.
+gist: A finite map that preserves types can be extended by one more element if the structure it goes to is saturated,
+  and for two saturated structures one does this on both sides in turn.
 body: |-
   *The idea*
 
@@ -11,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $a\in M^n$, $b\in N^n$ with $\operatorname{tp}(a)=\operatorname{tp}(b)$, and let $N$ be $\omega$-saturated. For each $a'\in M$ there is $b'\in N$ with $\operatorname{tp}(a,a')=\operatorname{tp}(b,b')$. Let $q$ be the set of the formulas $\varphi(b,y)$ for which $M\models\varphi(a,a')$. For finitely many of them the conjunction $\varphi$ satisfies $M\models\exists y\,\varphi(a,y)$. So $N\models\exists y\,\varphi(b,y)$. So $q$ is a complete type over $b$. Take $b'$ that realises it.
+  *Step 1.* If $a\in M^n$ and $b\in N^n$ have $\operatorname{tp}(a)=\operatorname{tp}(b)$ and $N$ is $\omega$-saturated, then for each $a'\in M$ there is $b'\in N$ with $\operatorname{tp}(a,a')=\operatorname{tp}(b,b')$. Let $q$ be the set of the formulas $\varphi(b,y)$ for which $M\models\varphi(a,a')$. For finitely many of them the conjunction $\varphi$ satisfies $M\models\exists y\,\varphi(a,y)$. So $N\models\exists y\,\varphi(b,y)$. So $q$ is a complete type over $b$. Take $b'$ that realises it.
 
   *Step 2.* Part (a) holds. Enumerate $M$ and $N$. Extend the pair $(a,b)$ alternately by the next element of $M$ and by the next element of $N$, using the first step in both directions. The union of these finite maps is a bijection. It preserves all formulas, in particular relations and functions.
 
@@ -35,7 +36,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $a\in M^n$, $b\in N^n$ with $\operatorname{tp}(a)=\operatorname{tp}(b)$, and let $N$ be $\omega$-saturated.
+  output: If $a\in M^n$ and $b\in N^n$ have $\operatorname{tp}(a)=\operatorname{tp}(b)$ and $N$ is $\omega$-saturated,
+    then for each $a'\in M$ there is $b'\in N$ with $\operatorname{tp}(a,a')=\operatorname{tp}(b,b')$.
   title: One more element
 - id: s2
   output: Part (a) holds.

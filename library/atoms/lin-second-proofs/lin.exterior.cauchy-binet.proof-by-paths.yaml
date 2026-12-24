@@ -52,10 +52,9 @@ lean:
   path: lean/Arche/Lessons/LinearSecond/CauchyBinetPaths.lean
   declaration: Arche.Lessons.LinearSecond.CauchyBinetPaths.cauchyBinet
   scope: The formula over every commutative ring, for all m and n; the cases m=n and m>n of the statement are the
-    declarations square and tooFew. The layered graph is a directed graph with its paths and edge weights; that
-    it has no directed cycles, that its paths from r_i to s_j are given by their middle points, and that paths of
-    a family meet only in the middle layer is proved. The certificate of comb.tableaux.paths takes the properties
-    of the exchange of two meeting paths as hypotheses; here the exchange is constructed for this graph and all
-    these properties are proved. Then σ=πτ splits the disjoint families into S, τ and π. The path determinant is
-    certified for rings in the lowest universe; the last step passes to all rings by substituting the entries for
-    indeterminates.
+    declarations square and tooFew, deduced from the formula. Both steps of the text are followed. The layered graph
+    is a finite directed graph with weights on its edges; it is proved that it has no directed cycles and that the
+    path sums are the entries of AB, and then the certified theorem of comb.tableaux.paths is applied. It is proved
+    that the paths from r_i to s_j are given by their middle points and that a family has no common vertices exactly
+    if its middle points are different. The disjoint families are first written as injective maps i ↦ l_i, and then
+    σ=πτ splits them into S, τ and π.

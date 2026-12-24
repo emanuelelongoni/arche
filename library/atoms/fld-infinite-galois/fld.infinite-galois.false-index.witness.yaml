@@ -9,7 +9,7 @@ body: |-
 
   *The group*
 
-  Each $\sigma\in G$ is determined by the signs $\varepsilon_p(\sigma)=\frac{\sigma(\sqrt p)}{\sqrt p}\in\{1,-1\}$. Every choice of signs occurs. For finitely many primes $p_1,\ldots,p_r$ the field $\mathbb Q(\sqrt{p_1},\ldots,\sqrt{p_r})$ has degree $2^r$ over $\mathbb Q$ by [[x.fld.galois.square-roots]]. So its group has $2^r$ elements, and all $2^r$ choices of signs occur in it. The automorphisms for a given choice of all signs agree on common subfields, so together they define an automorphism of the union $L$. Hence $G$ is isomorphic to the group of all functions from the set of primes to $\{1,-1\}$. Every element satisfies $\sigma^2=1$, so $G$ is a vector space over the field $\mathbb F_2$.
+  Each $\sigma\in G$ is determined by the signs $\varepsilon_p(\sigma)=\frac{\sigma(\sqrt p)}{\sqrt p}\in\{1,-1\}$. Every choice of signs occurs. For finitely many primes $p_1,\ldots,p_r$ the field $\mathbb Q(\sqrt{p_1},\ldots,\sqrt{p_r})$ has degree $2^r$ over $\mathbb Q$ by [[x.fld.galois.square-roots]]. So its group has $2^r$ elements, and all $2^r$ choices of signs occur in it. Let a choice of all signs be given. For two finite sets of primes the automorphism for their union restricts to the automorphisms for both sets. So these automorphisms agree where they are both defined, and together they define an automorphism of the union $L$. Hence $G$ is isomorphic to the group of all functions from the set of primes to $\{1,-1\}$. Every element satisfies $\sigma^2=1$, so $G$ is a vector space over the field $\mathbb F_2$.
 
   *A dense subgroup of index two*
 
@@ -19,7 +19,7 @@ body: |-
 
   The subgroup $N$ is dense in $G$. Let $\sigma\in G$, and let $E$ be an intermediate field of finite degree over $\mathbb Q$. It is contained in $\mathbb Q(\sqrt{p_1},\ldots,\sqrt{p_r})$ for some primes $p_1,\ldots,p_r$. The element of $S$ that has the signs of $\sigma$ at $p_1,\ldots,p_r$ and the sign $1$ at all other primes agrees with $\sigma$ on $E$. So $\sigma\operatorname{Gal}(L/E)$ meets $S\subseteq N$. The closure of $N$ is therefore $G\ne N$, and $N$ is not closed.
 
-  The fixed field of $N$ is $\mathbb Q$ by [[fld.infinite-galois.krull]], although $N$ has index $2$. No quadratic field belongs to $N$.
+  Let $M$ be the fixed field of $N$. By [[fld.infinite-galois.krull]] the group $\operatorname{Gal}(L/M)$ is the closure of $N$, so it is $G$, and the fixed field of $G$ is $\mathbb Q$. Hence $M=\mathbb Q$, although $N$ has index $2$. No quadratic field belongs to $N$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -34,7 +34,7 @@ requires:
   reason: Know that the square roots of finitely many primes can change their signs independently.
 - atom: fld.infinite-galois.krull
   capability: apply
-  reason: Know that a closed subgroup is equal to its closure.
+  reason: Know that $\operatorname{Gal}(L/L^N)$ is the closure of $N$, and that the fixed field of $G$ is $K$.
 - atom: grp.order.basis-exists
   capability: apply
   reason: Extend an independent family to a basis of an infinite-dimensional space.

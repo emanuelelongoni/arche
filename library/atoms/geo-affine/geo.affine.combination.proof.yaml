@@ -1,0 +1,54 @@
+id: geo.affine.combination.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Move the origin and see what changes
+gist: Moving the origin by a vector changes the result by a multiple of this vector, and the factor contains only
+  the sum of the numbers.
+body: |-
+  *The idea*
+
+  Two persons who have chosen different origins compute the same sum. Compare their results.
+
+  *The argument*
+
+  *Step 1.* For every point $O$ and every vector $c$ we have $v(O+c)=v(O)-sc$ and $S(O+c)=S(O)+(1-s)c$. Indeed $P_i-(O+c)=(P_i-O)-c$, because adding the right side to $O+c$ gives $P_i$. Multiply by $\lambda_i$ and add over all $i$. This is the first formula. The second one follows, since $S(O+c)=O+c+v(O)-sc$.
+
+  *Step 2.* Both parts hold. Every point has the form $O+c$ for one fixed point $O$. If $s=1$, the second formula shows that $S(O+c)=S(O)$ for all $c$. If $s=0$, the first formula shows that $v(O+c)=v(O)$ for all $c$. Conversely, there is a vector $c\ne0$, because $X$ has two different points. If $S(O+c)=S(O)$, then $(1-s)c=0$, and so $s=1$. If $v(O+c)=v(O)$, then $sc=0$, and so $s=0$. $\blacksquare$
+
+  *Remarks*
+
+  If $X$ has only one point, all results agree whatever $s$ is. This is why the condition on $X$ is needed.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.combination
+requires:
+- atom: geo.affine.space
+  capability: apply
+  reason: Express each difference from the new origin by the difference from the old one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every point $O$ and every vector $c$ we have $v(O+c)=v(O)-sc$ and $S(O+c)=S(O)+(1-s)c$.
+  title: What a new origin does
+- id: s2
+  output: Both parts hold.
+  title: The two cases
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ has more than one point.
+  used_in:
+  - s2
+- hypothesis: $K$ is a field and $V$ is a vector space over it.
+  used_in:
+  - s1
+  - s2

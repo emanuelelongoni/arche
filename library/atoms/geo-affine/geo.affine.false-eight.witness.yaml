@@ -1,0 +1,29 @@
+id: geo.affine.false-eight.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Exchange two of eight points
+gist: If every line has only two points, every bijection sends lines to lines.
+body: |-
+  Let $K$ be the field with two elements, whose only automorphism is the identity, and let $X=K^3$. It has eight points. A line consists of two points, and any two points form a line. So every bijection $X\to X$ sends lines onto lines.
+
+  Let $f$ exchange $0$ and $e_1$ and fix the other six points. The point $0$ is the average $e_2+e_3+(e_2+e_3)$ with the weights $1,1,1$, whose sum is $1$ in $K$. The three points in it are fixed by $f$, so the average of their images is $0$. But $f(0)=e_1$. By [[geo.affine.map-averages]] $f$ is not affine.
+
+  *What is true*
+
+  The claim holds if $K$ has more than two elements [[geo.affine.lines]]. In the plane $K^2$ with four points it also holds: any three different points are a frame, so by [[geo.affine.group]] there are as many bijective affine maps as ordered frames. This number is $4\cdot3\cdot2=24$, and there are only $24$ bijections.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-eight
+requires:
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: An affine map would have to respect an average of three points.
+- atom: geo.affine.group
+  capability: apply
+  reason: Count the affine maps of a plane with four points.
+parts:
+- id: what-is-true
+  title: What is true

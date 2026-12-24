@@ -1,0 +1,31 @@
+id: geo.affine.determined
+kind: statement
+cluster: geo-affine
+status: draft
+title: An affine map is determined by the images of a frame
+gist: In a plane the images of three points that are not on one line may be prescribed at will, and then the whole
+  map is known.
+body: |-
+  Let $X$ be an affine space of finite dimension $n$ over a field $K$ with a frame $P_0,\ldots,P_n$. Let $Y$ be an affine space over $K$ and let $Q_0,\ldots,Q_n$ be any points of $Y$, which need not be different.
+
+  (a) There is exactly one affine map $f:X\to Y$ with $f(P_i)=Q_i$ for $0\le i\le n$. It sends the point with the barycentric coordinates $\lambda_0,\ldots,\lambda_n$ to $\lambda_0Q_0+\cdots+\lambda_nQ_n$.
+
+  (b) The map $f$ is injective if and only if $Q_0,\ldots,Q_n$ are independent. It is bijective if and only if they are independent and $Y$ has the dimension $n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.map
+  capability: read
+  reason: The statement constructs such a map.
+- atom: geo.affine.independent
+  capability: read
+  reason: The images are prescribed on a frame.
+relations:
+- relation: same-idea-as
+  target: lin.maps.linear
+  reason: A linear map is known from the images of a basis, which may be any vectors.
+- relation: generalises
+  target: grp.linear.isometry-determined-by-three-points
+  reason: There the maps are the isometries of the plane and the frame is the standard one.

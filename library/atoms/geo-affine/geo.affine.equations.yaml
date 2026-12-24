@@ -1,0 +1,32 @@
+id: geo.affine.equations
+kind: statement
+cluster: geo-affine
+status: draft
+title: Flats are the solutions of linear equations
+gist: Each equation that is not a consequence of the others lowers the dimension by one, and every flat arises in
+  this way.
+body: |-
+  Let $K$ be a field and $n\ge0$.
+
+  (a) Let $A$ be an $m$ by $n$ matrix over $K$ and $b\in K^m$. If the system $Ax=b$ has a solution, its solutions form a flat of $K^n$. The direction of this flat is $\{v\in K^n:Av=0\}$, and its dimension is $n$ minus the rank of $A$.
+
+  (b) Every flat of dimension $d$ in $K^n$ is the set of solutions of a system of $n-d$ linear equations. It is not the set of solutions of a system with fewer equations.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.flat
+  capability: read
+  reason: The solutions form a set of this kind.
+- atom: lin.systems.system
+  capability: read
+  reason: Know what the solutions of a system are.
+- atom: lin.systems.rank
+  capability: read
+  reason: The rank counts the equations that matter.
+relations:
+- relation: illuminates
+  target: lin.systems.count
+  reason: A system that can be solved has as many solutions as its homogeneous system, because both sets are flats
+    with the same direction.

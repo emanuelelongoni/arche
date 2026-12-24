@@ -1,0 +1,55 @@
+id: geo.affine.flat-averages.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: The shifts from one point of the set form a subspace
+gist: Choose a point of the set as origin and show that the shifts to the other points can be added and multiplied
+  by numbers.
+body: |-
+  *The idea*
+
+  Take a point $O$ of $F$ and let $W$ be the set of all vectors $P-O$ with $P\in F$. Then $F=O+W$, and it has to be shown that $W$ is a subspace. It contains $0=O-O$.
+
+  *The argument*
+
+  *Step 1.* Every average of points of a flat $F=O+W$ lies in $F$. Let $P_i=O+w_i$ with $w_i\in W$. The average with the weights $\lambda_i$ is $O+\sum\lambda_iw_i$, and $\sum\lambda_iw_i\in W$. In particular $F$ contains the line through any two of its points.
+
+  *Step 2.* If $F$ contains all averages of its points, it is a flat. Let $v=P-O$ and $w=Q-O$ be in $W$. The average $P+Q-O$ lies in $F$, and it is $O+(v+w)$. So $v+w\in W$. The average $\lambda P+(1-\lambda)O$ lies in $F$, and it is $O+\lambda v$. So $\lambda v\in W$.
+
+  *Step 3.* If $K$ has more than two elements and $F$ contains with any two different points the line through them, it is a flat. Let $v=P-O$ and $w=Q-O$ be in $W$. If $P\ne O$, the point $O+\lambda v$ is on the line $OP$, and if $P=O$, it is $O$. So $\lambda v\in W$ for all $\lambda\in K$. Now choose $\mu\in K$ different from $0$ and $1$. The points $P'=O+\frac1\mu v$ and $Q'=O+\frac1{1-\mu}w$ are in $F$. The point $\mu P'+(1-\mu)Q'$ is on the line $P'Q'$, or equal to $P'$ if $P'=Q'$. So it is in $F$. It is $O+(v+w)$, and hence $v+w\in W$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.flat-averages
+requires:
+- atom: geo.affine.flat
+  capability: apply
+  reason: Recognise a set of the form O + W with a subspace W.
+- atom: geo.affine.average
+  capability: apply
+  reason: Write the sum of two shifts and the multiple of a shift as averages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every average of points of a flat $F=O+W$ lies in $F$.
+  title: A flat contains the averages of its points
+- id: s2
+  output: If $F$ contains all averages of its points, it is a flat.
+  title: A set with all averages is a flat
+- id: s3
+  output: If $K$ has more than two elements and $F$ contains with any two different points the line through them,
+    it is a flat.
+  title: A set with all lines is a flat
+hypotheses:
+- hypothesis: $F$ is not empty.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $K$ has more than two elements, in part (b).
+  used_in:
+  - s3

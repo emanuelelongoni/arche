@@ -1,0 +1,51 @@
+id: geo.affine.thales.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Compare modulo the direction of the parallels
+gist: Shifts along the parallel lines are disregarded. Then corresponding points on the two lines can no longer
+  be distinguished.
+body: |-
+  *The idea*
+
+  Call two vectors equivalent if their difference lies in $W$. Then $B-A$ and $B'-A'$ are equivalent, and so are $C-A$ and $C'-A'$. A ratio can be read from equivalent vectors, as long as they are not equivalent to $0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $B'-A'=(B-A)+(B'-B)-(A'-A)$, so $(B'-A')-(B-A)\in W$. The vector $B-A$ spans the direction of $\ell$, so it is not in $W$. Hence $B'-A'\notin W$, and in particular $A'\ne B'$. Let $C-A=t(B-A)$ and $C'-A'=t'(B'-A')$. As before $(C'-A')-(C-A)\in W$. Subtract $t$ times the vector $(B'-A')-(B-A)$ from this vector. The result $(t'-t)(B'-A')$ lies in $W$. Since $B'-A'\notin W$, we get $t'=t$.
+
+  *Step 2.* Part (b) holds. Let $a=A-O$ and $a'=A'-O$. These vectors are independent, because they span the directions of two different lines through $O$. Let $B-O=ta$ and $B'-O=t'a'$ with $t,t'\ne0$. Then $A\ne A'$ and $B\neq B'$, the line $AA'$ has the direction $K(a'-a)$, and $BB'$ has the direction $K(t'a'-ta)$. The lines are parallel if and only if $t'a'-ta=r(a'-a)$ for some $r\in K$. By independence this means $t'=r$ and $t=r$. So it holds if and only if $t=t'$, and then $B'-B=t(a'-a)=t(A'-A)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.thales
+requires:
+- atom: geo.affine.ratio
+  capability: apply
+  reason: Write the third point of a line with the ratio.
+- atom: geo.affine.flat
+  capability: apply
+  reason: Parallel lines have the same direction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Three parallels
+- id: s2
+  output: Part (b) holds.
+  title: Two lines through one point
+hypotheses:
+- hypothesis: The direction of $\ell$ is not contained in $W$.
+  used_in:
+  - s1
+- hypothesis: $\ell\ne\ell'$ in part (b).
+  used_in:
+  - s2
+- hypothesis: $A,B,A',B'$ are different from $O$.
+  used_in:
+  - s2

@@ -1,0 +1,66 @@
+id: geo.affine.group.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Forget the points, then remember one
+gist: The linear part forgets where the points are. Knowing the image of one point brings back what was forgotten.
+body: |-
+  *The idea*
+
+  An affine map consists of a linear map and the image of one point. The linear map does not depend on the point, but the way to split off the translations does.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f(P+v)=f(P)+L(v)$. Fix $P$. Since $v\mapsto P+v$ and $w\mapsto f(P)+w$ are bijections $V\to X$, the map $f$ is bijective if and only if $L$ is. In this case $f^{-1}(f(P)+w)=P+L^{-1}(w)$ for all $w$, so $f^{-1}$ is affine with the linear part $L^{-1}$. Composites of affine maps are affine.
+
+  *Step 2.* Part (b) holds. The linear part of $f\circ g$ is the composite of the linear parts, by [[geo.affine.map]]. For $L\in GL(V)$ and any point $O$ the map $O+v\mapsto O+L(v)$ has the linear part $L$, so the homomorphism is surjective. If the linear part of $f$ is the identity, let $c=f(O)-O$. Then $f(O+v)=O+c+v$ for all $v$, so $f=t_c$. Finally $f(t_v(P))=f(P)+L(v)=t_{L(v)}(f(P))$ for all $P$, and this is the last formula.
+
+  *Step 3.* Part (c) holds. The maps that fix $O$ form a subgroup. Such a map satisfies $h(O+v)=O+L(v)$, so it is determined by its linear part $L$, and every $L\in GL(V)$ occurs. If $f=t_v\circ h$ with $h(O)=O$, then $f(O)=O+v$, so $v=f(O)-O$ and $h=t_{-v}\circ f$. Conversely, these $v$ and $h$ have the required properties.
+
+  *Step 4.* Part (d) holds. Let two ordered frames be given. By [[geo.affine.determined]] exactly one affine map sends the first to the second, and it is bijective. An element of $\operatorname{Aff}(X)$ sends frames to frames, because its linear part is bijective and so keeps linear independence. So the group acts on the set of all ordered frames, and exactly one element moves any one of them to any other. The set is not empty. $\blacksquare$
+
+  *Remarks*
+
+  There is no best point $O$ in part (c). Another point gives another subgroup. If $O'=O+c$, the maps that fix $O'$ are the maps $t_c\circ h\circ t_{-c}$ with $h(O)=O$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.group
+requires:
+- atom: geo.affine.map
+  capability: apply
+  reason: Compose affine maps and build one from the image of a point and a linear map.
+- atom: geo.affine.determined
+  capability: apply
+  reason: The images of a frame determine the map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The group
+- id: s2
+  output: Part (b) holds.
+  title: The linear part
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The choice of a point
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Frames
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ has finite dimension, in part (d).
+  used_in:
+  - s4

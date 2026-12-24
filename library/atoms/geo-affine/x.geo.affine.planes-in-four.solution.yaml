@@ -1,0 +1,64 @@
+id: x.geo.affine.planes-in-four.solution
+kind: solution
+cluster: geo-affine
+status: draft
+title: Five positions
+gist: The dimension that the two directions share and the answer to whether the planes meet decide everything.
+body: |-
+  *The answer*
+
+  Let $d=\dim(U\cap W)$. There are five cases.
+
+  | $d$ | $E\cap F$ | dimension of the join |
+  |---|---|---|
+  | $0$ | one point | $4$ |
+  | $1$ | a line | $3$ |
+  | $1$ | empty | $4$ |
+  | $2$ | $E=F$ | $2$ |
+  | $2$ | empty | $3$ |
+
+  In a space of dimension $3$ the first and the third case do not occur.
+
+  *The argument*
+
+  *Step 1.* These are the only cases. Since $U\cap W$ is a subspace of $U$, $d$ is $0$, $1$ or $2$. If $E$ and $F$ have a common point, $E\cap F$ is a flat of dimension $d$, and the join has the dimension $4-d$, by [[geo.affine.meet]]. For $d=2$ we have $U=W$, and then $E=F$. If $E$ and $F$ have no common point, the join has the dimension $5-d$. This is at most $4$, so $d=0$ is impossible here.
+
+  *Step 2.* Each case occurs in $K^4$. Let $e_1,\ldots,e_4$ be the standard basis and $E=Ke_1+Ke_2$. For $F$ take, in the order of the table, $Ke_3+Ke_4$, then $Ke_2+Ke_3$, then $e_4+Ke_2+Ke_3$, then $E$, then $e_3+Ke_1+Ke_2$. The vector from $0\in E$ to a point of $F$ is $e_4\notin U+W$ in the third case and $e_3\notin U+W$ in the fifth. So there the planes do not meet.
+
+  *Step 3.* In a space of dimension $3$ exactly the first and the third case are impossible. The computation of the dimensions in Step 1 did not use the dimension of the whole space. In both cases the join would have the dimension $4$. The other three examples of Step 2 lie in the space spanned by $e_1,e_2,e_3$. $\blacksquare$
+
+  *Remarks*
+
+  In the third case the planes are not parallel, although they do not meet. But a line in one of them is parallel to a line in the other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.affine.planes-in-four
+requires:
+- atom: geo.affine.meet
+  capability: apply
+  reason: Find the intersection and the dimension of the join from the two directions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: These are the only cases.
+  title: The five cases
+- id: s2
+  output: Each case occurs in $K^4$.
+  title: All of them occur
+- id: s3
+  output: In a space of dimension $3$ exactly the first and the third case are impossible.
+  title: In three dimensions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ has the dimension $4$.
+  used_in:
+  - s1

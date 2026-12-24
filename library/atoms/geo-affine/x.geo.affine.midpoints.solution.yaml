@@ -1,0 +1,66 @@
+id: x.geo.affine.midpoints.solution
+kind: solution
+cluster: geo-affine
+status: draft
+title: Go round once and see where one arrives
+gist: Reflecting a point in all midpoints one after the other is an affine map, and the first corner must be one
+  of its fixed points.
+body: |-
+  *The answer*
+
+  (a) For odd $n$ there is exactly one solution. (b) For even $n$ there is a solution if and only if $M_1-M_2+M_3-\cdots-M_n=0$. In this case $P_1$ can be any point, and it determines the others.
+
+  *The argument*
+
+  For a point $M$ let $h_M$ be the half-turn $P\mapsto M-(P-M)$. It is affine with the linear part $v\mapsto-v$. The point $M$ is the midpoint of $P$ and $Q$ if and only if $Q=h_M(P)$: both say $(P-M)+(Q-M)=0$.
+
+  *Step 1.* The solutions correspond to the fixed points $P_1$ of the map $h=h_{M_n}\circ\cdots\circ h_{M_1}$. The conditions are $P_{i+1}=h_{M_i}(P_i)$ for $i<n$ and $P_1=h_{M_n}(P_n)$. The first $n-1$ conditions determine $P_2,\ldots,P_n$ from $P_1$. The last one then says $h(P_1)=P_1$.
+
+  *Step 2.* If $n$ is odd, there is exactly one solution. The linear part of $h$ is $v\mapsto(-1)^nv=-v$. If $-v=v$, then $(1+1)v=0$, so $v=0$. By [[geo.affine.fixed]] $h$ has exactly one fixed point.
+
+  *Step 3.* If $n$ is even, $h$ is the translation by $2(M_n-M_{n-1}+\cdots+M_2-M_1)$. For two points we have $h_{M'}(h_M(P))=P+2(M'-M)$, because $h_M(P)=P+2(M-P)$, and so $M'-h_M(P)=M'-P-2(M-P)$, and
+  $$h_{M'}(h_M(P))=P+2(M-P)+2(M'-P)-4(M-P)=P+2(M'-M).$$
+  Apply this to the pairs $(M_1,M_2)$, $(M_3,M_4)$ and so on. A translation by $c$ has fixed points only if $c=0$, and then every point is fixed. Since $1+1\ne0$, this is the condition in the answer. $\blacksquare$
+
+  *Remarks*
+
+  For $n=4$ the condition says $M_2-M_1=M_3-M_4$, so the four midpoints are the corners of a parallelogram, which may be flat. This is a converse of [[geo.plane.varignon]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.affine.midpoints
+requires:
+- atom: geo.affine.fixed
+  capability: apply
+  reason: Count the fixed points of the composite map.
+- atom: geo.affine.map
+  capability: apply
+  reason: Find the linear part of a composite.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The solutions correspond to the fixed points $P_1$ of the map $h=h_{M_n}\circ\cdots\circ h_{M_1}$.
+  title: Corners as fixed points
+- id: s2
+  output: If $n$ is odd, there is exactly one solution.
+  title: Odd numbers
+  after:
+  - s1
+- id: s3
+  output: If $n$ is even, $h$ is the translation by $2(M_n-M_{n-1}+\cdots+M_2-M_1)$.
+  title: Even numbers
+  after:
+  - s1
+hypotheses:
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s1
+  - s2
+  - s3

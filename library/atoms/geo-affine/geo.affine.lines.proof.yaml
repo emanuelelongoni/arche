@@ -1,0 +1,106 @@
+id: geo.affine.lines.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: From parallels to sums, and from sums to numbers
+gist: A map that keeps lines keeps parallels, so it keeps parallelograms, and then it treats all lines through a
+  point in the same way.
+body: |-
+  *The idea*
+
+  The sum of two independent vectors is the diagonal of a parallelogram. If parallels are kept, sums are kept. The numbers then follow, because each of them can be moved from one line to another by parallels.
+
+  *The argument*
+
+  Let $f$ be as in (a). For different points $A,B$ of $X$ the image of the line $AB$ is a line that contains $f(A)$ and $f(B)$, so it is the line through them.
+
+  *Step 1.* If $A,B,C$ are not on one line, then $f(A),f(B),f(C)$ are not on one line. Suppose that $f(C)$ is on the line through $f(A)$ and $f(B)$. This line is the image of $AB$. So $f(C)=f(D)$ with $D$ on $AB$. As $f$ is injective, $C=D$ is on $AB$.
+
+  *Step 2.* If $\ell$ and $m$ are parallel lines of $X$, then $f(\ell)$ and $f(m)$ are parallel. Let $\ell\ne m$, $A\in\ell$ and $B\in m$, and let $v$ span the common direction. Let $E'$ be the plane that contains the points $f(\ell)$ and $f(B)$. It contains the line $f(AB)$. We show $f(C)\in E'$ for every $C\in m$. Let $C\ne B$, so $C=A+xv+(B-A)$ with $x\ne0$. Choose $s\in K$ with $s\ne0$ and $s\ne x$. This is possible, because $K$ has more than two elements. The points $A+sv$ on $\ell$ and
+  $$A+\frac s{s-x}(B-A)=\Bigl(1-\frac s{s-x}\Bigr)(A+sv)+\frac s{s-x}\,C$$
+  on $AB$ are different, and $C$ lies on the line through them, since $\frac s{s-x}\ne0$. The images of both points are in $E'$, so $f(C)$ is in $E'$. So $f(\ell)$ and $f(m)$ are lines of the plane $E'$. They have no common point, because $f$ is injective. By [[geo.affine.meet]] (d) they are parallel.
+
+  Now choose a point $O$ and put $g(v)=f(O+v)-f(O)$. By Step 1 the vectors $g(v),g(w)$ are independent if $v,w$ are.
+
+  *Step 3.* We have $g(v+w)=g(v)+g(w)$ for all $v,w\in V$. Let first $v,w$ be independent. The line through $O+w$ with the direction $Kv$ is parallel to the line through $O$ and $O+v$. By Step 2 its image has the direction $K'g(v)$. It contains $f(O+w)$ and $f(O+v+w)$. So $g(v+w)-g(w)\in K'g(v)$. In the same way $g(v+w)-g(v)\in K'g(w)$. Therefore the vector $g(v+w)-g(v)-g(w)$ lies in $K'g(v)$ and in $K'g(w)$, and so it is $0$.
+
+  Let now $v,w$ be dependent. If one of them is $0$, the claim is clear, since $g(0)=0$. Otherwise choose $u$ outside $Kv=Kw$. Then $v$ and $w+u$ are independent, $w$ and $u$ are independent, and $v+w$ and $u$ are independent or $v+w=0$. Hence
+  $$g(v+w)+g(u)=g(v+w+u)=g(v)+g(w+u)=g(v)+g(w)+g(u).$$
+
+  *Step 4.* There is an isomorphism $\sigma:K\to K'$ with $g(\lambda v)=\sigma(\lambda)g(v)$ for all $\lambda\in K$, $v\in V$. For $v\ne0$ the map $f$ sends the line $O+Kv$ onto the line through $f(O)$ and $f(O+v)$. So there is a bijection $\sigma_v:K\to K'$ with $g(\lambda v)=\sigma_v(\lambda)g(v)$. Let $v,w$ be independent. By Step 3
+  $$\sigma_{v+w}(\lambda)\bigl(g(v)+g(w)\bigr)=g(\lambda v+\lambda w)=\sigma_v(\lambda)g(v)+\sigma_w(\lambda)g(w).$$
+  As $g(v),g(w)$ are independent, $\sigma_v(\lambda)=\sigma_{v+w}(\lambda)=\sigma_w(\lambda)$. If $v,w$ are dependent and not $0$, compare both with a vector $u$ outside $Kv=Kw$. So all $\sigma_v$ are one map $\sigma$. From $g((\lambda+\mu)v)=g(\lambda v)+g(\mu v)$ we get $\sigma(\lambda+\mu)=\sigma(\lambda)+\sigma(\mu)$. From $g(\lambda\mu v)=\sigma(\lambda)g(\mu v)=\sigma(\lambda)\sigma(\mu)g(v)$ we get $\sigma(\lambda\mu)=\sigma(\lambda)\sigma(\mu)$. So $\sigma$ is an isomorphism of fields.
+
+  For $P=O+u$ we have $f(P+v)=f(O)+g(u+v)=f(O)+g(u)+g(v)=f(P)+g(v)$. This completes the proof of (a).
+
+  *Step 5.* Part (b) holds. Let $f$, $\sigma$ and $g$ satisfy the three equations. If $v\ne0$, then $g(v)\ne0$, because $f(P+v)\ne f(P)$. The line $P+Kv$ is sent to the set of all $f(P)+\sigma(\lambda)g(v)$ with $\lambda\in K$. As $\sigma$ is surjective, this is the line $f(P)+K'g(v)$.
+
+  *Step 6.* Part (c) holds. If $\sigma$ is the identity, the equations in (a) say that $f$ is affine with the linear part $g$. By (b) every bijective affine map sends lines to lines. It remains to look at the three kinds of fields. An automorphism of a field fixes $1$ and hence all sums $1+\cdots+1$, their negatives and the quotients of such numbers. In $\mathbb Q$ and in a field with a prime number of elements this is every element. Let $\sigma$ be an automorphism of $\mathbb R$. It fixes the rational numbers. A number $x>0$ is a square $y^2$ with $y\ne0$, so $\sigma(x)=\sigma(y)^2>0$. Hence $a<b$ implies $\sigma(a)<\sigma(b)$. If $\sigma(a)\ne a$ for some $a$, there is a rational number $r$ between $a$ and $\sigma(a)$. For $a<r<\sigma(a)$ we get $\sigma(a)<\sigma(r)=r$, a contradiction, and the other case is the same. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.lines
+requires:
+- atom: geo.affine.flat
+  capability: apply
+  reason: Describe the lines and planes through given points.
+- atom: geo.affine.meet
+  capability: apply
+  reason: Two lines of a plane without a common point are parallel.
+- atom: geo.affine.map
+  capability: recognise
+  reason: When the automorphism is the identity, the three equations say that the map is affine.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A,B,C$ are not on one line, then $f(A),f(B),f(C)$ are not on one line.
+  title: Points that are not on one line
+- id: s2
+  output: If $\ell$ and $m$ are parallel lines of $X$, then $f(\ell)$ and $f(m)$ are parallel.
+  title: Parallel lines go to parallel lines
+- id: s3
+  output: We have $g(v+w)=g(v)+g(w)$ for all $v,w\in V$.
+  title: Sums are kept
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is an isomorphism $\sigma:K\to K'$ with $g(\lambda v)=\sigma(\lambda)g(v)$ for all $\lambda\in K$,
+    $v\in V$.
+  title: One automorphism for all vectors
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The converse
+- id: s6
+  output: Part (c) holds.
+  title: Fields without other automorphisms
+  after:
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $K$ has more than two elements.
+  used_in:
+  - s2
+- hypothesis: $\dim V\ge2$.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $f$ is a bijection.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: The image of every line is a line.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

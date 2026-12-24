@@ -1,0 +1,29 @@
+id: geo.affine.false-two-elements.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Three points of a plane with four points
+gist: Over the field with two elements a line has only two points, so containing lines says nothing.
+body: |-
+  Let $K=\{0,1\}$ be the field with two elements, and let $F=\{(0,0),(1,0),(0,1)\}$ in $K^2$. The line through two different points $A$ and $B$ consists of the points $(1-t)A+tB$ with $t\in K$. These are only $A$ and $B$. So $F$ contains the line through any two of its points.
+
+  But $F$ is not a flat. A flat $P+W$ in $K^2$ has as many points as its direction $W$, and a subspace of $K^2$ has $1$, $2$ or $4$ elements. The average $(0,0)+(1,0)+(0,1)=(1,1)$ with the weights $1,1,1$, whose sum is $1$, is missing.
+
+  *What is true*
+
+  The claim holds over every field with more than two elements, by [[geo.affine.flat-averages]] (b). The proof needs a number different from $0$ and $1$. Over every field it is enough to test all averages of three points.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-two-elements
+requires:
+- atom: geo.affine.flat
+  capability: apply
+  reason: List the points of a line over the field with two elements.
+- atom: geo.affine.flat-averages
+  capability: read
+  reason: It says which fields the claim is true for.
+parts:
+- id: what-is-true
+  title: What is true

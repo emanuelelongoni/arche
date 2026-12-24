@@ -1,0 +1,44 @@
+id: geo.affine.eg-three-images
+kind: example
+cluster: geo-affine
+status: draft
+title: One affine map from three images
+gist: Three points and their images give the matrix of the map, and with it the image of every other point.
+body: |-
+  *The map*
+
+  There is exactly one affine map $f:\mathbb R^2\to\mathbb R^2$ with
+  $$f(0,0)=(1,1),\qquad f(1,0)=(3,1),\qquad f(0,1)=(2,2).$$
+  Its linear part sends $e_1$ to $(3,1)-(1,1)=(2,0)$ and $e_2$ to $(2,2)-(1,1)=(1,1)$. So $f(x,y)=(1+2x+y,\ 1+y)$.
+
+  *The image of another point*
+
+  The point $(2,3)$ has the weights $-4,2,3$, because the last two are its coordinates and the sum must be $1$. So its image is $-4(1,1)+2(3,1)+3(2,2)=(8,4)$. The formula gives the same: $1+4+3=8$ and $1+3=4$.
+
+  The centre $\bigl(\frac13,\frac13\bigr)$ of the first triangle goes to $\bigl(2,\frac43\bigr)$, which is the centre of the second.
+
+  *No point stays*
+
+  A fixed point would satisfy $y=1+y$. So $f$ has none, although it is a bijection and not a translation. The linear part fixes the vectors $(t,-t)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.determined
+  capability: apply
+  reason: The three images determine the map.
+- atom: geo.affine.coordinates
+  capability: apply
+  reason: Compute the weights of a fourth point.
+relations:
+- relation: example-of
+  target: geo.affine.determined
+  reason: The frame is the standard frame of the plane.
+parts:
+- id: the-map
+  title: The map
+- id: the-image-of-another-point
+  title: The image of another point
+- id: no-point-stays
+  title: No point stays

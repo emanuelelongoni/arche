@@ -1,0 +1,34 @@
+id: geo.affine.lines
+kind: statement
+cluster: geo-affine
+status: draft
+title: The fundamental theorem of affine geometry
+gist: A bijection that sends lines to lines is affine up to an automorphism of the numbers.
+body: |-
+  Let $X$ and $Y$ be affine spaces over the fields $K$ and $K'$, with the directions $V$ and $V'$. Suppose that $\dim V\ge2$ and that $K$ has more than two elements.
+
+  (a) Let $f:X\to Y$ be a bijection such that the image of every line of $X$ is a line of $Y$. Then there are an isomorphism of fields $\sigma:K\to K'$ and a map $g:V\to V'$ with
+  $$f(P+v)=f(P)+g(v),\qquad g(v+w)=g(v)+g(w),\qquad g(\lambda v)=\sigma(\lambda)g(v)$$
+  for all $P\in X$, $v,w\in V$ and $\lambda\in K$.
+
+  (b) Conversely, every bijection $f$ for which there are such $\sigma$ and $g$ sends lines to lines.
+
+  (c) If $K=K'$ and the identity is the only automorphism of the field $K$, the maps in (a) are exactly the bijective affine maps $X\to Y$. This is the case for $K=\mathbb R$, for $K=\mathbb Q$ and for the fields with a prime number of elements.
+
+  The dimension of $V$ may be infinite.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.map
+  capability: read
+  reason: The theorem compares maps that keep lines with affine maps.
+- atom: geo.affine.flat
+  capability: read
+  reason: The hypothesis is about lines.
+relations:
+- relation: illuminates
+  target: geo.coordinates.theorem
+  reason: There the numbers are found from the lines. Here it follows that a map which keeps the lines cannot help
+    keeping the numbers, up to an automorphism.

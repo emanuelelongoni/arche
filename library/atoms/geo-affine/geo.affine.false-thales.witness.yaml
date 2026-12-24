@@ -1,0 +1,29 @@
+id: geo.affine.false-thales.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Two rulers with different units
+gist: The same ratio occurs on two lines whose units have nothing to do with each other.
+body: |-
+  Let
+  $$A=(0,0),\quad B=(1,0),\quad C=(2,0),\qquad A'=(0,1),\quad B'=(2,1),\quad C'=(4,1).$$
+  Both ratios are $2$. The vectors $A'-A=(0,1)$, $B'-B=(1,1)$ and $C'-C=(2,1)$ point in three different directions. So no two of the three lines are parallel.
+
+  *What is true*
+
+  If two of the three lines are parallel, so is the third. Let $t$ be the common ratio, so that $C=(1-t)A+tB$ and $C'=(1-t)A'+tB'$. Then $C'-C=(1-t)(A'-A)+t(B'-B)$. If $A'-A$ and $B'-B$ have the same direction, $C'-C$ has it too. In [[geo.affine.thales]] (b) the third line has shrunk to the point $O$, which belongs to every direction.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-thales
+requires:
+- atom: geo.affine.ratio
+  capability: apply
+  reason: Compute the two ratios.
+- atom: geo.affine.thales
+  capability: read
+  reason: Compare the claim with the theorem that it reverses.
+parts:
+- id: what-is-true
+  title: What is true

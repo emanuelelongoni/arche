@@ -1,0 +1,45 @@
+id: geo.affine.flat
+kind: definition
+cluster: geo-affine
+status: draft
+title: Flats and parallel flats
+gist: Points, lines, planes and hyperplanes are obtained from one point by shifting it along a subspace.
+body: |-
+  *Flats*
+
+  Let $X$ be an affine space with the direction $V$ over a field $K$. A *flat* of $X$, also called an *affine subspace*, is a set of the form
+  $$P+W=\{P+w:w\in W\}$$
+  with a point $P$ and a subspace $W$ of $V$. If $F=P+W$ and $Q\in F$, then $F=Q+W$, because $Q=P+w$ with $w\in W$ and $w+W=W$. Also $W=\{R-Q:R,Q\in F\}$. So $W$ is determined by the set $F$. It is called the *direction* of $F$.
+
+  A flat with the direction $W$ is itself an affine space with this direction. Its *dimension* is $\dim W$. The flats of dimension $0$ are the single points. Those of dimension $1$ are called *lines*, and those of dimension $2$ *planes*. If $X$ has the finite dimension $n\ge1$, the flats of dimension $n-1$ are called *hyperplanes*. We do not count the empty set as a flat.
+
+  *Lines*
+
+  Through two different points $A$ and $B$ passes exactly one line. It is $A+K(B-A)$, and it consists of the points $(1-t)A+tB$ with $t\in K$. We write $AB$ for it.
+
+  *Parallel flats*
+
+  Two flats are *parallel* if the direction of one contains the direction of the other. So two lines are parallel if they have the same direction. Equal flats are parallel. Two parallel flats that have a common point $P$ are $P+W$ and $P+W'$ with, for example, $W\subseteq W'$, and so one contains the other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.space
+  capability: read
+  reason: A flat is made of a point and some of the shifts.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: The shifts that are used form a subspace.
+relations:
+- relation: illuminates
+  target: grp.cosets.coset-equality
+  reason: In a vector space the flats are the cosets of subspaces, and each of their points can serve as the point
+    P.
+parts:
+- id: flats
+  title: Flats
+- id: lines
+  title: Lines
+- id: parallel-flats
+  title: Parallel flats

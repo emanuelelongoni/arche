@@ -31,12 +31,3 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T94b | Complexity | `logic.complexity.savitch.proof`, `logic.complexity.immerman.proof`, `logic.complexity.strassen.proof`, `logic.complexity.polynomials.proof`, `logic.complexity.miller-rabin.proof`, `logic.complexity.oracles.proof` |
 | T96a | Knots | `top.knots.trefoil.proof`, `top.knots.linking.proof`, `top.knots.false-linking.witness`, `top.knots.unknotting.proof` |
 | T96b | Knots | `top.knots.bracket.proof`, `top.knots.jones.proof`, `top.knots.two-trefoils.proof`, `top.knots.trefoil.proof-by-polynomial`, `top.knots.alternating.proof`, `x.top.knots.hopf.solution` |
-
-## Copied lemmas to merge
-
-In these folders the same auxiliary lemmas are proved word for word in several files. `python3 tools/lean_repeats.py <files>` lists them. Move each into one place (see "Share lemmas, do not copy them" in [lean-libraries.md](../../agents/lean-libraries.md)), without changing a theorem that an atom cites:
-
-- Characters and Matroids
-- CodesAndInformation and MarkovChains
-- Geometric and Reflections
-- GroebnerBases and NoncommutativeRings

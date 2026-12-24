@@ -1,0 +1,71 @@
+id: grp.hyperbolic.fixed-points.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Two rays to the same point stay close
+gist: If the powers of two elements converge to the same point, there is a bound $C$ such that each positive
+  power of the one has a distance of at most $C$ from some power of the other, and in a group this forces a common power.
+body: |-
+  *The argument*
+
+  For $k>0$ the sequences of the powers of $g^k$ and $g^{-k}$ are subsequences of those of $g$ and $g^{-1}$. So $(g^k)^\pm=g^\pm$, and for $k<0$ we have $(g^k)^\pm=g^\mp$.
+
+  *Step 1.* Part (a) holds. By this remark we may assume $k=1$. By [[grp.hyperbolic.north-south]] $g$ fixes $g^+$ and $g^-$. Let $g\xi=\xi$ and $\xi\ne g^-$. Then $\xi=g^n\xi\to g^+$ by part (c) there. As limits are unique in a Hausdorff space, $\xi=g^+$.
+
+  *Step 2.* If $g^+=h^+$, there are $i,j\ne0$ with $g^i=h^j$. Let the word metric be $\delta$-hyperbolic, and let $R$ be a number as in the proof of [[grp.hyperbolic.north-south]] for $g$ and for $h$, and such that also each point of a geodesic from $e$ to $h^n$, $n\ge0$, has a distance of at most $R$ from some $h^j$. Let $i\ge0$. As $g^+=h^+$, we have $(g^n|h^n)\to\infty$. So there is $n\ge i$ with $(g^n|h^n)\ge|g^i|+R$. A geodesic from $e$ to $g^n$ has a point $p$ with $d(p,g^i)\le R$. So $|p|\le|g^i|+R\le(g^n|h^n)\le|h^n|$, and a geodesic from $e$ to $h^n$ has a point $q$ with $|q|=|p|$. We have $(p|g^n)=|p|$ and $(h^n|q)=|p|$. By part (b) of [[grp.hyperbolic.chains]] for $p,g^n,h^n,q$ we get $(p|q)\ge|p|-2\delta$, that is $d(p,q)\le4\delta$. As $d(q,h^j)\le R$ for some $j$, we have $|g^{-i}h^j|\le2R+4\delta$. There are only finitely many such elements of $G$, but infinitely many $i$. So there are $i\ne i'$ and $j,j'$ with $g^{-i}h^j=g^{-i'}h^{j'}$. Then $g^{i'-i}=h^{j'-j}$. Here $i'-i\ne0$, and $j'-j\ne0$ as $g$ has infinite order.
+
+  *Step 3.* Part (b) holds. If (1) holds, then after replacing $g$ by $g^{-1}$ and $h$ by $h^{-1}$, if necessary, $g^+=h^+$, and (3) follows by the second step. If $g^i=h^j$ with $i,j\ne0$, then by the remark at the beginning $\{g^+,g^-\}$ is the set of the two limits of $g^i=h^j$, and so is $\{h^+,h^-\}$. So (2) holds. Clearly (2) implies (1).
+
+  *Step 4.* Part (c) holds. Let $h=xgx^{-1}$. Then $h^n=xg^nx^{-1}$ has the distance $|x|$ from $xg^n$. So $(h^n)$ and $(xg^n)$ are equivalent, and $h^+=xg^+$, $h^-=xg^-$. By definition $x\in E(g)$ means $h^i=g^j$ for some $i,j\ne0$. By (b) this holds if and only if $h^+$ or $h^-$ belongs to $\{g^+,g^-\}$, and then $x\{g^+,g^-\}=\{g^+,g^-\}$. If $xg^+\in\{g^+,g^-\}$, this is the case. Conversely in the case $x\{g^+,g^-\}=\{g^+,g^-\}$ we have $xg^+\in\{g^+,g^-\}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.fixed-points
+requires:
+- atom: grp.hyperbolic.north-south
+  capability: apply
+  reason: Every point but one is moved towards the limit.
+- atom: grp.hyperbolic.infinite-order
+  capability: apply
+  reason: The powers are a quasi-geodesic.
+- atom: grp.hyperbolic.quasi-geodesics
+  capability: apply
+  reason: Quasi-geodesics stay near geodesics.
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: Compare two geodesics that begin at the same point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Fixed points
+- id: s2
+  output: If $g^+=h^+$, there are $i,j\ne0$ with $g^i=h^j$.
+  title: A common limit
+- id: s3
+  output: Part (b) holds.
+  title: The three conditions
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The stabiliser
+  after:
+  - s3
+hypotheses:
+- hypothesis: The balls in $G$ are finite
+  used_in:
+  - s2
+  note: So bounded distances of infinitely many powers lead to an equation between powers.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/FixedPoints.lean
+  declaration: Arche.Lessons.HyperbolicGroups.FixedPoints.certificate
+  scope: 'Parts (a), (b) and (c) for every group with a finite generating family whose word metric is δ-hyperbolic:
+    the fixed points of g^k for each integer k ≠ 0, the equivalence of the three conditions, and x ∈ E(g) if and
+    only if x g⁺ is one of the two limits, in which case x maps the pair of limits onto itself. The points g⁺ and
+    g⁻ are given as the points to which the sequences of powers belong; they exist by the certificate of north-south.
+    E(g) is the subgroup of Centralisers.lean. Step 2 is the comparison of two geodesics of the text, with the bound
+    2R+4δ and finite balls.'

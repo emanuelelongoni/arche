@@ -1,0 +1,30 @@
+id: lin.further.annihilators
+kind: statement
+cluster: lin-further
+status: draft
+title: Subspaces and their annihilators
+gist: Passing to the functionals that vanish on a subspace turns the subspaces of a finite-dimensional space upside
+  down.
+body: |-
+  Let $V$ be a vector space of finite dimension over a field $K$, let $V^*$ be its dual space, and let $U$ and $W$ be subspaces of $V$. Let $U^0=\{f\in V^*:f(u)=0\text{ for all }u\in U\}$. For a subspace $F$ of $V^*$ let $F_0=\{v\in V:f(v)=0\text{ for all }f\in F\}$. Then
+
+  (a) $U\subseteq W$ if and only if $W^0\subseteq U^0$.
+
+  (b) $\dim U^0=\dim V-\dim U$ and $\dim F_0=\dim V-\dim F$.
+
+  (c) $(U^0)_0=U$ and $(F_0)^0=F$. So $U\mapsto U^0$ is a bijection from the subspaces of $V$ to the subspaces of $V^*$, and it reverses inclusions.
+
+  (d) $(U+W)^0=U^0\cap W^0$ and $(U\cap W)^0=U^0+W^0$.
+
+  If $V$ is identified with its double dual by evaluation, that is, if $v$ is regarded as the functional $f\mapsto f(v)$ on $V^*$, then $F_0$ is the annihilator of $F$ in $V$. In this sense $U^{00}=U$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.annihilator
+  capability: read
+  reason: Know the set of all functionals that vanish on a given set.
+- atom: lin.maps.dual
+  capability: read
+  reason: Know the dual vectors of a basis.

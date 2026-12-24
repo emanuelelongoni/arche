@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $S\subseteq R$ be real closed fields and $c\in S^m$. If $\psi(b,c)$ holds for some $b\in R$, then $\psi(b',c)$ holds for some $b'\in S$. Let $p_j(X)\in S[X]$ be the polynomials that occur in $\psi(X,c)$ and are not $0$. All roots of the $p_j$ in $R$ are algebraic over $S$, so they lie in $S$ by (d) of [[logic.real.closed]]. If $b\in S$, take $b'=b$. Otherwise $b$ lies between two consecutive roots, or on one side of all roots. There is $b'\in S$ in the same interval. By (b) of [[logic.real.closed]] the $p_j$ have the same signs at $b$ and at $b'$.
+  *Step 1.* A condition $\psi(x,c)$ that has a solution in a real closed field has one in every smaller real closed field that contains $c$. Let $S\subseteq R$ be real closed fields and $c\in S^m$. If $\psi(b,c)$ holds for some $b\in R$, then $\psi(b',c)$ holds for some $b'\in S$. Let $p_j(X)\in S[X]$ be the polynomials that occur in $\psi(X,c)$ and are not $0$. All roots of the $p_j$ in $R$ are algebraic over $S$, so they lie in $S$ by (d) of [[logic.real.closed]]. If $b\in S$, take $b'=b$. Otherwise $b$ lies between two consecutive roots, or on one side of all roots. There is $b'\in S$ in the same interval. By (b) of [[logic.real.closed]] the $p_j$ have the same signs at $b$ and at $b'$.
 
-  *Step 2.* Let $R$ and $R'$ be real closed, $c\in R^m$ and $c'\in R'^m$, and suppose that each polynomial over $\mathbb Z$ has the same sign at $c$ and at $c'$. If $\varphi(c)$ holds in $R$, then $\varphi(c')$ holds in $R'$. The fields $K=\mathbb Q(c)$ and $K'=\mathbb Q(c')$ are isomorphic as ordered fields. Let $S$ be the set of the elements of $R$ that are algebraic over $K$. It satisfies (c) of [[logic.real.closed]], since the roots there are algebraic. So $S$ is a real closure of $K$. The same holds for $S'\subseteq R'$. By [[logic.real.closure]] there is an isomorphism $S\to S'$ of ordered fields with $c\mapsto c'$. By the first step $\psi(b',c)$ holds for some $b'\in S$. Its image in $S'\subseteq R'$ shows that $\varphi(c')$ holds.
+  *Step 2.* Whether $\varphi(c)$ holds in a real closed field depends only on the signs at $c$ of the polynomials over $\mathbb Z$. Let $R$ and $R'$ be real closed, $c\in R^m$ and $c'\in R'^m$, and suppose that each polynomial over $\mathbb Z$ has the same sign at $c$ and at $c'$. If $\varphi(c)$ holds in $R$, then $\varphi(c')$ holds in $R'$. The fields $K=\mathbb Q(c)$ and $K'=\mathbb Q(c')$ are isomorphic as ordered fields. Let $S$ be the set of the elements of $R$ that are algebraic over $K$. It satisfies (c) of [[logic.real.closed]], since the roots there are algebraic. So $S$ is a real closure of $K$. The same holds for $S'\subseteq R'$. By [[logic.real.closure]] there is an isomorphism $S\to S'$ of ordered fields with $c\mapsto c'$. By the first step $\psi(b',c)$ holds for some $b'\in S$. Its image in $S'\subseteq R'$ shows that $\varphi(c')$ holds.
 
   *Step 3.* There is a formula $\varphi^*$ without quantifiers as desired. Let $T$ be the set of the sentences that describe real closed fields by (c), and let $c$ be new constants. Let $\Gamma$ be the set of all sentences $\theta(c)$ without quantifiers that follow from $T\cup\{\varphi(c)\}$. We show that $\varphi(c)$ follows from $T\cup\Gamma$. Let $(R',c')$ be a model of $T\cup\Gamma$, and let $\Delta$ be the set of all sentences without quantifiers that are true in it. Then $T\cup\{\varphi(c)\}\cup\Delta$ has a model. Otherwise by compactness $T\cup\{\varphi(c)\}$ implies $\neg\delta$ for some $\delta\in\Delta$, so $\neg\delta\in\Gamma$, and both $\delta$ and $\neg\delta$ are true in $(R',c')$. By the second step $\varphi(c')$ holds in $R'$. By compactness finitely many members of $\Gamma$ are enough to imply $\varphi(c)$. Their conjunction is $\varphi^*$. $\blacksquare$
 source:
@@ -25,6 +25,9 @@ proves: logic.real.elimination
 compares:
 - logic.real.elimination.proof
 requires:
+- atom: logic.real.closed
+  capability: apply
+  reason: Know where polynomials keep their sign, and describe real closed fields by sentences.
 - atom: logic.real.closure
   capability: apply
   reason: Identify the real closures of the same ordered field.
@@ -38,11 +41,10 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $S\subseteq R$ be real closed fields and $c\in S^m$.
+  output: A condition $\psi(x,c)$ that has a solution in a real closed field has one in every smaller real closed field that contains $c$.
   title: One quantifier in a small field
 - id: s2
-  output: Let $R$ and $R'$ be real closed, $c\in R^m$ and $c'\in R'^m$, and suppose that each polynomial over $\mathbb
-    Z$ has the same sign at $c$ and at $c'$.
+  output: Whether $\varphi(c)$ holds in a real closed field depends only on the signs at $c$ of the polynomials over $\mathbb Z$.
   title: Two models with the same signs
   after:
   - s1
@@ -51,3 +53,11 @@ steps:
   title: One formula
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/RealClosed/EliminationClosures.lean
+  declaration: Arche.Lessons.RealClosed.EliminationClosures.elimination
+  scope: 'The same statement as for the first proof, with a formula that is chosen, not computed, by the three steps
+    of the prose: a solution in a smaller real closed field and equal signs with the uniqueness of the real closure
+    (SmallFields.lean), then compactness twice; Sturm''s chains are not used, and only the reduction to one quantifier
+    and some notation are shared with the first proof. Differences: one ordered field K embedded in R and R'' stands
+    for ℚ(c) ≅ ℚ(c''), and step 3 uses models in one universe, from which a theorem of Mathlib passes to all universes.'

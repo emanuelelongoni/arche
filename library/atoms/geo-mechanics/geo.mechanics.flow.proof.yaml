@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The matrix $M(t)=D\varphi_t(x)$ satisfies $M^TJM=J$. Let $S(t)$ be the symmetric matrix of the second derivatives of $H$ at $\varphi_t(x)$. By [[geo.mechanics.flow-derivative]] $M'=JSM$. As $J^T=-J$ and $J^2=-1$,
   $$(M^TJM)'=M^TSJ^TJM+M^TJJSM=M^TSM-M^TSM=0.$$
-  At $t=0$ the value is $J$.
+  At $t=0$ the value is $J$. For negative times replace $t$ by $-t$ and $H$ by $-H$.
 
-  *Step 2.* The volume is preserved. By [[geo.mechanics.symplectic-determinant]] $\det M=1$. The map $\varphi_t$ is injective, since solutions are unique. So the volume of $\varphi_t(B)$ is $\int_B|\det D\varphi_t|\,dx$, the volume of $B$. $\blacksquare$
+  *Step 2.* The volume is preserved. By [[geo.mechanics.symplectic-determinant]] $\det M=1$. The map $\varphi_t$ is defined on an open set. It is injective, since solutions are unique, and its inverse $\varphi_{-t}$ is continuously differentiable too. So the volume of $\varphi_t(B)$ is $\int_B|\det D\varphi_t|\,dx$, the volume of $B$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -45,3 +45,13 @@ steps:
   title: The volume
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Mechanics/Flow.lean
+  declaration: Arche.Lessons.Mechanics.Flow.liouville
+  scope: 'For H twice continuously differentiable on an open set U of R^2n and the flow of q'' = H_p, p'' = -H_q:
+    wherever φ_t(x) exists, for t of either sign, φ_t is differentiable at x with a symplectic derivative, and φ_t(B)
+    has the same Lebesgue measure as B for every Borel set B on which φ_t exists. Step 1 differentiates ω(M(t)u,
+    M(t)v) for vectors u, v, which is the equation (M^T JM)'' = 0 tested on vectors; negative times are reduced
+    to positive ones by replacing H by -H. Step 2 uses the certificates of flow-derivative and of the first proof
+    of symplectic-determinant, the injectivity of φ_t and the change of variables formula of Mathlib for an injective
+    map that is differentiable on a measurable set, which does not need a differentiable inverse.'

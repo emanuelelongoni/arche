@@ -7,7 +7,7 @@ gist: In a smallest solution the second root is zero, and then the quotient is v
 body: |-
   *The answer*
 
-  Fix the quotient and go down as in the tree of Markov numbers.
+  The quotient is a square, because otherwise one could go down for ever. Fix the quotient and go down as in the tree of Markov numbers.
 
   *The argument*
 
@@ -35,3 +35,9 @@ steps:
   title: A smallest solution
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Diophantine/Jumping.lean
+  declaration: Arche.Lessons.Diophantine.Jumping.jumping
+  scope: For positive integers a, b with ab + 1 dividing a² + b² the quotient is the square of an integer. If it
+    is not, the second root of the quadratic equation is positive and gives a pair with the same quotient and a
+    smaller sum; strong induction on a + b replaces the choice of a smallest pair.

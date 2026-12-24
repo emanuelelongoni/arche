@@ -33,3 +33,11 @@ steps:
   title: All edges
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Percolation/Russo.lean
+  declaration: Arche.Lessons.Percolation.Russo.russo
+  scope: For an increasing event that depends on a finite set S of independent edges; the sum runs over S. The formula
+    holds for every p in [0,1], with the one-sided derivative at the ends, and russo_interior gives the usual derivative
+    for 0 < p < 1. As in the prose each edge gets its own probability, the probability is a polynomial in these
+    numbers, its partial derivatives come from P(A) = p_i P(A⁺) + (1 - p_i) P(A⁻), and the chain rule along the
+    diagonal gives the sum.

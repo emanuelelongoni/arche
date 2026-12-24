@@ -18,7 +18,7 @@ body: |-
   $$P_{\beta\sigma_n}=P_\beta,\qquad P_{\beta\sigma_n^{-1}}=t^{-1}P_\beta.$$
   To remove the factor $t^{-1}$, let $s$ be a variable with $t=s^2$. Then the Laurent polynomial $s^{-(e(\beta)-n+1)}P_\beta(s^2)$ in $s$ does not change under these operations. Odd powers of $s$ can occur: for $\beta=\sigma_1^2\in B_2$ we have $P_\beta=1-t$, and the expression is $s^{-1}-s$.
 
-  By the theorem of Markov, which is quoted in [[grp.braids.markov]], (c) shows that $P_\beta$ depends, up to powers of $t$, only on the link that is obtained by closing $\beta$. It is the *Alexander polynomial* of this link. That it agrees with the definition by the group of the link is not proved here.
+  By the theorem of Markov, which is quoted in [[grp.braids.markov]], (c) shows that $P_\beta$ depends, up to powers of $t$, only on the link that is obtained by closing $\beta$. It is the *Alexander polynomial* of this link. In [[grp.braids.link-polynomial]] this is shown, up to a sign and a power of $t$, without Markov's theorem, from the group of the link.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -28,6 +28,9 @@ requires:
   capability: read
   reason: Know the braid relations and the exponent sum.
 relations:
+- relation: illuminates
+  target: grp.braids.link-polynomial
+  reason: There the element $P_\beta$ is found from the group of the closed braid.
 - relation: illuminates
   target: grp.braids.markov
   reason: It gives a first quantity that both of Markov's operations respect.

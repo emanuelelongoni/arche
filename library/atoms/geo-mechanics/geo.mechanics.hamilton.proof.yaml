@@ -51,3 +51,13 @@ steps:
   title: The equations
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Mechanics/Hamilton.lean
+  declaration: Arche.Lessons.Mechanics.Hamilton.hamilton
+  scope: 'For L twice continuously differentiable on E x E with w^T L_vv w >= c|w|^2, c > 0, where E is a real inner
+    product space of finite dimension (so in particular R^n): v -> L_v(q,v) is a bijection with inverse V, H(q,p)
+    is the maximum of p·v - L(q,v), H is twice continuously differentiable, the equation of Euler and Lagrange is
+    equivalent to Hamilton''s equations on an interval of any kind, and H is constant along their solutions. The
+    proof follows the three steps; step 1 is in Legendre.lean and applies Mathlib''s inverse function theorem to
+    (q,v) -> (q, L_v(q,v)) where the prose cites the implicit function theorem. The remark on L = (m/2)|v|^2 - U(q)
+    is the theorem energy in the same file.'

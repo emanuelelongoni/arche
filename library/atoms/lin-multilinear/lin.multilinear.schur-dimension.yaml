@@ -1,0 +1,27 @@
+id: lin.multilinear.schur-dimension
+kind: statement
+cluster: lin-multilinear
+status: draft
+title: The dimension of a Schur functor
+gist: The dimension counts tableaux with bounded entries, and the trace is a Schur polynomial in the eigenvalues.
+body: |-
+  Let $K$ be a field of characteristic $0$, let $V$ be a vector space over $K$ of dimension $m\ge1$, and let $n\ge1$.
+
+  (a) For each partition $\lambda$ of $n$ the dimension of $\mathbb S_\lambda(V)$ is the number of the semistandard tableaux of the shape $\lambda$ with entries in $\{1,\ldots,m\}$. So $\mathbb S_\lambda(V)=0$ exactly if $\lambda$ has more than $m$ parts.
+
+  (b) If $g$ is an operator on $V$ whose characteristic polynomial has the roots $x_1,\ldots,x_m$ in $K$, then the trace of $\mathbb S_\lambda(g)$ is $s_\lambda(x_1,\ldots,x_m)$.
+
+  (c) The map $\bigoplus_\lambda S^\lambda\otimes\mathbb S_\lambda(V)\to V^{\otimes n}$ with $s\otimes\alpha\mapsto\alpha(s)$ is an isomorphism. Here $\lambda$ runs through the partitions of $n$. It respects the actions of $S_n$ and of $\operatorname{GL}(V)$. In particular
+  $$m^n=\sum_\lambda f^\lambda\dim\mathbb S_\lambda(V),$$
+  where $f^\lambda$ is the number of the standard tableaux of the shape $\lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.multilinear.schur-functor
+  capability: read
+  reason: Know the spaces that are counted.
+- atom: comb.tableaux.schur
+  capability: read
+  reason: Know Schur polynomials and semistandard tableaux.

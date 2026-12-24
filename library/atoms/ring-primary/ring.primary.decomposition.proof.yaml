@@ -1,0 +1,101 @@
+id: ring.primary.decomposition.proof
+kind: proof
+cluster: ring-primary
+status: draft
+title: Ideals that are not intersections of larger ones
+gist: In a Noetherian ring a proper ideal that is not an intersection of two larger ideals is primary, and the ascending
+  chain condition gives enough of them.
+body: |-
+  *The idea*
+
+  Split an ideal into an intersection of two larger ideals as long as this is possible. In a Noetherian ring the process ends, with ideals that cannot be split. These turn out to be primary.
+
+  *The argument*
+
+  That $\sqrt Q$ is prime for a primary $Q$ is seen directly: if $(ab)^n\in Q$ and $a^n\notin Q$, then a power of $b^n$ is in $Q$.
+
+  *Step 1.* If $Q\ne R$ is not an intersection of two ideals that are both larger than $Q$, then $Q$ is primary. Pass to $R/Q$, so that $Q=0$. Let $ab=0$ and $b^n\ne0$ for all $n$. The ideals $\{c:cb^n=0\}$ grow with $n$, so two consecutive ones agree for some $n\ge1$. Let $y$ be in $aR\cap b^nR$, so $y=db^n$. As $yb\in abR=0$, we have $db^{n+1}=0$, so $db^n=0$ and $y=0$. So $aR\cap b^nR=0$. As $b^nR\ne0$, the hypothesis gives $aR=0$, so $a=0$.
+
+  *Step 2.* Every ideal $I\ne R$ is a finite intersection of primary ideals. If not, there is by [[ring.chains.maximal]] a maximal ideal $I$ among the proper ideals without such a decomposition. It is not primary. By the first step $I=I_1\cap I_2$ with larger ideals. They are different from $R$, since $I=I_1\cap I_2$ is different from both. So both have a decomposition, and together these give one for $I$.
+
+  *Step 3.* A minimal decomposition exists. If $Q$ and $Q'$ are primary with the same radical $P$, then $Q\cap Q'$ is primary with the radical $P$. For let $ab\in Q\cap Q'$ and $a\notin Q\cap Q'$, say $a\notin Q$. Then $b\in P$, so powers of $b$ lie in $Q$ and in $Q'$. So components with the same radical can be collected into one. After this leave out components that contain the intersection of the others, one after another.
+
+  *Step 4.* If $Q$ is $P$-primary, then $(Q:x)=R$ for $x\in Q$ and $(Q:x)\subseteq P$ for $x\in R\setminus Q$. The first claim is clear. For the second one let $ax\in Q$. As $x\notin Q$, a power of $a$ is in $Q$, so $a\in P$.
+
+  *Step 5.* Part (b) holds. Let $(I:x)=P$ be prime. Then $(I:x)=\bigcap_i(Q_i:x)$, and $x\notin I$. A prime ideal that is a finite intersection of ideals contains one of them, so it is equal to one of them: $P=(Q_i:x)$ with $x\notin Q_i$. So $Q_i\subseteq P\subseteq P_i$ by the fourth step. As $P$ is prime and contains $Q_i$, it contains $P_i$. So $P=P_i$.
+
+  Conversely consider some $i$. As the decomposition is minimal, there is $x\in\bigcap_{j\ne i}Q_j$ with $x\notin Q_i$. By [[ring.chains.finish]] $P_i$ has finitely many generators, and a power of each is in $Q_i$. So $P_i^m\subseteq Q_i$ for some $m$, and $P_i^mx\subseteq I$. Let $m\ge1$ be as small as possible with $P_i^mx\subseteq I$, where $P_i^0=R$. Choose $y\in P_i^{m-1}x$ with $y\notin I$. Then $P_iy\subseteq I$. As $y\in\bigcap_{j\ne i}Q_j$, we have $y\notin Q_i$, so $(I:y)\subseteq(Q_i:y)\subseteq P_i$. So $(I:y)=P_i$.
+
+  *Step 6.* Part (c) holds. If $sa\in I\subseteq Q_i$ and $s\notin P_i$, then no power of $s$ is in $Q_i$, so $a\in Q_i$. Conversely let $a\in Q_i$. For $j\ne i$ the ideal $P_j$ is not contained in $P_i$. Choose $s_j\in P_j\setminus P_i$. Some power $s_j^{n_j}$ lies in $Q_j$. The product $s$ of these powers is not in $P_i$ and lies in all $Q_j$ with $j\ne i$. So $sa\in I$. If $r=1$, take $s=1$. $\blacksquare$
+
+  *Remarks*
+
+  In $\mathbb Z$ the primary ideals are $0$ and the ideals $(p^k)$ with prime numbers $p$ and $k\ge1$. The decomposition of $(n)$ for $n\notin\{0,1,-1\}$ is the factorisation of $n$ into prime powers.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: ring.primary.decomposition
+requires:
+- atom: ring.chains.maximal
+  capability: apply
+  reason: Choose a maximal counterexample among ideals.
+- atom: ring.chains.finish
+  capability: apply
+  reason: Find one power of the radical that lies in a primary ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $Q\ne R$ is not an intersection of two ideals that are both larger than $Q$, then $Q$ is primary.
+  title: Irreducible ideals are primary
+- id: s2
+  output: Every ideal $I\ne R$ is a finite intersection of primary ideals.
+  title: A decomposition exists
+  after:
+  - s1
+- id: s3
+  output: A minimal decomposition exists.
+  title: A minimal decomposition
+  after:
+  - s2
+- id: s4
+  output: If $Q$ is $P$-primary, then $(Q:x)=R$ for $x\in Q$ and $(Q:x)\subseteq P$ for $x\in R\setminus Q$.
+  title: Ideal quotients
+- id: s5
+  output: Part (b) holds.
+  title: Associated primes
+  after:
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: Isolated components
+hypotheses:
+- hypothesis: $R$ is Noetherian.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s6
+- hypothesis: $I\ne R$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Primary/Decomposition.lean
+  declaration: Arche.Lessons.MissingAlgebra.Primary.Decomposition.decomposition
+  scope: The radical of a primary ideal is prime, and (a), (b), (c) for every proper ideal of a commutative Noetherian
+    ring and every minimal decomposition Q_1, …, Q_r, by the six steps of the prose. Step 1 works in R with aR +
+    Q and bⁿR + Q instead of passing to R/Q; in Step 3 the collecting and leaving out is done at once, on a decomposition
+    with the fewest components. That a power of the finitely generated radical lies in Q_i is taken from Mathlib.
+    Mathlib's Lasker–Noether theorem is not used. The remark on ℤ is not formalised.

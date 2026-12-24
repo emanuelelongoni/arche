@@ -1,0 +1,23 @@
+id: fld.inseparable.derivations
+kind: statement
+cluster: fld-inseparable
+status: draft
+title: Derivations of a purely inseparable extension
+gist: Over a subfield that contains all p-th powers there are as many independent derivations as generators, and
+  together they detect the subfield.
+body: |-
+  Let $L$ be a field of characteristic $p>0$ and $M\subseteq L$ a subfield with $L^p\subseteq M$ and $[L:M]$ finite, where $L^p=\{x^p:x\in L\}$. A *derivation* of $L$ over $M$ is a map $D:L\to L$ that is linear over $M$ and satisfies $D(xy)=D(x)y+xD(y)$. These maps form a vector space $\operatorname{Der}_M(L)$ over $L$, with $(aD)(x)=a\,D(x)$.
+
+  (a) $[L:M]=p^n$ for some $n\ge0$, and there are $x_1,\ldots,x_n\in L$ such that the products $x_1^{k_1}\cdots x_n^{k_n}$ with $0\le k_i<p$ are a basis of $L$ over $M$.
+
+  (b) For such $x_i$ and arbitrary $y_1,\ldots,y_n\in L$ there is exactly one $D\in\operatorname{Der}_M(L)$ with $D(x_i)=y_i$ for all $i$. So $\dim_L\operatorname{Der}_M(L)=n$.
+
+  (c) $M=\{x\in L:D(x)=0\text{ for all }D\in\operatorname{Der}_M(L)\}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.pure
+  capability: read
+  reason: Know purely inseparable extensions.

@@ -1,0 +1,42 @@
+id: ana.fredholm.false-strong.witness
+kind: witness
+cluster: ana-fredholm
+status: draft
+title: Shift only the tail
+gist: Operators that keep more and more basis vectors and shift the others converge to the identity at each vector.
+body: |-
+  *The example*
+
+  Let $H=\ell^2$ with the standard basis $e_1,e_2,\ldots$. For $n\ge1$ let
+  $$T_n(a_1,a_2,\ldots)=(a_1,\ldots,a_n,0,a_{n+1},a_{n+2},\ldots).$$
+  So $T_ne_k=e_k$ for $k\le n$ and $T_ne_k=e_{k+1}$ for $k>n$. We have $\|T_nx\|=\|x\|$. So $T_n$ is bounded and injective. Its image consists of all sequences with $a_{n+1}=0$, and it has the codimension $1$. So $T_n$ is a Fredholm operator with $\operatorname{ind}T_n=-1$.
+
+  For $x=(a_1,a_2,\ldots)$ let $r_n=\bigl(\sum_{k>n}|a_k|^2\bigr)^{1/2}$. The sequences $T_nx$ and $x$ have the same first $n$ components, and the norms of the rests are $r_n$. So $\|T_nx-x\|\le2r_n$, and this tends to $0$. So $T_nx\to x$ for all $x$. But the identity has the index $0$.
+
+  *What is true*
+
+  By [[ana.fredholm.perturbation]] (b) the claim holds if $\|T_n-T\|\to0$. In the example $\|T_n-1\|\ge\|e_{n+2}-e_{n+1}\|=\sqrt2$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.fredholm.false-strong
+requires:
+- atom: ana.fredholm.operator
+  capability: apply
+  reason: Compute the index of a shift.
+- atom: ana.fredholm.perturbation
+  capability: read
+  reason: Know what is true for the norm.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/FalseStrong.lean
+  declaration: Arche.Lessons.FredholmOperators.FalseStrong.witness
+  scope: 'The operators T_n of the text on ℓ², with the components numbered from zero: they preserve the norm, have
+    codimension one and index -1, satisfy ‖T_n x - x‖ ≤ 2 r_n, and converge at each vector to the identity, so the
+    claim, stated for all complex Hilbert spaces, is false. Also ‖T_n - 1‖ ≥ √2. The true version for convergence
+    in the norm is the theorem `norm_version` of the same file.'

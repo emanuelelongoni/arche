@@ -1,42 +1,11 @@
 import Mathlib
+import Arche.Lessons.CodesAndInformation.GilbertVarshamov
 
 namespace Arche.Lessons.CodesAndInformation.RandomCode
 open Finset
+open GilbertVarshamov (W ball volume)
 noncomputable section
 
-abbrev W (K : Type) (n : ℕ) := Fin n → K
-variable {K : Type} [Field K] [DecidableEq K] [Fintype K] {n r : ℕ}
-
-def ball (K : Type) [Field K] [DecidableEq K] [Fintype K] (n t : ℕ) :=
-  univ.filter (fun x : W K n => hammingNorm x ≤ t)
-
-lemma volume (K : Type) [Field K] [DecidableEq K] [Fintype K] (n t : ℕ) :
-    #(ball K n t) ≤ ∑ i ∈ range (t+1), n.choose i * (Fintype.card K - 1)^i := by
-  let extend (s : Finset (Fin n)) (a : s → {x : K // x ≠ 0}) : W K n :=
-    fun j => if e : j ∈ s then (a ⟨j,e⟩).val else 0
-  let layer (s : Finset (Fin n)) := univ.image (extend s)
-  let shell (i : ℕ) := (univ.powersetCard i).biUnion layer
-  have cover : ball K n t ⊆ (range (t+1)).biUnion shell := by
-    intro x hx
-    let s := univ.filter (fun j => x j ≠ 0)
-    have hs : s.card ≤ t := (mem_filter.mp hx).2
-    refine mem_biUnion.mpr ⟨s.card, mem_range.mpr (by omega), mem_biUnion.mpr
-      ⟨s, mem_powersetCard.mpr ⟨subset_univ _,rfl⟩, ?_⟩⟩
-    refine mem_image.mpr ⟨fun j => ⟨x j.val,(mem_filter.mp j.property).2⟩,mem_univ _,?_⟩
-    ext j
-    by_cases h : x j = 0 <;> simp [extend,s,h]
-  apply (card_le_card cover).trans
-  apply card_biUnion_le.trans
-  apply sum_le_sum
-  intro i _
-  apply card_biUnion_le.trans
-  calc
-    _ ≤ ∑ _s ∈ (univ : Finset (Fin n)).powersetCard i, (Fintype.card K - 1)^i := by
-      apply sum_le_sum
-      intro s hs
-      apply card_image_le.trans
-      simp [Fintype.card_subtype_compl,(mem_powersetCard.mp hs).2]
-    _ = _ := by simp [card_powersetCard]
 abbrev B (m : ℕ) := Fin m → ZMod 2
 variable {k n : ℕ}
 

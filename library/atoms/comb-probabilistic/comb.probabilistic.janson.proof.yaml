@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  The inequality [[prob.percolation.harris]] holds for the elements of $\Omega$ in the place of edges. For an increasing event $A$ and a decreasing one $F$ it says that $P(A\cap F)\le P(A)P(F)$, and for two decreasing events that $P(F\cap F')\ge P(F)P(F')$.
+  The inequality [[prob.percolation.harris]] holds for the elements of $\Omega$ in the place of edges. The elements may have different probabilities, since its proof treats one edge after the other and never compares two of them. For an increasing event $A$ and a decreasing one $F$ it gives, with the complement of $F$, that $P(A\cap F)\le P(A)P(F)$, and for two decreasing events, with both complements, that $P(F\cap F')\ge P(F)P(F')$.
 
   *Step 1.* The lower bound holds. The events that $B_i$ does not happen are decreasing, so the probability of their intersection is at least the product.
 
-  *Step 2.* Let $N_i$ be the event that none of $B_1,\ldots,B_{i-1}$ happens. If $P(N_i)>0$, then $P(B_i\mid N_i)\ge P(B_i)-\sum_{j<i,\,S_j\cap S_i\ne\emptyset}P(B_i\cap B_j)$. We may assume $P(B_i)>0$. Let $F$ be the event that no $B_j$ with $j<i$ and $S_j\cap S_i=\emptyset$ happens, and $E$ the event that no $B_j$ with $j<i$ and $S_j\cap S_i\ne\emptyset$ happens. So $N_i=E\cap F$ and
+  *Step 2.* If $P(N_i)>0$ for the event $N_i$ that none of $B_1,\ldots,B_{i-1}$ happens, then $P(B_i\mid N_i)\ge P(B_i)-\sum_{j<i,\,S_j\cap S_i\ne\emptyset}P(B_i\cap B_j)$. We may assume $P(B_i)>0$. Let $F$ be the event that no $B_j$ with $j<i$ and $S_j\cap S_i=\emptyset$ happens, and $E$ the event that no $B_j$ with $j<i$ and $S_j\cap S_i\ne\emptyset$ happens. So $N_i=E\cap F$ and
   $$P(B_i\mid E\cap F)\ge P(B_i\cap E\mid F)=P(B_i\mid F)\,P(E\mid B_i\cap F).$$
   As $B_i$ and $F$ depend on disjoint sets of elements, $P(B_i\mid F)=P(B_i)$. Under the condition $B_i$ the elements of $S_i$ are in $R$, and the others are still independent. So Harris's inequality can be applied to this conditional probability, and $P(B_j\mid B_i\cap F)\le P(B_j\mid B_i)$. So $P(E\mid B_i\cap F)\ge1-\sum_jP(B_j\mid B_i)$. Multiply by $P(B_i)$.
 
@@ -42,7 +42,8 @@ steps:
   output: The lower bound holds.
   title: The lower bound
 - id: s2
-  output: Let $N_i$ be the event that none of $B_1,\ldots,B_{i-1}$ happens.
+  output: If $P(N_i)>0$ for the event $N_i$ that none of $B_1,\ldots,B_{i-1}$ happens, then $P(B_i\mid N_i)\ge
+    P(B_i)-\sum_{j<i,\,S_j\cap S_i\ne\emptyset}P(B_i\cap B_j)$.
   title: One conditional probability
 - id: s3
   output: The upper bound holds.
@@ -55,3 +56,10 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Probabilistic/Janson.lean
+  declaration: Arche.Lessons.Probabilistic.Janson.janson
+  scope: Both bounds hold for a random subset with a separate probability for each element, by Harris's inequality
+    (from the FKG inequality of Mathlib) applied also to the law conditioned on one event, with the conditional
+    bound multiplied by the probability of the condition. The limit exp(-c^3/6) for triangle-free random graphs
+    is proved with the exact values of mu and Delta.

@@ -6,7 +6,7 @@ title: Infinite trees and their paths
 gist: A computable infinite binary tree need not have a computable path, but it always has one that is barely more
   complicated.
 body: |-
-  A *tree* is a set $T$ of finite sequences of zeros and ones that contains with each sequence all its beginnings. A *path* is an infinite sequence all of whose finite beginnings are in $T$. Every infinite tree has a path (Kőnig).
+  A *tree* is a set $T$ of finite sequences of zeros and ones that contains with each sequence all its beginnings. A *path* is an infinite sequence all of whose finite beginnings are in $T$. Every infinite tree has a path by Kőnig's lemma [[comb.ramsey.konig]].
 
   (a) (Kleene) There is a decidable infinite tree without a computable path.
 
@@ -22,3 +22,6 @@ requires:
 - atom: logic.degrees.jump
   capability: read
   reason: Know the jump.
+- atom: comb.ramsey.konig
+  capability: read
+  reason: Know that an infinite tree with finite branching has a path.

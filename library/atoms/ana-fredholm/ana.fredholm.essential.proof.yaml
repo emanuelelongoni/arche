@@ -1,0 +1,93 @@
+id: ana.fredholm.essential.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Look for almost eigenvectors in small subspaces
+gist: If a self-adjoint operator is bounded below on the complement of a space of finite dimension, it is Fredholm,
+  and otherwise one finds an orthonormal sequence.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\lambda\in\mathbb C$ is not real, $A-\lambda$ is invertible. Let $\lambda=\alpha+i\beta$ with real $\alpha$ and $\beta\ne0$. As $\langle(A-\alpha)x,x\rangle$ is real, $\|(A-\lambda)x\|^2=\|(A-\alpha)x\|^2+\beta^2\|x\|^2\ge\beta^2\|x\|^2$. So $A-\lambda$ is injective, its image is closed, and the inverse on the image is bounded. The perpendicular complement of the image is the kernel of $A-\bar\lambda$, and this is $0$ for the same reason.
+
+  *Step 2.* If $A-\lambda$ is a Fredholm operator, there is no orthonormal sequence with $\|(A-\lambda)e_n\|\to0$. By [[ana.fredholm.atkinson]] there is $S$ such that $F=1-S(A-\lambda)$ has finite rank. Let $(e_n)$ be an orthonormal sequence. For $y\in H$ we have $\langle Fe_n,y\rangle=\langle e_n,F^*y\rangle\to0$, because $\sum_n|\langle e_n,F^*y\rangle|^2<\infty$ by [[ana.hilbert.orthonormal]] (a). As $FH$ has finite dimension, $\|Fe_n\|\to0$. If also $\|(A-\lambda)e_n\|\to0$, then $e_n=S(A-\lambda)e_n+Fe_n\to0$, but $\|e_n\|=1$.
+
+  *Step 3.* If $A-\lambda$ is not a Fredholm operator, there is an orthonormal sequence with $\|(A-\lambda)e_n\|\to0$. By the first step $\lambda$ is real. Let $B=A-\lambda$, so $B=B^*$. Suppose first that there are a subspace $E$ of finite dimension and $c>0$ with $\|Bx\|\ge c\|x\|$ for all $x$ that are perpendicular to $E$. Let $E^\perp$ be the perpendicular complement of $E$. Then $\ker B\cap E^\perp=0$, so $\dim\ker B\le\dim E$. The image $B(E^\perp)$ is closed, because $B$ is bounded below on the complete space $E^\perp$. So $BH=B(E^\perp)+B(E)$ is closed too, as the sum of a closed space and one of finite dimension. The perpendicular complement of $BH$ is $\ker B^*=\ker B$. So the codimension of $BH$ is finite, and $B$ is a Fredholm operator, a contradiction. So there are no such $E$ and $c$. Choose $e_1,e_2,\ldots$ one after the other: if $e_1,\ldots,e_{n-1}$ are chosen, let $E$ be their span, and choose $e_n$ perpendicular to $E$ with $\|e_n\|=1$ and $\|Be_n\|<\frac1n$.
+
+  *Step 4.* If $K$ is compact, $\sigma_{\mathrm{ess}}(A+K)=\sigma_{\mathrm{ess}}(A)$. By [[ana.fredholm.perturbation]] (a) $A-\lambda$ is a Fredholm operator if and only if $A+K-\lambda$ is one.
+
+  *Step 5.* If $\lambda\in\sigma(A)$ and $B=A-\lambda$ is a Fredholm operator, then $0<\dim\ker B<\infty$, and $A-\mu$ is invertible for all $\mu\ne\lambda$ near to $\lambda$. By the first step $\lambda$ is real, so $B=B^*$. By [[ana.fredholm.atkinson]] $BH$ is closed. So $BH$ is the perpendicular complement of $\ker B^*=\ker B$, and $H=\ker B\oplus BH$. The operator $B$ maps $BH$ to itself, and this map $B_1:BH\to BH$ is injective and surjective. By [[ana.fredholm.atkinson]] there is $S$ such that $SB$ is the identity on $BH$. So $\|x\|\le\|S\|\|B_1x\|$, and $B_1$ has a bounded inverse. If $\ker B=0$, then $B$ is invertible, and $\lambda\notin\sigma(A)$. So $\ker B\ne0$. If $BH=0$, the map $B_1-\nu$ is invertible for all $\nu$. Otherwise it is invertible for all small $\nu$ by [[ana.contract.perturbation]]. For $\nu\ne0$ the operator $B-\nu$ is $-\nu$ on $\ker B$ and $B_1-\nu$ on $BH$. So it is invertible for all small $\nu\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  For the operator $(Af)(t)=tf(t)$ on $L^2([0,1])$ the essential spectrum is $[0,1]$. By (b) this is so for $A+K$ too. But $A+K$ can have eigenvalues, while $A$ has none.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.essential
+requires:
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Use an inverse up to finite rank.
+- atom: ana.fredholm.perturbation
+  capability: apply
+  reason: Add a compact operator.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Use perpendicular complements.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: Show that coefficients of a vector in an orthonormal sequence tend to zero.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Show that invertible operators form an open set.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\lambda\in\mathbb C$ is not real, $A-\lambda$ is invertible.
+  title: Numbers that are not real
+- id: s2
+  output: If $A-\lambda$ is a Fredholm operator, there is no orthonormal sequence with $\|(A-\lambda)e_n\|\to0$.
+  title: Fredholm operators have no such sequence
+- id: s3
+  output: If $A-\lambda$ is not a Fredholm operator, there is an orthonormal sequence with $\|(A-\lambda)e_n\|\to0$.
+  title: Operators that are not Fredholm have one
+  after:
+  - s1
+- id: s4
+  output: If $K$ is compact, $\sigma_{\mathrm{ess}}(A+K)=\sigma_{\mathrm{ess}}(A)$.
+  title: Compact perturbations
+- id: s5
+  output: If $\lambda\in\sigma(A)$ and $B=A-\lambda$ is a Fredholm operator, then $0<\dim\ker B<\infty$, and $A-\mu$
+    is invertible for all $\mu\ne\lambda$ near to $\lambda$.
+  title: The rest of the spectrum
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A=A^*$
+  used_in:
+  - s1
+  - s3
+  - s5
+- hypothesis: $K$ is compact
+  used_in:
+  - s4
+- hypothesis: $K=K^*$ in part (b)
+  used_in: []
+  note: It only makes $A+K$ self-adjoint, so that its essential spectrum is defined.
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Essential.lean
+  declaration: Arche.Lessons.FredholmOperators.Essential.essential
+  scope: The inclusion of the essential spectrum in the spectrum and parts (a), (b) and (c), for every self-adjoint
+    operator on a complex Hilbert space, by the five steps of the text. In step 3 the orthonormal sequence is chosen
+    one vector after the other, with the bound 1/(n+1) for the numbers n = 0, 1, …. Part (b) is proved without using
+    K = K*. The remarks on multiplication by t on L²([0,1]) are the theorem `remarks` of the same file. The
+    spectrum [0,1] of this operator and the absence of eigenvectors are taken from the certificate of
+    ana.hilbert.false-eigenvalue.witness (HilbertSpaces.FalseEigenvalue.counterexample). New here are the essential
+    spectrum and a self-adjoint K of finite rank for which A+K has the eigenvalue 0, found by compressing A to the
+    complement of one vector.

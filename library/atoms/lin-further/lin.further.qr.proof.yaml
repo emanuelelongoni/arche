@@ -1,0 +1,111 @@
+id: lin.further.qr.proof
+kind: proof
+cluster: lin-further
+status: draft
+title: Compare with the powers of the matrix
+gist: The product of the first unitary factors is the unitary factor of a power, and in a high power the largest
+  eigenvalues separate.
+body: |-
+  *The idea*
+
+  One can show that $A_{k+1}=\widehat Q^{-1}A\widehat Q$, where $\widehat Q$ is the unitary factor of $A^k$. In a basis of eigenvectors $A^k$ is easy to describe. Up to factors on the right that are triangular, it tends to a fixed matrix.
+
+  *The argument*
+
+  Call an upper triangular matrix with positive diagonal entries *positive*. Products and inverses of positive matrices are positive. We write $Q^*=Q^{-1}$ for unitary $Q$.
+
+  *Step 1.* Each invertible $M$ is in exactly one way a product $QR$ with $Q$ unitary and $R$ positive. The columns $m_1,\ldots,m_n$ of $M$ are independent. Subtract from $m_j$ its orthogonal projection to the span of $m_1,\ldots,m_{j-1}$, and divide by the length. This gives an orthonormal basis $q_1,\ldots,q_n$ in which $m_j$ is a combination of $q_1,\ldots,q_j$ with a positive last coefficient. This is $M=QR$. If $QR=Q'R'$, then $Q'^*Q=R'R^{-1}$ is unitary and positive. Its inverse is upper triangular and is equal to its conjugate transpose, which is lower triangular. So it is diagonal with positive entries of absolute value $1$, that is, $1$.
+
+  *Step 2.* If $M_k\to1$ and $M_k=Q_k'R_k'$ with the factors of the first step, then $Q'_k\to1$ and $R'_k\to1$. The construction in the first step consists of finitely many sums, products and divisions by lengths that are not $0$. So $Q'$ and $R'$ depend continuously on $M$, and $1=1\cdot1$.
+
+  *Step 3.* With $\widehat Q_k=Q_1\cdots Q_k$ and $\widehat R_k=R_k\cdots R_1$ we have $A_{k+1}=\widehat Q_k^*A\widehat Q_k$ and $A^k=\widehat Q_k\widehat R_k$. We have $A_{k+1}=R_kQ_k=Q_k^*A_kQ_k$, and the first claim follows by induction. So $A\widehat Q_{k-1}=\widehat Q_{k-1}A_k=\widehat Q_{k-1}Q_kR_k=\widehat Q_kR_k$. With the second claim for $k-1$ this gives $A^k=A\widehat Q_{k-1}\widehat R_{k-1}=\widehat Q_kR_k\widehat R_{k-1}=\widehat Q_k\widehat R_k$.
+
+  By [[lin.operator.diagonalisable]] $A=X\Lambda X^{-1}$ with an invertible $X$, as the eigenvalues are different. By [[lin.further.triangular-permutation]] $X^{-1}=LPU$ with $L$ lower triangular with ones on the diagonal, a permutation matrix $P$ and an upper triangular $U$. Let $XP=QR$ be the factors of the first step, and let $\Lambda'=P^{-1}\Lambda P$. This is a diagonal matrix with the same entries in another order.
+
+  *Step 4.* There are matrices $F_k\to0$ with $A^k=QR(1+F_k)\Lambda'^kU$. The entry of $\Lambda^kL\Lambda^{-k}$ at the place $(i,j)$ is $L_{ij}(\lambda_i/\lambda_j)^k$. It is $0$ for $i<j$, it is $1$ for $i=j$, and it tends to $0$ for $i>j$, because then $|\lambda_i|<|\lambda_j|$. So $\Lambda^kL\Lambda^{-k}=1+E_k$ with $E_k\to0$. So
+  $$A^k=X\Lambda^kLPU=X(1+E_k)\Lambda^kPU=X(1+E_k)P\Lambda'^kU=XP(1+P^{-1}E_kP)\Lambda'^kU.$$
+  Take $F_k=P^{-1}E_kP$.
+
+  *Step 5.* We have $\widehat Q_k=QQ'_kS_k$ with unitary matrices $Q'_k\to1$ and diagonal matrices $S_k$ whose entries have the absolute value $1$. Write $R(1+F_k)R^{-1}=Q'_kR'_k$ with the factors of the first step. The left side tends to $1$, so $Q'_k\to1$ by the second step. By the fourth step $A^k=QQ'_k\,(R'_kR\Lambda'^kU)$. The matrix in parentheses is upper triangular and invertible. So it is $S_kR''_k$ with a diagonal matrix $S_k$ of numbers of absolute value $1$ and a positive $R''_k$. By the uniqueness in the first step and by the third step $\widehat Q_k=QQ'_kS_k$.
+
+  *Step 6.* The claims (a), (b) and (c) hold. The matrix $B=Q^*AQ$ is upper triangular with the diagonal of $\Lambda'$. For $Q=XPR^{-1}$ gives $B=RP^{-1}X^{-1}AXPR^{-1}=R\Lambda'R^{-1}$. By the third and the fifth step
+  $$A_{k+1}=S_k^*\,(Q'^*_kBQ'_k)\,S_k,\qquad Q'^*_kBQ'_k\to B.$$
+  The multiplication by $S_k^*$ and $S_k$ multiplies each entry by a number of absolute value $1$ and does not change the diagonal. So the entries below the diagonal tend to $0$, and the diagonal tends to that of $\Lambda'$. This is (a) and (b). If the upper left blocks of $X^{-1}$ are invertible, one can take $P=1$ by [[lin.further.triangular-permutation]]. Then $\Lambda'=\Lambda$, which is (c). For $A=\begin{pmatrix}-2&1\\0&1\end{pmatrix}$ all $A_k$ are upper triangular, and the upper right entry changes its sign in each step. So the entries above the diagonal need not converge. $\blacksquare$
+
+  *Remarks*
+
+  The entry at the place $(i,j)$ with $i>j$ in $E_k$ decreases like $|\lambda_i/\lambda_j|^k$. So the iteration can be slow if two eigenvalues have almost the same absolute value. It need not be: if $A$ is diagonal with positive entries, all $A_k$ are equal to $A$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.further.qr
+requires:
+- atom: lin.further.triangular-permutation
+  capability: apply
+  reason: Factor the inverse of the matrix of eigenvectors.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Orthonormalise the columns of an invertible matrix step by step.
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Obtain a basis of eigenvectors from different eigenvalues.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each invertible $M$ is in exactly one way a product $QR$ with $Q$ unitary and $R$ positive.
+  title: The factors exist and are unique
+- id: s2
+  output: If $M_k\to1$ and $M_k=Q_k'R_k'$ with the factors of the first step, then $Q'_k\to1$ and $R'_k\to1$.
+  title: The factors depend continuously on the matrix
+  after:
+  - s1
+- id: s3
+  output: With $\widehat Q_k=Q_1\cdots Q_k$ and $\widehat R_k=R_k\cdots R_1$ we have $A_{k+1}=\widehat Q_k^*A\widehat
+    Q_k$ and $A^k=\widehat Q_k\widehat R_k$.
+  title: Products of factors
+  after:
+  - s1
+- id: s4
+  output: There are matrices $F_k\to0$ with $A^k=QR(1+F_k)\Lambda'^kU$.
+  title: The powers
+  after:
+  - s1
+- id: s5
+  output: We have $\widehat Q_k=QQ'_kS_k$ with unitary matrices $Q'_k\to1$ and diagonal matrices $S_k$ whose entries
+    have the absolute value $1$.
+  title: Unitary factors up to phases
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+- id: s6
+  output: The claims (a), (b) and (c) hold.
+  title: The limit
+  after:
+  - s3
+  - s5
+hypotheses:
+- hypothesis: The absolute values of the eigenvalues are different.
+  used_in:
+  - s4
+  - s6
+- hypothesis: No eigenvalue is $0$.
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Linear/QR.lean
+  declaration: Arche.Lessons.MissingAlgebra.Linear.QR.qr
+  scope: 'The whole statement for complex matrices of every size: existence and uniqueness of the factors, existence
+    of the iteration, unitary equivalence, (a), (b), (c), and an example whose entry above the diagonal does not
+    converge. Follows the six steps, with Gram–Schmidt and its continuity in QRFactors.lean and the factorisation
+    L P U from its own certificate. The rate of convergence in the remarks is not formalised. The iteration is indexed
+    from 0.'

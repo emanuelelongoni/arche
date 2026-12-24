@@ -1,0 +1,28 @@
+id: fld.descent.vector-spaces
+kind: statement
+cluster: fld-descent
+status: draft
+title: Galois descent for vector spaces
+gist: A vector space over a Galois extension with a compatible action of the group comes from exactly one space
+  over the smaller field.
+body: |-
+  Let $L/K$ be a finite Galois extension with the group $G$. Let $V$ be a vector space over $L$, of any dimension. A *semilinear action* of $G$ on $V$ is an action by additive maps with
+  $$\sigma(av)=\sigma(a)\,\sigma(v)\qquad\text{for }\sigma\in G,\ a\in L,\ v\in V.$$
+  Let $V^G=\{v\in V:\sigma(v)=v\text{ for all }\sigma\in G\}$. This is a vector space over $K$.
+
+  (a) The map $L\otimes_KV^G\to V$, $a\otimes v\mapsto av$ is an isomorphism. So every basis of $V^G$ over $K$ is a basis of $V$ over $L$.
+
+  (b) Let $W$ be a vector space over $K$, and let $G$ act on $L\otimes_KW$ by $\sigma(a\otimes w)=\sigma(a)\otimes w$. Then the fixed elements are the $1\otimes w$ with $w\in W$.
+
+  (c) Let $V$ and $V'$ have semilinear actions. The linear maps $V\to V'$ over $L$ that commute with $G$ correspond to the linear maps $V^G\to V'^G$ over $K$ by restriction.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know finite Galois extensions and their groups.
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Know the space obtained by extending the scalars.

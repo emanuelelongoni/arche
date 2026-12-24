@@ -1,0 +1,32 @@
+id: ring.primary.decomposition
+kind: statement
+cluster: ring-primary
+status: draft
+title: Primary decomposition
+gist: Every ideal of a Noetherian ring is a finite intersection of primary ideals, and part of this decomposition
+  does not depend on choices.
+body: |-
+  Let $R$ be a commutative Noetherian ring. An ideal $Q\ne R$ is *primary* if $ab\in Q$ implies $a\in Q$ or $b^n\in Q$ for some $n\ge1$. Then its radical $P=\sqrt Q=\{b:b^n\in Q\text{ for some }n\ge1\}$ is a prime ideal, and $Q$ is called *$P$-primary*.
+
+  Let $I\ne R$ be an ideal.
+
+  (a) There are primary ideals with $I=Q_1\cap\cdots\cap Q_r$. One can choose them such that the prime ideals $P_i=\sqrt{Q_i}$ are different and no $Q_i$ contains the intersection of the others. Such a decomposition is called *minimal*.
+
+  (b) In a minimal decomposition $P_1,\ldots,P_r$ are exactly the prime ideals of the form $(I:x)=\{a\in R:ax\in I\}$ with $x\in R$. So they are determined by $I$. They are called the *associated* prime ideals of $I$.
+
+  (c) If $P_i$ contains no other $P_j$, then
+  $$Q_i=\{a\in R:sa\in I\text{ for some }s\in R\setminus P_i\}.$$
+  So this $Q_i$ is determined by $I$ too. It is called an *isolated* component.
+
+  The other components, which are called *embedded*, are not determined in general.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Know Noetherian rings.
+- atom: ring.spec.prime
+  capability: read
+  reason: Know prime ideals.

@@ -11,10 +11,10 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. We have $B_j=\frac1{\sqrt2}\sum_iU_je_i\otimes e_i$, so $\langle B_j,B_k\rangle=\frac12\operatorname{tr}(U_j^*U_k)$. This is $1$ for $j=k$ and $0$ otherwise, since $X$, $Z$ and $XZ$ and their products have the trace $0$. The component of $\psi\otimes\Phi=\frac1{\sqrt2}\sum_k\psi\otimes e_k\otimes e_k$ along $B_j$ is
+  *Step 1.* Part (a) holds. We have $B_j=\frac1{\sqrt2}\sum_iU_je_i\otimes e_i$, so $\langle B_j,B_k\rangle=\frac12\operatorname{tr}(U_j^*U_k)$. This is $1$ for $j=k$, since $U_j^*U_j=1$. For $j\ne k$ the matrix $U_j^*U_k$ is $X$, $Z$ or $XZ$ up to the sign. These three have the trace $0$, so the inner product is $0$. The component of $\psi\otimes\Phi=\frac1{\sqrt2}\sum_k\psi\otimes e_k\otimes e_k$ along $B_j$ is
   $$\frac12\sum_{i,k}\langle U_je_i,\psi\rangle\langle e_i,e_k\rangle\,e_k=\frac12\sum_k\langle e_k,U_j^*\psi\rangle e_k=\frac12U_j^*\psi.$$
 
-  *Step 2.* Parts (b) and (c) hold. The outcome $j$ has as probability the square of the length of $\frac12U_j^*\psi$, which is $\frac14$. After the outcome $j$ the state of Bob's part is this component, divided by its length. For (c) write the joint vector as $\sum_mr_m\otimes\psi_m$ with an orthonormal basis $r_m$ of $R$. The identity in (a) is linear in $\psi$. So after the outcome $j$ and Bob's correction the state is $\sum_mr_m\otimes\psi_m$. $\blacksquare$
+  *Step 2.* Parts (b) and (c) hold. The outcome $j$ has as probability the square of the length of $\frac12U_j^*\psi$, which is $\frac14$. After the outcome $j$ the state of Bob's part is this component, divided by its length. For (c) write the joint vector as $\sum_mr_m\otimes\psi_m$ with an orthonormal basis $r_m$ of $R$. The identity in (a) is linear in $\psi$. So after the outcome $j$ and Bob's correction the state is $\sum_mr_m\otimes\psi_m$. If the joint state is mixed, it is a sum $\sum_lp_l\Psi_l\Psi_l^*$ with $p_l\ge0$ and unit vectors $\Psi_l$. Each $\Psi_l$ gives the outcome $j$ with the same probability $\frac14$ and is carried over, so the sum is carried over too. $\blacksquare$
 
   *Remarks*
 
@@ -40,3 +40,10 @@ steps:
   title: The procedure
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Quantum/Teleportation.lean
+  declaration: Arche.Lessons.Quantum.Teleportation.teleportation
+  scope: All three parts in coordinates and by the steps of the text, where the state after an outcome with the
+    projection P is PρP divided by its trace, and Bob's state is the partial trace. Part (c) is proved for every
+    system R of finite dimension, for joint vectors and then for arbitrary mixed states of R and the qubit; the
+    remark that Bob's part is 1/2 before he learns j is the separate theorem `no_signal`.

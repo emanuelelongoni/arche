@@ -1,0 +1,30 @@
+id: prob.mixing.coupling
+kind: statement
+cluster: prob-mixing
+status: draft
+title: The coupling bound
+gist: The distance of two copies of a chain is at most the chance that they have not met.
+body: |-
+  Let $P=(p_{xy})$ be a stochastic matrix on a finite nonempty set $S$. A *coupling* of the chain with itself is a stochastic matrix $W$ on $S\times S$ with
+  $$\sum_{y'}W_{(x,y),(x',y')}=p_{xx'},\qquad\sum_{x'}W_{(x,y),(x',y')}=p_{yy'}$$
+  for all $x,y,x',y'\in S$. So $W$ moves two walkers together, and each of them, seen alone, moves by $P$. Let $(X_t,Y_t)$ be the chain with the matrix $W$ that starts at $(x,y)$.
+
+  (a) $\|P^t_x-P^t_y\|\le P_{(x,y)}(X_t\ne Y_t)$ for all $t\ge0$.
+
+  (b) Suppose that $W_{(z,z),(x',y')}=0$ for all $z$ and all $x'\ne y'$, so that walkers who have met stay together. Let $T$ be the first $t\ge0$ with $X_t=Y_t$. Then $\|P^t_x-P^t_y\|\le P_{(x,y)}(T>t)$. If $\pi$ is a stationary distribution, then
+  $$d(t)=\max_x\|P^t_x-\pi\|\le\max_{x,y}P_{(x,y)}(T>t).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.time
+  capability: read
+  reason: Know the distance to equilibrium after some steps.
+- atom: prob.chains.chain
+  capability: read
+  reason: Know the probabilities of a chain that starts in a given state.
+relations:
+- relation: generalises
+  target: lin.positive.convergence.proof-by-coupling
+  reason: It isolates the bound that the proof uses for independent walkers.

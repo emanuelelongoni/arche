@@ -30,7 +30,7 @@ Each element stands once in every row. So each row is a permutation of the six e
 Take a row and a column, for instance the row of $r$ and the column of $s$. Apply first the one permutation and then the other, to any element you like. Then do it [in the other order][^graph].
 
 [^graph]: ![graph]
-  The six elements of $S_3$. On the left the row of $r$ moves them, on the right the column of $r$ does. The outer triangle is $e, r, r^2$, and the inner one, in the same places, $s, sr, sr^2$. On the left the inner triangle turns the other way.
+  The row of $r$ moves the six elements along the arrows. The column of $s$ exchanges the two ends of each short line. It does not matter which of the two one does first.
 
 You get the same result. And this is so for every row and every column, although $S_3$ is not commutative. Why?
 
@@ -56,7 +56,7 @@ Why is there an inverse in $\rho(g)$? Compute $\rho(g)(\rho(h)(x))$.
 It is $xh^{-1}g^{-1} = x(gh)^{-1}$, so $\rho(g)\rho(h) = \rho(gh)$. Without the inverse the order would be turned round, and $\rho$ would not be a homomorphism.
 :::
 
-So $\rho(G)$ is a second copy of $G$ in $\operatorname{Sym}(G)$. For $S_3$ we have two subgroups with six elements each, among the $720$ permutations of six things.
+In the table, $\lambda(g)$ is the row of $g$, and $\rho(g)$ is the column of $g^{-1}$. Since $\rho(g)$ sends $e$ to $g^{-1}$, different elements give different permutations. So $\rho(G)$ is a second copy of $G$ in $\operatorname{Sym}(G)$. Among the $720$ permutations of the six elements of $S_3$ we have two subgroups with six elements each. They are different, for $S_3$ is not commutative.
 
 What do such subgroups look like?
 
@@ -97,7 +97,7 @@ respects the action, if $G$ moves its own elements by left multiplication.
 :::
 
 [^names]: ![names]
-  The corners of a square, with the lower left corner as the chosen point. On the left the rotations give the names. On the right the half turn $b$ and the reflections $a$ and $c$ in the two middle lines do.
+  The corners of a square, with the lower left corner as the chosen point. On the left the rotations give the names, and $r$ is now the quarter turn. On the right the half turn $b$ and the reflections $a$ and $c$ in the two middle lines do.
 
 So up to the names of the points there is only one regular action of a group: that by its left translations. In the picture two different groups with four elements act regularly on the corners of the square. The first is cyclic, and the second is not.
 
@@ -126,7 +126,7 @@ Let $G$ be any group. The centraliser of $\lambda(G)$ in $\operatorname{Sym}(G)$
 :::
 
 :::atom grp.permutations.regular-representations-centralise.proof-a-map-commuting-with-left-translations-is-a-right-translation | One value decides
-If $f$ commutes with all left translations, let $c = f(e)$. Then $f(g) = gc$ for every $g$, so $f = \rho(c^{-1})$. Conversely, every right translation commutes with every left translation, because $(gx)h^{-1} = g(xh^{-1})$.
+If $f$ commutes with all left translations, we have seen that $f(g) = gc$ with $c = f(e)$. So $f = \rho(c^{-1})$. Conversely, every right translation commutes with every left translation, because $(gx)h^{-1} = g(xh^{-1})$.
 
 If $f$ commutes with all right translations, then $f(xh^{-1}) = f(x)h^{-1}$. Put $x = e$ and let $c = f(e)$ again. Since $h^{-1}$ runs through all of $G$, we get $f(y) = cy$ for every $y$. So $f = \lambda(c)$.
 :::
@@ -134,6 +134,8 @@ If $f$ commutes with all right translations, then $f(xh^{-1}) = f(x)h^{-1}$. Put
 Among the $720$ permutations of the elements of $S_3$, exactly six commute with all rows of the table, and they are the six columns.
 
 For the second half there is also a short way. Conjugation by $\iota$ exchanges $\lambda(G)$ and $\rho(G)$, and so it exchanges their centralisers. The computation says what the permutation is. The conjugation says why the two halves are really one.
+
+One can also read the theorem as a statement on symmetries. The permutations that commute with all left translations are the symmetries of the action of $G$ on itself. They form a group that is again a copy of $G$.
 
 :::pause
 Suppose that $G$ is abelian. What does the theorem say then about the permutations that commute with all left translations?
@@ -152,7 +154,7 @@ For the rotations of a square, this says that a permutation of the four corners 
 
 ## Problems
 
-Here $Z(G)$ is the centre of $G$, the set of the elements that commute with all others.
+Here $Z(G)$ is the centre of $G$, the set of the elements that commute with all others. An action is *free* if no element except $e$ leaves any point in its place, and *faithful* if no element except $e$ leaves every point in its place.
 
 ::problem x.grp.permutations.cayley.11
 

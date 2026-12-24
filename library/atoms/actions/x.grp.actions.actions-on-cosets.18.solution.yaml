@@ -12,11 +12,11 @@ body: |-
   | $C_3$ | $0$ | $0$ | $2$ | $1$ |
   | $S_3$ | $0$ | $0$ | $0$ | $1$ |
 
-  The first row counts the points. In the row of $C_2$: $(1\,2)$ fixes one of the three points of $S_3/C_2$, since it leaves only the point $3$ of $\lbrace 1, 2, 3 \rbrace$ in its place; it moves both cosets of $C_3$, being odd; and it fixes no element of $S_3/1 = S_3$. In the row of $C_3$: a $3$-cycle fixes no point of $\lbrace 1, 2, 3 \rbrace$, and $C_3$ is normal, so it fixes both of its own cosets.
+  The first row counts the points. In the row of $C_2$: $(1\,2)$ fixes one of the three points of $S_3/C_2$, since it leaves only the point $3$ of $\lbrace 1, 2, 3 \rbrace$ in its place; it moves both cosets of $C_3$, being odd; and it fixes no element of $S_3/1 = S_3$. In the row of $C_3$: a $3$-cycle fixes no point of $\lbrace 1, 2, 3 \rbrace$, and it fixes no element of $S_3$. But $C_3$ is normal, so it fixes both of its own cosets.
 
   (b) An entry is non-zero exactly when $L$ lies in a conjugate of $K$ ([[grp.actions.maps-between-coset-spaces]], part 3), so with the subgroups listed by increasing order, every entry below the diagonal is zero: the table is triangular. The diagonal entry for $K$ counts the cosets $aK$ with $a^{-1}Ka \le K$; as $a^{-1}Ka$ has the same finite order as $K$, this says $a^{-1}Ka = K$, that is $a \in N_{S_3}(K)$. So the diagonal entry is the number of cosets of $K$ inside $N_{S_3}(K)$, which is $[N_{S_3}(K) : K]$ (the same count is [[grp.actions.cosets-fixed-by-a-subgroup]]): $6, 1, 2, 1$. None is zero.
 
-  (c) By [[grp.actions.decomposition-into-orbits]], $X \cong a \cdot S_3/1 \sqcup b \cdot S_3/C_2 \sqcup c \cdot S_3/C_3 \sqcup d \cdot S_3/S_3$ for whole numbers $a, b, c, d$, and $X$ is determined by them. A point of a disjoint union is fixed by $L$ exactly when it is fixed in its piece, so each number $|X^L|$ is a weighted sum along the row of $L$ in the table, with weights $a, b, c, d$:
+  (c) By [[grp.actions.decomposition-into-orbits]], $X$ is a disjoint union of $a$ copies of $S_3/1$, $b$ copies of $S_3/C_2$, $c$ copies of $S_3/C_3$ and $d$ copies of $S_3/S_3$, written $X \cong a \cdot S_3/1 \sqcup b \cdot S_3/C_2 \sqcup c \cdot S_3/C_3 \sqcup d \cdot S_3/S_3$ for whole numbers $a, b, c, d$, and $X$ is determined by them. A point of a disjoint union is fixed by $L$ exactly when it is fixed in its piece, so each number $|X^L|$ is a weighted sum along the row of $L$ in the table, with weights $a, b, c, d$:
 
   $$\begin{aligned} |X^{S_3}| &= d, & |X^{C_3}| &= 2c + d, \\ |X^{C_2}| &= b + d, & |X^{1}| &= 6a + 3b + 2c + d . \end{aligned}$$
 

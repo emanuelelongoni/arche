@@ -41,28 +41,24 @@ An equivariant map $f$ is known as soon as $f(x_0)$ is known, for every point of
 And a point $y$ can be the value $f(x_0)$ exactly when every element that leaves $x_0$ in its place also leaves $y$ in its place.
 :::
 
-The last condition is necessary, as with the reflection. Why is it sufficient? We should like to define $f(g \cdot x_0) = g \cdot y$. But the point $g \cdot x_0$ may have another name $g' \cdot x_0$. Then $g^{-1}g'$ leaves $x_0$ in its place. So it also leaves $y$ in its place, and $g \cdot y = g' \cdot y$.
+The last condition is necessary, as with the reflection. Why is it sufficient? We should like to define $f(g \cdot x_0) = g \cdot y$. But the point $g \cdot x_0$ may have another name $g' \cdot x_0$. Then $g^{-1}g'$ leaves $x_0$ in its place. So it also leaves $y$ in its place, and $g \cdot y = g' \cdot y$. And $f$ is equivariant, since $f(h \cdot (g \cdot x_0)) = hg \cdot y = h \cdot f(g \cdot x_0)$.
 
-Take for $X$ the cosets of a subgroup $H$, and for $x_0$ the coset $H$. Its stabiliser is $H$. Write $X^H$ for the set of points of a set $X$ that every element of $H$ leaves in their places.
+Now let the first set consist of the cosets of a subgroup $H$, and let $x_0$ be the coset $H$. Its stabiliser is $H$. Write $Y^H$ for the set of points of $Y$ that every element of $H$ leaves in their places.
 
 :::atom grp.actions.maps-between-coset-spaces | Maps out of a coset space
-Let $H$ be a subgroup of $G$, and let $G$ act on $X$. For every point $x$ in $X^H$ there is exactly one equivariant map $f \colon G/H \to X$ with $f(H) = x$, namely
+Let $H$ be a subgroup of $G$, and let $G$ act on $Y$. For every point $y$ in $Y^H$ there is exactly one equivariant map $f \colon G/H \to Y$ with $f(H) = y$, namely
 
-$$f(gH) = g \cdot x .$$
+$$f(gH) = g \cdot y .$$
 
-There are no other equivariant maps. So they correspond to the points in $X^H$.
+There are no other equivariant maps. So they correspond to the points in $Y^H$.
 :::
 
-The name $X^H$ stands for a set of points, and we have found that it is also a set of maps. To look for maps out of $G/H$, look for points that $H$ does not move.
+The name $Y^H$ stands for a set of points, and we have found that it is also a set of maps. To look for maps out of $G/H$, look for points that $H$ does not move.
 
 :::pause
-Let $X = G/K$ be the cosets of another subgroup. When does $H$ leave the coset $aK$ in its place?
+Let $Y = G/K$ consist of the cosets of another subgroup. When does $H$ leave the coset $aK$ in its place?
 +++
 The stabiliser of $aK$ is $aKa^{-1}$. So $H$ must be contained in $aKa^{-1}$. This is the same as $a^{-1}Ha \subseteq K$.
-:::
-
-:::atom grp.actions.cosets-fixed-by-a-subgroup | The cosets that a subgroup leaves in place
-Let $H$ and $K$ be subgroups of $G$. Every element of $H$ leaves the coset $aK$ in its place exactly when $a^{-1}Ha \subseteq K$.
 :::
 
 So there is an equivariant map from $G/H$ to $G/K$ exactly when $H$ is contained in a conjugate of $K$, and the maps are $gH \mapsto gaK$ with $a^{-1}Ha \subseteq K$.
@@ -78,7 +74,7 @@ Let $v$ be [a corner of the cube][^corner]. Its stabiliser consists of the three
 
 - They leave this one diagonal in its place and permute the other three. So there is exactly one rule from corners to diagonals: the diagonal through the corner.
 - They leave no face in its place. So there is no rule from corners to faces.
-- They leave two corners in their places, $v$ and the opposite corner $-v$. So there are exactly two rules from corners to corners: stay, or go to the opposite corner.
+- They leave two corners in their places, $v$ and the opposite corner, which is $-v$ if the centre of the cube is the origin. So there are exactly two rules from corners to corners: stay, or go to the opposite corner.
 :::
 
 [^corner]: ![corner]
@@ -94,7 +90,7 @@ The rotations that carry a given diagonal to itself include a third of a turn ab
 
 ## The symmetries of an action
 
-An isomorphism from an action to itself is called an *automorphism* of the action. The automorphisms of $G/H$ form a group $\operatorname{Aut}_G(G/H)$. For the corners of the square it has two elements.
+An isomorphism from an action to itself, that is, an equivariant bijection, is called an *automorphism* of the action. The automorphisms of $G/H$ form a group $\operatorname{Aut}_G(G/H)$. For the corners of the square it has two elements.
 
 Which cosets $bH$ can be the image of $H$ under an automorphism? An isomorphism does not change stabilisers, so $H$ and $bH$ must have the same stabiliser: $H = bHb^{-1}$. This means that $b$ is in the normaliser $N_G(H)$. And if it is, then the map $gH \mapsto gbH$ is an automorphism, and $gH \mapsto gb^{-1}H$ undoes it.
 
@@ -128,6 +124,11 @@ So $n \mapsto \alpha_n$ is a homomorphism. If $\alpha_n$ is the identity, then $
 
 The quotient $N_G(H)/H$ is a group because $H$ is normal in its normaliser. Here one sees what this group *does*: it moves the cosets of $H$, and it consists of all the ways to do so that respect the action of $G$.
 
+For the square, $H$ consists of $e$ and [the reflection $t$][^normaliser]. The symmetries that commute with $t$ are $e$, $t$, the other reflection in a diagonal, and the half turn. These four form the normaliser, and $N_G(H)/H$ has two elements. They are the two permutations that we found at the beginning.
+
+[^normaliser]: ![normaliser]
+  The lines of the two reflections in the normaliser of $\lbrace e, t \rbrace$. The half turn is the product of the two reflections. It carries each corner to the opposite one.
+
 :::pause
 Let $S_3$ move the numbers $1, 2, 3$. What are the automorphisms of this action? Look for the points that the stabiliser of $3$ leaves in their places.
 +++
@@ -136,7 +137,7 @@ The stabiliser of $3$ is $\lbrace e, (1\,2) \rbrace$, and it leaves only $3$ in 
 
 Is every equivariant map from $G/H$ to itself an automorphism? The maps come from all $b$ with $b^{-1}Hb \subseteq H$, the automorphisms from those with $b^{-1}Hb = H$. If $H$ is finite, the two conditions are the same, since $b^{-1}Hb$ has as many elements as $H$. In general they are not.
 
-Let $G$ consist of the maps $x \mapsto 2^kx + c$ of the real numbers, with $k$ a whole number and $c$ a fraction whose denominator is a power of $2$. Let $H$ be the group of all $x \mapsto x + m$ with a whole number $m$, and let $b(x) = x/2$. Then $b^{-1}Hb$ consists of all $x \mapsto x + 2m$. It is contained in $H$, but smaller. The equivariant map $gH \mapsto gbH$ is not injective.
+Let $G$ consist of the maps $x \mapsto 2^kx + c$ of the real numbers, with $k$ any integer, also negative, and $c$ a fraction whose denominator is a power of $2$. Let $H$ be the group of all $x \mapsto x + m$ with an integer $m$, and let $b(x) = x/2$. Then $b^{-1}Hb$ consists of all $x \mapsto x + 2m$. It is contained in $H$, but smaller. The equivariant map $gH \mapsto gbH$ is not injective.
 
 ## Normal subgroups
 
@@ -151,16 +152,20 @@ Let $G$ move the left cosets of its subgroup $H$. The following say the same.
 - All cosets have the same stabiliser.
 :::
 
+The coset $aH$ has the stabiliser $aHa^{-1}$, and the coset $H$ has the stabiliser $H$. Each of the lines says that $aHa^{-1} = H$ for all $a$. For the second line, note that $H \subseteq aHa^{-1}$ for all $a$ gives the other inclusion too, if one takes $a^{-1}$ for $a$.
+
 In this case $\operatorname{Aut}_G(G/H)$ is a copy of $G/H$, and it carries every coset to every other. So all points look alike, not only for the group that acts, but also for the symmetries of the action. At the other end is $S_3$ on three points, where the action has no symmetry at all except the identity.
 
 ## What to take with you
 
 - To find all maps that respect a transitive action, choose one point and ask where it may go. It may go to any point that its stabiliser does not move.
-- To show that there is no such map, find an element that leaves a point of the first set in its place and moves every point of the second.
+- To show that there is no such map, take the stabiliser of a point of the first set, and show that it leaves no point of the second set in its place. Often a single element of it already moves them all.
 - A count of fixed points is a count of maps. Ask which of the two is easier to see.
 - When multiplication on the right turns the order round, use the inverse.
 
 ## Problems
+
+The first problem is about a map between coset spaces. The second asks when a subgroup alone can carry every coset to every other.
 
 ::problem x.grp.actions.actions-on-cosets.13
 

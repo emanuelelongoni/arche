@@ -10,11 +10,6 @@ variable (L : PeriodPair)
 /-- The regular part ℘(z) - z⁻² at the origin. -/
 local notation "f[" L "]" => weierstrassPExcept L 0
 
-private lemma coefficients (n : ℕ) :
-    iteratedDeriv n f[L] 0 = if n = 0 then 0 else (n+1)! * L.G (n+2) := by
-  rw [L.iteratedDeriv_weierstrassPExcept_self, L.sumInvPow_zero]
-  simp [weierstrassPExcept]
-
 private lemma split (z : ℂ) : ℘[L] z = f[L] z + 1 / z ^ 2 := by
   simpa using (L.weierstrassPExcept_add 0 z).symm
 
@@ -145,7 +140,7 @@ lemma determined (L' : PeriodPair) (h2 : L.g₂ = L'.g₂) (h3 : L.g₃ = L'.g�
         have := h3
         simp only [PeriodPair.g₃] at this
         exact mul_left_cancel₀ (by norm_num) this
-      rw [coefficients, coefficients, h]
+      rw [Elliptic.Expansion.coefficients, Elliptic.Expansion.coefficients, h]
     have hn : (n : ℂ) * (n - 1) - 12 ≠ 0 := by
       have : (n : ℂ) * (n - 1) - 12 = ((n : ℤ) - 4 : ℤ) * ((n : ℤ) + 3 : ℤ) := by push_cast; ring
       rw [this, ← Int.cast_mul, Int.cast_ne_zero]

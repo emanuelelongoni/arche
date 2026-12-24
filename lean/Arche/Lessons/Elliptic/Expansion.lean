@@ -20,6 +20,12 @@ lemma odd_sum (n : ℕ) (hn : Odd n) : L.G n = 0 := by
   rw [← tsum_neg, ← (Equiv.neg L.lattice).tsum_eq]
   simp only [Equiv.neg_apply, Submodule.coe_neg, hn.neg_pow, inv_neg]
 
+/-- The Taylor coefficients of `℘(z) - 1/z²` at the origin. -/
+lemma coefficients (n : ℕ) :
+    iteratedDeriv n ℘[L - (0 : ℂ)] 0 = if n = 0 then 0 else (n+1).factorial * L.G (n+2) := by
+  rw [L.iteratedDeriv_weierstrassPExcept_self, L.sumInvPow_zero]
+  simp [weierstrassPExcept]
+
 /-- There is a lattice point `≠ 0` nearest to `0`. -/
 lemma nearest : ∃ w ∈ L.lattice, w ≠ 0 ∧ ∀ l ∈ L.lattice, l ≠ 0 → ‖w‖ ≤ ‖l‖ := by
   let E : Set ℂ := {l | l ∈ L.lattice ∧ l ≠ 0}

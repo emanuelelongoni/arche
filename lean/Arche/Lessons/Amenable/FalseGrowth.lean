@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 namespace Arche.Lessons.Amenable.FalseGrowth
 
-open Geometric.Amenable (Amen loss)
+open Geometric.FreeNotAmenable (Amen loss)
 open scoped Classical
 
 noncomputable section

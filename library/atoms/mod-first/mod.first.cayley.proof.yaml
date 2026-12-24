@@ -7,7 +7,7 @@ gist: A map that commutes with multiplication from the right is known as soon as
 body: |-
   *The idea*
 
-  The ring acts on itself. Two elements that act in the same way agree at the element $1$, and there they show themselves.
+  The ring acts on itself. If two elements $r$ and $s$ act in the same way, then their maps have the same value at $1$. These values are $r$ and $s$.
 
   *The argument*
 
@@ -40,3 +40,9 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Action.lean
+  declaration: Arche.Lessons.First.W6Modules.Action.cayley
+  scope: Parts (a) and (b), including the isomorphism of R with a subring of End(R,+) and r = f(1). The homomorphism
+    comes from the construction of mod.first.action applied to R acting on itself, and both steps compare values
+    at 1 as in the prose.

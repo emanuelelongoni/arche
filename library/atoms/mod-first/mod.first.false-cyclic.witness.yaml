@@ -11,7 +11,7 @@ body: |-
 
   *Where the argument breaks*
 
-  For a commutative ring, $I$ is the set of all elements that kill $R/I$. Here $I$ kills the class of the identity matrix, but not the other classes. If $x$ is the class of $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $r\in I$ is not $0$, then $rx\ne0$.
+  For a commutative ring, $I$ is the set of all elements that kill $R/I$. Here $I$ kills the class of the identity matrix, but not every class. If $x$ is the class of $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $r\in I$ is not $0$, then $rx\ne0$.
 
   *What is true*
 
@@ -33,3 +33,11 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Cyclic.lean
+  declaration: Arche.Lessons.First.W6Modules.Cyclic.certificate_witness
+  scope: Over every field, the two left ideals of 2 by 2 matrices, the exchange of the columns, the isomorphism
+    of the quotients and their isomorphism with the column module, and the statement on annihilators of generators
+    for every ring. In the section on where the argument breaks, it is proved that I kills exactly the classes of
+    matrices with lower left entry 0. The negation of the claim itself is the theorem refuted, and the remark on
+    stabilisers is the theorem stabilisers, both in the same file.

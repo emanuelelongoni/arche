@@ -3,7 +3,7 @@ kind: witness
 cluster: mod-first
 status: draft
 title: The number 2 among the integers
-gist: Every integer has a multiple that is even, so nothing can be added to the set with the element 2, but it generates
+gist: Twice any integer is a multiple of 2, so nothing can be added to the set with the element 2, but it generates
   the even numbers only.
 body: |-
   Let $R=\mathbb Z$ and $F=\mathbb Z$, which is free with the basis $1$. The set $\{2\}$ is linearly independent, since $c\cdot2=0$ only for $c=0$. No larger set is. If $x\ne2$, then $x\cdot2-2\cdot x=0$ is a relation between $2$ and $x$, and its second coefficient $-2$ is not $0$. But $\{2\}$ generates only the even numbers, so it is no basis.
@@ -29,3 +29,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/FreeFailures.lean
+  declaration: Arche.Lessons.First.W6Modules.FreeFailures.falseIndependent
+  scope: The negation of the claim, with {2} in ℤ independent, no larger set independent (by the relation x·2 −
+    2·x = 0) and generating exactly the even numbers. Also that over every commutative ring the argument gives cx
+    in the span for some c ≠ 0, that 2 has no inverse in ℤ, and the claim over a field, taken from the certificate
+    of lin.coords.maximal.

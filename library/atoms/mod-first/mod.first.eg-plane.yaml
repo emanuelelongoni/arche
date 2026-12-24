@@ -21,11 +21,11 @@ body: |-
 
   *Two by two matrices*
 
-  The ring $M_2(\mathbb Z)$ acts by the product of a matrix and a column. The element $\binom10$ generates $A$, since $\begin{pmatrix}x&0\\y&0\end{pmatrix}\binom10=\binom xy$. But $A$ has no basis. For each $\binom xy\ne0$ the matrix $\begin{pmatrix}-y&x\\0&0\end{pmatrix}$ is not zero and sends $\binom xy$ to $0$. So no family with an element is linearly independent, and the empty family does not generate $A$. The submodules are the groups $gA$ with $g\ge0$. To see this, let $N$ be a submodule and $\binom xy\in N$. The matrices with a single entry $1$ show that $\binom x0,\binom0x,\binom y0,\binom0y$ are in $N$ too. So $N$ consists of all columns with entries in the subgroup $\{x:\binom x0\in N\}$ of $\mathbb Z$, and this subgroup is $g\mathbb Z$ for some $g\ge0$.
+  The ring $M_2(\mathbb Z)$ acts by the product of a matrix and a column. The element $\binom10$ generates $A$, since $\begin{pmatrix}x&0\\y&0\end{pmatrix}\binom10=\binom xy$. But $A$ has no basis. For each $\binom xy\ne0$ the matrix $\begin{pmatrix}-y&x\\0&0\end{pmatrix}$ is not zero and sends $\binom xy$ to $0$. So no family with an element is linearly independent, and the empty family does not generate $A$. The submodules are the groups $gA$ with $g\ge0$. To see this, let $N$ be a submodule and $\binom xy\in N$. The matrices with a single entry $1$ show that $\binom x0,\binom0x,\binom y0,\binom0y$ are in $N$ too. So $N$ consists of all columns with entries in the subgroup $\{x:\binom x0\in N\}$ of $\mathbb Z$, and this subgroup is $g\mathbb Z$ for some $g\ge0$. Conversely $gA$ is a submodule, since a matrix takes $gv$ to $g$ times an element of $A$.
 
   *What one sees*
 
-  Every new scalar is a new condition on submodules, so letting more elements act can only make submodules disappear. The matrices contain all the other actions, and they leave the fewest. Whether a basis exists, and how many elements it has, is a question about the group and the ring together.
+  A new scalar can add a condition on submodules and never removes one, so letting more elements act can only make submodules disappear. The matrices contain all the other actions, and they leave the fewest. Whether a basis exists, and how many elements it has, is a question about the group and the ring together.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -52,3 +52,10 @@ parts:
   title: Two by two matrices
 - id: what-one-sees
   title: What one sees
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Plane.lean
+  declaration: Arche.Lessons.First.W6Modules.Plane.plane
+  scope: All four actions on ℤ² with the stated bases, the failure of independence and of bases, and the descriptions
+    of the submodules, by the matrices and elements of the prose. The remark at the end is formalised as injective
+    ring homomorphisms from the other three rings to the matrices that respect the actions, and as strict inclusions
+    between the sets of submodules.

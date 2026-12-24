@@ -7,9 +7,9 @@ gist: One proof replaces the ring by a field, the other uses a theorem on maps o
 body: |-
   The proof [[mod.first.rank.proof-by-a-maximal-ideal]] transports the question. Over the field $R/P$ the dimension answers it. The method carries over to other questions about surjective maps, but it needs a maximal ideal, and for general commutative rings the existence of one uses Zorn's lemma.
 
-  The proof [[mod.first.rank.proof-by-surjections]] uses no choice. All the work is in [[lin.exterior.surjective-injective]], which rests on the determinant or on a polynomial that a map satisfies.
+  The proof [[mod.first.rank.proof-by-surjections]] uses no choice. All the work is in [[lin.exterior.surjective-injective]], which rests on the determinant, either directly or through a polynomial that the map satisfies.
 
-  Both use that $R$ is commutative, at different places. The first needs that $R/P$ is a field, and the second needs the theorem on surjective maps. By [[mod.first.eg-no-rank]] the statement is false for some rings that are not commutative.
+  For parts (a) and (b) both use that $R$ is commutative, at different places. The first needs that $R/P$ is a field, and the second needs the theorem on surjective maps. By [[mod.first.eg-no-rank]] these two parts are false for some rings that are not commutative.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -21,3 +21,8 @@ requires:
 - atom: mod.first.rank
   capability: read
   reason: Know the statement that both prove.
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/NoRank.lean
+  declaration: Arche.Lessons.First.W6Modules.NoRank.rank_fails
+  scope: Only the claim that parts (a) and (b) of mod.first.rank fail for some ring that is not commutative. The
+    remarks on method and on choice are not formalised.

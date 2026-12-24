@@ -127,7 +127,8 @@ One may write anywhere: on a reading, a statement, an inquiry and the tree.
 - **The desk** (`/desk`) holds all whiteboards, the pages kept, the pages written on, and solutions.
 - **Mathematics is entered in one field** (`components/study/MathField.tsx`), typed or by hand. Typed text may mix words, LaTeX and Unicode, and is shown set as one types. By hand, the strokes are kept as strokes. A problem has such a field under it.
 - **Review by a model is prepared and not connected.** `lib/study/review.ts` says what is sent and what comes back; `app/api/review` answers that nothing is connected.
-- **Everything is kept in this browser** (IndexedDB) until there are accounts. Clearing the browser's data loses it.
+- **Everything is kept in this browser** (IndexedDB) until there are accounts. Clearing the browser's data loses it, and Safari may clear it for a site not visited for a week of use. So the foot of the desk offers **a copy as a file** (`lib/study/backup.ts`). Bringing one back only adds: strokes and things from both sides stay, of one thing the later form stays, and of two different solutions to one problem the earlier goes on a whiteboard.
+- **Every record carries the version of its form.** Whoever changes the form raises `VERSION` in `backup.ts`, adds the step to `upgrade`, and adds a test with a record of the old form.
 
 **Taking something away.** Everything one has placed carries a cross at its corner, always in sight. The eraser takes away the thing it is put down on, Delete the one that is focused, and the bin in the pencil case everything on the page. Each time the page offers to put it back.
 

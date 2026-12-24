@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Copy } from "./Copy";
 import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
 import { hrefOf, placesOf } from "./Board";
@@ -134,7 +135,7 @@ export function Desk() {
         </section>
       )}
       {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and reading you keep, will be here.</p>}
-      <p className="draft">All of this is kept in this browser only, until there are accounts.</p>
+      <Copy papers={papers} />
     </div>
   );
 }

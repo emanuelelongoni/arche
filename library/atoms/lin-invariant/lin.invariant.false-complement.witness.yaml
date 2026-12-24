@@ -16,6 +16,9 @@ source:
 references: []
 refutes: lin.invariant.false-complement
 requires:
+- atom: lin.operator.diagonalisable
+  capability: apply
+  reason: Restrict an operator with a basis of eigenvectors to an invariant subspace.
 - atom: lin.invariant.false-complement
   capability: read
   reason: 'Know the claim that this example refutes: has every invariant subspace an invariant partner?'

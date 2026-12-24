@@ -1,0 +1,22 @@
+id: logic.sets.reflection
+kind: statement
+cluster: logic-sets
+status: draft
+title: The reflection principle
+gist: Finitely many formulas cannot tell the universe of all sets from one of its stages.
+body: |-
+  (Lévy, Montague) Let $W_\alpha$ be a set for each ordinal $\alpha$, given by a formula, such that $W_\alpha\subseteq W_\beta$ for $\alpha\le\beta$ and $W_\lambda=\bigcup_{\alpha<\lambda}W_\alpha$ for limit ordinals $\lambda$. Let $W=\bigcup_\alpha W_\alpha$ be nonempty.
+
+  (a) Let $\varphi_1,\ldots,\varphi_n$ be formulas. For each ordinal $\alpha_0$ there is a limit ordinal $\beta>\alpha_0$ such that $W_\beta\ne\emptyset$ and each $\varphi_i$ is true in $W_\beta$ for exactly those values in $W_\beta$ for which it is true in $W$.
+
+  (b) If finitely many sentences $\varphi_1,\ldots,\varphi_n$ are true and extensionality is among them, there is a countable transitive set $M$ in which they are true.
+
+  Part (a) is proved in $\mathrm{ZF}$, part (b) with choice. In both cases there is one theorem for each list of formulas.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.zfc
+  capability: read
+  reason: Use truth in a class.

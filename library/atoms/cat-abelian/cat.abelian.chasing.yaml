@@ -1,0 +1,25 @@
+id: cat.abelian.chasing
+kind: statement
+cluster: cat-abelian
+status: draft
+title: A diagram lemma for modules holds in every abelian category
+gist: Although the embedding theorem needs a small category, diagram lemmas pass to all abelian categories, because
+  a diagram lies in a small part.
+body: |-
+  Let $\mathcal A$ be any abelian category and $S$ a set of objects of $\mathcal A$, with the morphisms between any two objects forming a set.
+
+  (a) There is a full subcategory $\mathcal A_0$ of $\mathcal A$ whose objects form a set, that contains $S$ and is abelian, and whose inclusion into $\mathcal A$ is exact.
+
+  (b) Let a statement about a finite diagram be of this form: if certain parts commute and certain sequences in it are exact, then certain further parts commute, certain further sequences are exact, or there is a morphism between two given objects of the diagram that makes certain parts commute and certain sequences exact. If it holds for modules over all rings, it holds in $\mathcal A$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.freyd-mitchell
+  capability: state
+  reason: The embedding of a small category is the tool for the transfer.
+relations:
+- relation: uses
+  target: cat.abelian.snake
+  reason: The snake lemma is a typical statement to which the transfer applies.

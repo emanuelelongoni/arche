@@ -1,0 +1,34 @@
+id: top.bundles.line-classes
+kind: statement
+cluster: top-bundles
+status: draft
+title: The first class of a line bundle
+gist: One counts how often a section on the border of a triangle turns, and this measures how twisted a line bundle
+  is.
+body: |-
+  Let $Y$ be a topological space.
+
+  *The real case.* Let $L$ be a real line bundle over $Y$. Choose a vector $e(y)\ne0$ in each fibre $L_y$. Let $\sigma:\Delta^1\to Y$ be a singular simplex, that is, a path. There is a section $s$ of $\sigma^*L$ without zeros that starts with $e(\sigma(e_0))$. Let $w(\sigma)=0$ if $s$ ends with a positive multiple of $e(\sigma(e_1))$, and $w(\sigma)=1$ otherwise. This defines a cochain $w$ with values in $\mathbb F_2$.
+
+  *The complex case.* Let $L$ be a complex line bundle over $Y$. Choose $e(y)\ne0$ in each $L_y$, and for each path $\sigma:\Delta^1\to Y$ a section $s_\sigma$ of $\sigma^*L$ without zeros that starts with $e(\sigma(e_0))$ and ends with $e(\sigma(e_1))$. Let $\tau:\Delta^2\to Y$. Choose a section $s$ of $\tau^*L$ without zeros. On the border of $\Delta^2$ the chosen sections of the three edges form a section $b$, and $b=hs$ with a continuous function $h:\partial\Delta^2\to\mathbb C\setminus\{0\}$. Let $n(\tau)\in\mathbb Z$ be the winding number of $h$ around $0$ along the closed path $e_0\to e_1\to e_2\to e_0$. This defines a cochain $n$ with values in $\mathbb Z$.
+
+  (a) $w$ and $n$ are well defined, and they are cocycles. Their classes $w_1(L)\in H^1(Y;\mathbb F_2)$ and $c_1(L)\in H^2(Y;\mathbb Z)$ do not depend on the choices. Isomorphic line bundles have the same class.
+
+  (b) $w_1(\varphi^*L)=\varphi^*w_1(L)$ and $c_1(\varphi^*L)=\varphi^*c_1(L)$ for every continuous map $\varphi$. For a trivial line bundle the class is $0$.
+
+  (c) Let $\gamma$ be the line bundle over $\mathbb{RP}^1$ or $\mathbb{CP}^1$ whose fibre at a line is this line. Then $w_1(\gamma)$ generates $H^1(\mathbb{RP}^1;\mathbb F_2)\cong\mathbb F_2$, and $c_1(\gamma)$ generates $H^2(\mathbb{CP}^1;\mathbb Z)\cong\mathbb Z$. On the class of $\mathbb{CP}^1$ with its orientation as a complex manifold $c_1(\gamma)$ has the value $-1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.bundle
+  capability: state
+  reason: It defines vector bundles, sections and pullbacks.
+- atom: top.singular.cohomology
+  capability: state
+  reason: The class lies in the cohomology of the base.
+relations:
+- relation: generalises
+  target: top.bundles.eg-lines
+  reason: For complex line bundles over the sphere the class is the degree of the gluing map.

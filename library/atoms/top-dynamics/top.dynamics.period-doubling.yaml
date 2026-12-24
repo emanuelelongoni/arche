@@ -1,0 +1,28 @@
+id: top.dynamics.period-doubling
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Period doubling
+gist: When the derivative at a fixed point passes through minus one, an orbit of period two is born on one side.
+body: |-
+  Let $f$ be a real function of $(a,x)$ that is three times continuously differentiable in a neighbourhood of $(0,0)$ in $\mathbb R^2$. We regard $a$ as a parameter and $x\mapsto f(a,x)$ as a map. Let $f(0,0)=0$ and $\frac{\partial f}{\partial x}(0,0)=-1$.
+
+  (a) There are $\eta>0$ and $\delta>0$ such that for $|a|<\eta$ the map $f(a,\cdot)$ has exactly one fixed point $p(a)$ with $|p(a)|<\delta$. The function $p$ is three times continuously differentiable, and $p(0)=0$.
+
+  Let $\lambda(a)=\frac{\partial f}{\partial x}(a,p(a))$, and let
+  $$c=\frac12\Bigl(\frac{\partial^2f}{\partial x^2}(0,0)\Bigr)^2+\frac13\,\frac{\partial^3f}{\partial x^3}(0,0).$$
+  Suppose that $\lambda'(0)\ne0$ and $c\ne0$.
+
+  (b) The numbers $\eta$ and $\delta$ can be chosen such that the following holds for $0<|a|<\eta$. If $c\lambda'(0)a>0$, there is no point $x$ with the least period $2$ whose orbit lies in $|x|<\delta$. If $c\lambda'(0)a<0$, there is exactly one orbit $\{x_-,x_+\}$ with the least period $2$ in $|x|<\delta$, and $x_-<p(a)<x_+$. Both points tend to $0$ for $a\to0$.
+
+  (c) If $c>0$, this orbit exists for those $a$ for which $|\lambda(a)|>1$, and the derivative of $x\mapsto f(a,f(a,x))$ at its points lies between $0$ and $1$. If $c<0$, it exists for those $a$ for which $|\lambda(a)|<1$, and the derivative is greater than $1$.
+
+  So for $c>0$ the fixed point stops being attracting, and an attracting orbit of period $2$ takes its place.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Follow the fixed point as a function of the parameter.

@@ -1,236 +1,189 @@
 ---
 id: dev.grp.homs.isomorphism-theorems.second-and-third
-title: What is a quotient of a subgroup, and a quotient of a quotient?
+title: What does the diamond of subgroups say?
 status: draft
-commission: the entry "second-third" in docs/vision/maps/quotients.md (inquiry "quotients", issue 582, the spine)
+commission: diamond in docs/proposals/levels/designs/homs.yaml
 checks: dev.grp.homs.isomorphism-theorems.second-and-third/checks/
 purpose: >-
-  Two questions that the correspondence theorem leaves, each answered by applying the first
-  isomorphism theorem to one map. A subgroup H that does not contain N has an image in G/N; the
-  image is HN/N, and restricting the projection to H shows that it is H/(H ∩ N). A normal
-  subgroup M/N of the quotient can be divided out in turn; composing the two projections shows
-  that the result is G/M. Each hypothesis is tested against its witness, and the part of the
-  second theorem that needs no normality is separated from the part that does.
+  For a reader who knows the first isomorphism theorem and the subgroups of a quotient: the second and the third
+  isomorphism theorem, each as the first one for a well chosen map, and what is left of the second when no subgroup is
+  normal.
 assumes:
   - {atom: grp.homs.first-isomorphism, capability: apply}
-  - {atom: grp.homs.quotient-universal-property, capability: apply}
-  - {atom: grp.homs.correspondence, capability: state}
-  - {atom: grp.homs.image-preimage-formulas, capability: apply}
+  - {atom: grp.homs.correspondence, capability: apply}
   - {atom: grp.homs.canonical-projection, capability: apply}
-  - {atom: grp.homs.kernel-normal, capability: state}
-  - {atom: grp.homs.kernel-image-subgroups, capability: state}
-  - {atom: grp.homs.preimage-of-subgroup, capability: state}
-  - {atom: grp.homs.image-of-normal-subgroup, capability: state}
-  - {atom: grp.homs.injective-iff-trivial-kernel, capability: state}
-  - {atom: grp.cosets.quotient-group, capability: state}
-  - {atom: grp.cosets.normal-subgroup, capability: state}
-  - {atom: grp.cosets.normality-is-relative, capability: state}
-  - {atom: grp.homs.composite-of-homomorphisms, capability: state}
-  - {atom: grp.cosets.coset-equality, capability: apply}
-  - {atom: grp.cosets.lagrange, capability: state}
-  - {atom: grp.cosets.index, capability: read}
-  - {atom: grp.cosets.normaliser, capability: read}
-  - {atom: grp.cosets.normaliser-universal-property, capability: read}
-  - {atom: grp.foundations.subgroups-of-cyclic, capability: read}
+  - {atom: grp.cosets.product-formula, capability: state}
 ---
 
-Let $N$ be a normal subgroup of a group $G$, and let $\pi : G \to G/N$ be the projection, $\pi(a) = aN$. The correspondence theorem describes the subgroups of the quotient: by its part 1, every subgroup of $G/N$ is $A/N$ for exactly one subgroup $A$ of $G$ that contains $N$. That is a complete answer to the question it asks. Two further questions stand beside it, and they are the subject of this development.
+Take the multiples of $4$ and the multiples of $6$. What they have in common are the multiples of $12$. And the sums of a multiple of $4$ and a multiple of $6$ are the multiples of $2$. [Put the four subgroups in a diamond][^diamond].
 
-The first is about a subgroup $H$ of $G$ that does not contain $N$. The correspondence does not list it, but the projection does not ignore it: $H$ has an image $\pi(H) = \lbrace hN : h \in H \rbrace$, and the image of a subgroup under a homomorphism is a subgroup ([[grp.homs.kernel-image-subgroups]]). So $\pi(H)$ is $A/N$ for exactly one subgroup $A$ containing $N$. Which subgroup is $A$? And what group is the image, described from $H$ alone?
+[^diamond]: ![diamond]
+  On each side stands the index of the lower group in the upper one.
 
-The second is about dividing twice. By part 5 of the correspondence theorem the normal subgroups of $G/N$ are the groups $M/N$ with $M$ a normal subgroup of $G$ containing $N$. A normal subgroup can be divided out. What group is $(G/N)/(M/N)$? Part 5 states an answer in one line. We want to see where that answer comes from, and what each of its hypotheses is for.
+From $2\mathbb{Z}$ down to $6\mathbb{Z}$ is a step of three, since $6\mathbb{Z}$ has three cosets in $2\mathbb{Z}$. From $4\mathbb{Z}$ down to $12\mathbb{Z}$ is also a step of three. The other two sides agree too. Opposite sides of the diamond are equal.
 
-You are assumed to be able to apply the first isomorphism theorem ([[grp.homs.first-isomorphism]]) and the universal property of the quotient ([[grp.homs.quotient-universal-property]]), to state the correspondence theorem ([[grp.homs.correspondence]]), and to use the formula $\pi^{-1}(\pi(X)) = XN$ ([[grp.homs.image-preimage-formulas]]). We begin with two cases in which everything can be listed.
+Is there a reason, and does it only concern numbers? On each side we have not only an index but a quotient group.
 
-::atom grp.homs.pair-integers-mod-12-and-d4-mod-half-turn
+## The projection, used on a subgroup
 
-The third observation is our second question, answered in two cases. The second observation is our first question, and the pair leaves it open: it shows that three subgroups of $D_4$ have one image, and it does not say what group the image of a subgroup is. The listing already holds a warning. The subgroup $\langle s \rangle$ has two elements and its image $\lbrace N, sN \rbrace$ has two. The subgroup $\langle r \rangle$ has four elements, and its image is $\lbrace N, rN \rbrace$, because $r^2 N = N$ and $r^3 N = rN$; it has two. So the image of $H$ is sometimes as large as $H$ and sometimes smaller.
+Let $N$ be a normal subgroup of any group $G$, and let $H$ be any subgroup. In the example, $N$ is $6\mathbb{Z}$ and $H$ is $4\mathbb{Z}$.
 
-## 1. A map defined on the group
+What does $H$ look like in $G/N$? Send each $h$ in $H$ to its coset $hN$. This is the projection of $G$ onto $G/N$, used on $H$ alone.
 
-Both questions ask us to identify a group of cosets. The first isomorphism theorem is the tool for that, and it is worth recalling what it asks for. Given a homomorphism $f$, it returns an isomorphism from the domain of $f$ modulo $\ker f$ onto $\operatorname{im} f$, by the rule $a \ker f \mapsto f(a)$. So it asks for three things: a homomorphism, its kernel and its image. It does not ask us to define anything on cosets, and that is its use. The habit it supports has a name in the library, [[tech.identify-a-quotient-by-a-surjection]]: to identify a quotient, define a map on the group, where no choice of representative arises, and compute its kernel and its image.
+:::pause
+This is a homomorphism from $H$ to $G/N$. What is its kernel, and what is its image?
++++
+The coset $hN$ is the identity when $h$ lies in $N$. So the kernel is $H \cap N$.
 
-For the first question we are given $N$, its projection $\pi$, and a subgroup $H$. The only map in sight that is defined on $H$ is $\pi$ with its domain cut down to $H$. The next statement computes its kernel and its image.
+The image consists of the cosets $hN$ with $h$ in $H$. Together they fill the set $HN$. This is a subgroup, since it consists of all elements that the projection sends into the image, and the image is a subgroup of $G/N$. So the image is $HN/N$.
+:::
 
-::atom grp.homs.restriction-of-projection
+By the first isomorphism theorem, dividing out the kernel leaves the image.
 
-::atom grp.homs.restriction-of-projection.proof-kernel-and-preimage
+:::atom grp.homs.second-isomorphism | The second isomorphism theorem
+Let $H$ be a subgroup of $G$ and $N$ a normal subgroup. Then $HN$ is a subgroup, $H \cap N$ is normal in $H$, and
 
-Part 2 answers the first half of the first question. The subgroup of $G$ that contains $N$ and has the same image as $H$ is $HN$, the set of all products $hn$. Step 3 of the proof obtains it from the formula for going down to the quotient and back up, which adds the kernel.
+$$H/(H \cap N) \;\cong\; HN/N, \qquad h(H \cap N) \mapsto hN .$$
+:::
 
-Part 3 uses the symbol $HN/N$ for two things, and says that they agree. One is the quotient group of $HN$ by $N$, which exists because $N \trianglelefteq HN$. The other is the image $\rho(H)$, a set of cosets inside $G/N$. Step 6 shows that they are the same set of cosets with the same rule of multiplication.
+In the [diamond of $H$ and $N$][^general] these are two opposite sides.
 
-::check check-01
-
-## 2. The quotient of a subgroup
-
-We now have a homomorphism $\rho$ on $H$, its kernel $H \cap N$, and its image $HN/N$. The first isomorphism theorem can be applied.
-
-::atom grp.homs.second-isomorphism
-
-::atom grp.homs.second-isomorphism.proof-restrict-the-projection
-
-Steps 1 to 4 compute almost nothing: each cites the lemma on the restricted projection or a theorem about homomorphisms. Look in particular at Step 3. It proves that $H \cap N$ is normal in $H$ without conjugating a single element: $H \cap N$ is a kernel, and a kernel is normal. The library calls this move [[tech.show-normal-as-a-kernel]], and it has other proofs of the same shape. One of them shows that the preimage of a normal subgroup under a homomorphism is normal, because it is the kernel of that homomorphism followed by a projection ([[grp.homs.preimage-of-subgroup.proof-kernel-of-composite]]). Another, written in the language of group actions and not needed here, shows that a subgroup with two left cosets is the kernel of the action of the group on those two cosets ([[grp.cosets.index-two-normal.proof-action-on-the-two-cosets]]).
-
-In the integers the theorem compares two familiar numbers.
-
-::atom grp.homs.eg-gcd-and-lcm
+[^general]: ![general]
+  The two strong sides are isomorphic.
 
 ::check check-02
 
-The theorem says that the image of $H$ in $G/N$ is $H$ with $H \cap N$ divided out. It does not say that the image is a copy of $H$, and we saw at the start that it need not have as many elements as $H$. The stronger claim is tempting enough to be kept in the library as a false claim.
+::check check-01
 
-::atom grp.homs.false-hn-over-n-is-h
+In the integers we can get something from the theorem that does not mention groups at all.
 
-::atom grp.homs.false-hn-over-n-is-h.witness
+:::atom grp.homs.eg-gcd-and-lcm | The greatest common divisor and the least common multiple
+Let $a$ and $b$ be positive integers, with greatest common divisor $d$ and least common multiple $m$. Then $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = m\mathbb{Z}$. With $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$ the theorem says that $a\mathbb{Z}/m\mathbb{Z}$ and $d\mathbb{Z}/b\mathbb{Z}$ are isomorphic. The first has $m/a$ elements and the second has $b/d$. So
 
-The statement whose hypothesis was forgotten is this one.
+$$d \cdot m = a \cdot b .$$
+:::
 
-::atom grp.homs.complement-copies-quotient
+The notation $HN/N$ looks like a fraction, and one would like to cancel $N$.
 
-It has two proofs in the library. One is [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]], the proof that the witness takes apart. The other, [[grp.homs.complement-copies-quotient.proof-from-the-diamond]], uses the map $\rho$ of section 1: when $H \cap K = \lbrace e \rbrace$ the kernel of $\rho$ is trivial, so $\rho$ is injective, and it is an isomorphism from $H$ onto $HK/K$ whose inverse is $\psi$. Its closing remark reads the same statement off part 4 of the second theorem: with $H \cap K = \lbrace e \rbrace$, part 4 gives $H/\lbrace e \rbrace \cong HK/K$, and $H/\lbrace e \rbrace$ is a copy of $H$.
+:::atom grp.homs.false-hn-over-n-is-h | Do not cancel
+*"$HN/N \cong H$."*
+
+Let $C$ be cyclic of order four and $N$ its subgroup of order two. For $H = C$ we have $HN = C$, and $HN/N$ has two elements. But $H$ has four.
+:::
+
+What $H$ shares with $N$ is lost. If they share nothing but $e$, nothing is lost, and the cancelling is right.
+
+:::atom grp.homs.complement-copies-quotient | When cancelling is allowed
+Let $N$ be normal in $G$ and let $H$ be a subgroup with $H \cap N = \lbrace e \rbrace$. Then $HN/N \cong H$. If moreover $HN = G$, then $H$ is a copy of $G/N$ inside $G$.
+:::
 
 ::check check-03
 
-The second theorem is used as a move from one side of the isomorphism to the other. The library records the move, with the things to check before making it.
+:::atom grp.homs.eg-s4-modulo-v4 | Three subgroups, seen modulo $V$
+In $S_4$ the four permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ form a normal subgroup $V$.
 
-::atom tech.slide-across-the-diamond
+- The six permutations that leave $4$ in its place meet $V$ only in $e$. Their image in $S_4/V$ has six elements, and so it is the whole quotient.
+- The four powers of $(1\,2\,3\,4)$ share two elements with $V$, for the square is $(1\,3)(2\,4)$. Their image has only two elements.
+- $A_4$ contains $V$. Its image is $A_4/V$, with three elements.
+:::
 
-## 3. What the theorem needs of $N$
+## The other two sides
 
-Part 5 of the theorem claims more than we have used. The proof by restricting the projection forms the group $G/N$ in its first line, and for that $N$ must be normal in $G$. It reaches part 5 only in its last step, by replacing $G$ with the normaliser of $N$ ([[grp.cosets.normaliser]]), the largest subgroup in which $N$ is normal ([[grp.cosets.normaliser-universal-property]]). There is a second proof, which never forms $G/N$ and so shows directly how much normality is spent.
+The diamond has four sides, and we have compared two of them. In the example the other two agreed as well.
 
-::atom grp.homs.second-isomorphism.proof-check-by-hand
+:::atom grp.homs.false-diamond-other-side | The other pair of sides
+*"If $N$ is normal in $G$, then also $HN/H \cong N/(H \cap N)$."*
 
-The hypothesis $hNh^{-1} = N$ is used in Steps 1 to 4, and each of those steps conjugates an element of $N$, or all of $N$, by an element of $H$. Steps 5 to 8 conjugate nothing. Of the hypothesis they need only what Steps 1, 3 and 4 have delivered, namely that $HN$ is a subgroup and that the two sets of cosets are groups, so that $\varphi$ can be called a homomorphism.
-
-::atom grp.homs.second-isomorphism.proof-check-by-hand.comparison
-
-Now weaken the hypothesis once more. Let $H$ and $N$ be subgroups of $G$, and suppose nothing about conjugation. The first thing to go is part 1.
-
-::atom grp.homs.false-product-of-subgroups-is-subgroup
-
-::atom grp.homs.false-product-of-subgroups-is-subgroup.witness
-
-In the witness there is no group $HN$, and so no quotient group $HN/N$. Look again at Step 5 of the proof by hand. Its chain of equivalences,
-
-$$h(H \cap N) = h'(H \cap N) \iff h^{-1}h' \in H \cap N \iff h^{-1}h' \in N \iff hN = h'N ,$$
-
-rests on the criterion for equal cosets, applied to the subgroup $H \cap N$ of $H$ and to the subgroup $N$ of $G$, and on the fact that $h^{-1}h'$ lies in $H$. It conjugates nothing, and it is a statement about cosets as sets. So the rule $h(H \cap N) \mapsto hN$ is still well defined and injective when neither subgroup normalises the other. What it can no longer be called, in general, is a homomorphism of groups, since $HN/N$ need not be a group. The library states what remains, with the second subgroup now called $K$ because it is no longer normal.
-
-::atom grp.homs.diamond-indices
-
-::atom grp.homs.diamond-index-equality
-
-The proofs are [[grp.homs.diamond-indices.proof-match-cosets]] and [[grp.homs.diamond-index-equality.proof-match-cosets]]; the first step of the former is the chain of equivalences displayed above. There are three levels here, and it is worth keeping them apart.
-
-- For any two subgroups $H$ and $K$ of $G$, the rule $h(H \cap K) \mapsto hK$ is a bijection from the left cosets of $H \cap K$ in $H$ onto the left cosets of $K$ that meet $H$, and $HK$ is the union of those cosets. This is part 1 of [[grp.homs.diamond-indices]].
-- If $HK$ is a subgroup, the cosets of $K$ that meet $H$ are all the left cosets of $K$ in $HK$, so $[HK : K] = [H : H \cap K]$. This is [[grp.homs.diamond-index-equality]].
-- If $H$ normalises $K$, both sets of cosets are groups and the bijection is an isomorphism. This is the second isomorphism theorem, parts 4 and 5.
-
-::check check-04
-
-One more variation suggests itself. Return to $H \le G$ and $N \trianglelefteq G$. The picture of $H$, $N$, $HN$ and $H \cap N$ looks symmetric in $H$ and $N$, and the indices match on both pairs of opposite sides. The isomorphism need not exist on the other pair.
-
-::atom grp.homs.false-diamond-other-side
-
-::atom grp.homs.false-diamond-other-side.witness
+In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and let $N$ be the subgroup of order three. Then $HN = S_3$ and $H \cap N = \lbrace e \rbrace$. The group $N/(H \cap N)$ has three elements, and $H$ has three cosets in $S_3$. But these cosets do not form a group, because $H$ is not normal.
+:::
 
 ::check check-05
 
-## 4. The quotient of a quotient
+So the numbers still agree, even where there is no group on one of the sides. In fact, to match cosets one needs no normal subgroup at all. Two elements $h$ and $h'$ of $H$ give the same coset of $K$ exactly when $h^{-1}h'$ lies in $K$, and so in $H \cap K$.
 
-We turn to the second question. Its setting has a name.
+:::atom grp.homs.diamond-indices | What holds for any two subgroups
+Let $H$ and $K$ be any subgroups of a group. The rule
 
-::atom grp.homs.nested-normal-pair
+$$h(H \cap K) \mapsto hK$$
 
-::atom grp.homs.third-isomorphism
+is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ that meet $H$, and these fill the set $HK$. If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$.
+:::
 
-The method is that of section 1: find a homomorphism, its kernel and its image. This time there are two natural maps, and so two proofs. The first starts from $G$ and goes down twice.
+::check check-04
 
-A word about letters before reading it. In this proof $\rho$ is the projection of $G/N$ onto $(G/N)/(M/N)$. It is not the restriction $h \mapsto hN$ of section 1, which has no part in the third theorem.
+So the equal numbers in the diamond come from this matching, and they need no normal subgroup. If $K$ is normal, both sides are groups, and the matching respects their multiplication. That is what the theorem adds.
 
-::atom grp.homs.third-isomorphism.proof-compose-projections
+## Dividing twice
 
-Step 4 does two things. The first isomorphism theorem, applied to $\psi$, gives the isomorphism $aM \mapsto (aN)(M/N)$ from $G/M$ onto $(G/N)/(M/N)$. Then the map $\varphi$ of part 2 of the statement is recovered as $\rho$ followed by the inverse of that isomorphism: $aN \mapsto (aN)(M/N) \mapsto aM$.
+In a quotient one can form a quotient again. The group $\mathbb{Z}/12\mathbb{Z}$ has the subgroup $4\mathbb{Z}/12\mathbb{Z}$, which consists of the cosets of $0$, $4$ and $8$. Divide by it. First all multiples of $12$ have become zero, and now all multiples of $4$. One could have done it at once.
 
-::check check-06
+:::pause
+Let $N \le M$ be two normal subgroups of $G$. Find a homomorphism from $G/N$ onto $G/M$. What is its kernel?
++++
+Send $aN$ to $aM$. This makes sense, because $N$ lies in $M$: if $n$ is in $N$, then $anM = aM$. It is a homomorphism, and it reaches every coset of $M$.
 
-The second proof starts from $G/N$. It needs a map out of a quotient, and the universal property of the quotient supplies one without any check on representatives.
+The coset $aN$ goes to the identity when $a$ lies in $M$. So the kernel is $M/N$.
+:::
 
-::atom grp.homs.third-isomorphism.proof-induced-map
+Again the first isomorphism theorem does the rest.
 
-In this proof the normality of $M/N$ is not prepared in advance. It is the conclusion of Step 2, where $M/N$ is normal because it is a kernel: the move of Step 3 in the proof of the second theorem, made again.
+:::atom grp.homs.third-isomorphism | The third isomorphism theorem
+Let $N \le M$ be normal subgroups of $G$. Then $M/N$ is normal in $G/N$, and
 
-::atom grp.homs.third-isomorphism.proof-compose-projections.comparison
-
-In the integers the theorem is a statement about reducing modulo one number and then modulo another.
-
-::atom grp.homs.eg-third-theorem-in-the-integers
+$$(G/N)\big/(M/N) \;\cong\; G/M, \qquad (aN)(M/N) \mapsto aM .$$
+:::
 
 ::check check-07
 
-## 5. Each hypothesis and its witness
+Here one may cancel, as with fractions. But only because $N$ is contained in $M$.
 
-The last part of the statement names three hypotheses and says that each is needed: $N \le M$, $M \trianglelefteq G$ and $N \trianglelefteq G$. For each, the library keeps the theorem with that hypothesis dropped, as a false claim with a witness. First, containment.
+:::atom grp.homs.false-third-without-containment | Cancelling once too often
+*"For normal subgroups $N$ and $M$ of $G$ always $(G/N)/(MN/N) \cong G/M$."*
 
-::atom grp.homs.false-third-without-containment
+In a cyclic group of order six let $N$ have order two and $M$ order three. Then $MN$ is the whole group, so the left side is trivial. But $G/M$ has two elements.
+:::
 
-::atom grp.homs.false-third-without-containment.witness
+:::pause
+What is $(G/N)/(MN/N)$ really? The theorem tells you, if you use it for the right two subgroups. Try it in $\mathbb{Z}$, with $N = 4\mathbb{Z}$ and $M = 6\mathbb{Z}$.
++++
+The subgroup $MN$ contains $N$. It is normal, since $g\,MN\,g^{-1} = (gMg^{-1})(gNg^{-1}) = MN$. So the quotient is $G/MN$: one has divided by both.
 
-Next, the normality of the larger subgroup.
-
-::atom grp.homs.false-third-without-normal-middle
-
-::atom grp.homs.false-third-without-normal-middle.witness
-
-Notice what survives in this case: the equality of indices, which is part 4 of the correspondence theorem and asks no normality of $M$.
-
-Last, the normality of the smaller subgroup in the whole group. Here the tempting hypothesis is the chain $N \trianglelefteq M \trianglelefteq G$, which is weaker than a nested pair of normal subgroups because normality is not transitive ([[grp.cosets.false-normality-transitive]]).
-
-::atom grp.homs.false-third-without-normal-bottom
-
-::atom grp.homs.false-third-without-normal-bottom.witness
+In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z}$.
+:::
 
 ::check check-08
 
-Part 4 of the statement, the relative form, needs one caution of the same kind. Its hypothesis is $K \trianglelefteq L$, and what the correspondence theorem returns from $K/N \trianglelefteq L/N$ is again $K \trianglelefteq L$. It does not return $K \trianglelefteq G$; the claim that it does is refuted in [[grp.homs.false-normal-upstairs-from-relative]].
+## One theorem
 
-Both theorems look like rules for cancelling in a fraction. The next example says how far that reading can be trusted. A companion to it, [[grp.homs.eg-cancellation-and-the-third-theorem]], does the same for the third theorem alone.
+We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both maps can be made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
 
-::atom grp.homs.eg-quotients-are-not-fractions
+:::atom grp.homs.second-and-third-theorems-as-one-map-each | Two maps from one projection
+Let $\pi \colon G \to G/N$ be the projection.
 
-## 6. One map each
+- Use $\pi$ on a subgroup $H$ only. The kernel is $H \cap N$, and the image is $HN/N$. This gives the second theorem.
+- Follow $\pi$ by the projection of $G/N$ onto $(G/N)/(M/N)$. The kernel is $M$, and the image is everything. This gives the third theorem.
+:::
 
-We have proved two theorems by one method. The following comparison sets them side by side. It writes $\sigma$ for the second projection, which the proof in section 4 called $\rho$.
-
-::atom grp.homs.second-and-third-theorems-as-one-map-each
-
-The comparison also settles how the two theorems stand to the correspondence theorem, from which we started. For the second theorem, the correspondence says that the image of $H$ is $A/N$ for one subgroup $A$ containing $N$, and the lemma of section 1 names it: $A = HN$. What the second theorem adds is a description of that image from inside $H$, as $H/(H \cap N)$. For the third theorem, the isomorphism is already a clause of part 5 of the correspondence theorem, and part 4 of [[grp.homs.third-isomorphism]] says which clause. What this development has added to that clause is two proofs of it and a witness for each hypothesis.
+The second map is not the one that we used before. That one went from $G/N$ to $G/M$ and had the kernel $M/N$. This one starts from $G$ itself. An element $a$ goes to the identity exactly when $aN$ lies in $M/N$, that is, when $a$ lies in $M$. So one needs no new rule on cosets that would have to be tested on their members.
 
 ::check check-09
 
-## Looking back
+## What to take with you
 
-A subgroup $H$ that does not contain $N$ is seen in $G/N$ through its image. The image is $HN/N$, where $HN$ is the subgroup containing $N$ that the correspondence matches with it, and as a group it is $H/(H \cap N)$: the restricted projection $h \mapsto hN$ has kernel $H \cap N$. It is a copy of $H$ when $H \cap N$ is trivial. A quotient of a quotient of $G$ is a quotient of $G$: for a nested pair of normal subgroups $N \le M$, the composite of the two projections has kernel $M$, so $(G/N)/(M/N) \cong G/M$.
+- If $N$ is normal, the sides $H/(H \cap N)$ and $HN/N$ of the diamond are the same group, because both are what remains of $H$ in $G/N$.
+- Do not learn such theorems as formulas. Learn the map, and ask for its kernel and its image.
+- Before you cancel in a quotient, ask what the two groups share, or whether one contains the other.
+- When a theorem about groups has a part that only counts, see whether that part holds without the groups.
 
-In both proofs the map was defined on a group and the first isomorphism theorem carried it to the quotient. Each theorem also has a proof that starts from a set of cosets, and those proofs were worth reading for what they show about hypotheses. The proof by hand of the second theorem uses of the normality of $N$ only that $H$ normalises $N$; and the equivalence at its centre uses no normality, which is why a bijection of cosets remains for any two subgroups $H$ and $K$, and an equality of indices whenever $HK$ is a subgroup. For the third theorem each of the three hypotheses has a witness against dropping it, and the equality of indices survives the loss of the normality of $M$.
-
-## Work
-
-The problems are in increasing order of demand. The first is the second theorem in the integers, with the isomorphism written out. The second supplies one step of the proof by restriction. The third computes four products with one normal subgroup of $S_4$. The fourth asks for the wrong step in an argument for the false claim of section 2. The fifth uses the second theorem as a tool. The sixth is the third theorem in a cyclic group, and the seventh asks for the wrong step in an argument for the first false claim of section 5. The last is harder: it is the question the witness in section 2 left for infinite groups.
+## Problems
 
 ::problem x.grp.homs.second-isomorphism.01
-
-::problem x.grp.homs.second-isomorphism.03
 
 ::problem x.grp.homs.second-isomorphism.07
 
 ::problem x.grp.homs.second-isomorphism.05
 
 ::problem x.grp.homs.second-isomorphism.12
-
-::problem x.grp.homs.correspondence.02
 
 ::problem x.grp.homs.correspondence.08
 

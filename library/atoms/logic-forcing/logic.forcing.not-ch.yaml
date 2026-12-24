@@ -1,0 +1,24 @@
+id: logic.forcing.not-ch
+kind: statement
+cluster: logic-forcing
+status: draft
+title: The continuum hypothesis cannot be proved
+gist: Adding very many new sequences of zeros and ones to a countable model of set theory makes the continuum hypothesis
+  false in the larger model.
+body: |-
+  (Cohen)
+
+  (a) Let $M$ be a countable transitive set in which the axioms of $\mathrm{ZFC}$ are true, let $\kappa$ be an infinite cardinal number of $M$, and let $G$ be generic over $M$ for the set $P=\operatorname{Fn}(\kappa\times\omega,\{0,1\})$ of finite functions. In $M[G]$ the axioms of $\mathrm{ZFC}$ are true, the cardinal numbers are the same as in $M$, and $2^{\aleph_0}\ge\kappa$. For $\kappa=\aleph_2^M$ the sentence $2^{\aleph_0}\ge\aleph_2$ is true in $M[G]$. So the continuum hypothesis is false there.
+
+  (b) If $\mathrm{ZFC}$ is free of contradiction, so is $\mathrm{ZFC}$ together with the sentence $2^{\aleph_0}\ge\aleph_2$. So the continuum hypothesis $2^{\aleph_0}=\aleph_1$ cannot be proved in $\mathrm{ZFC}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.names
+  capability: read
+  reason: Use generic extensions of countable models.
+- atom: logic.forcing.order
+  capability: read
+  reason: Use finite functions as conditions.

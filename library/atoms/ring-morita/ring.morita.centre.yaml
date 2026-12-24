@@ -1,0 +1,23 @@
+id: ring.morita.centre
+kind: statement
+cluster: ring-morita
+status: draft
+title: The centre is seen by the modules
+gist: The centre of a ring can be read off from its category of modules, so a commutative ring is determined by
+  its modules.
+body: |-
+  The *centre* of a ring $R$ with $1$ is $Z(R)=\{z\in R:zr=rz\text{ for all }r\in R\}$.
+
+  (a) For $z\in Z(R)$ and a right $R$-module $M$ let $\zeta_M:M\to M$ be $m\mapsto mz$. Then $z\mapsto(\zeta_M)_M$ is an isomorphism of rings from $Z(R)$ to the ring of the natural transformations from the identity functor of $\operatorname{Mod}R$ to itself, with addition of maps and composition.
+
+  (b) Morita equivalent rings have isomorphic centres.
+
+  (c) Two commutative rings are Morita equivalent if and only if they are isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.morita.theorem
+  capability: read
+  reason: It says what Morita equivalent rings are.

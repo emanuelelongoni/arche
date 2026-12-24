@@ -1,0 +1,26 @@
+id: logic.diagonal.register-machine
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Register machines
+gist: Programs that can only add one, subtract one and test for zero compute every computable function.
+body: |-
+  A *register machine* has finitely many registers $R_1,\ldots,R_k$, each of which contains a natural number, and a program with the lines $1,\ldots,l$. The last line says *stop*. Each other line has one of two forms:
+
+  - $R_j+1\to a$: add $1$ to $R_j$ and go to line $a$,
+  - $R_j-1\to a\mid b$: if $R_j>0$, subtract $1$ from $R_j$ and go to line $a$, and if $R_j=0$, go to line $b$.
+
+  Here $a\ne b$ are numbers of lines. A run begins in line $1$. A machine *computes* the partial function $f:\mathbb N^n\rightharpoonup\mathbb N$ if $k\ge n+1$ and the following holds for all $x\in\mathbb N^n$: if the run begins with $x_1,\ldots,x_n$ in $R_1,\ldots,R_n$ and $0$ in the other registers, then it reaches the last line exactly if $f(x)$ is defined, and then $R_{n+1}$ contains $f(x)$.
+
+  Every computable partial function is computed by a register machine. So for every listable $S\subseteq\mathbb N$ there is a register machine that, started with $x$ in $R_1$ and $0$ in the other registers, stops exactly if $x\in S$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Use the class of the computable partial functions.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Use listable sets as domains of computable partial functions.

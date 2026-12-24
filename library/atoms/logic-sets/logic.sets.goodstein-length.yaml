@@ -1,0 +1,31 @@
+id: logic.sets.goodstein-length
+kind: statement
+cluster: logic-sets
+status: draft
+title: How long Goodstein's sequences are
+gist: The base at which a Goodstein sequence ends is a function of an ordinal, and as the ordinal grows this function
+  outgrows all its earlier members.
+body: |-
+  For an ordinal $\alpha<\varepsilon_0$ write $\alpha$ in Cantor's normal form, then the exponents, and so on. Let $C(\alpha)$ be the greatest natural number that occurs as a factor in this expression, with $C(0)=0$. For $b\ge2$ and $C(\alpha)<b$ let $v_b(\alpha)\in\mathbb N$ be the number that one gets if $\omega$ is replaced by $b$.
+
+  (a) For $\alpha>0$ and $b\ge1$ there is a greatest $\beta<\alpha$ with $C(\beta)\le b$. We call it $P_b(\alpha)$. There is exactly one function $E$ with
+  $$E(0,b)=b,\qquad E(\alpha,b)=E(P_b(\alpha),b+1)\quad\text{for }0<\alpha<\varepsilon_0,\ b\ge1.$$
+
+  (b) Let $n\ge0$, and let $o(n)$ be the ordinal that arises if $2$ is replaced by $\omega$ in the hereditary expression of $n$ in base $2$. Goodstein's sequence that starts with $n$ reaches $0$ at the member with the index $E(o(n),2)-2$, where the first member has the index $0$.
+
+  (c) $E(\alpha,b)<E(\alpha,b+1)$. If $\beta\le\alpha$, then $E(\beta,b)\le E(\alpha,b)$, and if $\beta<\alpha$ and $C(\beta)\le b$, then $E(\beta,b+1)\le E(\alpha,b)$.
+
+  (d) Let $\beta,\alpha<\varepsilon_0$ such that each exponent in the normal form of $\beta$ is at least as large as each exponent in that of $\alpha$. If $C(\beta+\alpha)\le b$, then $E(\beta+\alpha,b)\ge E(\beta,E(\alpha,b))$.
+
+  (e) For every $\beta<\varepsilon_0$ there are infinitely many $n$ for which the sequence starting with $n$ needs more than $E(\beta,n)$ steps to reach $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.goodstein
+  capability: read
+  reason: Use the sequences and the hereditary expression of a number.
+- atom: logic.sets.normal-form
+  capability: read
+  reason: Use the normal form of ordinals.

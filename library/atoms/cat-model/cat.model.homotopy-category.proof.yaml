@@ -1,0 +1,70 @@
+id: cat.model.homotopy-category.proof
+kind: proof
+cluster: cat-model
+status: draft
+title: Lift against cylinders and path objects
+gist: Every step is one application of the lifting axiom to a square built from a cylinder or a path object.
+body: |-
+  *The argument*
+
+  *Step 1.* If $A$ is cofibrant, the ends $i_0,i_1:A\to A\times I$ of a cylinder are trivial cofibrations; if $X$ is fibrant, the ends $X^I\to X$ of a path object are trivial fibrations. The class of cofibrations is the class of all arrows that have a lift against all trivial fibrations. For let $j$ have this property, and write $j=pi$ with a cofibration $i$ and a trivial fibration $p$. A lift in the square with $j$ on the left, $p$ on the right, $i$ on top and the identity at the bottom shows that $j$ is a retract of $i$. So cofibrations, and in the same way trivial cofibrations, are preserved by pushouts. The arrow $A\to A\sqcup A$ into one summand is a pushout of $\varnothing\to A$. So $i_0$ is a cofibration. Its composition with $A\times I\to A$ is $1_A$, so it is a weak equivalence. The other half is dual.
+
+  *Step 2.* The assertions in (a) hold. Let $H:A\times I\to X$ be a left homotopy from $f$ to $g$, and let $X\xrightarrow{s}X^I\xrightarrow{(p_0,p_1)}X\times X$ be any path object. In the square with $i_0:A\to A\times I$ on the left, $(p_0,p_1)$ on the right, $sf$ on top and $(f\circ c,H)$ at the bottom, where $c:A\times I\to A$ is the weak equivalence, there is a lift $K$. Then $Ki_1:A\to X^I$ is a right homotopy from $fci_1=f$ to $Hi_1=g$. It uses the path object that was given. By duality right homotopic arrows are left homotopic, with any given cylinder. So one may fix a cylinder of $A$ and a path object of $X$.
+
+  The relation is reflexive by $fc$, and it is symmetric, since $i_0$ and $i_1$ may be exchanged. For transitivity let $H$ and $H'$ be left homotopies from $f$ to $g$ and from $g$ to $k$. Glue two copies of $A\times I$ along $i_1$ and $i_0$ to a pushout $C$. The arrow $A\times I\to C$ is a pushout of a trivial cofibration, so it is one, and $C\to A$ is a weak equivalence by axiom 2. Factor $A\sqcup A\to C$ into a cofibration $A\sqcup A\to C'$ and a trivial fibration $C'\to C$. Then $C'$ is a cylinder, and $C'\to C\to X$ is a homotopy from $f$ to $k$. If $H$ is a left homotopy from $f$ to $g$, then $vH$ is one from $vf$ to $vg$. If $K:A\to X^I$ is a right homotopy, $Ku$ is one from $fu$ to $gu$. This proves (a).
+
+  *Step 3.* A weak equivalence $f:X\to Y$ between objects that are cofibrant and fibrant has an inverse up to homotopy. Write $f=pi$ with a trivial cofibration $i:X\to Z$ and a fibration $p:Z\to Y$. By axiom 2 $p$ is trivial. The object $Z$ is fibrant and cofibrant. It is enough to treat $i$ and $p$ separately. Let $i:X\to Z$ be a trivial cofibration. As $X$ is fibrant, the square with $1_X$ on top and $Z\to*$ at the bottom has a lift $r:Z\to X$ with $ri=1_X$. To see $ir\sim1_Z$, take a path object $Z^I$ and the square with $i$ on the left, $(p_0,p_1)$ on the right, $X\xrightarrow{i}Z\xrightarrow{s}Z^I$ on top and $(ir,1_Z)$ at the bottom. It commutes since $iri=i$. A lift is a right homotopy from $ir$ to $1_Z$. The case of a trivial fibration is dual.
+
+  *Step 4.* An arrow $f:X\to Y$ between such objects that has an inverse up to homotopy is a weak equivalence. Write $f=pi$ as in Step 3 with a trivial cofibration $i:X\to Z$ and a fibration $p$. It is enough that $p$ is a weak equivalence. Let $g$ be the inverse and $H:Y\times I\to Y$ a left homotopy from $fg$ to $1_Y$. The square with $i_0:Y\to Y\times I$ on the left, $p$ on the right, $ig$ on top and $H$ at the bottom commutes, since $pig=fg$. Let $K$ be a lift and $q=Ki_1:Y\to Z$. Then $pq=Hi_1=1_Y$, and $q\sim ig$. Let $r$ be an inverse of $i$ up to homotopy, by Step 3. Then $p\sim pir=fr$, and $qp\sim(ig)(fr)\sim ir\sim1_Z$ by (a). Let $H':Z\times I\to Z$ be a left homotopy from $1_Z$ to $qp$. Since $H'i_0=1_Z$ is a weak equivalence and $i_0$ is one, $H'$ is one by axiom 2, and so $qp=H'i_1$ is one. The arrows $Z\xrightarrow{1}Z\xrightarrow{1}Z$ and $Y\xrightarrow{q}Z\xrightarrow{p}Y$ show that $p$ is a retract of $qp$: we have $qp\cdot1_Z=q\cdot p$, $1_Z\cdot1_Z=1_Z$, $pq=1_Y$ and $p\cdot(qp)=p\cdot1_Z$. By axiom 3 $p$ is a weak equivalence.
+
+  *Step 5.* The functor in (c) is an equivalence. First, homotopic arrows become equal in $\operatorname{Ho}(\mathcal M)$: the arrows $i_0$ and $i_1$ have the same composition $1_A$ with the weak equivalence $A\times I\to A$. So they become equal, and so do $Hi_0$ and $Hi_1$. For each $X$ choose a trivial fibration $QX\to X$ with cofibrant $QX$ and a trivial cofibration $QX\to RQX$ with fibrant $RQX$. Then $RQX$ is cofibrant and fibrant. For $f:X\to Y$ lifts give $\tilde f:QX\to QY$ over $f$ and then $\bar f:RQX\to RQY$. We claim that the class of $\bar f$ depends only on $f$. Two lifts $\tilde f,\tilde f'$ of one arrow to $QY$ are left homotopic: take a lift in the square with $QX\sqcup QX\to QX\times I$ on the left and the trivial fibration $QY\to Y$ on the right. Then the compositions $QX\to RQY$ are left homotopic, so right homotopic by Step 2. A homotopy $QX\to(RQY)^I$ is extended to $RQX$ by a lift against $(p_0,p_1)$, since $QX\to RQX$ is a trivial cofibration. So $X\mapsto RQX$, $f\mapsto[\bar f]$ is a functor $P:\mathcal M\to\mathcal M_{cf}/{\sim}$.
+
+  If $f$ is a weak equivalence, so is $\bar f$ by axiom 2, and $P(f)$ is invertible by Step 3. So $P$ factors through $\operatorname{Ho}(\mathcal M)$. Call $J$ the functor in (c). The arrows $X\leftarrow QX\to RQX$ are natural up to homotopy. They give isomorphisms $JP\cong1$ on $\operatorname{Ho}(\mathcal M)$, and $PJ\cong1$ on $\mathcal M_{cf}/{\sim}$, where they are invertible by Step 3. So $J$ is an equivalence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.model.homotopy-category
+requires:
+- atom: cat.model.category
+  capability: apply
+  reason: The axioms of lifting, factorisation and retracts are used one by one.
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: It turns full, faithful and essentially surjective into an equivalence.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is cofibrant, the ends $i_0,i_1:A\to A\times I$ of a cylinder are trivial cofibrations; if $X$
+    is fibrant, the ends $X^I\to X$ of a path object are trivial fibrations.
+- id: s2
+  output: The assertions in (a) hold.
+- id: s3
+  output: A weak equivalence $f:X\to Y$ between objects that are cofibrant and fibrant has an inverse up to homotopy.
+- id: s4
+  output: An arrow $f:X\to Y$ between such objects that has an inverse up to homotopy is a weak equivalence.
+- id: s5
+  output: The functor in (c) is an equivalence.
+hypotheses:
+- hypothesis: $A$ is cofibrant
+  used_in:
+  - s1
+  - s2
+- hypothesis: $X$ is fibrant
+  used_in:
+  - s1
+  - s2
+- hypothesis: The objects in (b) are cofibrant and fibrant
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Toposes/HomotopyCategory.lean
+  declaration: Arche.Lessons.Toposes.HomotopyCategory.homotopy_category
+  scope: Parts (a), (b) and (c) along Steps 1 to 5, with cylinders, path objects, homotopies, the retract argument
+    and the replacement functor built here, and with the statement that the arrows between two objects of Ho(M)
+    form a set of the size of those of M. The axioms are Mathlib's class ModelCategory and Ho(M) is Mathlib's localisation
+    at the weak equivalences; its theory of homotopies and its fundamental lemma are not used, and the remark on
+    simplicial sets and Kan complexes is not formalised.

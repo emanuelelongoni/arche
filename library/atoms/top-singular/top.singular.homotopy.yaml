@@ -1,0 +1,30 @@
+id: top.singular.homotopy
+kind: statement
+cluster: top-singular
+status: draft
+title: Homology is a homotopy invariant
+gist: Maps that can be deformed into each other do the same to homology, so spaces of the same homotopy type have
+  the same homology.
+body: |-
+  Let $R$ be a commutative ring.
+
+  (a) Let $f,g:(X,A)\to(Y,B)$ be maps of pairs, and let $F:X\times[0,1]\to Y$ be a homotopy from $f$ to $g$ with $F(A\times[0,1])\subseteq B$. Then $f_*=g_*:H_n(X,A)\to H_n(Y,B)$ for all $n$.
+
+  (b) A homotopy equivalence $f:X\to Y$ induces isomorphisms $H_n(X)\to H_n(Y)$ for all $n$.
+
+  (c) Let $X$ be a nonempty space whose identity is homotopic to a constant map, for example a nonempty convex subset of $\mathbb R^N$. Then $\widetilde H_n(X)=0$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.singular.homology
+  capability: state
+  reason: It defines the homology of a pair and the induced maps.
+- atom: top.homotopy.equivalence
+  capability: state
+  reason: It defines homotopies and homotopy equivalences.
+relations:
+- relation: contrasts-with
+  target: top.simplicial.false-homology
+  reason: Homology does not determine the shape, but the homotopy type determines the homology.

@@ -1,0 +1,88 @@
+id: ana.ergodic.correspondence.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: Average along the orbit of the set itself
+gist: The set is a point in the space of all sequences of zeros and ones, and the frequencies along its orbit define
+  the measure.
+body: |-
+  *The idea*
+
+  We regard the set $S$ as a sequence of zeros and ones. Shifting this sequence moves the set, and the shifted sequence begins with $1$ exactly at the times that belong to $S$. So $S$ is the list of the visits of one orbit to one set.
+
+  *The argument*
+
+  *Step 1.* The shift on the sequences of zeros and ones has an invariant measure for which the size of each set that is open and closed is a limit of frequencies along the sequence of $S$, and the set of the sequences that begin with $1$ has the size $\overline d(S)$. Let $X=\{0,1\}^{\mathbb N}$, let $T(x_0,x_1,\ldots)=(x_1,x_2,\ldots)$, and let $A=\{x:x_0=1\}$. There are a measure $\mu$ on the Borel sets of $X$ with $\mu(X)=1$ that $T$ preserves and numbers $N_1<N_2<\cdots$ such that $\mu(A)=\overline d(S)$, and such that for every set $B\subseteq X$ that is open and closed
+  $$\mu(B)=\lim_{j\to\infty}\frac{|\{i<N_j:T^is\in B\}|}{N_j},\qquad s=(s_0,s_1,\ldots),\quad s_i=1\text{ if }i\in S,\quad s_i=0\text{ if }i\notin S.$$
+  The space $X$ is compact and metric, and $T$ is continuous. Choose $N_j$ with $\frac1{N_j}|S\cap\{0,\ldots,N_j-1\}|\to\overline d(S)$. By [[ana.ergodic.invariant-mean]] we may pass to a subsequence for which $\frac1{N_j}\sum_{i<N_j}f(T^is)$ converges for every continuous $f$ to an invariant mean $I(f)$. By Riesz's representation theorem, which we quote, $I(f)=\int f\,d\mu$ for exactly one measure $\mu$ on the Borel sets, and $\mu(X)=I(1)=1$. As $I(f\circ T)=I(f)$, the uniqueness shows that $T$ preserves $\mu$. The indicator function of a set that is open and closed is continuous. This gives the formula for $\mu(B)$. Since $T^is\in A$ exactly if $i\in S$, we have $\mu(A)=\overline d(S)$.
+
+  *Step 2.* Part (a) holds. The set $B=T^{-n_1}A\cap\cdots\cap T^{-n_k}A$ is open and closed. We have $T^is\in B$ exactly if $i+n_1,\ldots,i+n_k\in S$, so exactly if $i\in S'=(S-n_1)\cap\cdots\cap(S-n_k)$. By the first step $\mu(B)$ is the limit of $\frac1{N_j}|S'\cap\{0,\ldots,N_j-1\}|$, and this is at most $\overline d(S')$.
+
+  *Step 3.* In part (b) the second statement implies the first. Let $\overline d(S)>0$, and take $X,T,\mu,A$ as in (a). Then $\mu(A)>0$. So there is $n\ge1$ with $\mu(A\cap T^{-n}A\cap\cdots\cap T^{-kn}A)>0$. By (a) the set $S\cap(S-n)\cap\cdots\cap(S-kn)$ has positive upper density. In particular it is not empty, and for each member $a$ the numbers $a,a+n,\ldots,a+kn$ belong to $S$.
+
+  *Step 4.* In part (b) the first statement implies the second. Let $\mu(A)>0$. For $x\in X$ let $S_x=\{i\in\mathbb N:T^ix\in A\}$, and let $f_N(x)=\frac1N|S_x\cap\{0,\ldots,N-1\}|=\frac1N\sum_{i<N}1_A(T^ix)$. As $T$ preserves $\mu$, we have $\int f_N\,d\mu=\mu(A)$. The functions $1-f_N$ are not negative. By [[ana.measure.fatou]]
+  $$\int\liminf_N(1-f_N)\,d\mu\le1-\mu(A),\qquad\text{so}\qquad\int\limsup_Nf_N\,d\mu\ge\mu(A)>0.$$
+  So the set $E$ of the points $x$ with $\overline d(S_x)>0$, which is measurable because $\limsup_Nf_N$ is, has positive measure. By the first statement, for each $x\in E$ there are $a\ge0$ and $n\ge1$ with $a,a+n,\ldots,a+kn\in S_x$, which means $T^ax\in A_n=A\cap T^{-n}A\cap\cdots\cap T^{-kn}A$. So $E$ is contained in the union of the countably many sets $T^{-a}A_n$. One of them has positive measure, and $\mu(A_n)=\mu(T^{-a}A_n)>0$. $\blacksquare$
+
+  *Remarks*
+
+  In (a) there is in general no equality, because the frequencies are taken along one subsequence $N_j$. The measure depends on this choice.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.ergodic.correspondence
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: Choose a subsequence along which all frequencies on the orbit converge.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Show that a point visits a set of positive measure with positive upper density.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The shift on the sequences of zeros and ones has an invariant measure for which the size of each set that
+    is open and closed is a limit of frequencies along the sequence of $S$, and the set of the sequences that begin
+    with $1$ has the size $\overline d(S)$.
+  title: The system and its measure
+- id: s2
+  output: Part (a) holds.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: In part (b) the second statement implies the first.
+  title: From measures to integers
+  after:
+  - s1
+  - s2
+- id: s4
+  output: In part (b) the first statement implies the second.
+  title: From integers to measures
+hypotheses:
+- hypothesis: S is any set of natural numbers
+  used_in:
+  - s1
+  - s2
+- hypothesis: the space has total measure 1
+  used_in:
+  - s4
+- hypothesis: T preserves the measure
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/IntervalAndLattices/Correspondence.lean
+  declaration: Arche.Lessons.IntervalAndLattices.Correspondence.cert
+  scope: Part (a) for every set of natural numbers and part (b) for every k ≥ 1, with the systems of (b) on types
+    in the lowest universe. The proof uses the shift on sequences of zeros and ones, the invariant mean along a
+    subsequence (from the certificate of ana.ergodic.invariant-mean), Riesz's theorem and Fatou's lemma from Mathlib,
+    and the countable cover of the set of points with positive upper density. In step 4 it shows directly that this
+    set does not have outer measure 0, so its measurability is not needed. The remarks that (a) has in general no
+    equality and that k = 1 is easy are not formalised.

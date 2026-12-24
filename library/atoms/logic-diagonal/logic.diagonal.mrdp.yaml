@@ -1,0 +1,22 @@
+id: logic.diagonal.mrdp
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Listable sets are Diophantine
+gist: Every set that a program can list is described by the solvability of one polynomial equation, so no procedure
+  decides whether such equations have solutions.
+body: |-
+  (Davis, Putnam, Robinson, Matiyasevich) A set $S\subseteq\mathbb N$ is listable if and only if it is Diophantine.
+
+  So there is a polynomial $P$ with integer coefficients such that no algorithm decides for every $x\in\mathbb N$ whether there is $y\in\mathbb N^m$ with $P(x,y)=0$. In particular there is no algorithm that decides for every polynomial with integer coefficients whether it has a zero in natural numbers, and none for zeros in whole numbers. This answers Hilbert's tenth problem.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.diophantine
+  capability: read
+  reason: Use Diophantine sets and the rules for them.
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Use the sets that a program can list.

@@ -1,0 +1,38 @@
+id: top.morse.handle
+kind: statement
+cluster: top-morse
+status: draft
+title: One cell for each critical point
+gist: As the level of a smooth function rises, the shape of the lower part changes only at critical points, and
+  there by one cell.
+body: |-
+  Let $M$ be a manifold of dimension $m$ without boundary and $f:M\to\mathbb R$ smooth. Let $M_a=\{p\in M:f(p)\le a\}$. A critical point is *nondegenerate* with the *index* $k$ if this holds in a chart around it.
+
+  (a) Let $a<b$, let $f^{-1}([a,b])$ be compact, and suppose that it contains no critical point. Then $M_a$ is a deformation retract of $M_b$: there is a homotopy $r_t:M_b\to M_b$, constant on $M_a$, from the identity to a map with values in $M_a$.
+
+  (b) Let $c$ be a real number and $\varepsilon_0>0$ such that $f^{-1}([c-\varepsilon_0,c+\varepsilon_0])$ is compact and contains no critical points except the points $p_1,\ldots,p_s$ with $f(p_j)=c$, and let these be nondegenerate with the indices $k_1,\ldots,k_s$. For all sufficiently small $\varepsilon>0$ there are disjoint subsets $e_1,\ldots,e_s$ of $M_{c+\varepsilon}\setminus M_{c-\varepsilon}$, where $e_j$ is an open cell of dimension $k_j$ attached to $M_{c-\varepsilon}$, such that $M_{c-\varepsilon}\cup e_1\cup\cdots\cup e_s$ is a deformation retract of $M_{c+\varepsilon}$.
+
+  (c) Let $M$ be compact, and let all critical points of $f$ be nondegenerate. There are finitely many of them. Let $c_k$ be the number of those with the index $k$. Then $M$ is homotopy equivalent to a finite CW complex with exactly $c_k$ cells of dimension $k$ for each $k$.
+
+  (d) In the situation of (c) let $F$ be a field. Then $c_k\ge\dim H_k(M;F)$ for all $k$, and $\sum_k(-1)^kc_k=\sum_k(-1)^k\dim H_k(M;F)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.morse.lemma
+  capability: state
+  reason: It defines nondegenerate critical points and their index in coordinates.
+- atom: geo.manifolds.tangent
+  capability: state
+  reason: It defines critical points of functions on manifolds.
+- atom: top.cells.complex
+  capability: state
+  reason: It defines the attaching of cells.
+relations:
+- relation: same-idea-as
+  target: top.morse.building
+  reason: There the critical simplices take the place of the critical points.
+- relation: illuminates
+  target: top.morse.inequalities
+  reason: The same inequalities hold for smooth functions, with critical points instead of critical simplices.

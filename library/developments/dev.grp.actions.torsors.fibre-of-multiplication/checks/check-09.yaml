@@ -5,7 +5,7 @@ about:
 capability: apply
 form: table
 question: |-
-  Work in $S_3$. For each pair of subgroups, the multiplication map $\mu \colon H \times K \to HK$ is a family of $(H \cap K)$-torsors over $HK$. Use part 3 to count its sections, that is, the ways of choosing one expression $(h, k)$ for each element of $HK$.
+  Work in $S_3$. For each pair of subgroups, the multiplication map $\mu \colon H \times K \to HK$ is a family of $(H \cap K)$-torsors over $HK$. Count its sections, that is, the ways of choosing one expression $(h, k)$ for each element of $HK$.
 table:
   columns: ["Sections of $\\mu$"]
   rows:
@@ -14,9 +14,7 @@ table:
   - label: "$H = K = A_3 = \\lbrace e, (1\\,2\\,3), (1\\,3\\,2) \\rbrace$"
     answers: [27]
 explanation: |-
-  By part 3 the sections form a torsor for the group of functions $HK \to H \cap K$, so there are as many sections as such functions, $|H \cap K|^{|HK|}$. In the first case $H \cap K$ is trivial and $HK$ has four elements: $1^4 = 1$, each element having a single expression and no choice to make. In the second $H \cap K = A_3$ and $HK = A_3$: $3^3 = 27$, an independent choice among three expressions for each of the three elements.
-
-  These are the two cases with which the study of expressions began. There the table recorded four pairs for four products, and nine pairs for three; here the same two situations are told apart by how much freedom they leave.
+  Once one section is chosen, the others come from it by the functions $HK \to H \cap K$, each from exactly one. So there are as many sections as such functions, $|H \cap K|^{|HK|}$. In the first case $H \cap K$ is trivial and $HK$ has four elements: $1^4 = 1$, each element being written in one way, with no choice to make. In the second $H \cap K = A_3$ and $HK = A_3$: $3^3 = 27$, an independent choice among three ways for each of the three elements.
 lean:
   path: lean/Arche/Developments/TorsorFibreOfMultiplication/Check09.lean
   declaration: Arche.Developments.TorsorFibreOfMultiplication.Check09.certificate

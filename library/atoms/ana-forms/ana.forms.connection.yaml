@@ -1,0 +1,49 @@
+id: ana.forms.connection
+kind: definition
+cluster: ana-forms
+status: draft
+title: Connections and their curvature
+gist: A connection says how to differentiate vectors that live in a different space at each point, and its curvature
+  measures how far such derivatives fail to commute.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open and $r\ge1$. All functions are smooth. We think of a copy of $\mathbb R^r$ attached to each point of $U$. A *section* is a smooth function $s:U\to\mathbb R^r$, that is, a choice of a vector in each copy.
+
+  *The connection*
+
+  Let $A$ be an $r\times r$ matrix whose entries are forms of degree $1$ on $U$. The *connection* with the matrix $A$ is the map that sends a section $s$ to
+  $$\nabla s=ds+As,$$
+  a column of $r$ forms of degree $1$. Its value at a vector $v$ is written $\nabla_vs$ and is the derivative of $s$ in the direction $v$ as seen by the connection. It satisfies the product rule $\nabla(fs)=df\,s+f\,\nabla s$ for functions $f$. A section with $\nabla s=0$ is called *parallel*.
+
+  *The curvature*
+
+  Products of matrices of forms are formed like products of matrices, with $\wedge$ for the product of entries. The *curvature* of the connection is the matrix of forms of degree $2$
+  $$F=dA+A\wedge A.$$
+
+  *Another choice of bases*
+
+  Let $g:U\to\mathrm{GL}_r(\mathbb R)$ be smooth, and describe the sections by $s'$ with $s=gs'$. This is a change of the basis in each copy of $\mathbb R^r$. Then $\nabla s=g(ds'+A's')$ with
+  $$A'=g^{-1}Ag+g^{-1}dg.$$
+  So the same connection has the matrix $A'$ in the new bases.
+
+  *Vector bundles*
+
+  A *vector bundle* of rank $r$ over a union $M$ of open sets $U_i$ is described by smooth functions $g_{ij}:U_i\cap U_j\to\mathrm{GL}_r(\mathbb R)$ with $g_{ij}g_{jk}=g_{ik}$ on $U_i\cap U_j\cap U_k$. A section is a family of functions $s_i:U_i\to\mathbb R^r$ with $s_i=g_{ij}s_j$. A *connection* on the bundle is a family of matrices $A_i$ of forms on $U_i$ with $A_j=g_{ij}^{-1}A_ig_{ij}+g_{ij}^{-1}dg_{ij}$. Then the forms $ds_i+A_is_i$ fit together in the same way as the $s_i$.
+
+  If $\mathbb C$ is used in place of $\mathbb R$ for the vectors and matrices, everything remains the same.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.form
+  capability: apply
+  reason: Multiply and differentiate forms, here with matrices as coefficients.
+parts:
+- id: the-connection
+  title: The connection
+- id: the-curvature
+  title: The curvature
+- id: another-choice-of-bases
+  title: Another choice of bases
+- id: vector-bundles
+  title: Vector bundles

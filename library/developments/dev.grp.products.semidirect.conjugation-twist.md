@@ -1,315 +1,209 @@
 ---
 id: dev.grp.products.semidirect.conjugation-twist
-title: What does a group remember besides a normal subgroup and a copy of the quotient?
+title: What does the twist of a semidirect product do?
 status: draft
-commission: the entry "twist" in docs/vision/maps/complements.md (inquiry "complements", issue 584, the spine)
+commission: twist in docs/proposals/levels/designs/complements.yaml
 checks: dev.grp.products.semidirect.conjugation-twist/checks/
 purpose: >-
-  For a reader who has a normal subgroup N with a complement H and knows that every element is
-  nh in exactly one way: how two such elements are multiplied. Moving h past n costs a
-  conjugation, so the product is fixed by N, H and the homomorphism from H to Aut(N) given by
-  conjugation. Any two groups and any such homomorphism build a group, the semidirect product,
-  and the recognition theorem says that a group with a complemented normal subgroup is one of
-  these. The reader names dihedral groups, symmetric groups and groups of affine maps in this
-  form, computes inverses and powers in it, and sees that N and H without the action do not fix
-  the group.
+  For a reader who can write the elements of a group as nh with h in a complement: how such elements multiply, how the
+  rule becomes a construction of new groups, how to recognise its results, and when the twist can be removed.
 assumes:
   - {atom: grp.products.semidirect-unique-factorisation, capability: apply}
-  - {atom: grp.products.complement, capability: state}
-  - {atom: grp.products.semidirect-decomposition, capability: state}
-  - {atom: grp.products.complement-is-transversal-subgroup, capability: read}
-  - {atom: grp.products.semidirect-finite-criterion, capability: apply}
+  - {atom: grp.products.complement, capability: apply}
   - {atom: grp.cosets.normal-subgroup, capability: apply}
-  - {atom: grp.cosets.transversal-unique-factorisation, capability: read}
-  - {atom: grp.cosets.conjugate, capability: read}
-  - {atom: grp.cosets.normaliser, capability: read}
-  - {atom: grp.cosets.index-two-normal, capability: apply}
-  - {atom: grp.cosets.lagrange, capability: read}
-  - {atom: grp.cosets.product-formula, capability: read}
-  - {atom: grp.homs.homomorphism, capability: apply}
-  - {atom: grp.homs.automorphism-group, capability: read}
-  - {atom: grp.homs.conjugation-automorphism, capability: read}
-  - {atom: grp.homs.kernel-normal, capability: read}
-  - {atom: grp.homs.kernel-image-subgroups, capability: read}
-  - {atom: grp.homs.first-isomorphism, capability: read}
-  - {atom: grp.homs.aut-of-cyclic, capability: read}
-  - {atom: grp.homs.homs-from-cyclic, capability: read}
-  - {atom: grp.products.direct-product, capability: read}
-  - {atom: grp.permutations.symmetric-group, capability: read}
-  - {atom: grp.permutations.alternating-group, capability: read}
-  - {atom: grp.zoo.s3, capability: read}
+  - {atom: grp.homs.automorphism, capability: apply}
+  - {atom: grp.homs.first-isomorphism, capability: apply}
   - {atom: grp.zoo.dn, capability: read}
-  - {atom: grp.zoo.dn-vertex-labelling, capability: read}
-  - {atom: grp.zoo.dn-order, capability: read}
-  - {atom: grp.zoo.infinite-dihedral, capability: read}
-  - {atom: grp.foundations.order-of-power, capability: read}
   - {atom: grp.zoo.q8, capability: read}
 ---
 
-Let $N$ be a normal subgroup of a group $G$, and suppose that $N$ has a complement: a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$, for which we write $G = N \rtimes H$ ([[grp.products.semidirect-decomposition]]). You know what this gives. The subgroup $H$ has exactly one element in each coset of $N$ ([[grp.products.complement-is-transversal-subgroup]]), it is isomorphic to $G/N$, and every element of $G$ is $nh$ for exactly one pair $(n, h)$ with $n \in N$ and $h \in H$ ([[grp.products.semidirect-unique-factorisation]]). So the map
+Take a regular pentagon. Reflect it, and then turn it to the left by one fifth of a full turn. You could have had the same result by turning first and reflecting afterwards. But then you would have had to turn [to the right][^mirror].
 
-$$N \times H \to G, \qquad (n, h) \mapsto nh,$$
+[^mirror]: ![mirror]
+  In a mirror a turn goes the other way.
 
-is a bijection. As a set, $G$ is the set of pairs.
+Let $r$ be the turn to the left and $s$ the reflection, and in a product let the right factor act first. Then
 
-A set $T$ with exactly one element in each right coset of $N$ would have given a bijection of this kind: every element of $G$ is $nt$ for exactly one pair with $n \in N$ and $t \in T$ ([[grp.cosets.transversal-unique-factorisation]]). What a complement adds is that the representatives are closed under multiplication: for $h, k \in H$ the product $hk$ is again in $H$, so it is again one of the chosen representatives. With a transversal that is only a set there is no reason for the product of two representatives to be a representative.
+$$rs = sr^{-1}, \qquad \text{or} \qquad srs^{-1} = r^{-1} .$$
 
-A group is more than a set, and the bijection does not yet say how two elements are multiplied. Given $nh$ and $mk$, with $n, m \in N$ and $h, k \in H$, their product is some element of $G$, so it is $n'h'$ for exactly one pair $(n', h')$. This development asks how $n'$ and $h'$ are found from $n, h, m, k$, and what has to be known about $G$ to find them. The answer will tell us what $G$ remembers besides the two groups $N$ and $H$.
+The rotations form a normal subgroup $N$, and $H = \lbrace e, s \rbrace$ is a complement of $N$. So every symmetry of the pentagon is $r^i s^j$ in one way, with $i$ modulo $5$ and $j$ modulo $2$. To multiply two of them we have to move $s$ past a rotation, and on the way the rotation is inverted. This is the *twist*.
 
-You are assumed to use unique factorisation freely, to know the definitions of a complement and of the notation $G = N \rtimes H$, and to have read what an automorphism of a group is and that the automorphisms of a group form a group under composition ([[grp.homs.automorphism-group]]). We begin with two groups of order $6$.
-
-::atom grp.products.pair-s3-and-c6-conjugation
-
-::check check-01
-
-## 1. The cost of moving $h$ past $m$
-
-The computation that the two cases share is short enough to repeat. In the product $nh \cdot mk$ the two elements of $N$ are separated by $h$. Insert $h^{-1}h$ after $m$:
-
-$$nh \cdot mk = n\,(h m h^{-1})\,h k .$$
-
-This is an identity in any group. What makes it useful here is that $N$ is normal, so $h m h^{-1}$ is again an element of $N$. The right side is then an element of $N$ followed by an element of $H$, and by unique factorisation these are the two coordinates of the product:
-
-$$n' = n \cdot h m h^{-1}, \qquad h' = hk .$$
-
-The second coordinates are multiplied in $H$ as if $N$ were not there. The first coordinates are multiplied in $N$, after $m$ has been replaced by its conjugate under $h$. So to multiply in $G$ it is enough to know the multiplication of $N$, the multiplication of $H$, and for each $h \in H$ the map $m \mapsto h m h^{-1}$ of $N$ to itself. In $C_6$ every one of these maps is the identity. In $S_3$ one of them is inversion.
-
-Conjugation is a map you have met on the whole group.
-
-::atom grp.homs.conjugation-automorphism
-
-The letters $g$ and $h$ of this statement are any two elements of $G$. We want the statement for an element $h$ of our complement $H$, with $c_h$ applied only to elements of $N$. Since $N$ is normal, $c_h$ maps $N$ into $N$, and so does $c_{h^{-1}}$. The two are inverse to each other on $G$ by conclusion 1, so they are inverse to each other on $N$, and the restriction of $c_h$ to $N$ is a bijection of $N$. It respects products because $c_h$ does. So it is an automorphism of $N$, which we write $\varphi_h$. Conclusion 2, read on $N$, says $\varphi_h \circ \varphi_k = \varphi_{hk}$. So
-
-$$\varphi : H \to \operatorname{Aut}(N), \qquad \varphi_h(n) = h n h^{-1},$$
-
-is a homomorphism. It is called the *conjugation action* of $H$ on $N$ ([[grp.products.semidirect-decomposition]]). The automorphism $\varphi_h$ need not be conjugation by any element of $N$: in $S_3$ conjugation by $t$ is inversion on $A_3$, which moves $c$ to $c^{-1} \ne c$, while $A_3$ is abelian, so conjugation by an element of $A_3$ is the identity of $A_3$.
-
-With this notation the rule for products reads
-
-$$(nh)(mk) = \bigl(n\,\varphi_h(m)\bigr)\,(hk) .$$
-
-Three things enter it: the group $N$, the group $H$, and the homomorphism $\varphi$. Nothing else about $G$ was used.
-
-## 2. Starting from the three ingredients
-
-That suggests turning the computation round. Suppose we are given two groups $N$ and $H$, not as subgroups of one group but each on its own, and a homomorphism from $H$ to $\operatorname{Aut}(N)$. Can the rule be used as a definition of a multiplication on the pairs? Here are two groups whose elements arrive as pairs, with the rule read off from them.
-
-::atom grp.products.pair-triangle-and-affine-maps
-
-Note the order of the subscripts in $f_{b,a}$: the translation part is written first, so that it is the first coordinate of the pair.
-
-::atom grp.products.semidirect-product
-
-Three remarks on the definition. The two groups do not enter it in the same way: $H$ acts and $N$ is acted on. The homomorphism $\varphi$ is part of the data, and the same two groups may have more than one: for $\mathbb{Z}/3$ and $\mathbb{Z}/2$ the opening comparison used the trivial one and the one that sends the generator of $\mathbb{Z}/2$ to inversion. And when the action is trivial the rule is $(n_1, h_1)(n_2, h_2) = (n_1 n_2,\ h_1 h_2)$, which is the multiplication of the direct product $N \times H$ ([[grp.products.direct-product]]).
-
-::check check-02
-
-The part on cyclic factors puts two conditions on the integer $t$, and each has a job.
-
-::check check-03
-
-The definition calls $N \rtimes_\varphi H$ a product. That it is a group has to be proved.
-
-::atom grp.products.semidirect-product-is-a-group
-
-::atom grp.products.semidirect-product-is-a-group.proof-check-the-axioms
-
-The proof used two different things about $\varphi$, and it is worth keeping them apart. Each $\varphi_h$ is a homomorphism of $N$: this was used in Steps 2, 3 and 4. And $\varphi$ is a homomorphism from $H$: this was used in Step 2, for $\varphi_{h_1} \circ \varphi_{h_2} = \varphi_{h_1 h_2}$, in Step 3, for $\varphi_e = \mathrm{id}_N$, and in Step 4, for the inverse of $\varphi_h$. One may ask whether both are needed. Take the second away first.
-
-::atom grp.products.false-semidirect-needs-only-a-map
-
-::atom grp.products.false-semidirect-needs-only-a-map.witness
-
-Before taking the first away, here is another proof of the theorem. It is the reason the next false claim is tempting.
-
-::atom grp.products.semidirect-product-is-a-group.proof-realise-as-permutations
-
-::atom grp.products.semidirect-product-is-a-group.proof-realise-as-permutations.comparison
-
-The second proof realises each pair $(n, h)$ as a bijection of the set $N$, labelled by $h$. So perhaps the maps $\varphi_h$ need only be bijections of $N$, as long as $\varphi$ composes correctly.
-
-::atom grp.products.false-semidirect-twist-by-bijections
-
-::atom grp.products.false-semidirect-twist-by-bijections.witness
-
-::check check-04
-
-## 3. What the product contains
-
-We built $N \rtimes_\varphi H$ from outside. The next statement looks inside it.
-
-::atom grp.products.semidirect-structure
-
-::atom grp.products.semidirect-structure.proof-projection-and-inclusions
-
-Read conclusions 1, 2 and 3 together. The subgroup $\widehat{N}$ is normal, $\widehat{H}$ is a subgroup, the two meet only in the identity, and every element is a product of an element of $\widehat{N}$ and an element of $\widehat{H}$. So $\widehat{H}$ is a complement of $\widehat{N}$, and in the notation for subgroups
-
-$$N \rtimes_\varphi H = \widehat{N} \rtimes \widehat{H} .$$
-
-Every semidirect product built from outside is therefore an example of the situation we started from: a normal subgroup with a complement. Conclusion 5 says which conjugation action that complement has. It is $\varphi$, once $N$ is identified with $\widehat{N}$ by $\iota_N$ and $H$ with $\widehat{H}$ by $\iota_H$. The homomorphism that was put in as a twist of the first coordinate comes out as conjugation.
-
-## 4. Every complement arises this way
-
-Now return to a group $G$ with a normal subgroup $N$ and a complement $H$. Section 1 found the rule for products in $G$, and section 2 made a group out of that rule. They should be the same group.
-
-::atom grp.products.internal-semidirect-product
-
-The same symbol $\varphi$ is used in conclusions 1 and 2 for the conjugation action, and $\mu$ for the bijection $(n, h) \mapsto nh$ of the opening paragraph. Conclusion 2 says that this bijection is an isomorphism when the pairs are multiplied by the twisted rule.
-
-::atom grp.products.internal-semidirect-product.proof-move-h-past-n
-
-Step 2 is the computation of section 1 read from right to left. The other steps are short, and each hypothesis is spent in one place.
-
-::check check-05
-
-::check check-06
-
-We can now answer the question of the title. Conclusions 1 and 2 start from a group with a normal subgroup $N$ and a complement $H$; they produce a homomorphism $\varphi : H \to \operatorname{Aut}(N)$ and show that $G$ is isomorphic to $N \rtimes_\varphi H$. Conclusion 3, with the statement of section 3, starts from two groups and a homomorphism; the semidirect product has a normal subgroup and a complement that are copies of the two groups, and its conjugation action is the homomorphism we started from. So besides $N$ and $H$ the group remembers the conjugation action of $H$ on $N$, and these three determine it up to isomorphism: it is isomorphic to the group built from them.
-
-### The same isomorphism, told with a section
-
-This subsection is for the reader who knows the sections of the quotient map $G \to G/N$ ([[grp.products.section-of-quotient-map]]) and families of torsors ([[grp.actions.family-of-torsors]]). Nothing later depends on it.
-
-::atom grp.products.eg-quotient-map-as-family-of-torsors
-
-Our complement $H$ gives a section. Each coset of $N$ contains exactly one element of $H$, so we may let $s(x)$ be the element of $H$ in the coset $x$; then $s(hN) = h$ for $h \in H$. This section is homomorphic: for $h, k \in H$ the product $hk$ lies in $H$ and in the coset $(hN)(kN)$, so $s\bigl((hN)(kN)\bigr) = hk = s(hN)\,s(kN)$. For this section $\psi_{hN}$ is conjugation by $h$ on $N$, which is $\varphi_h$, and the isomorphism $(n, hN) \mapsto n\,s(hN) = nh$ of the example is the map $\mu$ of the recognition theorem with the second coordinate $h$ renamed $hN$. The first two parts of the example hold for every section. The third is where the subgroup is used: with a section that is not homomorphic, the element $s(x_1)\,s(x_2)$ need not be the chosen representative $s(x_1 x_2)$, and the last paragraph of that part says why the coordinates then do not give a semidirect product.
-
-### When a hypothesis is missing
-
-The recognition theorem has three hypotheses on the pair of subgroups: $N$ is normal, $NH = G$, and $N \cap H = \lbrace e \rbrace$. The next statement keeps the multiplication map and weakens all three. Its letters differ: the subgroup acted on is $K$, the acting subgroup is still $H$, and $K$ is only required to be normalised by $H$.
-
-::atom grp.products.multiplication-from-semidirect
-
-::atom grp.products.multiplication-from-semidirect.proof-move-h-past-k
-
-So the multiplication map is a homomorphism as soon as the action exists. What the hypothesis $N \cap H = \lbrace e \rbrace$ buys is that the map is injective, and conclusion 3 says exactly what is lost without it.
-
-::atom grp.products.false-trivial-intersection-not-needed
-
-::atom grp.products.false-trivial-intersection-not-needed.witness
-
-::check check-07
-
-The twisted rule on the pairs is not a matter of taste either. With the componentwise rule on the pairs, the multiplication map fails to be a homomorphism already in $S_3$.
-
-::atom grp.products.false-multiplication-is-homomorphism
-
-::atom grp.products.false-multiplication-is-homomorphism.witness
-
-In this witness neither of the two subgroups normalises the other, since conjugating $(1\,3)$ by $(1\,2)$, or $(1\,2)$ by $(1\,3)$, gives $(2\,3)$; and the witness shows that no rule on the pairs works. In section 1 we had a normal subgroup and a complement, and the twisted rule worked.
-
-## 5. Homomorphisms out of a semidirect product
-
-Every element of $N \rtimes_\varphi H$ is $(n, e)(e, h)$, so a homomorphism out of it is known once it is known on $\widehat{N}$ and on $\widehat{H}$. The next statement says which pairs of homomorphisms on the two factors come from a homomorphism of the whole group.
-
-::atom grp.products.semidirect-universal-property
-
-::atom grp.products.semidirect-universal-property.proof-define-on-the-two-factors
-
-Condition $(\ast)$ is conclusion 5 of the statement of section 3, carried into $K$. With this statement the isomorphism of the recognition theorem can be obtained without multiplying pairs by hand. The library keeps conclusion 2 of that theorem as a statement of its own, and the second proof is a proof of it.
-
-::atom grp.products.internal-semidirect-multiplication-isomorphism
-
-::atom grp.products.internal-semidirect-product.proof-by-universal-property
-
-::atom grp.products.internal-semidirect-product.proof-by-universal-property.comparison
-
-## 6. Naming a group
-
-The recognition theorem is used to give a group a name of the form $N \rtimes_\varphi H$. The work is to find a normal subgroup and a complement, and then to compute the conjugation action. A name such as $C_n \rtimes_{-1} C_2$ replaces the two subgroups by standard groups isomorphic to them, and the next statement says what that replacement does to the action.
-
-::atom grp.products.semidirect-relabel-factors
-
-The dihedral groups are the first family. In the next statement the rotation and the reflection are written $r$ and $s$; the example after it writes them $\rho$ and $\sigma$.
-
-::atom grp.products.dihedral-as-semidirect
-
-::atom grp.products.dihedral-as-semidirect.proof-rotations-and-one-reflection
-
-The same groups can be reached from outside, starting from the pairs and using the statement of section 5.
-
-::atom grp.products.eg-dihedral
+It is the same for a polygon with seven corners.
 
 ::check check-08
 
-The symmetric groups are a second family.
+## How $n$ and $h$ multiply
 
-::atom grp.products.eg-sn-by-a-transposition
+Now let $H$ be a complement of a normal subgroup $N$ in any group $G$. To bring $(nh)(n'h')$ into the form "element of $N$ times element of $H$", move $h$ past $n'$:
 
-The third family returns to the affine maps of section 2, over any field. Here the subscripts are in the other order: $f_{a,b}$ is $x \mapsto ax + b$.
+$$nh \cdot n'h' = n\,(hn'h^{-1}) \cdot hh' .$$
 
-::atom grp.products.eg-affine-maps
+So the element $h$ does something to $n'$: it conjugates it. Let us write $\varphi_h(n') = hn'h^{-1}$. In the pentagon $\varphi_s$ inverts each rotation. Whoever knows $N$, $H$ and all the maps $\varphi_h$ can multiply in $G$. If each $\varphi_h$ is the identity, there is no twist.
 
-The example reaches the decomposition by a criterion that this development does not prove ([[grp.products.semidirect-by-retraction]]). It can also be checked from the definition. A map $f_{a,b}$ determines $b$, its value at $0$, and then $a$, its value at $1$ less $b$. So $f_{a,b} \mapsto a$ is a well-defined map, and the formula $f_{a,b} \circ f_{c,d} = f_{ac,\,ad+b}$ shows that it is a homomorphism from $\operatorname{Aff}(F)$ to the multiplicative group $F^\ast$. Its kernel is the set of maps $f_{1,b}$, which is $N$, so $N$ is normal ([[grp.homs.kernel-normal]]). Every map is a product of an element of $N$ and an element of $H$, since $f_{1,b} \circ f_{a,0}$ is $x \mapsto ax + b$. And a map that is both $x \mapsto x + b$ and $x \mapsto ax$ has $b = 0$, by its value at $0$, and then $a = 1$, by its value at $1$; so $N \cap H$ is trivial.
+Does one need $G$ at all? Let $N$ and $H$ be two groups that have nothing to do with one another, and choose for each $h$ a map $\varphi_h \colon N \to N$. On the pairs $(n, h)$ define a product by the same rule:
 
-## 7. Computing in a semidirect product
+$$(n, h)(n', h') = \bigl(n\,\varphi_h(n'),\ hh'\bigr) .$$
 
-In a direct product everything is done coordinate by coordinate. In a semidirect product the second coordinate still is, by conclusion 4 of the statement of section 3, and the first need not be. Inverses were found in section 2. Powers are next.
+When is this a group?
 
-::atom grp.products.semidirect-inverse-and-powers
+:::pause
+Compute the first coordinate of $\bigl((n, h)(n', h')\bigr)(n'', h'')$ and of $(n, h)\bigl((n', h')(n'', h'')\bigr)$. Which properties of the maps $\varphi_h$ are enough to make the two agree?
++++
+The first is $n\,\varphi_h(n')\,\varphi_{hh'}(n'')$. The second is $n\,\varphi_h\bigl(n'\,\varphi_{h'}(n'')\bigr)$.
 
-::atom grp.products.semidirect-inverse-and-powers.proof-induct-on-the-exponent
+They agree if $\varphi_h$ respects products in $N$, for then the second is $n\,\varphi_h(n')\,\varphi_h(\varphi_{h'}(n''))$, and if moreover $\varphi_{hh'} = \varphi_h \circ \varphi_{h'}$.
+:::
+
+Conjugation has both properties, and it can be undone. So let us ask for these three things. The first and the last say that each $\varphi_h$ is an automorphism of $N$. The second says that $h \mapsto \varphi_h$ is a homomorphism.
+
+:::atom grp.products.semidirect-product | The semidirect product
+Let $N$ and $H$ be groups and $\varphi \colon H \to \operatorname{Aut}(N)$ a homomorphism. The *semidirect product* $N \rtimes_\varphi H$ is the set of pairs $(n, h)$ with the multiplication
+
+$$(n, h)(n', h') = \bigl(n\,\varphi_h(n'),\ hh'\bigr) .$$
+
+If $\varphi_h$ is the identity for every $h$, one says that the action is trivial.
+:::
+
+:::atom grp.products.semidirect-product-is-a-group | It is a group
+The semidirect product $N \rtimes_\varphi H$ is a group. The identity is $(e, e)$, and
+
+$$(n, h)^{-1} = \bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr) .$$
+
+If $N$ and $H$ are finite, it has $|N| \cdot |H|$ elements.
+:::
+
+What can happen if the maps $\varphi_h$ only permute the elements of $N$, and do not respect its multiplication?
+
+::check check-04
+
+## New groups
+
+For cyclic groups an action is one number. Let the generator $1$ of $\mathbb{Z}/m$ act on $\mathbb{Z}/n$ by multiplication by $t$. This is an automorphism if $t$ and $n$ are coprime. And since $1$ added to itself $m$ times is $0$, multiplying $m$ times by $t$ must change nothing: $t^m \equiv 1 \pmod n$. The group is called $C_n \rtimes_t C_m$, and its product is
+
+$$(x, j)(y, k) = (x + t^j y,\ j + k) .$$
+
+The symmetries of the pentagon are $C_5 \rtimes_{-1} C_2$.
+
+::check check-03
+
+So the first triple gives a group of order $21$. Not all its elements commute, since $t = 2$ is not $1$ modulo $7$. And $3^3 = 27$ is $1$ modulo $13$, so there is one of order $39$.
 
 ::check check-09
 
-Three habits from direct products fail here, and each is recorded with its witness. The first is about powers and orders.
+## Seen from inside
 
-::atom grp.products.false-semidirect-powers-coordinatewise
+We began with a group and a complement, and arrived at pairs. Do we get back what we put in?
 
-::atom grp.products.false-semidirect-powers-coordinatewise.witness
+:::atom grp.products.semidirect-structure | The two factors inside
+In $N \rtimes_\varphi H$ the pairs $(n, e)$ form a normal subgroup $\widehat{N}$ isomorphic to $N$. The pairs $(e, h)$ form a subgroup $\widehat{H}$ isomorphic to $H$, and it is a complement of $\widehat{N}$. And
 
-The second is about commutativity.
+$$(e, h)\,(n, e)\,(e, h)^{-1} = \bigl(\varphi_h(n),\ e\bigr) .$$
+:::
 
-::atom grp.products.false-semidirect-of-abelian-is-abelian
+So the maps $\varphi_h$, which we could choose, have become conjugation in the new group.
 
-::atom grp.products.false-semidirect-of-abelian-is-abelian.witness
+:::atom grp.products.internal-semidirect-product | Recognising a semidirect product
+Let $N$ be a normal subgroup of $G$ with a complement $H$, and let $\varphi_h(n) = hnh^{-1}$. Then $(n, h) \mapsto nh$ is an isomorphism from $N \rtimes_\varphi H$ to $G$.
+:::
 
-The third is about the order of the factors.
+The next example shows what to look for.
 
-::atom grp.products.false-semidirect-symmetric
+:::atom grp.products.eg-affine-maps | Stretching and shifting
+Let $F$ be a field. The maps $x \mapsto ax + b$ with $a \ne 0$ form a group. The shifts $x \mapsto x + b$ form a normal subgroup $N$, and the maps $x \mapsto ax$ a complement $H$. Conjugation by $x \mapsto ax$ turns the shift by $b$ into the shift by $ab$. So $H$ acts on $N$ by multiplication.
+:::
 
-::atom grp.products.false-semidirect-symmetric.witness
+Sometimes one sees both subgroups at once, from a single map.
 
-The second failure can be put to use. The next atom argues that a semidirect product with a non-trivial action is never abelian, and uses this to make groups.
+:::atom grp.products.semidirect-by-retraction | A map that gives both subgroups
+Let $f \colon G \to G$ be a homomorphism with $f \circ f = f$. Then the kernel $N$ of $f$ has the complement $H = f(G)$. Every pair of a normal subgroup $N$ and a complement $H$ comes from exactly one such map, $nh \mapsto h$.
+:::
 
-::atom tech.build-a-semidirect-product
+:::pause
+The invertible upper triangular matrices of a given size form a group. Replace in each of them all entries above the diagonal by $0$. Is this such a map? What are $N$ and $H$?
++++
+The diagonal of a product of two upper triangular matrices is the product of their diagonals. So the map is a homomorphism, and doing it twice is the same as doing it once. Its kernel $N$ consists of the matrices with only $1$ on the diagonal, and $H$ consists of the diagonal matrices.
+:::
 
-## 8. Two parts without the action
+A complement satisfies two conditions. What if we forget one of them?
 
-Section 4 said that $N$, $H$ and the conjugation action determine $G$ up to isomorphism. The next statement says this for two groups at once. Its letters are not ours: here $\varphi$ and $\psi$ are isomorphisms between the two normal subgroups and between the two complements, and neither is an action. Condition $(\dagger)$ says that these isomorphisms carry conjugation by $h$ on $N$ to conjugation by $\psi(h)$ on $N'$.
+:::atom grp.products.false-trivial-intersection-not-needed | Is it enough that $NH = G$?
+*"If $N$ is normal in $G$ and $NH = G$, then $G$ is isomorphic to $N \rtimes_\varphi H$, with $\varphi_h(n) = hnh^{-1}$."*
 
-::atom grp.classification.split-data-determine-group
+In the quaternion group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ take $N = \langle i \rangle$ and $H = \langle j \rangle$. Then $NH = Q_8$. But there are $16$ pairs, and $Q_8$ has $8$ elements.
+:::
 
-Its proof is [[grp.classification.split-data-determine-group.proof-forced-multiplication]], which this development does not show.
+The map $(n, h) \mapsto nh$ still is a homomorphism onto the group. But it is no longer injective.
 
-The statement needs $(\dagger)$. One may hope that it is not needed: that the normal subgroup and the complement, or the normal subgroup and the quotient, which is isomorphic to the complement, are enough.
+::check check-07
 
-::atom grp.extensions.false-kernel-and-quotient-determine-group
+## When there is no twist
 
-::atom grp.extensions.false-kernel-and-quotient-determine-group.witness
+If all $\varphi_h$ are the identity, the rule is $(n, h)(n', h') = (nn', hh')$. This is the direct product. How does one see it in a group $G$ with a normal subgroup $N$ and a complement $H$?
 
-The second pair of the witness is the pair this development opened with, and there both normal subgroups have complements. In $C_6$ the subgroup $\langle g^2 \rangle$ has the complement $\langle g^3 \rangle$, and in $S_3$ the subgroup $A_3$ has the complement $\langle t \rangle$. The two normal subgroups are cyclic of order $3$ and the two complements have order $2$, so the parts are isomorphic. The groups are not: $C_6$ is abelian, and in $S_3$ we found $t c t^{-1} = c^{-1} \ne c$, so $tc \ne ct$. So a normal subgroup and a complement, taken as two groups, do not determine the group, even though a complement exists. The first pair of the witness, $C_4$ and $V_4$, differs in the other way that the witness names, which does not concern the action and is not taken up here.
+:::pause
+Suppose that $H$ is normal too. Look at $hnh^{-1}n^{-1}$. In which subgroups does it lie?
++++
+It is $(hnh^{-1})\,n^{-1}$, a product of two elements of $N$. It is also $h\,(nh^{-1}n^{-1})$, a product of two elements of $H$. So it lies in $N \cap H$ and is $e$. Hence $hn = nh$.
+:::
+
+:::atom grp.products.normal-complement-criteria | Three tests
+Let $H$ be a complement of the normal subgroup $N$ in $G$. The following say the same:
+
+- $H$ is normal in $G$;
+- every element of $H$ commutes with every element of $N$;
+- the map $nh \mapsto n$ is a homomorphism from $G$ to $N$.
+
+In this case $(n, h) \mapsto nh$ is an isomorphism from the direct product $N \times H$ to $G$. One calls $N$ and $H$ *direct factors* of $G$.
+:::
+
+:::atom grp.products.semidirect-direct-iff-trivial-action | The same for pairs
+In $N \rtimes_\varphi H$ the complement $\widehat{H}$ is normal exactly when the action $\varphi$ is trivial.
+:::
 
 ::check check-10
 
-## Looking back
+## A twist that can be removed
 
-A normal subgroup $N$ with a complement $H$ gives every element of $G$ two coordinates, and the question was how the coordinates of a product are found. The second coordinates are multiplied in $H$. The first are multiplied in $N$ after a conjugation, because moving $h$ past $m$ replaces $m$ by $h m h^{-1}$. So the group remembers one thing besides $N$ and $H$: the homomorphism $\varphi : H \to \operatorname{Aut}(N)$ given by conjugation.
+Let $H = \lbrace e, u \rbrace$ have two elements, and let $u$ act on $S_3$ by conjugation with $(1\,2)$. The action is not trivial. So $\widehat{H}$ is not normal in $G = S_3 \rtimes_\varphi H$. Yet $G$ is isomorphic to $S_3 \times H$. How can that be?
 
-The same rule, applied to two groups and a homomorphism given in advance, defines the semidirect product $N \rtimes_\varphi H$. It is a group because each $\varphi_h$ respects the product of $N$ and because $\varphi$ respects the product of $H$. Neither condition can simply be dropped: each of the two false claims of section 2 has a witness. Inside it the two groups reappear as a normal subgroup and a complement, and $\varphi$ reappears as conjugation. The recognition theorem says that a group with a normal subgroup and a complement is isomorphic, by the map $(n, h) \mapsto nh$, to the semidirect product formed with its conjugation action.
+:::pause
+In $G$ look at the element $z = ((1\,2),\ u)$. What does conjugation by $z$ do to $\widehat{S_3}$? What is $z^2$?
++++
+Conjugation by $(e, u)$ is conjugation by $(1\,2)$, and then the factor $(1\,2)$ conjugates once more. Together they do nothing, since $(1\,2)^2 = e$. So $z$ commutes with all elements of $\widehat{S_3}$.
 
-When the action is trivial the rule is the componentwise one and the semidirect product is the direct product. This development has not asked which conditions on $G$, $N$ and $H$ make the conjugation action trivial.
+And $z^2 = \bigl((1\,2) \cdot (1\,2)(1\,2)(1\,2),\ u^2\bigr) = (e, e)$. So $\lbrace e, z \rbrace$ is another complement of $\widehat{S_3}$, and this one is normal, since it commutes with $\widehat{S_3}$.
+:::
 
-## Work
+We had chosen the wrong complement. The twist belongs to a complement, and not to the group alone.
 
-The first problem is computation with the twisted rule. The second supplies a step of the proof of section 4 and asks where normality enters. The third multiplies in $A_4$ by moving an element of the complement past an element of the normal subgroup. The fourth asks for a proof, by ordering its lines, that $\widehat{N}$ is normal without the projection. The last uses the statement of section 5.
+:::atom grp.products.inner-action-gives-direct-product | Conjugation by elements of $N$
+Let $t \colon H \to N$ be a homomorphism, and let $h$ act on $N$ as conjugation by $t(h)$. Then $N \rtimes_\varphi H$ is isomorphic to $N \times H$. The elements $(t(h)^{-1},\ h)$ form a normal complement of $\widehat{N}$.
+:::
 
-::problem x.grp.products.semidirect-product.01
+Here $t$ is a homomorphism. It is not enough that each $\varphi_h$ is conjugation by some element of $N$.
 
-::problem x.grp.products.internal-semidirect-product.02
+:::atom grp.products.false-inner-action-gives-direct-product | Is any inner action harmless?
+*"If each $\varphi_h$ is conjugation by an element of $N$, then $N \rtimes_\varphi H$ is isomorphic to $N \times H$."*
+
+Let $H = \lbrace e, u \rbrace$ act on $Q_8$, where $u$ acts as conjugation by $i$. This is an action, since $i^2 = -1$ commutes with everything. The square of $(q, u)$ is $(q \cdot iqi^{-1},\ e)$, and this is the identity for the six elements $q = \pm 1, \pm j, \pm k$. With $(-1, e)$ there are seven elements of order two. In $Q_8 \times H$ there are only three.
+:::
+
+:::pause
+Why does the method of $S_3$ fail here? Try $z = (i^{-1}, u)$.
++++
+It does commute with $\widehat{Q_8}$. But $z^2 = (i^{-1} \cdot i\,i^{-1}\,i^{-1},\ e) = (i^{-2}, e) = (-1, e)$, which is not the identity. With $-i^{-1}$ in place of $i^{-1}$ it is the same. No element of order two in $Q_8$ acts as $i$ does.
+:::
+
+## What to take with you
+
+- To turn a rule that you observe into a construction, forget where it came from, and ask which properties are needed to make it work. Here two properties of conjugation were enough for associativity.
+- To recognise a semidirect product, look for a normal subgroup and a complement, or for a homomorphism $f$ from the group to itself with $f \circ f = f$.
+- If a complement is not normal, another one may be. Before you say that a group is not a direct product, look at the other complements.
+
+## Problems
 
 ::problem x.grp.products.internal-semidirect-product.01
 
-::problem x.grp.products.semidirect-product.09
-
 ::problem x.grp.products.semidirect-product.12
+
+::problem x.grp.products.complements-and-splitting.03

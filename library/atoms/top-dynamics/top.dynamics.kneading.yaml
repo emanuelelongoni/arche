@@ -1,0 +1,28 @@
+id: top.dynamics.kneading
+kind: statement
+cluster: top-dynamics
+status: draft
+title: Itineraries and the kneading sequence
+gist: Recording on which side of the peak an orbit falls gives a sequence of letters, and an order on these sequences
+  reproduces the order of the points.
+body: |-
+  Let $f:[0,1]\to[0,1]$ be continuous with $f(0)=f(1)=0$, strictly increasing on $[0,\frac12]$ and strictly decreasing on $[\frac12,1]$. A point gets the letter $L$ if it is smaller than $\frac12$, the letter $C$ if it is $\frac12$, and the letter $R$ if it is greater. The *itinerary* $I(x)$ is the sequence of the letters of $x,f(x),f^2(x),\ldots$. It stops after the first $C$, if there is one. The *kneading sequence* of $f$ is $K(f)=I(f(\tfrac12))$.
+
+  Let $L<C<R$. For two different itineraries $s$ and $t$ let $w$ be the longest word with which both begin, and let $s'$ and $t'$ be the letters that follow $w$ in $s$ and in $t$. If the number of the letters $R$ in $w$ is even, let $s\prec t$ mean $s'<t'$. If it is odd, let $s\prec t$ mean $s'>t'$.
+
+  (a) For $x,y\in[0,1]$, if $I(x)\prec I(y)$, then $x<y$. So if $x<y$, then $I(x)=I(y)$ or $I(x)\prec I(y)$.
+
+  (b) For every $x\in[0,1]$ and $n\ge1$ the itinerary $I(f^n(x))$ is equal to $K(f)$ or $I(f^n(x))\prec K(f)$. In particular this holds for the sequences that arise from $K(f)$ by deleting the first $n$ letters, if $K(f)$ has more than $n$ letters.
+
+  (c) Let $q_a(x)=ax(1-x)$ with $0<a\le4$. We write $W^\infty$ for the word $W$ repeated without end. Then
+  $$K(q_a)=\begin{cases}L^\infty&\text{for }0<a<2,\\ C&\text{for }a=2,\\ R^\infty&\text{for }2<a<1+\sqrt5,\\ RC&\text{for }a=1+\sqrt5,\end{cases}$$
+  and $K(q_a)$ begins with $RL$ for $1+\sqrt5<a\le4$. There is $a$ with $1+\sqrt5<a<4$ and $K(q_a)=RLC$. Finally $K(q_4)=RL^\infty$. In the order $\prec$
+  $$L^\infty\prec C\prec R^\infty\prec RC\prec RLC\prec RL^\infty.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: Use the notation for iterates and orbits.

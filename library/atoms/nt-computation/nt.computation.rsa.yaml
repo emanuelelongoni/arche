@@ -1,0 +1,25 @@
+id: nt.computation.rsa
+kind: statement
+cluster: nt-computation
+status: draft
+title: Why decryption gives back the message
+gist: Two exponents that are inverse to each other modulo p−1 and q−1 undo each other modulo pq.
+body: |-
+  Let $p\ne q$ be primes and let $N=pq$. Let $c\ge1$ be an integer, used as the exponent for encryption.
+
+  (a) Let $d\ge1$ be an integer with $cd\equiv1\pmod{p-1}$ and $cd\equiv1\pmod{q-1}$. Then
+  $$(m^c)^d\equiv m\pmod N\qquad\text{for every integer }m.$$
+
+  (b) An integer $d\ge1$ as in (a) exists if and only if $\gcd\bigl(c,(p-1)(q-1)\bigr)=1$.
+
+  In the method of Rivest, Shamir and Adleman the numbers $N$ and $c$ are public. A message is a residue $m$ modulo $N$ and is sent as $m^c$. The receiver knows $d$ and computes the $d$-th power. Part (a) says that this returns the message, also when $m$ is not coprime to $N$. It says nothing about how hard it is to read the message without $d$.
+
+  For $p=3$, $q=11$, $c=3$ one can take $d=7$, since $21\equiv1$ modulo $2$ and modulo $10$. The message $5$ is sent as $125\equiv26\pmod{33}$, and $26^7\equiv5\pmod{33}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: recognise
+  reason: See the congruence modulo one prime that is combined here for two.

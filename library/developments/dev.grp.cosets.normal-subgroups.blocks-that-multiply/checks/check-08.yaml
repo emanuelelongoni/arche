@@ -5,7 +5,7 @@ about:
 capability: reconstruct
 form: blanks
 question: |-
-  Let a partition of a group $G$ be compatible with multiplication, and let $N$ be the block that contains $e$. By the line marked $(\ast)$ in the proof, a relation may be multiplied on either side by any element. Without looking back, say which element is used at each point of the proof.
+  Let a group $G$ be cut into blocks that multiply, and let $N$ be the block that contains $e$. So $x \in N$ means $x \sim e$, and a relation may be multiplied on either side by any element. Which element is used at each point?
 blanks:
   text: |-
     *Inverses.* If $x \in N$ then $x \sim e$, and multiplying on the left by {{1}} gives $e \sim x^{-1}$. *Normality.* If $x \in N$ and $g \in G$, then multiplying $x \sim e$ on the left by {{2}} and then on the right by {{3}} gives $g x g^{-1} \sim e$. *The blocks.* If $a \sim b$, then multiplying on the left by {{4}} gives $e \sim a^{-1}b$.
@@ -21,7 +21,7 @@ blanks:
 explanation: |-
   Multiplying $x \sim e$ on the left by $x^{-1}$ gives $x^{-1}x \sim x^{-1}e$, that is $e \sim x^{-1}$. Multiplying $x \sim e$ on the left by $g$ gives $gx \sim g$, and multiplying that on the right by $g^{-1}$ gives $g x g^{-1} \sim g g^{-1} = e$. Multiplying $a \sim b$ on the left by $a^{-1}$ gives $e \sim a^{-1}b$.
 
-  Each of the three multiplies by an inverse: of $x$, of $g$, of $a$. These are the three places the remark after the proof lists.
+  Each of the three multiplies by an inverse: of $x$, of $g$, of $a$.
 lean:
   path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check08.lean
   declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check08.certificate

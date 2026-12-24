@@ -1,0 +1,177 @@
+title: Points at infinity
+question: What survives when only straight lines are kept?
+answer: >-
+  Neither lengths nor midpoints nor parallels, but the cross ratio of four points on a line. To say this without exceptions one adds to every affine space its directions as points
+  at infinity. Then two lines of a plane always meet, a photograph of a plane is given by a linear map with one dimension more, four points take the place of three, and points and
+  hyperplanes may change places in every theorem. Conversely, the figures of Pappus and Desargues decide whether a plane that is made only of points and lines comes from numbers.
+belongs: >-
+  A reading belongs if its statements are about points, lines and flats and stay true under every projective map. Curves of degree two have an inquiry of their own.
+readings:
+  - id: what-point-at-infinity
+    question: What is a point at infinity?
+    role: spine
+    answer: >-
+      A direction. Put a plane at the height 1 above the zero of a space. Every point of the plane is a line through zero, and the lines through zero that never reach the
+      plane are its directions. So all lines through zero together are the plane with its points at infinity, one for each class of parallel lines. With them the
+      formula for the dimension of an intersection has no exceptions.
+    opening: >-
+      Two rails run straight and parallel to the horizon. On a drawing they meet there. The drawing is right, but where is this point?
+    able:
+      - find the points at infinity of a flat
+      - pass from equations with a constant term to homogeneous equations and back
+      - compute the dimension of the intersection of two flats from that of their join
+      - explain why a line gets one point at infinity and not two
+    needs:
+      affine/flats: Flats, directions, and the two cases in the formula for the dimension.
+      affine/averages-need-no-origin: The sum of the weights is the height.
+    atoms: [geo.infinity.dimension, geo.infinity.height, geo.projective.completion, geo.projective.order, geo.projective.plane-over-field]
+    shows:
+      terms: [geo.infinity.space, geo.projective.plane]
+      proofs: [geo.infinity.dimension.proof, geo.infinity.height.proof]
+      examples: [geo.infinity.false-two-ends.witness]
+      refutes: [geo.infinity.false-two-ends]
+    leads:
+      projective/what-photograph-keeps: The maps between such planes.
+      conics/why-distances-cones-equations-give: Circle, parabola and hyperbola differ only in their points at infinity.
+      bezout/how-one-count-meeting-point: With points at infinity the number of common points of curves can be counted.
+    note: >-
+      Picture: a plane at the height 1 over a point, with one line through the point that meets the plane and one that does not; beside it two parallel lines of the plane and the
+      two planes through the point that contain them, which meet in a line of height 0. The height is the sum of the weights from the reading on averages: height 1 is a point,
+      height 0 a shift. This is the place to see why. A projective space is a quotient, namely of the vectors different from 0 by the factors; name it. The axioms of a projective plane
+      come second here, as what remains true if one forgets the numbers. Tools from elsewhere: the dimension formula for subspaces.
+
+  - id: what-photograph-keeps
+    question: What does a photograph of a plane keep?
+    role: spine
+    answer: >-
+      Straight lines, and on each line the cross ratio of four points. Taking a picture is a linear map between spaces of three dimensions, seen on the lines through zero. It keeps
+      ratios exactly if it leaves infinity where it is, and then it is an affine map. The ratio of an affine line is itself a cross ratio, with the point at infinity as
+      one of the four points.
+    opening: >-
+      On a photograph of a straight railway line the first three sleepers are at 0, 10 and 15 millimetres. Where is the fourth? And where does the line end?
+    able:
+      - compute the picture of a point under a central projection
+      - decide whether a projective map is affine
+      - compute a cross ratio, also with a point at infinity, and use it to find a point
+      - construct the fourth harmonic point with a ruler
+    needs:
+      projective/what-point-at-infinity: Homogeneous coordinates and the hyperplane at infinity.
+      affine/ratios: The ratio on a line.
+    helps:
+      affine/three-points: The splitting of an affine map.
+    atoms: [geo.infinity.projection, geo.infinity.affine-maps, geo.infinity.cross-ratio-kept, geo.infinity.harmonic]
+    shows:
+      terms: [geo.infinity.map, geo.infinity.cross-ratio]
+      proofs: [geo.infinity.projection.proof, geo.infinity.cross-ratio-kept.proof, geo.infinity.harmonic.proof]
+      examples: [geo.infinity.false-midpoint.witness]
+      refutes: [geo.infinity.false-midpoint]
+    leads:
+      projective/how-much-must-one-know: Three points of a line are enough to know such a map. How many of a plane?
+      circles/which-maps-sphere-these: On the line of complex numbers these maps send circles to circles.
+      positive-weights/what-lies-between: What a photograph does to the points between two others.
+    note: >-
+      Picture: an eye, two planes and the ray through both; and a quadrilateral with its two diagonal points and the four harmonic points on the line through them. Say why the ratio is not kept: the
+      point at infinity moves, and it is one of the four points of the cross ratio. The refuted claim breaks at exactly this step. The quadrilateral also constructs midpoints with a ruler if a parallel
+      to the segment is given; let the reader do it. Problems: x.geo.infinity.sleepers, x.geo.infinity.conics, x.geo.infinity.convex.
+
+  - id: how-much-must-one-know
+    question: How much of a projective map must one know to know all of it?
+    role: spine
+    answer: >-
+      In a plane, the images of four points of which no three lie on one line, and they may be chosen freely. So the lists of such points are a torsor under the group of projective maps. And
+      from dimension 2 on one need not even know that the map is projective: over the real numbers every bijection that sends lines to lines is.
+    opening: >-
+      A painting hangs in a hall, and a photograph shows it from the side. One can compute how it looks from the front, without knowing where the camera stood. What
+      must one know?
+    able:
+      - find the projective map with given images of four points
+      - explain why the fourth point is needed, and why it is enough
+      - deduce the theorem on maps that keep lines from the one for affine spaces
+    needs:
+      projective/what-photograph-keeps: Projective maps, and the affine ones among them.
+      affine/maps-that-keep-lines: The theorem for affine spaces.
+    helps:
+      affine/three-points: The same question for affine maps, with three points.
+    atoms: [grp.linear.projective-frames, geo.infinity.lines]
+    shows:
+      terms: [geo.infinity.map]
+      proofs: [grp.linear.projective-frames.proof-rescale-the-basis-vectors, geo.infinity.lines.proof]
+      examples: [geo.infinity.false-four-points.witness]
+      refutes: [geo.infinity.false-four-points]
+    leads:
+      projective/what-pappus-desargues-know-about: If a plane is given by its lines alone, the numbers must be found first.
+      multiply/which-groups-sharply-transitive-on: A group that moves as many points as possible to as many places as possible, in one way only.
+    note: >-
+      Picture: the painting as a quadrilateral and as a rectangle, with the crossing of the diagonals in both. The torsor is met again: shifts and points, affine maps and frames, projective
+      maps and projective frames. Put the three in one table with the number of points, n+1 and n+2. The step from "every three span" to "one common factor" is the whole proof
+      for frames. The proof on lines removes a hyperplane and uses the theorem for what is left; the field with two elements needs its own three lines.
+
+  - id: what-if-points-and-equations
+    question: What if points and equations change places?
+    role: bridge
+    joins: [dual]
+    answer: >-
+      A hyperplane is a linear equation up to a factor, and so it is a point of another projective space. Every relation between flats is turned round: contained becomes contains, and the join becomes the
+      intersection. So each theorem on points and lines of the plane gives a second one. The theorem of Desargues gives its own converse. In linear algebra this is the
+      passage from a space to its dual.
+    opening: >-
+      Two points determine a line, and two lines determine a point. The sentences differ only by an exchange of two words. Can one always do this?
+    able:
+      - find the dual of a statement and of a figure
+      - translate between a subspace and the equations that hold on it
+      - prove the theorem of Desargues with three sums, and get its converse from duality
+      - say what exactly has to be known before a theorem may be dualised
+    needs:
+      projective/what-point-at-infinity: Flats, joins and intersections.
+      dual/what-subspace-become-among-measurements: The linear functions that are 0 on a subspace.
+    atoms: [geo.infinity.duality, geo.projective.duality, geo.infinity.desargues, grp.linear.points-and-hyperplanes]
+    shows:
+      terms: [geo.infinity.space, lin.maps.annihilator]
+      proofs: [geo.infinity.duality.proof, geo.infinity.desargues.proof]
+    leads:
+      inequalities/what-certifies-there-none: Duality for inequalities, where also the signs count.
+      projective/what-pappus-desargues-know-about: The theorem of Desargues as a law of calculation.
+    note: >-
+      This is the bridge between linear algebra and geometry. The theorem on it is geo.infinity.duality, which in linear algebra is the theorem on annihilators.
+      Picture: the figure of Desargues, ten points and ten lines, drawn twice, the second time with every point replaced by a line. Name duality. Say that the space and its dual are not the
+      same: a choice is needed to compare them, and the group acts differently on both. Problem: x.geo.infinity.dual-desargues.
+
+  - id: what-pappus-desargues-know-about
+    question: What do Pappus and Desargues know about numbers?
+    role: spine
+    atoms: [geo.plane.pappus, geo.plane.desargues, geo.projective.moulton, geo.projective.quadrilateral]
+    answer: >-
+      In a plane made only of points and lines, the theorem of Desargues holds exactly if the plane comes from numbers that can be added, multiplied and divided, and the theorem of Pappus says that
+      their multiplication is commutative. There are planes without either. That three diagonal points lie on one line says that 1 + 1 = 0.
+    opening: >-
+      Bend some of the lines of the plane at the vertical axis, all by the same rule. Two points still determine one line. Which theorem of geometry is now false?
+    able:
+      - translate a figure into a law of calculation
+      - find in the plane of Moulton a figure of Desargues that does not close
+    needs:
+      projective/what-if-points-and-equations: The theorem of Desargues over a field.
+    helps:
+      affine/numbers-from-parallels: The same in the affine plane, with the construction of the numbers.
+    shows:
+      terms: [geo.projective.plane, geo.coordinates.desargues]
+      proofs: [geo.projective.quadrilateral.proof]
+
+  - id: when-plane-made-only-points
+    question: When does a plane made only of points and lines have coordinates?
+    role: spine
+    atoms: [geo.projective.bruck-ryser, geo.coordinates.theorem, comb.designs.latin]
+    answer: >-
+      If the theorem of Desargues holds in it. A finite plane has n squared plus n plus 1 points for some number n. If n is a power of a prime, there is one. For other n
+      none is known, and for some, such as 6, there is a proof that there is none.
+    opening: >-
+      Thirty-six officers from six regiments and of six ranks are to stand in a square so that every row and every column contains every regiment and every rank once. It cannot be done. If it could be done
+      often enough at once, there would be a plane with 43 points.
+    able:
+      - translate between finite planes and families of Latin squares
+      - use the theorem of Bruck and Ryser to exclude an order
+    needs:
+      projective/what-point-at-infinity: The axioms of a projective plane and its order.
+      projective/what-pappus-desargues-know-about: What the theorem of Desargues means for the numbers.
+    shows:
+      terms: [geo.projective.plane]
+      proofs: [geo.projective.bruck-ryser.proof]

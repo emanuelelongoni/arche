@@ -91,8 +91,7 @@ export function Counts({ state, onChange }: { state?: Partial<CountsState>; onCh
                   <span className="counts__row">
                     {r.divisors.map((d) => (
                       <span key={d} data-on={r.allowed.includes(d) || undefined} title={r.allowed.includes(d) ? `${d} is 1 modulo ${r.p}` : `${d} divides ${own.n / r.power}, and it is not 1 modulo ${r.p}`}>
-                        {d}
-                        <span className="sr-only">{r.allowed.includes(d) ? " allowed" : " not allowed"}</span>
+                        {r.allowed.includes(d) ? <strong>{d}</strong> : <s>{d}</s>}
                       </span>
                     ))}
                   </span>

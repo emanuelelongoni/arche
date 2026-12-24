@@ -2,10 +2,12 @@ id: grp.sylow.eg-gl2-f3
 kind: example
 cluster: sylow
 status: draft
+title: 'The Sylow subgroups of $GL_2(\mathbb{F}_3)$'
+gist: One prime is seen in the four lines of the plane, the other in the ways of pairing those lines off.
 body: |-
-  **Example (the Sylow subgroups of $GL_2(\mathbb{F}_3)$).** $|G| = 48 = 2^4 \cdot 3$ for $G = GL_2(\mathbb{F}_3)$.
+  $|G| = 48 = 2^4 \cdot 3$ for $G = GL_2(\mathbb{F}_3)$.
 
-  *$p = 3$.* The pair found the four Sylow $3$-subgroups $P_L$, one for each line $L$, with the stabiliser of $L$ (of order $12$) as normaliser. This is the theorem on $GL_n$ for $n = 2$, $q = 3$: a complete flag in the plane is a line, and $n_3 = (3^2 - 1)/(3 - 1) = 4$.
+  *$p = 3$.* There are four Sylow $3$-subgroups $P_L$, one for each line $L$ through $0$, with the stabiliser of $L$ (of order $12$) as normaliser. This is the theorem on $GL_n$ for $n = 2$, $q = 3$: a complete flag in the plane is a line, and $n_3 = (3^2 - 1)/(3 - 1) = 4$.
 
   *$p = 2$, through the action on lines.* The four lines are $L_1 = \langle e_1 \rangle$, $L_2 = \langle e_2 \rangle$, $L_3 = \langle e_1 + e_2 \rangle$ and $L_4 = \langle e_1 - e_2 \rangle$. Each matrix permutes them, giving a homomorphism $\lambda$ from $G$ to the symmetric group of the four lines. Its kernel is the set of matrices carrying every line to itself, the scalars $\pm I$ ([[grp.linear.kernel-on-lines]]). So $|\lambda(G)| = 48 / 2 = 24$, and $\lambda$ is onto a copy of $S_4$. The subgroup $Z = \lbrace I, -I \rbrace$ is a normal $2$-subgroup, so it lies in every Sylow $2$-subgroup ([[grp.sylow.p-core]]). By [[grp.homs.correspondence]], taking preimages under $\lambda$ matches the subgroups of $S_4$ with the subgroups of $G$ that contain $Z$, doubling orders. So the Sylow $2$-subgroups of $G$, of order $16$, are the preimages of the subgroups of order $8$ of the symmetric group of the lines, and by Case 1 of the pair these are the stabilisers of the three splittings of the four lines into two pairs. Hence $n_2(G) = 3$, and $N_G(S) = S$ for each Sylow $2$-subgroup $S$, since $48 / 3 = 16$.
 

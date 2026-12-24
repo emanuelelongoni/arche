@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. If $D(g)\subseteq D(f)$, every prime ideal that contains $f$ contains $g$. So $g^k=af$ for some $k\ge1$ and $a\in R$. So $f$ has an inverse in $R_g$, and the map $R\to R_g$ extends in exactly one way to $R_f$.
+  *Step 1.* Part (a) holds. If $D(g)\subseteq D(f)$, every prime ideal that contains $f$ contains $g$. Suppose that no power of $g$ lies in the ideal $(f)$. Then the ring of fractions of $R/(f)$ with powers of $g$ as denominators is not the zero ring. So it has a maximal ideal, and the preimage of this ideal in $R$ is a prime ideal that contains $f$ and not $g$. This is a contradiction. So $g^k=af$ for some $k\ge1$ and $a\in R$. So $f$ has an inverse in $R_g$, and the map $R\to R_g$ extends in exactly one way to $R_f$.
 
   *Step 2.* Part (b) holds. We may replace $R$ by $R_f$, so let $f=1$ and $X=\bigcup D(f_i)$. For every $N$ we have $X=\bigcup D(f_i^N)$, so no prime ideal contains all $f_i^N$. So $1=\sum_ib_if_i^N$ with $b_i\in R$. For the uniqueness let $s\in R$ have the image $0$ in all $R_{f_i}$. Then $f_i^Ns=0$ for a common $N$, and $s=\sum b_if_i^Ns=0$. For the existence let $s_i=\frac{a_i}{f_i^n}$ with a common $n$. As $s_i$ and $s_j$ agree in $R_{f_if_j}$, there is a common $k$ with $(f_if_j)^k(f_j^na_i-f_i^na_j)=0$. Put $a_i'=f_i^ka_i$ and $N=n+k$. Then $s_i=\frac{a_i'}{f_i^N}$ and $f_j^Na_i'=f_i^Na_j'$. With $1=\sum b_jf_j^N$ let $s=\sum_jb_ja_j'$. Then
   $$f_i^Ns=\sum_jb_jf_i^Na_j'=\sum_jb_jf_j^Na_i'=a_i'.$$

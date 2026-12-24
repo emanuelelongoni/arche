@@ -9,7 +9,9 @@ body: |-
 
   *What is true*
 
-  A section of $G$ is locally an image. The local solutions differ by sections of the kernel, and these differences are a cocycle. If the first cohomology group of the kernel is $0$ for a cover on whose sets there are solutions, every such section comes from a global one. Here the kernel is $\mathbb Z_X$, and for a cover $\mathcal U$ by three sectors around $0$ we have $\check H^1(\mathcal U,\mathbb Z_X)\cong\mathbb Z$. Divided by $2\pi i$, the differences of the logarithms on the sectors have the sum $1$ or $-1$ around $0$, so their class generates this group.
+  A section of $G$ is locally an image. The local solutions differ by sections of the kernel, and these differences are a cocycle. If the first cohomology group of the kernel is $0$ for a cover on whose sets there are solutions, every such section comes from a global one. Here the kernel is $\mathbb Z_X$. Choose $\alpha$ with $\frac\pi3<\alpha<\frac{2\pi}3$. For $k=0,1,2$ let $U_k$ be the sector of all $z\ne0$ that have an argument $t$ with $|t-\frac{2\pi k}3|<\alpha$. These sectors cover $X$, any two of them have a connected intersection, and all three have no common point. So the nerve is the border of a triangle, and by [[top.sheaves.nerve]] $\check H^1(\mathcal U,\mathbb Z_X)\cong\mathbb Z$. The isomorphism sends a cocycle $c$ to the sum $c_{01}+c_{12}-c_{02}$.
+
+  On $U_k$ let $L_k(z)=\ln|z|+it$ with this argument $t$, and let $c_{jk}=\frac{L_k-L_j}{2\pi i}$. Then $L_0=L_1$ on $U_0\cap U_1$ and $L_1=L_2$ on $U_1\cap U_2$, but $L_2=L_0+2\pi i$ on $U_0\cap U_2$. So the sum is $-1$. Other logarithms on the sectors are $L_k+2\pi in_k$ with $n_k\in\mathbb Z$. They change the sum by $(n_1-n_0)+(n_2-n_1)-(n_2-n_0)=0$. So the class of the differences generates the group. With the other sign for the differences the sum is $1$.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -19,6 +21,9 @@ requires:
 - atom: top.sheaves.false-surjective
   capability: read
   reason: Test the claim on the exponential map.
+- atom: top.sheaves.nerve
+  capability: apply
+  reason: Compute the first cohomology group for three sectors.
 - atom: top.sheaves.exponential
   capability: apply
   reason: Use the exponential sequence on the punctured plane.

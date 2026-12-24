@@ -12,7 +12,9 @@ body: |-
 
   *What is true*
 
-  By [[geo.varieties.fibres]] the image of an irreducible $X$ contains a nonempty open subset of its closure. By induction on the dimension $\varphi(X)$ is a finite union of intersections of open and closed sets (Chevalley). For projective $X$ the image is closed.
+  By [[geo.varieties.fibres]] the image of an irreducible $X$ contains a nonempty open subset of its closure. So $\varphi(X)$ is a finite union of intersections of open and closed sets (Chevalley). This follows by induction on the dimension of $X$. Let $U$ be such an open subset of the closure $Y$ of $\varphi(X)$. The set $\varphi^{-1}(Y\setminus U)$ is closed in $X$ and not all of $X$, so its components have a smaller dimension. Apply the induction to them, and add $U$ to the union of their images.
+
+  For a closed set $X\subseteq\mathbb P^m$ and a map $f:X\to\mathbb P^n$ whose graph is closed, the image is closed by part (b) of [[geo.varieties.complete]].
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -22,6 +24,9 @@ requires:
 - atom: geo.varieties.false-image
   capability: read
   reason: Test both claims in the plane.
+- atom: geo.varieties.complete
+  capability: read
+  reason: Compare with maps from closed sets in projective space.
 - atom: geo.varieties.fibres
   capability: read
   reason: Compare with what holds in general.

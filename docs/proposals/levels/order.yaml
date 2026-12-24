@@ -761,18 +761,9 @@ rank/how-rank-behave-under-sums:
   dimension/how-one-basis-exchanged-for: lin.rank.sum uses lin.dimension.grassmann
   dimension/what-equal-dimension-buy: lin.rank.frobenius uses grp.linear.rank-nullity
 rank/how-rank-seen-without-choosing:
-  determinant/why-there-only-one-alternating: lin.rank.minors uses lin.pivot.unit
+  determinant/what-without-division: lin.rank.minors uses lin.pivot.unit
   elimination/how-many-solutions: lin.rank.extension-field uses lin.systems.pivots-count-rank
   rank/why-row-rank-column-rank: lin.rank.count uses lin.rank.row-is-column, and 1 more
-determinant/how-determinant-computed-cleverly:
-  determinant/why-there-only-one-alternating: lin.exterior.adjugate uses lin.exterior.characterised, and 5 more
-determinant/what-if-all-signs-plus:
-  noisy/what-shannon-promise: prob.entropy.permanent uses prob.codes.information
-  tilings/how-two-tilings-joined: comb.tilings.determinant uses comb.tilings.flips
-invariant/when-there-basis-eigenvectors:
-  determinant/why-there-only-one-alternating: lin.charpoly.triangular uses lin.pivot.unit
-invariant/which-triangles-can-reached:
-  determinant/why-there-only-one-alternating: lin.charpoly.triangular uses lin.pivot.unit
 annihilate/what-powers-nilpotent-matrix-show:
   annihilate/why-operator-satisfy-own-polynomial: lin.charpoly.nilpotent uses lin.charpoly.cayley-hamilton, and 1 more
   dimension/what-equal-dimension-buy: lin.charpoly.nilpotent-traces uses grp.linear.rank-nullity, and 1 more
@@ -798,11 +789,11 @@ exponential/what-powers-matrix-long-run:
   canonical/how-factors-polynomial-split-space: ana.ode.stability uses lin.operator.jordan-chevalley
   contraction/when-law-change-fix-future: ana.ode.linearise uses ana.contract.picard
   exponential/how-linear-law-change-solved: ana.ode.stability uses ana.ode.exponential
-  invariant/when-there-basis-eigenvectors: lin.positive.powers-vanish uses lin.charpoly.triangular
+  invariant/which-triangles-can-reached: lin.positive.powers-vanish uses lin.charpoly.triangular
 nearest/how-shadow-vector-computed:
   spectral/what-adjoint-operator: lin.rail.coefficient uses lin.rail.slots, and 2 more
 nearest/what-gram-schmidt-s-procedure:
-  determinant/why-there-only-one-alternating: lin.svd.gram uses lin.pivot.unit
+  determinant/what-without-division: lin.svd.gram uses lin.pivot.unit
   nearest/how-shadow-vector-computed: lin.svd.hadamard uses lin.spectral.orthonormal-basis
   spectral/what-adjoint-operator: lin.rail.next uses lin.rail.slots, and 1 more
   spectral/what-square-root-positive-operator: lin.svd.gram uses lin.spectral.positive
@@ -830,7 +821,7 @@ perturb/how-extremal-principle-find-eigenvalue:
   dimension/how-one-basis-exchanged-for: lin.spectral.courant-fischer uses lin.dimension.grassmann
   spectral/why-has-symmetric-matrix-orthonormal: lin.spectral.courant-fischer uses lin.channels.spectral
 perturb/where-must-eigenvalues-lie:
-  determinant/why-there-only-one-alternating: lin.positive.dominant uses lin.pivot.unit
+  determinant/what-without-division: lin.positive.dominant uses lin.pivot.unit
   positive-matrices/when-chain-settle: lin.inequalities.hoffman-wielandt uses geo.convex.birkhoff
 quadratic/how-form-made-diagonal:
   dimension/what-equal-dimension-buy: lin.forms.orthogonal-split uses grp.linear.rank-nullity
@@ -860,7 +851,7 @@ grassmann/how-many-lines-meet-four:
 tensor-symmetry/what-permutations-factors-see:
   characters/why-characters-orthogonal: lin.multilinear.schur-dimension uses grp.extensions.character-orthogonality
   complete-reducibility/what-group-algebra: grp.symmetric.schur-weyl uses ring.noncomm.maschke, and 1 more
-  invariant/when-there-basis-eigenvectors: lin.multilinear.schur-dimension uses lin.charpoly.triangular
+  invariant/which-triangles-can-reached: lin.multilinear.schur-dimension uses lin.charpoly.triangular
   semisimple/which-matrices-generate-everything: grp.symmetric.schur-weyl uses ring.noncomm.double-centraliser
   symmetric-reps/how-their-characters-computed: lin.multilinear.schur-dimension uses grp.symmetric.frobenius
   symmetric-reps/where-irreducible-ones-live: lin.multilinear.schur-dimension uses grp.symmetric.classification
@@ -2785,7 +2776,7 @@ thresholds/how-regular-random-graph:
   concentration/how-single-changes-bounded: prob.graphs.chromatic uses prob.finite.azuma
 spins/what-spin-model-describe:
   continuity/what-closed-interval-give: prob.ising.curie-weiss uses ana.cont.extreme
-  invariant/what-eigenvalue-depend-on: prob.ising.one-dimension uses lin.charpoly.trace-sum
+  invariant/which-triangles-can-reached: prob.ising.one-dimension uses lin.charpoly.trace-sum
   measure/what-length-for-complicated-set: prob.ising.consistent uses ana.lebesgue.existence
   spins/which-inequalities-order-spins: prob.ising.gibbs-existence uses prob.ising.griffiths
   spins/why-there-transition-plane: prob.ising.gibbs-existence uses prob.ising.phase-transition, and 1 more
@@ -2907,7 +2898,7 @@ lattices-flow/what-space-lattices:
 finite-memory/why-guessing-not-necessary:
   finite-memory/when-automaton-smallest: logic.automata.two-way uses logic.automata.myhill-nerode
 finite-memory/what-out-reach:
-  determinant/how-determinant-computed-cleverly: logic.automata.counting uses lin.exterior.adjugate
+  determinant/what-without-division: logic.automata.counting uses lin.exterior.adjugate
   finite-memory/why-guessing-not-necessary: logic.automata.subwords uses logic.automata.closure
   strength/which-orders-have-no-infinite: logic.automata.subwords uses logic.automata.higman
 no-procedure/what-universal-machine:

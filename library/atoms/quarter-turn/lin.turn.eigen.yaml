@@ -2,9 +2,18 @@ id: lin.turn.eigen
 kind: definition
 cluster: quarter-turn
 status: draft
-body: For a K-linear operator T on V, an eigenpair consists of λ in K and v in V with v ≠ 0 and
-  T(v) = λv. Its entries are an eigenvalue and an eigenvector. The K-spectrum is the set of all
-  such λ.
+title: Eigenvalues and eigenvectors
+gist: A nonzero vector that an operator only multiplies by a number, and the number.
+body: |-
+  Let $V$ be a vector space over a field $K$, and let $T\colon V\to V$ be a linear map, also called an *operator* on $V$. An *eigenvector* of $T$ is a vector $v\in V$ with $v\ne0$ for which there is a number $\lambda\in K$ with
+  $$Tv=\lambda v.$$
+  This $\lambda$ is determined by $v$, because $\lambda v=\mu v$ and $v\ne0$ give $\lambda=\mu$. It is called an *eigenvalue* of $T$. The pair $(\lambda,v)$ is an *eigenpair*.
+
+  The set of all eigenvalues of $T$ in $K$ is called the *spectrum* of $T$ over $K$, or the $K$-spectrum. An $n$ by $n$ matrix $A$ over $K$ is read as the operator $x\mapsto Ax$ on the columns in $K^n$. So its eigenvalues and eigenvectors are defined too.
+
+  *Zero*
+
+  The vector $0$ is never an eigenvector, since $T0=\lambda0$ holds for every number and tells nothing. The number $0$ may be an eigenvalue. It is one exactly when $Tv=0$ for some $v\ne0$, that is, when $T$ is not injective.
 source:
   path: library/sources/L.p171-174.line.json
   part: eigen
@@ -14,3 +23,6 @@ requires:
 - atom: lin.maps.linear
   capability: read
   reason: Interpret the operator on one vector space over the chosen field.
+parts:
+- id: zero
+  title: Zero

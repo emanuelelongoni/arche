@@ -147,17 +147,82 @@ Whether a system of linear equations over a field has a solution, and what all s
 2. **How does rank behave under sums and products?** 3 atoms.
    - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [What does equal dimension buy?](#dimension)
 3. **How is rank seen without choosing?** 3 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [How many solutions does a system of linear equations have?](#elimination) · [Why is the row rank the column rank?](#rank)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How many solutions does a system of linear equations have?](#elimination) · [Why is the row rank the column rank?](#rank)
 
 <a id="determinant"></a>
 
 ### What does a determinant measure?
 
-1. **Why is there only one alternating volume?** 9 atoms.
-2. **How is a determinant computed cleverly?** 6 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
-3. **What if all the signs are plus?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What does Shannon promise?](probability.md#noisy) · [How are two tilings joined?](combinatorics.md#tilings)
+By how much a linear map multiplies volume, with a sign. In a space of dimension $n$ a volume gives a number to every $n$ vectors, is linear in each and is zero when two agree. All volumes are multiples of one. So a map from the space to itself changes all of them by the same factor, whatever basis is used, and this factor is its determinant. Apart from the theorem on slides, nothing here divides, so it holds over every commutative ring. There one sees apart what a field confuses: a determinant that is not zero, one that kills nothing, and one that can be inverted.
+
+*What belongs here.* A reading belongs if it treats the determinant as an alternating function or as a factor of volume, or computes it by these rules. Exterior powers, which hold the volumes of smaller lists of vectors, belong with grassmann. The measure of sets in real space belongs with measure, and the roots of $\det(t-A)$ with invariant.
+
+1. **Why must an area have a sign?** 1 atoms.
+   - *Answer:* Because areas over a common side are to be added. Then a side and its opposite must enclose areas that cancel. Two rules, that stretching a side stretches the area and that sliding a side along the other changes nothing, already force the area to be additive and fix it up to one factor. The next page does the same for $n$ vectors in $n$ dimensions.
+   - *Opening:* On the unit side $(1,0)$ stand two unit squares, one with the side $(0,1)$ and one with the side $(0,-1)$. The sides add up to zero. If areas add up as the sides do, one of the squares has the area $-1$.
+   - *Afterwards the reader can* turn a parallelogram into a rectangle by slides and read off its area, with the sign
+   - *Afterwards the reader can* derive the formula $ad-bc$ from stretching and sliding
+   - *Afterwards the reader can* explain why a volume is defined by the value zero for equal vectors and not by the change of sign
+   - *Helped by* [How many solutions does a system of linear equations have?](#elimination): Slides and exchanges are the steps of elimination.
+   - *Leads to* [What does a determinant do to volume?](analysis.md#measure): There the area of a set in the plane is defined by covering it with boxes, and the theorem that a linear map multiplies it by the size of the determinant joins the two meanings.
+   - *For the writer:* The picture is a parallelogram that slides into a rectangle in two steps, beside two squares on either side of one line. The page stays with two vectors in a plane over a field and uses only coordinates in a basis. Problem: which functions obey sliding and, in place of stretching, $D(cv,w)=|c|D(v,w)=D(v,cw)$ in the real plane?
+2. **Why are all volumes multiples of one?** 5 atoms.
+   - *Answer:* Expand all vectors in a basis. Every term in which a basis vector is repeated is zero, and the others differ from each other by exchanges. So the value at one basis decides all values, and the sum over permutations is what remains of the expansion. Stretching and sliding are again enough to force all this over a field. A list of more than $n$ vectors leaves no term at all, and therefore two finite bases have the same size, over any commutative ring in which $1\ne0$.
+   - *Opening:* Multiply out a volume of three vectors in space, each a combination of three basis vectors. There are 27 terms. Which of them can be different from zero?
+   - *Afterwards the reader can* find the formula with the sum over permutations by expanding, instead of remembering it
+   - *Afterwards the reader can* prove that two functions of matrices are equal by checking that both are volumes and agree at one basis
+   - *Afterwards the reader can* split a determinant along a block of zeros, and read off the determinant of a triangular matrix
+   - *Afterwards the reader can* prove without dividing that a surjective linear map cannot raise the number of basis vectors
+   - *Needs* [Why must an area have a sign?](#determinant): Two vectors in a plane, where every step can be drawn.
+   - *Needs* [What is the sign?](groups.md#cycles): Every permutation is a product of exchanges, and the parity of their number is always the same.
+   - *Leads to* [What does a product know of its factors?](categories.md#uniqueness): Again something is described by a property that leaves one choice free, here a factor and there an isomorphism.
+   - *Leads to* [What can one do with points when none of them is zero?](geometry.md#affine): A unit of volume is chosen as an origin is chosen. The quotient of two volumes needs no choice.
+   - *For the writer:* The picture shows the 27 terms as cells of a cube, with the six that survive. That the sum over permutations is itself alternating is step 2 of the proof and must not be skipped, since otherwise there might be no volume except zero. The page meets a commutative ring and a module. Say first that a module is a vector space whose numbers come from a ring, that it need not have a basis, and that only modules with a finite basis occur here. Lane w6 defines both words. The theorem on shears compares two functions that obey the same rules, which spares all bookkeeping of signs. It uses that more than $k$ combinations of $k$ vectors are dependent (lane l1).
+3. **What does a linear map do to every volume?** 3 atoms.
+   - *Answer:* It multiplies all of them by one number, the determinant of the map. The number can be computed in any basis, because its description mentions none. Two maps in a row multiply their numbers. If the map is applied to one vector at a time and the results are added, the factor is the trace. A map between two different spaces of the same dimension has a determinant only after a unit of volume was chosen in each.
+   - *Opening:* Multiplying by $3+\sqrt2$ is a linear map of the numbers $a+b\sqrt2$ with rational $a$ and $b$. In the basis $1,\sqrt2$ and in the basis $1,1+\sqrt2$ it has different matrices. Both have the determinant 7.
+   - *Afterwards the reader can* find the determinant and the trace of a map that is given without a matrix
+   - *Afterwards the reader can* prove that determinant and trace do not depend on the basis, without a formula for a change of basis
+   - *Afterwards the reader can* prove that determinants are multiplied, by looking at volumes
+   - *Needs* [Why are all volumes multiples of one?](#determinant): All volumes are multiples of one.
+   - *Leads to* [How is a linear law of change solved?](#exponential): A theorem joins the two numbers. When a linear law moves space, the trace is the rate at which volume grows and the determinant is the factor reached.
+   - *Leads to* [How many ideals have a given norm?](numbers.md#zeta-fields): The determinant of multiplication by a number is its norm, and its size counts remainders.
+   - *Leads to* [What does a determinant do to volume?](analysis.md#measure): The factor for sets of real space is the absolute value.
+   - *For the writer:* The picture shows one map acting on three different parallelograms, each with its area before and after. The rule for matrices is the rule for maps, read in one basis. Say this in a line and do not prove both at length.
+4. **What does a determinant say where one cannot divide?** 5 atoms.
+   - *Answer:* Put the right side of a system in the place of one column. The new determinant is the unknown of that column times the old one. No division is needed until the last step. So a square matrix over a commutative ring can be inverted exactly when its determinant can, and it sends some nonzero column to zero exactly when something that is not zero, multiplied with the determinant, gives zero. Over a field exactly one of the two happens. Over the integers it may be neither.
+   - *Opening:* The matrix with the rows $(3,1)$ and $(1,2)$ has the determinant 5. Over the rational numbers it can be inverted. Over the integers it reaches one column in five. Modulo 5 it sends $(1,2)$ to zero, and modulo 7 it can be inverted again.
+   - *Afterwards the reader can* solve a system by Cramer's rule and say over which rings the answer makes sense
+   - *Afterwards the reader can* invert a matrix modulo $m$, or find a column that is sent to zero
+   - *Afterwards the reader can* decide with a volume whether vectors form a basis, and whether two real bases have the same orientation
+   - *Afterwards the reader can* prove that a surjective map of $R^n$ to itself is injective, and give an injective one that is not surjective
+   - *Needs* [Why are all volumes multiples of one?](#determinant): Linearity in one column, zero for two equal columns, and blocks of zeros.
+   - *Needs* [What does a linear map do to every volume?](#determinant): The determinant of a product.
+   - *Helped by* [What can one do with points when none of them is zero?](geometry.md#affine): Points without an origin are met there. The volumes that are not zero at bases are another case.
+   - *Leads to* [How does a matrix describe an abelian group?](groups.md#fg-abelian): If the determinant of an integer matrix is not zero, its size counts the classes of integer columns, where two columns are in one class when their difference is reached.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): The adjugate of $t-A$ proves that a matrix satisfies its own polynomial.
+   - *For the writer:* The picture is the grid of integer points with the points that are reached. The proof of lin.volume.kernel is the longest of the inquiry. Do it first for size two, where the row $(a,b)$ gives the column $(-b,a)$. Commutativity is used throughout. Say so, and do not claim anything about other rings. The idea of a torsor is met here, and the page explains it: any two volumes that are not zero at bases differ by exactly one invertible factor, and none is preferred. Problem x.lin.volume.neighbours belongs here.
+5. **How is a determinant computed cleverly?** 4 atoms.
+   - *Answer:* Hardly ever from the sum over permutations, which has $n!$ terms. Over a field, slides and exchanges bring a matrix to triangular form, where the product of the diagonal is the answer. If both sides of a supposed formula are volumes, it is enough to compare them at one basis. If both are polynomials of the same degree and all factors of one divide the other, it is enough to compare one coefficient.
+   - *Opening:* A matrix of size 20 has more than two million million million permutations. A computer that adds a thousand million terms in a second would need about 77 years. Elimination needs less than three thousand multiplications and divisions.
+   - *Afterwards the reader can* compute a determinant by slides, and count the exchanges
+   - *Afterwards the reader can* use the determinant of Vandermonde to prove that a polynomial of degree less than $n$ over a field is known by its values at $n$ different points
+   - *Afterwards the reader can* pass from a determinant of size $m$ to one of size $n$ when a product is taken in the other order
+   - *Needs* [Why are all volumes multiples of one?](#determinant): Slides, and blocks of zeros.
+   - *Needs* [What does a linear map do to every volume?](#determinant): Products, and comparing two volumes at one basis.
+   - *Needs* [What does a determinant say where one cannot divide?](#determinant): The adjugate matrix, for changing one column.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): The formula of Cauchy and Binet turns a determinant into a count of spanning trees.
+   - *Leads to* [Which triangles can be reached?](#invariant): A block of zeros is an invariant subspace seen in a matrix.
+   - *For the writer:* The picture shows an $m$ by $n$ matrix with one of its choices of $m$ columns marked. The formula of Cauchy and Binet for $m>n$ says that the determinant is zero, which is lin.volume.size once more. The proof of the determinant of Vandermonde by division needs unique factorisation of polynomials. The page takes the other proof and mentions this one. Interpolation is proved on the page: the matrix that sends coefficients to values is the matrix of Vandermonde.
+6. **What if all the signs are plus?** *(tangent)* 2 atoms.
+   - *Answer:* The sum is called the permanent. It counts the ways to pair two sets along allowed pairs, and it is still linear in each column but not zero for two equal columns. So it is not multiplied when matrices are, and slides can change it. For some patterns one can put factors such as $1$ and $i$ on the entries, so that a determinant counts all the same.
+   - *Opening:* Three people and three tasks, and a list of who can do what. In how many ways can the tasks be given out? The answer is the formula for a determinant with every minus sign changed to plus.
+   - *Afterwards the reader can* count perfect matchings of a small bipartite graph with a permanent
+   - *Afterwards the reader can* say which step of the proofs about determinants fails when the signs are gone
+   - *Needs* [Why are all volumes multiples of one?](#determinant): The sum over permutations.
+   - *Helped by* [What does a linear map do to every volume?](#determinant): The rule for products, which fails here.
+   - *Leads to* [What does electricity know about spanning trees?](combinatorics.md#spectra): Another count of parts of a graph, where the signs do help.
+   - *For the writer:* The page explains domino tilings of a board coloured in two colours, and what a bipartite graph is. It tells that no fast way to compute permanents is known. It quotes this and proves nothing about it.
 
 ## One operator
 
@@ -167,11 +232,68 @@ What an operator keeps, and the few numbers that name it.
 
 ### Which lines and subspaces does an operator keep?
 
-1. **What does an eigenvalue depend on?** 7 atoms.
-2. **When is there a basis of eigenvectors?** 4 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
-3. **Which triangles can be reached?** 3 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
+An operator is a linear map from a space to itself, so it can be repeated. A line that it keeps shows it at its simplest: there the operator is multiplication by a number, the eigenvalue. In finite dimension the eigenvalues are the roots of one polynomial, so how many there are depends on the field. A subspace that is kept cuts the operator into two smaller ones, and in the matrix it appears as a block of zeros. If enough lines are kept, the operator has a diagonal matrix. If the polynomial at least splits into factors of degree one, the matrix can be made triangular.
+
+*What belongs here.* A reading belongs if it is about subspaces that one operator maps into themselves, and lines above all. Polynomials that vanish at the operator belong with annihilate, the forms that remain when there are too few eigenvectors with canonical, several operators at once with several, and perpendicular eigenvectors with spectral.
+
+1. **Which lines does a map keep?** 2 atoms.
+   - *Answer:* Those of the vectors that the map only multiplies by a number. To find them, look for the numbers first. In finite dimension a number is an eigenvalue exactly when subtracting it from the operator destroys invertibility, and the determinant turns this into a polynomial equation. Eigenvectors for different numbers are independent, so there are at most as many numbers as the dimension.
+   - *Opening:* A map of the plane doubles the vector $(1,-2)$ and multiplies $(1,1)$ by 5. Where does it send $(1,0)$? And where does the map end after it is applied ten times? Both answers are quick once $(1,0)$ is written with the two given vectors.
+   - *Afterwards the reader can* find the eigenvalues and eigenvectors of a small matrix, and use them to compute its powers
+   - *Afterwards the reader can* pass between the four ways to say that a number is an eigenvalue, and say which of them need finite dimension
+   - *Afterwards the reader can* prove that eigenvectors for different eigenvalues are independent
+   - *Afterwards the reader can* explain why the eigenvalues of two maps cannot be added
+   - *Needs* [What does a determinant say where one cannot divide?](#determinant): A matrix over a field is invertible exactly when its determinant is not zero.
+   - *Needs* [What does a linear map do to every volume?](#determinant): The determinant of a product, and why it does not depend on the basis.
+   - *Leads to* [What does a prime see of a group action?](groups.md#fixed-points): Only alike. There a group acts and points stay where they are. Here one map is repeated and a line stays, while its points may move along it.
+   - *Leads to* [Why is there one dominant direction?](#positive-matrices): If all entries are positive, one of the lines attracts almost every vector.
+   - *Leads to* [What do the powers of a matrix do in the long run?](#exponential): Along an eigenvector the powers of a matrix are the powers of a number.
+   - *For the writer:* The picture shows the plane with the two lines of the example, a vector, its two parts along the lines, and the image of each part. The definition of the characteristic polynomial is shown up to the minimal polynomial, which waits for the fourth page. A line says what the trace is, what monic means, and that determinants of matrices with polynomials as entries follow the same rules, as the pages on volume prove for every commutative ring. The definition of an invariant subspace is shown here for lines only.
+2. **What does an eigenvalue depend on?** 5 atoms.
+   - *Answer:* Not on the basis, but on the field. A quarter turn of the plane keeps no real line and two complex ones. If every polynomial of degree at least 1 has a root in the field, every operator on a nonzero space of finite dimension has an eigenvalue. Over the real numbers such an operator keeps a line or a plane, and always a line if the dimension is odd. In infinite dimension there may be no line and no plane that is kept, whatever the field.
+   - *Opening:* Turn the plane by a right angle. No line stays where it was. Now read the same matrix with complex numbers. The vector $(1,i)$ is sent to $i$ times itself.
+   - *Afterwards the reader can* find the eigenvalues of one matrix over several fields
+   - *Afterwards the reader can* prove without determinants that a complex operator in finite dimension has an eigenvalue
+   - *Afterwards the reader can* find a real invariant plane from a complex eigenvector
+   - *Afterwards the reader can* give an operator on a complex vector space that has no eigenvalue, and say where the proof breaks for it
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvalues are the roots of the characteristic polynomial.
+   - *Helped by* [What does a circle know about its inside?](analysis.md#holomorphic): Why every complex polynomial has a root. Here this is used.
+   - *Leads to* [Why are characters orthogonal?](groups.md#characters): Schur's lemma there rests on the one fact that a complex operator in finite dimension has an eigenvalue.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): The first relation among $v,Tv,T^2v,\ldots$ becomes a tool of its own.
+   - *For the writer:* The page takes the proof that looks for the first relation, because it needs no determinant. The other proof is one line once the four ways to recognise an eigenvalue are known. The picture shows the quarter turn acting on real lines, none of which returns. The statement on $AB$ and $BA$ is here because it says that the two products have the same eigenvalues. The page must say why the two products need not be similar: $A$ and $B$ with $AB=0$ and $BA\ne0$.
+3. **What does a kept subspace look like in the matrix?** 1 atoms.
+   - *Answer:* Like a block of zeros. Begin a basis with a basis of the subspace. Then the first columns have zeros below, one diagonal block shows what the operator does inside the subspace, and the other shows what it does to the quotient. Determinants and characteristic polynomials are multiplied. But the operator is not known from its two parts, and a kept subspace need not have a second one beside it.
+   - *Opening:* Slide a square sideways along its base, so that $(x,y)$ goes to $(x+y,y)$. The base line is kept. Is there a second line through the origin that is kept?
+   - *Afterwards the reader can* find an invariant subspace from zeros in a matrix, and bring a matrix to block form
+   - *Afterwards the reader can* compute the characteristic polynomial from the subspace and the quotient
+   - *Afterwards the reader can* give an invariant subspace that has no invariant complement
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvalues, and the characteristic polynomial of an operator.
+   - *Needs* [Why are all volumes multiples of one?](#determinant): The determinant of a matrix with a block of zeros.
+   - *Leads to* [What is a complement?](groups.md#complements): The same question for groups, and only alike. There a normal subgroup may have no complement either.
+   - *Leads to* [When does one vector carry the whole operator?](#annihilate): Subspaces that are kept are the submodules of a module over polynomials. The shear shows a module that is not a sum of smaller ones.
+   - *For the writer:* The page recalls the quotient space and shows the second half of the definition of an invariant subspace, with the two smaller operators. It says that the shear and the identity have the same two parts. The dimension of the quotient is lin.dimension.quotient. The picture shows the matrix with its four blocks beside the subspace and the quotient drawn as a family of parallel lines. The idea of a quotient was met before and is used here: the operator acts on the parallel lines because it maps the subspace into itself. The example of differentiation contains spaces of infinite dimension, where there is no characteristic polynomial. Say so.
+4. **When is there a basis of eigenvectors?** 3 atoms.
+   - *Answer:* Each eigenvalue has a space of eigenvectors, and its dimension is at most the multiplicity of the root. There is a basis of eigenvectors exactly when the polynomial has all its roots in the field and every one of these dimensions is as large as possible. It is enough that some product of different factors of degree one vanishes at the operator. So over the complex numbers every operator of finite order has such a basis.
+   - *Opening:* Transposing is a linear map on the square matrices of one size, and doing it twice changes nothing. Every real matrix is the sum of a symmetric one and one that changes its sign. So two eigenspaces fill the whole space. What happens to this argument in characteristic two?
+   - *Afterwards the reader can* decide whether a matrix has a basis of eigenvectors over a given field
+   - *Afterwards the reader can* find eigenspaces without a determinant when the operator satisfies a simple equation
+   - *Afterwards the reader can* prove that the geometric multiplicity is never larger than the algebraic one
+   - *Needs* [What does a kept subspace look like in the matrix?](#invariant): An invariant subspace gives a factor of the characteristic polynomial.
+   - *Needs* [What does an eigenvalue depend on?](#invariant): The field decides which roots there are.
+   - *Leads to* [What do characters count?](groups.md#characters): Every element of a finite group acts on complex vectors by an operator of finite order. So its trace is a sum of roots of unity.
+   - *Leads to* [How do the factors of a polynomial split a space?](#canonical): What remains when the polynomial has a repeated factor.
+   - *For the writer:* The picture shows the four parts of a two by two matrix sorted into the symmetric and the antisymmetric part. The minimal polynomial is explained here for the first time. A polynomial of an operator has the matrix that one gets by putting in the matrix of the operator, so the minimal polynomial does not depend on the basis. The page explains characteristic two, finite order and roots of unity in a line each. Both problems of the inquiry belong here, x.lin.invariant.transpose and x.lin.invariant.all-ones. The matrix of ones is where the characteristic of the field decides.
+5. **Which triangles can be reached?** 3 atoms.
+   - *Answer:* A triangular matrix says that the operator keeps a line, a plane that contains it, and so on up to the whole space. Such a chain exists exactly when the characteristic polynomial splits into factors of degree one. The diagonal then lists the eigenvalues, each as often as it is a root. So the trace is their sum and the determinant their product. Over the complex numbers every operator in finite dimension has such a chain.
+   - *Opening:* A matrix with zeros below the diagonal shows its eigenvalues at once. Can every matrix be brought to this form by a change of basis? The quarter turn cannot, over the real numbers.
+   - *Afterwards the reader can* read a chain of invariant subspaces from a triangular matrix, and find such a basis step by step
+   - *Afterwards the reader can* find the sum of the $k$-th powers of the eigenvalues, each taken as often as it is a root, from a trace
+   - *Afterwards the reader can* prove that a triangular matrix satisfies its own characteristic polynomial
+   - *Needs* [What does a kept subspace look like in the matrix?](#invariant): The operator on the quotient, where the next step is made.
+   - *Needs* [What does an eigenvalue depend on?](#invariant): An eigenvalue exists as soon as the polynomial has a root.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): The statement on triangular matrices contains a product of factors that is zero, and with it proves the theorem of Cayley and Hamilton over the complex numbers.
+   - *Leads to* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral): With lengths, the basis can be chosen orthonormal, and for a real symmetric matrix the triangle is then diagonal.
+   - *For the writer:* The picture shows a point on a line on a plane, each mapped into itself. The page says what upper triangular means. Prove that a chain exists only if the polynomial splits: the diagonal entries are its roots, and they lie in the field. Problem: which matrices over the field with two elements can be made triangular?
 
 <a id="annihilate"></a>
 
@@ -210,7 +332,7 @@ What an operator keeps, and the few numbers that name it.
 1. **How is a linear law of change solved?** 5 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical)
 2. **What do the powers of a matrix do in the long run?** 3 atoms.
-   - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a linear law of change solved?](#exponential) · [When is there a basis of eigenvectors?](#invariant)
+   - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a linear law of change solved?](#exponential) · [Which triangles can be reached?](#invariant)
 
 ## Lengths and angles
 
@@ -223,7 +345,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 1. **How is the shadow of a vector computed?** 7 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
 2. **What does Gram and Schmidt's procedure give?** 4 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [How is the shadow of a vector computed?](#nearest) · [What is the adjoint of an operator?](#spectral) · [What is the square root of a positive operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How is the shadow of a vector computed?](#nearest) · [What is the adjoint of an operator?](#spectral) · [What is the square root of a positive operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 3. **Which solution is best when none exists?** 2 atoms.
    - *Needs, traced:* [How is the shadow of a vector computed?](#nearest) · [Which axes does a map prefer?](#svd)
 
@@ -255,7 +377,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
    - *Needs, traced:* [How is one basis exchanged for another?](#dimension) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 2. **Which diagonals can a symmetric matrix have?** 3 atoms.
 3. **Where must the eigenvalues lie?** 4 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant) · [When does a chain settle?](#positive-matrices)
+   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [When does a chain settle?](#positive-matrices)
 
 ## Forms
 
@@ -313,7 +435,7 @@ Tensors, exterior powers and the space of subspaces.
 ### How can a whole subspace be written as one vector?
 
 1. **What does a product of vectors remember?** 3 atoms.
-   - *Needs, traced:* [Why is there only one alternating volume?](#determinant)
+   - *Needs, traced:* [Why are all volumes multiples of one?](#determinant)
 2. **How many lines meet four lines?** *(bridge)* 1 atoms.
    - *Needs, traced:* [What does a product of vectors remember?](#grassmann)
    - Joins: [What do equations know about their solutions, and solutions about their equations?](geometry.md#varieties-dict)
@@ -323,7 +445,7 @@ Tensors, exterior powers and the space of subspaces.
 ### How do the symmetries of a space act on its tensors?
 
 1. **What do permutations of the factors see?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What is the group algebra?](groups.md#complete-reducibility) · [When is there a basis of eigenvectors?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
+   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What is the group algebra?](groups.md#complete-reducibility) · [Which triangles can be reached?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
    - Joins: [What do the representations of the symmetric groups count?](groups.md#symmetric-reps) · [Why do pairs of standard tableaux count permutations?](combinatorics.md#tableaux)
 
 ## Inequalities and positivity

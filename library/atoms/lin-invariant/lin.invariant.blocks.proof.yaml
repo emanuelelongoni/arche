@@ -1,0 +1,70 @@
+id: lin.invariant.blocks.proof
+kind: proof
+cluster: lin-invariant
+status: draft
+title: Reading the columns
+gist: The first columns have no entries in the lower rows, and the remaining columns are read modulo the subspace.
+body: |-
+  *The argument*
+
+  *Step 1.* $U$ is invariant exactly when the matrix has a block of zeros in the rows $k+1,\ldots,n$ and the columns $1,\ldots,k$. The column $j$ holds the coordinates of $Tb_j$. For $j\le k$ the entries in the rows after $k$ are $0$ exactly when $Tb_j\in U$. And $T$ sends all of $U$ into $U$ exactly when it sends the spanning vectors $b_1,\ldots,b_k$ into $U$.
+
+  *Step 2.* If $U$ is invariant, $A$ is the matrix of $T|_U$ and $D$ is the matrix of $\overline T$. For $j\le k$ we have $Tb_j=\sum_{i\le k}a_{ij}b_i$, which is the first claim. The classes of $b_{k+1},\ldots,b_n$ form a basis of $V/U$: they span it because the classes of $b_1,\ldots,b_k$ are $0$, and a combination of $b_{k+1},\ldots,b_n$ that lies in $U$ has all coefficients $0$, because $b_1,\ldots,b_n$ are independent. For $j>k$ the vector $Tb_j$ is a combination of all basis vectors. In $V/U$ the terms with $b_1,\ldots,b_k$ become $0$, and the coefficients that remain are the entries of $D$.
+
+  *Step 3.* If $U$ is invariant, then $\chi_T=\chi_{T|_U}\chi_{\overline T}$. The matrix $tI$ minus the matrix of $T$ has the diagonal blocks $tI-A$ and $tI-D$ and a block of zeros in the lower left corner. By [[lin.exterior.block-triangular]] its determinant is the product. The same rule for the matrix of $T$ gives the product of the determinants, and the sum of the diagonal entries is the sum over both blocks.
+
+  *Step 4.* If $U$ is invariant, the eigenvalues of $T$ are those of $T|_U$ and those of $\overline T$. By [[lin.invariant.roots]] eigenvalues are the roots of characteristic polynomials in $K$, and a product of two elements of a field is $0$ exactly when a factor is. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.invariant.blocks
+requires:
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: Compute the determinant of a matrix with a block of zeros.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Translate roots of characteristic polynomials into eigenvalues.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $U$ is invariant exactly when the matrix has a block of zeros in the rows $k+1,\ldots,n$ and the columns
+    $1,\ldots,k$.
+  title: Zeros mean invariance
+- id: s2
+  output: If $U$ is invariant, $A$ is the matrix of $T|_U$ and $D$ is the matrix of $\overline T$.
+  title: The two diagonal blocks
+  after:
+  - s1
+- id: s3
+  output: If $U$ is invariant, then $\chi_T=\chi_{T|_U}\chi_{\overline T}$.
+  title: The product
+  after:
+  - s2
+- id: s4
+  output: If $U$ is invariant, the eigenvalues of $T$ are those of $T|_U$ and those of $\overline T$.
+  title: Eigenvalues
+  after:
+  - s3
+hypotheses:
+- hypothesis: $U$ is invariant.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/First/L2Invariant/Basics.lean
+  declaration: Arche.Lessons.First.L2Invariant.Basics.blocks
+  scope: Parts (a), (b) with determinant and trace, (c), and the last remark that every subspace is the span of
+    the first vectors of some basis. The basis has n = k + m vectors, so that k ≤ n is built in; the bases of U
+    and of V/U are the ones of the statement. The columns, the blocks of tI minus the matrix and the roots follow
+    the prose; the determinant of a block triangular matrix is taken from Mathlib, as the prose cites it.

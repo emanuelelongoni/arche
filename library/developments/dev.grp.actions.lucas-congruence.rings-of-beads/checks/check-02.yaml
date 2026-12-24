@@ -1,0 +1,30 @@
+id: dev.grp.actions.lucas-congruence.rings-of-beads.check-02
+development: dev.grp.actions.lucas-congruence.rings-of-beads
+about:
+  atom: grp.actions.lucas-congruence
+capability: apply
+form: table
+question: |-
+  Find the remainder of each number without computing the number itself. One of them needs two steps.
+table:
+  columns: ['Remainder']
+  rows:
+  - label: '$\binom{14}{7}$ on division by $7$'
+    answers: [2]
+  - label: '$\binom{20}{10}$ on division by $5$'
+    answers: [1]
+  - label: '$\binom{21}{14}$ on division by $7$'
+    answers: [3]
+  - label: '$\binom{45}{9}$ on division by $3$'
+    answers: [2]
+explanation: |-
+  Strike out the prime above and below.
+
+  $\binom{14}{7} \equiv \binom{2}{1} = 2$ modulo $7$. Next, $\binom{20}{10} \equiv \binom{4}{2} = 6$ modulo $5$, and the remainder is $1$. Then $\binom{21}{14} \equiv \binom{3}{2} = 3$ modulo $7$. For the last one, $\binom{45}{9} \equiv \binom{15}{3} \equiv \binom{5}{1} = 5$ modulo $3$, and the remainder is $2$.
+lean:
+  path: lean/Arche/Developments/ActionsLucasCongruenceRingsOfBeads/Check02.lean
+  declaration: Arche.Developments.ActionsLucasCongruenceRingsOfBeads.Check02.certificate
+  scope: "The four remainders are 2, 1, 3 and 2. As in the explanation, each follows by striking out the prime above and below, twice for the last one, with the congruence for binomial coefficients taken from Mathlib; only the small binomial coefficients that are left are computed."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

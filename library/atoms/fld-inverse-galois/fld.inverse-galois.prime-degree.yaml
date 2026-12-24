@@ -1,0 +1,26 @@
+id: fld.inverse-galois.prime-degree
+kind: statement
+cluster: fld-inverse-galois
+status: draft
+title: Galois's criterion for equations of prime degree
+gist: An irreducible equation of prime degree is solvable by radicals exactly if any two of its roots generate all
+  of them.
+body: |-
+  Let $K$ be a field of characteristic $0$, let $f$ be an irreducible polynomial over $K$ whose degree is a prime $p$, and let $L$ be its splitting field. The following are equivalent.
+
+  (a) $f$ is solvable by radicals.
+
+  (b) The roots of $f$ can be numbered by the elements of $\mathbb F_p$ in such a way that each element of the Galois group acts on the numbers as a map $x\mapsto ax+b$ with $a,b\in\mathbb F_p$ and $a\ne0$.
+
+  (c) $L=K(\alpha,\beta)$ for any two different roots $\alpha,\beta$ of $f$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.radicals
+  capability: state
+  reason: Know what solvable by radicals means.
+- atom: fld.inverse-galois.discriminant
+  capability: read
+  reason: Know the group as a group of permutations of the roots.

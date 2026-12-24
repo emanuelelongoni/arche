@@ -11,9 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $r\ge4$ and truth values of the variables in $l_1,\ldots,l_r$ the clause $l_1\vee\cdots\vee l_r$ is true if and only if there are truth values for $y_1,\ldots,y_{r-3}$ that make all clauses
-  $$l_1\vee l_2\vee y_1,\quad\overline{y_1}\vee l_3\vee y_2,\quad\ldots,\quad\overline{y_{r-4}}\vee l_{r-2}\vee y_{r-3},\quad\overline{y_{r-3}}\vee l_{r-1}\vee l_r$$
-  true. If $l_i$ is true, let $y_j$ be true for $j\le i-2$ and false for the others. Conversely, if all $l_i$ are false, then the clauses force $y_1$, then $y_2$, and so on, to be true, and the last clause is false. Replace each long clause in this way, with new variables for each. The new clauses can be written down in polynomial time. This is a reduction of SAT to 3-SAT. Also 3-SAT is in $\mathbf{NP}$, with the truth values as certificates. So [[logic.complexity.np-facts]] gives the claim. $\blacksquare$
+  *Step 1.* For $r\ge4$ and truth values of the variables in $l_1,\ldots,l_r$ the clause $l_1\vee\cdots\vee l_r$ is true if and only if there are truth values for $y_1,\ldots,y_{r-3}$ that make the clauses $l_1\vee l_2\vee y_1$ and $\overline{y_{r-3}}\vee l_{r-1}\vee l_r$ and all clauses $\overline{y_j}\vee l_{j+2}\vee y_{j+1}$ with $1\le j\le r-4$ true. For $r=4$ there are only the first two clauses. If $l_i$ is true, let $y_j$ be true for $j\le i-2$ and false for the others. Conversely, if all $l_i$ are false, then the clauses force $y_1$, then $y_2$, and so on, to be true, and the last clause is false. Replace each long clause in this way, with new variables for each. The new clauses can be written down in polynomial time. This is a reduction of SAT to 3-SAT. Also 3-SAT is in $\mathbf{NP}$, with the truth values as certificates. So [[logic.complexity.np-facts]] gives the claim. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -27,9 +25,9 @@ parts:
 steps:
 - id: s1
   output: For $r\ge4$ and truth values of the variables in $l_1,\ldots,l_r$ the clause $l_1\vee\cdots\vee l_r$ is
-    true if and only if there are truth values for $y_1,\ldots,y_{r-3}$ that make all clauses $l_1\vee l_2\vee y_1,\quad\overline{y_1}\vee
-    l_3\vee y_2,\quad\ldots,\quad\overline{y_{r-4}}\vee l_{r-2}\vee y_{r-3},\quad\overline{y_{r-3}}\vee l_{r-1}\vee
-    l_r$.
+    true if and only if there are truth values for $y_1,\ldots,y_{r-3}$ that make the clauses $l_1\vee l_2\vee y_1$
+    and $\overline{y_{r-3}}\vee l_{r-1}\vee l_r$ and all clauses $\overline{y_j}\vee l_{j+2}\vee y_{j+1}$ with $1\le
+    j\le r-4$ true.
   title: One clause
 lean:
   path: lean/Arche/Lessons/Complexity/ThreeSat.lean

@@ -239,8 +239,8 @@ noncomputable def loaded (w x : List Bool) (h : ℤ) : universal.Conf :=
 
 /-- **The simulation.** The machine `universal` has four work tapes. Each machine `M` has a
 description `d`, a word, and a constant `c` such that `universal`, started with `d` (followed by any
-word `v`) and `x` on two of its tapes, simulates `T` steps of `M` on the input `x` in at most `c T²`
-steps. -/
+word `v`) and `x` on two of its tapes, gives the answer of `M` on the input `x` in at most `c T²` steps
+if `M` stops on `x` after at most `T` steps. Nothing is stated about runs that have not stopped. -/
 theorem simulation (M : Machine) : ∃ (d : List Bool) (c : ℕ), ∀ (v x y : List Bool) (h : ℤ)
     (T : ℕ) (b : Bool), 1 ≤ T → M.StopsFrom x M.init T b →
       universal.StopsFrom y (loaded (d ++ v) x h) (c * T ^ 2) b := by

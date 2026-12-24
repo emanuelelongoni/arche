@@ -69,7 +69,7 @@ Reversal: small group, large field.
 2. **How can the group be found without finding the roots?** 3 atoms.
    - *Needs, traced:* [How small can the index of a subgroup be?](groups.md#alternating) · [What generates the symmetric group?](groups.md#cycles) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow)
 3. **Which expressions survive when the roots are permuted?** 3 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does a group of automorphisms fix?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the action on cosets forget?](groups.md#coset-actions) · [What does a group of automorphisms fix?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What is algebraic independence?](#transcendence)
 
 <a id="radicals"></a>
 
@@ -104,7 +104,7 @@ Reversal: small group, large field.
 ### Which finite groups are Galois groups over $\mathbb{Q}$?
 
 1. **Which groups come easily?** 4 atoms.
-   - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Why is every finite abelian group a sum of cyclic groups?](groups.md#fg-abelian) · [Which contains which?](#finite-fields) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [Which fields are made of roots of unity?](#kummer) · [Which classes contain infinitely many?](numbers.md#primes-first) · [When is one element enough to generate an extension?](#separable) · [What do many coprime ideals give?](rings.md#split-ring)
+   - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [Why is every finite abelian group a sum of cyclic groups?](groups.md#fg-abelian) · [Which contains which?](#finite-fields) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [How can the group be found without finding the roots?](#group-of-equation) · [Which fields are made of roots of unity?](#kummer) · [Which classes contain infinitely many?](numbers.md#primes-first) · [When is one element enough to generate an extension?](#separable) · [What do many coprime ideals give?](rings.md#split-ring)
    - *Missing, statement:* Hilbert's irreducibility theorem over $\mathbb{Q}$. The atlas's question "how can a parameter be given a value without losing the group?" has no atom.
    - *Missing, statement:* Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over $\mathbb{C}(t)$. Uses the coverings of the topology tree.
 

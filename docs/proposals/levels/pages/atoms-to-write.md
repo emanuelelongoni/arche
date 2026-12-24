@@ -14,7 +14,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Brauer and Fowler: finitely many finite simple groups have an involution with a given centraliser | What does one involution know about a simple group? | The first step from counting to the classification; the atlas asks for it. |
+| statement | Brauer and Fowler: finitely many finite simple groups have an involution with a given centraliser | What does one involution know about a simple group? | The first step from counting to the classification. The atlas asks for it. |
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 

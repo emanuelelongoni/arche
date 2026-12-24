@@ -47,12 +47,39 @@ One procedure, and what stays the same while it runs.
 
 ### What does elimination decide?
 
+Whether a system of linear equations has a solution, and what all solutions are. Row operations do not change the solutions, and they end in one form whichever way one goes. That form shows the rank, and the rank answers every question of number.
+
+*What belongs here.* A reading belongs if it changes a matrix by row operations and concludes something about equations or about the matrix. What rank says about maps, without a matrix, belongs with rank.
+
 1. **How many solutions does a system of linear equations have?** **Exists:** `dev.lin.systems.how-many-solutions`. 4 atoms.
+   - *Answer:* None, or as many as the system with right side zero. Over a field with $q$ elements that is $q^{n-r}$, with $n$ unknowns and rank $r$. If a system over any field has two solutions, it has the whole line through them.
+   - *Opening:* Take three equations in five unknowns over the field with two elements. Averaged over the eight possible right sides there are four solutions, whatever the coefficients are.
+   - *Afterwards the reader can* solve a system by elimination, and describe all solutions from the reduced form
+   - *Afterwards the reader can* count solutions over a finite field from the rank
+   - *Afterwards the reader can* find the average number of solutions without solving anything
+   - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The solution sets are cosets of the solutions for zero.
 2. **What prevents a system from being solvable?** 3 atoms.
-   - *Needs, traced:* [What does equal dimension buy?](#dimension) · [How many solutions does a system of linear equations have?](#elimination) · [Why does every road lead to the same reduced matrix?](#elimination)
-3. **Why does every road lead to the same reduced matrix?** 8 atoms.
-4. **When is elimination a factorisation?** 6 atoms.
-   - *Needs, traced:* [Why does every road lead to the same reduced matrix?](#elimination)
+   - *Answer:* One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution. Elimination finds one or the other.
+   - *Opening:* The equations $x + y = 1$ and $x + y = 2$ contradict each other, and subtracting shows it. In a system of a hundred equations nobody sees the contradiction. Must there be one that can be shown?
+   - *Afterwards the reader can* prove that a system has no solution by exhibiting one combination
+   - *Afterwards the reader can* read solvability from the ranks of two matrices
+   - *Needs* [How many solutions does a system of linear equations have?](#elimination): Row operations and the reduced form.
+3. **Why does every road lead to the same reduced matrix?** 6 atoms.
+   - *Answer:* Because the reduced matrix can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So reduced matrices classify matrices up to row operations.
+   - *Opening:* Two people reduce the same matrix, choose different rows at each step, and compare results. They never disagree.
+   - *Afterwards the reader can* prove uniqueness from the row space
+   - *Afterwards the reader can* decide whether two matrices can be turned into one another by row operations
+   - *Afterwards the reader can* replace a sequence of operations by one invertible matrix
+   - *Needs* [How many solutions does a system of linear equations have?](#elimination): Reduction to that form.
+4. **When is elimination a factorisation?** 7 atoms.
+   - *Answer:* When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ and $A = LU$. For invertible $A$ the form $LDU$ is unique if it exists. With row exchanges a permutation enters.
+   - *Opening:* To solve $Av = b$ for a thousand different $b$ one need not eliminate a thousand times. The steps can be written down once, as a matrix.
+   - *Afterwards the reader can* find the $LU$ factorisation of a matrix, or say why there is none
+   - *Afterwards the reader can* tell when the factors are unique
+   - *Afterwards the reader can* compute a determinant from the pivots
+   - *Needs* [How many solutions does a system of linear equations have?](#elimination): The steps that are collected.
+   - *Helped by* [Why does every road lead to the same reduced matrix?](#elimination): A sequence of operations is one invertible matrix.
+   - *Leads to* [How many double cosets do the triangular matrices have?](groups.md#flags): The permutation that enters is the same for every way of eliminating.
 
 <a id="rank"></a>
 

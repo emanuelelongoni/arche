@@ -1,0 +1,152 @@
+question: How does an order betray that a group is not simple?
+answer: >-
+  By leaving too little room. The possible numbers of Sylow subgroups, the elements they need and the permutations
+  they allow contradict each other for almost every small order. Up to two hundred only $60$ and $168$ survive, and each
+  belongs to one simple group. For infinitely many orders at once one needs characters.
+belongs: >-
+  A reading belongs if it starts from the order of a finite group and concludes that the group has a normal subgroup,
+  or that a simple group of that order is a known one. Proofs that a known family is simple belong elsewhere.
+readings:
+  - id: what-a-number-forbids
+    question: What does a number forbid?
+    role: spine
+    exists: dev.grp.sylow.simple-orders.what-a-number-forbids
+    answer: >-
+      Too many Sylow subgroups, for they would need more elements than there are. Too few as well, for a simple group
+      acts faithfully on them, and its order must divide $k!/2$ when there are $k > 2$ of them.
+    opening: >-
+      If a group of order $56$ has eight subgroups of order seven, they hold $48$ elements of order seven. The
+      remaining eight elements are just enough for one subgroup of order eight, and it is normal.
+    able:
+      - rule out simple groups of a given order by the three tests of number, room and factorial
+      - prove that no non-abelian simple group has fewer than sixty elements
+      - say which orders the tests leave open
+    needs:
+      sylow/conjugacy: The possible numbers.
+      coset-actions/kernel: A simple group acts faithfully on the cosets of a proper subgroup.
+    helps:
+      small-groups/p2q: The first orders in which elements are counted.
+    atoms: [grp.sylow.index-below-p, grp.sylow.no-room-for-a-second-sylow, grp.sylow.sylow-count-factorial, grp.actions.simple-group-embeds-in-an, grp.sylow.prime-power-factorial-test,
+      grp.sylow.no-simple-below-60, grp.classification.simple-order-filters]
+    shows:
+      proofs: [grp.sylow.no-room-for-a-second-sylow.proof-every-sylow-in-the-leftover, grp.sylow.sylow-count-factorial.proof-conjugation-on-sylows, grp.sylow.no-simple-below-60.proof-by-families]
+      examples: [grp.sylow.pair-order-56-and-order-30, grp.classification.pair-order-84-and-order-72]
+      refutes: [grp.sylow.false-prime-factors-below-p]
+    leaves:
+      grp.sylow.normal-core-of-a-sylow: A sharper form of the test by factorials.
+      grp.actions.simple-group-index-bound: The test for infinite groups.
+
+  - id: order-sixty
+    question: Why is there only one simple group of order sixty?
+    role: spine
+    exists: dev.grp.sylow.order-sixty.only-one-simple-group
+    answer: >-
+      It must act on five things. A simple group of order $60$ has six Sylow $5$-subgroups, and from them or from the
+      Sylow $2$-subgroups one finds a subgroup of index five. The action on its cosets is an isomorphism to $A_5$.
+    opening: >-
+      A simple group of order sixty permutes its six subgroups of order five. The group $A_5$ permutes five letters. Where
+      do five things hide in a group that shows us six?
+    able:
+      - find the Sylow numbers of a simple group of order sixty from the order alone
+      - construct the subgroup of index five
+      - deduce that every group with fewer than sixty elements is solvable
+    needs:
+      no-simple-order/what-a-number-forbids: The tests narrow the numbers down.
+    atoms: [grp.sylow.simple-of-order-60, grp.sylow.order-60-several-sylow-5, grp.sylow.order-60-sylow-numbers, grp.zoo.a5-normal-subgroups, grp.solvable.order-below-60-solvable]
+    shows:
+      proofs: [grp.sylow.simple-of-order-60.proof-index-five-subgroup, grp.sylow.simple-of-order-60.proof-six-sylow-5-subgroups, grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange]
+      examples: [grp.sylow.eg-a5]
+    leaves:
+      grp.solvable.smallest-nonsolvable-group: What the last two statements say together.
+
+  - id: order-168
+    question: How is a group of order 168 pinned down?
+    role: spine
+    answer: >-
+      By its eight Sylow $7$-subgroups. The group acts on them as $PSL_2(\mathbb{F}_7)$ acts on the eight points of a
+      projective line, and the coordinates can be found inside the group. The same group acts on seven points as
+      $GL_3(\mathbb{F}_2)$.
+    opening: >-
+      The next simple group has $168$ elements, and it appears in two forms: two by two matrices over seven elements, and
+      three by three matrices over two. One acts on eight points and the other on seven.
+    able:
+      - find the Sylow numbers and normalisers of a simple group of order $168$
+      - put coordinates on eight points so that the group consists of fractional linear maps
+      - explain why the two families of matrices give one group
+    needs:
+      no-simple-order/order-sixty: The same plan in an easier case.
+      sylow/normaliser: The normaliser of a Sylow $7$-subgroup has order $21$ and fixes one point.
+    helps:
+      sylow/flags: Flags in the plane with seven points.
+    atoms: [grp.sylow.simple-168-first-facts, grp.small-simple.one-six-eight, grp.zoo.psl2-f7-classes-and-simplicity, grp.zoo.psl2-f7-fano-model, grp.zoo.psl2-f7-presentation]
+    shows:
+      proofs: [grp.sylow.simple-168-first-facts.proof-factorials-and-eight-points, grp.small-simple.one-six-eight.proof, grp.zoo.psl2-f7-classes-and-simplicity.proof-class-sizes-and-lagrange]
+      examples: [grp.linear.eg-element-orders-in-the-groups-of-order-168, grp.classification.eg-order-168-sylow-numbers]
+
+  - id: up-to-two-hundred
+    question: Which orders up to two hundred resist the simple tests?
+    role: tangent
+    answer: >-
+      A handful, and among them $120$, $144$ and $180$ take real work. One looks at how two Sylow subgroups meet, or inside
+      the alternating group into which the group would have to fit. Only $60$ and $168$ are orders of non-abelian simple
+      groups.
+    opening: >-
+      A simple group of order $120$ would lie in $A_6$, which has $360$ elements, as a subgroup of index three. Then
+      $A_6$ would act on three cosets.
+    able:
+      - use the normaliser of an intersection of two Sylow subgroups
+      - derive a contradiction inside $A_n$
+    needs:
+      no-simple-order/what-a-number-forbids: The tests that these orders pass.
+      sylow/subgroups-and-quotients: How two Sylow subgroups can meet.
+    atoms: [grp.classification.simple-up-to-200, grp.classification.no-simple-of-order-120, grp.classification.no-simple-of-order-180]
+    shows:
+      proofs: [grp.classification.no-simple-of-order-120.proof-index-three-in-a6, grp.classification.no-simple-of-order-180.proof-sylow-3-intersection]
+      examples: [grp.classification.eg-order-144]
+      refutes: [grp.classification.false-simple-order-not-prime-power]
+
+  - id: characters
+    question: What do representations prove about orders?
+    role: spine
+    answer: >-
+      That two primes are not enough: a group of order $p^aq^b$ is solvable. A class with a prime power number of
+      elements makes an average of roots of unity an algebraic integer, and this forces a normal subgroup. Counting
+      subgroups does not reach so far.
+    opening: >-
+      Every order that has appeared so far with a non-abelian simple group has three different prime factors, $60 = 2^2 \cdot 3
+      \cdot 5$ and $168 = 2^3 \cdot 3 \cdot 7$. Can two suffice?
+    able:
+      - deduce the theorem on two primes from the statement on classes of prime power size
+      - explain where a character is used, and what it is used for
+      - restrict the smallest prime factor of the order of a simple group
+    needs:
+      fixed-points/conjugating-itself: The class equation supplies a class of prime power size.
+      no-simple-order/what-a-number-forbids: What can be done without characters.
+    atoms: [grp.solvable.burnside-paqb, grp.extensions.burnside-deduction-from-prime-power-classes, grp.extensions.simple-group-order-restriction]
+    shows:
+      proofs: [grp.solvable.burnside-paqb.proof-prime-power-class, grp.extensions.simple-group-order-restriction.proof-normaliser-in-gl2]
+      examples: [grp.extensions.eg-two-simple-groups-against-the-bound]
+      refutes: [grp.extensions.false-three-primes-solvable]
+    leaves:
+      grp.solvable.orders-pq-p2q-pqr-solvable: Short products of primes, without characters.
+
+  - id: involution
+    question: What does one involution know about a simple group?
+    role: spine
+    answer: >-
+      Nearly everything. Given a group $C$, there are only finitely many finite simple groups with an involution whose
+      centraliser is isomorphic to $C$. This is what made it possible to look for all of them.
+    opening: >-
+      In $A_5$ the centraliser of an involution has four elements. How large can a simple group be if its involutions
+      commute with so little?
+    able:
+      - bound the order of a simple group by the centraliser of an involution
+      - explain why the search for simple groups began with involutions
+    needs:
+      no-simple-order/what-a-number-forbids: A subgroup of small index bounds the order.
+      orbit-counting/conjugates: Classes are counted through centralisers.
+    atoms: []
+    missing:
+      - kind: statement
+        what: "Brauer and Fowler: finitely many finite simple groups have an involution with a given centraliser"
+        why: The first step from counting to the classification. The atlas asks for it.

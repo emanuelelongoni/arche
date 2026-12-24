@@ -1,0 +1,150 @@
+question: When can the fibres themselves be multiplied, so that they form a group?
+answer: >-
+  Exactly when they are the cosets of a normal subgroup. If a partition of a group lets blocks be multiplied, the block
+  of $e$ is a normal subgroup $N$ and the others are its cosets. The blocks then form a group $G/N$, which is $G$ with
+  $N$ set equal to one.
+belongs: >-
+  A reading belongs if it makes a group out of cosets, tests whether that can be done, or carries a statement between
+  $G$ and $G/N$ or between $G$ and $N$. What a homomorphism does to a group is the next inquiry.
+readings:
+  - id: blocks-that-multiply
+    question: When do blocks multiply?
+    role: spine
+    exists: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+    answer: >-
+      When every left coset of $N$ is also a right coset, and no other partition will do. Then the product of the blocks
+      of $a$ and $b$ is the block of $ab$, whatever members one picks.
+    opening: >-
+      Odd times odd is even: blocks of integers can be added. Cut $S_3$ into the cosets of a subgroup of order two and
+      try the same. The answer depends on the members picked.
+    able:
+      - test whether a partition is compatible with the multiplication
+      - find two representatives that spoil the product of cosets when $H$ is not normal
+      - use whichever form of normality a problem offers
+    needs:
+      fibres/equal-cosets: The partition into cosets.
+    helps:
+      index/index-two: The first examples of normal subgroups.
+    atoms: [grp.cosets.compatible-partition-is-normal-cosets, grp.cosets.coset-multiplication-well-defined, grp.cosets.normal-subgroup-equivalences]
+    shows:
+      terms: [grp.cosets.normal-subgroup]
+      proofs: [grp.cosets.compatible-partition-is-normal-cosets.proof-block-of-the-identity, grp.cosets.coset-multiplication-well-defined.proof-change-representatives]
+      examples: [grp.cosets.pair-residues-quaternions-and-s3]
+      refutes: [grp.cosets.false-compatible-partition-in-a-monoid]
+    leaves:
+      grp.cosets.coset-partitions: Known from the reading on cosets.
+      grp.cosets.coset-pair-map-onto: Belongs with two indices.
+
+  - id: cosets-form-a-group
+    question: How do the cosets form a group?
+    role: spine
+    exists: dev.grp.cosets.quotient-group.cosets-form-a-group
+    answer: >-
+      The rule $(aN)(bN) = abN$ inherits every law of $G$. In $G/N$ an element has as its order the first power that
+      falls into $N$. Properties written as equations pass down. The way back up is not free.
+    opening: >-
+      Forget everything about a permutation of four letters but what it does to the three splittings into pairs. The
+      twenty-four elements become six, and the six multiply like $S_3$.
+    able:
+      - compute in a quotient, and find the order of an element there
+      - say which properties pass from $G$ to $G/N$
+      - show by examples that $N$ and $G/N$ do not determine $G$
+    needs:
+      quotient-group/blocks-that-multiply: It says when the rule makes sense.
+    atoms: [grp.cosets.quotient-group, grp.cosets.quotient-inherits, grp.cosets.order-in-quotient, grp.cosets.quotient-of-cyclic]
+    shows:
+      proofs: [grp.cosets.quotient-group.proof-axioms-descend, grp.cosets.order-in-quotient.proof-coset-power-is-the-identity-coset]
+      examples: [grp.cosets.eg-a4-s4-mod-v4]
+      refutes: [grp.cosets.false-same-pieces-same-group, grp.cosets.false-isomorphic-normal-subgroups-isomorphic-quotients, grp.cosets.false-abelian-by-abelian]
+    leaves:
+      grp.cosets.coset-map-fibres: A coset is a point of $G/N$ and a subset of $G$. Said when the notation is met.
+    leads:
+      kill/what-else-becomes-zero: In a ring one also sets something equal to zero, and more must go than was asked.
+      gluing-spaces/what-topology-construction-deserve: Points of a space are set equal, and it is the open sets that must be made to fit.
+
+  - id: testing-normality
+    question: How is normality tested without testing everything?
+    role: spine
+    answer: >-
+      On generators, with their inverses. Or by recognising the subgroup: it is a union of classes, or the only subgroup of
+      its order, or an intersection or product of normal ones. Normality is always relative to the group around it.
+    opening: >-
+      To show that $V_4$ is normal in $S_4$ from the definition one computes $96$ conjugates. Two generators of each
+      group are enough. In an infinite group forgetting the inverses gives a wrong answer.
+    able:
+      - prove normality from a handful of conjugates
+      - find the normal closure of a set, and tell it from the subgroup the set generates
+      - list the normal subgroups of a small group from its classes
+      - show with a chain of three groups that a normal subgroup of a normal subgroup need not be normal
+    needs:
+      quotient-group/blocks-that-multiply: The definition and its equivalent forms.
+    helps:
+      orbit-counting/conjugates: Classes are computed there.
+    atoms: [grp.cosets.normality-on-generators, grp.cosets.normality-is-relative, grp.cosets.normal-closure, grp.cosets.normal-union-of-classes,
+      grp.cosets.normal-intersection-and-product, grp.cosets.normal-coprime-index-unique]
+    shows:
+      proofs: [grp.cosets.normality-on-generators.proof-conjugators-form-a-subgroup, grp.cosets.normal-coprime-index-unique.proof-measure-order-in-the-quotient]
+      examples: [grp.cosets.eg-normal-subgroups-of-s4, grp.cosets.pair-reflection-in-d4-and-double-transposition-in-a4]
+      refutes: [grp.cosets.false-generator-test-without-inverses, grp.cosets.false-union-of-classes-is-normal-subgroup, grp.cosets.false-all-subgroups-normal-implies-abelian]
+    leaves:
+      grp.cosets.normality-two-sided-generator-test: The same test by induction on words.
+      grp.cosets.abelian-all-normal: The easy cases, recalled.
+      grp.cosets.normal-intersections-and-joins: Part of the statement on intersections and products.
+      grp.cosets.normal-lattice-modular: Dedekind's law for normal subgroups.
+
+  - id: lifting
+    question: When may an argument pass from the quotient to the group?
+    role: spine
+    answer: >-
+      When one keeps track of $N$. Finiteness, order and generation pass up from $N$ and $G/N$ together, and so does
+      being a $p$-group. Commutativity does not, with one exception: if $G$ modulo a central subgroup is cyclic, then
+      $G$ is abelian.
+    opening: >-
+      Could the centre of a group have index $15$? A group of order $15$ is cyclic, and that is already too much.
+    able:
+      - lift generators, orders and finiteness from $G/N$ to $G$
+      - prove that $G/Z(G)$ is never cyclic unless it is trivial, and use it to bound the centre
+      - find in a coset an element of the order that the quotient shows, when the orders are coprime
+    needs:
+      quotient-group/cosets-form-a-group: The order of a coset is used throughout.
+    atoms: [grp.cosets.lifting-from-quotient, grp.cosets.cyclic-over-central, grp.cosets.central-quotient-not-prime, grp.cosets.coprime-order-lifting]
+    shows:
+      proofs: [grp.cosets.cyclic-over-central.proof-power-times-central, grp.cosets.coprime-order-lifting.proof-take-a-power-in-the-same-coset]
+      examples: [grp.cosets.eg-orders-6-10-15, grp.cosets.pair-d4-and-q8-central-quotients]
+      refutes: [grp.cosets.false-cyclic-over-abelian-normal, grp.pgroups.false-abelian-central-quotient]
+    leaves:
+      grp.cosets.quotient-by-centre-cyclic: The case of the whole centre.
+      grp.cosets.centre-index-not-prime: Its corollary, proved without a quotient. A good exercise.
+      grp.cosets.move-past-normal: The rule for computing with $an = n'a$.
+    leads:
+      cocycle/what-section-fail-by: What $N$ and $G/N$ leave open is measured there.
+
+  - id: centralisers-and-normalisers
+    question: What do centralisers and normalisers hold?
+    role: spine
+    answer: >-
+      The centraliser of $H$ is what $H$ does not notice, the normaliser is the largest subgroup in which $H$ is normal.
+      The first is normal in the second, and the quotient acts on $H$ faithfully.
+    opening: >-
+      A subgroup $H$ is not normal in $G$. How much of $G$ must be given up before it is? There is one best answer, and
+      it contains every other.
+    able:
+      - compute centralisers and normalisers in small groups from generators
+      - prove that two normal subgroups which meet trivially commute
+      - show that $HK$ is a subgroup when $K$ normalises $H$
+    needs:
+      quotient-group/blocks-that-multiply: Normality.
+    helps:
+      quotient-group/testing-normality: Tests on generators.
+    atoms: [grp.cosets.normaliser-universal-property, grp.cosets.centraliser-normal-in-normaliser, grp.cosets.normalising-product, grp.cosets.disjoint-normals-commute,
+      grp.cosets.centre-from-generators, grp.cosets.maximal-abelian-self-centralising]
+    shows:
+      proofs: [grp.cosets.centraliser-normal-in-normaliser.proof-kernel-of-conjugation, grp.cosets.disjoint-normals-commute.proof-commutator-lies-in-both]
+      examples: [grp.cosets.eg-centre-of-dn, grp.cosets.eg-maximal-abelian-subgroups-of-d4]
+    leaves:
+      grp.cosets.centraliser-is-subgroup: Seen from the definition.
+      grp.cosets.centraliser-of-conjugate: Conjugation moves everything with it.
+      grp.cosets.centraliser-sandwich: A first bound on a centraliser.
+      grp.cosets.centre-subgroup-properties: The centre is normal and so is all that it contains.
+    leads:
+      direct/from-inside: Two normal subgroups that meet trivially and fill the group make it a product.

@@ -135,7 +135,7 @@ One-dimensional probes.
 3. **Where do coverings come from?** 4 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](#coverings) · [What can be lifted?](#coverings) · [How is a surface cut open and sewn up?](#surfaces)
 4. **What do coverings, field extensions and actions have in common?** *(bridge)* 6 atoms.
-   - *Needs, traced:* [Is every transitive action an action on cosets?](groups.md#coset-actions) · [When do two subgroups give the same action?](groups.md#coset-actions) · [Which maps respect the action?](groups.md#coset-actions) · [How do coverings match subgroups?](#coverings) · [What can be lifted?](#coverings)
+   - *Needs, traced:* [When do two subgroups give the same action?](groups.md#coset-actions) · [Is every transitive action an action on cosets?](groups.md#coset-actions) · [How do coverings match subgroups?](#coverings) · [What can be lifted?](#coverings)
    - Joins: [How do the fields in between match the subgroups?](fields.md#galois) · [What does a group look like through its action on the cosets of a subgroup?](groups.md#coset-actions) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
    - *Missing, statement:* The category of coverings of a connected, locally simply connected space is equivalent to the category of sets with an action of its fundamental group. The bridge's exact content, stated as an equivalence of categories.
 5. **What do coverings do for curved spaces and for complex curves?** *(bridge)* 6 atoms.

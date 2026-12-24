@@ -4,22 +4,22 @@
 
 | Level | Unit | Here |
 |---|---|---:|
-| 0 | Atom | 5,333 statements used, 187 atoms [still to be written](pages/atoms-to-write.md) |
-| 1 | Reading: one question, answered on a page | 1,204, of which 40 are written |
+| 0 | Atom | 5,335 statements used, 187 atoms [still to be written](pages/atoms-to-write.md) |
+| 1 | Reading: one question, answered on a page | 1,206, of which 40 are written |
 | 2 | Inquiry: a few readings round one question | 365 |
 | 3 | Treatise: inquiries that belong together | 86 |
 | 4 | Tree: a field with its own shape | 16 |
 | 5 | [Arc](pages/arcs.md): one idea carried through several trees | 14 |
 | 6 | [Atlas](pages/arcs.md#the-seven-turns-of-the-atlas): all the trees, and seven questions that turn them | 1 |
 
-Of the 1,204 readings, 1,078 have every atom written, on this branch or on an open pull request. 1,011 stand on the spine of their inquiry, 137 are tangents and 56 are bridges, which hold atoms of several inquiries on purpose.
+Of the 1,206 readings, 1,080 have every atom written, on this branch or on an open pull request. 1,011 stand on the spine of their inquiry, 140 are tangents and 55 are bridges, which hold atoms of several inquiries on purpose.
 
 ## Outline and design
 
 An inquiry stands here in one of two states.
 
 - **An outline** is a question with readings under it, and a reading is a question with a list of statements. It lives in `units/`. It says that a place is wanted. It is not enough to write from.
-- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model.
+- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6, and wait for the review.
 
 A designed inquiry has an `answer` and says what `belongs` to it. Each of its readings has:
 
@@ -42,7 +42,7 @@ A designed inquiry has an `answer` and says what `belongs` to it. Each of its re
 The order stands on the readings. An inquiry as a whole waits for nothing, so one late theorem no longer holds up a beginner's page.
 
 - In a designed inquiry the order is written by hand, with a reason for every link.
-- For the rest, `order.yaml` holds an order traced from the proofs. A link is kept when at least a quarter of the statements proved in a reading use something from the other. The reason names one of them. 55 links are left out because they would close a circle. `python3 tools/levels.py --why <inquiry>/<reading>` shows every link that the proofs give, the weak ones too.
+- For the rest, `order.yaml` holds an order traced from the proofs. A link is kept when at least a quarter of the statements proved in a reading use something from the other. The reason names one of them. 47 links are left out because they would close a circle. `python3 tools/levels.py --why <inquiry>/<reading>` shows every link that the proofs give, the weak ones too.
 - The traced order knows only which statement uses which. It does not know definitions, and it does not know what is easy. Read it as a first draft for the person who designs the inquiry.
 
 A statement may stand in several readings. Its home is the first reading on a spine that lists it, then the first tangent, then the first bridge. The others borrow it.
@@ -51,7 +51,7 @@ A statement may stand in several readings. Its home is the first reading on a sp
 
 | Tree | Treatises | Inquiries | Readings | Atoms to write |
 |---|---:|---:|---:|---:|
-| [Groups](pages/groups.md) | 14 | 61 | 280 | 43 |
+| [Groups](pages/groups.md) | 14 | 61 | 282 | 43 |
 | [Linear algebra](pages/linear.md) | 7 | 25 | 67 | 11 |
 | [Rings](pages/rings.md) | 6 | 27 | 98 | 14 |
 | [Fields](pages/fields.md) | 5 | 14 | 48 | 13 |
@@ -82,15 +82,15 @@ The first draft went from the atoms upwards. Then each level was used to correct
 
 ## The order of building
 
-The owner chose on 24 December to complete the inquiries that already hold readings before new fields are opened. Whole inquiries show whether the form works, and its mistakes are cheap to correct while there are 84 readings. After that the sizes follow the ruling that work grows three to five times after each success.
+The owner chose on 24 December to complete the inquiries that already hold readings before new fields are opened. Whole inquiries show whether the form works, and its mistakes are cheap to correct while there are 86 readings. After that the sizes follow the ruling that work grows three to five times after each success.
 
 | Iteration | Adds | Readings in all | Atoms it needs first |
 |---|---|---:|---:|
 | 1 | The seven readings already proposed | 7 | 0 |
-| 2 | The fifteen inquiries that already hold readings, complete. 40 of the 84 readings are written, 22 of them in the old form | 84 | 1 |
-| 3 | The first arc from end to end, with inquiries on pieces and averages | 129 | 6 |
-| 4 | The rest of seventeen treatises, the first level 3 units | 310 | 21 |
-| 5 and later | Everything else | 1,204 | 159 |
+| 2 | The fifteen inquiries that already hold readings, complete. 40 of the 86 readings are written, 22 of them in the old form | 86 | 1 |
+| 3 | The first arc from end to end, with inquiries on pieces and averages | 131 | 6 |
+| 4 | The rest of seventeen treatises, the first level 3 units | 312 | 21 |
+| 5 and later | Everything else | 1,206 | 159 |
 
 The seven readings of iteration 1 belong to inquiries that iteration 2 completes, and are counted there. Iterations 3 and later are outlines, and will be drawn again when iteration 2 has been studied.
 

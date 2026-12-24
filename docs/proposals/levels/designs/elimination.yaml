@@ -1,0 +1,92 @@
+question: What does elimination decide?
+answer: >-
+  Whether a system of linear equations has a solution, and what all solutions are. Row operations do not change the
+  solutions, and they end in one form whichever way one goes. That form shows the rank, and the rank answers every
+  question of number.
+belongs: >-
+  A reading belongs if it changes a matrix by row operations and concludes something about equations or about the
+  matrix. What rank says about maps, without a matrix, belongs with rank.
+readings:
+  - id: how-many-solutions
+    question: How many solutions does a system of linear equations have?
+    role: spine
+    exists: dev.lin.systems.how-many-solutions
+    answer: >-
+      None, or as many as the system with right side zero. Over a field with $q$ elements that is $q^{n-r}$, with $n$
+      unknowns and rank $r$. If a system over any field has two solutions, it has the whole line through them.
+    opening: >-
+      Take three equations in five unknowns over the field with two elements. Averaged over the eight possible right
+      sides there are four solutions, whatever the coefficients are.
+    able:
+      - solve a system by elimination, and describe all solutions from the reduced form
+      - count solutions over a finite field from the rank
+      - find the average number of solutions without solving anything
+    helps:
+      fibres/equal-cosets: The solution sets are cosets of the solutions for zero.
+    atoms: [lin.systems.average-solutions, lin.systems.count, lin.systems.line, lin.systems.read-off]
+    shows:
+      proofs: [lin.systems.average-solutions.proof-each-column-solves-one-system, lin.systems.count.proof]
+      examples: [lin.systems.eg-three-planes]
+
+  - id: no-solution
+    question: What prevents a system from being solvable?
+    role: spine
+    answer: >-
+      One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution.
+      Elimination finds one or the other.
+    opening: >-
+      The equations $x + y = 1$ and $x + y = 2$ contradict each other, and subtracting shows it. In a system of a
+      hundred equations nobody sees the contradiction. Must there be one that can be shown?
+    able:
+      - prove that a system has no solution by exhibiting one combination
+      - read solvability from the ranks of two matrices
+    needs:
+      elimination/how-many-solutions: Row operations and the reduced form.
+    atoms: [lin.systems.obstruction, lin.systems.same-solutions, lin.systems.pivots-count-rank]
+    shows:
+      proofs: [lin.systems.obstruction.proof-by-elimination, lin.systems.obstruction.proof-by-a-functional]
+      compares: [lin.systems.obstruction.comparison]
+
+  - id: same-form
+    question: Why does every road lead to the same reduced matrix?
+    role: spine
+    answer: >-
+      Because the reduced matrix can be described without the road. Its rows are determined by the space that the rows
+      span, and row operations do not change that space. So reduced matrices classify matrices up to row operations.
+    opening: >-
+      Two people reduce the same matrix, choose different rows at each step, and compare results. They never disagree.
+    able:
+      - prove uniqueness from the row space
+      - decide whether two matrices can be turned into one another by row operations
+      - replace a sequence of operations by one invertible matrix
+    needs:
+      elimination/how-many-solutions: Reduction to that form.
+    atoms: [ring.sets.elimination, ring.sets.elementary, lin.pivot.first, lin.pivot.unique, ring.sets.row-equivalence, ring.sets.row-representatives]
+    shows:
+      proofs: [lin.pivot.unique.proof, ring.sets.elimination.proof]
+      examples: [ring.sets.row-example]
+    leaves:
+      lin.pivot.free: A step in the proof of uniqueness.
+
+  - id: factorisation
+    question: When is elimination a factorisation?
+    role: spine
+    answer: >-
+      When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ and $A = LU$. For
+      invertible $A$ the form $LDU$ is unique if it exists. With row exchanges a permutation enters.
+    opening: >-
+      To solve $Av = b$ for a thousand different $b$ one need not eliminate a thousand times. The steps can be written
+      down once, as a matrix.
+    able:
+      - find the $LU$ factorisation of a matrix, or say why there is none
+      - tell when the factors are unique
+      - compute a determinant from the pivots
+    needs:
+      elimination/how-many-solutions: The steps that are collected.
+    helps:
+      elimination/same-form: A sequence of operations is one invertible matrix.
+    atoms: [lin.pivot.unit-triangular, lin.pivot.blocked, lin.pivot.ldu-unique, lin.pivot.ldu-unique-iff, lin.pivot.compare, lin.pivot.triangle, grp.linear.row-reduction-in-gl]
+    shows:
+      proofs: [lin.pivot.ldu-unique.proof, grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix]
+    leads:
+      flags/how-many-double-cosets-triangular: The permutation that enters is the same for every way of eliminating.

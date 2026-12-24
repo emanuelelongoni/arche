@@ -1,0 +1,166 @@
+question: How many groups have a given number of elements?
+answer: >-
+  It depends on the prime factors, and hardly at all on the size. A normal subgroup is found by counting, the rest acts
+  on it, and one lists the actions up to renaming. This settles orders with few prime factors. Powers of a prime resist.
+belongs: >-
+  A reading belongs if it lists all groups of certain orders, or proves that a list has no repetitions. Proving only
+  that an order admits no simple group is the next inquiry.
+readings:
+  - id: order-pq
+    question: How many groups have order $pq$?
+    role: spine
+    exists: dev.grp.sylow.order-pq.how-many-groups
+    answer: >-
+      One or two. For $p < q$ the subgroup of order $q$ is normal and an element of order $p$ acts on it by an element
+      $t$ with $t^p = 1$ modulo $q$. If $p$ does not divide $q-1$, only $t = 1$ is possible. If it does, all other $t$
+      give one group.
+    opening: >-
+      There is one group of order $15$, and there are two of order $21$. The difference is that $3$ divides $7-1$ and
+      not $5-1$.
+    able:
+      - find the number of groups of order $pq$ by looking at $q-1$
+      - write the non-abelian one as affine maps, and by generators and relations
+      - explain why different $t$ do not give different groups
+    needs:
+      sylow/conjugacy: The subgroup of order $q$ is the only one.
+      complements/twist: The action turns numbers $t$ into groups.
+    helps:
+      complements/same-twist: The renaming of the generator is the simplest case of the criterion.
+    atoms: [grp.sylow.order-pq, grp.sylow.order-pq-structure, grp.sylow.order-pq-relation, grp.sylow.roots-of-one-mod-q, grp.sylow.nonabelian-order-pq-is-affine,
+      grp.sylow.affine-group-of-order-pq]
+    shows:
+      proofs: [grp.sylow.order-pq-structure.proof-sylow-counts, grp.sylow.order-pq-relation.proof-conjugate-p-times, grp.sylow.nonabelian-order-pq-is-affine.proof-cosets-in-coordinates]
+      examples: [grp.sylow.eg-order-85, grp.cosets.eg-orders-6-10-15]
+    leaves:
+      grp.sylow.order-pq-presentation: The same groups by relations, with a proof that the order does not collapse.
+
+  - id: p2q
+    question: What are the groups of order $p^2q$?
+    role: spine
+    answer: >-
+      One of the two Sylow subgroups is normal and the other is a complement. So the groups are semidirect products, and
+      one counts actions up to renaming. Their number depends on $p$ and $q$: for order $4p$ it is four or five when
+      $p \ge 5$.
+    opening: >-
+      Suppose a group of order twelve has four subgroups of order three. They contain eight elements of order three. The
+      four elements left over can make only one subgroup of order four.
+    able:
+      - prove by counting elements that one Sylow subgroup is normal
+      - carry out the scheme for orders $4p$ and $18$, and tell the resulting groups apart
+      - see the same argument begin, and change, for order $pqr$
+    needs:
+      small-groups/order-pq: The same plan with one factor fewer.
+      complements/same-twist: Actions that give the same group.
+    helps:
+      sylow/all-normal: The case in which both are normal.
+    atoms: [grp.sylow.order-p2q, grp.classification.order-p-squared-q-scheme, grp.classification.order-4p, grp.classification.order-4p-by-twist, grp.classification.order-4p-distinct,
+      grp.classification.order-18, grp.sylow.order-pqr]
+    shows:
+      proofs: [grp.sylow.order-p2q.proof-count-elements, grp.classification.order-p-squared-q-scheme.proof-conjugate-the-complement, grp.classification.order-4p.proof-semidirect-cases]
+      examples: [grp.classification.eg-order-20, grp.classification.eg-models-of-order-4p]
+      refutes: [grp.classification.false-4p-count-constant, grp.classification.false-inequivalent-actions-differ, grp.sylow.false-every-sylow-of-pqr-normal]
+    leaves:
+      grp.sylow.order-p2q-normal-sylow: The first step alone.
+      grp.classification.order-30: The smallest order $pqr$, for the exercises.
+
+  - id: up-to-fifteen
+    question: What are the groups of order up to fifteen?
+    role: spine
+    answer: >-
+      There are $28$ of them. Order by order one asks for a large cyclic or normal subgroup and for its complement. Orders
+      $8$ and $12$, with five groups each, need the most care, and $Q_8$ and the dicyclic group of order twelve are the
+      two surprises.
+    opening: >-
+      Before order six every group is commutative. How many groups that you have not met appear before order sixteen?
+    able:
+      - name the group from a few computed facts, for any order up to fifteen
+      - classify the groups of order $8$ from an element of order four
+      - say which general theorem settles which order
+    needs:
+      small-groups/order-pq: Orders $6$, $10$, $14$ and $15$.
+      small-groups/p2q: Order $12$ follows the scheme.
+    helps:
+      complements/no-copy: The group $Q_8$ is not made of smaller ones by a complement.
+    atoms: [grp.classification.order-up-to-15, grp.classification.order-2p, grp.classification.order-8, grp.classification.nonabelian-order-8, grp.classification.order-12,
+      grp.classification.order-12-normal-sylow]
+    shows:
+      proofs: [grp.classification.order-2p.proof-count-involutions, grp.classification.order-8.proof-largest-element-order, grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups]
+      examples: [grp.classification.pair-d4-and-q8, grp.classification.pair-d6-and-dic3, grp.classification.eg-a4-not-d6]
+      refutes: [grp.classification.false-one-group-iff-prime]
+    leaves:
+      grp.classification.order-up-to-7: The first half of the list.
+      grp.classification.order-4: Settled by a table.
+      grp.classification.order-6: A case of order $2p$.
+      grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting: The count of the reading before.
+
+  - id: only-one
+    question: Which orders allow only one group?
+    role: spine
+    answer: >-
+      Exactly the $n$ that have no factor in common with $\varphi(n)$. A repeated prime gives $C_p \times C_p$, and a
+      prime $p$ dividing $q-1$ gives an action. If neither happens, every group of order $n$ is cyclic.
+    opening: >-
+      Primes have one group. So have $15$, $33$, $35$ and $51$, but not $21$, $39$ or $55$.
+    able:
+      - decide from the factorisation whether every group of order $n$ is cyclic
+      - follow a proof by a smallest counterexample
+    needs:
+      small-groups/order-pq: The obstruction for two primes.
+      direct/cyclic: A product of cyclic groups of coprime orders is cyclic.
+    atoms: [grp.classification.cyclic-orders]
+    shows:
+      proofs: [grp.classification.cyclic-orders.proof-minimal-counterexample]
+      examples: [grp.classification.pair-order-15-and-order-16]
+    leaves:
+      grp.classification.coprime-totient-implies-cyclic: One direction.
+      grp.extensions.cyclic-numbers: The same from the structure of groups of square-free order.
+
+  - id: telling-apart
+    question: Which numbers tell two groups apart?
+    role: tangent
+    answer: >-
+      Up to order fifteen it is enough to know how many elements there are of each order. At sixteen this fails:
+      $C_4 \times C_4$ and $C_2 \times Q_8$ have the same numbers, and one is commutative.
+    opening: >-
+      Each of two groups of order sixteen has one element of order one, three of order two and twelve of order four.
+      Are they the same?
+    able:
+      - use the numbers of elements of each order to name a small group
+      - choose a further invariant when they agree
+    needs:
+      homs/isomorphism: What an isomorphism must keep.
+      small-groups/up-to-fifteen: The list that is compared.
+    atoms: [grp.classification.order-statistics-complete-up-to-15, grp.zoo.smallest-equal-order-statistics]
+    shows:
+      proofs: [grp.classification.order-statistics-complete-up-to-15.proof-compare-rows]
+      examples: [grp.zoo.eg-order-statistics-of-order-12]
+      refutes: [grp.classification.false-agreeing-invariants-isomorphic, grp.classification.false-involutions-complete-on-order-8]
+    leaves:
+      grp.classification.order-statistics-distinguish-the-models-up-to-fifteen: The same for the models before one knows that the list is complete.
+      grp.classification.standard-invariants: Known from the reading on isomorphisms.
+
+  - id: data-sheets
+    question: What do the data sheets of small groups have in common?
+    role: tangent
+    answer: >-
+      One method. Let the group act on few points, sort its elements by what they fix, and the classes, the
+      centralisers, the normal subgroups and the Sylow subgroups follow in that order.
+    opening: >-
+      Twenty maps $x \mapsto cx + k$ of the integers modulo five. Four of them move every point, and each of the other
+      fifteen that are not the identity fixes exactly one. The whole group can be read off this sentence.
+    able:
+      - fill in the sheet of an unfamiliar small group from an action
+      - check a sheet by its class equation
+    needs:
+      fixed-points/conjugating-itself: Class sizes and normal subgroups.
+      sylow/conjugacy: Numbers of Sylow subgroups.
+    helps:
+      complements/centre-and-classes: The classes of an affine group.
+    atoms: [grp.zoo.f20-data-sheet, grp.zoo.c7-c3-data-sheet, grp.zoo.s5-classes, grp.zoo.s5-normal-subgroups-and-subgroups]
+    shows:
+      proofs: [grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps, grp.zoo.s5-normal-subgroups-and-subgroups.proof-intersect-with-a5]
+    leaves:
+      grp.zoo.nonabelian-order-21-numerical-data: The numbers of one sheet.
+      grp.zoo.s3-times-c2: A sheet that is filled in by coordinates.
+      grp.zoo.v4-data: The smallest sheet.
+      grp.zoo.v4-subgroup-lattice: The same.

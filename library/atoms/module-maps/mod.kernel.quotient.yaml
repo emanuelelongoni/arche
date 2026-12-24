@@ -2,8 +2,10 @@ id: mod.kernel.quotient
 kind: statement
 cluster: module-maps
 status: draft
+title: The quotient module
+gist: A subgroup can be divided out of a module, and the scalars still act, when the subgroup is a submodule.
 body: |-
-  **The quotient module.** Let $R$ be a ring with $1$, let $M$ be a left $R$-module and let $N$ be a submodule of $M$. The sets $m + N$ form the abelian group $M/N$, with $(m + N) + (m' + N) = (m + m') + N$. Let $\pi \colon M \to M/N$ be the projection $\pi(m) = m + N$.
+  Let $R$ be a ring with $1$, let $M$ be a left $R$-module and let $N$ be a submodule of $M$. The sets $m + N$ form the abelian group $M/N$, with $(m + N) + (m' + N) = (m + m') + N$. Let $\pi \colon M \to M/N$ be the projection $\pi(m) = m + N$.
 
   There is exactly one left action of $R$ on the abelian group $M/N$ that makes $M/N$ a left $R$-module and $\pi$ a linear map. It is given by
   $$r(m + N) = rm + N \qquad (r \in R,\ m \in M).$$
@@ -18,8 +20,8 @@ references:
 requires:
 - atom: mod.balance.linear
   capability: read
-  reason: Read the laws of a left module, the closure of a submodule under scalars, and the two conditions on a linear
-    map.
+  reason: Read the laws of a left module, the closure of a submodule under scalars, and the two conditions on a
+    linear map.
 - atom: grp.cosets.quotient-group
   capability: read
   reason: The abelian group M/N is the quotient group of (M, +) by N, in additive notation.

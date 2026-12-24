@@ -1,0 +1,34 @@
+id: mod.first.action
+kind: statement
+cluster: mod-first
+status: draft
+title: A module is a ring map into additive maps
+gist: To let a ring act on an abelian group is to translate its elements into additive maps, sums into sums and
+  products into composites.
+body: |-
+  Let $R$ be a ring with $1$, not necessarily commutative, and let $A$ be an abelian group, written additively. Let $\operatorname{End}(A)$ be the ring of all additive maps $A\to A$, where the sum of two maps is taken value by value and the product is composition.
+
+  (a) If $A$ is a left $R$-module, then for every $r\in R$ the map $\lambda_r:A\to A$, $\lambda_r(a)=ra$, is additive, and $\lambda:R\to\operatorname{End}(A)$, $r\mapsto\lambda_r$, is a ring homomorphism.
+
+  (b) If $\rho:R\to\operatorname{End}(A)$ is a ring homomorphism, then $ra=\rho(r)(a)$ makes $A$ a left $R$-module.
+
+  (c) The constructions in (a) and (b) are inverse to each other. So the left $R$-module structures on the abelian group $A$ correspond one to one to the ring homomorphisms $R\to\operatorname{End}(A)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: state
+  reason: The four laws of a module are the four things that have to be checked.
+- atom: ring.seq.endomorphisms
+  capability: state
+  reason: The additive maps of the group are the ring into which the translation goes.
+- atom: ring.forced.map
+  capability: state
+  reason: A translation has to respect sums, products and the identity.
+relations:
+- relation: same-idea-as
+  target: grp.permutations.cayley
+  reason: A group acts on a set through a homomorphism into permutations, and a ring acts on an abelian group through
+    a homomorphism into additive maps.

@@ -1,0 +1,30 @@
+id: mod.first.false-generating.witness
+kind: witness
+cluster: mod-first
+status: draft
+title: The numbers 2 and 3 together
+gist: Together 2 and 3 generate all integers, neither can be left out, and still they are not independent.
+body: |-
+  Let $R=\mathbb Z$ and $F=\mathbb Z$. The set $\{2,3\}$ generates $\mathbb Z$, because $3-2=1$. Its subsets are $\varnothing$, $\{2\}$, $\{3\}$ and $\{2,3\}$. The first three generate $\{0\}$, $2\mathbb Z$ and $3\mathbb Z$. The last one is linearly dependent, since $3\cdot2-2\cdot3=0$. So none of them is a basis.
+
+  *Where the argument breaks*
+
+  In a vector space each relation $\sum_ic_ix_i=0$ with some $c_j\ne0$ makes $x_j$ superfluous, after division by $c_j$. Here the relation $3\cdot2-2\cdot3=0$ has the coefficients $3$ and $-2$, and neither has an inverse in $\mathbb Z$.
+
+  *What is true*
+
+  The claim holds over a field. This follows from [[lin.coords.between]], if one starts there with the empty independent set.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: mod.first.false-generating
+requires:
+- atom: mod.first.false-generating
+  capability: read
+  reason: Look for generators none of which can be left out.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

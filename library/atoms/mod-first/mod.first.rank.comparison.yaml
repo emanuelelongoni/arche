@@ -1,0 +1,23 @@
+id: mod.first.rank.comparison
+kind: comparison
+cluster: mod-first
+status: draft
+title: Leave the ring or stay in it
+gist: One proof replaces the ring by a field, the other uses a theorem on maps of a free module to itself.
+body: |-
+  The proof [[mod.first.rank.proof-by-a-maximal-ideal]] transports the question. Over the field $R/P$ the dimension answers it. The method carries over to other questions about surjective maps, but it needs a maximal ideal, and for general commutative rings the existence of one uses Zorn's lemma.
+
+  The proof [[mod.first.rank.proof-by-surjections]] uses no choice. All the work is in [[lin.exterior.surjective-injective]], which rests on the determinant or on a polynomial that a map satisfies.
+
+  Both use that $R$ is commutative, at different places. The first needs that $R/P$ is a field, and the second needs the theorem on surjective maps. By [[mod.first.eg-no-rank]] the statement is false for some rings that are not commutative.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+compares:
+- mod.first.rank.proof-by-a-maximal-ideal
+- mod.first.rank.proof-by-surjections
+requires:
+- atom: mod.first.rank
+  capability: read
+  reason: Know the statement that both prove.

@@ -1,0 +1,44 @@
+id: mod.first.generated.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: Closed under all that must be there
+gist: Every submodule that contains X must contain the linear combinations, and these are already closed under sums
+  and scalars.
+body: |-
+  *The argument*
+
+  *Step 1.* The intersection of a family of submodules is a submodule. It contains $0$. If $x$ and $y$ lie in every member of the family, so do $x-y$ and $rx$ for each $r\in R$.
+
+  *Step 2.* The set $RX$ is the smallest submodule that contains $X$. It contains $0$ as the empty sum. A sum of two linear combinations is a linear combination, with the two lists of terms written one after the other, and $r\sum_kr_kx_k=\sum_k(rr_k)x_k$. For $r=-1$ this gives negatives. So $RX$ is a submodule. It contains $x=1x$ for $x\in X$. A submodule that contains $X$ contains all $r_kx_k$ and their finite sums, hence $RX$.
+
+  *Step 3.* The finite sums of elements of the submodules $N_i$ are the linear combinations of elements of $X=\bigcup_iN_i$. A term $r_kx_k$ with $x_k\in N_i$ lies in $N_i$ again. So each linear combination is a finite sum of elements of the $N_i$, and each such sum is a linear combination with the coefficients $1$.
+
+  *Step 4.* A subset of $R$ is a submodule of the left module $R$ exactly if it is a left ideal. Both are defined as additive subgroups $I$ with $rx\in I$ for all $r\in R$ and $x\in I$. In a commutative ring $rx=xr$, so a left ideal is closed under multiplication on both sides. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.first.generated
+requires:
+- atom: mod.balance.linear
+  capability: apply
+  reason: Test closure under sums, negatives and scalars.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The intersection of a family of submodules is a submodule.
+  title: Intersections
+- id: s2
+  output: The set $RX$ is the smallest submodule that contains $X$.
+  title: Linear combinations
+- id: s3
+  output: The finite sums of elements of the submodules $N_i$ are the linear combinations of elements of $X=\bigcup_iN_i$.
+  title: Sums of submodules
+  after:
+  - s2
+- id: s4
+  output: A subset of $R$ is a submodule of the left module $R$ exactly if it is a left ideal.
+  title: Left ideals

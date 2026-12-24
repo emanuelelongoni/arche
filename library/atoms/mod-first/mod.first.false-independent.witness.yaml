@@ -1,0 +1,31 @@
+id: mod.first.false-independent.witness
+kind: witness
+cluster: mod-first
+status: draft
+title: The number 2 among the integers
+gist: Every integer has a multiple that is even, so nothing can be added to the set with the element 2, but it generates
+  the even numbers only.
+body: |-
+  Let $R=\mathbb Z$ and $F=\mathbb Z$, which is free with the basis $1$. The set $\{2\}$ is linearly independent, since $c\cdot2=0$ only for $c=0$. No larger set is. If $x\ne2$, then $x\cdot2-2\cdot x=0$ is a relation between $2$ and $x$, and its second coefficient $-2$ is not $0$. But $\{2\}$ generates only the even numbers, so it is no basis.
+
+  *Where the argument breaks*
+
+  In a vector space one takes a relation $c\,x+\sum_ic_ib_i=0$ with $c\ne0$ and divides by $c$ to express $x$ by the $b_i$. In $\mathbb Z$ the relation says $2x=x\cdot2$, and one cannot divide by $2$. The argument shows only that $cx$ is a linear combination of the $b_i$ for some $c\ne0$.
+
+  *What is true*
+
+  The claim holds if $R$ is a field, by [[lin.coords.maximal]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: mod.first.false-independent
+requires:
+- atom: mod.first.false-independent
+  capability: read
+  reason: Test the claim on the integers.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

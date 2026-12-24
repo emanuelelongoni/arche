@@ -1,0 +1,54 @@
+id: mod.first.eg-plane
+kind: example
+cluster: mod-first
+status: draft
+title: One group, four rings
+gist: The group of integer pairs is a module over four rings, and its bases and submodules are different each time.
+body: |-
+  Let $A=\mathbb Z^2$, the additive group of the columns $\binom xy$ of two integers.
+
+  *The integers*
+
+  As a $\mathbb Z$-module $A$ has the basis $\binom10,\binom01$. All subgroups are submodules.
+
+  *The Gaussian integers*
+
+  The ring $\mathbb Z[i]=\{a+bi:a,b\in\mathbb Z\}$ acts by $(a+bi)\binom xy=\binom{ax-by}{bx+ay}$. This is the multiplication of complex numbers, if $\binom xy$ is read as $x+yi$. Here a single element $\binom10$ is a basis. Submodules are now the subgroups that a quarter turn maps into themselves. The subgroup of all $\binom x0$ is not among them.
+
+  *Pairs of integers*
+
+  The ring $\mathbb Z\times\mathbb Z$ acts by $(a,b)\binom xy=\binom{ax}{by}$. Again one element is a basis, namely $\binom11$. The element $\binom10$ is not a basis, and it is not even linearly independent, because $(0,1)\binom10=0$. The subgroup of all $\binom x0$ is a submodule, and the subgroup of all $\binom xx$ is not.
+
+  *Two by two matrices*
+
+  The ring $M_2(\mathbb Z)$ acts by the product of a matrix and a column. The element $\binom10$ generates $A$, since $\begin{pmatrix}x&0\\y&0\end{pmatrix}\binom10=\binom xy$. But $A$ has no basis. For each $\binom xy\ne0$ the matrix $\begin{pmatrix}-y&x\\0&0\end{pmatrix}$ is not zero and sends $\binom xy$ to $0$. So no family with an element is linearly independent, and the empty family does not generate $A$. The submodules are the groups $gA$ with $g\ge0$. To see this, let $N$ be a submodule and $\binom xy\in N$. The matrices with a single entry $1$ show that $\binom x0,\binom0x,\binom y0,\binom0y$ are in $N$ too. So $N$ consists of all columns with entries in the subgroup $\{x:\binom x0\in N\}$ of $\mathbb Z$, and this subgroup is $g\mathbb Z$ for some $g\ge0$.
+
+  *What one sees*
+
+  Every new scalar is a new condition on submodules, so letting more elements act can only make submodules disappear. The matrices contain all the other actions, and they leave the fewest. Whether a basis exists, and how many elements it has, is a question about the group and the ring together.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: read
+  reason: Check actions, submodules and linear maps.
+- atom: mod.free.basis
+  capability: recognise
+  reason: Decide in each case whether there is a basis.
+relations:
+- relation: illuminates
+  target: mod.first.action
+  reason: Four ring maps into the additive maps of one group.
+parts:
+- id: the-integers
+  title: The integers
+- id: the-gaussian-integers
+  title: The Gaussian integers
+- id: pairs-of-integers
+  title: Pairs of integers
+- id: two-by-two-matrices
+  title: Two by two matrices
+- id: what-one-sees
+  title: What one sees

@@ -1,0 +1,44 @@
+id: mod.first.natural.proof
+kind: proof
+cluster: mod-first
+status: draft
+title: Every element is the image of 1
+gist: The value of the family at the element 1 of the module R decides all other values.
+body: |-
+  *The argument*
+
+  *Step 1.* With $r=t_R(1)$ we have $t_M(m)=rm$ for all $M$ and all $m\in M$, and no other element of $R$ has this property. Let $\varphi:R\to M$ be the linear map with $\varphi(1)=m$ from [[mod.first.cyclic]], so $\varphi(x)=xm$. Then
+  $$t_M(m)=t_M(\varphi(1))=\varphi(t_R(1))=\varphi(r)=rm.$$
+  If $r'$ also has the property, then $r'=r'\cdot1=t_R(1)=r$.
+
+  *Step 2.* For every $r\in R$ the maps $m\mapsto rm$ are additive and respect linear maps, and sums and composites correspond to sums and products in $R$. The first claim is $r(m+n)=rm+rn$ and $f(rm)=rf(m)$. The second is $(r+s)m=rm+sm$ and $(rs)m=r(sm)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: mod.first.natural
+requires:
+- atom: mod.first.cyclic
+  capability: apply
+  reason: For each element m there is a linear map from the ring that sends 1 to m.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $r=t_R(1)$ we have $t_M(m)=rm$ for all $M$ and all $m\in M$, and no other element of $R$ has this
+    property.
+  title: The element that acts
+- id: s2
+  output: For every $r\in R$ the maps $m\mapsto rm$ are additive and respect linear maps, and sums and composites
+    correspond to sums and products in $R$.
+  title: Every element acts
+  after:
+  - s1
+hypotheses:
+- hypothesis: The maps $t_M$ respect all linear maps
+  used_in:
+  - s1
+- hypothesis: The maps $t_M$ are additive
+  used_in: []
+  note: Not needed. It follows from the formula.

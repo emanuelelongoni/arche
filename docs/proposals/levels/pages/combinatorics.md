@@ -135,9 +135,8 @@ Points and lines, coloured, cut and drawn.
 
 1. **What is a minor?** 3 atoms.
    - *Needs, traced:* [What makes a graph a tree?](#graphs-first) · [Which are the only obstacles?](#planar)
-2. **How much is a graph like a tree?** 5 atoms.
-   - *Needs, traced:* [What makes a graph a tree?](#graphs-first)
-   - *Missing, statement:* The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal. logic-termination/3 proves the case of trees; the two trees of the library do not know each other.
+2. **How much is a graph like a tree?** 8 atoms.
+   - *Needs, traced:* [What is a minor?](#minors) · [Which orders have no infinite bad sequence?](logic.md#strength)
 
 <a id="planar"></a>
 
@@ -154,11 +153,9 @@ Points and lines, coloured, cut and drawn.
 
 1. **What do powers of the matrix count?** 5 atoms.
    - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb)
-2. **How well is a graph connected?** 3 atoms.
-   - *Needs, traced:* [How does an extremal principle find an eigenvalue?](linear.md#perturb) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+2. **How well is a graph connected?** 7 atoms.
 3. **What does electricity know about spanning trees?** 4 atoms.
    - *Needs, traced:* [What makes a graph a tree?](#graphs-first) · [How well is a graph connected?](#spectra)
-   - *Missing, example:* An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap. Expanders are used and none is shown.
 
 ## How much disorder is possible?
 

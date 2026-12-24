@@ -81,7 +81,12 @@ export function steps(root: string, plan: Plan, readings: Placed[]): Step[] {
       }),
     ),
   );
-  return [...written, ...ideas(plan, readings)];
+  // A page that was written since may show the target itself: then it is no step further. tools/placement.py names these.
+  const further = written.filter((s) => {
+    const page = readings[s.from[0]].reading.exists;
+    return !page || !new RegExp(`(?<![\\w.-])${s.to.replaceAll(".", "\\.")}(?![\\w-])`).test(readFileSync(path.join(root, "library", "developments", `${page}.md`), "utf8"));
+  });
+  return [...further, ...ideas(plan, readings)];
 }
 
 /**

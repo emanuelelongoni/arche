@@ -37,7 +37,7 @@ Rules:
 
 1. **The target answers that very question**, and not a neighbouring one.
 2. **The question does not give the answer away**, least of all for a refuted claim. It does not suggest a falsehood either.
-3. **The reading does not answer it already.** An atom that its page shows is no step further.
+3. **The reading does not answer it already.** An atom that its page shows is no step further: the site leaves such a step out, and `tools/placement.py` names it, so that whoever wrote the page can choose another.
 4. **A link of the library joins the target and an atom of the reading.** Its reason was written for editors, so the `why` is written anew.
 5. **Every sentence of `why` is a claim** and is read as strictly as a theorem.
 

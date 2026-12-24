@@ -114,7 +114,8 @@ def shown(root, reading, atom):
 
 
 def check_steps(root=ROOT):
-    errors = []
+    """The errors, and the steps that a page written since has made superfluous. The site leaves those out."""
+    errors, stale = [], []
     readings, background = plan(root), set(load(root / "library/drills/background.yaml"))
     for f in sorted((root / "library/placement/steps").glob("*.yaml")):
         asked = load(root / "library/placement" / f.name)["readings"]
@@ -140,7 +141,7 @@ def check_steps(root=ROOT):
                     elif not s.get("ask") or (kind == "expand") != ("in" in s):
                         errors.append(f"{r}: the step to {to} needs its question, and a subject exactly when it leads to another")
                     elif r in readings and shown(root, readings[r], to):
-                        errors.append(f"{r}: the reading itself shows {to}, so it is no step further")
+                        stale.append(f"{r} to {to}")
                     elif r in readings and not linked(root, readings[r], to):
                         errors.append(f"{r}: no link of the library joins it and {to}")
                     words = s.get("ask", "") + " " + s.get("why", "")
@@ -150,16 +151,19 @@ def check_steps(root=ROOT):
                         errors.append(f"{r}: {b} is not in background.yaml")
                     if SPEAKS_OF["permutations"].search(words) and "permutations" not in s.get("needs", []):
                         errors.append(f"{r}: the step to {to} speaks of permutations, which are not among its needs")
-    return errors
+    return errors, stale
 
 
 def main():
     errors, thin = check()
-    errors += check_steps()
+    wrong, stale = check_steps()
+    errors += wrong
     for e in errors:
         print("error:", e)
     if thin:
         print("one question only:", ", ".join(thin))
+    if stale:
+        print("steps that the reading itself shows by now, left out by the site:", ", ".join(stale))
     if errors:
         raise SystemExit(f"{len(errors)} errors")
     print("The questions and the steps of the placement are in order.")

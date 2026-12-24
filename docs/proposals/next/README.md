@@ -45,7 +45,7 @@ The proposal is the reading that is most probably on the edge, weighed by how mu
 
 **The numbers 88, 0.05 for a loose link, and the intervals are guesses.** With each answer the page stores how probable a right answer seemed before. After a few hundred answers one can see whether 70% means 70%, and set them right.
 
-**Deeper and across.** 51 steps are written by hand in [library/placement/steps](../../../library/placement/README.md), 37 deeper and 14 into another subject, and the plan's arcs give 2 more. One is offered only when every reading it starts from is held with a probability of at least 0.7, and never when it uses what you lack. Readings answered lately or on the way to your aim count more, and the day decides among equals, so that all have their turn. *I know this* and *Not this week* work here too. There is no search by similar text: measured on the plan, the ten nearest texts contain only 16% of its steps between subjects, and similar is not what a reader who wants to understand more needs. The numbers are guesses, as above.
+**Deeper and across.** 50 steps are written by hand in [library/placement/steps](../../../library/placement/README.md), 36 deeper and 14 into another subject, and the plan's arcs give 2 more. One is offered only when every reading it starts from is held with a probability of at least 0.7, and never when it uses what you lack. Readings answered lately or on the way to your aim count more, and the day decides among equals, so that all have their turn. *I know this* and *Not this week* work here too. There is no search by similar text: measured on the plan, the ten nearest texts contain only 16% of its steps between subjects, and similar is not what a reader who wants to understand more needs. The numbers are guesses, as above.
 
 ## How well it finds the edge
 
@@ -73,7 +73,7 @@ So choosing the questions makes the first proposal fit about twice as often for 
 
 ## What a reviewer should check
 
-- The 51 steps in `library/placement/steps/groups.yaml`: whether each `why` is true as it stands, and whether the target answers its question. An Opus 5.6 subagent, briefed by the writer, read a first version and found 12 sentences to correct and 15 steps that led nowhere new. The corrections, and the ten steps that came in for those, have been read by the writer only. Nobody independent has read any of it.
+- The 50 steps in `library/placement/steps/groups.yaml`: whether each `why` is true as it stands, and whether the target answers its question. An Opus 5.6 subagent, briefed by the writer, read a first version and found 12 sentences to correct and 15 steps that led nowhere new. The corrections and the nine steps that came in for those, have been read by the writer only. Nobody independent has read any of it.
 - The 17 new questions in `library/drills/placement.yaml`, their explanations, and the theorems in `lean/Arche/Drills/Items/Placement{Laws,Quotients}.lean`. An Opus 5.6 subagent wrote the theorems and gave the questions a first read. A Codex review on GitHub (model not stated) read 16 of them and `library/placement/groups.yaml`; its one finding, an exercise that did not name its theorem, was answered with `every-subgroup-of-index-three`, which nobody independent has read.
 - Whether each question in `library/placement/groups.yaml` asks for its reading, and whether its words stand alone.
 - The needs in the plan. They now decide what is proposed.

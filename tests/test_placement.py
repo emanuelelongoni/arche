@@ -5,11 +5,14 @@ import yaml
 
 from tools import placement
 
+# A statement that the page of fixed-points/congruence is about.
+SHOWN = "grp.actions.orbits-partition"
+
 
 def test_the_questions_are_in_order():
     errors, _ = placement.check()
     assert errors == []
-    assert placement.check_steps() == []
+    assert placement.check_steps()[0] == []
 
 
 def test_what_is_wrong_is_found(tmp_path):
@@ -44,10 +47,12 @@ def test_a_wrong_step_is_found(tmp_path):
     deepen["homs/diamond"][0]["to"] = "grp.products.crt"
     deepen["index/index-two"][0].pop("ask")
     deepen["index/small-index"][0]["to"] = "homs/no-such"
-    deepen["fibres/product-size"][0]["to"] = "grp.cosets.false-product-size-divides-means-subgroup"
+    deepen["fixed-points/congruence"][0]["to"] = SHOWN
     deepen["fibres/equal-cosets"][1].pop("needs")
     deepen["homs/diamond"][0]["after"] = ["homs/unknown"]
     file.write_text(yaml.safe_dump(d))
-    found = "\n".join(placement.check_steps(tmp_path))
-    for part in ("two steps to grp.products.crt", "needs its question", "not a written reading", "no link of the library joins it and grp.products.crt", "homs/unknown has no questions", "the reading itself shows"):
+    errors, stale = placement.check_steps(tmp_path)
+    assert stale == [f"fixed-points/congruence to {SHOWN}"]
+    found = "\n".join(errors)
+    for part in ("two steps to grp.products.crt", "needs its question", "not a written reading", "no link of the library joins it and grp.products.crt", "homs/unknown has no questions"):
         assert part in found

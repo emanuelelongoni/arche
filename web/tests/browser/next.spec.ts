@@ -34,7 +34,7 @@ for (const width of [1280, 390])
     const n = await unsure(page);
     expect(n).toBeGreaterThanOrEqual(6);
     expect((await log(page)).every((l) => l.by === "next" && l.result === "helped" && l.p! > 0 && l.p! < 1)).toBe(true);
-    await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /group-laws/);
+    await expect(page.locator("[data-first] .next__title")).toHaveAttribute("href", /group-laws|grp\.foundations/);
     await expect(page.locator(".next__all")).toHaveCount(2);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     // The answers, with explanations, are there at the end and not before.

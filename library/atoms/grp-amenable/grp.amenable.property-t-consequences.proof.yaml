@@ -31,6 +31,13 @@ requires:
 - atom: grp.geometric.amenable
   capability: apply
   reason: A Følner set gives an almost invariant vector.
+relations:
+- relation: uses
+  target: grp.amenable.solvable
+  reason: Abelian groups are amenable, so an abelian quotient is finite.
+- relation: uses
+  target: grp.geometric.amenable-closure
+  reason: The amenability of the integers and of finite groups is shown there.
 parts:
 - id: argument
   title: The argument

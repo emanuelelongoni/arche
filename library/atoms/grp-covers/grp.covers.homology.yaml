@@ -29,6 +29,10 @@ requires:
 - atom: grp.abelian.free-abelian-group
   capability: read
   reason: The chains are elements of free abelian groups with a given basis.
+relations:
+- relation: same-idea-as
+  target: grp.cohomology.multiplier
+  reason: The second homology of a finite group is another description of its multiplier.
 parts:
 - id: the-groups
   title: The groups

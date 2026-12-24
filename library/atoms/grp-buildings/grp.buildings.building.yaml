@@ -38,6 +38,10 @@ requires:
 - atom: grp.buildings.coxeter-system
   capability: read
   reason: The distances are elements of a Coxeter group.
+relations:
+- relation: illuminates
+  target: grp.buildings.bn-pairs
+  reason: A building is the geometry on which a group with a BN-pair acts.
 parts:
 - id: the-thin-building
   title: The thin building

@@ -45,6 +45,10 @@ requires:
 - atom: grp.sylow.sylow-of-quotient
   capability: apply
   reason: Sylow subgroups are carried onto Sylow subgroups by a surjective homomorphism.
+relations:
+- relation: uses
+  target: grp.congruence.reduction
+  reason: The reduction modulo m is surjective, so a map that kills its kernel is defined on the quotient.
 parts:
 - id: argument
   title: The argument

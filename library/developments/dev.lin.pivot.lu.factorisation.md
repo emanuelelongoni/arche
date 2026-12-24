@@ -1,0 +1,189 @@
+---
+id: dev.lin.pivot.lu.factorisation
+title: When is elimination a factorisation?
+status: draft
+commission: factorisation in docs/proposals/levels/designs/elimination.yaml
+purpose: >-
+  For a reader who can eliminate and knows determinants: how the steps of an elimination become a triangular factor,
+  when this works without exchanging rows, what exchanges change, and when the factors are unique.
+assumes:
+  - {atom: ring.sets.elimination, capability: apply}
+  - {atom: lin.pivot.product, capability: apply}
+  - {atom: lin.pivot.invertible, capability: apply}
+  - {atom: lin.pivot.det, capability: apply}
+---
+
+You have to solve $Av = b$ for a thousand different right sides $b$, always with the same matrix
+
+$$A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix} .$$
+
+Must you eliminate a thousand times? The steps on the left side are always the same. So it should be enough to go through them once and to write them down. Let us do it.
+
+Subtract $2$ times the first row from the second, and $4$ times the first row from the third. Then subtract $3$ times the new second row from the third.
+
+$$\begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix} \to \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 3 & 5 \end{pmatrix} \to \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix} = U$$
+
+We have written down three numbers, $2$, $4$ and $3$. Put each of them [in the place where it has made a zero][^places], and ones on the diagonal.
+
+$$L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix}$$
+
+[^places]: ![places]
+  Below the diagonal stand the multipliers, each where it made a zero. On and above it stands what is left of $A$. So the whole record takes no more space than $A$ did.
+
+:::pause
+Compute $LU$. Why does it come out like this?
++++
+It is $A$. Look at the rows. The third row of $A$ has lost $4$ times the first and $3$ times the second row of $U$, and what was left is the third row of $U$. So $A_3 = 4U_1 + 3U_2 + U_3$. The coefficients are the third row of $L$.
+:::
+
+The point is that one always subtracts rows that are already finished, that is, rows of $U$. So the multipliers can be written into $L$ just as they are.
+
+:::atom lin.pivot.lu | Two triangular factors
+An *LU factorisation* of a square matrix $A$ over a field is an equation $A = LU$. Here $L$ and $U$ are square of the same size, $L$ has ones on the diagonal and zeros above it, and $U$ has zeros below the diagonal.
+:::
+
+Now to the thousand right sides. Instead of $LUv = b$ solve first $Lw = b$ and then $Uv = w$. For $b = (4, 10, 24)$ the first system gives from top to bottom $w_1 = 4$, $w_2 = 10 - 2 \cdot 4 = 2$ and $w_3 = 24 - 4 \cdot 4 - 3 \cdot 2 = 2$. The second gives from bottom to top $v_3 = 1$, $v_2 = 1$, $v_1 = 1$.
+
+With $n$ equations for $n$ unknowns the two triangular systems together take $n^2$ multiplications and divisions. The elimination takes about $\frac13 n^3$. For $n = 1000$ that is more than three hundred times as much, and it is done only once.
+
+## Where it breaks down
+
+:::atom lin.pivot.blocked | An invertible matrix without factors
+The matrix $W = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ has no LU factorisation, over any field.
+:::
+
+:::atom lin.pivot.blocked.proof | Look at the first column
+Let $a$ be the top left entry of $U$ and $x$ the lower left entry of $L$. The first column of $LU$ is $\begin{pmatrix} a \\ xa \end{pmatrix}$. It should be $\begin{pmatrix} 0 \\ 1 \end{pmatrix}$. But if $a = 0$, then $xa = 0$.
+:::
+
+In the elimination the first pivot is $0$, and no multiple of $0$ clears the $1$ below it. The same can happen later, when a zero turns up on the diagonal. Can one see from $A$ whether this will happen?
+
+:::pause
+Follow [the blocks in the upper left corner][^blocks] through the elimination. Which steps change the determinant of the block with $k$ rows and $k$ columns?
++++
+None. We only subtract multiples of higher rows from lower rows. If the lower row lies in the block, the higher one does too, and the determinant of the block stays as it is. If the lower row lies outside, the block does not change at all.
+:::
+
+[^blocks]: ![blocks]
+  The three upper left blocks of $A$. Their determinants are $2$, $2$ and $4$. In $U$ the same blocks have the determinants $2$, $2 \cdot 1$ and $2 \cdot 1 \cdot 2$.
+
+At the end the block is triangular, and its determinant is the product of the first $k$ pivots. So the determinants of the blocks, the *leading principal minors*, know the pivots in advance.
+
+:::atom lin.pivot.lu-minors | The test
+Let $A$ be an invertible $n$ by $n$ matrix over a field, and let $\Delta_k$ be the determinant of the block in its first $k$ rows and columns. Put $\Delta_0 = 1$.
+
+- $A$ has an LU factorisation exactly when $\Delta_1, \ldots, \Delta_n$ are all different from $0$.
+- In this case $L$ and $U$ are determined by $A$, and the diagonal entries of $U$ are $\Delta_k / \Delta_{k-1}$.
+:::
+
+:::atom lin.pivot.lu-minors.proof | Why the test works
+Suppose that $A = LU$. The upper left block of $A$ is the product of the blocks of $L$ and $U$, so $\Delta_k = u_{11} \cdots u_{kk}$. Since $A$ is invertible, $\Delta_n \neq 0$. So no $u_{ii}$ is $0$, and no $\Delta_k$ either.
+
+Conversely, let all $\Delta_k$ be different from $0$, and suppose that the first $k$ columns have been cleared below the diagonal. The next block is now triangular, and its determinant is still $\Delta_{k+1} \neq 0$. So its last diagonal entry, the next pivot, is not $0$, and the elimination can go on.
+:::
+
+:::pause
+For which $t$ does the matrix with the rows $(1, 2, 1)$, $(2, t, 3)$, $(1, 1, 1)$ have an LU factorisation? Its determinant is $1$ for every $t$.
++++
+The minors are $1$, $t - 4$ and $1$. So it has one for all $t$ except $4$.
+:::
+
+## Exchange rows
+
+Take $t = 4$ in this matrix. After the first column we have
+
+$$\begin{pmatrix} 1 & 2 & 1 \\ 0 & 0 & 1 \\ 0 & -1 & 0 \end{pmatrix}, \qquad \text{with the multipliers } 2 \text{ and } 1 .$$
+
+The second pivot is $0$. Exchange the last two rows, and we are done. But what is $L$ now? The multipliers $2$ and $1$ belong to the rows that they changed. So [they must be exchanged too][^along].
+
+$$\begin{pmatrix} 1 & 2 & 1 \\ 1 & 1 & 1 \\ 2 & 4 & 3 \end{pmatrix} = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 0 \\ 2 & 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 2 & 1 \\ 0 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+[^along]: ![along]
+  The record before and after the exchange. The multipliers, in the shaded places, move together with their rows.
+
+On the left stands not $A$ but $A$ with its rows in another order. This is $PA$, where $P$ is a *permutation matrix*. It has exactly one $1$ in each row and in each column, and zeros elsewhere.
+
+:::atom lin.pivot.permuted-lu | With exchanges it always works
+Let $A$ be an invertible matrix over a field. There is a permutation matrix $P$ such that $PA$ has an LU factorisation. In general there are several such $P$.
+:::
+
+:::atom lin.pivot.permuted-lu.proof | One column after another
+The first column of $A$ is not zero, because $A$ is invertible. Bring a nonzero entry to the top and clear the column below it. What remains to be done concerns a matrix $S$ with one row and one column less. Again $S$ is invertible, since $\det A$ is, up to the sign, the pivot times $\det S$. So $S$ can be treated in the same way. If its rows are exchanged on the way, exchange the multipliers in front of them too.
+:::
+
+:::pause
+There are two orders of the rows $(1, 0)$ and $(1, 1)$. Which of them have an LU factorisation?
++++
+Both. The top left entry is $1$ in either case, and the determinant is $1$ or $-1$. So both minors are different from $0$. One is free to choose the pivot, and in numerical work one takes the largest entry of the column, because small pivots make rounding errors grow.
+:::
+
+## The determinant is a by-product
+
+Adding a multiple of one row to another leaves the determinant as it is. Exchanging two rows changes its sign. And the determinant of a triangular matrix is the product of its diagonal entries. So
+
+$$\det A = \pm \, u_{11} u_{22} \cdots u_{nn} ,$$
+
+with $+$ for an even number of exchanges and $-$ for an odd number. In the example with $t = 4$ there was one exchange, and $-(1 \cdot (-1) \cdot 1) = 1$.
+
+## Three factors
+
+The two factors are not treated alike: $L$ has ones on the diagonal, and $U$ has the pivots there. Take the pivots out.
+
+$$\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix} \begin{pmatrix} 1 & \frac12 & \frac12 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$$
+
+So $A = LDU'$, where $D$ is diagonal and both triangular factors have ones on the diagonal.
+
+:::atom lin.pivot.ldu-unique | Only one way
+Let $A$ be invertible. Then there is at most one way to write $A = LDU$ with $D$ diagonal, $L$ lower and $U$ upper triangular, and ones on the diagonals of $L$ and $U$.
+:::
+
+:::atom lin.pivot.ldu-unique.proof | One matrix, seen from both sides
+Let $LDU = L'D'U'$. The inverse of a triangular matrix with ones on the diagonal has the same shape, and so has a product of two of them. Bring the lower factors to one side and the upper ones to the other:
+
+$$D \cdot UU'^{-1} = L^{-1}L' \cdot D' .$$
+
+On the left all entries below the diagonal are $0$, on the right all entries above it. So both sides are diagonal. On the diagonal stand the entries of $D$ and those of $D'$, so $D = D'$.
+
+Since $A$ is invertible, no diagonal entry of $D$ is $0$. So $UU'^{-1}$ has only zeros off the diagonal, and it is the identity matrix. In the same way $L^{-1}L'$ is the identity matrix.
+:::
+
+:::pause
+Let $A = LDU$ be invertible and symmetric, so that reflecting it in the diagonal does not change it. What does uniqueness say about $L$ and $U$?
++++
+Write $M^t$ for the reflected matrix. Reflection reverses products, so $A = A^t = U^tDL^t$. Here $U^t$ is lower and $L^t$ upper triangular, with ones on the diagonal. There is only one such way to write $A$, so $U = L^t$. For a symmetric matrix half of the record is enough.
+:::
+
+For a matrix that is not invertible both statements can fail. The zero matrix is $L \cdot 0 \cdot U$ for all $L$ and $U$.
+
+:::atom lin.pivot.ldu-unique-iff | Exactly when the factors are unique
+Let $A = LDU$ be such a factorisation of an $n$ by $n$ matrix, and let $d_1, \ldots, d_n$ be the diagonal entries of $D$. It is the only one for $A$ exactly when $d_1, \ldots, d_{n-1}$ are all different from $0$. The last entry $d_n$ may be $0$.
+:::
+
+Why is the last one different? It stands in the corner. Below it and to the right of it there is nothing left to clear.
+
+## With additions alone
+
+So far we have added multiples of higher rows to lower ones, and exchanged rows. Now allow adding a multiple of any row to any other row, and nothing else. How far does one get? The determinant cannot change. It turns out that this is the only limit.
+
+:::atom grp.linear.row-reduction-in-gl | Only the determinant is left
+Every invertible matrix $A$ is a product $X \cdot \operatorname{diag}(1, \ldots, 1, \det A)$. Here $X$ is a product of matrices that add a multiple of one row to another.
+:::
+
+Even an exchange can be replaced. Start with two rows $r$ and $s$. Add the second to the first, subtract the first from the second, and add the second to the first:
+
+$$(r, s) \to (r + s, s) \to (r + s, -r) \to (s, -r) .$$
+
+The rows are exchanged, and one of them has got a minus sign. It must, because the determinant has not changed.
+
+## What to take with you
+
+- If you do the same computation again and again, separate what is always the same from what changes, and keep a record of the first part.
+- Look for a quantity that the steps do not change. Here the determinants of the corner blocks tell in advance where the elimination will stop.
+- To show that factors are unique, bring them to different sides, and use that one matrix then has two shapes.
+- If a method fails at a point, ask whether the *order* was to blame.
+
+## Problems
+
+::problem x.lin.pivot.last
+
+::problem x.lin.pivot.smaller-index

@@ -2,11 +2,23 @@ id: x.lin.pivot.last.solution
 kind: solution
 cluster: pivots
 status: draft
-body: After exchanging the first two rows, subtract twice the first and once the second from the
-  bottom, producing (0,2,1+t) then (0,0,t). Both steps preserve the determinant. Reverse the exchange
-  sign on 2t. The determinant −2t is nonzero exactly when t ≠ 0 over ℚ, so exactly then the matrix
-  is invertible. For t ≠ 0 multiply the row (0,0,t) by 1/t to obtain (0,0,1). At t = 0 the determinant
-  is zero. Every scalar leaves (0,0,0) zero and hence cannot make its last entry 1.
+title: Three pivots and one exchange
+gist: The last pivot is t itself, so everything is decided by whether t is zero.
+body: |-
+  *The answer*
+
+  (a) $\det A=-2t$. (b) For all $t\ne0$. (c) For $t\ne0$ one multiplies by $1/t$. For $t=0$ the last row is zero, and every multiple of it is zero.
+
+  *The argument*
+
+  *Step 1.* Exchanging the first two rows and clearing downwards gives an upper triangular matrix with the diagonal entries $1,2,t$. After the exchange, subtract twice the first row from the last, and then subtract the second row from the last:
+  $$\begin{pmatrix}1&3&2\\0&2&1\\2&8&5+t\end{pmatrix}\to\begin{pmatrix}1&3&2\\0&2&1\\0&2&1+t\end{pmatrix}\to\begin{pmatrix}1&3&2\\0&2&1\\0&0&t\end{pmatrix}.$$
+
+  *Step 2.* The determinant of $A$ is $-2t$. The triangular matrix has the determinant $1\cdot2\cdot t=2t$. The two subtractions have not changed the determinant, and the exchange has changed its sign.
+
+  *Step 3.* The matrix $A$ is invertible exactly when $t\ne0$. A square matrix over a field is invertible exactly when its determinant is not $0$, and $-2t\ne0$ exactly when $t\ne0$.
+
+  *Step 4.* For $t\ne0$ the last row can be made $(0,0,1)$ by multiplying it by $1/t$, and for $t=0$ no number does this. For $t=0$ the last row is $(0,0,0)$, and every multiple of it is again $(0,0,0)$. $\blacksquare$
 source:
   path: library/sources/L.p389-392.moves.json
   part: last.solution
@@ -29,26 +41,39 @@ requires:
   capability: apply
   reason: Turn nonvanishing of the rational determinant into invertibility in both directions.
 solves: x.lin.pivot.last
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
 steps:
 - id: carry
-  output: After exchanging the first two rows, subtract twice the first and once the second from
-    the bottom, producing (0,2,1+t) then (0,0,t). Both steps preserve the determinant. Reverse the
-    exchange sign on 2t.
-- id: test
-  output: The determinant −2t is nonzero exactly when t ≠ 0 over ℚ, so exactly then the matrix is
-    invertible.
+  title: Clear downwards
+  output: Exchanging the first two rows and clearing downwards gives an upper triangular matrix with the diagonal
+    entries $1,2,t$.
+- id: charge
+  title: Compute the determinant
+  output: The determinant of $A$ is $-2t$.
   after:
   - carry
-- id: divide
-  output: For t ≠ 0 multiply the row (0,0,t) by 1/t to obtain (0,0,1).
+- id: test
+  title: Decide when the matrix is invertible
+  output: The matrix $A$ is invertible exactly when $t\ne0$.
   after:
-  - test
+  - charge
 - id: fail
-  output: At t = 0 the determinant is zero. Every scalar leaves (0,0,0) zero and hence cannot make
-    its last entry 1.
+  title: Try to make the last entry one
+  output: For $t\ne0$ the last row can be made $(0,0,1)$ by multiplying it by $1/t$, and for $t=0$ no number does
+    this.
   after:
-  - divide
+  - carry
+hypotheses:
+- hypothesis: The number $t$ is rational.
+  used_in:
+  - test
+  - fail
 lean:
   path: lean/Arche/Lessons/Linear/Pivots.lean
   declaration: Arche.Pivots.lastPivot
-  scope: Use clearDown then lastPivot for the rational family. The return t = 2 is opening.
+  scope: For every rational t, clearDown is the exchange with the two
+    subtractions, and lastPivot gives the determinant, the test for invertibility and the scaling of the last row.

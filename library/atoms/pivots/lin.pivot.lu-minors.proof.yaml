@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $B=MC$ with $M$ unit lower triangular, then $\det B_k=\det C_k$ for every $k$. For $i,j\le k$ the entry $b_{ij}=\sum_l m_{il}c_{lj}$ only has terms with $l\le i\le k$, because $m_{il}=0$ for $l>i$. So $B_k=M_kC_k$. The block $M_k$ is triangular with ones on the diagonal, and its determinant is $1$.
+  *Step 1.* If $B=MC$ with $M$ unit lower triangular, then $\det B_k=\det C_k$ for every $k$. For $i,j\le k$ the entry $b_{ij}=\sum_l m_{il}c_{lj}$ only has terms with $l\le i\le k$, because $m_{il}=0$ for $l>i$. So $B_k=M_kC_k$. The block $M_k$ is lower triangular with ones on the diagonal. Its determinant is $1$, and determinants multiply.
 
   *Step 2.* If $A=LU$ is such a factorisation, then all $\Delta_k$ are nonzero and $u_{kk}=\Delta_k/\Delta_{k-1}$. By the first step $\Delta_k=\det U_k=u_{11}u_{22}\cdots u_{kk}$. Since $A$ is invertible, $\Delta_n=\det A\ne0$, so no $u_{ii}$ is $0$. Hence no $\Delta_k$ is $0$, and dividing $\Delta_k$ by $\Delta_{k-1}$ leaves $u_{kk}$.
 
@@ -29,6 +29,9 @@ requires:
 - atom: lin.pivot.product
   capability: apply
   reason: Compute the upper left block of a product, and write row operations as a matrix on the left.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Compare the determinants of the blocks $B_k=M_kC_k$.
 - atom: lin.pivot.triangle
   capability: apply
   reason: Compute the determinant of a triangular block from its diagonal.

@@ -21,7 +21,7 @@ body: |-
   $$PA=\begin{pmatrix}1&0\\P'y/p&P'\end{pmatrix}\begin{pmatrix}p&x\\0&S\end{pmatrix}=\begin{pmatrix}p&x\\P'y&P'yx/p+L'U'\end{pmatrix}=\begin{pmatrix}1&0\\P'y/p&L'\end{pmatrix}\begin{pmatrix}p&x\\0&U'\end{pmatrix}.$$
   The two factors on the right have the required shapes.
 
-  *Step 4.* If $PA=LU$ and $P$ is made from the identity matrix by $s$ exchanges of two rows, then $\det A=(-1)^su_{11}\cdots u_{nn}$. Every permutation matrix is made in this way: exchange rows of the identity matrix until the first row is right, then the second, and so on. The same exchanges make $PA$ from $A$, and each changes the sign of the determinant. So $\det(PA)=(-1)^s\det A$. On the other side $\det(LU)=\det L\det U=u_{11}\cdots u_{nn}$, because both factors are triangular and $L$ has ones on its diagonal.
+  *Step 4.* If $PA=LU$ and $P$ is made from the identity matrix by $s$ exchanges of two rows, then $\det A=(-1)^su_{11}\cdots u_{nn}$. Every permutation matrix is made in this way: exchange rows of the identity matrix until the first row is right, then the second, and so on. The same exchanges make $PA$ from $A$, and each changes the sign of the determinant. So $\det(PA)=(-1)^s\det A$. On the other side $\det(LU)=\det L\det U=u_{11}\cdots u_{nn}$, because the determinant of a triangular matrix, upper or lower, is the product of its diagonal entries, and $L$ has ones there.
 
   *Step 5.* The matrix with rows $(1,0)$ and $(1,1)$ has a factorisation in either order of its rows. The two products in (c) show it: the second row of the first is $1\cdot(1,0)+1\cdot(0,1)=(1,1)$, and the second row of the second is $1\cdot(1,1)+1\cdot(0,-1)=(1,0)$. $\blacksquare$
 source:
@@ -39,6 +39,9 @@ requires:
 - atom: lin.pivot.adjust
   capability: apply
   reason: Clear the first column without changing the determinant.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Multiply the determinants of $L$ and $U$.
 - atom: lin.pivot.triangle
   capability: apply
   reason: Compute the determinants of $L$ and $U$.

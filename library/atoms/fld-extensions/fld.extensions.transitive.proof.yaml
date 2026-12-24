@@ -49,3 +49,13 @@ hypotheses:
 - hypothesis: $L/K$ is algebraic, for the other direction.
   used_in:
   - s1
+- hypothesis: $a$ is algebraic over $L_0$, in the second claim.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/Transitive.lean
+  declaration: Arche.Lessons.First.W7Extensions.Transitive.transitive
+  scope: The equivalence for an intermediate field M, by adjoining the coefficients of one equation and then a,
+    and the consequence for the field L_0 of all algebraic elements (Mathlib's algebraicClosure K L, whose being
+    a field is cited in the statement). Step 3 applies step 2 directly to the element a, without first passing to
+    the extension L_0(a)/L_0; the example of a polynomial of degree 5 is not formalised.

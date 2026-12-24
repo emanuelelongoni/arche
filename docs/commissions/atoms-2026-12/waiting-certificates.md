@@ -8,12 +8,9 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 
 | Job | Folder | Atoms |
 |---|---|---|
-| T32a | Coverings | `x.top.coverings.figure-eight.solution` |
-| T45a | Trees | `grp.trees.eg-sl2z` |
 | T66b | TableauxAndPaths | `comb.tableaux.hook.proof-by-a-recursion`, `comb.tableaux.hook.proof-by-a-random-walk`, `comb.tableaux.paths.proof`, `comb.tableaux.schur.proof`, `comb.tableaux.jacobi-trudi.proof` |
 | T79a | Surfaces | `geo.surfaces.curvature.proof`, `geo.surfaces.egregium.proof`, `geo.surfaces.false-isometric.witness`, `geo.surfaces.geodesics.proof`, `x.geo.surfaces.flight.solution` |
 | T79b | Surfaces | `geo.surfaces.girard.proof`, `geo.surfaces.polyhedra.proof`, `geo.surfaces.gauss-bonnet.proof`, `geo.surfaces.minimal.proof` |
-| T80b | Hyperbolic | `geo.hyperbolic.area.proof`, `geo.hyperbolic.angles.proof`, `x.geo.hyperbolic.thin.solution` |
 | T82c | LebesgueMeasure | `ana.lebesgue.monotone.proof`, `ana.lebesgue.absolutely-continuous.proof`, `ana.lebesgue.brunn-minkowski.proof`, `ana.lebesgue.isoperimetric.proof` |
 | T84b | Elliptic | `ana.elliptic.addition.proof-by-a-line`, `ana.elliptic.addition.proof-by-poles`, `ana.elliptic.curve.proof`, `ana.elliptic.sigma.proof` |
 | T85a | EllipticCurves | `nt.elliptic.group.proof`, `nt.elliptic.reduction.proof`, `nt.elliptic.torsion.proof`, `nt.elliptic.singular.proof` |

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The extension $L/\mathbb Q_p$ is totally ramified of degree $p(p-1)$, $\pi=\zeta-1$ is a uniformiser, and for every $a$ with $p\nmid a$ there is exactly one $\sigma_a\in G$ with $\sigma_a(\zeta)=\zeta^a$. The element $\zeta$ is a root of $\Phi=1+X^p+X^{2p}+\cdots+X^{(p-1)p}$, since $\zeta^p\ne1$. The polynomial $\Phi(X+1)$ is monic of degree $p(p-1)$. Modulo $p$ it is $\frac{X^{p^2}}{X^p}$, a power of $X$, and its constant term is $\Phi(1)=p$. So it is an Eisenstein polynomial [[ring.roots.cyclotomic-prime-power]]. By [[nt.local-fields.totally]] the first two assertions hold. All roots of $\Phi$ are the powers $\zeta^a$ with $p\nmid a$, so $L/\mathbb Q_p$ is Galois and all these powers are conjugates of $\zeta$.
+  *Step 1.* The extension $L/\mathbb Q_p$ is totally ramified of degree $p(p-1)$, $\pi=\zeta-1$ is a uniformiser, and for every $a$ with $p\nmid a$ there is exactly one $\sigma_a\in G$ with $\sigma_a(\zeta)=\zeta^a$. The element $\zeta$ is a root of $\Phi=1+X^p+X^{2p}+\cdots+X^{(p-1)p}$, since $\zeta^p\ne1$. The polynomial $\Phi(X+1)$ is monic of degree $p(p-1)$. Modulo $p$ it is a power of $X$, and its constant term is $\Phi(1)=p$: both are shown in the first step of [[ring.roots.cyclotomic-prime-power.proof]]. So it is an Eisenstein polynomial. By [[nt.local-fields.totally]] the first two assertions hold. All roots of $\Phi$ are the powers $\zeta^a$ with $p\nmid a$, so $L/\mathbb Q_p$ is Galois and all these powers are conjugates of $\zeta$.
 
   *Step 2.* A root of unity $\eta\in L$ of order $p^2$ satisfies $v_L(\eta-1)=1$, and one of order $p$ satisfies $v_L(\eta-1)=p$. The first assertion is the first step for $\eta$ in place of $\zeta$. For the second one the $p-1$ roots of unity $\eta$ of order $p$ are the roots of $1+X+\cdots+X^{p-1}$. So the product of all $1-\eta$ is $p$. They are conjugates of each other, as powers of $\zeta^p$, so all $1-\eta$ have the same value. It is $\frac{v_L(p)}{p-1}=\frac{p(p-1)}{p-1}=p$.
 
@@ -36,9 +36,9 @@ requires:
 - atom: nt.local-fields.different
   capability: apply
   reason: Add up the orders of the groups.
-- atom: ring.roots.cyclotomic-prime-power
+- atom: ring.roots.cyclotomic-prime-power.proof
   capability: apply
-  reason: Know that the shifted cyclotomic polynomial satisfies Eisenstein's condition.
+  reason: Know the cyclotomic polynomial modulo $p$ and its value at $1$.
 parts:
 - id: answer
   title: Answer
@@ -79,4 +79,5 @@ lean:
     = ℚ_p(ζ) is Galois and totally ramified of degree p(p-1), ζ - 1 is a uniformiser, the automorphisms σ_a and
     the isomorphism of G with the units modulo p², all groups G_i with their orders, and d = p(2p-3) as the only
     exponent of the different. The four steps follow the text; that Φ(X+1) satisfies Eisenstein''s condition is
-    taken from Mathlib, as the text cites it. That G_i has p elements for 1 ≤ i ≤ p-1 is proved as the order of the kernel of the reduction from units modulo p² to units modulo p.'
+    taken from Mathlib, as the text cites it. That G_i has p elements for 1 ≤ i ≤ p-1 is proved as the order of
+    the kernel of the reduction from units modulo p² to units modulo p.'

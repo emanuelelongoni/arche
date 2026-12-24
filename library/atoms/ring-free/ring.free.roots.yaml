@@ -1,0 +1,36 @@
+id: ring.free.roots
+kind: statement
+cluster: ring-free
+status: draft
+title: A root splits off a factor
+gist: A polynomial with the root a is a multiple of X − a, so over a field it has at most as many roots as its degree
+  says.
+body: |-
+  Let $R$ be a commutative ring with $1$. The *value* of $p=\sum_ic_iX^i\in R[X]$ at $a\in R$ is $p(a)=\sum_ic_ia^i$. For fixed $a$ the map $p\mapsto p(a)$ is a ring homomorphism $R[X]\to R$. If $p(a)=0$, then $a$ is called a *root* of $p$.
+
+  (a) $a$ is a root of $p$ if and only if $p=(X-a)\,q$ for some $q\in R[X]$.
+
+  (b) Let $R$ be a domain, for example a field. A polynomial $p\ne0$ in $R[X]$ has at most $\deg p$ different roots.
+
+  (c) Let $R$ be a domain. If two polynomials of degree less than $n$ have the same values at $n$ different elements of $R$, then they are equal. So if $R$ is infinite, polynomials that define the same function $R\to R$ are equal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.free.universal
+  capability: read
+  reason: Putting an element of a commutative ring in place of X is a ring homomorphism.
+- atom: ring.poly.degree
+  capability: read
+  reason: Know the degree of a polynomial.
+- atom: ring.forced.domain
+  capability: state
+  reason: In a domain a product is zero only if a factor is.
+relations:
+- relation: specialises
+  target: ring.poly.root-bound
+  reason: There the roots are counted with multiplicity.
+- relation: specialises
+  target: ring.poly.remainder
+  reason: There the ring need not commute, and the remainder is computed too.

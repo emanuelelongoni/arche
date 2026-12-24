@@ -1,0 +1,55 @@
+id: ring.free.roots.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: Subtract the value and divide each power
+gist: X^i − a^i is a multiple of X − a, and this passes to p − p(a). Then the roots are removed one after the other.
+body: |-
+  *The argument*
+
+  *Step 1.* For each $p\in R[X]$ and $a\in R$ there is $q\in R[X]$ with $p=(X-a)q+p(a)$, so $a$ is a root exactly if $p$ is a multiple of $X-a$. For $i\ge1$
+  $$X^i-a^i=(X-a)(X^{i-1}+aX^{i-2}+\cdots+a^{i-1}).$$
+  Multiply by $c_i$ and add over all $i$. The left sides add up to $p-p(a)$. If $p(a)=0$, then $p=(X-a)q$. Conversely if $p=(X-a)q$, then $p(a)=(a-a)q(a)=0$, because taking the value is a homomorphism by [[ring.free.universal]].
+
+  *Step 2.* Over a domain, a polynomial $p\ne0$ of degree $n$ has at most $n$ different roots. For $n=0$ the polynomial is a constant different from $0$ and has no root. Let $n\ge1$, and let $a$ be a root. By Step 1 $p=(X-a)q$. The leading coefficient of $q$ is also that of $(X-a)q$, so $\deg q=n-1$. If $b\ne a$ is another root, then $0=(b-a)q(b)$, and $q(b)=0$ since $R$ is a domain. By induction $q$ has at most $n-1$ roots, so $p$ has at most $n$.
+
+  *Step 3.* Two polynomials $f,g$ of degree less than $n$ with the same values at $n$ different elements are equal. Otherwise $f-g$ is not $0$, has degree less than $n$ and has $n$ roots, against Step 2. If $R$ is infinite and $f$ and $g$ define the same function, take $n$ larger than both degrees. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.roots
+requires:
+- atom: ring.free.universal
+  capability: apply
+  reason: The value at a respects sums and products.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Compare leading coefficients.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $p\in R[X]$ and $a\in R$ there is $q\in R[X]$ with $p=(X-a)q+p(a)$, so $a$ is a root exactly
+    if $p$ is a multiple of $X-a$.
+  title: One root
+- id: s2
+  output: Over a domain, a polynomial $p\ne0$ of degree $n$ has at most $n$ different roots.
+  title: All roots
+  after:
+  - s1
+- id: s3
+  output: Two polynomials $f,g$ of degree less than $n$ with the same values at $n$ different elements are equal.
+  title: Equal values
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R$ is commutative
+  used_in:
+  - s1
+  - s2
+- hypothesis: $R$ is a domain (in parts b and c)
+  used_in:
+  - s2
+  - s3

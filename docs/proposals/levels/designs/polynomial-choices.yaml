@@ -1,7 +1,7 @@
 title: Polynomials
 question: What is a polynomial?
 answer: >-
-  A polynomial is an expression in an element of which nothing is known except that it commutes with the coefficients. So one may put any such element of any larger ring in its place, and every identity between
+  A polynomial is an expression in an element of which nothing is known except that it commutes with the coefficients. So one may put any such element of any ring that receives the coefficients in its place, and every identity between
   polynomials then becomes an identity there. A polynomial is more than the function it defines. On a finite field all functions come from polynomials, and infinitely many polynomials give each of them. If one replaces the powers of $X$ by other things that can be
   multiplied, the same construction gives polynomials in several variables, Laurent polynomials and group rings.
 belongs: >-
@@ -25,7 +25,7 @@ readings:
     needs:
       ring-actions/what-is-a-ring: Rings, their homomorphisms, and the ring of additive maps of a group.
     helps:
-      ring-actions/what-ring-has-a-basis: The images of a basis are free to choose, and so is the image of $X$.
+      ring-actions/what-ring-has-a-basis: The images of a basis are free to choose, and so is the image of $X$ among the elements that commute with the coefficients.
     atoms: [ring.free.shift, ring.free.universal]
     shows:
       terms: [ring.poly.degree]
@@ -35,11 +35,11 @@ readings:
     leads:
       kill/adjoin-root: Impose the equation $X^2=X+1$ on the polynomials, and the powers of $X$ are computed as here.
       annihilate/why-operator-satisfy-own-polynomial: An operator is put in place of $X$. By [[mod.operator.structure]] this makes the vector space a module over the polynomials.
-      affine/averages-need-no-origin: The substitutions that can be undone form the group of the affine maps of a line. This is the problem of the page, and it is a theorem.
+      affine/averages-need-no-origin: Over a field the substitutions that can be undone form a group isomorphic to that of the affine maps of a line. This is the problem of the page, and it is a theorem.
       uniqueness/what-end-category: The same argument, there and back and then uniqueness, for all universal properties at once.
     note: >-
       Name the universal property, and say that it was met before for free modules. The written page kill/polynomial-ring treats the commutative case for its own purpose, so here the weight lies on the existence of the ring and on the commuting. Definition ring.poly.degree
-      also introduces the degree of $0$, which is needed only on the next page. The picture is a row of boxes that a shift moves one place to the right. The problem x.ring.free.substitutions closes the page. It uses that degrees add
+      also introduces the degree of $0$, which is needed only on the next page. The opening divides with remainder by a monic polynomial, as at school. The picture is a row of boxes that a shift moves one place to the right. The problem x.ring.free.substitutions closes the page. It uses that degrees add
       over a field (ring.poly.product-degree), which is shown on the next page, so give it in one line.
 
   - id: when-do-values-decide
@@ -52,7 +52,7 @@ readings:
       On the numbers $0,1,2$ modulo $3$ there are $27$ functions. Each of them, however arbitrary, has a formula $aX^2+bX+c$. Modulo $4$ even the function that is $1$ at $0$ and $0$ elsewhere has no polynomial formula.
     able:
       - find the polynomial with given values, and all others with the same values
-      - prove that a finite field is the only commutative ring on which every function is a polynomial function
+      - prove that a finite field is the only commutative ring with $1\ne0$ on which every function is a polynomial function
       - find polynomials that vanish on a given finite ring
       - tell integer values from integer coefficients
     needs:
@@ -60,28 +60,32 @@ readings:
       ring-actions/what-one-element-generates: The quotient of a ring by an ideal.
     helps:
       cyclic/units-prime: There the number of roots decides the structure of the units modulo a prime.
-    atoms: [ring.poly.evaluation, ring.poly.product-degree, ring.poly.root-bound, ring.interpolation.lagrange, ring.poly.identity, ring.free.values, ring.free.vanishing]
+    atoms: [ring.free.roots, ring.poly.product-degree, ring.interpolation.lagrange, ring.free.values, ring.free.vanishing]
     shows:
-      terms: [ring.poly.function, ring.forced.domain]
-      proofs: [ring.free.values.proof, ring.free.vanishing.proof]
+      terms: [ring.forced.domain]
+      proofs: [ring.free.roots.proof, ring.free.values.proof, ring.free.vanishing.proof]
       refutes: [ring.free.false-finite, ring.free.false-integral]
     leads:
       polynomials/which-values-determine-polynomial: Several variables, and points that suffice.
-      nullstellensatz/what-points-say-about-polynomials: The same question for all ideals, over a field in which every polynomial has a root.
+      nullstellensatz/what-points-say-about-polynomials: The same question for all ideals, over a field in which every nonconstant polynomial has a root.
       finite-fields/why-finite-division-ring-commutative: Another theorem that needs nothing but the number of elements.
+    leaves:
+      ring.poly.root-bound: Roots with multiplicity.
+      ring.poly.evaluation: The same in several variables.
+      ring.poly.identity: The same in several variables.
     note: >-
       The proof that a nonzero element divides $1$ is one line, and the reader should find it: write $p(a)=p(0)+a\cdot(\ldots)$. The product of all $X-a$ over a finite field is the picture, for $q=5$ as five
-      points and the graph that meets zero at each. Quote division with remainder (ring.poly.division) and the order of an element in a finite group. The problem x.ring.free.integer-values closes the page. Its polynomials $\binom Xk$ count
+      points on a circle and the value $0$ at each. Do not draw a real curve, since the real product of $X-0,\dots,X-4$ agrees with $X^5-X$ only modulo $5$. In ring.interpolation.lagrange the points are called nodes, and uniqueness is part (c) of ring.free.roots. Quote division with remainder (ring.poly.division) and the order of an element in a finite group. The problem x.ring.free.integer-values closes the page. Its polynomials $\binom Xk$ count
       subsets, so it leads to combinatorics.
 
   - id: which-exponents
     question: What can take the place of the exponents?
     role: spine
     answer: >-
-      Any monoid, a set with an associative product and a neutral element. Its elements become the monomials, and maps out of the ring are maps of the coefficients together with maps of the monoid. If the exponents can be ordered so that multiplication respects the order, the
-      highest terms cannot cancel and there are no zero divisors. An element of finite order in a group always gives zero divisors.
+      Any monoid, a set with an associative product and a neutral element. Its elements become the monomials, and a map out of the ring is a map of the coefficients together with a map of the monoid, and the values of the one have to commute with those of the other. If the coefficients form a field and the exponents can be ordered so that multiplication respects the order, the
+      highest terms cannot cancel and there are no zero divisors. In a group ring every element $g\ne1$ of finite order gives zero divisors.
     opening: >-
-      Multiply $1-g$ by $1+g$ and let $g$ be the reflection in a line. As $g^2=1$, the product is $0$, though neither factor is. With $X$ in place of $g$ this cannot happen.
+      Among the additive maps of the plane take the identity $1$ and the reflection $g$ in a line through the origin. Multiply $1-g$ by $1+g$. As $g^2=1$, the product is $0$, though neither factor is. With $X$ in place of $g$ this cannot happen.
     able:
       - compute in the ring of a monoid and define maps out of it
       - recognise polynomials in several variables, Laurent polynomials and group rings as one construction
@@ -93,14 +97,14 @@ readings:
       group-laws/less: What a monoid is, and what a group has in addition.
     atoms: [ring.free.monoid, ring.free.ordered]
     shows:
-      terms: [grp.foundations.monoid, ring.forced.domain]
+      terms: [grp.foundations.monoid]
       proofs: [ring.free.monoid.proof, ring.free.ordered.proof]
       examples: [ring.free.eg-monoids]
       refutes: [ring.free.false-domain]
     leads:
       semisimple/when-group-algebra-fall-apart: The ring of a finite group over a field, and when it is a product of matrix rings.
       free/which-maps-free-group-allow: Words again, now with inverses. The two universal properties are alike.
-      free-forget/what-mean-free-on-something: Sets of letters, monoids and rings. By [[cat.adjunction.eg-words]] the first step is an adjunction, and the second is one too.
+      free-forget/what-mean-free-on-something: Sets of letters, monoids and rings. The words in some letters are the free monoid, as [[cat.adjunction.eg-words]] explains, and the ring of a monoid is free in the same sense.
     note: >-
-      The picture is the exponents of a polynomial in two variables as points of the quarter plane, with the highest one marked in the order of a dictionary. A product of two polynomials then adds point sets. Whether the group ring over a field of a group without elements
+      The picture is the exponents of a polynomial in two variables as points of the quarter plane, with the highest one marked in the order of a dictionary. Multiplying two polynomials adds the points of one to those of the other. Terms may cancel, but the highest one survives. Show the example of the five monoids before the theorem on highest terms. Whether the group ring over a field of a group without elements
       of finite order can have zero divisors is an old question of Kaplansky. Look up its present state before it is mentioned.

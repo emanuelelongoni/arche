@@ -14,7 +14,7 @@ body: |-
   $$0=p(a)=1+a\,(c_1+c_2a+c_3a^2+\cdots).$$
   So $a$ times some element of $R$ is $-1$, and $a$ is invertible.
 
-  *Step 3.* If (a) holds, then $R$ is finite. By Step 2 $R$ is a field, and the polynomial $p$ of Step 2 is not $0$, since $p(0)=1$. All nonzero elements of $R$ are roots of $p$. By [[ring.poly.root-bound]] there are at most $\deg p$ of them. $\blacksquare$
+  *Step 3.* If (a) holds, then $R$ is finite. By Step 2 $R$ is a field, and the polynomial $p$ of Step 2 is not $0$, since $p(0)=1$. All nonzero elements of $R$ are roots of $p$. By [[ring.free.roots]] there are at most $\deg p$ of them. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -24,9 +24,9 @@ requires:
 - atom: ring.interpolation.lagrange
   capability: apply
   reason: Find a polynomial with given values at finitely many points of a field.
-- atom: ring.poly.root-bound
+- atom: ring.free.roots
   capability: apply
-  reason: A nonzero polynomial over a domain has at most as many roots as its degree says.
+  reason: A nonzero polynomial over a field has at most as many roots as its degree says.
 parts:
 - id: argument
   title: The argument

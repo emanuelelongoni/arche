@@ -12,15 +12,15 @@ body: |-
 
   (b) A polynomial $f\in F[X]$ satisfies $f(a)=0$ for all $a\in F$ if and only if it is a multiple of $X^q-X$.
 
-  (c) Each function $F\to F$ is given by exactly one polynomial that is $0$ or has degree less than $q$. The ring $F^F$ of all functions $F\to F$, with sums and products taken value by value, is isomorphic to $F[X]/(X^q-X)$.
+  (c) Each function $F\to F$ is given by exactly one polynomial that is $0$ or has degree less than $q$. The ring $F^F$ of all functions $F\to F$, with sums and products taken value by value, is isomorphic to $F[X]/(X^q-X)$, where $(X^q-X)$ is the ideal of all multiples of $X^q-X$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 requires:
-- atom: ring.poly.function
-  capability: state
-  reason: A polynomial defines a function by substitution.
+- atom: ring.free.roots
+  capability: read
+  reason: A polynomial has a value at each element of the ring.
 - atom: ring.free.values
   capability: read
   reason: Every function on a finite field comes from a polynomial.

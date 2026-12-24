@@ -8,7 +8,7 @@ gist: Every element of the field is a root of X^q − X, so a remainder of small
 body: |-
   *The argument*
 
-  *Step 1.* All $a\in F$ satisfy $a^q=a$, and $X^q-X$ is the product of all $X-a$. For $a=0$ the first claim is clear. The nonzero elements form a group with $q-1$ elements under multiplication, so $a^{q-1}=1$ by [[grp.foundations.order-divides-group-order]], and hence $a^q=a$. Let $g=(X^q-X)-\prod_{a\in F}(X-a)$. Both polynomials are monic of degree $q$, because $q\ge2$. So $g=0$ or $\deg g<q$. Each of the $q$ elements of $F$ is a root of $g$. By [[ring.poly.root-bound]] $g=0$.
+  *Step 1.* All $a\in F$ satisfy $a^q=a$, and $X^q-X$ is the product of all $X-a$. For $a=0$ the first claim is clear. The nonzero elements form a group with $q-1$ elements under multiplication, so $a^{q-1}=1$ by [[grp.foundations.order-divides-group-order]], and hence $a^q=a$. Let $g=(X^q-X)-\prod_{a\in F}(X-a)$. Both polynomials are monic of degree $q$, because $q\ge2$. So $g=0$ or $\deg g<q$. Each of the $q$ elements of $F$ is a root of $g$. By [[ring.free.roots]] $g=0$.
 
   *Step 2.* A polynomial vanishes at all elements of $F$ exactly if it is a multiple of $X^q-X$. Multiples of $X^q-X$ vanish everywhere by Step 1. Conversely let $f$ vanish everywhere. By [[ring.poly.division]] $f=u\cdot(X^q-X)+r$ with $r=0$ or $\deg r<q$. Then $r=f-u\cdot(X^q-X)$ vanishes at the $q$ elements of $F$ too. By the root bound $r=0$.
 
@@ -25,7 +25,7 @@ requires:
 - atom: ring.poly.division
   capability: apply
   reason: Divide by a monic polynomial.
-- atom: ring.poly.root-bound
+- atom: ring.free.roots
   capability: apply
   reason: Compare the number of roots with the degree.
 - atom: ring.quotient.ring

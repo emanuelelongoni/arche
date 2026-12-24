@@ -3,7 +3,8 @@ kind: statement
 cluster: ring-free
 status: draft
 title: Over which rings is every function a polynomial function?
-gist: Every function from a ring to itself is given by a polynomial exactly when the ring is a finite field.
+gist: Over a commutative ring in which 0 and 1 differ, every function is given by a polynomial exactly when the
+  ring is a finite field.
 body: |-
   Let $R$ be a commutative ring with $1\ne0$. The following are equivalent.
 
@@ -15,9 +16,9 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.poly.function
-  capability: state
-  reason: A polynomial defines a function by substitution.
+- atom: ring.free.roots
+  capability: read
+  reason: A polynomial has a value at each element of the ring.
 - atom: ring.witt.field
   capability: state
   reason: Know what a field is.

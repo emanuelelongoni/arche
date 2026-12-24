@@ -47,11 +47,11 @@ Let $y$ take the rows $p_1, p_2, p_3$ times and the columns $q_1, q_2, q_3$ time
 
 Here is a small system, with letters on the right.
 
-$$x + y = b_1, \qquad x - y = b_2, \qquad 3x + y = b_3$$
+$$x_1 + x_2 = b_1, \qquad x_1 - x_2 = b_2, \qquad 3x_1 + x_2 = b_3$$
 
 To keep account of what we do, we write the identity matrix beside $A$ and change it along with $A$.
 
-$$\left(\begin{array}{cc|ccc} 1 & 1 & 1 & 0 & 0 \\ 1 & -1 & 0 & 1 & 0 \\ 3 & 1 & 0 & 0 & 1 \end{array}\right) \longrightarrow \left(\begin{array}{cc|ccc} 1 & 0 & \frac12 & \frac12 & 0 \\ 0 & 1 & \frac12 & -\frac12 & 0 \\ 0 & 0 & -2 & -1 & 1 \end{array}\right)$$
+$$\left(\begin{array}{cc|ccc} 1 & 1 & 1 & 0 & 0 \\ 1 & -1 & 0 & 1 & 0 \\ 3 & 1 & 0 & 0 & 1 \end{array}\right) \longrightarrow \left(\begin{array}{cc|ccc} 1 & 0 & \frac12 & \frac12 & 0 \\[3pt] 0 & 1 & \frac12 & -\frac12 & 0 \\[3pt] 0 & 0 & -2 & -1 & 1 \end{array}\right)$$
 
 On the left stands the reduced matrix $R$. On the right stands an invertible matrix $P$ with $R = PA$, because every step has multiplied both sides by the same matrix. Row by row, $P$ tells how the new equations are made from the old ones.
 
@@ -62,14 +62,14 @@ Minus two times the first equation, minus the second, plus the third: on the lef
 :::
 
 [^triangle]: ![triangle]
-  The lines $x + y = 4$, $x - y = 0$ and $3x + y = 4$. Any two of them meet. No point lies on all three.
+  The lines $x_1 + x_2 = 4$, $x_1 - x_2 = 0$ and $3x_1 + x_2 = 4$. Any two of them meet. No point lies on all three.
 
 It is the same in general.
 
 :::atom lin.systems.obstruction.proof-by-elimination | Elimination finds the combination
 Let $R = PA$ be reduced, with $P$ invertible. The systems $Av = b$ and $Rv = Pb$ have the same solutions.
 
-The second system can be read off. A nonzero row of $R$ can always be satisfied, by a suitable value for the unknown of its pivot. A zero row says $0 = c_i$, where $c_i$ is an entry of $Pb$. So there is a solution unless some $c_i$ beside a zero row is not $0$.
+The second system can be read off. The nonzero rows of $R$ can all be satisfied together: put $0$ for the unknowns without a pivot. Each pivot unknown occurs in one row only, so this row gives its value. A zero row says $0 = c_i$, where $c_i$ is an entry of $Pb$. So there is a solution unless some $c_i$ beside a zero row is not $0$.
 
 In this case let $y$ be that row of $P$. Then $yA$ is the zero row of $R$, and $yb = c_i \neq 0$.
 :::
@@ -102,7 +102,7 @@ The second proof starts from one $b$ and does not say how to find $y$. In return
 :::pause
 Suppose that somebody gives you a solution $v$ of a system with a hundred equations, or a row $y$ with $yA = 0$ and $yb \neq 0$. How much work is it to check what they say? How much would it be to find it yourself?
 +++
-To check, you multiply once: $Av$, or $yA$ and $yb$. To find either of them, you would have to carry out the elimination. In both cases the answer comes with a proof that is easy to check.
+To check, you multiply once: $Av$, or $yA$ and $yb$. To find either of them, you would in general need something like a whole elimination. In both cases the answer comes with a proof that is easy to check.
 :::
 
 ## Comparing two ranks

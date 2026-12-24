@@ -17,7 +17,7 @@ You have to solve $Av = b$ for a thousand different right sides $b$, always with
 
 $$A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix} .$$
 
-Must you eliminate a thousand times? The steps on the left side are always the same. So it should be enough to go through them once and to write them down. Let us do it.
+Must you eliminate a thousand times? The steps on the left side are always the same. So it should be enough to go through them once and to write them down. Let us do it. We clear downwards only, change no row by a factor, and stop when the matrix is triangular.
 
 Subtract $2$ times the first row from the second, and $4$ times the first row from the third. Then subtract $3$ times the new second row from the third.
 
@@ -79,7 +79,9 @@ Let $A$ be an invertible $n$ by $n$ matrix over a field, and let $\Delta_k$ be t
 :::atom lin.pivot.lu-minors.proof | Why the test works
 Suppose that $A = LU$. The upper left block of $A$ is the product of the blocks of $L$ and $U$, so $\Delta_k = u_{11} \cdots u_{kk}$. Since $A$ is invertible, $\Delta_n \neq 0$. So no $u_{ii}$ is $0$, and no $\Delta_k$ either.
 
-Conversely, let all $\Delta_k$ be different from $0$, and suppose that the first $k$ columns have been cleared below the diagonal. The next block is now triangular, and its determinant is still $\Delta_{k+1} \neq 0$. So its last diagonal entry, the next pivot, is not $0$, and the elimination can go on.
+Conversely, let all $\Delta_k$ be different from $0$, and suppose that the first $k$ columns have been cleared below the diagonal. The next block is now triangular, and its determinant is still $\Delta_{k+1} \neq 0$. So its last diagonal entry, the next pivot, is not $0$, and the elimination can go on. At the end the multipliers give $L$, as in the example.
+
+That there is only one pair $L$, $U$ will follow below, from three factors.
 :::
 
 :::pause
@@ -104,7 +106,7 @@ $$\begin{pmatrix} 1 & 2 & 1 \\ 1 & 1 & 1 \\ 2 & 4 & 3 \end{pmatrix} = \begin{pma
 On the left stands not $A$ but $A$ with its rows in another order. This is $PA$, where $P$ is a *permutation matrix*. It has exactly one $1$ in each row and in each column, and zeros elsewhere.
 
 :::atom lin.pivot.permuted-lu | With exchanges it always works
-Let $A$ be an invertible matrix over a field. There is a permutation matrix $P$ such that $PA$ has an LU factorisation. In general there are several such $P$.
+Let $A$ be an invertible matrix over a field. There is a permutation matrix $P$ such that $PA$ has an LU factorisation. There may be several such $P$.
 :::
 
 :::atom lin.pivot.permuted-lu.proof | One column after another
@@ -114,7 +116,7 @@ The first column of $A$ is not zero, because $A$ is invertible. Bring a nonzero 
 :::pause
 There are two orders of the rows $(1, 0)$ and $(1, 1)$. Which of them have an LU factorisation?
 +++
-Both. The top left entry is $1$ in either case, and the determinant is $1$ or $-1$. So both minors are different from $0$. One is free to choose the pivot, and in numerical work one takes the largest entry of the column, because small pivots make rounding errors grow.
+Both. The top left entry is $1$ in either case, and the determinant is $1$ or $-1$. So both minors are different from $0$. One is free to choose the pivot, and in numerical work one takes, among the entries that are still available in the column, the one with the largest absolute value, because small pivots make rounding errors grow.
 :::
 
 ## The determinant is a by-product
@@ -131,14 +133,14 @@ The two factors are not treated alike: $L$ has ones on the diagonal, and $U$ has
 
 $$\begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix} \begin{pmatrix} 1 & \frac12 & \frac12 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$$
 
-So $A = LDU'$, where $D$ is diagonal and both triangular factors have ones on the diagonal.
+So $A$ is a product of three factors: a lower triangular one with ones on the diagonal, a diagonal one with the pivots, and an upper triangular one with ones on the diagonal. From now on $U$ stands for this last factor.
 
 :::atom lin.pivot.ldu-unique | Only one way
 Let $A$ be invertible. Then there is at most one way to write $A = LDU$ with $D$ diagonal, $L$ lower and $U$ upper triangular, and ones on the diagonals of $L$ and $U$.
 :::
 
 :::atom lin.pivot.ldu-unique.proof | One matrix, seen from both sides
-Let $LDU = L'D'U'$. The inverse of a triangular matrix with ones on the diagonal has the same shape, and so has a product of two of them. Bring the lower factors to one side and the upper ones to the other:
+Let $LDU = L'D'U'$ be two such ways. The inverse of a triangular matrix with ones on the diagonal has the same shape, and so has a product of two of them. Bring the lower factors to one side and the upper ones to the other:
 
 $$D \cdot UU'^{-1} = L^{-1}L' \cdot D' .$$
 
@@ -147,27 +149,31 @@ On the left all entries below the diagonal are $0$, on the right all entries abo
 Since $A$ is invertible, no diagonal entry of $D$ is $0$. So $UU'^{-1}$ has only zeros off the diagonal, and it is the identity matrix. In the same way $L^{-1}L'$ is the identity matrix.
 :::
 
+This also settles the two factors from before. If $A$ is invertible and $A = LU$, take the pivots out of $U$. Then $L$, the pivots and the rest are determined by $A$.
+
 :::pause
 Let $A = LDU$ be invertible and symmetric, so that reflecting it in the diagonal does not change it. What does uniqueness say about $L$ and $U$?
 +++
-Write $M^t$ for the reflected matrix. Reflection reverses products, so $A = A^t = U^tDL^t$. Here $U^t$ is lower and $L^t$ upper triangular, with ones on the diagonal. There is only one such way to write $A$, so $U = L^t$. For a symmetric matrix half of the record is enough.
+Write $M^t$ for the reflected matrix. Reflection reverses products, so $A = A^t = U^tDL^t$. Here $U^t$ is lower and $L^t$ upper triangular, with ones on the diagonal. There is only one such way to write $A$, so $U = L^t$. For a symmetric matrix it is enough to keep $L$ and $D$.
 :::
 
-For a matrix that is not invertible both statements can fail. The zero matrix is $L \cdot 0 \cdot U$ for all $L$ and $U$.
+What if $A$ is not invertible? The zero matrix is $L \cdot 0 \cdot U$ for all $L$ and $U$. So the factors need not be unique, and there can be factors although all minors are $0$.
 
 :::atom lin.pivot.ldu-unique-iff | Exactly when the factors are unique
 Let $A = LDU$ be such a factorisation of an $n$ by $n$ matrix, and let $d_1, \ldots, d_n$ be the diagonal entries of $D$. It is the only one for $A$ exactly when $d_1, \ldots, d_{n-1}$ are all different from $0$. The last entry $d_n$ may be $0$.
 :::
 
-Why is the last one different? It stands in the corner. Below it and to the right of it there is nothing left to clear.
+If $d_1, \ldots, d_{n-1}$ are not $0$, the proof above still works, because an entry off the diagonal always meets one of these. If $d_k = 0$ for some $k < n$, then row $k$ of $DU$ is zero. So it does not matter how often it is added to row $k + 1$, and $L$ can be changed there. For the last row there is no row below, and so $d_n$ does no harm.
 
 ## With additions alone
 
 So far we have added multiples of higher rows to lower ones, and exchanged rows. Now allow adding a multiple of any row to any other row, and nothing else. How far does one get? The determinant cannot change. It turns out that this is the only limit.
 
 :::atom grp.linear.row-reduction-in-gl | Only the determinant is left
-Every invertible matrix $A$ is a product $X \cdot \operatorname{diag}(1, \ldots, 1, \det A)$. Here $X$ is a product of matrices that add a multiple of one row to another.
+Every invertible matrix $A$ is a product $X \Delta$. Here $\Delta$ is the diagonal matrix with the entries $1, \ldots, 1, \det A$, and $X$ is a product of matrices that add a multiple of one row to another.
 :::
+
+How can additions make a pivot $1$? Suppose that there is another row below, and that the first column is not zero. By an addition get a nonzero entry $c$ into the first column of a lower row, if there is none yet. If the pivot is $a$, add $\frac{1 - a}{c}$ times this lower row to the first. Now the pivot is $1$, and it clears its column. Go on like this until only the last row is left. There no row below can help, and by then the last entry must be the determinant.
 
 Even an exchange can be replaced. Start with two rows $r$ and $s$. Add the second to the first, subtract the first from the second, and add the second to the first:
 
@@ -180,7 +186,7 @@ The rows are exchanged, and one of them has got a minus sign. It must, because t
 - If you do the same computation again and again, separate what is always the same from what changes, and keep a record of the first part.
 - Look for a quantity that the steps do not change. Here the determinants of the corner blocks tell in advance where the elimination will stop.
 - To show that factors are unique, bring them to different sides, and use that one matrix then has two shapes.
-- If a method fails at a point, ask whether the *order* was to blame.
+- When a pivot is $0$, the matrix may still be a good one. Try the rows in another order.
 
 ## Problems
 

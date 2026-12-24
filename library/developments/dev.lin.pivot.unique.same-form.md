@@ -14,7 +14,7 @@ assumes:
 
 Two people reduce the matrix with the rows $(1, 2, 3)$ and $(3, 4, 5)$. The first subtracts three times the first row from the second. The other subtracts a third of the second row from the first. After one step they have
 
-$$\begin{pmatrix} 1 & 2 & 3 \\ 0 & -2 & -4 \end{pmatrix} \qquad \text{and} \qquad \begin{pmatrix} 0 & \frac23 & \frac43 \\ 3 & 4 & 5 \end{pmatrix} .$$
+$$\begin{pmatrix} 1 & 2 & 3 \\ 0 & -2 & -4 \end{pmatrix} \qquad \text{and} \qquad \begin{pmatrix} 0 & \frac23 & \frac43 \\[3pt] 3 & 4 & 5 \end{pmatrix} .$$
 
 These do not look alike. The two go on, each in their own way, and in the end both hold
 
@@ -29,10 +29,10 @@ A step exchanges two rows, multiplies a row by a number other than $0$, or adds 
 So one thing stays: the set of all combinations $c_1R_1 + \cdots + c_mR_m$ of the rows. It is called the *row space*. In the example it is [a plane in space][^plane], and all pairs of rows that the two people ever write down lie in this one plane.
 
 [^plane]: ![plane]
-  The plane that the rows span. The hollow points are the rows at the beginning, the dark ones the rows at the end. The thin lines are the combinations $c_1R_1 + c_2R_2$ in which one of the two numbers is an integer.
+  The plane that the rows span. The hollow points are the rows at the beginning, the dark ones the rows at the end. The thin lines are the combinations of the two dark ones in which one of the two coefficients is an integer.
 
 :::pause
-Does the row space also contain the information how many rows the matrix has?
+Can you tell from the row space how many rows the matrix has?
 +++
 No. One can add a row of zeros, or repeat a row, and the space of combinations is the same. So we must compare matrices of one shape.
 :::
@@ -50,7 +50,7 @@ Let $R$ be reduced. The places at which nonzero vectors of its row space have th
 :::
 
 :::atom lin.pivot.first.proof | Nothing cancels the first entry
-Each row of $R$ is a vector of the row space, and it begins at its pivot. So every pivot column occurs.
+Each nonzero row of $R$ is a vector of the row space, and it begins at its pivot. So every pivot column occurs.
 
 Conversely, take a combination that is not zero. Among the nonzero rows that really occur in it, let $R_i$ be the highest. [All the others begin further to the right][^stairs]. So up to the pivot column of $R_i$ only the multiple of $R_i$ counts, and the combination begins at this pivot.
 :::
@@ -95,7 +95,7 @@ Suppose that $R$ and $S$ are reduced, have the same row space, and are different
 
 If this column has a pivot in both matrices, it consists of a $1$ and zeros. The $1$ stands in the first row that has not begun before. In the earlier columns $R$ and $S$ agree, so this is the same row for both. The columns are equal.
 
-If the column has no pivot in $R$, write $S = PR$. The rows that count in this column began in earlier columns, where $R$ and $S$ agree. This forces the entries of $S$ in this column to be those of $R$. The same works with $R$ and $S$ exchanged.
+If the column has no pivot in $R$, look at a row $S_i$. It is a combination of the rows of $R$. Only those rows of $R$ matter that are not $0$ in this column. Their pivots stand in earlier columns. There the coefficients can be read off, and since $R$ and $S$ agree there, they are $1$ for $R_i$ and $0$ for the others. So $S_i$ has the same entry in this column as $R_i$. If the column has no pivot in $S$, exchange the roles of $R$ and $S$.
 
 So there is no first difference.
 :::
@@ -109,6 +109,8 @@ A road may have many steps. Each of them is a multiplication from the left by an
 :::atom ring.sets.elementary | Steps and invertible matrices
 Let $A$ and $B$ be matrices of the same shape with $m$ rows. Row operations can turn $A$ into $B$ exactly when $B = PA$ for some invertible matrix $P$ with $m$ rows.
 :::
+
+For if $B = PA$, the rows of $B$ are combinations of the rows of $A$, and since $A = P^{-1}B$, also the other way round. So $A$ and $B$ have the same row space, and they can be brought to the same reduced matrix. Go down the road from $A$, and then back up the road from $B$.
 
 If this is so, $A$ and $B$ are called *row equivalent*. To be row equivalent is an equivalence relation, so it sorts all matrices of one shape into classes. In each class one matrix stands out.
 

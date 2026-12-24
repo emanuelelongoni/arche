@@ -97,9 +97,8 @@ Projective geometry and conics.
 1. **What is a point at infinity?** 5 atoms.
 2. **What do Pappus and Desargues know about numbers?** 4 atoms.
    - *Needs, traced:* [How does the group act on lines?](groups.md#gl) · [What is a point at infinity?](#projective)
-3. **When does a plane made only of points and lines have coordinates?** 3 atoms.
-   - *Needs, traced:* [What do Pappus and Desargues know about numbers?](#projective) · [What is a point at infinity?](#projective) · [When is a prime a sum of two squares?](numbers.md#sums-squares) · [Why do four squares suffice?](numbers.md#sums-squares)
-   - *Missing, construction:* Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues's theorem holds is the plane over a division ring. geo.plane.pappus starts from coordinates; the question asks where they come from.
+3. **When does a plane made only of points and lines have coordinates?** 4 atoms.
+   - *Needs, traced:* [Where do the numbers of a plane come from?](#affine) · [What do Pappus and Desargues know about numbers?](#projective) · [What is a point at infinity?](#projective) · [When is a prime a sum of two squares?](numbers.md#sums-squares) · [Why do four squares suffice?](numbers.md#sums-squares)
 
 <a id="conics"></a>
 
@@ -151,10 +150,8 @@ Curvature, seen from outside and from inside.
    - *Needs, traced:* [What is a straight path, and when is it shortest?](#inside-surface) · [What does carrying a direction round a loop do to it?](#riemannian) · [When can every two points be joined?](#riemannian)
 4. **What does curvature say about the whole space?** 5 atoms.
    - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does carrying a direction round a loop do to it?](#riemannian) · [What do neighbouring geodesics do?](#riemannian) · [When can every two points be joined?](#riemannian)
-5. **What can be heard of a shape?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](analysis.md#fourier-series)
-   - *Missing, statement:* Weyl's law for the number of eigenvalues of the Laplacian of a plane domain. The tangent has a rectangle only.
-   - *Missing, refuted-claim:* Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation). comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held.
+5. **What can be heard of a shape?** *(tangent)* 5 atoms.
+   - *Needs, traced:* [What is a weak derivative worth?](analysis.md#distributions) · [When does a weak solution exist?](analysis.md#distributions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform)
 
 <a id="hyperbolic"></a>
 
@@ -166,9 +163,8 @@ Curvature, seen from outside and from inside.
    - *Needs, traced:* [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic) · [What does a determinant do to volume?](analysis.md#measure)
 3. **What are its motions?** 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](#circles) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
-4. **Which triangles tile which surface?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why does the count not depend on the cutting?](topology.md#euler) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What are all the homomorphisms out of a cyclic group?](groups.md#homs) · [What does the tetrahedron show?](groups.md#larger-specimens) · [Why is there only one simple group of order sixty?](groups.md#no-simple-order) · [How is a familiar group recognised from its relations?](groups.md#presentations) · [What is the largest group that obeys given relations?](groups.md#presentations) · [When does a table of cosets come to an end?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)
-   - *Missing, statement:* Poincaré's polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q, \pi/r$ tile the plane, sphere or hyperbolic plane. The tangent's theorem; the library has the groups and not the tilings.
+4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
+   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
 
 ## Convexity
 
@@ -219,9 +215,8 @@ Flat walls and what they force.
    - *Needs, traced:* [What is a face?](#polytopes)
 2. **When does a frame stand still?** 4 atoms.
    - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [How is rank seen without choosing?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
-3. **Can a closed surface move?** 2 atoms.
-   - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes)
-   - *Missing, statement:* Cauchy's rigidity theorem for convex polyhedra. The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron, but not the theorem between them.
+3. **Can a closed surface move?** 3 atoms.
+   - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes) · [Which counts are possible?](#polytopes)
 
 <a id="isoperimetric"></a>
 
@@ -275,9 +270,8 @@ Shapes given by polynomials.
 1. **How does one count a meeting point?** 5 atoms.
 2. **What do many common points force?** 3 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout)
-3. **What does a curve look like at a bad point?** 3 atoms.
-   - *Needs, traced:* [What is a completion?](rings.md#completion) · [When does a factorisation lift?](rings.md#completion) · [What does the content of a polynomial carry?](rings.md#polynomials) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials)
-   - *Missing, statement:* Resolution of a plane curve singularity by finitely many blow-ups. The question's natural end.
+3. **What does a curve look like at a bad point?** 5 atoms.
+   - *Needs, traced:* [When does a factorisation lift?](rings.md#completion)
 
 <a id="cubic-group"></a>
 
@@ -299,11 +293,10 @@ Shapes given by polynomials.
    - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
-3. **What corrects the first count of functions with given poles?** 0 atoms.
-   - *Missing, statement:* The theorem of Riemann and Roch for compact Riemann surfaces. The question itself. The library has degrees, residues and sheaves and not the theorem.
-   - *Missing, statement:* Serre duality on a compact Riemann surface. Its other half.
-4. **Which points can be the zeros and poles of one function?** 0 atoms.
-   - *Missing, statement:* Abel's theorem and the Jacobian. What the cubic becomes in higher genus.
+3. **What corrects the first count of functions with given poles?** 3 atoms.
+   - *Needs, traced:* [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+4. **Which points can be the zeros and poles of one function?** 2 atoms.
+   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 
 <a id="schemes"></a>
 

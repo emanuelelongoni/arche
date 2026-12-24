@@ -1764,6 +1764,7 @@ projective/what-pappus-desargues-know-about:
   gl/how-group-act-on-lines: geo.projective.quadrilateral uses grp.linear.projective-frames
   projective/what-point-at-infinity: geo.projective.moulton uses geo.projective.completion
 projective/when-plane-made-only-points:
+  affine/numbers-from-parallels: geo.coordinates.theorem uses geo.coordinates.rigid
   projective/what-pappus-desargues-know-about: geo.projective.moulton uses geo.plane.desargues
   projective/what-point-at-infinity: comb.designs.latin uses geo.projective.completion, and 2 more
   sums-squares/when-prime-sum-two-squares: geo.projective.bruck-ryser uses nt.squares.which
@@ -1808,7 +1809,10 @@ riemannian/what-curvature-say-about-whole:
   riemannian/what-neighbouring-geodesics: geo.riemannian.bonnet-myers uses geo.riemannian.second-variation, and 2 more
   riemannian/when-can-every-two-points: geo.riemannian.bonnet-myers uses geo.riemannian.hopf-rinow, and 4 more
 riemannian/what-can-heard-shape:
+  distributions/what-weak-derivative-worth: geo.drums.transplant uses ana.sobolev.weak
+  distributions/when-weak-solution-exist: geo.drums.tones uses ana.sobolev.dirichlet
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
+  fourier-transform/how-function-recovered-from-transform: geo.drums.weyl uses ana.transform.plancherel
 hyperbolic/what-hyperbolic-plane-look-like:
   circles/which-maps-sphere-these: geo.hyperbolic.geodesics uses geo.projective.mobius-circles
 hyperbolic/what-angles-determine:
@@ -1821,15 +1825,8 @@ hyperbolic/what-motions:
   hyperbolic/what-hyperbolic-plane-look-like: geo.hyperbolic.classification uses geo.hyperbolic.geodesics
 hyperbolic/which-triangles-tile-which-surface:
   cycles/what-generates-symmetric-group: grp.free.polyhedral-presentations uses grp.permutations.generators-of-sn, and 1 more
-  euler/why-count-not-depend-on: top.surfaces.symmetries uses comb.graphs.genus
-  fibres/equal-cosets: grp.free.polyhedral-presentations uses grp.cosets.coset-equality
-  homs/out-of-cyclic: grp.free.triangle-presentation-symmetry uses grp.homs.determined-on-generators
-  larger-specimens/what-tetrahedron-show: grp.free.polyhedral-presentations uses grp.zoo.a4-generators-and-presentation
-  no-simple-order/order-sixty: grp.free.polyhedral-presentations uses grp.zoo.a5-normal-subgroups
-  presentations/how-familiar-group-recognised-from: grp.free.polyhedral-presentations uses grp.free.dihedral-presentation
+  inside-surface/what-not-change-when-surface: geo.tilings.spherical uses geo.surfaces.girard, and 1 more
   presentations/what-largest-group-obeys-given: grp.free.polyhedral-presentations uses grp.free.presentation-recognition, and 1 more
-  presentations/when-table-cosets-come-end: grp.free.polyhedral-presentations uses grp.free.coset-count-bound
-  subgroups/generate: grp.free.triangle-presentation-symmetry uses grp.foundations.check-on-generators
 helly/when-can-wall-put-between:
   helly/what-few-points-decide: geo.convex.cone-closed uses geo.convex.caratheodory
 lattice-points/what-good-basis-lattice:
@@ -1859,9 +1856,10 @@ cut-and-paste/when-frame-stand-still:
   rank/why-row-rank-column-rank: geo.rigidity.maxwell uses lin.rank.row-is-column
 cut-and-paste/can-closed-surface-move:
   cut-and-paste/when-frame-stand-still: geo.rigidity.convex uses geo.rigidity.maxwell
-  euler/why-count-not-depend-on: geo.rigidity.convex uses geo.polytopes.euler
+  euler/why-count-not-depend-on: geo.cauchy.rigidity uses geo.polytopes.euler, and 1 more
   implicit/what-invertible-derivative-give: geo.rigidity.convex uses ana.contract.implicit-function
-  polytopes/what-face: geo.rigidity.convex uses geo.polytopes.faces
+  polytopes/what-face: geo.cauchy.rigidity uses geo.polytopes.faces, and 1 more
+  polytopes/which-counts-possible: geo.cauchy.rigidity uses geo.polytopes.balinski
 isoperimetric/why-circle:
   fourier-series/what-smoothness-coefficients: ana.fourier.isoperimetric uses ana.fourier.smooth, and 1 more
   fourier-series/why-coefficients-determine-function: ana.fourier.isoperimetric uses ana.fourier.parseval, and 1 more
@@ -1902,10 +1900,7 @@ varieties-dict/which-classical-curves-surfaces-should:
 bezout/what-many-common-points-force:
   bezout/how-one-count-meeting-point: geo.plane-curves.inflection uses geo.plane-curves.bezout, and 2 more
 bezout/what-curve-look-like-at:
-  completion/what-completion: ring.completion.node uses ring.completion.exact
   completion/when-factorisation-lift: ring.completion.node uses ring.completion.hensel, and 1 more
-  polynomials/what-content-polynomial-carry: ring.completion.node uses ring.content.ufd
-  polynomials/why-unique-factorisation-pass-polynomials: ring.completion.node uses ring.content.inheritance
 cubic-group/why-addition-associative:
   bezout/how-one-count-meeting-point: geo.plane-curves.nine-points uses geo.plane-curves.bezout
   bezout/what-many-common-points-force: geo.plane-curves.nine-points uses geo.plane-curves.noether
@@ -1923,6 +1918,17 @@ riemann-surfaces/what-counting-branch-points-give:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 1 more
   coverings/what-can-lifted: geo.riemann-surfaces.riemann-hurwitz uses top.coverings.criterion, and 1 more
   riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-surfaces.canonical uses geo.riemann-surfaces.residues, and 1 more
+riemann-surfaces/what-corrects-count:
+  residues/what-happens-near-hole: geo.riemann-roch.principal-parts uses ana.complex.residue
+  riemann-surfaces/what-counting-branch-points-give: geo.riemann-roch.theorem uses geo.riemann-surfaces.canonical
+  riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-roch.principal-parts uses geo.riemann-surfaces.residues, and 2 more
+riemann-surfaces/which-points-are-zeros-and-poles:
+  holomorphic/how-rigid-such-function: geo.riemann-roch.jacobian uses ana.complex.open-mapping
+  implicit/what-invertible-derivative-give: geo.riemann-roch.jacobian uses ana.contract.inverse-function
+  residues/what-happens-near-hole: geo.riemann-roch.abel uses ana.complex.residue
+  riemann-surfaces/what-corrects-count: geo.riemann-roch.jacobian uses geo.riemann-roch.theorem
+  riemann-surfaces/what-counting-branch-points-give: geo.riemann-roch.abel uses geo.riemann-surfaces.canonical
+  riemann-surfaces/what-one-complex-coordinate-force: geo.riemann-roch.abel uses geo.riemann-surfaces.degree, and 1 more
 schemes/what-affine-scheme:
   sheaves/what-sheaf: geo.schemes.closed-immersions uses top.sheaves.stalks, and 1 more
 schemes/what-scheme-known-by:

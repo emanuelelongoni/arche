@@ -13,7 +13,7 @@ assumes:
   - {atom: grp.products.crt, capability: apply}
 ---
 
-Modulo $9$ the powers of $2$ are $2, 4, 8, 7, 5, 1$. These are all six units. Modulo $8$ the square of every unit is $1$. Modulo $15$ there are eight units, and no power beyond the fourth is needed to come back to $1$: no unit has an order above $4$.
+Modulo $9$ the powers of $2$ are $2, 4, 8, 7, 5, 1$. These are all six units. Modulo $8$ the square of every unit is $1$. Modulo $15$ there are eight units, and the fourth power of each of them is $1$.
 
 So $9$ behaves like a prime, though it is not one, and $8$ and $15$ do not. What decides?
 
@@ -51,7 +51,7 @@ $\varphi(360) = \varphi(8)\varphi(9)\varphi(5) = 4 \cdot 6 \cdot 4 = 96$.
 Now we see what goes wrong modulo $15$. The units form a product of a cyclic group with two elements and a cyclic group with four. A product of two finite cyclic groups is cyclic only if their orders have no common divisor except $1$. Here both orders are even.
 
 :::pause
-Let $n$ be divisible by two different odd primes, or by $4$ and an odd prime. Show that the units modulo $n$ are not cyclic. You may use that every subgroup of a cyclic group is cyclic.
+Let $n$ be divisible by two different odd primes, or by $4$ and an odd prime. Show that the units modulo $n$ are not cyclic.
 +++
 Then $n$ is a product of two factors $q$ and $m$ without a common divisor except $1$, both larger than $2$: take for $q$ the full power of an odd prime. For every $m > 2$ the number $\varphi(m)$ is even, because $-1$ is a unit of order two, and the order of an element divides the order of the group. So both factors of $(\mathbb{Z}/q)^\times \times (\mathbb{Z}/m)^\times$ have an element $-1$ of order two. In the product $(-1, 1)$ and $(1, -1)$ generate two different subgroups with two elements. In a cyclic group there is only one.
 :::
@@ -86,7 +86,7 @@ So $u' = u + p \cdot (\ldots)$, and this is not divisible by $p$. Repeat this $k
 For an odd prime $p$ and $e \ge 1$, the unit $1 + p$ has order $p^{e-1}$ modulo $p^e$. For $e \ge 2$, the unit $5 = 1 + 4$ has order $2^{e-2}$ modulo $2^e$.
 :::
 
-For $1 + p$ we have $j = 1$. The power with the exponent $p^{e-1}$ is $1$ modulo $p^e$, and the one with the exponent $p^{e-2}$ is not. So the order divides $p^{e-1}$, but not $p^{e-2}$. For $5$ we have $p = 2$ and $j = 2$, and the argument is the same.
+For $1 + p$ we have $j = 1$. Let $e \ge 2$; for $e = 1$ there is nothing to show. The power with the exponent $p^{e-1}$ is $1$ modulo $p^e$, and the one with the exponent $p^{e-2}$ is not. So the order divides $p^{e-1}$, but not $p^{e-2}$. For $5$ we have $p = 2$ and $j = 2$, and the argument is the same from $e = 3$ on.
 
 ## Powers of an odd prime
 
@@ -133,7 +133,7 @@ So the numbers $5^i$ and $-5^i$ are all different, and together they are [all th
 Let $e \ge 3$. Every unit modulo $2^e$ is $5^i$ or $-5^i$ with $0 \le i < 2^{e-2}$, and in only one way. The group of units is the direct product of $\langle -1 \rangle$, with $2$ elements, and $\langle 5 \rangle$, with $2^{e-2}$ elements. It is not cyclic.
 :::
 
-The reason why $2$ is different can be seen in the lemma. There we had to assume that $j \ge 2$. For $3 = 1 + 2$ we get $3^2 = 9 = 1 + 8$, and two factors $2$ have appeared at once.
+The reason why $2$ is different can be seen above, where one more factor $p$ appeared each time. For $p = 2$ we had to assume that $j \ge 2$. One of the problems asks what happens for $j = 1$.
 
 ## The answer
 
@@ -147,12 +147,12 @@ For the numbers in the list, the group is trivial, or it has two elements, or it
 Let $n$ be any other number. If $n$ is a power of $2$, it is at least $8$, and the group is not cyclic. Otherwise $n$ is divisible by two odd primes, or by $4$ and an odd prime. Then it splits into two factors of even order, and it has two subgroups with two elements.
 :::
 
-If the group is not cyclic, one can still ask for the largest order of a unit. In a product, the order of an element is the least common multiple of the orders of its entries. So take in each factor an element of the largest order.
+If the group is not cyclic, one can still ask for the largest order of a unit. In a product, the order of an element is the least common multiple of the orders of its entries. In a cyclic factor every order divides the largest one. So if the factors are cyclic, take a generator in each.
 
 :::pause
-What is the largest order of a unit modulo $15$? And modulo $35$?
+What is the largest order of a unit modulo $35$?
 +++
-Modulo $15$ the factors are cyclic with $2$ and $4$ elements, so the largest order is $4$. Modulo $35$ they are cyclic with $4$ and $6$ elements, and the largest order is $\operatorname{lcm}(4, 6) = 12$. There are $24$ units.
+The factors are cyclic with $4$ and $6$ elements, so the largest order is $\operatorname{lcm}(4, 6) = 12$. There are $24$ units.
 :::
 
 ## What to take with you
@@ -160,9 +160,11 @@ Modulo $15$ the factors are cyclic with $2$ and $4$ elements, so the largest ord
 - To understand something modulo $n$, split $n$ into powers of primes. First ask what happens at each of them, then what the parts do together.
 - To find the order of an element, follow exactly how many factors $p$ there are. That something is divisible by $p^k$ is only half of what one needs; one must also know that it is not divisible by $p^{k+1}$.
 - In an abelian group, build an element of large order from elements whose orders have no common divisor.
-- To show that a finite group is not cyclic, find two subgroups with two elements.
+- If a finite group has two subgroups of the same size, for instance with two elements, it is not cyclic.
 
 ## Problems
+
+Here $C_m$ is a cyclic group with $m$ elements.
 
 ::problem x.grp.homs.aut-of-cyclic.07
 

@@ -46,7 +46,7 @@ Let $G$ be a cyclic group with $n$ elements. For each divisor $d$ of $n$ there a
 :::
 
 :::atom grp.foundations.generators-of-cyclic | The generators
-Let $g$ have order $n$. The element $g^k$ generates $\langle g \rangle$ exactly when $\gcd(k, n) = 1$. So there are $\varphi(n)$ generators. If $g$ has infinite order, only $g$ and $g^{-1}$ generate $\langle g \rangle$.
+Let $g$ have order $n$. The element $g^k$ generates $\langle g \rangle$ exactly when $\gcd(k, n) = 1$. So there are $\varphi(n)$ generators. If $g$ has infinite order, only $g$ and $g^{-1}$ generate $\langle g \rangle$, for $g$ is a power of $g^k$ only if $k$ divides $1$.
 :::
 
 Every fraction $\frac{k}{n}$ has one denominator in lowest terms, and every element has one order. So if we add up the numbers $\varphi(d)$ for all divisors $d$ of $n$, we have counted everything once.
@@ -68,15 +68,15 @@ In a finite group the number of elements of order $d$ is $\varphi(d)$ times the 
 :::
 
 :::atom grp.foundations.eg-q8-and-a4-by-cyclic-subgroups | Two groups that are not cyclic
-In the group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ of the quaternions there are six elements of order $4$. As $\varphi(4) = 2$, they form [three blocks][^blocks], $\pm i$, $\pm j$ and $\pm k$, and there are three cyclic subgroups with four elements.
+In the group $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ of the quaternions $i^2 = j^2 = k^2 = -1$. So there are six elements of order $4$. As $\varphi(4) = 2$, they form [three blocks][^blocks], $\pm i$, $\pm j$ and $\pm k$, and there are three cyclic subgroups with four elements.
 
-In $A_4$ there are eight elements of order $3$. As $\varphi(3) = 2$, there are four subgroups with three elements.
+In $A_4$, the group of the even permutations of four points, there are eight elements of order $3$: one of the points stays, and the others go round in one of two directions. As $\varphi(3) = 2$, there are four subgroups with three elements.
 :::
 
 [^blocks]: ![blocks]
   On the left the elements of a cyclic group with eight elements, sorted by their orders, on the right those of $Q_8$. Each frame is a block, that is, the set of all generators of one cyclic subgroup.
 
-In both groups of the picture there are eight elements to be placed. In the cyclic group there is one block for each divisor of $8$. In $Q_8$ the block for $8$ is missing, and so there must be more blocks for another divisor. This is the idea that we need: if there is never more than one block, then none can be missing.
+In both groups of the picture there are eight elements to be placed. In the cyclic group there is one block for each divisor of $8$. In $Q_8$ the block for $8$ is missing, and so there must be more blocks for another divisor. What if there were never more than one block?
 
 :::pause
 Let $G$ be a finite group with $n$ elements, and suppose that for each divisor $d$ of $n$ there is at most one block of elements of order $d$. Show that $G$ has an element of order $n$.
@@ -123,7 +123,7 @@ Nothing was assumed about commutativity. That $G$ is abelian comes out at the en
 :::atom grp.foundations.eg-solution-counts-mod-7-8-15 | Three groups of units
 The residues modulo $n$ that have no common divisor with $n$ except $1$ form a group under multiplication, the *units* modulo $n$.
 
-- Modulo $7$ there are six units. The equations $x^2 = 1$ and $x^3 = 1$ have the solutions $1, 6$ and $1, 2, 4$. So the group is cyclic.
+- Modulo $7$ there are six units. The equations $x^2 = 1$ and $x^3 = 1$ have the solutions $1, 6$ and $1, 2, 4$. For $d = 1$ and $d = 6$ there cannot be too many solutions. So the group is cyclic.
 - Modulo $8$ there are the four units $1, 3, 5, 7$, and $x^2 = 1$ for all of them. So the group is not cyclic.
 - Modulo $15$ there are eight units, and $x^2 = 1$ has the solutions $1, 4, 11, 14$. So the group is not cyclic.
 :::
@@ -181,6 +181,8 @@ The primes that divide $12$ are $2$ and $3$, so we compute the powers with the e
 - To find out whether an element has order $n$, when you know that its order divides $n$, test the numbers $\frac{n}{q}$ only.
 
 ## Problems
+
+$S_4$ is the group of all permutations of four points, and $A_5$ the group of the even permutations of five points. Recall that a permutation is even if its cycles of even length are even in number, and that its order is the least common multiple of the lengths of its cycles.
 
 ::problem x.grp.foundations.generators-and-totient.11
 

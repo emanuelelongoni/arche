@@ -9,9 +9,9 @@ body: |-
 
   $$(p - 1)! \equiv g^{0 + 1 + \dots + (p - 2)} = g^{(p-1)(p-2)/2} = h^{\,p-2}$$
 
-  with $h = g^{(p-1)/2}$. Here $(p - 1)/2$ is an integer because $p$ is odd. Now $h^2 = g^{p-1} \equiv 1$, and $h \not\equiv 1$ because $0 < (p - 1)/2 < p - 1 = |g|$. The congruence $x^2 \equiv 1 \pmod p$ has only the solutions $1$ and $-1$ ([[grp.foundations.pair-square-roots-of-one-mod-7-and-mod-8]], Case 1, or [[grp.foundations.root-bound-mod-p]]), so $h \equiv -1$. As $p - 2$ is odd, $(p - 1)! \equiv (-1)^{p-2} = -1 \pmod p$. $\blacksquare$
+  with $h = g^{(p-1)/2}$. Here $(p - 1)/2$ is an integer because $p$ is odd. Now $h^2 = g^{p-1} \equiv 1$, and $h \not\equiv 1$ because $0 < (p - 1)/2 < p - 1$, the order of $g$. The congruence $x^2 \equiv 1 \pmod p$ has only the solutions $1$ and $-1$ ([[grp.foundations.root-bound-mod-p]]), so $h \equiv -1$. As $p - 2$ is odd, $(p - 1)! \equiv (-1)^{p-2} = -1 \pmod p$. $\blacksquare$
 
-  The statement is Wilson's theorem, [[grp.foundations.wilson-theorem]]. Its other proof pairs each unit with its inverse and uses only that $\pm 1$ are the units equal to their own inverses; the proof above uses the full strength of the theorem on primitive roots and gives in passing that $g^{(p-1)/2} \equiv -1$ for every primitive root $g$.
+  The statement is known as [[grp.foundations.wilson-theorem]]. Its other proof pairs each unit with its inverse and uses only that $\pm 1$ are the units equal to their own inverses; the proof above uses the full strength of the theorem on primitive roots and gives in passing that $g^{(p-1)/2} \equiv -1$ for every primitive root $g$.
 source:
   path: lessons/groups/foundations/14-cyclic-by-counting.md
   first: 696

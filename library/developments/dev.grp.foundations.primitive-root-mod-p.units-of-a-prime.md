@@ -72,10 +72,10 @@ Prove that the group is cyclic.
 Let $d$ be a divisor of $p - 1$. The units with $x^d = 1$ are roots of the polynomial $X^d - 1$. Its degree is $d$ and its leading coefficient is $1$. So there are at most $d$ of them. A finite group in which this holds for every $d$ is cyclic.
 :::
 
-The proof does not say which number is a primitive root. No simple formula for one is known. But a number that is given can be tested quickly.
+The proof does not say which number is a primitive root. No simple formula for one is known. But a number that is given can be tested quickly, if one knows the primes that divide $p - 1$.
 
 :::atom grp.foundations.eg-generators-mod-small-primes | Looking for a primitive root
-To test $g$ modulo $p$, compute $g^{(p-1)/q}$ for the primes $q$ that divide $p - 1$. None of these powers may be $1$.
+To test $g$ modulo $p$, compute $g^{(p-1)/q}$ for the primes $q$ that divide $p - 1$. None of these powers may be $1$. This is enough, since a proper divisor of $p - 1$ divides one of the numbers $\frac{p-1}{q}$.
 
 - Modulo $11$ the exponents are $5$ and $2$. We have $2^5 = 32 = 10$ and $2^2 = 4$. So $2$ is a primitive root.
 - Modulo $17$ the only exponent is $8$. We have $2^4 = 16 = -1$, so $2^8 = 1$, and $2$ fails. But $3^4 = 81 = 13 = -4$, so $3^8 = 16 = -1$. So $3$ is a primitive root.
@@ -104,23 +104,21 @@ For every $d \ge 1$, the elements of $G$ with $x^d = 1$ are roots of $X^d - 1$. 
 :::atom grp.foundations.eg-units-of-the-field-with-nine-elements | A field with nine elements
 Take all $a + bi$ with $a$ and $b$ modulo $3$, and compute with $i^2 = -1$. This is a field. If $a$ and $b$ are not both $0$, then $a^2 + b^2$ is not $0$ modulo $3$, and one can divide by $a + bi$ as with complex numbers.
 
-The eight nonzero elements form a cyclic group. One generator is $1 + i$. Its powers are, [in order][^nine],
-
-$$1 + i,\ \ 2i,\ \ 1 + 2i,\ \ 2,\ \ 2 + 2i,\ \ i,\ \ 2 + i,\ \ 1 .$$
+The eight nonzero elements form a cyclic group. One generator is $1 + i$. Its powers run [through all eight][^nine]. For $(1 + i)^2 = 2i$ and $(1 + i)^4 = (2i)^2 = -4 = 2$, and this is not $1$. As $2$ is the only prime that divides $8$, no other power need be tested.
 :::
 
 [^nine]: ![nine]
   The field with nine elements, with $a$ to the right and $b$ upwards. Each nonzero element carries its exponent as a power of $1 + i$.
 
 :::pause
-Test with a single power that $1 + i$ is a generator.
+Is $i$ a generator too? And $2 + i$? Use the picture.
 +++
-The only prime that divides $8$ is $2$. So we need only $(1 + i)^4$. We have $(1 + i)^2 = 2i$ and $(2i)^2 = -4 = 2$. This is not $1$.
+Here $i$ is the sixth power of $1 + i$, and $6$ and $8$ have the common divisor $2$. So $i$ is not a generator. Indeed $i^4 = 1$. But $2 + i$ is the seventh power, and it is a generator.
 :::
 
 ## Where the proof breaks
 
-Both conditions on the number system are needed.
+The proof used that a product is $0$ only if a factor is. In the identity for $x^k - c^k$ it used also that $xc = cx$. Both are needed.
 
 :::atom grp.foundations.false-units-mod-n-cyclic | Without the prime
 *"The units modulo $n$ form a cyclic group for every $n$."*
@@ -133,17 +131,17 @@ For $n = 4$ and $n = 6$ the same step is not allowed either, and yet the units f
 :::atom grp.foundations.false-finite-subgroup-of-division-ring | Without the commutative law
 *"If in a number system every element except $0$ has an inverse, then every finite group of nonzero elements is cyclic."*
 
-In the quaternions every element except $0$ has an inverse. But the group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ is not cyclic. The polynomial $X^2 + 1$ has six roots in it.
+The quaternions are the numbers $a + bi + cj + dk$ with real $a, b, c, d$, where $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. Every element except $0$ has an inverse. But the group $\lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ is not cyclic. The polynomial $X^2 + 1$ has six roots in it.
 :::
 
 :::pause
-In which line of the proof is the commutative law used? Take $f(X) = X^2 + 1$ and the root $c = i$, and put in $x = j$.
+See how the identity fails for the quaternions. Take $f(X) = X^2 + 1$ and the root $c = i$, and put in $x = j$.
 +++
-In the identity $x^k - c^k = (x - c)(x^{k-1} + \cdots + c^{k-1})$. For the quaternions
+The identity would say that $j^2 - i^2 = (j - i)(j + i)$. But
 
 $$(j - i)(j + i) = j^2 + ji - ij - i^2 = ji - ij = -2k .$$
 
-But $j^2 - i^2 = 0$. So the product is not the difference of the squares.
+And $j^2 - i^2 = 0$.
 :::
 
 ## What to take with you

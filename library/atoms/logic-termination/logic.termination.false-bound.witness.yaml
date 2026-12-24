@@ -20,7 +20,7 @@ body: |-
 
   *What is true*
 
-  If only loops are allowed whose number of rounds is fixed when they begin, the running time is primitive recursive.
+  Replace the while-loops by counted loops "repeat $x$ times $P$", where the value of $x$ is read once, when the loop begins. Then the running time is primitive recursive. For the final values of the variables and the number of steps are primitive recursive functions of the values at the start. This follows by induction on the construction of the program. For a counted loop one repeats the functions that belong to $P$ and adds up the steps, by primitive recursion on the number of rounds.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

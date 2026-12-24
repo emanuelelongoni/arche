@@ -7,7 +7,7 @@ gist: Remove the first letters along a subsequence where they increase, and get 
 body: |-
   *The idea*
 
-  This is the proof for finite alphabets in [[logic.automata.higman]]. There infinitely many words begin with the same letter. Here the first letters have an increasing subsequence.
+  This is the method of [[logic.automata.higman.proof]], where the alphabet is finite. There infinitely many words begin with the same letter. Here the first letters have an increasing subsequence.
 
   *The argument*
 
@@ -27,9 +27,9 @@ requires:
 - atom: logic.termination.well-quasi-order
   capability: apply
   reason: Find a subsequence with increasing first letters.
-- atom: logic.automata.higman
+- atom: logic.automata.higman.proof
   capability: read
-  reason: Compare with the case of a finite alphabet.
+  reason: Compare with the minimal bad sequence for a finite alphabet.
 parts:
 - id: idea
   title: The idea

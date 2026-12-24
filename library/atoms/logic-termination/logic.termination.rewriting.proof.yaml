@@ -14,7 +14,9 @@ body: |-
 
   Write $M\to N$ if $N$ arises from $M$ by one step as in (a). Call $M$ *good* if no infinite sequence $M\to M_1\to M_2\to\cdots$ starts at $M$. So $M$ is good if and only if all $N$ with $M\to N$ are good. Write $M+x$ if one occurrence of $x$ is added to $M$.
 
-  *Step 1.* If $M$ is good, then $M+x$ is good for every $x\in X$. We use induction on $x$, so let this be true for all $y<x$ and all good multisets. For fixed $x$ we use a second induction. As there is no infinite sequence of steps from $M$, we may assume that $N+x$ is good for all $N$ with $M\to N$. Consider a step from $M+x$. If it takes out an element of $M$, the result is $N+x$ with $M\to N$, which is good. If it takes out $x$, the result is $M+y_1+\cdots+y_s$ with $y_i<x$. By the first induction $M+y_1$ is good, then $M+y_1+y_2$, and so on. So every step from $M+x$ leads to a good multiset, and $M+x$ is good.
+  We use induction in this form. Let $Y$ be a set with a relation $<$ without an infinite decreasing sequence, and let a property hold for $y\in Y$ whenever it holds for all $z<y$. Then it holds for all $y\in Y$. For if it failed for $y_0$, it would fail for some $y_1<y_0$, then for some $y_2<y_1$, and so on. This is [[grp.order.well-founded-induction]] for a relation that need not be transitive.
+
+  *Step 1.* If $M$ is good, then $M+x$ is good for every $x\in X$. We use induction on $x$, so let this be true for all $y<x$ and all good multisets. For fixed $x$ we use a second induction, on the set of the good multisets, where $N$ counts as smaller than $M$ if $M\to N$. There is no infinite decreasing sequence, by the definition of good. So we may assume that $N+x$ is good for all $N$ with $M\to N$. Consider a step from $M+x$. If it takes out an element of $M$, the result is $N+x$ with $M\to N$, which is good. If it takes out $x$, the result is $M+y_1+\cdots+y_s$ with $y_i<x$. By the first induction $M+y_1$ is good, then $M+y_1+y_2$, and so on. So every step from $M+x$ leads to a good multiset, and $M+x$ is good.
 
   *Step 2.* Part (a) holds. The empty multiset is good, since no step starts there. Every finite multiset arises from it by adding elements one at a time, so it is good by the first step.
 
@@ -26,8 +28,8 @@ references: []
 proves: logic.termination.rewriting
 requires:
 - atom: grp.order.well-founded-induction
-  capability: apply
-  reason: Prove a property of an element from the property of all smaller ones.
+  capability: read
+  reason: Know induction over an order without infinite decreasing sequences.
 parts:
 - id: idea
   title: The idea

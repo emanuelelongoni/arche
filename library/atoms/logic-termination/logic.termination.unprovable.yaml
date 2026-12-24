@@ -8,15 +8,25 @@ gist: Some statements about finite objects are true, but the usual axioms for th
 body: |-
   These results are quoted. They are not proved in this library.
 
-  *Peano's axioms.* These are the usual axioms for $0$, successor, sum and product, with induction for every formula. Suppose that they prove that a certain program halts for every input $n$. Then the running time of this program is dominated by $f_\alpha$ for some $\alpha<\varepsilon_0$, where $f_\alpha$ belongs to [[logic.termination.fast-growing]]. If induction is allowed only for formulas that say "there is a number with a decidable property", the running time is even bounded by a primitive recursive function.
+  *Peano's axioms.* These are the usual axioms for $0$, successor, sum and product, with induction for every formula in this language. Suppose that they prove that a certain program halts for every input $n$. Then the running time of this program is dominated by $f_\alpha$ for some $\alpha<\varepsilon_0$, where $f_\alpha$ belongs to [[logic.termination.fast-growing]] (Kreisel, Schwichtenberg, Wainer).
 
-  *Goodstein's theorem.* Kirby and Paris showed in 1982 that Peano's axioms do not prove [[logic.sets.goodstein]]. The length of the sequence that starts with $n$, as a function of $n$, is not dominated by any $f_\alpha$ with $\alpha<\varepsilon_0$.
+  *Less induction.* Call a formula *bounded* if its quantifiers have only the forms "for all $z<t$" and "there is $z<t$" with a term $t$. The system $I\Sigma_1$ has the same axioms, but induction only for formulas of the form "there are $y_1,\ldots,y_k$ with $\varphi$", where $\varphi$ is bounded. This is a condition on the form of the formula, not on the set that it describes. If $I\Sigma_1$ proves that a program halts for every input, its running time is a primitive recursive function (Parsons, Mints, Takeuti).
+
+  *Goodstein's theorem.* Kirby and Paris showed in 1982 that Peano's axioms do not prove [[logic.sets.goodstein]]. More precisely, let $L(n)$ be the number of members of the sequence that starts with $n$. Then $L$ dominates every computable function for which Peano's axioms prove that some program computes it and halts for every input. In particular $L$ dominates $f_\alpha$ for every $\alpha<\varepsilon_0$.
 
   *The hydra.* In the same paper they showed this for the hydra in [[logic.sets.hydra]], in the version where it grows $n$ new copies in the round with the number $n$. The statement that every computable strategy of Hercules wins against it can be expressed in the language of arithmetic, and Peano's axioms do not prove it.
 
-  *Trees.* Friedman showed that the finite form of Kruskal's theorem in [[x.logic.termination.finite-kruskal]] is not provable in Peano's axioms, and not even in a certain much stronger system that also speaks about sets of numbers.
+  *Trees.* Friedman considered finite trees with a root and without an order of the branches. Let $S\preceq T$ if there is an injective map from the vertices of $S$ to those of $T$ that keeps the order given by the root and the last common vertex of every two vertices. He showed that the system $ATR_0$ does not prove: for every $k$ there is $n$ such that for all such trees $T_1,\ldots,T_n$, where $T_i$ has at most $k+i$ vertices, there are $i<j$ with $T_i\preceq T_j$. The system $ATR_0$ also speaks about sets of numbers. It is much stronger than Peano's axioms and proves all their theorems.
+
+  So $ATR_0$ does not prove the statement in [[x.logic.termination.finite-kruskal]] either. For from that statement one gets Friedman's by a short argument. The case $k=0$ follows from $k=1$. For $k\ge1$ choose an order of the branches at every vertex. The statement gives $i<j$ with $T_i\le T_j$. By the two rules for $\le$ this gives an injective map of the vertices. It keeps last common vertices, because different branches at a vertex go into different branches at its image. Now forget the orders.
 
   In each case the theorem has a proof with ordinals or with infinite sequences, such as those in this library.
+
+  *The choice of the sequences.* The sources use $\omega^{\delta+1}[n]=\omega^\delta n$, and we use $\omega^\delta(n+1)$. Let $h_\alpha$ be the functions of the sources. Their member with the number $n+1$ is our $\lambda[n]$. By induction on $\alpha$ we get
+  $$h_\alpha(n)\le f_\alpha(n)\ \text{ for }n\ge1,\qquad f_\alpha(n)<h_\alpha(n+1)\ \text{ for }n\ge0.$$
+  For $\alpha=0$ this is clear. For $\alpha+1$ use the induction repeatedly, and that the functions increase. For a limit ordinal $\lambda$ and $n\ge1$ we have $h_\lambda(n)=h_{\lambda[n-1]}(n)\le f_{\lambda[n-1]}(n)\le f_{\lambda[n]}(n)=f_\lambda(n)$ by the second and third step of [[logic.termination.hierarchy.proof]], and $f_\lambda(n)=f_{\lambda[n]}(n)<h_{\lambda[n]}(n+1)=h_\lambda(n+1)$. So a function that is dominated by $h_\alpha$ is dominated by $f_\alpha$. And Peano's axioms prove that $n\mapsto h_\alpha(n+1)$ can be computed for every $n$, so $L$ dominates this function and with it $f_\alpha$.
+
+  *Sources read.* A. E. Caicedo, *Goodstein's function*, Revista Colombiana de Matemáticas 41 (2007), 381–391: Fact 1.8 and Theorem 1.9 (from Wainer, 1970) for Peano's axioms, and page 385 and Theorem 1.11 for $L$. W. Buchholz and S. S. Wainer, *Provably computable functions and the fast growing hierarchy*, Contemporary Mathematics 65 (1987), 179–198, for the same bound in Theorems 3 and 5. F. Ferreira, *A simple proof of Parsons' theorem*, Notre Dame Journal of Formal Logic 46 (2005), 83–91, for $I\Sigma_1$. [arXiv:2102.13141](https://arxiv.org/abs/2102.13141) for the hydra. Y. Cheng's survey [arXiv:2401.12531](https://arxiv.org/abs/2401.12531), version 1, section 3.2.1, for the trees; it refers to S. G. Simpson, *Nonprovability of certain combinatorial properties of finite trees*. The papers of Kirby and Paris, Parsons, Simpson and Wainer were not consulted.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -34,6 +44,12 @@ requires:
 - atom: x.logic.termination.finite-kruskal
   capability: read
   reason: Know the finite form of the tree theorem.
+- atom: logic.termination.hierarchy.proof
+  capability: read
+  reason: Know how the values change when a fundamental sequence is shifted by one place.
+- atom: logic.termination.kruskal
+  capability: read
+  reason: Know the relation between trees with ordered branches.
 relations:
 - relation: illuminates
   target: logic.diagonal.incompleteness

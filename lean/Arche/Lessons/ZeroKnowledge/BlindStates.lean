@@ -157,6 +157,16 @@ lemma graphWord_eq (G : Graph N) : graphWord G = matrixWord G (List.finRange N) 
   classical
   simp only [graphWord, matrixWord, List.ofFn_eq_map]
 
+/-- An order of all vertices is a permutation. -/
+lemma exists_perm {o : List (Fin N)} (ho : o.Perm (List.finRange N)) :
+    ∃ σ : Perm N, o = (List.finRange N).map σ := by
+  have hl : o.length = N := by simpa using ho.length_eq
+  have hn : o.Nodup := ho.nodup_iff.mpr (List.nodup_finRange N)
+  let f (i : Fin N) : Fin N := o[i.val]'(by rw [hl]; exact i.2)
+  have hf : Injective f := fun i j e => Fin.ext ((hn.getElem_inj_iff).mp e)
+  exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf),
+    List.ext_getElem (by simp [hl]) fun i h₁ h₂ => by simp [f]⟩
+
 /-- An order of all vertices is a permutation, so two equal matrices give an isomorphism. -/
 lemma iso_of_matrixWord {G₀ G₁ : Graph N} {o o' : List (Fin N)} (ho : o.Perm (List.finRange N))
     (ho' : o'.Perm (List.finRange N)) (h : matrixWord G₀ o = matrixWord G₁ o') :
@@ -166,16 +176,8 @@ lemma iso_of_matrixWord {G₀ G₁ : Graph N} {o o' : List (Fin N)} (ho : o.Perm
       o'.map fun i => o'.map fun j => decide (G₁.Adj i j) := by
     have := congrArg readList h
     simpa only [matrixWord, readList_listWord] using this
-  have order {o : List (Fin N)} (ho : o.Perm (List.finRange N)) :
-      ∃ σ : Perm N, o = (List.finRange N).map σ := by
-    have hl : o.length = N := by simpa using ho.length_eq
-    have hn : o.Nodup := ho.nodup_iff.mpr (List.nodup_finRange N)
-    let f (i : Fin N) : Fin N := o[i.val]'(by rw [hl]; exact i.2)
-    have hf : Injective f := fun i j e => Fin.ext ((hn.getElem_inj_iff).mp e)
-    exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hf),
-      List.ext_getElem (by simp [hl]) fun i h₁ h₂ => by simp [f]⟩
-  obtain ⟨σ, rfl⟩ := order ho
-  obtain ⟨τ, rfl⟩ := order ho'
+  obtain ⟨σ, rfl⟩ := exists_perm ho
+  obtain ⟨τ, rfl⟩ := exists_perm ho'
   simp only [List.map_map] at h'
   have adj (i j : Fin N) : G₀.Adj (σ i) (σ j) ↔ G₁.Adj (τ i) (τ j) := by
     have h₁ := (List.map_inj_left.mp h') i (List.mem_finRange i)

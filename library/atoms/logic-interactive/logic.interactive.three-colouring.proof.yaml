@@ -59,3 +59,14 @@ hypotheses:
 - hypothesis: $\pi$ is uniform and new in each round
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/ColouringZK.lean
+  declaration: Arche.Lessons.ZeroKnowledge.ColouringZK.three_colouring
+  scope: 'All three parts, with locked boxes as an idealised device (contents fixed before the question, only opened
+    contents are seen). Part (c) is the full definition of perfect zero knowledge with polynomial-time machines,
+    for T(|x|) rounds with any polynomial T, including verifiers V* that name no edge or stop early. The replacement
+    of boxes by commitments is not formalised. Condition (b) is proved as: states of polynomial length, a polynomial
+    expected number of actions, and each action a polynomial-time function of the state; that the expected number
+    of machine steps is then polynomial is one line of multiplication, given in the header of PerfectZK.lean and
+    not as a theorem. Parts (a) and (b) are proved for t rounds with graphs as mathematical objects, not for messages
+    written as words.'

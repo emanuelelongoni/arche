@@ -18,7 +18,9 @@ import Arche.Lessons.SumCheck.Counting
 import Arche.Lessons.SumCheck.Example
 import Arche.Lessons.SumCheck.NoSolutions
 import Arche.Lessons.SumCheck.Protocol
+import Arche.Lessons.ZeroKnowledge.ColouringZK
 import Arche.Lessons.ZeroKnowledge.Hexagon
+import Arche.Lessons.ZeroKnowledge.IsomorphismZK
 import Arche.Lessons.ZeroKnowledge.NoCoins
 import Arche.Lessons.ZeroKnowledge.NonIsomorphismIP
 import Arche.Lessons.ZeroKnowledge.Repetition

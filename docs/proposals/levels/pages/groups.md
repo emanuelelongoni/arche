@@ -742,7 +742,7 @@ Series, their factors, and what the factors do and do not decide.
 5. **For which sets of primes does a group have a subgroup of exactly that part of its order?** 7 atoms.
    - *Needs, traced:* [Why do coprime orders always split?](#cocycle) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [When do two subgroups permute?](#fibres) · [How large is a product of two subgroups?](#fibres) · [Which subgroups does a quotient have?](#homs) · [How do indices multiply and intersect?](#index) · [What are the chief factors and maximal subgroups of a soluble group?](#solvable) · [Which groups are built from abelian layers?](#solvable) · [What happens to Sylow subgroups in subgroups and quotients?](#sylow)
 6. **What does it mean that every chief factor is cyclic?** *(tangent)* 9 atoms.
-   - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [How large is a product of two subgroups?](#fibres) · [What does dividing out the kernel leave?](#homs) · [Which subgroups does a quotient have?](#homs) · [What does a chief series see?](#minimal-normal) · [Which groups are built from abelian layers?](#solvable)
+   - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [Which subgroups does a quotient have?](#homs) · [What does a chief series see?](#minimal-normal)
    - *Missing, proof:* Huppert: a finite group whose maximal subgroups all have prime index is supersolvable. `grp.solvable.huppert-converse` proves two steps and leaves the last case.
 
 <a id="nilpotent"></a>
@@ -943,7 +943,7 @@ A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgr
 6. **What are the fourteen groups of order sixteen?** 5 atoms.
    - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does an isomorphism keep?](#homs) · [Which subgroups does a quotient have?](#homs) · [When do the powers of an element come back?](#order-of-element) · [Which $p$-groups have a cyclic subgroup of index $p$?](#p-groups) · [What does the quaternion group show?](#small-specimens)
 7. **How large can the automorphism group be?** *(tangent)* 8 atoms.
-   - *Needs, traced:* [What are the automorphisms of the smallest groups?](#aut) · [How many invertible matrices are there?](#gl) · [What do the maximal subgroups of a $p$-group meet in?](#p-groups)
+   - *Needs, traced:* [What are the automorphisms of the smallest groups?](#aut) · [How many invertible matrices are there?](#gl) · [How large must an abelian normal subgroup be?](#nilpotent) · [What do the maximal subgroups of a $p$-group meet in?](#p-groups)
    - *Missing, proof:* Gaschütz: a finite $p$-group of order at least $p^2$ has an outer automorphism of order a power of $p$. `grp.pgroups.outer-automorphism-of-p-power-order` proves the abelian case only.
 8. **What are the symmetries of a small $p$-group?** *(tangent)* 6 atoms.
    - *Needs, traced:* [What do conjugations contribute?](#aut) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [What does dividing out the kernel leave?](#homs) · [What are all the homomorphisms out of a cyclic group?](#homs)
@@ -1141,7 +1141,7 @@ It depends on the prime factors, and hardly at all on the size. For the orders w
    - *Needs* [Why are they all conjugate?](#sylow): The subgroup of order $q$ is the only one.
    - *Needs* [What does the twist of a semidirect product do?](#complements): The action turns numbers $t$ into groups.
    - *Helped by* [When do two twists give the same group?](#complements): The renaming of the generator is the simplest case of the criterion.
-2. **What are the groups of order $p^2q$?** 3 atoms.
+2. **What are the groups of order $p^2q$?** 4 atoms.
    - *Answer:* For different primes $p$ and $q$ one of the two Sylow subgroups is normal and the other is a complement. So every such group is a semidirect product, and there are two runs: the normal subgroup has order $p^2$, or it has order $q$. In each run one counts the actions up to renaming. The two groups in which nothing acts turn up in both runs and are counted once.
    - *Opening:* Suppose a group of order twelve has four subgroups of order three. They contain eight elements of order three. The four elements left over can make only one subgroup of order four.
    - *Afterwards the reader can* prove by counting elements that one Sylow subgroup is normal

@@ -1,25 +1,25 @@
 # Levels 1 to 6, drawn from the atoms
 
-**Status: 24 December 2026. The one frame for everything above the atoms. The owner ruled on 24 December that all our readings, inquiries and maps come under it, and that its order and its entries be repaired first. Opus 5.6 drew it and Opus 5.6, in another session, repaired it. No other agent has reviewed it. Nothing here is a ticket.** It extends [the atlas](../mathematics/README.md), which was drawn when the library had no analysis, to the atoms written since, and it follows [the course of our work](../course-of-work.md) for sizes and order.
+**Status: 24 December 2026. The one frame for everything above the atoms. The owner ruled on 24 December that all our readings, inquiries and maps come under it, and that its order and its entries be repaired first. Opus 5.6 drew it and Opus 5.6, in another session, repaired it. GPT-6.3 Astra reviewed the fifteen designs on 24 December, and Opus 5.6 corrected them after its 44 findings. The corrections, and everything outside the fifteen designs, have not been reviewed by another agent. Nothing here is a ticket.** It extends [the atlas](../mathematics/README.md), which was drawn when the library had no analysis, to the atoms written since, and it follows [the course of our work](../course-of-work.md) for sizes and order.
 
 | Level | Unit | Here |
 |---|---|---:|
-| 0 | Atom | 5,335 statements used, 187 atoms [still to be written](pages/atoms-to-write.md) |
-| 1 | Reading: one question, answered on a page | 1,206, of which 40 are written |
+| 0 | Atom | 5,339 statements used, 189 atoms [still to be written](pages/atoms-to-write.md) |
+| 1 | Reading: one question, answered on a page | 1,210, of which 40 are written |
 | 2 | Inquiry: a few readings round one question | 365 |
 | 3 | Treatise: inquiries that belong together | 86 |
 | 4 | Tree: a field with its own shape | 16 |
 | 5 | [Arc](pages/arcs.md): one idea carried through several trees | 14 |
 | 6 | [Atlas](pages/arcs.md#the-seven-turns-of-the-atlas): all the trees, and seven questions that turn them | 1 |
 
-Of the 1,206 readings, 1,080 have every atom written, on this branch or on an open pull request. 1,011 stand on the spine of their inquiry, 140 are tangents and 55 are bridges, which hold atoms of several inquiries on purpose.
+Of the 1,210 readings, 1,083 have every atom written, on this branch or on an open pull request. 1,013 stand on the spine of their inquiry, 141 are tangents and 56 are bridges, which hold atoms of several inquiries on purpose.
 
 ## Outline and design
 
 An inquiry stands here in one of two states.
 
 - **An outline** is a question with readings under it, and a reading is a question with a list of statements. It lives in `units/`. It says that a place is wanted. It is not enough to write from.
-- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6, and wait for the review.
+- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6. GPT-6.3 Astra has reviewed them, and they were corrected after it.
 
 A designed inquiry has a `title` of a few words, an `answer`, and says what `belongs` to it. Each of its readings has:
 
@@ -51,8 +51,8 @@ A statement may stand in several readings. Its home is the first reading on a sp
 
 | Tree | Treatises | Inquiries | Readings | Atoms to write |
 |---|---:|---:|---:|---:|
-| [Groups](pages/groups.md) | 14 | 61 | 282 | 43 |
-| [Linear algebra](pages/linear.md) | 7 | 25 | 67 | 11 |
+| [Groups](pages/groups.md) | 14 | 61 | 286 | 43 |
+| [Linear algebra](pages/linear.md) | 7 | 25 | 67 | 13 |
 | [Rings](pages/rings.md) | 6 | 27 | 98 | 14 |
 | [Fields](pages/fields.md) | 5 | 14 | 48 | 13 |
 | [Homological algebra, Lie algebras and their relatives](pages/algebra.md) | 5 | 18 | 44 | 20 |
@@ -82,15 +82,15 @@ The first draft went from the atoms upwards. Then each level was used to correct
 
 ## The order of building
 
-The owner chose on 24 December to complete the inquiries that already hold readings before new fields are opened. Whole inquiries show whether the form works, and its mistakes are cheap to correct while there are 86 readings. After that the sizes follow the ruling that work grows three to five times after each success.
+The owner chose on 24 December to complete the inquiries that already hold readings before new fields are opened. Whole inquiries show whether the form works, and its mistakes are cheap to correct while there are 89 readings. After that the sizes follow the ruling that work grows three to five times after each success.
 
 | Iteration | Adds | Readings in all | Atoms it needs first |
 |---|---|---:|---:|
 | 1 | The seven readings already proposed | 7 | 0 |
-| 2 | The fifteen inquiries that already hold readings, complete. 40 of the 86 readings are written, 22 of them in the old form | 86 | 1 |
-| 3 | The first arc from end to end, with inquiries on pieces and averages | 131 | 6 |
-| 4 | The rest of seventeen treatises, the first level 3 units | 312 | 21 |
-| 5 and later | Everything else | 1,206 | 159 |
+| 2 | The fifteen inquiries that already hold readings, complete. 40 of the 89 readings are written, 22 of them in the old form | 89 | 3 |
+| 3 | The first arc from end to end, with inquiries on pieces and averages | 134 | 6 |
+| 4 | The rest of seventeen treatises, the first level 3 units | 315 | 21 |
+| 5 and later | Everything else | 1,210 | 159 |
 
 The seven readings of iteration 1 belong to inquiries that iteration 2 completes, and are counted there. Iterations 3 and later are outlines, and will be drawn again when iteration 2 has been studied.
 

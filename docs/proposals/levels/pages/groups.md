@@ -425,7 +425,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Afterwards the reader can* say why $|X|/|G|$ is never too large, and when it is exact
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): The size of an orbit is the index of a stabiliser.
    - *Leads to* [What does averaging buy?](#complete-reducibility): The averaging operator is a projection onto what is fixed, and the formula is its trace.
-2. **How many necklaces, bracelets and coloured cubes are there?** 6 atoms.
+2. **How many necklaces, bracelets and coloured cubes are there?** **Exists:** `dev.grp.actions.orbit-counting.colourings`. 6 atoms.
    - *Answer:* A symmetry fixes a colouring exactly when each of its cycles has one colour, so it fixes $k$ to the number of its cycles. The count is a polynomial in the number of colours, and it is found by sorting the symmetries by cycles.
    - *Opening:* How many different dice can be made with the numbers one to six? How many cubes with faces in two colours? A rotation other than the identity never leaves a numbered die as it was, but it may leave a coloured cube unchanged. So only the first count is a plain division.
    - *Afterwards the reader can* find the cycles of each symmetry of a figure, and from them the number of colourings
@@ -433,7 +433,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Afterwards the reader can* count bracelets, and say where the parity of the length enters
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The formula is applied, not proved.
    - *Leads to* [What is a species?](combinatorics.md#generating): Pólya's form of the count is a polynomial that lists the colourings by the number of beads of each colour.
-3. **How many conjugates has a subgroup or an element?** 5 atoms.
+3. **How many conjugates has a subgroup or an element?** **Exists:** `dev.grp.actions.orbit-counting.conjugates`. 5 atoms.
    - *Answer:* As many as the cosets of what leaves it alone: the centraliser for an element, the normaliser for a subgroup. Hence the conjugates of a proper subgroup are too few to fill a finite group.
    - *Opening:* A subgroup $H$ and its conjugates all contain the identity. Could they still cover the whole group between them? For the rotations of space, those about one axis do.
    - *Afterwards the reader can* compute the size of a conjugacy class from a centraliser
@@ -442,7 +442,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Needs* [Why are the fibres of an orbit map cosets?](#fibres): Conjugation is an action, and the stabiliser gets a name.
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): The mean number of fixed points is one, and the identity fixes more. So some element fixes none.
    - *Leads to* [How often does each symmetry occur as a Frobenius element?](numbers.md#frobenius): Let a Galois group permute the roots of a polynomial. That an element without fixed points occurs as the Frobenius element of a good prime is a theorem of its own. Modulo such a prime the polynomial has no root.
-4. **How likely is it that two elements commute?** *(tangent)* 5 atoms.
+4. **How likely is it that two elements commute?** *(tangent)* **Exists:** `dev.grp.actions.orbit-counting.commuting`. 5 atoms.
    - *Answer:* The chance is the number of classes divided by the order of the group. If the group is not abelian it is at most five eighths, and a given number of classes is possible for finitely many finite groups only.
    - *Opening:* Pick two symmetries of a square at random, independently and each with the same chance. They commute with probability exactly $5/8$. No finite group comes closer to being abelian without being so.
    - *Afterwards the reader can* count commuting pairs through conjugacy classes
@@ -451,7 +451,7 @@ By an average. Dividing by $|G|$ is right only if every orbit is as large as the
    - *Needs* [How do you count orbits when the stabilisers differ?](#orbit-counting): It is the count of orbits for conjugation.
    - *Needs* [How many conjugates has a subgroup or an element?](#orbit-counting): Class sizes are indices of centralisers.
    - *Needs* [When may an argument pass from the quotient to the group?](#quotient-group): The centre of a non-abelian group has index at least four.
-5. **What becomes of a conjugacy class that lies in a normal subgroup?** *(tangent)* 5 atoms.
+5. **What becomes of a conjugacy class that lies in a normal subgroup?** *(tangent)* **Exists:** `dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup`. 5 atoms.
    - *Answer:* Let $x$ lie in $N \trianglelefteq G$. Its class in $G$ lies in $N$ and falls into classes of $N$, all of one size, which $G$ permutes transitively. Their number is $[G : N\,C_G(x)]$. If $N$ has prime index $p$, there are only two cases: the class stays whole, or it falls into $p$ pieces.
    - *Opening:* The eight three-cycles of $S_4$ are one class. In $A_4$ they are two classes of four, and a three-cycle is no longer conjugate to its inverse.
    - *Afterwards the reader can* decide from a centraliser whether a class splits

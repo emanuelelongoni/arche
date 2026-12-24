@@ -1,0 +1,192 @@
+---
+id: dev.grp.actions.orbit-counting.commuting
+title: How likely is it that two elements commute?
+status: draft
+commission: commuting in docs/proposals/levels/designs/orbit-counting.yaml
+purpose: >-
+  For a reader who knows conjugacy classes and centralisers: why the chance that two elements of a finite group commute
+  is the number of classes divided by the order, why it is never strictly between five eighths and one, and why only
+  finitely many finite groups have a given number of classes.
+assumes:
+  - {atom: grp.actions.orbit-counting, capability: apply}
+  - {atom: grp.cosets.class-size-is-index, capability: apply}
+  - {atom: grp.cosets.central-quotient-not-prime, capability: state}
+  - {atom: grp.cosets.index-multiplicative, capability: apply}
+---
+
+Choose two symmetries of a square at random, each of the eight with the same chance, and the second without regard to the first. How likely is it that they commute?
+
+One can see it in [a table][^grid] with a mark for each pair that commutes. There are $64$ pairs, and $40$ of them have a mark. So the chance is $\frac{40}{64} = \frac58$.
+
+[^grid]: ![grid]
+  The pairs of symmetries of a square. The rows and columns are in the order $e, r^2, r, r^3, s, r^2s, rs, r^3s$, where $r$ is a quarter turn and $s$ is a reflection. A filled square means that the two commute.
+
+If a group is abelian, the chance is $1$. Can one come nearer to $1$ than with the square, without reaching it? Can the chance be $90$ percent?
+
+## Counting the pairs
+
+Let $G$ be a finite group. In the row of $x$ the marks stand at the elements that commute with $x$. They form the centraliser $C_G(x)$. So the number of pairs is the sum of the orders of all centralisers.
+
+:::pause
+How do the elements of one conjugacy class contribute to this sum? Let the class of $x$ have $m$ elements.
++++
+The size of the class is the index of the centraliser. So $|C_G(x)| = |G|/m$. The other elements of the class have classes of the same size, for it is the same class. So each of the $m$ elements contributes $|G|/m$, and together they contribute $|G|$.
+:::
+
+So each class contributes the same number, whether it is large or small.
+
+:::atom grp.actions.commuting-pairs | Classes count the pairs
+Let $G$ be a finite group with $k$ conjugacy classes. Then there are $k|G|$ pairs $(x, y)$ of elements of $G$ with $xy = yx$. So two elements that are chosen at random, independently and each with the same chance, commute with probability
+
+$$\frac{k}{|G|} .$$
+:::
+
+:::atom grp.actions.commuting-pairs.proof-orbit-counting-for-conjugation | The average, seen again
+Let $G$ act on itself by conjugation. The orbits are the $k$ classes. An element $x$ fixes $y$ if $xyx^{-1} = y$, that is, if $x$ and $y$ commute. So the number of commuting pairs is the sum over all $x$ of the number of points that $x$ fixes. The number of orbits is the average number of fixed points. So this sum is $k|G|$.
+:::
+
+The symmetries of the square have five classes, and $\frac{5 \cdot 8}{64} = \frac58$.
+
+:::atom grp.cosets.eg-commuting-fractions | Three small groups
+
+| group | order | elements that commute with all | classes | chance |
+|---|---|---|---|---|
+| $S_3$ | $6$ | $1$ | $3$ | $\frac12$ |
+| $D_4$, the symmetries of a square | $8$ | $2$ | $5$ | $\frac58$ |
+| $Q_8$, the quaternion group | $8$ | $2$ | $5$ | $\frac58$ |
+:::
+
+## A gap below one
+
+Suppose that $G$ is not abelian. How large can the chance be?
+
+The rows of the table are of two kinds. If $x$ commutes with everything, its row is full. These $x$ form the *centre* $Z(G)$. For every other $x$ the centraliser is a subgroup different from $G$.
+
+:::pause
+How many marks can there be in the row of an element that is not in the centre?
++++
+The order of the centraliser divides $|G|$ and is smaller than $|G|$. So it is at most $\frac{|G|}{2}$. At least half of the row is empty.
+:::
+
+And how large can the centre be? It is known that $G$ is abelian if the quotient $G/Z(G)$ is cyclic. A group with one, two or three elements is cyclic. So if $G$ is not abelian, the index of the centre is at least $4$. At most a quarter of the rows is full.
+
+:::atom grp.cosets.commuting-probability | At most five eighths
+Let $G$ be a finite group that is not abelian. Two elements chosen at random, independently and each with the same chance, commute with probability at most $\frac58$. The value $\frac58$ is reached exactly when the centre has index $4$.
+:::
+
+:::atom grp.cosets.commuting-probability.proof-bound-centralisers-and-centre | Full rows and half rows
+Let $n = |G|$, and let $z$ be the number of elements in the centre. The $z$ rows of central elements have $n$ marks each. The other $n - z$ rows have at most $\frac n2$ marks each. So the number of marks is at most
+
+$$zn + (n - z)\frac n2 = \frac{n(n + z)}{2} .$$
+
+As $z \le \frac n4$, this is at most $\frac n2 \cdot \frac{5n}{4} = \frac58 n^2$.
+
+*When is it reached?* If the number of marks is $\frac58 n^2$, then $z = \frac n4$. Conversely, let $z = \frac n4$, and let $x$ be outside the centre. Its centraliser contains the centre and also $x$. So it is larger than the centre and smaller than $G$. Its index divides $4$ and is neither $4$ nor $1$. So it is $2$, and each of these rows has exactly $\frac n2$ marks. So both estimates are equalities.
+:::
+
+The proof can be read from [a square][^bound]: a quarter of the rows is full, and the other rows are half full. That makes $\frac14 + \frac34 \cdot \frac12 = \frac58$.
+
+[^bound]: ![bound]
+  The largest part of the table that can have marks if the group is not abelian. The marks need not stand on the left, but there cannot be more of them.
+
+So a finite group cannot be nearly abelian in this sense. Between $\frac58$ and $1$ there is nothing.
+
+:::pause
+Is there a group with a thousand times as many elements as the group of the square and with the same chance $\frac58$?
++++
+Yes. Take the pairs $(g, a)$ with a symmetry $g$ of the square and an element $a$ of an abelian group with $1000$ elements. Two pairs commute exactly when their first entries commute. So the chance is the same.
+:::
+
+## Few classes
+
+If one knows that a finite group has only a few classes, what can one say about the group? The size of the group is not given. But it is hidden in the classes.
+
+Let $x_1, \ldots, x_k$ be representatives of the classes, with $x_1 = e$, and let $c_i$ be the number of elements that commute with $x_i$. The class of $x_i$ has $\frac{|G|}{c_i}$ elements, and the sum of all these numbers is $|G|$. Divide by $|G|$:
+
+$$1 = \frac{1}{c_1} + \frac{1}{c_2} + \cdots + \frac{1}{c_k} .$$
+
+[One is a sum][^fractions] of $k$ fractions with numerator $1$. And the first of the denominators is $c_1 = |G|$, for everything commutes with $e$.
+
+[^fractions]: ![fractions]
+  The six elements of $S_3$ in their three classes. The classes are a sixth, a third and a half of the group.
+
+:::pause
+Find all ways to write $1$ as a sum $\frac1a + \frac1b + \frac1c$ with positive integers $a \le b \le c$.
++++
+The first fraction is the largest, so it is at least $\frac13$. And it is less than $1$. So $a$ is $2$ or $3$. If $a = 3$, all three are $\frac13$. If $a = 2$, the other two have the sum $\frac12$, so $\frac1b$ is at least $\frac14$ and less than $\frac12$. So $b$ is $3$ or $4$. This gives
+
+$$\frac12 + \frac13 + \frac16, \qquad \frac12 + \frac14 + \frac14, \qquad \frac13 + \frac13 + \frac13 .$$
+:::
+
+So a finite group with three classes has $6$, $4$ or $3$ elements. If it has $4$, it is abelian, and then it has four classes. So this case falls away.
+
+:::atom grp.actions.few-classes | One, two or three classes
+Let $G$ be a finite group.
+
+1. $G$ has exactly one class if and only if $G = \lbrace e \rbrace$.
+2. $G$ has exactly two classes if and only if $|G| = 2$.
+3. $G$ has exactly three classes if and only if it is cyclic of order $3$ or isomorphic to $S_3$.
+4. If $|G| \ge 3$, then $G$ has at least three classes.
+:::
+
+For two classes the equation is $1 = \frac1a + \frac1b$, and only $\frac12 + \frac12$ is possible. For three classes and six elements the group is not abelian. It is known that $S_3$ is the only such group with six elements, up to isomorphism.
+
+The same argument works for every number of classes. In the pause we found a bound for the first denominator, then one for the second. We can always go on like this.
+
+:::atom grp.actions.unit-fraction-equation-finite | Finitely many ways
+Let $q$ be a positive rational number and $k \ge 1$. The equation
+
+$$q = \frac{1}{m_1} + \cdots + \frac{1}{m_k}$$
+
+has only finitely many solutions in positive integers.
+:::
+
+For the largest of the $k$ fractions is at least $\frac qk$. So its denominator is at most $\frac kq$, and there are only finitely many choices for it. Take this fraction away. What is left is an equation of the same kind with $k - 1$ fractions and another $q$. So one can argue by induction, and for this it is good that we have allowed every $q$ and not only $1$.
+
+:::atom grp.actions.finitely-many-groups-with-k-classes | Finitely many groups
+For each $k \ge 1$ there are, up to isomorphism, only finitely many finite groups with exactly $k$ conjugacy classes.
+:::
+
+:::atom grp.actions.finitely-many-groups-with-k-classes.proof-bounded-denominators | The order is a denominator
+The numbers $c_1, \ldots, c_k$ solve the equation with $q = 1$. There are finitely many solutions, so there is a largest number $M_k$ that occurs in any of them. As $|G| = c_1$, we have $|G| \le M_k$. And for each order there are only finitely many groups up to isomorphism, since there are only finitely many ways to fill a multiplication table.
+:::
+
+How good is the bound?
+
+:::atom grp.actions.eg-unit-fraction-solutions | The largest denominators
+
+| $k$ | solutions with $m_1 \le \cdots \le m_k$ | largest denominator $M_k$ |
+|---|---|---|
+| $1$ | $1$ | $1$ |
+| $2$ | $1$ | $2$ |
+| $3$ | $3$ | $6$ |
+| $4$ | $14$ | $42$ |
+| $5$ | $147$ | $1806$ |
+:::
+
+For $k = 3$ the bound is reached, by $S_3$. For $k = 4$ it is far away. It is known that the largest finite group with four classes is $A_4$, with only twelve elements. The equation knows only the sizes. The group has to do more than to satisfy the equation.
+
+:::pause
+We have always said "finite". Where did we use it in this last part?
++++
+We divided by $|G|$. For infinite groups the equation has no meaning. And the statement would be false: it is known that there are infinite groups in which all elements except $e$ are conjugate, so that there are only two classes.
+:::
+
+## What to take with you
+
+- To count pairs, sort them by the first member. Then ask which first members contribute equally.
+- The number of conjugacy classes tells how near a finite group is to being abelian.
+- Subgroups cannot be almost everything: a proper subgroup of a finite group has at most half of the elements. So quantities that are built from subgroups have gaps.
+- If $1$ is a sum of a given number of fractions with numerator $1$, begin with the largest one. It cannot be small.
+
+## Problems
+
+Here $\mathrm{cl}_G(x)$ is the conjugacy class of $x$ in $G$, $k(G)$ is the number of classes of $G$, and $C_G(x)$ is the centraliser of $x$. The *class equation* of a finite group writes its order as the sum of the sizes of its classes.
+
+::problem x.grp.actions.classes-and-subgroups.02
+
+::problem x.grp.actions.classes-and-subgroups.18
+
+::problem x.grp.actions.classes-and-subgroups.09
+
+::problem x.grp.actions.classes-and-subgroups.19

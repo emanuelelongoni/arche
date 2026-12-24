@@ -1,0 +1,182 @@
+---
+id: dev.grp.actions.orbit-counting.classes-in-a-normal-subgroup
+title: What becomes of a conjugacy class that lies in a normal subgroup?
+status: draft
+commission: classes-in-a-normal-subgroup in docs/proposals/levels/designs/orbit-counting.yaml
+purpose: >-
+  For a reader who knows classes and centralisers: why a class of a group falls into equal pieces if one conjugates
+  only by a normal subgroup, how the centraliser tells the number of pieces, and what this says about small normal
+  subgroups and about elements that are conjugate to their inverses.
+assumes:
+  - {atom: grp.cosets.class-size-is-index, capability: apply}
+  - {atom: grp.cosets.normal-subgroup, capability: apply}
+  - {atom: grp.cosets.product-is-subgroup, capability: state}
+  - {atom: grp.cosets.index-multiplicative, capability: apply}
+  - {atom: grp.homs.second-isomorphism, capability: state}
+---
+
+Let the four corners of a regular tetrahedron have the numbers $1, 2, 3, 4$. Its rotations permute the corners, and one gets exactly the even permutations, the group $A_4$. If reflections are allowed too, one gets all of $S_4$.
+
+A three-cycle such as $(1\,2\,3)$ fixes the corner $4$ and turns the opposite face by a third. Look at the tetrahedron from the corner that is fixed. The turn is [clockwise or anticlockwise][^turns].
+
+[^turns]: ![turns]
+  Two turns about the corner $4$, seen from above. They are inverse to each other.
+
+:::pause
+Can a rotation of the tetrahedron conjugate a clockwise turn into an anticlockwise one? Can a reflection do it?
++++
+If $g$ is a symmetry and $x$ is a turn about a corner, then $gxg^{-1}$ is a turn about the corner to which $g$ carries the first one. A rotation keeps the sense of the turn. A reflection reverses it. So a reflection can do it, and a rotation cannot.
+:::
+
+So the eight three-cycles are one conjugacy class in $S_4$. But in $A_4$ they fall into two classes, four clockwise turns and four anticlockwise ones. In $S_4$ each three-cycle is conjugate to its inverse, and in $A_4$ none is.
+
+Other classes behave differently. The three permutations $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ are a class in $S_4$, and they are still one class in $A_4$. What decides whether a class stays whole?
+
+## A normal subgroup cuts evenly
+
+Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. Then all conjugates $gxg^{-1}$ lie in $N$. So the class of $x$ in $G$ is a subset of $N$. Now conjugate only by elements of $N$. Then one gets less, and the class of $G$ falls into classes of $N$. How large are they?
+
+It helps to forget the conjugation for a moment. A group $G$ moves the points of a set $X$, and it can carry each point to each other one. The subgroup $N$ alone reaches fewer points from a given one. So $X$ falls into orbits of $N$.
+
+:::pause
+Let $G = S_3$ act on $1, 2, 3$. What are the orbits of the subgroup $\lbrace e, (1\,2) \rbrace$, and what are those of $A_3$?
++++
+The first has the orbits $\lbrace 1, 2 \rbrace$ and $\lbrace 3 \rbrace$. The second has only one orbit.
+:::
+
+:::atom grp.actions.false-subgroup-orbits-equal-size | Any subgroup?
+*"If a group acts transitively, all orbits of any subgroup have the same size."*
+
+The subgroup $\lbrace e, (1\,2) \rbrace$ of $S_3$ refutes this. It has one orbit with two points and one with a single point.
+:::
+
+The subgroup $A_3$ is normal, the other one is not.
+
+:::atom grp.actions.normal-subgroup-orbits-equal-size | The orbits of a normal subgroup
+Let $G$ act transitively on $X$, and let $N$ be a normal subgroup of $G$. Each $g$ in $G$ carries orbits of $N$ to orbits of $N$, and $G$ can carry each of them to each other one. So all orbits of $N$ have the same size.
+:::
+
+:::atom grp.actions.normal-subgroup-orbits-equal-size.proof-translate-an-orbit | Move a whole orbit
+Let $Nx$ be the orbit of $x$ under $N$. For $n$ in $N$ we have $g \cdot (n \cdot x) = (gng^{-1}) \cdot (g \cdot x)$. If $n$ runs through $N$, then $gng^{-1}$ runs through $gNg^{-1} = N$. So $g$ carries $Nx$ to $N(g \cdot x)$, which is again an orbit of $N$.
+
+Let $Ny$ be another orbit. As $G$ is transitive, there is a $g$ with $g \cdot x = y$. This $g$ carries $Nx$ to $Ny$. It moves the points by a bijection, so the two orbits have the same size.
+:::
+
+For the subgroup $\lbrace e, (1\,2) \rbrace$ the element $g = (1\,3)$ carries the orbit $\lbrace 1, 2 \rbrace$ to $\lbrace 3, 2 \rbrace$. That is an orbit too, but of another subgroup, of $\lbrace e, (2\,3) \rbrace$.
+
+## How many pieces?
+
+Now let $X$ be the class of $x$ in $G$, and let $G$ act on it by conjugation. The orbits of $N$ are the classes of $N$ that lie in it. We call them the pieces. They have the same size, and $G$ permutes them transitively. So their number is the index of the stabiliser of one piece.
+
+:::pause
+Which $g$ carry the piece of $x$ to itself?
++++
+Those for which $gxg^{-1}$ lies in the piece, so $gxg^{-1} = nxn^{-1}$ for some $n$ in $N$. This says that $n^{-1}g$ commutes with $x$. So $g = nc$ with $n$ in $N$ and $c$ in the centraliser $C_G(x)$. Conversely, each such product carries the piece to itself.
+:::
+
+:::atom grp.actions.class-splitting-in-normal-subgroup | The centraliser counts the pieces
+Let $N$ be a normal subgroup of $G$, and let $x$ be in $N$. The class of $x$ in $G$ lies in $N$ and is a union of classes of $N$. They all have the same size, and there are $[G : N\,C_G(x)]$ of them. Here $N\,C_G(x)$ is the subgroup of all products $nc$ with $n$ in $N$ and $c$ in $C_G(x)$. If $[G : N]$ is finite, the number of pieces divides it.
+:::
+
+So elements of $N$ that commute with $x$ do not matter here. Only those outside $N$ can lower the number of pieces.
+
+This becomes very simple if the index of $N$ is a prime. For then there is no subgroup strictly between $N$ and $G$.
+
+:::atom grp.actions.class-in-normal-subgroup-of-prime-index | All or nothing
+Let $H$ be a normal subgroup of $G$ whose index is a prime $p$, and let $x$ be in $H$.
+
+- If some element outside $H$ commutes with $x$, the class of $x$ in $G$ is a single class of $H$. For finite $G$, the centraliser of $x$ in $G$ has $p$ times as many elements as the one in $H$.
+- If no element outside $H$ commutes with $x$, the class of $x$ in $G$ is the union of [exactly $p$ classes of $H$][^pieces], all of the same size.
+:::
+
+[^pieces]: ![pieces]
+  A class in a normal subgroup of index $3$. It is one class of the subgroup, or it falls into three of equal size.
+
+:::atom grp.actions.class-in-normal-subgroup-of-prime-index.proof-subgroup-times-centraliser-is-everything | Nothing in between
+Let $K = H\,C_G(x)$. This is a subgroup with $H \le K \le G$. So $p = [G : K]\,[K : H]$, and as $p$ is a prime, one of the two factors is $1$. So $K = G$ or $K = H$.
+
+If some $c$ outside $H$ commutes with $x$, then $c$ is in $K$, and so $K = G$. There is one piece. By the second isomorphism theorem $[C_G(x) : C_G(x) \cap H] = [K : H] = p$, and $C_G(x) \cap H$ is the centraliser in $H$.
+
+If $C_G(x)$ lies in $H$, then $K = H$. There are $[G : H] = p$ pieces.
+:::
+
+So to decide whether a class of $S_n$ splits in $A_n$, look for an odd permutation that commutes with $x$. For $x = (1\,2)(3\,4)$ there is one, namely $(1\,2)$. For $x = (1\,2\,3)$ in $S_4$ there is none, since its class has eight elements, and so only $24/8 = 3$ elements commute with it: $e$, $x$ and $x^{-1}$.
+
+:::pause
+Let $x$ be an even permutation of $n$ points. Show that its class in $S_n$ does not split in $A_n$ if $x$ has a cycle of even length, or if $x$ leaves two points where they are.
++++
+A cycle of $x$ commutes with $x$. A cycle of even length is an odd permutation. In the second case, the transposition of the two points commutes with $x$, and it is odd.
+:::
+
+:::atom grp.actions.eg-splitting-in-dihedral | The turns of a polygon
+Let $n \ge 3$, let $D_n$ be the group of the symmetries of a regular polygon with $n$ corners, let $r$ be the turn by one corner, and let $R$ be the group of the turns. It has index $2$. A reflection conjugates $r^j$ into $r^{-j}$. So a reflection commutes with $r^j$ only if $r^j = r^{-j}$.
+
+- If $r^j \neq r^{-j}$, nothing outside $R$ commutes with $r^j$. The class $\lbrace r^j, r^{-j} \rbrace$ of $D_n$ falls into two classes of $R$ with one element each.
+- If $n$ is even, the half turn $r^{n/2}$ commutes with everything. Its class has only one element and stays whole.
+:::
+
+## Conjugate to its inverse
+
+In $A_4$ no three-cycle is conjugate to its inverse. Can it happen in a finite group that this is so for all elements except $e$?
+
+:::pause
+Let $gxg^{-1} = x^{-1}$. What does $g^2$ do with $x$? What follows if the order of $g$ is odd?
++++
+Conjugation by $g$ turns $x$ into $x^{-1}$, and $x^{-1}$ into $x$. So $g^2$ commutes with $x$. If $g$ has the odd order $m$, then $g = g^{m+1}$ is a power of $g^2$. So $g$ itself commutes with $x$, and $x^{-1} = x$.
+:::
+
+:::atom grp.actions.self-inverse-classes | Even and odd order
+Let $G$ be a finite group.
+
+1. If $|G|$ is odd, no element except $e$ is conjugate to its inverse.
+2. If $|G|$ is even, some element different from $e$ is conjugate to its inverse. Each element of order $2$ is an example.
+:::
+
+In the first part one uses the pause: $x = x^{-1}$ says $x^2 = e$, and in a group of odd order this holds only for $e$. For the second part put each element together with its inverse. The elements with $x = x^{-1}$ stay alone, and their number is even like $|G|$. As $e$ is one of them, there is another one.
+
+So one can see from the classes whether the order is even. This is a small sign of how special the prime $2$ is.
+
+## Small normal subgroups
+
+If $N$ is a normal subgroup of a finite group $G$, it is a union of whole classes of $G$. One of them is $\lbrace e \rbrace$. If $N$ is small, there is little room for the others.
+
+:::pause
+Let $N$ be a normal subgroup with two elements. Show that its elements commute with everything.
++++
+$N = \lbrace e, z \rbrace$, and $\lbrace e \rbrace$ is a class. So the class of $z$ can only be $\lbrace z \rbrace$.
+:::
+
+:::atom grp.actions.normal-of-smallest-prime-order-is-central | No room for a class
+Let $G$ be a finite group and $p$ the smallest prime that divides $|G|$. Every normal subgroup with $p$ elements lies in the centre of $G$.
+:::
+
+:::atom grp.actions.normal-of-smallest-prime-order-is-central.proof-classes-too-small-to-be-proper | Too few elements
+The size of a class divides $|G|$. So it is $1$ or at least $p$, for every divisor of $|G|$ greater than $1$ is divisible by some prime that divides $|G|$. The subgroup $N$ has $p$ elements, and one of them is $e$, a class by itself. So only $p - 1$ elements are left, and a class with at least $p$ elements does not fit. So all classes in $N$ have one element.
+:::
+
+:::atom grp.zoo.false-normal-subgroup-of-prime-order-is-central | Another prime
+*"Every normal subgroup of prime order lies in the centre."*
+
+Take the maps $z \mapsto az + b$ of the residues modulo $7$, with $a$ in $\lbrace 1, 2, 4 \rbrace$ and $b$ arbitrary. They form a group with $21$ elements. The seven maps $z \mapsto z + b$ form a normal subgroup of prime order. But $z \mapsto 2z$ does not commute with $z \mapsto z + 1$: one order gives $2z + 1$, the other gives $2z + 2$.
+:::
+
+Here $7$ is not the smallest prime. The six maps $z \mapsto z + b$ with $b \neq 0$ fall into two classes with three elements each, and $1 + 3 + 3 = 7$.
+
+## What to take with you
+
+- If a group moves everything to everything, a normal subgroup cuts the set into equal pieces. For other subgroups this can fail.
+- Whether a class splits is decided by what commutes with its elements outside the subgroup.
+- If the index is a prime, there is nothing between the subgroup and the group. So there are only two cases.
+- To show that something lies in the centre, show that its class has no room to be larger than one element.
+
+## Problems
+
+In the third problem $\operatorname{Cl}_H(h)$ is the class of $h$ in $H$. There $H$ need not be normal.
+
+::problem x.grp.actions.classes-and-subgroups.04
+
+::problem x.grp.actions.class-equation.10
+
+::problem x.grp.cosets.conjugation.06
+
+::problem x.grp.actions.classes-and-subgroups.10

@@ -34,9 +34,9 @@ Let $K \le H \le G$. If $[G : H]$ and $[H : K]$ are finite, then so is $[G : K]$
 $$[G : K] = [G : H]\,[H : K] .$$
 :::
 
-For each coset $gH$ is cut into the cosets $ghK$, and there are $[H : K]$ of them, the same number in each.
+Indeed, each coset $gH$ is cut into the cosets $ghK$, and there are $[H : K]$ of them, the same number in each.
 
-Now ask two questions that have nothing to do with each other, one with $H$ and one with $K$. If we know both answers, we know the coset of $H \cap K$, for two elements $g$ and $g'$ have the same answers exactly when $g^{-1}g'$ lies in $H$ and in $K$. So there are at least as many pairs of answers as cosets of $H \cap K$.
+Now ask two questions, one with $H$ and one with $K$. If we know both answers, we know the coset of $H \cap K$, for two elements $g$ and $g'$ have the same answers exactly when $g^{-1}g'$ lies in $H$ and in $K$. So there are at least as many pairs of answers as cosets of $H \cap K$.
 
 :::atom grp.cosets.poincare | Across two subgroups
 Let $H$ and $K$ have finite index in $G$. Then so has $H \cap K$, and
@@ -54,7 +54,7 @@ We have equality exactly when every pair of answers occurs, and this is the case
 
 ## Coprime indices
 
-Let $m = [G : H]$ and $n = [G : K]$. From $G$ to $H \cap K$ there are [two chains][^diamond], one through $H$ and one through $K$. Along the first one the index of $H \cap K$ is a multiple of $m$, and along the second a multiple of $n$.
+Let $m = [G : H]$ and $n = [G : K]$ be finite. Then $[G : H \cap K]$ is finite too. From $G$ to $H \cap K$ there are [two chains][^diamond], one through $H$ and one through $K$. Along the first one the index of $H \cap K$ is a multiple of $m$, and along the second a multiple of $n$.
 
 [^diamond]: ![diamond]
   The index from top to bottom is $m$ times something, and also $n$ times something.
@@ -65,7 +65,7 @@ Suppose that $m$ and $n$ have no common factor. Then what can $[G : H \cap K]$ b
 A number that is a multiple of $m$ and of $n$ is a multiple of $mn$, because $m$ and $n$ are coprime. So the index is at least $mn$. But we know that it is at most $mn$. So it is $mn$.
 :::
 
-Then the bound is reached, and $HK = G$.
+Then the bound is reached, and $HK = G$. Taking inverses on both sides gives $KH = G$.
 
 :::atom grp.cosets.coprime-indices | Nothing is said twice
 Let $H$ and $K$ have finite indices $m$ and $n$ in $G$, and let $m$ and $n$ be coprime. Then $[G : H \cap K] = mn$, and $G = HK = KH$.
@@ -109,7 +109,7 @@ A coset $gD$ determines the list $(gH_1, \dots, gH_r)$. If $g$ and $g'$ give the
 For the second proof, take the intersection of the first two. It has finite index, at most $[G : H_1]\,[G : H_2]$. Intersect it with $H_3$, and so on. After $r - 1$ steps we are done.
 :::
 
-If any two of the indices are coprime, we have equality again, by the same argument: the index of $D$ is a multiple of each of them, and so of their product.
+If every two of the indices are coprime, we have equality again, by the same argument: the index of $D$ is a multiple of each of them, and so of their product.
 
 What if there are infinitely many questions? The second proof takes one step after the other, and after each step the index is finite. This does not say that anything is finite at the end.
 
@@ -119,15 +119,13 @@ What if there are infinitely many questions? The second proof takes one step aft
 In $\mathbb{Z}$ each $n\mathbb{Z}$ with $n \ge 1$ has finite index $n$. The only integer that lies in all of them is $0$. And $\lbrace 0 \rbrace$ has infinite index.
 :::
 
-If $x \neq 0$, then $x$ is not a multiple of $|x| + 1$. So this one question tells $x$ from $0$.
-
 [Each question alone][^thin] leaves infinitely many integers undecided, and so do finitely many together. But if you know all the remainders of an integer, you know the integer.
 
 [^thin]: ![thin]
-  The integers from $-24$ to $24$ that are multiples of $1$, of $2$, of $6$ and of $24$. Each row has finite index in the one above. Only $0$ stays for ever.
+  The integers from $-24$ to $24$ that are multiples of $1$, of $1 \cdot 2$, of $1 \cdot 2 \cdot 3$ and of $1 \cdot 2 \cdot 3 \cdot 4$. Each row has finite index in the one above. If one goes on like this, only $0$ stays for ever.
 
 :::pause
-Two integers $x$ and $y$ are different. Give a number $n$ for which their remainders modulo $n$ differ. Can one $n$ serve for all pairs?
+Why is this so? For two different integers $x$ and $y$, find a number $n$ for which their remainders modulo $n$ differ. Can one $n$ serve for all pairs?
 +++
 Take $n = |x - y| + 1$. It does not divide $x - y$, which is not $0$ and smaller in size than $n$.
 
@@ -137,7 +135,7 @@ No $n$ serves for all pairs, since $0$ and $n$ have the same remainder modulo $n
 ## What to take with you
 
 - Think of the index as the number of answers to one question, "in which coset?". A chain makes the question sharper, and an intersection asks two at once.
-- If you know that a finite number is a multiple of $m$ and of $n$, look whether they are coprime. A bound from above and divisibility from below can fix it.
+- A positive multiple of $mn$ that is at most $mn$ is $mn$. A bound from above and divisibility together often fix a number.
 - Coprime indices are enough for $G = HK$, but not necessary.
 - An induction over the number of subgroups reaches every finite number, and not infinity.
 
@@ -148,5 +146,7 @@ No $n$ serves for all pairs, since $0$ and $n$ have the same remainder modulo $n
 ::problem x.grp.cosets.poincare.03
 
 ::problem x.grp.cosets.poincare.09
+
+In the last problem, a subgroup $N$ is called *normal* if $xNx^{-1} = N$ for every $x$ in $G$.
 
 ::problem x.grp.cosets.poincare.14

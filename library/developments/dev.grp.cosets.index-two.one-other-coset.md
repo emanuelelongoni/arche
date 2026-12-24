@@ -17,9 +17,9 @@ Take a square card, white on one side and dark on the other. It can be put back 
 [^card]: ![card]
   Four ways with the white side up, four with the dark side up. The dot marks one corner of the card.
 
-Turn it over twice, in whatever way, and the white side is up again. Turn it over once and rotate it as you like, before or after, and the dark side is up. So "up" and "over" combine like even and odd numbers under addition.
+Turn it over twice, in whatever way, and the white side is up again. Turn it over once and rotate it as you like, before or after, and the dark side is up. So "up" and "down" combine like even and odd numbers under addition.
 
-The same happens for permutations, where half are even and half are odd, and for real numbers other than $0$ under multiplication, where one half is positive. Is this an accident, or must a half always behave like this?
+The same happens for permutations, where half are even and half are odd, and for real numbers other than $0$ under multiplication, where one half is positive. Is this an accident, or does every subgroup with just two cosets behave like this?
 
 ## No choice
 
@@ -48,7 +48,9 @@ If $a$ is outside $H$, then $aH$ and $Ha$ both lie in $G \setminus H$. But $G \s
 :::
 
 [^cuts]: ![cuts]
-  On the left index two, on the right index three, as in $S_3$. Full lines cut into left cosets, broken lines into right cosets. The box below is $H$.
+  On the left index two. On the right index three, for $H = \lbrace e, (1\,2) \rbrace$ in $S_3$. The full line divides the rest into left cosets, the broken line into right cosets.
+
+So we cannot expect normality for three cosets.
 
 *A subgroup of prime index is normal.* This is false, and the first case after $2$ shows it.
 
@@ -83,11 +85,11 @@ Each of these subgroups consists of the elements that a map onto $\lbrace 1, -1 
 - The even integers in $\mathbb{Z}$, by $k \mapsto (-1)^k$.
 :::
 
-So we know, for example, that a reflection of the polygon times a reflection is a rotation, and we have not multiplied anything.
+We can also go the other way. Of the $2n$ symmetries of a polygon $n$ are rotations, so the rotations have index $2$. Hence two reflections, one after the other, always give a rotation. We know this from counting alone.
 
 ## Squares
 
-Multiply an element with itself. Both factors are even or both are odd, so the result is even. This simple remark finds out much.
+Multiply an element with itself. Both factors are even or both are odd, so the result is even. With elements of odd order there is a similar argument, and with products $aba^{-1}b^{-1}$ as well, because $a$ and $a^{-1}$ are both even or both odd.
 
 :::atom grp.cosets.index-two-contains-squares | What must lie in $H$
 Let $H$ have index $2$ in $G$. Then $H$ contains
@@ -105,7 +107,9 @@ Let $g^k = e$ with $k$ odd. Then $g = g \cdot g^k = g^{k+1}$, and $k + 1$ is eve
 One can also count signs. If $g$ were odd, then $g^k$ would be a product of an odd number of odd factors, and so odd. But $e$ is even.
 :::
 
-If too many elements are squares, there is no room for a subgroup of index $2$.
+(So an element of odd order is always even in our sense.)
+
+If more than half of the elements of a finite group are squares, there is no room for a subgroup of index $2$.
 
 :::pause
 Has the group of all rotations of the plane about one point a subgroup of index $2$?
@@ -121,7 +125,7 @@ In $V = \lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ every sq
 
 ## Half or all
 
-What does a subgroup $K$ of $G$ see of the division into even and odd? In $S_4$ take the permutations $e$, $(1\,2)$, $(3\,4)$ and $(1\,2)(3\,4)$. Two are even and two are odd. Among the powers of $(1\,2\,3)$ all three are even. It never happens that a third are odd.
+What does a subgroup $K$ of $G$ see of the division into even and odd? In $S_5$ take the six powers of $(1\,2\,3)(4\,5)$. Three are even and three are odd. Among the powers of $(1\,2\,3\,4\,5)$ all five are even. It never happens that a third are odd.
 
 :::atom grp.cosets.index-two-meets-subgroup | Half of $K$, or all of it
 Let $H$ have index $2$ in $G$, and let $K$ be any subgroup of $G$. Then either $K$ lies in $H$, or $K \cap H$ has index $2$ in $K$.
@@ -155,9 +159,11 @@ Let $H \neq K$ have index $2$ in $G$. Then $H \cap K$ has index $4$. The element
   The rows are $H$ and the rest, the columns $K$ and the rest. The dark part is $L$.
 
 :::pause
-Why does the product of the two signs take the value $-1$, and why is $L$ neither $H$ nor $K$?
+Why does the product of the two signs take the value $-1$, why has $H \cap K$ index $4$, and why is $L$ neither $H$ nor $K$?
 +++
 If the product were always $1$, the two signs would agree everywhere, and $H = K$.
+
+For the index of $H \cap K$: since $K$ does not lie in $H$, half of $K$ does, and $K$ is half of $G$. Why can $K$ not lie in $H$? Then $H$ would contain a coset of $K$ and at least one element more, and so both cosets.
 
 If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ and that of $H$, which is $1$ everywhere. But $K$ has odd elements. In the same way $L$ is not $K$.
 :::
@@ -165,12 +171,14 @@ If $L$ were $H$, then the sign of $K$ would be the product of the sign of $L$ an
 So no group has exactly two subgroups of index $2$. Among the symmetries of the square there are three.
 
 :::atom grp.cosets.eg-index-two-in-v4-d4-q8 | Three questions about a square
-Let $r$ be the quarter turn of a square, and let $s$ be the reflection in a diagonal. The subgroups of index $2$ among the eight symmetries are
+Let $r$ be the quarter turn of a square, and let $s$ be the reflection in a diagonal. Among the eight symmetries these are subgroups of index $2$, and there are no others:
 
 $$\begin{aligned} &\lbrace e, r, r^2, r^3 \rbrace, \\ &\lbrace e, r^2, s, r^2s \rbrace, \\ &\lbrace e, r^2, rs, r^3s \rbrace . \end{aligned}$$
 
 Any two of them meet in $\lbrace e, r^2 \rbrace$.
 :::
+
+That there are no others is part of a problem below.
 
 :::pause
 The first subgroup asks whether the card has been turned over. What do the other two ask? The two diagonals of the square may help, and the two lines through the middles of its sides.
@@ -192,5 +200,7 @@ The second consists of the symmetries that send each diagonal to itself, and the
 ::problem x.grp.cosets.index-two.03
 
 ::problem x.grp.cosets.index-two.05
+
+For the last problem you may use that every even permutation is a product of cycles of length $3$.
 
 ::problem x.grp.cosets.index-two.12

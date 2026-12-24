@@ -42,3 +42,13 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Maps that do not stretch ;
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/HausdorffArea.lean
+  declaration: Arche.Lessons.IntegralGeometry.HausdorffArea.hausdorff_area
+  scope: All three parts for H² defined on all subsets by countable coverings and squares of diameters; this H²
+    is shown to equal Mathlib's μH[2]. Step 1 proves with the layers of the prose that closed sets, and then all
+    Borel sets, are measurable in the sense of Carathéodory; subadditivity and additivity at a positive distance
+    come from the certified rules for Hausdorff measures. Step 2 shows invariance under maps that keep distances,
+    1/4 ≤ H²([0,1)²) ≤ 2, and the factor c = H²([0,1)²) for every plane by the certified uniqueness theorem; the
+    area H²/c is shown to agree with Mathlib's μHE[2] on all subsets of ℝ³. Part (c) is proved for all q ≥ 0 without
+    the hypothesis α(E) < ∞, with 0·∞ = 0.

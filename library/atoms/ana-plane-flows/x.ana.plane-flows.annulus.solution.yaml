@@ -8,11 +8,13 @@ gist: The radius grows near the origin and shrinks far away, the angle increases
 body: |-
   *The answer*
 
+  (a) A ring $\varrho\le\sqrt{x^2+y^2}\le R$ with small $\varrho$ and large $R$ is never left, and it contains no equilibrium.
+
   (b) The closed orbit is $x^2+y^2=\dfrac1{q(\theta)}$ with $q(\theta)=\frac32-\frac14(\cos2\theta+\sin2\theta)$, and this is the ellipse in the problem.
 
   *The argument*
 
-  *Step 1.* Let $r^2=x^2+y^2$, and let $\theta$ be the angle of $(x,y)\ne(0,0)$. Then $rr'=r^2\bigl(1-x^2-2y^2\bigr)$ and $\theta'=1$. We compute $xx'+yy'=r^2-r^2(x^2+2y^2)$ and $xy'-yx'=x^2+y^2=r^2\theta'$. In particular $(0,0)$ is the only equilibrium.
+  *Step 1.* For $r=\sqrt{x^2+y^2}>0$ and the angle $\theta$ of $(x,y)$ we have $rr'=r^2\bigl(1-x^2-2y^2\bigr)$ and $\theta'=1$. We compute $xx'+yy'=r^2-r^2(x^2+2y^2)$ and $xy'-yx'=x^2+y^2=r^2\theta'$. In particular $(0,0)$ is the only equilibrium.
 
   *Step 2.* Part (a) holds. We have $r^2\le x^2+2y^2\le2r^2$. So $r$ is strictly increasing where $0<r^2<\frac12$ and strictly decreasing where $r>1$. Let $0<\varrho<\frac1{\sqrt2}$ and $R>1$. The ring $K=\{\varrho\le r\le R\}$ is positively invariant, because a solution cannot leave it through one of the circles. It is compact and contains no equilibrium. For a given starting point different from the origin choose $\varrho$ and $R$ such that the point is in $K$. The solution exists for all $t\ge0$ and stays in $K$. By [[ana.plane-flows.poincare-bendixson]] its limit set is a closed orbit.
 
@@ -37,7 +39,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $r^2=x^2+y^2$, and let $\theta$ be the angle of $(x,y)\ne(0,0)$.
+  output: For $r=\sqrt{x^2+y^2}>0$ and the angle $\theta$ of $(x,y)$ we have $rr'=r^2\bigl(1-x^2-2y^2\bigr)$ and
+    $\theta'=1$.
   title: Polar coordinates
 - id: s2
   output: Part (a) holds.
@@ -49,3 +52,12 @@ steps:
   title: The closed orbit
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Annulus.lean
+  declaration: Arche.Lessons.PlaneFlows.Annulus.annulus
+  scope: 'Part (a): a solution on [0,∞) exists through every point other than the origin, and the limit set of every
+    such solution is a closed orbit, by the certificate of the theorem of Poincaré and Bendixson in a ring. Part
+    (b): a set is a closed orbit if and only if it is the ellipse. The proof follows Steps 1 to 3: the equations
+    for the radius and the angle, the linear equation for 1/r² with the term c·exp(-2θ), and the explicit periodic
+    solution. Time takes the place of the angle as variable, which is the same since the angle grows with speed
+    one.'

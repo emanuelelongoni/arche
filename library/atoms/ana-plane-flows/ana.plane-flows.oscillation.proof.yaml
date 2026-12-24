@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Suppose that $y$ has only finitely many zeros. Then there are $t_1\ge1$ and a continuous function $w$ on $[t_1,\infty)$ with $w(t)<-\int_{t_1}^tw(s)^2\,ds$ for all $t\ge t_1$, if the integral of $q$ tends to $\infty$. Let $t_0$ be such that $y$ has no zero for $t\ge t_0$, and let $w=\frac{y'}y$ there. Then $w'=\frac{y''}y-\frac{y'^2}{y^2}=-q-w^2$. So
+  *Step 1.* If $y$ has only finitely many zeros and the integral of $q$ tends to $\infty$, then there are $t_1\ge1$ and a continuous function $w$ on $[t_1,\infty)$ with $w(t)<-\int_{t_1}^tw(s)^2\,ds$ for all $t\ge t_1$. Let $t_0$ be such that $y$ has no zero for $t\ge t_0$, and let $w=\frac{y'}y$ there. Then $w'=\frac{y''}y-\frac{y'^2}{y^2}=-q-w^2$. So
   $$w(t)=w(t_0)-\int_{t_0}^tq\,ds-\int_{t_0}^tw^2\,ds.$$
   Choose $t_1\ge t_0$ such that $\int_{t_0}^tq\,ds>w(t_0)$ for all $t\ge t_1$. Then the claim holds, as $\int_{t_0}^tw^2\ge\int_{t_1}^tw^2$.
 
@@ -35,7 +35,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Suppose that $y$ has only finitely many zeros.
+  output: If $y$ has only finitely many zeros and the integral of $q$ tends to $\infty$, then there are $t_1\ge1$
+    and a continuous function $w$ on $[t_1,\infty)$ with $w(t)<-\int_{t_1}^tw(s)^2\,ds$ for all $t\ge t_1$.
   title: No zeros gives a quadratic equation
 - id: s2
   output: Part (a) holds.
@@ -48,7 +49,15 @@ steps:
 hypotheses:
 - hypothesis: the integral of q tends to infinity, in part (a)
   used_in:
+  - s1
   - s2
 - hypothesis: q is at most one divided by four t squared, in part (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Oscillation.lean
+  declaration: Arche.Lessons.PlaneFlows.Oscillation.oscillation
+  scope: 'Parts (a) and (b) for every continuous q on [1,∞) and every solution that is not zero everywhere, and
+    the example with c > 1/4 with its infinitely many zeros. The proof follows the three steps: the integrated equation
+    for w = y''/y, the comparison of the integral of w² with 1/(t₂ - t), and the comparison with √t by part (b)
+    of Sturm''s theorem, taken from the certificate of ana.ode.sturm.proof.'

@@ -46,3 +46,13 @@ hypotheses:
 - hypothesis: V does not increase along solutions
   used_in:
   - s1
+- hypothesis: the derivative of V along solutions is negative away from p, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Lyapunov.lean
+  declaration: Arche.Lessons.PlaneFlows.Lyapunov.lyapunov
+  scope: 'Parts (a) and (b) in ℝⁿ for every n, for an open U and with V̇(x) = ⟨∇V(x), f(x)⟩; stability contains
+    the existence of the solution for all t ≥ 0, which is proved. The two steps are those of the prose: the minimum
+    of V on the sphere as a wall, and the limit of V(x(t)), which is 0 because V̇ has a negative maximum between
+    two spheres.'

@@ -45,3 +45,15 @@ hypotheses:
 - hypothesis: the divergence does not change its sign and is not zero on an open set
   used_in:
   - s2
+- hypothesis: every component of the complement of U is unbounded, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Bendixson.lean
+  declaration: Arche.Lessons.PlaneFlows.Bendixson.bendixson
+  scope: 'Parts (a) and (b) for every open U in the plane and all continuously differentiable f and b, and the example
+    on the plane without the origin: h = -2, the unit circle is a closed orbit with period 2π, and 0 is inside it
+    (its winding number is computed). The proof is that of the text: the flux of bf through the orbit is zero, by
+    part (b) of the certificate of the statement on the inside, and a continuous function of one sign with integral
+    zero over an open set vanishes there. The inside is the set of points off the orbit with a winding number that
+    is not zero.'

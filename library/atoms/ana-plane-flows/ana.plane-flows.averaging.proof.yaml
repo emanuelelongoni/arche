@@ -14,9 +14,9 @@ body: |-
 
   Let $K$ be the compact set $\xi([0,L])$. Choose $\varrho>0$ such that the set $K_\varrho$ of all points with a distance of at most $\varrho$ from $K$ is contained in $U$. The function $f$ and its derivatives with respect to $x$ are bounded on $\mathbb R\times K_\varrho$, because they are continuous and periodic in $t$. Let $\Lambda>0$ be such that $|f(t,x)-f(t,y)|\le\Lambda|x-y|$ for all $t$ and all $x,y$ on a segment in $K_\varrho$.
 
-  *Step 1.* Let $u(t,x)=\int_0^t\bigl(f(s,x)-\bar f(x)\bigr)\,ds$. There is $C_1$ with $|u(t,x)|\le C_1$ and $|D_xu(t,x)|\le C_1$ for all real $t$ and all $x\in K$. The integral of $f(s,x)-\bar f(x)$ over a period is $0$. So $u$ is periodic in $t$. It is continuous and has continuous derivatives with respect to $x$. So it is enough to consider $0\le t\le T$ and the compact set $K$.
+  *Step 1.* There is $C_1$ such that $u(t,x)=\int_0^t\bigl(f(s,x)-\bar f(x)\bigr)\,ds$ satisfies $|u(t,x)|\le C_1$ and $|D_xu(t,x)|\le C_1$ for all real $t$ and all $x\in K$. The integral of $f(s,x)-\bar f(x)$ over a period is $0$. So $u$ is periodic in $t$. It is continuous and has continuous derivatives with respect to $x$. So it is enough to consider $0\le t\le T$ and the compact set $K$.
 
-  *Step 2.* Let $y(t)=\xi(\varepsilon t)+\varepsilon u(t,\xi(\varepsilon t))$ for $0\le t\le\frac L\varepsilon$, and let $\varepsilon C_1\le\frac\varrho2$. Then $y(t)$ has a distance of at most $\frac\varrho2$ from $K$, and there is $C_2$, which does not depend on $\varepsilon$, with $|y'(t)-\varepsilon f(t,y(t))|\le C_2\varepsilon^2$. The first claim is Step 1. With $\xi=\xi(\varepsilon t)$ we have
+  *Step 2.* If $\varepsilon C_1\le\frac\varrho2$, then $y(t)=\xi(\varepsilon t)+\varepsilon u(t,\xi(\varepsilon t))$ for $0\le t\le\frac L\varepsilon$ has a distance of at most $\frac\varrho2$ from $K$, and there is $C_2$, which does not depend on $\varepsilon$, with $|y'(t)-\varepsilon f(t,y(t))|\le C_2\varepsilon^2$. The first claim is Step 1. With $\xi=\xi(\varepsilon t)$ we have
   $$y'(t)=\varepsilon\bar f(\xi)+\varepsilon\bigl(f(t,\xi)-\bar f(\xi)\bigr)+\varepsilon^2D_xu(t,\xi)\bar f(\xi)=\varepsilon f(t,\xi)+\varepsilon^2D_xu(t,\xi)\bar f(\xi).$$
   The segment from $\xi$ to $y(t)$ is in $K_\varrho$. So $|f(t,\xi)-f(t,y(t))|\le\Lambda\varepsilon C_1$. This gives the claim with $C_2=\Lambda C_1+C_1\max_K|\bar f|$.
 
@@ -45,11 +45,13 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $u(t,x)=\int_0^t\bigl(f(s,x)-\bar f(x)\bigr)\,ds$.
+  output: There is $C_1$ such that $u(t,x)=\int_0^t\bigl(f(s,x)-\bar f(x)\bigr)\,ds$ satisfies $|u(t,x)|\le C_1$
+    and $|D_xu(t,x)|\le C_1$ for all real $t$ and all $x\in K$.
   title: The correction
 - id: s2
-  output: Let $y(t)=\xi(\varepsilon t)+\varepsilon u(t,\xi(\varepsilon t))$ for $0\le t\le\frac L\varepsilon$, and
-    let $\varepsilon C_1\le\frac\varrho2$.
+  output: If $\varepsilon C_1\le\frac\varrho2$, then $y(t)=\xi(\varepsilon t)+\varepsilon u(t,\xi(\varepsilon t))$
+    for $0\le t\le\frac L\varepsilon$ has a distance of at most $\frac\varrho2$ from $K$, and there is $C_2$, which
+    does not depend on $\varepsilon$, with $|y'(t)-\varepsilon f(t,y(t))|\le C_2\varepsilon^2$.
   title: An approximate solution
   after:
   - s1
@@ -67,3 +69,13 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Averaging.lean
+  declaration: Arche.Lessons.PlaneFlows.Averaging.averaging
+  scope: 'The theorem for f on ℝ × U with U ⊆ ℝⁿ open, continuous partial derivatives in x and period T: ε₀ and
+    C are chosen before ε, and for 0 < ε ≤ ε₀ the solution on [0, L/ε] is shown to exist, to be the only one, and
+    to satisfy the bound. The steps are those of the prose (bound for the correction u, the approximate solution
+    y with an error of order ε², comparison); existence up to L/ε is obtained by first replacing f by a globally
+    Lipschitz field that equals f near ξ([0,L]), so that the argument "as long as" becomes an estimate for all times.
+    Library facts that carry weight: the derivative of an integral with a parameter and global solutions of Lipschitz
+    fields (TauCeti), Gronwall''s inequality for approximate solutions (Mathlib).'

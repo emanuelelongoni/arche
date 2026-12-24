@@ -42,9 +42,22 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: Invariant
+  after:
+  - s1
 hypotheses:
 - hypothesis: the solution stays in a compact subset of U
   used_in:
   - s1
   - s2
   - s3
+- hypothesis: f is continuously differentiable
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/LimitSets.lean
+  declaration: Arche.Lessons.PlaneFlows.LimitSets.limitSets
+  scope: 'Parts (a) and (b) for a continuously differentiable field on an open subset of a finite-dimensional real
+    normed space. Steps 1 to 3 as in the text: tails and subsequences, two disjoint neighbourhoods of the parts
+    of a disconnected limit set, and continuity of the flow. The field is first changed outside a neighbourhood
+    of K, so that its flow exists for all times; global existence and continuity in the start for a Lipschitz field,
+    and uniqueness, come from TauCeti.'

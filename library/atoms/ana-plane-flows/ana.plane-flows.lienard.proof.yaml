@@ -12,11 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let a solution start at $(0,\eta)$ with $\eta>0$. There are times $0<t_1<t_2$ such that $x>0$ on $(0,t_2)$, $x$ increases on $[0,t_1]$ and decreases on $[t_1,t_2]$, $y(t_1)=F(x(t_1))$, and $x(t_2)=0$, $y(t_2)<0$. Moreover, each solution with $x(0)>0$ reaches a point with $x=0$ and $y<0$ after some time.
+  Every solution exists for all $t\ge0$. Let $C_0$ be the maximum of $|xF(x)|$ for $|x|\le a$. As $xF(x)\ge0$ for $|x|\ge a$, we have $E'\le C_0$. So $E(t)\le E(0)+C_0t$, and the solution stays in a compact set during every bounded time.
 
-  At the start $x'=\eta>0$. As long as $x>0$, $y$ is strictly decreasing. As long as also $y>F(x)$, $x$ increases, and $F(x)<y\le\eta$. By condition 3 $x$ stays bounded, and $F(x)$ is bounded below. But $y'=-x$ is less than a negative constant after a short time. So $y>F(x)$ cannot hold forever, and there is a first time $t_1$ with $y=F(x)$. Whenever $y=F(x)$ and $x>0$, the derivative of $y-F(x)$ is $-x<0$. So $y<F(x)$ after $t_1$ as long as $x>0$, and $x$ decreases. Suppose that $x>0$ for all later times. Then $x$ has a limit $x_*\ge0$. If $x_*>0$, then $y\to-\infty$ and $x'\to-\infty$, which is impossible. If $x_*=0$, then $x'=y-F(x)$ has a limit, finite or $-\infty$, and this limit must be $0$. So $y\to0$, and $y>0$ for all times, as $y$ is strictly decreasing. But $0<x<a$ for large times, and then $y<F(x)<0$, a contradiction. So $x=0$ at some time $t_2$. There $y\le0$, because $x'\le0$. As $(0,0)$ is an equilibrium, $y(t_2)<0$. In this time $x$ and $y$ stay bounded, so the solution exists. The same argument applies to a start with $x(0)>0$.
+  *Step 1.* For each solution that starts at $(0,\eta)$ with $\eta>0$ there are times $0<t_1<t_2$ such that $x>0$ on $(0,t_2)$, $x$ increases on $[0,t_1]$ and decreases on $[t_1,t_2]$, $y(t_1)=F(x(t_1))$, and $x(t_2)=0$, $y(t_2)<0$. Moreover, each solution with $x(0)>0$ reaches a point with $x=0$ and $y<0$ after some time.
 
-  *Step 2.* Let $c(\eta)=x(t_1)$ and $\pi(\eta)=-y(t_2)>0$. Both are strictly increasing continuous functions of $\eta>0$, and $c(\eta)<a$ for all small $\eta$. The closed orbits correspond to the fixed points of $\pi$. Orbits do not cross. So a larger $\eta$ gives an arc that lies outside of the arc for a smaller $\eta$, and $c$ and $\pi$ are strictly increasing. They are continuous by [[ana.contract.implicit-function]] and the smoothness of the flow, since $y-F(x)$ has the derivative $-x\ne0$ at $t_1$ and $x$ has the derivative $y\ne0$ at $t_2$.
+  At the start $x'=\eta>0$. As long as $x>0$, $y$ is strictly decreasing. As long as also $y>F(x)$, $x$ increases, and $F(x)<y\le\eta$. By condition 3 $x$ stays bounded, and $F(x)$ is bounded below. But $y'=-x$ is less than a negative constant after a short time. So $y>F(x)$ cannot hold forever, and there is a first time $t_1$ with $y=F(x)$. Whenever $y=F(x)$ and $x>0$, the derivative of $y-F(x)$ is $-x<0$. So $y<F(x)$ after $t_1$ as long as $x>0$, and $x$ decreases. Suppose that $x>0$ for all later times. Then $x$ has a limit $x_*\ge0$. If $x_*>0$, then $y\to-\infty$ and $x'\to-\infty$, which is impossible. If $x_*=0$, then $x'=y-F(x)$ has a limit, finite or $-\infty$, and this limit must be $0$. So $y\to0$, and $y>0$ for all times, as $y$ is strictly decreasing. But $0<x<a$ for large times, and then $y<F(x)<0$, a contradiction. So $x=0$ at some time $t_2$. There $y\le0$, because $x'\le0$. As $(0,0)$ is an equilibrium, $y(t_2)<0$. The same argument applies to a start with $x(0)>0$.
+
+  *Step 2.* The numbers $c(\eta)=x(t_1)$ and $\pi(\eta)=-y(t_2)>0$ are strictly increasing continuous functions of $\eta>0$, $c(\eta)<a$ for all small $\eta$, and the closed orbits correspond to the fixed points of $\pi$. Orbits do not cross. So a larger $\eta$ gives an arc that lies outside of the arc for a smaller $\eta$, and $c$ and $\pi$ are strictly increasing. They are continuous by [[ana.contract.implicit-function]] and the smoothness of the flow, since $y-F(x)$ has the derivative $-x\ne0$ at $t_1$ and $x$ has the derivative $y\ne0$ at $t_2$.
 
   For small $\eta$ we argue as follows. There is $C$ with $|F(x)|\le Cx$ for $0\le x\le a$. As long as $0\le x\le a$, we have $E'=-xF(x)\le Cx^2\le2CE$. As long as also $y\ge0$, the angle of $(x,y)$ decreases with a speed of at least $1$, because
   $$\frac{yx'-xy'}{x^2+y^2}=1-\frac{yF(x)}{x^2+y^2}\ge1.$$
@@ -24,7 +26,7 @@ body: |-
 
   The system does not change if $(x,y)$ is replaced by $(-x,-y)$, because $F$ is odd. So a solution that starts at $(0,-\eta)$ next meets the axis $x=0$ at $(0,\pi(\eta))$. By Step 1 and this symmetry each solution that does not start in $(0,0)$ meets the positive $y$-axis, and after that it meets the $y$-axis at heights with the absolute values $\eta,\pi(\eta),\pi(\pi(\eta)),\ldots$. For a closed orbit some iterate returns to $\eta$. As $\pi$ is strictly increasing, the sequence is monotone, so $\pi(\eta)=\eta$. Conversely, if $\pi(\eta)=\eta$, then the solution returns to $(0,\eta)$ after two half turns, and its orbit is closed.
 
-  *Step 3.* Let $\Delta(\eta)=\frac12(\pi(\eta)^2-\eta^2)$. If $c(\eta)\le a$, then $\Delta(\eta)>0$. On the set of $\eta$ with $c(\eta)>a$ the function $\Delta$ is strictly decreasing. We have $\Delta(\eta)=\int_0^{t_2}E'\,dt=-\int_0^{t_2}xF(x)\,dt$. If $c(\eta)\le a$, then $F(x)<0$ for all these times except possibly at $t_1$, and the integral is positive. Let $c(\eta)>a$. The arc consists of three parts. On the first one $x$ increases from $0$ to $a$, and $y=Y_1(x)>F(x)$ is a function of $x$. On the third one $x$ decreases from $a$ to $0$, and $y=Y_3(x)<F(x)$. On the second one $x\ge a$, and $x=X(y)$ is a function of $y$, since $y$ is strictly decreasing. With $dt=\frac{dx}{y-F(x)}$ and $dy=-x\,dt$ the three contributions are
+  *Step 3.* The function $\Delta(\eta)=\frac12(\pi(\eta)^2-\eta^2)$ is positive where $c(\eta)\le a$ and strictly decreasing where $c(\eta)>a$. We have $\Delta(\eta)=\int_0^{t_2}E'\,dt=-\int_0^{t_2}xF(x)\,dt$. If $c(\eta)\le a$, then $F(x)<0$ for all these times except at the two ends and possibly at $t_1$, and the integral is positive. Let $c(\eta)>a$. The arc consists of three parts. On the first one $x$ increases from $0$ to $a$, and $y=Y_1(x)>F(x)$ is a function of $x$. On the third one $x$ decreases from $a$ to $0$, and $y=Y_3(x)<F(x)$. On the second one $x\ge a$, and $x=X(y)$ is a function of $y$, since $y$ is strictly decreasing. With $dt=\frac{dx}{y-F(x)}$ and $dy=-x\,dt$ the three contributions are
   $$\int_0^a\frac{x|F(x)|}{Y_1(x)-F(x)}\,dx,\qquad-\int F(X(y))\,dy,\qquad\int_0^a\frac{x|F(x)|}{F(x)-Y_3(x)}\,dx,$$
   where the second integral is over the interval of the values $y$ on the second part. For a larger $\eta$ the arc lies outside. So $Y_1$ is larger and $Y_3$ is smaller, and the first and the third contribution are strictly smaller. In the second one the interval is larger and $X(y)$ is larger, and $F\ge0$ is nondecreasing on $[a,\infty)$. So the second contribution is not larger.
 
@@ -52,15 +54,18 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let a solution start at $(0,\eta)$ with $\eta>0$.
+  output: For each solution that starts at $(0,\eta)$ with $\eta>0$ there are times $0<t_1<t_2$ such that $x>0$
+    on $(0,t_2)$, $x$ increases on $[0,t_1]$ and decreases on $[t_1,t_2]$, $y(t_1)=F(x(t_1))$, and $x(t_2)=0$, $y(t_2)<0$.
   title: Half a turn
 - id: s2
-  output: Let $c(\eta)=x(t_1)$ and $\pi(\eta)=-y(t_2)>0$.
+  output: The numbers $c(\eta)=x(t_1)$ and $\pi(\eta)=-y(t_2)>0$ are strictly increasing continuous functions of
+    $\eta>0$, $c(\eta)<a$ for all small $\eta$, and the closed orbits correspond to the fixed points of $\pi$.
   title: The return map
   after:
   - s1
 - id: s3
-  output: Let $\Delta(\eta)=\frac12(\pi(\eta)^2-\eta^2)$.
+  output: The function $\Delta(\eta)=\frac12(\pi(\eta)^2-\eta^2)$ is positive where $c(\eta)\le a$ and strictly
+    decreasing where $c(\eta)>a$.
   title: The gain of energy
   after:
   - s1
@@ -98,8 +103,18 @@ hypotheses:
   - s3
 - hypothesis: F is positive and nondecreasing beyond a
   used_in:
+  - s2
   - s3
   - s4
 - hypothesis: F tends to infinity
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Lienard.lean
+  declaration: Arche.Lessons.PlaneFlows.Lienard.lienard
+  scope: 'Under the conditions of the text there is exactly one closed orbit, every start other than 0 has a solution
+    on [0, ∞), each such solution has the closed orbit as limit set, and the equation x'''' + F''(x) x'' + x = 0
+    is equivalent to the system. The proof follows Steps 1 to 6 (files LienardArc, LienardMap, LienardReturn, Lienard),
+    with three differences: the third condition is not used; existence for all t ≥ 0, which the prose does not prove,
+    comes from a linear bound on the growth of E; and the continuity of the crossing times is proved directly from
+    continuous dependence on the start instead of the implicit function theorem.'

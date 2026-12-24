@@ -15,9 +15,9 @@ body: |-
   *Step 1.* Part (a) holds. We have
   $$\frac d{dt}H=\Bigl(d-\frac cx\Bigr)x(a-by)+\Bigl(b-\frac ay\Bigr)y(dx-c)=(dx-c)(a-by)+(by-a)(dx-c)=0.$$
 
-  *Step 2.* Let $p=\bigl(\frac cd,\frac ab\bigr)$. Then $H$ has a strict minimum at $p$, and for each $h$ the set $\{(x,y):x,y>0,\ H(x,y)=h\}$ is compact. The function $dx-c\ln x$ has the derivative $d-\frac cx$. So it decreases strictly for $x<\frac cd$, increases strictly for $x>\frac cd$, and tends to $\infty$ for $x\to0$ and for $x\to\infty$. The function $by-a\ln y$ behaves in the same way with the minimum at $\frac ab$. This gives both claims. The field is $0$ only for $by=a$ and $dx=c$, so $p$ is the only equilibrium in the quadrant. Every solution in the quadrant stays in a compact subset of it and exists for all real times.
+  *Step 2.* The function $H$ has a strict minimum at $p=\bigl(\frac cd,\frac ab\bigr)$, and for each $h$ the set $\{(x,y):x,y>0,\ H(x,y)=h\}$ is compact. The function $dx-c\ln x$ has the derivative $d-\frac cx$. So it decreases strictly for $x<\frac cd$, increases strictly for $x>\frac cd$, and tends to $\infty$ for $x\to0$ and for $x\to\infty$. The function $by-a\ln y$ behaves in the same way with the minimum at $\frac ab$. This gives both claims. The field is $0$ only for $by=a$ and $dx=c$, so $p$ is the only equilibrium in the quadrant. Every solution in the quadrant stays in a compact subset of it and exists for all real times.
 
-  *Step 3.* Let $(x,y)$ be a solution in the quadrant that is not constant. It meets the ray $R=\{(x,y):y=\frac ab,\ x>\frac cd\}$ at arbitrarily large times. Let $X=x-\frac cd$ and $Y=y-\frac ab$. Then $x'=-bxY$ and $y'=dyX$. The solution stays in a compact level set that does not contain $p$. Let $\theta$ be a continuous angle of $(X,Y)$ along the solution. Then
+  *Step 3.* Every solution $(x,y)$ in the quadrant that is not constant meets the ray $R=\{(x,y):y=\frac ab,\ x>\frac cd\}$ at arbitrarily large times. Let $X=x-\frac cd$ and $Y=y-\frac ab$. Then $x'=-bxY$ and $y'=dyX$. The solution stays in a compact level set that does not contain $p$. Let $\theta$ be a continuous angle of $(X,Y)$ along the solution. Then
   $$\theta'=\frac{Xy'-Yx'}{X^2+Y^2}=\frac{dyX^2+bxY^2}{X^2+Y^2}\ge\min(dy,bx)\ge m$$
   with a constant $m>0$, because $x$ and $y$ have positive minima on the compact set. So $\theta\to\infty$, and $\theta$ takes values in $2\pi\mathbb Z$ at arbitrarily large times. These are the times when the solution is on $R$.
 
@@ -43,12 +43,14 @@ steps:
   output: Part (a) holds.
   title: The constant function
 - id: s2
-  output: Let $p=\bigl(\frac cd,\frac ab\bigr)$.
+  output: The function $H$ has a strict minimum at $p=\bigl(\frac cd,\frac ab\bigr)$, and for each $h$ the set $\{(x,y):x,y>0,\
+    H(x,y)=h\}$ is compact.
   title: Level sets
   after:
   - s1
 - id: s3
-  output: Let $(x,y)$ be a solution in the quadrant that is not constant.
+  output: Every solution $(x,y)$ in the quadrant that is not constant meets the ray $R=\{(x,y):y=\frac ab,\ x>\frac
+    cd\}$ at arbitrarily large times.
   title: The solution turns
   after:
   - s2
@@ -61,3 +63,17 @@ steps:
 - id: s5
   output: Part (c) holds.
   title: Mean values
+hypotheses:
+- hypothesis: a, b, c and d are positive
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Predator.lean
+  declaration: Arche.Lessons.PlaneFlows.Predator.predator
+  scope: 'Parts (a), (b), (c) in the open quadrant: H is constant along every solution on an interval, (c/d, a/b)
+    is the only equilibrium, every start has a solution for all real times, the orbit of every solution that does
+    not start at the equilibrium is closed, and the mean values are as claimed over every period P > 0 (not only
+    the smallest). The five steps are those of the prose; the continuous angle around the equilibrium is constructed
+    as an integral, and the bounds for the level sets are explicit instead of limits.'

@@ -16,9 +16,9 @@ body: |-
 
   *Step 1.* Part (a) holds. If $f(z)\ne0$, take $e=f(z)$ and a short segment through $z$ perpendicular to $e$. By continuity $\langle f(w),e\rangle>0$ on it. For the second claim let $h(w,t)=\operatorname{Im}\varphi_t(w)$. Then $h(z,0)=0$ and $\frac{\partial h}{\partial t}(z,0)=\operatorname{Im}f(z)>0$. By [[ana.contract.implicit-function]] there is a continuous function $t(w)$ near $z$ with $t(z)=0$ and $h(w,t(w))=0$. For $w$ close to $z$ the real point $\varphi_{t(w)}(w)$ is close to $z$, so it is in $\Sigma$.
 
-  *Step 2.* In (b) let $a=x(t_1)$ and $b=x(t_2)$. We may assume $a<b$. Let $J$ be the closed curve that consists of $x$ on $[t_1,t_2]$ and the segment from $b$ back to $a$. For $w\notin J$ let
+  *Step 2.* The winding number of the closed curve $J$ from the solution between $a=x(t_1)$ and $b=x(t_2)$ and the segment from $b$ to $a$ is one more just below the open segment than just above it, if $a<b$. In detail, let $J$ be the closed curve that consists of $x$ on $[t_1,t_2]$ and the segment from $b$ back to $a$. For $w\notin J$ let
   $$N(w)=\frac1{2\pi i}\Bigl(\int_{t_1}^{t_2}\frac{x'(t)}{x(t)-w}\,dt+\operatorname{Log}\frac{a-w}{b-w}\Bigr),$$
-  where $\operatorname{Log}$ is the principal logarithm. Then $N$ is an integer that is constant on every connected set disjoint from $J$. There are integers $c_+$ and $c_-=c_++1$ such that for each real $s$ with $a<s<b$ we have $N=c_+$ at all points just above $s$ and $N=c_-$ at all points just below $s$. If $a>b$, reflect the plane in the imaginary axis. This changes neither the assumptions nor the claim. The number $\frac{a-w}{b-w}$ is a negative real number or $0$ or undefined only for $w\in[a,b]$. So the second term is $\int_b^a\frac{ds}{s-w}$, and $N(w)$ is the winding number of $J$ around $w$. By [[ana.forms.winding]] it is an integer, and it is continuous outside $J$. Let $w=s+i\eta$ with $a<s<b$. The curve $x$ on $[t_1,t_2]$ does not meet the interval $(a,b)$, so the first integral is continuous near $s$. For $\eta\to0$ from above the logarithm has the imaginary part tending to $-\pi$, and from below to $\pi$. So the value below exceeds the value above by $1$. The value just above is locally constant in $s$, so it does not depend on $s$.
+  where $\operatorname{Log}$ is the principal logarithm. We show that $N$ is an integer that is constant on every connected set disjoint from $J$, and that there are integers $c_+$ and $c_-=c_++1$ such that for each real $s$ with $a<s<b$ $N=c_+$ at all points just above $s$ and $N=c_-$ at all points just below $s$. If $a>b$, we first reflect the plane in the imaginary axis. This changes neither the assumptions nor the claim (b). So let $a<b$. The number $\frac{a-w}{b-w}$ is a negative real number or $0$ or undefined only for $w\in[a,b]$. So the second term is $\int_b^a\frac{ds}{s-w}$, and $N(w)$ is the winding number of $J$ around $w$. By [[ana.forms.winding]] it is an integer, and it is continuous outside $J$. Let $w=s+i\eta$ with $a<s<b$. The curve $x$ on $[t_1,t_2]$ does not meet the interval $(a,b)$, so the first integral is continuous near $s$. For $\eta\to0$ from above the logarithm has the imaginary part tending to $-\pi$, and from below to $\pi$. So the value below exceeds the value above by $1$. The value just above is locally constant in $s$, so it does not depend on $s$.
 
   *Step 3.* We have $N=c_+$ at all points of $\Sigma$ to the right of $b$ and at all points $w$ close to $b$ with $\operatorname{Im}w>0$. We have $N=c_-$ at all points of $\Sigma$ to the left of $a$ and at all points $w$ close to $a$ with $\operatorname{Im}w<0$. We have $x(t)\ne b$ for $t_1\le t<t_2$, and $\operatorname{Im}x(t)<0$ for $t<t_2$ close to $t_2$. So in a small disc around $b$ the curve $J$ contains only points with a negative imaginary part and points of $[a,b]$. The rest of the disc that consists of the points above the real axis and the real points to the right of $b$ is connected and disjoint from $J$. It contains points just above $(a,b)$, so $N=c_+$ there. The part of $\Sigma$ to the right of $b$ is connected and disjoint from $J$, so $N=c_+$ on it. The argument at $a$ is the same with below and above exchanged, because $\operatorname{Im}x(t)>0$ for $t>t_1$ close to $t_1$.
 
@@ -58,7 +58,8 @@ steps:
   output: Part (a) holds.
   title: Points near a section
 - id: s2
-  output: In (b) let $a=x(t_1)$ and $b=x(t_2)$.
+  output: The winding number of the closed curve $J$ from the solution between $a=x(t_1)$ and $b=x(t_2)$ and the
+    segment from $b$ to $a$ is one more just below the open segment than just above it, if $a<b$.
   title: A closed curve and its winding numbers
 - id: s3
   output: We have $N=c_+$ at all points of $\Sigma$ to the right of $b$ and at all points $w$ close to $b$ with
@@ -97,3 +98,16 @@ hypotheses:
   - s3
   - s4
   - s5
+- hypothesis: the first two crossings are different points, in part (b)
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Transversal.lean
+  declaration: Arche.Lessons.PlaneFlows.Transversal.transversal
+  scope: 'Parts (a), (b) and (c) for every section in an open subset of the plane, written as the complex numbers.
+    Steps 2 to 4 are in Crossing.lean: the function N is defined by the formula of the text, is an integer, and
+    jumps by one across the segment. The two one-sided values are written with branches of the logarithm cut along
+    the imaginary axis instead of limits, and no Jordan theorem is used. In Step 1 the crossing time is found with
+    the intermediate value theorem in place of the implicit function theorem. Steps 5 and 6 as in the text, with
+    the crossing times listed as a sequence.'

@@ -34,3 +34,13 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/FalseBounded.lean
+  declaration: Arche.Lessons.PlaneFlows.FalseBounded.falseBounded
+  scope: 'The field is given on the plane without the origin and is proved to be continuously differentiable there.
+    Through every point outside the unit circle there is a solution on [0,∞); it stays in the ring, and its limit
+    set is the whole unit circle, which is neither one equilibrium nor a closed orbit. So the claim is refuted.
+    The proof follows the text: s = r - 1 decreases to 0, the integral of s² is infinite by the equation for ln
+    s, and the angle grows at least as fast. That s stays positive is shown with an exponential lower bound. The
+    last remark (the circle is the equilibrium (1,0) and one orbit that tends to it for t → ±∞) is proved with the
+    solution (t-i)/(t+i).'

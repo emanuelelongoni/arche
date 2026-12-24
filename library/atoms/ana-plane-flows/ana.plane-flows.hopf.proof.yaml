@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $z$ be a solution with $z(0)\ne0$ and $q=\frac1{|z|^2}$. Then $q'=-2\mu q-2a$. So
+  *Step 1.* For every solution $z$ with $z(0)\ne0$ the function $q=\frac1{|z|^2}$ satisfies $q'=-2\mu q-2a$. So
   $$q(t)=\Bigl(q(0)+\frac a\mu\Bigr)e^{-2\mu t}-\frac a\mu\quad(\mu\ne0),\qquad q(t)=q(0)-2at\quad(\mu=0).$$
   Let $s=|z|^2$. Then $s'=2\operatorname{Re}(\bar zz')=2\mu s+2as^2$, since $i\beta$ and $ib$ give no real part. A solution with $z(0)\ne0$ is never $0$. So $q'=-\frac{s'}{s^2}=-2\mu q-2a$.
 
   *Step 2.* Part (a) holds. Let $\mu<0$. Then $\frac a\mu>0$, and $q(t)\ge q(0)$ for $t\ge0$ with $q(t)\to\infty$. For $\mu=0$ the same is true, since $-2a>0$. So $|z(t)|\le|z(0)|$ for $t\ge0$ and $z(t)\to0$. The solution stays in a compact set, so it exists for all $t\ge0$. This also gives asymptotic stability.
 
-  *Step 3.* Let $\mu>0$. Then $q(t)\to-\frac a\mu=\frac1{\varrho^2}$ for $t\to\infty$, and every solution with $z(0)\ne0$ satisfies $|z(t)|\to\varrho$. The number $q(t)$ lies between $q(0)$ and $\frac1{\varrho^2}$ for all $t\ge0$. So $|z(t)|$ stays between two positive numbers, and the solution exists for all $t\ge0$. As solutions that start arbitrarily close to $0$ come close to the circle $|z|=\varrho$, the point $0$ is unstable.
+  *Step 3.* If $\mu>0$, then $0$ is unstable, and every solution with $z(0)\ne0$ exists for all $t\ge0$ and satisfies $|z(t)|\to\varrho$. By Step 1 $q(t)\to-\frac a\mu=\frac1{\varrho^2}$ for $t\to\infty$. The number $q(t)$ lies between $q(0)$ and $\frac1{\varrho^2}$ for all $t\ge0$. So $|z(t)|$ stays between two positive numbers, and the solution exists for all $t\ge0$. As solutions that start arbitrarily close to $0$ come close to the circle $|z|=\varrho$, the point $0$ is unstable.
 
   *Step 4.* Part (b) holds. Along a closed orbit $q$ is periodic. By Step 1 this is possible only for $q(0)=-\frac a\mu$, so $|z|=\varrho$ for all times. On this circle $\mu+a\varrho^2=0$, and the equation is $z'=i(\beta+b\varrho^2)z$. Its solutions are $z(0)e^{i(\beta+b\varrho^2)t}$. If $\beta+b\varrho^2\ne0$, they run through the circle with the period $\frac{2\pi}{|\beta+b\varrho^2|}$. Otherwise they are constant. $\blacksquare$
 source:
@@ -36,7 +36,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $z$ be a solution with $z(0)\ne0$ and $q=\frac1{|z|^2}$.
+  output: For every solution $z$ with $z(0)\ne0$ the function $q=\frac1{|z|^2}$ satisfies $q'=-2\mu q-2a$.
   title: A linear equation
 - id: s2
   output: Part (a) holds.
@@ -44,7 +44,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $\mu>0$.
+  output: If $\mu>0$, then $0$ is unstable, and every solution with $z(0)\ne0$ exists for all $t\ge0$ and satisfies
+    $|z(t)|\to\varrho$.
   title: The parameter is positive
   after:
   - s1
@@ -60,3 +61,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Hopf.lean
+  declaration: Arche.Lessons.PlaneFlows.Hopf.hopf
+  scope: All claims of (a) and (b) for the equation on ℂ, with existence for all t ≥ 0 proved from every start,
+    the circle as the only closed orbit, and 2π/|β + bρ²| as the smallest period of the solutions on it. The proof
+    solves the linear equation for q = 1/|z|² and follows the four steps. The remark on a > 0 is included in the
+    form that for μ < 0 the solutions that do not start in 0 approach the circle for t → -∞ as far as they exist
+    on (-∞, 0]; the remark on general families is not a claim of the atom.

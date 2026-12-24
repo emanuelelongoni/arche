@@ -3,13 +3,14 @@ kind: statement
 cluster: top-dimension
 status: draft
 title: The dimension of a product
-gist: The dimension of a product is at most the sum of the dimensions.
+gist: If two spaces have dimension at most m and at most n, with m and n not negative, their product has dimension
+  at most m+n.
 body: |-
   Let $X$ and $Y$ be separable metric spaces with $\dim X\le m$ and $\dim Y\le n$, where $m,n\ge0$. Then
   $$\dim(X\times Y)\le m+n.$$
   Here $X\times Y$ has the metric $\max(d(x,x'),d(y,y'))$.
 
-  For $X=[0,1]^m$ and $Y=[0,1]^n$ there is equality. The two spaces must not be empty for a formula with equality: if $X=\varnothing$, then $\dim(X\times Y)=-1$.
+  For $X=[0,1]^m$ and $Y=[0,1]^n$ there is equality. If one of the two spaces is empty, then $X\times Y=\varnothing$ and $\dim(X\times Y)=-1$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

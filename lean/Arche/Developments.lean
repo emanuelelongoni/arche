@@ -344,3 +344,9 @@ import Arche.Developments.ActionsLucasCongruenceRingsOfBeads.Check01
 import Arche.Developments.ActionsLucasCongruenceRingsOfBeads.Check02
 import Arche.Developments.ActionsLucasCongruenceRingsOfBeads.Check03
 import Arche.Developments.SylowExistenceFullPowerSubgroup.Claim01
+import Arche.Developments.RepeatingAStep.Claim1
+import Arche.Developments.RepeatingAStep.Claim2
+import Arche.Developments.RepeatingAStep.Claim3
+import Arche.Developments.RepeatingAStep.Claim4
+import Arche.Developments.RepeatingAStep.Claim5
+import Arche.Developments.RepeatingAStep.Claim6

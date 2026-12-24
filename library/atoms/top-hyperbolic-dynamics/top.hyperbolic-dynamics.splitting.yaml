@@ -1,0 +1,24 @@
+id: top.hyperbolic-dynamics.splitting
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Hyperbolic linear maps
+gist: A matrix without eigenvalues on the unit circle contracts one subspace and expands a complementary one, in
+  a suitable norm already in the first step.
+body: |-
+  An invertible real $n$ by $n$ matrix $A$, $n\ge1$, is called *hyperbolic* if it has no complex eigenvalue $\mu$ with $|\mu|=1$. Let $E=\mathbb R^n$ and
+  $$E^s=\{x\in E:A^kx\to0\text{ for }k\to\infty\},\qquad E^u=\{x\in E:A^{-k}x\to0\text{ for }k\to\infty\}.$$
+
+  If $A$ is hyperbolic, then $E=E^s\oplus E^u$, and $A$ maps each of these subspaces onto itself. Write $x=x^s+x^u$ with $x^s\in E^s$ and $x^u\in E^u$. There are a number $\lambda$ with $0<\lambda<1$ and a norm on $E$ with
+  $$|x|=\max(|x^s|,|x^u|),\qquad|Ax^s|\le\lambda|x^s|,\qquad|A^{-1}x^u|\le\lambda|x^u|\qquad\text{for all }x\in E.$$
+  Such a norm is called *adapted* to $A$, with the factor $\lambda$.
+
+  One of the subspaces can be $\{0\}$. The spaces are called the stable and the unstable space of $A$. For example, for $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ they are the two lines of eigenvectors.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.powers-vanish
+  capability: read
+  reason: Know when the powers of a matrix tend to zero.

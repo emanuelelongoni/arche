@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Points and forms over $K$ are also points and forms over an algebraically closed field that contains $K$, and we work there. The form $Q$ is not a product of two linear forms there either: the two lines would each be mapped to themselves or exchanged by conjugation, in the second case only one point would have coordinates in $K$, and here there are six; a double line would have all partial derivatives $0$ at $p_1$. So a line meets $Q=0$ in at most two points.
+  Points and forms over $K$ are also points and forms over an algebraically closed field that contains $K$, and there the theorem on nine points applies. A line through two different points of $P^2(K)$ has coefficients in $K$, and the common point of two different such lines is in $P^2(K)$. So all lines and points of this proof have coordinates in $K$. A line with coefficients in $K$ contains at most two points of $P^2(K)$ with $Q=0$. Otherwise its linear form would divide $Q$, by [[geo.projective.line-and-curve]], and $Q$ would be a product of two linear forms over $K$. The hypothesis on the partial derivatives is not needed for this proof.
 
   *Step 1.* The cubics $F=\ell_{12}\ell_{34}\ell_{56}$ and $G=\ell_{23}\ell_{45}\ell_{61}$ have exactly nine common points: $p_1,\ldots,p_6$ and $X=\ell_{12}\cap\ell_{45}$, $Y=\ell_{23}\cap\ell_{56}$, $Z=\ell_{34}\cap\ell_{61}$. No line contains three of the $p_i$, so the six lines are different. The nine pairs of a factor of $F$ and a factor of $G$ give these points. The points $X,Y,Z$ do not satisfy $Q=0$, because each side already contains two of the $p_i$, and $X$ lies on two sides without a common vertex. If $X=Y$, this point would lie on $\ell_{12}$ and on $\ell_{23}$, so it would be $p_2$. The other cases are the same.
 
@@ -44,3 +44,12 @@ steps:
   title: The third cubic
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/PlaneCurves/PascalCubics.lean
+  declaration: Arche.Lessons.PlaneCurves.PascalCubics.pascal
+  scope: 'The full statement over an infinite field K: opposite sides have exactly one common point, and the three
+    points lie on one line. As in the prose: a side meets the conic only in its two vertices, the two products of
+    three sides have exactly the nine common points over an algebraic closure, and nine-points (a) is applied to
+    the conic times the line XY. As in the prose, all nine points have coordinates in K, so it is enough that Q
+    is irreducible over K. The hypotheses that K is infinite and that the partial derivatives are not all 0 at the
+    first point are kept in the statement but not used.'

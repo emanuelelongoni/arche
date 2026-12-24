@@ -1,0 +1,20 @@
+id: comb.cooperation.groves
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: Payments that make honesty the best policy
+gist: Everybody pays the loss that they cause to the others, and then nobody can gain by a false statement.
+body: |-
+  Let $N$ be a finite set of persons and $X$ a finite nonempty set of outcomes. The outcome $x$ is worth $v_i(x)\in\mathbb R$ to person $i$, and only $i$ knows the function $v_i$. If $x$ is chosen and $i$ pays $p$, the *utility* of $i$ is $v_i(x)-p$.
+
+  Each person $i$ reports a function $b_i:X\to\mathbb R$, which may differ from $v_i$. A rule chooses for the reports $b=(b_i)$ an outcome $g(b)$ at which $\sum_ib_i$ is largest. Person $i$ pays
+  $$p_i(b)=h_i(b)-\sum_{j\ne i}b_j(g(b)),$$
+  where $h_i(b)$ is a number that does not depend on the report $b_i$.
+
+  (a) (Groves) Whatever the others report, no report gives $i$ a larger utility than the report $b_i=v_i$.
+
+  (b) (Clarke) Let $h_i(b)=\max_{x\in X}\sum_{j\ne i}b_j(x)$. Then $p_i(b)\ge0$. If $v_i\ge0$ on $X$ and $i$ reports $v_i$, the utility of $i$ is at least $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

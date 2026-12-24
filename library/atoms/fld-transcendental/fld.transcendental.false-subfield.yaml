@@ -1,0 +1,27 @@
+id: fld.transcendental.false-subfield
+kind: refuted-claim
+cluster: fld-transcendental
+status: draft
+title: A copy of the complex numbers inside them is everything
+gist: It seems that a subfield which is itself a field of complex numbers has no room to be smaller.
+body: |-
+  *The false claim*
+
+  Let $L\subseteq\mathbb C$ be a subfield that is isomorphic to $\mathbb C$ as a field. Then $L=\mathbb C$.
+
+  *Why it is tempting*
+
+  The field $\mathbb C$ is algebraically closed, so it has no larger algebraic extension. The claim is true if the isomorphism $\mathbb C\to L$ is the identity on $\mathbb R$: then $L$ contains $\mathbb R$ and a root of $T^2+1$. It is also true for finite sets that a subset of the same size is the whole set, and for vector spaces of finite dimension that an isomorphic subspace is the whole space.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.closed-extension
+  capability: read
+  reason: Know when two closed fields are isomorphic.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

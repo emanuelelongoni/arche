@@ -1,0 +1,26 @@
+id: nt.continued-fractions.hurwitz
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: Hurwitz's theorem
+gist: Every irrational number has infinitely many approximations that are better by the factor root five, and the
+  golden ratio allows no more.
+body: |-
+  (a) Let $\alpha$ be irrational and $k\ge1$. At least one of the three fractions $\frac pq=\frac{p_{k-1}}{q_{k-1}},\frac{p_k}{q_k},\frac{p_{k+1}}{q_{k+1}}$ satisfies
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{\sqrt5\,q^2}.$$
+  So there are infinitely many such fractions.
+
+  (b) Let $\varphi=\frac{1+\sqrt5}2$ and $c>\sqrt5$. There are only finitely many pairs of integers $p$ and $q\ge1$ with
+  $$\Bigl|\varphi-\frac pq\Bigr|<\frac1{c\,q^2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the convergents.
+relations:
+- relation: generalises
+  target: nt.approx.criterion
+  reason: There the factor is $1$ in place of $\sqrt5$.

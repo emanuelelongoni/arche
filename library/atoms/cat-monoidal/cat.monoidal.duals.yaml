@@ -1,0 +1,32 @@
+id: cat.monoidal.duals
+kind: statement
+cluster: cat-monoidal
+status: draft
+title: Dual objects
+gist: A dual of an object is determined by two arrows with two equations, and it is unique up to exactly one isomorphism.
+body: |-
+  Let $X$ be an object of a monoidal category. A *left dual* of $X$ is an object $X^*$ with two arrows
+  $$\mathrm{ev}:X^*\otimes X\to1,\qquad\mathrm{coev}:1\to X\otimes X^*,$$
+  called *evaluation* and *coevaluation*, such that
+  $$(1_X\otimes\mathrm{ev})\circ(\mathrm{coev}\otimes1_X)=1_X,\qquad(\mathrm{ev}\otimes1_{X^*})\circ(1_{X^*}\otimes\mathrm{coev})=1_{X^*}.$$
+  These are the *triangle identities*.
+
+  (a) If $(X^*,\mathrm{ev},\mathrm{coev})$ and $(X',\mathrm{ev}',\mathrm{coev}')$ are left duals of $X$, there is exactly one arrow $\varphi:X^*\to X'$ with $\mathrm{ev}'\circ(\varphi\otimes1_X)=\mathrm{ev}$. It is an isomorphism, and $(1_X\otimes\varphi)\circ\mathrm{coev}=\mathrm{coev}'$.
+
+  (b) If $X^*$ is a left dual of $X$, then for all objects $Y,Z$ the map
+  $$f\mapsto(1_X\otimes f)\circ(\mathrm{coev}\otimes1_Y)$$
+  from the arrows $X^*\otimes Y\to Z$ to the arrows $Y\to X\otimes Z$ is a bijection.
+
+  (c) A vector space $V$ over a field $k$ has a left dual for the tensor product if and only if its dimension is finite.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.coherence
+  capability: read
+  reason: Know why brackets and units can be left out.
+relations:
+- relation: same-idea-as
+  target: cat.adjunction.unique
+  reason: The two equations are those for the unit and the counit of an adjunction.

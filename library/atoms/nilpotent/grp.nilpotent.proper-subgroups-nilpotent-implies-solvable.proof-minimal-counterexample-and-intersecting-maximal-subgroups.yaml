@@ -199,3 +199,20 @@ source:
   first: 687
   last: 687
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Nilpotent/ProperSubgroupsNilpotentSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.ProperSubgroupsNilpotentSolvable.solvable
+  scope: 'All four steps, in order, inside the one theorem. Step 1 is the strong induction on the order: nonab and
+    noncyclic exclude abelian and cyclic counterexamples, and simple shows that a proper normal subgroup is trivial,
+    passing the hypothesis to the quotient through the preimage of a subgroup (Subgroup.comap) and Group.nilpotent_of_surjective,
+    and concluding with Group.isSolvable_of_subgroup_quotient. Step 2 is meet: a pair of different coatoms with
+    intersection D of largest order is chosen, outside applies Group.normalizerCondition_of_isNilpotent inside each
+    of the two coatoms to get an element normalising D outside D, normProper uses simplicity to put the normaliser
+    of D in a coatom M, and forced shows that M equals each of the two by the choice of D. Step 3 is conjugate and
+    selfNormalising: a coatom is non-trivial and equal to its normaliser, its conjugates are counted by MulAction.orbitEquivQuotientStabilizer,
+    they are coatoms of the same order meeting pairwise trivially by meet, and the union U of the conjugates satisfies
+    |U| + [G : M] = 1 + |G|. Step 4 takes an element outside U M, a coatom L above the subgroup it generates, proves
+    in inter that U L and U M meet in the identity alone, and reaches |G| + 1 ≤ |U L ∪ U M| in tooMany. What the
+    prose quotes from other atoms (the normaliser condition, nilpotency of quotients, solvability of nilpotent groups
+    and of extensions, the number of conjugates) is taken from Mathlib, as named in the comments; none of it is
+    a hypothesis. No step is omitted.'

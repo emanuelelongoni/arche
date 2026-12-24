@@ -1,37 +1,49 @@
-import Mathlib.GroupTheory.Perm.Fin
-import Mathlib.GroupTheory.Subgroup.Centralizer
-import Mathlib.Tactic.Group
+import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.GroupTheory.Index
 
 namespace Arche.Developments.ActionsClassEquationConjugatingItself.Check02
 
-abbrev S := Equiv.Perm (Fin 3)
-def a : S := Equiv.swap 0 1
-def b : S := Equiv.swap 0 2
-def c : S := Equiv.swap 1 2
-def d : S := finRotate 3
-def f : S := d⁻¹
+open Finset Subgroup
+variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 
-def fibre (y : S) := Finset.univ.filter fun x : S => x*a*x⁻¹ = y
+def cl (a : G) := univ.image fun g : G => g*a*g⁻¹
 
-theorem certificate :
-    (∀ {G : Type*} [Group G] (x y z : G),
-      x*z*x⁻¹ = y*z*y⁻¹ ↔ y⁻¹*x ∈ Subgroup.centralizer ({z} : Set G)) ∧
-    fibre a = {1,a} ∧ fibre c = {d,b} ∧ fibre b = {c,f} ∧ fibre d = ∅ ∧
-    [(fibre a).card, (fibre c).card, (fibre b).card, (fibre d).card] = [2,2,2,0] := by
-  refine ⟨?_, by decide⟩
-  intro G _ x y z
-  rw [Subgroup.mem_centralizer_iff]
-  simp only [Set.mem_singleton_iff, forall_eq]
-  conv_rhs => rw [eq_comm, ← mul_inv_eq_iff_eq_mul, mul_inv_rev, inv_inv]
+lemma carrier (a : G) : (cl a : Set G) = conjugatesOf a := by
+  ext x
+  change x ∈ cl a ↔ IsConj a x
+  simp [cl, isConj_iff]
+
+lemma size (a : G) : (cl a).card = (centralizer {a}).index := by
+  rw [index_centralizer_eq_ncard, ← carrier, Set.ncard_coe_finset]
+
+lemma self (a : G) : a ∈ cl a :=
+  mem_image.mpr ⟨1, mem_univ _, by simp⟩
+
+lemma single (a : G) : (cl a).card = 1 ↔ a ∈ center G := by
+  rw [Subgroup.mem_center_iff]
   constructor
+  · intro h g
+    obtain ⟨b,hb⟩ := card_eq_one.mp h
+    have ha := self a
+    rw [hb, mem_singleton] at ha
+    have hg : g*a*g⁻¹ ∈ cl a := mem_image_of_mem _ (mem_univ g)
+    rw [hb, mem_singleton, ← ha, mul_inv_eq_iff_eq_mul] at hg
+    exact hg
   · intro h
-    calc
-      _ = y⁻¹ * (x*z*x⁻¹) * y := by group
-      _ = _ := by rw [h]; group
-  · intro h
-    calc
-      _ = y * (y⁻¹*x*z*(x⁻¹*y)) * y⁻¹ := by group
-      _ = _ := by rw [h]
+    apply card_eq_one.mpr
+    refine ⟨a, Finset.ext fun x => ?_⟩
+    simp [cl, h, mul_assoc, eq_comm]
+
+theorem certificate (a : G) :
+    (cl a).card * Nat.card (centralizer {a}) = Nat.card G ∧
+    (Nat.card G = 24 → Nat.card (centralizer {a}) = 8 → (cl a).card = 3) ∧
+    (Nat.card G = 8 → (cl a).card = 2 → Nat.card (centralizer {a}) = 4) ∧
+    (Nat.card G = 12 → a ∈ center G → (cl a).card = 1) ∧
+    (Nat.card G = 12 → (cl a).card = 4 → Nat.card (centralizer {a}) = 3) := by
+  have h := (centralizer ({a} : Set G)).index_mul_card
+  rw [← size] at h
+  refine ⟨h, ?_, ?_, fun _ => (single a).mpr, ?_⟩ <;>
+    intro hG hx <;> rw [hG, hx] at h <;> omega
 
 #print axioms certificate
 

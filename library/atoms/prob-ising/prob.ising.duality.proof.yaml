@@ -1,0 +1,83 @@
+id: prob.ising.duality.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Even sets of edges are borders
+gist: Both partition functions are sums over the same sets of edges, one as a high temperature expansion and one
+  as borders between signs.
+body: |-
+  *The idea*
+
+  Each edge of $G$ crosses exactly one edge of $\mathbb Z^2$ with an end in $\Lambda$. A set of edges of $G$ can be read in two ways: as a term of the expansion on $G$, or as the border between plus and minus on $\Lambda$.
+
+  *The argument*
+
+  Call a set $F$ of edges of $G$ *even* if each vertex of $G$ lies on an even number of edges of $F$.
+
+  *Step 1.* We have $Z_G(K)=2^{(a+1)(b+1)}(\cosh K)^e\sum_F(\tanh K)^{|F|}$ and $Z^+_\Lambda(L)=e^{Le}\sum_\sigma e^{-2L|F(\sigma)|}$ for $L\ge0$, where $F$ runs through the even sets of edges of $G$ and $F(\sigma)$ is the set of the edges of $G$ that cross edges with different spins at the ends. The first formula is [[prob.ising.expansion]] with $A=\varnothing$. Pairs that are not edges have the factor $\cosh0=1$ and $\tanh0=0$. For the second one extend $\sigma$ by $1$ outside $\Lambda$. The edges of $G$ between $(i+\frac12,j-\frac12)$ and $(i+\frac12,j+\frac12)$ cross the edges from $(i,j)$ to $(i+1,j)$ with $0\le i\le a$ and $1\le j\le b$. These are the horizontal edges of $\mathbb Z^2$ with an end in $\Lambda$. The vertical ones are treated in the same way. So there are $e$ edges with an end in $\Lambda$. The exponent of the weight is $L$ times the sum of the products of the spins at their ends, and this sum is $e-2|F(\sigma)|$.
+
+  *Step 2.* The map $\sigma\mapsto F(\sigma)$ is a bijection from the configurations on $\Lambda$ to the even sets of edges of $G$, and so $Z_G(K)=2^{(a+1)(b+1)}(\tfrac12\sinh2K)^{e/2}Z^+_\Lambda(K^*)$. Around a unit square the spin changes an even number of times. If a dual edge at a vertex of $G$ is not in $G$, it crosses an edge with both ends outside $\Lambda$, where the spin does not change. So $F(\sigma)$ is even. Let $F$ be an even set of edges of $G$. Dual vertices outside $G$ lie on no edge of $F$. By part (a) of [[prob.percolation.contours]] there is exactly one function $h:\mathbb Z^2\to\{0,1\}$ that changes exactly at the edges crossed by $F$ and is $0$ outside a finite set. No edge with both ends outside $\Lambda$ is crossed, and the points outside $\Lambda$ are connected by such edges. So $h=0$ outside $\Lambda$. The configuration $\sigma=(-1)^h$ on $\Lambda$ is therefore the only one with $F(\sigma)=F$. Now take $L=K^*$ in the first step. Then $e^{-2L|F|}=(\tanh K)^{|F|}$, and the two sums agree. So
+  $$Z_G(K)=2^{(a+1)(b+1)}(\cosh K)^e\,e^{-K^*e}\,Z^+_\Lambda(K^*),$$
+  and $\cosh K\,e^{-K^*}=\cosh K\sqrt{\tanh K}=\sqrt{\sinh K\cosh K}=\sqrt{\tfrac12\sinh2K}$.
+
+  *Step 3.* For $K,L>0$ we have $L=K^*$ exactly if $\sinh2K\,\sinh2L=1$, and $K=K^*$ only for $K=\frac12\log(1+\sqrt2)$. We have
+  $$\sinh2K^*=\frac12\Bigl(\frac1{\tanh K}-\tanh K\Bigr)=\frac{\cosh^2K-\sinh^2K}{2\sinh K\cosh K}=\frac1{\sinh2K}.$$
+  The hyperbolic sine is strictly increasing. So $L=K^*$ exactly if $\sinh2L=1/\sinh2K$. This condition is symmetric in $K$ and $L$, so $(K^*)^*=K$. A larger $K$ gives a larger $\sinh2K$ and so a smaller $K^*$. Finally $K=K^*$ means $\sinh2K=1$, that is $e^{4K}-2e^{2K}-1=0$, and so $e^{2K}=1+\sqrt2$. $\blacksquare$
+
+  *Remarks*
+
+  The critical value $\beta_c$ of the plane is this number $\frac12\log(1+\sqrt2)=0.4406\ldots$. Duality makes it plausible. Take squares with $n=r^2$ points. The change from free to plus boundary conditions changes the exponent of each weight by at most $4Kr$, and so it changes $\log Z$ by at most $4Kr$. Divided by $n$ this tends to $0$. The numbers $(r+1)^2$ and $r^2$ of the points of the two squares in the theorem have a quotient that tends to $1$. So if the limit of $\frac1n\log Z$ exists for each $K>0$, its values at $K$ and $K^*$ differ by $\log\sinh2K$, an analytic function of $K$. If there is only one $K>0$ at which the limit is not analytic, it must be its own dual. That this happens, and that this $K$ is the value $\beta_c$ at which the mean spin begins to be positive, needs more and is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.duality
+requires:
+- atom: prob.ising.expansion
+  capability: apply
+  reason: Write the free partition function as a sum over even sets of edges.
+- atom: prob.percolation.contours
+  capability: apply
+  reason: An even set of dual edges is the border of exactly one finite configuration.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $Z_G(K)=2^{(a+1)(b+1)}(\cosh K)^e\sum_F(\tanh K)^{|F|}$ and $Z^+_\Lambda(L)=e^{Le}\sum_\sigma
+    e^{-2L|F(\sigma)|}$ for $L\ge0$, where $F$ runs through the even sets of edges of $G$ and $F(\sigma)$ is the
+    set of the edges of $G$ that cross edges with different spins at the ends.
+  title: Two sums
+- id: s2
+  output: The map $\sigma\mapsto F(\sigma)$ is a bijection from the configurations on $\Lambda$ to the even sets
+    of edges of $G$, and so $Z_G(K)=2^{(a+1)(b+1)}(\tfrac12\sinh2K)^{e/2}Z^+_\Lambda(K^*)$.
+  title: The same sets
+  after:
+  - s1
+- id: s3
+  output: For $K,L>0$ we have $L=K^*$ exactly if $\sinh2K\,\sinh2L=1$, and $K=K^*$ only for $K=\frac12\log(1+\sqrt2)$.
+  title: The dual number
+hypotheses:
+- hypothesis: $K>0$
+  used_in:
+  - s2
+  - s3
+  note: So $\tanh K$ lies between $0$ and $1$, and $K^*$ exists.
+- hypothesis: The boundary of $\Lambda$ is plus and that of $G$ is free
+  used_in:
+  - s1
+  - s2
+  note: The two boundary conditions are exchanged by the duality.
+lean:
+  path: lean/Arche/Lessons/IsingModel/Duality.lean
+  declaration: Arche.Lessons.IsingModel.Duality.certificate
+  scope: 'Existence and uniqueness of K*, the numbers of vertices and edges of G, part (a) for all a, b >= 1, and
+    part (b): the equation, (K*)* = K, the strict decrease, and K = K* exactly for K = (1/2) log(1 + sqrt 2). The
+    vertex (i + 1/2, j + 1/2) of G is written (i, j). As in the prose the free partition function is the expansion
+    over even sets of edges, the one with plus boundary the sum over borders, and sigma -> F(sigma) is a bijection
+    between configurations and even sets (lemma bijection), by the unique function belonging to an even set of dual
+    edges (Contours.lean). The remark on the critical value is not formalised.'

@@ -169,3 +169,18 @@ source:
   first: 787
   last: 787
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.orderThreeCompareCounts
+  scope: Proves parts 1 to 3 and the remark on degrees up to 5 for Perm (Fin n), n at least 3, by the steps of the
+    atom in order; part 3 is proved both for the class sizes themselves and in the cancelled form, with the value
+    40 for both classes in degree 6. Step 1 is primeOrderCycleType, arguing from Equiv.Perm.lcm_cycleType. Step
+    2 is repeatedCycleTypeClass. Step 3 is orderThreeMemAlternating, which multiplies the signs of the cycles through
+    Equiv.Perm.sign_of_cycleType'. Step 4 is repeatedCycleTypeCard and singleCycleTypeCard, quoting Equiv.Perm.card_of_cycleType_mul_eq.
+    Step 5 is classSizeQuotient. Step 6 is fixedPointRatioGrowth (strict growth by cross multiplication for every
+    m), followed by growFixedPoints via nextAboveOne. Step 7, the core step, is cycleCountRatioGrowth (strict growth
+    by cross multiplication for k at least 2), followed by growCycleCount via nextAboveOne with the exact factors
+    3k(3k-1)(3k-2) and 3(k+1), the bound (3k-1)(3k-2) at least 20, and the base value Q(2,0) = 1 inside orderThreeClassSizeComparison.
+    Step 8 is the split k = 2, k at least 3 in orderThreeClassSizeComparison. Step 9 is the block small, which forces
+    k = 1 for n at most 5. No step is left out. The statement's declaration orderThreeClassSizes is now a projection
+    of this one.

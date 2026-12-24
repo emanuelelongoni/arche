@@ -1,0 +1,29 @@
+id: comb.hypergeometric.q-analogue
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: A finite sum with a parameter q
+gist: The identity of Chu and Vandermonde has a version in which each number is replaced by a power of q.
+body: |-
+  Let $K$ be a field, and let $q,b,c\in K$ with $q\ne0$. For $k\ge0$ let $(x)_{k;q}=\prod_{i=0}^{k-1}(1-xq^i)$. Let $\genfrac[]{0pt}{}mk$ be the value of the Gaussian binomial coefficient at $q$. Then for every integer $m\ge0$
+  $$\sum_{k=0}^m(-1)^kq^{\frac{k(k+1)}2-mk}\genfrac[]{0pt}{}mk\,(b)_{k;q}\,(cq^k)_{m-k;q}=\prod_{i=0}^{m-1}(b-cq^i).$$
+
+  If $b\ne0$, if $(c)_{m;q}\ne0$ and if $q^i\ne1$ for $1\le i\le m$, division by $(c)_{m;q}$ gives
+  $$\sum_{k=0}^m\frac{(q^{-m})_{k;q}\,(b)_{k;q}}{(c)_{k;q}\,(q)_{k;q}}\,q^k=\frac{(c/b)_{m;q}}{(c)_{m;q}}\,b^m.$$
+
+  For $K=\mathbb R$ put $b=q^\beta$ and $c=q^\gamma$ with $q>0$, divide the first identity by $(1-q)^m$, and let $q\to1$. The result is (a) of [[comb.hypergeometric.vandermonde]] with $\beta,\gamma$ in place of $b,c$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.vandermonde
+  capability: read
+  reason: Know the identity without q.
+- atom: comb.partitions.gaussian
+  capability: read
+  reason: Know the Gaussian binomial coefficients.
+relations:
+- relation: generalises
+  target: comb.hypergeometric.vandermonde
+  reason: It gives this identity for q tending to 1.

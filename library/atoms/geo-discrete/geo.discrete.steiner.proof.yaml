@@ -14,7 +14,7 @@ body: |-
 
   For $x\in\mathbb R^d$ let $p(x)$ be the point of $K$ nearest to $x$.
 
-  *Step 1.* The formula holds for the convex hull $K$ of finitely many points. Each point of $K$ lies in the relative interior of exactly one face $F$ of $K$, where $K$ itself is a face too. Let $N_F$ be the set of all $u$ with $\langle u,y\rangle\le\langle u,z\rangle$ for all $y\in K$ and $z\in F$. This is a cone in the space orthogonal to $F$, which has the dimension $d-\dim F$. The points $x$ with $p(x)$ in the relative interior of $F$ and a distance at most $\varepsilon$ are exactly the points $z+u$ with $z$ in the relative interior of $F$, $u\in N_F$ and $|u|\le\varepsilon$, and $z$ and $u$ are determined by $x$. So they form a product with the volume $\lambda_j(F)\lambda_{d-j}(N_F\cap B)\varepsilon^{d-j}$, where $j=\dim F$ and $\lambda_j$ is the volume in dimension $j$. Add these volumes for all faces.
+  *Step 1.* The formula holds for the convex hull $K$ of finitely many points. Each point of $K$ lies in the relative interior of exactly one face $F$ of $K$, where $K$ itself is a face too. Let $N_F$ be the set of all $u$ with $\langle u,y\rangle\le\langle u,z\rangle$ for all $y\in K$ and $z\in F$. This is a cone in the space orthogonal to $F$, which has the dimension $d-\dim F$. By [[geo.convex.nearest-point]] a point $z\in K$ is $p(x)$ exactly if $u=x-z$ satisfies $\langle u,y\rangle\le\langle u,z\rangle$ for all $y\in K$. If $z$ is in the relative interior of $F$, this says $u\in N_F$. Indeed for $y\in F$ the segment from $y$ to $z$ can be continued in $F$ a little beyond $z$. If $\langle u,y\rangle$ were smaller than $\langle u,z\rangle$, the product with $u$ would be larger than $\langle u,z\rangle$ there. So $\langle u,\cdot\rangle$ is constant on $F$. Therefore the points $x$ with $p(x)$ in the relative interior of $F$ and a distance at most $\varepsilon$ are exactly the points $z+u$ with $z$ in the relative interior of $F$, $u\in N_F$ and $|u|\le\varepsilon$, and $z$ and $u$ are determined by $x$. So they form a product with the volume $\lambda_j(F)\lambda_{d-j}(N_F\cap B)\varepsilon^{d-j}$, where $j=\dim F$ and $\lambda_j$ is the volume in dimension $j$. Add these volumes for all faces.
 
   For $j=d$ only $F=K$ occurs if $K$ has interior points, and otherwise $\lambda(K)=0$. For $j=0$ the cones $N_F$ of the vertices together cover $\mathbb R^d$, and they overlap only in sets of volume $0$. So $V_0=\lambda(B)$. For a polygon and $j=1$ each cone $N_F$ is a half-line, which meets $B$ in a segment of length $1$.
 
@@ -28,6 +28,9 @@ requires:
 - atom: ana.measure.fubini
   capability: apply
   reason: Compute the volume of a product.
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Describe the points with a given nearest point by an inequality.
 parts:
 - id: idea
   title: The idea
@@ -42,3 +45,13 @@ steps:
   title: All convex bodies
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/DiscreteGeometry/Steiner.lean
+  declaration: Arche.Lessons.DiscreteGeometry.Steiner.steiner
+  scope: 'The full statement: K + εB is the set of points at distance at most ε, the volume formula with V_j >=
+    0, V_d = λ(K), V_0 = λ(B), and for a plane polygon with interior points V_1 is the length (one-dimensional Hausdorff
+    measure) of the border. Step 1 (SteinerPolytope.lean) divides the points by the face of the nearest point and
+    computes each part as a product of face and normal cone; a face is described by the set of given points that
+    it contains. Step 2 follows the prose, with polytopes between K and K + B/m from Mathlib in place of small cubes,
+    and coefficients recovered from the values at 0, 1, …, d by Lagrange interpolation. The value V_d is read off
+    at ε = 0.'

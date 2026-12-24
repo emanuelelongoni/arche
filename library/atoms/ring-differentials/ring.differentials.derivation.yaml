@@ -1,0 +1,35 @@
+id: ring.differentials.derivation
+kind: definition
+cluster: ring-differentials
+status: draft
+title: Derivations and liftings
+gist: A derivation is a map that obeys the product rule, and it measures how two liftings of one homomorphism differ.
+body: |-
+  All rings here are commutative with $1$, and homomorphisms preserve $1$. Let $A\to B$ be a homomorphism of rings. Then $B$ is called an *$A$-algebra*, and homomorphisms of $A$-algebras are those that agree with the given maps from $A$.
+
+  Let $M$ be a $B$-module. An *$A$-derivation* from $B$ to $M$ is an additive map $D:B\to M$ with
+  $$D(bb')=b\,D(b')+b'\,D(b)\qquad\text{for all }b,b'\in B$$
+  and $D(a)=0$ for the image $a$ of every element of $A$. The product rule gives $D(1)=0$. So $D$ is linear over $A$. For $B=A[x_1,\ldots,x_n]$ the partial derivative $\partial_i:B\to B$ is an $A$-derivation.
+
+  *Dual numbers*
+
+  Let $B\oplus\varepsilon M$ be the set of the pairs $b+\varepsilon m$ with the product $(b+\varepsilon m)(b'+\varepsilon m')=bb'+\varepsilon(bm'+b'm)$. This is a ring, and $\varepsilon M$ is an ideal whose square is $0$. A map $D:B\to M$ is an $A$-derivation exactly if $b\mapsto b+\varepsilon D(b)$ is a homomorphism of $A$-algebras.
+
+  *Liftings*
+
+  Let $C$ be an $A$-algebra, $N\subseteq C$ an ideal with $N^2=0$, and $\varphi:B\to C/N$ a homomorphism of $A$-algebras. A *lifting* of $\varphi$ is a homomorphism $\psi:B\to C$ of $A$-algebras whose class modulo $N$ is $\varphi$. The algebra $B$ is called
+
+  - *formally smooth* over $A$ if for all such $C,N,\varphi$ there is at least one lifting,
+  - *formally unramified* if there is always at most one,
+  - *formally étale* if there is always exactly one.
+
+  It is *smooth*, or *étale*, if in addition it is *finitely presented*, that is $B\cong A[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$ for some $n$ and $m$ and some polynomials.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+parts:
+- id: dual-numbers
+  title: Dual numbers
+- id: liftings
+  title: Liftings

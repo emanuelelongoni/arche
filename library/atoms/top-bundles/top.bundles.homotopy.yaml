@@ -1,0 +1,25 @@
+id: top.bundles.homotopy
+kind: statement
+cluster: top-bundles
+status: draft
+title: Homotopic maps give isomorphic pullbacks
+gist: A vector bundle does not change along a cylinder over a compact Hausdorff space.
+body: |-
+  Let $Y$ be a compact Hausdorff space.
+
+  (a) Let $F$ be a vector bundle over $Y\times[0,1]$, and for $t\in[0,1]$ let $F_t$ be its pullback along $y\mapsto(y,t)$. Then $F_0\cong F_1$.
+
+  (b) If $f,g:Y\to X$ are homotopic maps to a space $X$ and $E$ is a vector bundle over $X$, then $f^*E\cong g^*E$.
+
+  (c) If the identity of $Y$ is homotopic to a constant map, every vector bundle over $Y$ is trivial.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.bundle
+  capability: read
+  reason: Know pullbacks of vector bundles.
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Know homotopies.

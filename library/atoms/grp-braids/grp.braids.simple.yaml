@@ -1,0 +1,27 @@
+id: grp.braids.simple
+kind: statement
+cluster: grp-braids
+status: draft
+title: Permutation braids
+gist: Every permutation has a positive braid in which any two strands cross at most once, and these braids are ordered
+  like the permutations.
+body: |-
+  Let $s_i=(i\ \,i{+}1)\in S_n$. For $w\in S_n$ let $\operatorname{Inv}(w)$ be the set of all pairs $a<b$ in $\{1,\ldots,n\}$ with $w^{-1}(a)>w^{-1}(b)$, and let $\ell(w)$ be the number of these pairs. Call $u$ a *prefix* of $w$, written $u\preceq w$, if $\ell(w)=\ell(u)+\ell(u^{-1}w)$. For $i\ne j$ let $\Delta_{ij}$ be $s_is_j$ if $|i-j|\ge2$, and $s_is_js_i$ if $|i-j|=1$.
+
+  (a) $u\preceq w$ holds exactly if $\operatorname{Inv}(u)\subseteq\operatorname{Inv}(w)$. This is a partial order on $S_n$ with the least element $1$. The greatest element is $w_0$ with $w_0(a)=n+1-a$.
+
+  (b) If $s_i\preceq w$ and $s_j\preceq w$ with $i\ne j$, then $\Delta_{ij}\preceq w$. If $u\preceq us_i$ and $u\preceq us_j$ with $i\ne j$, then $u\preceq u\Delta_{ij}$.
+
+  (c) Any two elements $v,v'$ of $S_n$ have a least upper bound $v\vee v'$ for $\preceq$. If $s_i$ is a prefix of neither $v$ nor $v'$, then it is not a prefix of $v\vee v'$, and $s_iv\vee s_iv'=s_i(v\vee v')$.
+
+  (d) There is exactly one map $r:S_n\to B_n^+$ with $r(1)=1$, $r(s_i)=\sigma_i$ and $r(uv)=r(u)r(v)$ whenever $\ell(uv)=\ell(u)+\ell(v)$. We have $p(r(w))=w$.
+
+  The elements $r(w)$ are called *permutation braids* or *simple* braids.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.braid-group
+  capability: read
+  reason: Know the positive braid monoid.

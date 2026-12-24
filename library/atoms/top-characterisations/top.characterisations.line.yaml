@@ -1,0 +1,30 @@
+id: top.characterisations.line
+kind: statement
+cluster: top-characterisations
+status: draft
+title: How to recognise the order of the real numbers
+gist: Four properties of the order alone determine the line.
+body: |-
+  Let $X$ be a nonempty totally ordered set with the following properties.
+
+  (1) $X$ has no ends: for each $x\in X$ there are $y,z\in X$ with $y<x<z$.
+
+  (2) $X$ is complete: every nonempty subset that has an upper bound has a least upper bound.
+
+  (3) There is a countable subset $D\subseteq X$ such that for all $x<y$ in $X$ there is $d\in D$ with $x<d<y$.
+
+  Then there is a bijection $f:X\to\mathbb R$ such that $x<y$ holds if and only if $f(x)<f(y)$.
+
+  Condition (3) says in particular that $X$ is dense.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.dense-orders
+  capability: read
+  reason: Know totally ordered sets that are dense and have no ends.
+relations:
+- relation: contrasts-with
+  target: ana.line.unique
+  reason: There addition and multiplication are used, here only the order.

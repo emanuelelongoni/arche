@@ -131,3 +131,19 @@ source:
   first: 659
   last: 659
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/EulerByCubic.lean
+  declaration: Arche.Lessons.Linear.EulerByCubic.eulerByCubic
+  scope: 'Proves parts 1 to 4, with the statement of EulerRotation.eulerRotation, for a real 3 by 3 matrix A in
+    SO(3), by the steps of the atom in order. Step 1 is threeRoots: the characteristic polynomial over ℂ is monic
+    of degree 3 and splits (IsAlgClosed.splits), giving three factors with multiplicity, and their product is 1
+    by evaluation at 0 with Matrix.eval_charpoly and Matrix.det_neg. Step 2 is modulusOne: an eigenvector from Matrix.exists_mulVec_eq_zero_iff
+    over ℂ, the conjugate equation, and the comparison of star z ⬝ᵥ z with its image under A from AᵀA = 1; no library
+    theorem on eigenvalues of unitary matrices is used. Step 3, the core step, is rootOne with renumber and quadratic:
+    IsRealClosed.exists_isRoot_of_odd_natDegree is the quoted real root of a polynomial of odd degree; division
+    by the linear factor gives the real quadratic; the conjugate of a root that is not real is the other root, and
+    if one root is real so is the other, by the linear coefficient; then the two cases, conjugate pair of product
+    1 or three real signs not all −1, give det(1 − A) = 0. Step 4 takes a real kernel vector by Matrix.exists_mulVec_eq_zero_iff
+    and normalises it. Step 5 quotes EulerRotation.rotation, the certificate of grp.linear.rotation-about-a-fixed-unit-vector.
+    No step is left out. The closing remark of the atom, that the other eigenvalues are e^{it} and e^{−it}, is outside
+    the steps and is not formalised.'

@@ -1,0 +1,34 @@
+id: grp.permutation-groups.multiply-transitive
+kind: definition
+cluster: grp-permutation-groups
+status: draft
+title: Groups that move several points at will
+gist: A group is k-transitive if it can carry any list of k different points to any other such list.
+body: |-
+  Let $k\ge1$, and let $G$ act on a set $X$ with at least $k$ points. The action is *$k$-transitive* if for any two lists $(x_1,\ldots,x_k)$ and $(y_1,\ldots,y_k)$ of different points there is $g\in G$ with $gx_i=y_i$ for all $i$. It is *sharply $k$-transitive* if there is always exactly one such $g$.
+
+  A $1$-transitive action is a transitive action, and a sharply $1$-transitive action is a regular action. Since $X$ has at least $k$ points, each list of $k-1$ different points is part of a list of $k$. So for $k\ge2$ a $k$-transitive action is $(k-1)$-transitive.
+
+  *One point less*
+
+  Let $k\ge2$ and $x\in X$. If the action is $k$-transitive, then $G_x$ acts $(k-1)$-transitively on $X\setminus\{x\}$: apply the condition to lists that begin with $x$. Conversely, if $G$ is transitive on $X$ and $G_x$ is $(k-1)$-transitive on $X\setminus\{x\}$, then $G$ is $k$-transitive. Indeed, two lists can first be carried to lists that begin with $x$.
+
+  *The order*
+
+  If $X$ has $n$ elements, there are $n(n-1)\cdots(n-k+1)$ lists of $k$ different points. A finite $k$-transitive group has an order divisible by this number, and the order is equal to it exactly if the action is sharply $k$-transitive.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know 2-transitive actions.
+- atom: grp.actions.regular-action
+  capability: read
+  reason: Know regular actions.
+parts:
+- id: one-point-less
+  title: One point less
+- id: the-order
+  title: The order

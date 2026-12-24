@@ -1,0 +1,27 @@
+id: comb.order.erdos-ko-rado.comparison
+kind: comparison
+cluster: comb-second-proofs
+status: draft
+title: A circle or an eigenvalue
+gist: Katona's proof solves the problem on small pieces and averages, while the spectral proof treats all disjoint
+  pairs at once.
+body: |-
+  The proof on a circle [[comb.order.erdos-ko-rado.proof]] needs no tools. It finds a small situation, the $n$ intervals of a circular arrangement, in which at most the share $\frac kn$ can be chosen. All $k$-sets are covered evenly by such situations, so the upper bound $\frac kn$ for the share passes to the family of all $k$-sets by averaging. The share itself can differ from one situation to another.
+
+  The proof by eigenvalues [[comb.order.erdos-ko-rado.proof-by-eigenvalues]] needs all eigenvalues of a large matrix, or at least the smallest one. In exchange it asks for less from the family. The bound comes from a sum of squares, so one can read off what equality means. If $|\mathcal F|=\binom{n-1}{k-1}$, the function that is $1$ on $\mathcal F$ and $0$ elsewhere, minus the constant $\frac kn$, is an eigenvector for the least eigenvalue. If $n>2k$, this function is a sum of terms that depend on one element each. The numbers $\binom{n-k-j}{k-j}$ then decrease strictly for $j=0,\ldots,k$, so by [[comb.second-proofs.kneser-spectrum.proof]] only the functions of this kind belong to the least eigenvalue. For $n=2k$ this fails. The triples in $\{1,\ldots,6\}$ with at least two elements of $\{1,2,3\}$ form a family with $10=\binom52$ members, any two of which meet. If $1$ is replaced by $4$, the function changes at $\{1,2,5\}$ and not at $\{1,2,3\}$. In a sum of terms for single elements both changes would be the same.
+
+  The first method is the better one if a problem has many symmetries and a good small situation. The second one is the better one if the forbidden pairs form a regular graph with known eigenvalues.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- comb.order.erdos-ko-rado.proof
+- comb.order.erdos-ko-rado.proof-by-eigenvalues
+requires:
+- atom: comb.order.erdos-ko-rado
+  capability: state
+  reason: Know the bound that both arguments prove.
+- atom: comb.second-proofs.kneser-spectrum.proof
+  capability: read
+  reason: See which functions can belong to the least eigenvalue.

@@ -130,3 +130,21 @@ source:
   first: 625
   last: 625
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQ.lean
+  declaration: Arche.Lessons.Products.OrderPQ.elementOfOrderPAmongUnits
+  scope: 'Proves all four parts for primes p and q by the steps of the atom in order, with Z/q and Z/p written multiplicatively.
+    Step 1: every action has exactly one unit t at the generator, t^p = 1, every such t has exactly one action,
+    with the formula at every residue, the product rule in coordinates, triviality exactly for t = 1 and order p
+    otherwise (gen, root, ext, trivial, ord, actionAt); the quoted results are Mathlib''s ZMod.AddAutEquivUnits
+    (in unitAut) for the automorphisms of Z/q and monoidHomOfForallMemZpowers with MonoidHom.eq_iff_eq_on_generator
+    for homomorphisms out of a cyclic group. Step 2 is semidirectCommutative_iff, a proof in this file of the quoted
+    grp.products.semidirect-abelian-iff for commutative factors. Step 3, the core step: the non-trivial actions
+    are put in bijection with the units t other than 1 with t^p = 1 (the equivalence e), and the number of units
+    with t^p = 1 is gcd(p, q - 1); the count is taken from Mathlib (ZMod.isCyclic_units_prime, ZMod.card_units and
+    IsCyclic.card_powMonoidHom_ker, which counts the solutions of x^d = 1 in a finite cyclic group), where the prose
+    quotes it from grp.foundations.primitive-root-mod-p and repeats the reason with a generator; the generator argument
+    itself is not replayed. Cauchy''s theorem is not used. Then p - 1 non-trivial actions when p divides q - 1 and
+    none otherwise. Step 4: p - 1 units of order p, each with a non-commutative product; otherwise every action
+    is trivial, the product is the direct product (Mathlib''s SemidirectProduct.mulEquivProd) of order pq, cyclic
+    exactly when p ≠ q (Mathlib''s Group.isCyclic_prod_iff). The remarks after the theorem are not formalised.'

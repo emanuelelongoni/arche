@@ -1,0 +1,30 @@
+id: nt.local-fields.different
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: The different
+gist: The integers of an extension have a dual lattice for the trace, and its size measures the ramification.
+body: |-
+  Let $L/K$ be a finite separable extension of local fields of degree $n$, and let $\Omega$ be an algebraic closure of $K$. The trace $\operatorname{Tr}:L\to K$ sends $x$ to the sum of the $n$ elements $\sigma(x)$, where $\sigma$ runs through the homomorphisms $L\to\Omega$ that fix $K$. Equal values are counted repeatedly, so $\operatorname{Tr}(c)=nc$ for $c\in K$. There is exactly one integer $d=d(L/K)\ge0$ such that for $y\in L$
+  $$\operatorname{Tr}(yx)\in\mathcal O_K\text{ for all }x\in\mathcal O_L\quad\Longleftrightarrow\quad v_L(y)\ge-d.$$
+  The ideal $\mathfrak p_L^d$ is called the *different* of $L/K$. Let $e=e(L/K)$, and let $p$ be the characteristic of the residue fields.
+
+  (a) If $\mathcal O_L=\mathcal O_K[\alpha]$ and $g$ is the minimal polynomial of $\alpha$ over $K$, then $d=v_L(g'(\alpha))$.
+
+  (b) $d\ge e-1$, with equality if and only if $p$ does not divide $e$. In particular $d=0$ if and only if $L/K$ is unramified.
+
+  (c) If $L/K$ is Galois with the ramification groups $G_i$, then
+  $$d=\sum_{i\ge0}\bigl(|G_i|-1\bigr).$$
+
+  An extension with $p\nmid e$ is called *tamely ramified*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.monogenic
+  capability: read
+  reason: Know that one element generates the integers.
+- atom: nt.local-fields.ramification-groups
+  capability: read
+  reason: Know the groups $G_i$ in the lower numbering.

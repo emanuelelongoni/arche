@@ -1,0 +1,50 @@
+id: nt.adeles.rationals.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Collect the principal parts
+gist: The denominators at the different primes are removed by a sum of fractions, and the prime powers in an idele
+  by a product.
+body: |-
+  *The argument*
+
+  *Step 1.* Every adele $x$ is $q+w$ as in (a) in exactly one way. For each prime $p$ the terms with negative exponents in the expansion of $x_p$ in powers of $p$ have a sum $r_p\in\mathbb Q$. Its denominator is a power of $p$, and $x_p-r_p\in\mathbb Z_p$. For almost all $p$ we have $r_p=0$. Let $r=\sum_pr_p$. If $\ell\ne p$ is a prime, $r_\ell\in\mathbb Z_p$. So $x_p-r\in\mathbb Z_p$ for all $p$. Let $k=\lfloor x_\infty-r\rfloor$ and $q=r+k$. Then $w=x-q$ is as required. If $q+w=q'+w'$ are two such ways, then $q-q'=w'-w$ is in $\mathbb Z_p$ for all $p$. So it is an integer. It lies in $(-1,1)$, so it is $0$.
+
+  *Step 2.* Every idele $a$ is $qw$ as in (b) in exactly one way. Let $|a_p|_p=p^{-k_p}$. Almost all $k_p$ are $0$. Let $q=\pm\prod_pp^{k_p}$ with the sign of $a_\infty$. Then $|q^{-1}a_p|_p=1$ for all $p$, and $q^{-1}a_\infty>0$. If $qw=q'w'$, then $\frac q{q'}$ is a positive rational number with $|\frac q{q'}|_p=1$ for all $p$. So it is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.rationals
+requires:
+- atom: nt.padic.expansion
+  capability: apply
+  reason: Split a p-adic number into a fraction and an integral part.
+- atom: nt.adeles.places
+  capability: read
+  reason: Know that a number that is integral at all primes is an integer.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every adele $x$ is $q+w$ as in (a) in exactly one way.
+  title: Adeles
+- id: s2
+  output: Every idele $a$ is $qw$ as in (b) in exactly one way.
+  title: Ideles
+hypotheses:
+- hypothesis: The field is $\mathbb Q$
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Adeles/Rationals.lean
+  declaration: Arche.Lessons.Adeles.Rationals.rationals
+  scope: 'Both parts. The adele ring of ℚ is defined in RationalAdeles.lean as ℝ times Mathlib''s restricted product
+    of the ℚ_[p] over all primes with respect to ℤ_[p], with its topology, not as Mathlib''s AdeleRing of a number
+    field; the ideles are its units. (a) follows the first step: the finitely many principal parts r_p are added,
+    a sum of the parts at the other primes is integral at p, the integral part of the infinite component is taken
+    off, and the difference of two solutions is an integer in (-1,1). (b) follows the second step: q is the product
+    of the p^(k_p) with the sign of the infinite component, and a positive rational number with the absolute value
+    1 at all primes is 1.'

@@ -1,0 +1,27 @@
+id: prob.central-limit.stein
+kind: statement
+cluster: prob-central-limit
+status: draft
+title: Stein's equation
+gist: One differential equation recognises the normal distribution, and its bounded solutions measure how far another
+  law is from it.
+body: |-
+  Let $Z$ be a normal random variable with mean $0$ and variance $1$. Let $h:\mathbb R\to\mathbb R$ be bounded and continuous, and let $c\ge0$ be a number with $|h(x)-E(h(Z))|\le c$ for all $x$.
+
+  (a) There is exactly one bounded function $f:\mathbb R\to\mathbb R$ with a continuous derivative and
+  $$f'(x)-xf(x)=h(x)-E(h(Z))\qquad(x\in\mathbb R).$$
+
+  (b) This $f$ satisfies $|f(x)|\le2c$, $|xf(x)|\le c$ and $|f'(x)|\le2c$ for all $x$.
+
+  (c) If $|h(x)-h(y)|\le L|x-y|$ for all $x,y$, then for all $x,y$
+  $$|f'(x+y)-f'(x)|\le|y|\,(2c+2c|x|+L).$$
+
+  (d) A real random variable $W$ is normal with mean $0$ and variance $1$ if and only if $E(f'(W)-Wf(W))=0$ for every function $f$ with a continuous derivative for which $f(x)$, $f'(x)$ and $xf(x)$ are bounded.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Compare two laws by the means of bounded continuous functions.

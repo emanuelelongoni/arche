@@ -1,0 +1,35 @@
+id: ana.fourier-pointwise.kernel
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: The kernel of the partial sums
+gist: A partial sum of a Fourier series is an integral against an oscillating kernel whose integrals from zero to
+  any point of the first half period stay between zero and one.
+body: |-
+  In this family $f:\mathbb R\to\mathbb C$ is periodic with period $1$ and *integrable*: it is measurable and $\int_0^1|f(x)|\,dx<\infty$. The coefficients $\hat f(n)$, the partial sums $S_Nf$ and their averages $\sigma_Nf$ are given by the formulas in [[ana.fourier.coefficients]]. For $N\ge0$ let
+  $$D_N(t)=\sum_{n=-N}^Ne^{2\pi int}=1+2\sum_{n=1}^N\cos2\pi nt.$$
+
+  (a) For $0<t\le\frac12$ we have $D_N(t)=\frac{\sin(2N+1)\pi t}{\sin\pi t}$. Further, $\int_0^{1/2}D_N(t)\,dt=\frac12$, and for every $x$
+  $$S_Nf(x)=\int_0^{1/2}\bigl(f(x+t)+f(x-t)\bigr)D_N(t)\,dt.$$
+
+  (b) If $a<b$ and $h:(a,b)\to\mathbb C$ is integrable, then $\int_a^bh(t)e^{2\pi ist}\,dt\to0$ for real $s$ with $|s|\to\infty$.
+
+  (c) For $0\le x\le\frac12$
+  $$0\le\int_0^xD_N(t)\,dt\le\int_0^{1/(2N+1)}D_N(t)\,dt\le1.$$
+
+  (d) For all $n\ge1$ and all real $x$ we have $\displaystyle\Bigl|\sum_{k=1}^n\frac{\sin2\pi kx}k\Bigr|\le\pi$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know coefficients and partial sums.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know integrable functions.
+relations:
+- relation: generalises
+  target: ana.fourier.riemann-lebesgue
+  reason: There the function is continuous.

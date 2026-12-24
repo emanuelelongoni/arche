@@ -1,0 +1,67 @@
+id: top.bundles.classifying.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Turn one subspace into another in twice the dimension
+gist: With twice as many coordinates there is room to rotate a subspace into the graph of an isomorphism and on
+  to the other subspace.
+body: |-
+  *The argument*
+
+  If $f:X\to G_k(K^N)$ is continuous, $f^*\gamma$ is the bundle $E_f$ of the family $f$ of projections.
+
+  *Step 1.* Every vector bundle of rank $k$ over $X$ is isomorphic to $f^*\gamma$ for some $N$ and $f:X\to G_k(K^N)$. By [[top.bundles.complement]] it is isomorphic to $E_f$ with a continuous family $f$ of orthogonal projections. The trace of a projection is the dimension of its image. So $f(x)\in G_k(K^N)$. If $X$ is empty, take $N=k$.
+
+  *Step 2.* If $j\circ f$ and $j\circ g$ are homotopic, then $f^*\gamma\cong g^*\gamma$. Let $\gamma'$ be the bundle over $G_k(K^{2N})$. The map $v\mapsto(v,0)$ gives an isomorphism $\gamma\cong j^*\gamma'$. By [[top.bundles.homotopy]] (b)
+  $$f^*\gamma\cong(j\circ f)^*\gamma'\cong(j\circ g)^*\gamma'\cong g^*\gamma.$$
+
+  *Step 3.* If $f^*\gamma\cong g^*\gamma$, then $j\circ f$ and $j\circ g$ are homotopic. Let $\alpha:E_f\to E_g$ be an isomorphism, and let $\alpha_x:f(x)K^N\to g(x)K^N$ be its map on the fibre at $x$. Consider the vector bundle $F$ over $X\times[0,\frac\pi2]$ with the fibre $f(x)K^N$ at $(x,t)$, and the bundle map
+  $$F\to(X\times[0,\tfrac\pi2])\times K^{2N},\qquad v\mapsto(\cos t\;v,\ \sin t\;\alpha_x(v)).$$
+  It is injective on each fibre, because $\cos t$ and $\sin t$ are not both $0$. By [[top.bundles.projections]] (c) the orthogonal projections onto its images form a continuous map to $G_k(K^{2N})$. This is a homotopy from the map that sends $x$ to $f(x)K^N\oplus0$ to the map that sends $x$ to $0\oplus g(x)K^N$. The first one is $j\circ f$. In the same way the maps $w\mapsto(\sin t\;w,\cos t\;w)$ on $g(x)K^N$ give a homotopy from the map $x\mapsto0\oplus g(x)K^N$ to $j\circ g$. $\blacksquare$
+
+  *Remarks*
+
+  If one lets $N$ grow, the maps $j$ and similar inclusions lead to one space $G_k(K^\infty)$, and the bundles of rank $k$ over $X$ correspond to the homotopy classes of maps to it. This form is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.classifying
+requires:
+- atom: top.bundles.complement
+  capability: apply
+  reason: Write a bundle by a family of orthogonal projections.
+- atom: top.bundles.projections
+  capability: apply
+  reason: Show that the projections onto a moving subspace are continuous.
+- atom: top.bundles.homotopy
+  capability: apply
+  reason: Show that homotopic maps give isomorphic bundles.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every vector bundle of rank $k$ over $X$ is isomorphic to $f^*\gamma$ for some $N$ and $f:X\to G_k(K^N)$.
+  title: Every bundle comes from a map
+- id: s2
+  output: If $j\circ f$ and $j\circ g$ are homotopic, then $f^*\gamma\cong g^*\gamma$.
+  title: Homotopic maps
+- id: s3
+  output: If $f^*\gamma\cong g^*\gamma$, then $j\circ f$ and $j\circ g$ are homotopic.
+  title: Isomorphic bundles
+hypotheses:
+- hypothesis: $X$ is a compact Hausdorff space
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Classifying.lean
+  declaration: Arche.Lessons.VectorBundles.Classifying.classifying
+  scope: The rank of γ and parts (a) and (b) over ℝ and ℂ, by the three steps of the text. G_k(K^N) is the space
+    of the matrices q with q² = q = q* and trace k, and j(q) is the block matrix with the blocks q and 0. The homotopy
+    uses the angle πs/2 with s in [0,1]; the second homotopy of step 3 is the first one for the identity of E_g,
+    run backwards. In (a) also k ≤ N is proved, with N = k for the empty space. The remark on G_k(K^∞) is not formalised,
+    as the text does not prove it.

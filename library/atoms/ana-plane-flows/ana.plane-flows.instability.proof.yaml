@@ -1,0 +1,72 @@
+id: ana.plane-flows.instability.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: A quadratic form that grows
+gist: In suitable coordinates a simple quadratic form grows at an exponential rate along solutions that start in
+  the right place.
+body: |-
+  *The idea*
+
+  If all directions grow, then $u^2+v^2$ grows. If only the first direction grows, then $u^2-v^2$ grows as long as it is positive.
+
+  *The argument*
+
+  A linear change of coordinates does not change whether $0$ is stable, and it changes distances at most by constant factors. In the new coordinates $z=(u,v)$ the system is $z'=Bz+g(z)$ with $B=S^{-1}AS$ and $\frac{|g(z)|}{|z|}\to0$ for $z\to0$.
+
+  *Step 1.* We can choose the coordinates such that one of the following holds: $\langle z,Bz\rangle\ge c|z|^2$ for all $z$ and some $c>0$, or $B$ is a diagonal matrix with the entries $\lambda>0\ge\mu$. If $A$ has a basis of real eigenvectors with the eigenvalues $\lambda\ge\mu$, then $\lambda>0$, and in this basis $B$ is diagonal. If $\mu>0$, the first case holds with $c=\mu$. If the eigenvalues are not real, take $S$ from Step 3 of [[ana.plane-flows.linear.proof]]. Then $\langle z,Bz\rangle=\alpha|z|^2$ with $\alpha>0$. Otherwise there is one eigenvalue $\lambda>0$, and $A-\lambda$ is not $0$ but has the square $0$. Choose $w$ with $(A-\lambda)w\ne0$ and the basis $\frac1\lambda(A-\lambda)w,\ w$. In it $B$ has the rows $(\lambda,\lambda)$ and $(0,\lambda)$, so $\langle z,Bz\rangle=\lambda(u^2+uv+v^2)\ge\frac\lambda2|z|^2$.
+
+  *Step 2.* The theorem holds in the first case. Choose $\varrho>0$ such that $|g(z)|\le\frac c2|z|$ for $|z|\le\varrho$, where the closed disc with the radius $\varrho$ is in the domain. Let $E=|z|^2$ along a solution with $0<|z(0)|<\varrho$. As long as $|z|\le\varrho$ we have $E'=2\langle z,Bz\rangle+2\langle z,g(z)\rangle\ge cE$. So $E(t)\ge e^{ct}E(0)$, and the solution must reach the circle $|z|=\varrho$. It cannot end before, because it stays in a compact set as long as it does not reach the circle.
+
+  *Step 3.* The theorem holds in the second case. Choose $\varrho$ as before with $|g(z)|\le\frac\lambda4|z|$ for $|z|\le\varrho$. Let $V=u^2-v^2$ along a solution with $z(0)=(u_0,0)$ and $0<u_0<\varrho$. As long as $V>0$ and $|z|\le\varrho$ we have $|z|^2\le2u^2$, and
+  $$V'=2\lambda u^2-2\mu v^2+2ug_1-2vg_2\ge2\lambda u^2-2|z||g(z)|\ge2\lambda u^2-\frac\lambda2|z|^2\ge\lambda u^2\ge\lambda V.$$
+  So $V$ increases and stays positive, and $V(t)\ge e^{\lambda t}u_0^2$. As $V\le|z|^2$, the solution must reach the circle $|z|=\varrho$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.instability
+requires:
+- atom: ana.plane-flows.linear.proof
+  capability: apply
+  reason: Choose coordinates in which the matrix is simple.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'We can choose the coordinates such that one of the following holds: $\langle z,Bz\rangle\ge c|z|^2$ for
+    all $z$ and some $c>0$, or $B$ is a diagonal matrix with the entries $\lambda>0\ge\mu$.'
+  title: Coordinates
+- id: s2
+  output: The theorem holds in the first case.
+  title: Two growing directions
+  after:
+  - s1
+- id: s3
+  output: The theorem holds in the second case.
+  title: One growing direction
+  after:
+  - s1
+hypotheses:
+- hypothesis: some eigenvalue has a positive real part
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: f is continuously differentiable
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Instability.lean
+  declaration: Arche.Lessons.PlaneFlows.Instability.instability
+  scope: 'For every open U containing 0 and every continuously differentiable f with f(0) = 0 whose derivative at
+    0 has a complex eigenvalue with positive real part: 0 is unstable, and there is ρ > 0 such that arbitrarily
+    close to 0 solutions start that reach the distance ρ after a positive time. The cases for the matrix in new
+    coordinates, and the growth of u² + v² and of u² - v², follow the three steps (in both cases the solutions are
+    started on the first axis); the coordinates for complex eigenvalues come from the certificate of ana.plane-flows.linear.proof.
+    The two examples with the same derivative at 0, one unstable and one asymptotically stable, are included; the
+    remark on eigenvalues with negative real parts is a citation of ana.ode.linearise and is not formalised.'

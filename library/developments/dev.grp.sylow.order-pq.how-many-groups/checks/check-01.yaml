@@ -1,0 +1,19 @@
+id: dev.grp.sylow.order-pq.how-many-groups.check-01
+development: dev.grp.sylow.order-pq.how-many-groups
+about:
+  atom: grp.sylow.order-pq-structure
+capability: apply
+form: number
+question: |-
+  A group has $35$ elements. How many of them have order $35$?
+number:
+  answer: 24
+explanation: |-
+  The number of subgroups of order $7$ divides $5$ and is $1$ modulo $7$, so it is $1$. The number of subgroups of order $5$ divides $7$ and is $1$ modulo $5$, so it is $1$. They hold $6$ elements of order $7$ and $4$ of order $5$. With the identity that is $11$, and the other $35 - 11 = 24$ have order $35$.
+lean:
+  path: lean/Arche/Developments/SylowOrderPqHowManyGroups/Check01.lean
+  declaration: Arche.Developments.SylowOrderPqHowManyGroups.Check01.certificate
+  scope: "Every group with 35 elements has exactly 24 elements of order 35. The group is shown to be cyclic by the general theorem that an order prime to its totient forces a cyclic group, not by the count of the explanation."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

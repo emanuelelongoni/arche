@@ -122,3 +122,15 @@ source:
   first: 786
   last: 786
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfSn.lean
+  declaration: Arche.Lessons.Permutations.AutOfSn.byTranspositions
+  scope: 'Proves parts 1 to 3 for Perm (Fin n), n other than 6 (degree 0 included), by the steps of the atom in
+    order. Step 1 is smallDegreeIdentity. Step 2 is transportClass, the quoted fact that an automorphism carries
+    a conjugacy class onto a conjugacy class of the same size with elements of the same order, with classCardOfShape
+    and the count of involutionCompareCounts for the class of transpositions. Step 3, the core step, uses the comparison
+    of class sizes in involutionCompareCounts to force k = 1 outside degree 6. Step 4 is starOfTranspositions. Step
+    5 is conjugationIsomorphism, through the kernel of conjugation and the trivial centre: MulAut.conj is bijective,
+    the automorphism group has n! elements and the centre is trivial for n other than 2; in degree 2 the automorphism
+    group has one element and MulAut.conj is onto and not injective. No step is left out. The proof does not use
+    3-cycles.'

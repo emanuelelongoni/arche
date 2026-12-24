@@ -1,0 +1,26 @@
+id: ana.complex-dynamics.eg-squares
+kind: example
+cluster: ana-complex-dynamics
+status: draft
+title: A circle and a segment
+gist: For the square map the Julia set is the unit circle, and after subtracting 2 it becomes a segment.
+body: |-
+  (a) Let $P(z)=z^2$. Then $P^n(z)=z^{2^n}$, which is bounded exactly for $|z|\le1$. So $K(P)$ is the closed unit disc and $J(P)$ is the unit circle.
+
+  (b) Let $Q(z)=z^2-2$. If $x$ is real with $-2\le x\le2$, then $-2\le x^2-2\le2$. So $[-2,2]\subseteq K(Q)$. Now let $z\notin[-2,2]$. The equation $w+\frac1w=z$ has two solutions with the product $1$. If both had the absolute value $1$, then $z=w+\overline w$ would be a real number in $[-2,2]$. So there is a solution with $|w|>1$. As
+  $$Q\Bigl(w+\frac1w\Bigr)=w^2+\frac1{w^2},$$
+  we get $Q^n(z)=w^{2^n}+w^{-2^n}$, and $|Q^n(z)|\to\infty$. So $K(Q)=[-2,2]$. A segment has no interior points in $\mathbb C$, and therefore $J(Q)=[-2,2]$ too.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.fatou-julia
+  capability: apply
+  reason: Find the set of bounded orbits and its boundary.
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Squares.lean
+  declaration: Arche.Lessons.ComplexDynamics.Squares.squares
+  scope: 'Both examples with all claims: the formulas for the iterates, the closed disc and the circle for z^2,
+    and the segment [-2,2] as filled Julia set and Julia set of z^2-2. As in the text, a point outside the segment
+    is w+1/w with |w|>1, and its orbit tends to infinity.'

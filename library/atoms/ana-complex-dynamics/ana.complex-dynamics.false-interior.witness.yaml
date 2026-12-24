@@ -1,0 +1,53 @@
+id: ana.complex-dynamics.false-interior.witness
+kind: witness
+cluster: ana-complex-dynamics
+status: draft
+title: Doubling on a torus
+gist: The function of Weierstrass carries the multiplication by 2 to a rational map of degree 4 that spreads every
+  disc over the whole sphere.
+body: |-
+  Let $\Lambda$ be a lattice in $\mathbb C$ and $\wp$ its function of Weierstrass, with $\wp'^2=4\wp^3-g_2\wp-g_3$. We put $\wp(u)=\infty$ for $u\in\Lambda$. So $\wp:\mathbb C\to\widehat{\mathbb C}$ is continuous, and by [[ana.elliptic.liouville]] it is surjective.
+
+  *The rational map.* If one lets $v\to u$ in [[ana.elliptic.addition]], one gets $\wp(2u)=\frac14\bigl(\frac{\wp''(u)}{\wp'(u)}\bigr)^2-2\wp(u)$ for $2u\notin\Lambda$. By [[ana.elliptic.equation]] $\wp''=6\wp^2-\frac{g_2}2$. This gives
+  $$\wp(2u)=L(\wp(u)),\qquad L(z)=\frac{(z^2+\frac{g_2}4)^2+2g_3z}{4z^3-g_2z-g_3}.$$
+  The numerator has the degree $4$ and the denominator the degree $3$. They have no common zero. A zero $e$ of the denominator is $\wp(u)$ with $\wp'(u)=0$, so $u\notin\Lambda$ and $2u\in\Lambda$. The zeros of the denominator are simple. If $e$ were a zero of the numerator too, $L$ would be bounded near $e$, but $\wp(2u')$ is unbounded for $u'$ near $u$. As both functions of $u$ are continuous with values in $\widehat{\mathbb C}$, the equation $\wp(2u)=L(\wp(u))$ holds for all $u\in\mathbb C$. So $L$ is a rational map of degree $4$, and $L^n(\wp(u))=\wp(2^nu)$.
+
+  *Every point belongs to* $J(L)$. Let $z_0\in\widehat{\mathbb C}$ and $\delta>0$. Let $V$ be the set of the $z$ with $\chi(z,z_0)<\delta$. The set $\wp^{-1}(V)$ is open and not empty, so it contains a disc $D$. For large $n$ the disc $2^nD$ is so large that it contains a point of each class modulo $\Lambda$. Then $L^n(V)\supseteq\wp(2^nD)=\widehat{\mathbb C}$. So there are $z\in V$ with $L^n(z)$ equal to $0$ and to $\infty$. As $\chi(0,\infty)=2$, one of these two values has a distance of at least $1$ from $L^n(z_0)$. So the condition holds with $\varepsilon=1$. Therefore $J(L)=\widehat{\mathbb C}$.
+
+  *What is true*
+
+  The Julia set of a polynomial of degree at least $2$ has no interior points [[ana.complex-dynamics.perfect]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.complex-dynamics.false-interior
+requires:
+- atom: ana.elliptic.weierstrass
+  capability: apply
+  reason: Use the periodic function with a pole of order two at the lattice points.
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: Express the first two derivatives by the function itself.
+- atom: ana.elliptic.addition
+  capability: apply
+  reason: Express the function at 2u by its value at u.
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Use that a nonconstant elliptic function takes every value.
+relations:
+- relation: contrasts-with
+  target: ana.complex-dynamics.perfect
+  reason: Julia sets of polynomials have no interior points.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/FalseInterior.lean
+  declaration: Arche.Lessons.ComplexDynamics.FalseInterior.false_interior
+  scope: 'For every lattice the map L is a quotient of coprime polynomials of degrees 4 and 3, it satisfies p(2u)=L(p(u))
+    on the sphere, and its Julia set for the chordal distance is the whole sphere; the claim is refuted in general
+    form with the lattice of the Gaussian integers. The dynamical part follows the text. The duplication formula
+    is not obtained as a limit of the addition theorem, which has no complete certificate: Doubling.lean proves
+    it by Liouville''s theorem from the expansion at 0 and the values at a half period. That numerator and denominator
+    have no common zero is shown by algebra from the simple roots of the cubic, not by the unboundedness of p(2u).'

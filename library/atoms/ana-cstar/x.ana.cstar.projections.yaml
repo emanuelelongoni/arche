@@ -1,0 +1,26 @@
+id: x.ana.cstar.projections
+kind: problem
+cluster: ana-cstar
+status: draft
+title: Projections that are close to each other
+gist: Show that two projections at a distance less than one can be turned into each other by a unitary element.
+body: |-
+  Let $A$ be a $C^*$-algebra. An element $p\in A$ with $p=p^*=p^2$ is called a *projection*. An element $u$ with $u^*u=uu^*=1$ is called *unitary*.
+
+  Let $p$ and $q$ be projections with $\|p-q\|<1$. Show that there is a unitary element $u\in A$ with $upu^*=q$. Show that the condition cannot be replaced by $\|p-q\|\le1$. (Look at the element $z=qp+(1-q)(1-p)$ and compute $z^*z$.)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cstar.positive
+  capability: read
+  reason: Know positive elements and square roots.
+exercises:
+- atom: ana.cstar.positive
+  capability: apply
+- atom: ana.banach-algebras.calculus
+  capability: apply
+cue: hinted
+difficulty:
+- idea

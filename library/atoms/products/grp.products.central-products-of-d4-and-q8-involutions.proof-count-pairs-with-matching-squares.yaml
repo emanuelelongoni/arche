@@ -137,3 +137,15 @@ source:
   first: 671
   last: 671
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductInvolutions.lean
+  declaration: Arche.Lessons.Products.CentralProductInvolutions.countPairs
+  scope: 'Formalises all five steps in order, for Mathlib''s DihedralGroup 4 and QuaternionGroup 2. Step 1: dTable
+    and jTable prove that every square is the identity or the central involution, with the counts 6, 2 and 2, 6;
+    these are the only facts computed directly in the two factors. Step 2: matching applies the quotient map to
+    the square and tests membership in the two-element subgroup divided out. Step 3: sizeP, matchCount, twice and
+    halve count the two disjoint rectangles of pairs and divide by the two representatives of each class, and removeOne
+    removes the identity. Step 4: fourth squares the factor squares again, and remaining uses that the order divides
+    4 to count the complement. Step 5: separate transports the elements of order 2 along an assumed isomorphism
+    and contradicts the counts. No step is left out. The counting lemmas that both files on central products need
+    (twice, splitCount, matchCount, matching, removeOne, halve, fourth, remaining and dTable) stand in CentralProductShared.lean.'

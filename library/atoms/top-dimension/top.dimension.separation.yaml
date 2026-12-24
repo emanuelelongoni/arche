@@ -1,0 +1,18 @@
+id: top.dimension.separation
+kind: statement
+cluster: top-dimension
+status: draft
+title: Separation outside a set of dimension zero
+gist: Two disjoint closed sets can be separated so that the wall between them avoids a given set of dimension zero.
+body: |-
+  Let $X$ be a metric space, $A$ and $B$ disjoint closed subsets, and $Z\subseteq X$ with $\dim Z\le0$. Then there are disjoint open sets $V\supseteq A$ and $W\supseteq B$ with $Z\subseteq V\cup W$.
+
+  The closed set $L=X\setminus(V\cup W)$ is a *wall* between $A$ and $B$. It does not meet $Z$. If $Z=X$, there is no wall, and $V$ is clopen.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.zero
+  capability: read
+  reason: Know spaces of dimension $0$.

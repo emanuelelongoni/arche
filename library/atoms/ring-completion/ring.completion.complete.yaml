@@ -1,0 +1,20 @@
+id: ring.completion.complete
+kind: statement
+cluster: ring-completion
+status: draft
+title: A completion is complete
+gist: For a finitely generated ideal, completing twice gives nothing new.
+body: |-
+  Let $R$ be a commutative ring, $I$ a finitely generated ideal and $M$ any $R$-module. For $n\ge0$ let $\pi_n:\widehat M\to M/I^nM$ be the map that takes the $n$-th member of a system.
+
+  (a) The map $\pi_n$ is surjective, and its kernel is $I^n\widehat M$. So $\widehat M/I^n\widehat M\cong M/I^nM$.
+
+  (b) The module $\widehat M$ is complete with respect to $I$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know the completion and what it means to be complete.

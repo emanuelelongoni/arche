@@ -1,0 +1,26 @@
+id: x.comb.hypergeometric.three-binomials
+kind: problem
+cluster: comb-hypergeometric
+status: draft
+title: A sum of three binomial coefficients
+gist: A product of two binomial coefficients is written as a sum of binomial coefficients with one common lower
+  number.
+body: |-
+  Let $m,n,x\ge0$ be integers. Show that
+  $$\sum_{k\ge0}\binom mk\binom nk\binom{x+m+n-k}{m+n}=\binom{x+m}m\binom{x+n}n.$$
+
+  For example, for $m=n=1$ this says $\binom{x+2}2+\binom{x+1}2=(x+1)^2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial
+  capability: read
+  reason: Know binomial coefficients.
+exercises:
+- atom: comb.hypergeometric.saalschuetz
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

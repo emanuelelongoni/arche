@@ -1,0 +1,22 @@
+id: ana.plane-flows.instability
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: One growing direction is enough for instability
+gist: If the derivative of a plane field at an equilibrium has an eigenvalue with positive real part, then the equilibrium
+  is unstable.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open with $0\in U$, let $f:U\to\mathbb R^2$ be continuously differentiable with $f(0)=0$, and let $A=Df(0)$. If $A$ has an eigenvalue with a positive real part, then $0$ is an unstable equilibrium of $x'=f(x)$. More precisely, there is $\varrho>0$ such that arbitrarily close to $0$ there are solutions that reach the distance $\varrho$ from $0$ after some positive time.
+
+  If all eigenvalues of $A$ have negative real parts, then $0$ is asymptotically stable by [[ana.ode.linearise]]. If no real part is positive but one of them is $0$, then $A$ does not decide the question. The systems $x'=x^3,\ y'=-y$ and $x'=-x^3,\ y'=-y$ have the same $A$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know stable and unstable equilibria.
+- atom: ana.ode.linearise
+  capability: recognise
+  reason: Know the case in which all eigenvalues have negative real parts.

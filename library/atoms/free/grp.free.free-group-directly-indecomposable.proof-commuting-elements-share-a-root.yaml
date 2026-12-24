@@ -110,3 +110,15 @@ references:
 source:
   path: library/migration/source/blueprint/grp.free.yaml
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Free/DirectlyIndecomposable.lean
+  declaration: Arche.Lessons.Free.DirectlyIndecomposable.directlyIndecomposable
+  scope: 'Follows the four steps in order, each a commented block of the one proof. Step 1: the local facts C (commuting
+    elements of A × B are powers of one element) and T (a non-identity element of A × B has no vanishing power except
+    the zeroth) are obtained through the given isomorphism and its inverse; the quoted facts about F are Mathlib''s
+    IsFreeGroup.commute_iff_exists_zpow (for grp.free.commuting-elements) and the torsion-freeness of free groups,
+    FreeGroup.instHasUniqueRoots used through IsMulTorsionFree.zpow_eq_one_iff_right after IsFreeGroup.mulEquiv
+    (for grp.free.free-groups-torsion-free). Step 2: u = (a, 1) and v = (1, b) commute, and C gives t, i, j with
+    u = t^i and v = t^j. Step 3, the core step: the calc hp is u^j = t^(i*j) = v^i, haj compares first coordinates
+    to get a^j = 1, and hu is u^j = 1. Step 4: T gives j = 0, so v = t^0 = 1 and b = 1, against the choice of b.
+    No step is left out. The closing remark of the prose (the other source of t) is not formalised.'

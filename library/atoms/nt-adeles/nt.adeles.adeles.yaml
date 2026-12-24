@@ -1,0 +1,27 @@
+id: nt.adeles.adeles
+kind: statement
+cluster: nt-adeles
+status: draft
+title: A number field is a lattice in its adeles
+gist: The field sits in the adele ring as the integers sit in the real line, as a discrete subgroup with a compact
+  quotient.
+body: |-
+  Let $K$ be a number field with the adele ring $\mathbb A$.
+
+  (a) $\mathbb A$ is a locally compact topological ring, and it is a Hausdorff space.
+
+  (b) $K$ is a discrete and closed subgroup of $\mathbb A$. Every compact subset of $\mathbb A$ contains only finitely many elements of $K$.
+
+  (c) There is a compact set $C\subseteq\mathbb A$ with $\mathbb A=K+C$. So the quotient $\mathbb A/K$ is compact.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the adele ring and its topology.
+relations:
+- relation: illuminates
+  target: nt.units.integers
+  reason: There the integers of the field form a lattice in a real vector space.

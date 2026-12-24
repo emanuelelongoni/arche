@@ -163,3 +163,20 @@ source:
   path: library/migration/source/blueprint/grp.series.yaml
   first: 20
   last: 20
+lean:
+  path: lean/Arche/Lessons/Series/JoinOfSubnormals.lean
+  declaration: Arche.Lessons.Series.JoinOfSubnormals.normalises
+  scope: 'Strong induction on the order of G over all finite groups, with the five steps in order inside the one
+    theorem. Step 1: the case H = ⊤, and otherwise a chain of least length by IsSubnormal.isSubnormal_iff and Nat.find.
+    Its penultimate term N is normal in G and proper by minimality. Restricting the same chain along the inclusion
+    of N up to that term proves that H is subnormal in N. Step 2: Subgroup.commute_of_normal_of_disjoint, the Mathlib
+    form of the quoted part 2 of grp.cosets.disjoint-normals-commute. Step 3: the dichotomy of grp.series.minimal-normal-subgroups-commute
+    part 1 is proved in place from MinimalNormal and Subgroup.normal_inf_normal, and M is restricted to a non-trivial
+    normal subgroup of N. Step 4 is the lemma generate: a minimal normal subgroup L of N inside M from the lemma
+    findMinimal (part 1 of grp.series.minimal-normal-subgroup-exists, proved in the file by finite minimality);
+    its conjugates under G, formed with MulAut.conjNormal, are minimal normal in N by the lemma moveMinimal (part
+    2 of the same atom, proved in the file); they lie in M, their supremum is normal in G because conjugation permutes
+    the family (Subgroup.map_iSup and a reindexing by left multiplication), it is not ⊥, and minimality gives that
+    M equals that supremum, which is the stated conclusion of the lemma. Step 5: the induction hypothesis is applied
+    to the group N, to H as a subgroup of N and to each conjugate, and iSup_le gives M ≤ normalizer H. No step is
+    omitted and no quoted result is a hypothesis.'

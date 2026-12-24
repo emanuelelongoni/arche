@@ -1,0 +1,40 @@
+id: grp.wreath.eg-lamplighter
+kind: example
+cluster: grp-wreath
+status: draft
+title: The lamplighter group
+gist: A walker on an infinite street with a lamp at every house describes a group with two generators that has no
+  finite presentation.
+body: |-
+  Let $L=C_2\wr\mathbb Z$. An element of $L$ is a pair $(f,n)$ with $n\in\mathbb Z$ and a function $f:\mathbb Z\to\{0,1\}$ that is $0$ outside a finite set. The product is
+  $$(f,m)(g,n)=(f+g(\cdot-m),\,m+n),$$
+  where the values are added modulo $2$.
+
+  *The picture.* At each integer stands a lamp. The pair $(f,n)$ is a state: the lamps with $f(x)=1$ are lit, and a lamplighter stands at $n$. Let $t=(0,1)$ and let $a$ be the pair of the function that is $1$ only at $0$, and of the number $0$. Multiplication from the right by $t$ moves the lamplighter one step to the right. Multiplication from the right by $a$ changes the lamp where the lamplighter stands. Every state can be reached by these moves and their inverses from the dark street with the lamplighter at $0$. So $a$ and $t$ generate $L$.
+
+  *A presentation.* The element $t^kat^{-k}$ is the pair of the function that is $1$ only at $k$, and of $0$. These elements commute. The proof of [[grp.wreath.baumslag]] gives
+  $$L=\langle a,t\mid a^2=1,\ [t^kat^{-k},a]=1\ (k\ge1)\rangle.$$
+  By the theorem no finite set of relations is enough, since $\mathbb Z$ is infinite.
+
+  *Two more facts.* All lamp states with the lamplighter at $0$ form an abelian normal subgroup in which every element except the identity has the order $2$, and its quotient is $\mathbb Z$. So $L$ is solvable. This subgroup is not finitely generated, because finitely many elements of it reach only finitely many lamps. So a subgroup of a finitely generated solvable group need not be finitely generated.
+
+  Let $n\ge1$. The number of elements that are products of at most $3n$ factors from $\{a,t\}$ is at least $2^n$: walk from $0$ to $n-1$ and switch any choice of the $n$ lamps on the way, which takes at most $2n-1$ steps. So the growth is exponential.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.wreath.baumslag
+  capability: apply
+  reason: The theorem shows that no finite set of relations is enough.
+- atom: grp.products.wreath-product
+  capability: read
+  reason: The group is a restricted wreath product.
+lean:
+  path: lean/Arche/Lessons/Wreath/Lamplighter.lean
+  declaration: Arche.Lessons.Wreath.Lamplighter.lamplighter
+  scope: 'All statements of the example: the product of two states, the two moves, the generators, the presentation
+    with the relations for k ≥ 1 (obtained from the presentation in the proof of Baumslag''s theorem), the absence
+    of a finite presentation, the abelian normal subgroup of lamp states with its exponent, quotient and solvability,
+    the fact that it is not finitely generated, and the lower bound 2^n for the number of products of at most 3n
+    factors, by the walk of the prose with at most 2n-1 steps.'

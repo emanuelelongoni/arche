@@ -1,0 +1,30 @@
+id: grp.nilpotent.eg-lie-ring-of-triangular-matrices
+kind: example
+cluster: nilpotent
+status: draft
+title: The Lie ring of unitriangular matrices
+gist: For triangular matrices the group commutator becomes the commutator of matrices.
+body: |-
+  Let $K$ be a field, let $n\ge2$, and let $G$ be the group of upper triangular matrices with $n$ rows over $K$ and with ones on the diagonal. For $i\ge1$ let $G_i$ be the set of all $1+a$ in $G$ for which $a$ has entries different from $0$ only at places $(r,s)$ with $s-r\ge i$. We write $\mathfrak n_i$ for the set of these matrices $a$. Then $\mathfrak n_i\mathfrak n_j\subseteq\mathfrak n_{i+j}$.
+
+  *The condition.* Let $x=1+a\in G_i$ and $y=1+b\in G_j$. Then
+  $$xy-yx=ab-ba,\qquad [x,y]=xy(yx)^{-1}=1+(ab-ba)(yx)^{-1}.$$
+  As $(yx)^{-1}\in1+\mathfrak n_1$, we get $[x,y]\in1+(ab-ba)+\mathfrak n_{i+j+1}$. So $[G_i,G_j]\le G_{i+j}$.
+
+  *The Lie ring.* The map $1+a\mapsto a$ induces an isomorphism $G_i/G_{i+1}\cong\mathfrak n_i/\mathfrak n_{i+1}$. This quotient can be identified with the matrices that live on the $i$-th diagonal above the main one. The bracket of the classes of $x$ and $y$ is the class of $ab-ba$. So $L$ is the Lie ring of all strictly upper triangular matrices with the bracket $ab-ba$, divided into its diagonals.
+
+  For $n=3$ and $K=\mathbb F_p$ the group has the order $p^3$, and $L$ has the basis $e_{12},e_{23}$ in degree $1$ and $e_{13}$ in degree $2$ with $[e_{12},e_{23}]=e_{13}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.nilpotent.lie-ring
+  capability: apply
+  reason: The bracket is computed for one series.
+lean:
+  path: lean/Arche/Lessons/LieRings/Triangular.lean
+  declaration: Arche.Lessons.LieRings.Triangular.example_triangular
+  scope: 'The whole example: the Lie ring of the upper unitriangular matrices is isomorphic to the Lie ring of the
+    strictly upper triangular matrices, the i-th factor corresponds to the i-th diagonal, and for n = 3 the basis
+    and the order p^3 are given.'

@@ -1,0 +1,76 @@
+id: grp.geometric.two-ends.proof
+kind: proof
+cluster: grp-geometric
+status: draft
+title: Move one half into itself
+gist: A suitable element maps one of the two halves of the group into itself, and its powers then sweep out the
+  whole group.
+body: |-
+  *The argument*
+
+  Let $S$ be a finite generating set and $X$ the Cayley graph, on which $G$ acts by multiplication from the left. We write $A\sim B$ if two sets differ in finitely many elements. In the first three steps let $e(G)=2$.
+
+  *Step 1.* There is a finite nonempty set $K$ that is connected in $X$ such that $X\setminus K$ has exactly two components $A$ and $A'$, and both are infinite. By [[grp.geometric.ends-values]] there is a finite set $K$ with $c(K)=2$. We add finitely many paths to make it connected. Then the number of infinite components is still at least $2$, and it is not greater than $e(G)=2$. Then we add the finite components.
+
+  *Step 2.* There is $g\in G$ with $gK\cup gA\subseteq A$. Up to finite sets, the almost invariant sets are $\varnothing$, $A$, $A'$ and $G$. For $h\in G$ the set $hA$ is almost invariant, and it is infinite with an infinite complement. So $hA\sim A$ or $hA\sim A'$. The elements $h$ with $hA\sim A$ form a subgroup $H$ of index at most $2$. So $H$ is infinite, and there is $h\in H$ with $hK\cap K=\varnothing$. As $hK$ is connected, it is contained in $A$ or in $A'$.
+
+  Let first $hK\subseteq A'$. The set $K\cup A$ is connected, because $A$ has a vertex with a neighbour in $K$, and it is disjoint from $hK$. So it is contained in $hA$ or in $hA'$. As $hA\sim A$ and $hA\cap hA'=\varnothing$, the infinite set $A$ is not contained in $hA'$. So $K\cup A\subseteq hA$. For $g=h^{-1}$ this means $gK\cup gA\subseteq A$.
+
+  If $hK\subseteq A$, then $K\cup A'$ is connected and disjoint from $hK$, and as before $K\cup A'\subseteq hA'$. Taking complements gives $hK\cup hA\subseteq A$. So we can take $g=h$.
+
+  *Step 3.* The element $g$ has infinite order, and $\langle g\rangle$ has finite index in $G$. The set $D=A\setminus gA$ is finite because $gA\sim A$, and it contains $gK\ne\varnothing$, because $gK$ is disjoint from $gA$. So $A\supsetneq gA\supsetneq g^2A\supsetneq\cdots$, and $g$ has infinite order.
+
+  The sets $g^nK$ with $n\in\mathbb Z$ are pairwise disjoint: for $n>m$ we have $g^nK\subseteq g^{n-1}A\subseteq g^mA$, and $g^mA$ is disjoint from $g^mK$. Let $x\in G$. Suppose that $x\in g^nA$ for all $n\ge0$. Choose a path in $X$ from $x$ to an element of $K$. This element is not in $A$, so it is in no $g^nA$ with $n\ge0$. All edges that leave $g^nA$ end in $g^nK$. So the path meets $g^nK$ for each $n\ge0$. This is impossible, because the path is finite and these sets are disjoint. Suppose now that $x\notin g^{-n}A$ for all $n\ge0$. Choose a path from $x$ to an element of $A$, which is contained in all $g^{-n}A$. It meets all $g^{-n}K$, which is impossible for the same reason.
+
+  So the set of all $n\in\mathbb Z$ with $x\in g^nA$ is not empty and bounded above. If $n$ is the largest element, $x\in g^nA\setminus g^{n+1}A=g^nD$. Hence $G=\langle g\rangle D$ with a finite set $D$, and $\langle g\rangle$ has finite index.
+
+  *Step 4.* If $G$ has an infinite cyclic subgroup $Z=\langle z\rangle$ of finite index, then $e(G)=2$. Let $G$ be the disjoint union of the cosets $Zy_1,\ldots,Zy_r$ with $y_1=1$. Let $A$ be almost invariant. Let $B=A\cap Z$ and $A\cap Zy_i=B_iy_i$ with $B_i\subseteq Z$. Then $B_i=Ay_i^{-1}\cap Z\sim A\cap Z=B$. So $A\sim By_1\cup\cdots\cup By_r$, and $A$ is determined by $B$ up to finite sets. Moreover $Bz=Az\cap Z\sim B$. So there are only finitely many $n$ for which exactly one of $z^n$ and $z^{n+1}$ is in $B$. Hence $B\sim\varnothing$, $Z$, $Z_+$ or $Z\setminus Z_+$ with $Z_+=\{z^n:n\ge0\}$. So there are at most four almost invariant sets up to finite sets, and $e(G)\le2$.
+
+  The set $A=Z_+y_1\cup\cdots\cup Z_+y_r$ is almost invariant. For $g\in G$ we have $y_ig=z^{n_i}y_{\sigma(i)}$ with integers $n_i$ and a permutation $\sigma$ of the indices. So $Z_+y_ig=Z_+z^{n_i}y_{\sigma(i)}\sim Z_+y_{\sigma(i)}$, and $Ag\sim A$. As $A$ and its complement are infinite, $A$ and $G$ are independent modulo finite sets, and $e(G)\ge2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.geometric.two-ends
+requires:
+- atom: grp.geometric.ends
+  capability: apply
+  reason: Work with almost invariant sets.
+- atom: grp.geometric.ends-values
+  capability: apply
+  reason: The number of ends is visible in the Cayley graph.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a finite nonempty set $K$ that is connected in $X$ such that $X\setminus K$ has exactly two components
+    $A$ and $A'$, and both are infinite.
+  title: Two halves
+- id: s2
+  output: There is $g\in G$ with $gK\cup gA\subseteq A$.
+  title: An element that moves one half into itself
+  after:
+  - s1
+- id: s3
+  output: The element $g$ has infinite order, and $\langle g\rangle$ has finite index in $G$.
+  title: The powers of this element sweep out the group
+  after:
+  - s2
+- id: s4
+  output: If $G$ has an infinite cyclic subgroup $Z=\langle z\rangle$ of finite index, then $e(G)=2$.
+  title: The converse
+hypotheses:
+- hypothesis: there are exactly two ends
+  used_in:
+  - s1
+  - s2
+- hypothesis: there is an infinite cyclic subgroup of finite index, in the converse
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/IntegerMatrices/TwoEnds.lean
+  declaration: Arche.Lessons.IntegerMatrices.TwoEnds.twoEnds
+  scope: A finitely generated group has e(G) = 2 if and only if it has an infinite cyclic subgroup of finite index,
+    by the four steps of the prose. The two examples, the infinite dihedral group and Z x F with F finite, are dihedral
+    and integers_times.

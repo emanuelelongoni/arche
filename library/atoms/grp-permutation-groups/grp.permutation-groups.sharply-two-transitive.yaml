@@ -1,0 +1,33 @@
+id: grp.permutation-groups.sharply-two-transitive
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Finite sharply 2-transitive groups come from near-fields
+gist: If each pair of points can be moved to each other pair by exactly one element, the group consists of the maps
+  ax+b over a near-field.
+body: |-
+  Let $G$ be a group that acts sharply $2$-transitively on a finite set $X$ with $n\ge2$ points.
+
+  (a) Let $N$ consist of $1$ and all elements of $G$ that fix no point. Then $N$ is a normal subgroup of $G$, it is an elementary abelian $p$-group for a prime $p$, and it acts regularly on $X$. So $n$ is a power of $p$.
+
+  (b) There are a near-field $F$ and a bijection from $X$ to $F$ that carries $G$ to the group of the maps $x\mapsto ax+b$ with $a,b\in F$ and $a\ne0$. The stabiliser of a point is isomorphic to the group $F\setminus\{0\}$.
+
+  Conversely, the affine group of every near-field is sharply $2$-transitive, as is shown in [[grp.permutation-groups.near-field]].
+
+  *The list*
+
+  Zassenhaus determined all finite near-fields in 1936. All but seven of them arise from finite fields by a change of the multiplication with field automorphisms, as in the example with nine elements in [[grp.permutation-groups.near-field]]. The seven exceptions have the orders $5^2$, $7^2$, $11^2$, $11^2$, $23^2$, $29^2$ and $59^2$. We quote this classification without proof.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.multiply-transitive
+  capability: read
+  reason: Know sharply 2-transitive actions.
+- atom: grp.permutation-groups.near-field
+  capability: read
+  reason: Know near-fields and their affine groups.
+parts:
+- id: the-list
+  title: The list

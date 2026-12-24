@@ -1,0 +1,29 @@
+id: grp.small-simple.brauer-fowler
+kind: statement
+cluster: grp-small-simple
+status: draft
+title: Few simple groups have a given centraliser of an involution
+gist: The centraliser of one element of order two bounds the order of a finite simple group.
+body: |-
+  (Brauer and Fowler) Let $G$ be a finite group with an involution $t$ that is not in the centre of $G$, and let $m=|C_G(t)|$ be the order of its centraliser.
+
+  (a) There is an element $g\ne1$ in $G$ with $[G:C_G(g)]<2m^2$.
+
+  (b) If $G$ is simple, then $|G|\le(2m^2-1)!$.
+
+  So for each finite group $C$ there are, up to isomorphism, only finitely many finite simple groups with an involution whose centraliser is isomorphic to $C$.
+
+  *What it was used for*
+
+  By the theorem of Feit and Thompson every finite simple group that is not cyclic has even order, and so it contains an involution. The result therefore suggests a way to classify the finite simple groups: for each possible group $C$ find the simple groups in which $C$ is the centraliser of an involution. The bound itself is far too large for this. For $G=A_5$ we have $m=4$, and the bound is $31!$, while $|G|=60$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.involution
+  capability: read
+  reason: An involution is an element of order two.
+parts:
+- id: what-it-was-used-for
+  title: What it was used for

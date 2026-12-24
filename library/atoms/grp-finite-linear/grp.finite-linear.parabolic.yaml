@@ -1,0 +1,37 @@
+id: grp.finite-linear.parabolic
+kind: definition
+cluster: grp-finite-linear
+status: draft
+title: Parabolic subgroups and cuspidal representations
+gist: Block matrices give smaller general linear groups inside a larger one, and a representation is cuspidal if
+  it does not come from them.
+body: |-
+  Let $F$ be a finite field, $n\ge1$ and $G=GL_n(F)$. All representations are complex, of finite dimension, and not $0$. Let $n=n_1+\cdots+n_k$ with $n_i\ge1$. The *parabolic subgroup* $P$ that belongs to $(n_1,\ldots,n_k)$ consists of all block matrices in $G$
+  $$\begin{pmatrix}g_1&*&\cdots&*\\0&g_2&\cdots&*\\\vdots&&\ddots&\vdots\\0&0&\cdots&g_k\end{pmatrix}\qquad\text{with }g_i\in GL_{n_i}(F).$$
+  The matrices in $P$ with $g_i=1$ for all $i$ form a normal subgroup $U$ of $P$. The matrices in $P$ in which all blocks $*$ are $0$ form the *Levi subgroup* $L\cong GL_{n_1}(F)\times\cdots\times GL_{n_k}(F)$. We have $P=LU$ and $L\cap U=1$. For $k\ge2$ we have $P\ne G$, and $P$ is called *proper*.
+
+  *Induction from a Levi subgroup*
+
+  Let $W$ be a representation of $L$. It becomes a representation of $P$ on which $U$ acts trivially, through $P/U\cong L$. The representation of $G$ that is induced from it is denoted by $\operatorname{Ind}_P^GW$. It is called the *parabolic induction* of $W$.
+
+  *Cuspidal representations*
+
+  For a representation $V$ of $G$ let $V^U$ be the space of all vectors fixed by $U$. An irreducible representation $V$ of $G$ is called *cuspidal* if $V^U=0$ for the groups $U$ of all proper parabolic subgroups $P$.
+
+  For $n=1$ there is no proper parabolic subgroup, and every irreducible representation of $GL_1(F)$ is cuspidal. For $n=2$ the only proper $P$ is the group of the upper triangular matrices. The representations $\operatorname{Ind}_P^GW$ with irreducible $W$ form the principal series.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.setting
+  capability: recognise
+  reason: Know the principal series of matrices of size two.
+- atom: grp.chars.induced
+  capability: read
+  reason: Know induced representations.
+parts:
+- id: induction-from-a-levi-subgroup
+  title: Induction from a Levi subgroup
+- id: cuspidal-representations
+  title: Cuspidal representations

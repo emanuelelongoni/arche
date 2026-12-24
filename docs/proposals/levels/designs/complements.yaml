@@ -165,10 +165,10 @@ readings:
     role: spine
     answer: >-
       Whenever one becomes the other by renaming $N$ and $H$. For finite cyclic $H$ it is enough that the two images
-      in $\operatorname{Aut}(N)$ are conjugate. Conversely, an isomorphism that keeps $N$ and carries $H$ to a
-      conjugate of $H$ comes from such a renaming. This is always so if the orders of $N$ and $H$ are coprime and
-      $|H|$ is a power of a prime. In general quite different actions, even a trivial and a nontrivial one, may give
-      isomorphic groups.
+      in $\operatorname{Aut}(N)$ are conjugate. Conversely, suppose an isomorphism keeps $N$ and carries $H$ to a
+      conjugate of $H$. Follow it by the conjugation that brings $H$ back, and the result is such a pair of renamings.
+      This always applies if the orders of $N$ and $H$ are coprime and $|H|$ is a power of a prime. In general quite
+      different actions, even a trivial and a nontrivial one, may give isomorphic groups.
     opening: >-
       Let $C_3$ act on $C_7$ by doubling, or by multiplying by four. Let $C_2$ act on $C_8$ by multiplying by $3$, by
       $5$ or by $7$. How many different groups are these five?
@@ -177,8 +177,7 @@ readings:
       - tell semidirect products apart by orders of elements and centres
       - say when a non-abelian product $C_q \rtimes C_p$ exists for primes $p$ and $q$, and prove that any two of them are isomorphic
     needs:
-      complements/twist: The products that are compared.
-      complements/how-many: Only for the converse, where one complement must be conjugate to another.
+      complements/how-many: The products that are compared are known there. For the converse one complement must be conjugate to another.
       sylow/conjugacy: In the coprime case with $|H|$ a prime power, complements are Sylow subgroups and so conjugate.
     helps:
       homs/out-of-cyclic: An action of a cyclic group is one automorphism.
@@ -197,6 +196,9 @@ readings:
       grp.classification.pq-nontrivial-twists-give-isomorphic-groups: Order $pq$ again.
     leads:
       small-groups/order-pq: There it is shown that every group of order $pq$ is such a product.
+    note: >-
+      The isomorphism itself need not be a pair of renamings. Conjugation by a three-cycle in $S_3$ keeps $C_3$ and
+      moves the complement.
 
   - id: centre-and-classes
     question: What are the centre and the classes of a semidirect product?

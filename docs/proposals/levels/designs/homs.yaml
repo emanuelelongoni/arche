@@ -22,6 +22,8 @@ readings:
       - build an isomorphism from an action, and check it by counting
       - carry the multiplication of a group along a bijection
     needs: {}
+    helps:
+      group-laws/table: Two groups with one table, up to names, are isomorphic.
     atoms: [grp.homs.hom-preserves-structure, grp.homs.inverse-of-isomorphism, grp.homs.isomorphism-invariants, grp.homs.d3-is-s3, grp.foundations.transport-of-structure]
     shows:
       terms: [grp.homs.homomorphism]
@@ -77,7 +79,7 @@ readings:
       circle, although no one ever multiplied two cosets.
     able:
       - identify a quotient by finding a homomorphism with the right kernel
-      - decide whether a rule on cosets is well defined, and say why testing it on $N$ is enough for a homomorphism and for nothing else
+      - decide whether a rule on cosets is well defined, and say why testing it on $N$ is enough for a homomorphism but not for an arbitrary function, which must be constant on every coset
       - relate the orders of a group, a kernel and an image
     needs:
       homs/kernels: Kernels are normal, and fibres are their cosets.
@@ -173,6 +175,7 @@ readings:
       - use that a homomorphism is determined by its values on generators, without concluding that every choice of values extends
     needs:
       homs/dividing-out-the-kernel: $C_n$ is $\mathbb{Z}$ modulo $n\mathbb{Z}$, and a map must kill $n\mathbb{Z}$.
+      cyclic/every-divisor: Cyclic groups, and one subgroup for each divisor.
     atoms: [grp.homs.homs-from-cyclic, grp.homs.homs-between-cyclic, grp.homs.counting-homs-from-cyclic, grp.homs.determined-on-generators, grp.homs.order-of-image-element]
     shows:
       proofs: [grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n, grp.homs.determined-on-generators.proof-equaliser-subgroup]

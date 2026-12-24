@@ -321,6 +321,8 @@ def pages(trees, plan):
                     if r.get("joins"):
                         L.append("   - Joins: " + " · ".join(link(i, t) for i in r["joins"]))
                     L += [f"   - *Missing, {g['kind']}:* {g['what']}. {g['why']}" for g in r.get("missing", [])]
+                    if r.get("note"):
+                        L.append(f"   - *For the writer:* {' '.join(r['note'].split())}")
                 L.append("")
         out[t["id"] + ".md"] = "\n".join(L).rstrip() + "\n"
 

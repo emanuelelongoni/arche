@@ -27,19 +27,25 @@ readings:
       - decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
       - explain why a divisor of $|G|$ need not be the order of a subgroup
     needs:
-      subgroups/how-one-test-for-subgroup: What a subgroup is, and how one is recognised.
-    atoms: [grp.cosets.cosets-same-size, grp.cosets.coset-equality, grp.cosets.left-cosets-partition, grp.order.uniform-fibres,
-      grp.cosets.lagrange, grp.cosets.index-multiplicative]
+      subgroups/test: What a subgroup is, and how one is recognised.
+    helps:
+      order-of-element/divides: The case of the powers of one element, drawn as circles.
+    atoms: [grp.cosets.cosets-same-size, grp.cosets.coset-equality, grp.cosets.left-cosets-partition, grp.order.uniform-fibres, grp.cosets.lagrange,
+      grp.cosets.index-multiplicative, grp.permutations.a4-no-subgroup-of-order-6]
     shows:
       terms: [grp.cosets.coset]
-      proofs: [grp.cosets.cosets-same-size.proof-translation-is-a-bijection, grp.cosets.lagrange.proof-cosets-equal-size]
-      refutes: [grp.permutations.false-sn-has-subgroups-of-every-order]
+      proofs: [grp.cosets.cosets-same-size.proof-translation-is-a-bijection, grp.cosets.lagrange.proof-cosets-equal-size,
+        grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square]
+      refutes: [grp.cosets.false-converse-of-lagrange]
     leaves:
       grp.cosets.right-cosets-partition: The mirror image of what is shown, said in a note.
       grp.cosets.left-right-bijection: Needed only where both sides are used at once.
       grp.cosets.cosets-characterised: An exercise on the partition.
     leads:
       orbit-counting/average: There the pieces are no longer equal, and the count becomes an average.
+    note: >-
+      Prove on the page that a subgroup $H$ of index two contains every square: if $g$ is not in $H$, multiplying by
+      $g$ exchanges the two cosets. All eight three-cycles of $A_4$ are squares.
 
   - id: orbit-map
     question: Why are the fibres of an orbit map cosets?
@@ -157,9 +163,10 @@ readings:
     exists: dev.grp.actions.torsors.fibre-of-multiplication
     joins: [basis]
     answer: >-
-      A set that is not empty, on which the group acts so that exactly one element carries any point to any other.
-      Such a set is called a torsor. Choose any point as origin and it becomes the group. Two choices differ by one
-      element. Differences make sense before any choice, positions do not.
+      Forget the multiplication and keep only how the group moves its own elements. What is left is a set that is not
+      empty, on which the group acts so that exactly one element carries any point to any other. Such a set is called
+      a torsor. Choose any point as origin and it becomes the group. Two choices differ by one element. Differences
+      make sense before any choice, positions do not.
     opening: >-
       The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of
       themselves. Is this set a coset of some subgroup of $H \times K$?

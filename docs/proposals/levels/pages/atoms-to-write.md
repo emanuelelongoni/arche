@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-189 atoms that the proposed readings need and the library does not hold: 135 statement, 18 definition, 13 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+188 atoms that the proposed readings need and the library does not hold: 135 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -50,13 +50,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-21 atoms.
+20 atoms.
 
 ### Groups in iteration 4
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| example | Two non-isomorphic groups with isomorphic subgroup lattices, with the lattice isomorphism written out | What does the lattice of subgroups remember of the group? | The reading asks what is remembered and needs one thing that is forgotten. |
 | statement | The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in the wreath product of $N$ by $Q$ | Which group holds every extension of one group by another? | It is what makes the wreath product the home of all extensions; nothing in the library states it. |
 | statement | A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and $Q$ is finite (Baumslag), with the lamplighter group as the first case | Which group holds every extension of one group by another? | The centre is held as a witness; the lamplighter group, which two readings on groups from afar need, is not. |
 

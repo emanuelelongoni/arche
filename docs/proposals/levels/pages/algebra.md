@@ -206,7 +206,7 @@ Algebra that does not say which algebra it is.
 ### When is a lattice a lattice of sets?
 
 1. **Which pictures are forbidden?** 6 atoms.
-   - *Needs, traced:* [What are the parts and quotients of an order?](logic.md#order-laws) · [Which laws hold in every lattice of subgroups?](groups.md#subgroups)
+   - *Needs, traced:* [What are the parts and quotients of an order?](logic.md#order-laws) · [What does a set of elements generate?](groups.md#subgroups)
 2. **Which lattices come from Boolean spaces?** 2 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice)
 3. **Which lattices have a dimension?** *(tangent)* 8 atoms.

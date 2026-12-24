@@ -68,7 +68,7 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The reduced form, and that it has the same solutions.
 3. **Why does every road lead to the same reduced matrix?** 5 atoms.
    - *Answer:* Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices classify all matrices up to row operations.
-   - *Opening:* Two people reduce the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
+   - *Opening:* Two people reduce, over the rationals, the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
    - *Afterwards the reader can* prove uniqueness from the row space
    - *Afterwards the reader can* decide whether two matrices can be turned into one another by row operations
    - *Afterwards the reader can* replace a sequence of operations by one invertible matrix

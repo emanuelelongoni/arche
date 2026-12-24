@@ -74,7 +74,7 @@ readings:
     opening: >-
       The identity and the three double transpositions form a subgroup $V_4$ of $S_4$. To show from the definition
       that it is normal takes $96$ checks. Two generators of each group are enough. In an infinite group, forgetting
-      the inverses gives a wrong answer.
+      the inverses can give a wrong answer.
     able:
       - prove normality from a handful of conjugates
       - find the normal closure of a set, and tell it from the subgroup the set generates
@@ -82,7 +82,8 @@ readings:
       - show with a chain of three groups that a normal subgroup of a normal subgroup need not be normal
     needs:
       quotient-group/blocks-that-multiply: The definition and its equivalent forms.
-      quotient-group/cosets-form-a-group: Orders are computed in the quotient to show that a normal subgroup is the only one of its order.
+      quotient-group/cosets-form-a-group: Orders are computed in the quotient to show that in a finite group a normal subgroup whose order and index are coprime is the only one of its order.
+      subgroups/generate: What holds for generators holds for all, if the elements for which it holds form a subgroup.
     helps:
       orbit-counting/conjugates: Classes are computed there.
     atoms: [grp.cosets.normality-on-generators, grp.cosets.normality-is-relative, grp.cosets.normal-closure, grp.cosets.normal-union-of-classes,
@@ -96,6 +97,36 @@ readings:
       grp.cosets.abelian-all-normal: The easy cases, recalled.
       grp.cosets.normal-intersections-and-joins: Part of the statement on intersections and products.
       grp.cosets.normal-lattice-modular: Dedekind's law for normal subgroups.
+
+  - id: one-way
+    question: Can a subgroup be conjugated into itself without filling itself?
+    role: tangent
+    answer: >-
+      Only if $H$ is infinite and has infinite index, and the element has infinite order. The elements $x$ with
+      $xHx^{-1} \subseteq H$ are closed under products and contain $e$, but not always inverses. If $x$ and $x^{-1}$
+      both pass, then $xHx^{-1} = H$. So the test on generators is safe as soon as the set of generators contains the
+      inverses.
+    opening: >-
+      The maps $t \mapsto 2^k t + b$ of the line, with $k$ an integer and $b$ a fraction whose denominator is a power
+      of two, form a group. Let $H$ be the translations by integers. What becomes of $H$ if one conjugates it by
+      doubling? And what becomes of it if one conjugates it by halving instead?
+    able:
+      - give a subgroup that is conjugated properly into itself
+      - decide which inclusion of cosets says that an element passes
+      - repair a normality test that looks at generators only
+    needs:
+      quotient-group/testing-normality: The test on generators.
+    atoms: [grp.cosets.one-way-sides, grp.cosets.one-way-monoid, grp.cosets.one-way-inverse, grp.cosets.one-way-generators, grp.cosets.one-way-units,
+      grp.order.conjugates-form-antichain]
+    shows:
+      terms: [grp.cosets.one-way-test, grp.cosets.normaliser]
+      proofs: [grp.cosets.one-way-monoid.proof, grp.cosets.one-way-generators.proof]
+      examples: [grp.order.eg-conjugating-into-is-a-monoid]
+      refutes: [grp.order.false-conjugate-inside-is-equal]
+    note: >-
+      Define $N_G(H)$ here as the set of $x$ with $xHx^{-1} = H$. In the example conjugation multiplies the length of
+      a translation by $2^k$. So an element passes when $k \ge 0$, which is the same as $xH \subseteq Hx$, and the
+      elements that pass together with their inverses are those with $k = 0$.
 
   - id: lifting
     question: When may an argument pass from the quotient to the group?
@@ -140,6 +171,7 @@ readings:
     needs:
       quotient-group/blocks-that-multiply: Normality.
       quotient-group/cosets-form-a-group: The normaliser modulo the centraliser.
+      homs/kernels: The centraliser is the kernel of the action of the normaliser by conjugation.
     helps:
       quotient-group/testing-normality: Tests on generators.
     atoms: [grp.cosets.normaliser-universal-property, grp.cosets.centraliser-normal-in-normaliser, grp.cosets.normalising-product,

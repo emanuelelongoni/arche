@@ -1,0 +1,33 @@
+id: x.geo.affine.trapezium
+kind: problem
+cluster: geo-affine
+status: draft
+title: Four points in a trapezium
+gist: Two crossing points and two midpoints of a figure with one pair of parallel sides.
+body: |-
+  Let $K$ be a field with $1+1\ne0$. Let $A,B,D$ be three points of a plane over $K$ that are not on one line, and let $C=D+k(B-A)$ with $k\in K$ different from $0$, $1$ and $-1$. So $AB$ and $DC$ are parallel sides of the quadrilateral $ABCD$.
+
+  (a) Show that the lines $AD$ and $BC$ meet in exactly one point $T$, and the diagonals $AC$ and $BD$ in exactly one point $S$.
+
+  (b) Show that $S$, $T$, the midpoint $M$ of $A$ and $B$ and the midpoint $N$ of $C$ and $D$ lie on one line.
+
+  *Hint.* Find two affine maps that send the set $\{A,B\}$ to the set $\{C,D\}$. The linear part of one is multiplication by $k$, that of the other multiplication by $-k$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.average
+  capability: read
+  reason: The midpoints are averages.
+- atom: geo.affine.flat
+  capability: read
+  reason: The figure is made of lines and parallels.
+exercises:
+- atom: geo.affine.map
+  capability: select
+- atom: geo.affine.fixed
+  capability: apply
+cue: hinted
+difficulty:
+- idea

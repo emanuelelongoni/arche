@@ -81,6 +81,7 @@ readings:
   - id: two-models
     question: Why do two kinds of matrices give the same group of $168$ elements?
     role: spine
+    exists: dev.grp.zoo.psl2-f7-fano-model.two-models
     answer: >-
       Because three matrices on one side obey the relations that define the group on the other. This gives a
       homomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_2)$, and it is not trivial. The first group is
@@ -115,6 +116,7 @@ readings:
   - id: order-168
     question: How is a simple group of order $168$ pinned down?
     role: spine
+    exists: dev.grp.small-simple.one-six-eight.eight-points
     answer: >-
       By its eight Sylow $7$-subgroups. The group acts on them faithfully, and one of them with its normaliser gives
       coordinates: the eight points become the projective line over $\mathbb{F}_7$. One more element, which exchanges
@@ -142,6 +144,7 @@ readings:
   - id: up-to-two-hundred
     question: Which orders up to two hundred resist the simple tests?
     role: spine
+    exists: dev.grp.classification.simple-up-to-200.which-resist
     answer: >-
       Eight of them pass the four tests. Room for elements removes $56$, $105$ and $132$. The orders $120$, $144$ and
       $180$ take real work: one looks at how two Sylow subgroups meet, or inside the alternating group into which the
@@ -170,6 +173,7 @@ readings:
   - id: characters
     question: What do representations prove about orders?
     role: spine
+    exists: dev.grp.extensions.prime-power-class.two-primes
     answer: >-
       That two primes are not enough: a group of order $p^aq^b$ is solvable. Let $c$ lie in a class whose size is a
       power of $p$ greater than one. Some irreducible character $\chi$, not the trivial one, has a degree prime to $p$
@@ -202,6 +206,7 @@ readings:
   - id: involution
     question: What does one involution know about a simple group?
     role: bridge
+    exists: dev.grp.small-simple.brauer-fowler.one-involution
     joins: [fusion, simplicity]
     answer: >-
       Enough to bound it. The order of a finite simple group with an involution $t$ is bounded in terms of the order
@@ -216,8 +221,6 @@ readings:
     needs:
       index/small-index: A proper subgroup of bounded index bounds the order of a simple group.
       orbit-counting/conjugates: Classes are counted through centralisers.
-    atoms: []
-    missing:
-      - kind: statement
-        what: 'Brauer and Fowler: the order of a non-abelian finite simple group is bounded by a function of the order of the centraliser of any of its involutions. Hence only finitely many such groups have an involution with a given centraliser. An explicit function is not asked for'
-        why: The first step from counting to the classification. The atlas asks for it.
+    atoms: [grp.small-simple.brauer-fowler]
+    shows:
+      proofs: [grp.small-simple.brauer-fowler.proof]

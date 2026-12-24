@@ -55,6 +55,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 - At each fork say what the choices are and why this one is taken. Where a wrong turn teaches something, take it, and say what it taught.
 - A statement may come after its proof. Where the argument is how one would find the statement, argue in prose, and let the statement gather what was found. Where a reader needs to know the aim first, state it first.
 - When a proof ends, ask what it used and what it did not. When one seems too short, try it where the conclusion is false.
+- Do not define again what a reading named under `needs` in the design has defined. Recall it in the margin in two or three sentences, with a link to its page, so that a reader who comes from elsewhere can go on. The page itself begins with its own question. (The owner, 24 December 2026.)
 - Say each thing once. What a reader must remember, they meet again in words, not by number: "a coset can be named by any of its elements", never "condition (iii)".
 - Speak of the mathematics. The page never mentions the library, its atoms, the reading itself, a book or a chapter.
 - End with what to take away, as habits and not as a summary.

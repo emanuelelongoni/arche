@@ -2,8 +2,14 @@ id: ring.divisors.ring
 kind: definition
 cluster: zero-divisors
 status: draft
+title: Ring with identity
+gist: Two distributive laws connect multiplication with the abelian group of sums.
 body: |-
-  Use an additive abelian group R with associative multiplication, both distributive laws and a two-sided identity 1. Allow 1 = 0. No commutativity of multiplication is assumed.
+  A **ring** is an abelian group $R$, written additively, together with a multiplication $R\times R\to R$, $(a,b)\mapsto ab$, such that for all $a,b,c\in R$
+  $$(ab)c=a(bc),\qquad a(b+c)=ab+ac,\qquad(a+b)c=ac+bc,$$
+  and such that there is an element $1\in R$, the **identity**, with $1a=a=a1$ for all $a\in R$.
+
+  The multiplication need not be commutative, and $1=0$ is allowed. If $1=0$, then $0$ is the only element, since $a=1a=0a=0$.
 
   For instance, in the integers the two ways to evaluate $3(2+4)$ give $18$ and $6+12$. The distributive law requires agreement for every choice of the three inputs.
 source:
@@ -23,5 +29,3 @@ relations:
 - target: ring.witt.zero
   relation: illuminates
   reason: Aluffi III.1.3 admits the singleton. The identity need not differ from zero.
-title: Ring with identity
-gist: Two distributive laws connect multiplication with the abelian group of sums.

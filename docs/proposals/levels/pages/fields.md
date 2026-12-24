@@ -4,6 +4,59 @@
 
 A tree from ruler and compass to groups of infinite extensions, with division algebras as its last branch.
 
+## Small fields in large ones
+
+Where the subject begins. A larger field is a space over a smaller one, and it is known by its places in a still larger one.
+
+<a id="seen-from-below"></a>
+
+### What is a larger field, seen from a smaller one?
+
+A vector space whose vectors can also be multiplied. If its dimension is finite, linear algebra answers questions about numbers: a ring without zero divisors is already a field, every element satisfies an equation, and degrees multiply. An element outside such a finite extension may satisfy no equation at all, and then it behaves like a variable. The elements that do satisfy one form a field of their own. An element of the larger field that is a root of a polynomial over that field already lies in it.
+
+*What belongs here.* A reading belongs if it looks at the larger field from the smaller one, by dimension or by equations over the small field. Maps from one extension to another, and symmetries, are the next inquiries. What can be reached with ruler and compass, and the systematic use of the degree, belong to the inquiry on adjoining a root.
+
+1. **What does a small field see in a larger one?** 3 atoms.
+   - *Answer:* A vector space, and for each element a linear map, the multiplication by it. If a ring that contains the small field has no zero divisors and only finitely many coordinates, this is enough to divide: a multiplication that loses nothing reaches everything. The space alone does not tell $\mathbb Q(\sqrt2)$ from $\mathbb Q(\sqrt3)$, the multiplications do. With two coordinates the larger field comes from one square root, at least when $1+1\ne0$.
+   - *Opening:* Is $\frac1{1+\sqrt2+\sqrt3}$ of the form $w+x\sqrt2+y\sqrt3+z\sqrt6$ with rational $w,x,y,z$? One can be certain that it is before knowing a single one of the four numbers.
+   - *Afterwards the reader can* find a basis and the degree of a field reached in two steps
+   - *Afterwards the reader can* invert an element by solving linear equations over the small field, and say beforehand why they have a solution
+   - *Afterwards the reader can* decide when two square roots generate the same field
+   - *Afterwards the reader can* say why $K[X]$ and $K\times K$ are not fields although each satisfies one of the two hypotheses
+   - *Afterwards the reader can* say why the field with four elements is not made by a square root
+   - *Helped by* [What else becomes zero?](rings.md#kill): Rings that are not fields, for comparison.
+   - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): $K\times K$ is a finite-dimensional ring with zero divisors. There such rings are taken apart.
+   - *Leads to* [What can one new element satisfy?](#seen-from-below): The second proof for inverses uses one equation. Which elements have one?
+   - *Leads to* [What does equal dimension buy?](linear.md#dimension): The theorem on injective and surjective maps, used here for one multiplication, is proved and explored there. It is the theorem itself that is carried over.
+   - *For the writer:* The picture is multiplication by $1+i$ on the plane $\mathbb C$ over $\mathbb R$: the grid is turned and stretched, nothing is folded together, and so every point is reached. Order the page so that the product of two bases comes before the four numbers. The facts from elsewhere are the notion of a basis, that all bases have the same size, that in a space of dimension 2 two independent vectors are a basis, and that an injective linear map of a finite-dimensional space to itself is surjective. Lane l1 defines basis and dimension in *Spaces and maps*. Until its designs are linked, the page states these facts in full before it uses them. The field with four elements is given by its two tables. That it is a quotient of a polynomial ring is explained in the next reading. The word characteristic is new to a beginner. Say "$1+1\ne0$", and give the name afterwards. The problem on cube roots in a denominator (x.fld.extensions.denominator) belongs at the end.
+2. **What can one new element satisfy?** 4 atoms.
+   - *Answer:* Either no polynomial equation over the small field, and then it generates a copy of the rational functions. Or exactly one irreducible monic equation, of which all others are multiples. Then the polynomials in the element already form a field, and the number of coordinates is the degree of that equation.
+   - *Opening:* Of a number $a$ you know only that $a^3=2$. Which equations for $a$ with rational coefficients are true? You need not ask whether $a$ is the real root or one of the two others: the answer is the same, and one equation decides them all.
+   - *Afterwards the reader can* decide whether a given polynomial is the minimal polynomial of an element, in four ways
+   - *Afterwards the reader can* compute in $K(a)$ with the powers of $a$ below the degree
+   - *Afterwards the reader can* say how the minimal polynomial changes when the base becomes larger
+   - *Afterwards the reader can* explain why two roots of one irreducible polynomial cannot be told apart over the small field, though they may generate different fields
+   - *Needs* [What does a small field see in a larger one?](#seen-from-below): The degree, and why finite dimension gives inverses.
+   - *Needs* [What is a polynomial ring for?](rings.md#kill): Substituting an element in polynomials is a ring map, and it is free to send the variable anywhere.
+   - *Needs* [How does one adjoin a root?](rings.md#kill): The quotient by an irreducible polynomial is a field. Here one asks which subfields of a given field look like this.
+   - *Helped by* [Which maps leave a quotient, and which ideals does it have?](rings.md#kill): The kernel of a map and the ring that remains.
+   - *Leads to* [What is algebraic independence?](#transcendence): The same alternative for several elements at once.
+   - *Leads to* [When does one vector carry the whole operator?](linear.md#annihilate): A vector and an operator have a shortest equation too. The theorem is the same one, for modules over $K[X]$.
+   - *For the writer:* The minimal polynomial is defined inside the first statement (the older definition is fld.choices.generator). The picture is a table for $a^3=2$: the rows $1,a,a^2$, and below them $a^3=2$, $a^4=2a$, which fall back on the first rows. Division with remainder does this for every polynomial. For a transcendental element the table never folds back. The statement calls a polynomial irreducible: for polynomials over a field say that it is not constant and not a product of two polynomials of smaller degree. Give (a) and (b) of the first statement as two results on the page, the algebraic case first. The kernel of a ring map, the theorem that its classes are the image, and the fact that every ideal of $K[X]$ has one generator (ring.ideals.polynomial-pid) are used from elsewhere and must be named, with division with remainder. The existence of transcendental numbers is only mentioned: set.size.algebraic proves it. The problem on odd degree (x.fld.extensions.square) belongs here.
+3. **Why does the sum of two roots satisfy an equation too?** 4 atoms.
+   - *Answer:* Because both roots live in one extension of finite degree, and there every element has an equation: its powers have no room to be independent. The equation can be written down as well. Multiplication by the sum is a matrix over the small field, and its characteristic polynomial does it. So the algebraic elements form a field, and an element of the larger field that satisfies an equation with algebraic coefficients is algebraic itself.
+   - *Opening:* $\sqrt2$ is a root of $X^2-2$ and $\sqrt[3]3$ of $X^3-3$. Of which polynomial with rational coefficients is $\sqrt2+\sqrt[3]3$ a root? It is not clear that there is one. The smallest has degree 6.
+   - *Afterwards the reader can* prove that an element is algebraic without finding its equation
+   - *Afterwards the reader can* find an equation for a sum or a product by a matrix
+   - *Afterwards the reader can* bound a degree from above by a product and from below by divisibility
+   - *Afterwards the reader can* give an algebraic extension that is not finite, and say what goes wrong in the attempt to prove that there is none
+   - *Needs* [What can one new element satisfy?](#seen-from-below): Algebraic means that the element generates an extension of finite degree.
+   - *Needs* [What does a small field see in a larger one?](#seen-from-below): Degrees multiply in a tower.
+   - *Leads to* [How do degrees multiply?](#adjoin): The degree used as an obstruction.
+   - *Leads to* [Which lengths are out of reach?](#constructible): The first famous use. A length that ruler and compass reach has a power of 2 as its degree.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](linear.md#annihilate): An operator satisfies its characteristic polynomial. Here this gives the equation of a number, and the theorem itself is used.
+   - *For the writer:* The passage from the finite degree to an infinite extension is where a closure is met: inside a fixed larger field, the elements that are algebraic over the algebraic elements are algebraic, so taking them twice gives nothing new. Name the idea of a closure operator here. Lane w2 defines the word. The picture is the grid of the products $a^ib^j$ with an arrow for multiplication by $a$ to the right and one for $b$ upwards, and with the last column and the last row folded back by the two equations. For $\sqrt2$ and $\sqrt[3]3$ it has six points. The second proof and the matrix need determinants, the adjugate matrix and eigenvalues. The page recalls each in one sentence, and a reader without determinants can leave this part out. Eisenstein's criterion is stated in the refuted claim. Trace and norm are the trace and the determinant of the matrix $M_a$. Lane w8 defines them, and this page should not. The problems are x.fld.extensions.coprime and x.fld.extensions.sum-and-product.
+
 ## Adjoining numbers
 
 Degrees, roots and what a drawing can reach.
@@ -15,7 +68,7 @@ Degrees, roots and what a drawing can reach.
 1. **How do degrees multiply?** 7 atoms.
    - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis)
 2. **What does one algebraic number generate?** 5 atoms.
-   - *Needs, traced:* [What can be divided when the coefficients form only a ring?](rings.md#polynomials)
+   - *Needs, traced:* [What can be divided when the coefficients form only a ring?](rings.md#polynomials) · [How many elements does a basis have?](rings.md#ring-actions)
 3. **When are two ways of adding the roots the same?** 10 atoms.
    - *Needs, traced:* [What does one algebraic number generate?](#adjoin)
 4. **Is there a field where nothing is missing?** 5 atoms.
@@ -27,7 +80,7 @@ Degrees, roots and what a drawing can reach.
 
 1. **What does each stroke of the pencil solve?** 9 atoms.
 2. **Which lengths are out of reach?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin)
+   - *Needs, traced:* [Why does the sum of two roots satisfy an equation too?](#seen-from-below)
 3. **Which polygons can be drawn?** 3 atoms.
    - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [When does a power return to 1?](numbers.md#division) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
 4. **What can one tool do alone?** *(tangent)* 5 atoms.
@@ -41,7 +94,7 @@ Degrees, roots and what a drawing can reach.
    - *Needs, traced:* [What is the characteristic?](rings.md#first-rings)
 2. **When is one element enough to generate an extension?** 2 atoms.
 3. **What replaces symmetry when there are no automorphisms?** *(tangent)* 6 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [What does Kähler's differential measure?](rings.md#dimension-ring) · [What does a group of automorphisms fix?](#galois) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable)
+   - *Needs, traced:* [What does Kähler's differential measure?](rings.md#dimension-ring) · [What does a group of automorphisms fix?](#galois) · [What can one new element satisfy?](#seen-from-below) · [What does the derivative detect?](#separable) · [When is one element enough to generate an extension?](#separable)
 
 ## Fields and groups
 
@@ -67,7 +120,7 @@ Reversal: small group, large field.
 2. **How can the group be found without finding the roots?** 3 atoms.
    - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow)
 3. **Which expressions survive when the roots are permuted?** 3 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the action on cosets forget?](groups.md#coset-actions) · [What does a group of automorphisms fix?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [What does the action on cosets forget?](groups.md#coset-actions) · [What does a group of automorphisms fix?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below) · [What is algebraic independence?](#transcendence)
 
 <a id="radicals"></a>
 
@@ -143,9 +196,9 @@ Free parameters, orders, valuations.
 2. **What do all algebraically closed fields have in common?** 4 atoms.
    - *Needs, traced:* [Is there a field where nothing is missing?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What is compactness, and what does it build?](logic.md#compactness) · [How are two injections turned into a bijection?](logic.md#sizes) · [What is algebraic independence?](#transcendence) · [Why does a consistent theory have a model?](logic.md#truth)
 3. **Is every field between $k$ and $k(t)$ again a field of rational functions?** 2 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the content of a polynomial carry?](rings.md#polynomials)
+   - *Needs, traced:* [What does the content of a polynomial carry?](rings.md#polynomials) · [What does a small field see in a larger one?](#seen-from-below)
 4. **What do derivations see?** 2 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [What is algebraic independence?](#transcendence)
+   - *Needs, traced:* [When are two ways of adding the roots the same?](#adjoin) · [What does a small field see in a larger one?](#seen-from-below) · [What is algebraic independence?](#transcendence)
 5. **Which integrals have no formula?** *(tangent)* 3 atoms.
    - *Needs, traced:* [What does a group of automorphisms fix?](#galois)
 

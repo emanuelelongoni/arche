@@ -3,7 +3,7 @@ kind: solution
 cluster: solvable
 status: draft
 body: |-
-  Let $|G| = p^aq^b$; if $p = q$ the group is a $p$-group and solvable ([[grp.solvable.p-groups-solvable]]), so let $p \ne q$. Check the hypothesis prime by prime, using the order criterion ([[grp.solvable.p-complement]]): a $p$-complement is a subgroup of order $|G|/|G|_p$.
+  Hall's converse is the statement that is assumed here. Let $|G| = p^aq^b$; if $p = q$ the group is a $p$-group and solvable ([[grp.solvable.p-groups-solvable]]), so let $p \ne q$. Check the hypothesis prime by prime, A $p$-complement is a subgroup whose order is $|G|$ without its factors $p$ ([[grp.solvable.p-complement]]).
 
   - For the prime $p$: a Sylow $q$-subgroup has order $q^b = |G|/p^a$, so it is a $p$-complement ([[grp.sylow.existence]]).
   - For the prime $q$: a Sylow $p$-subgroup, of order $p^a$, is a $q$-complement.
@@ -11,7 +11,7 @@ body: |-
 
   So $G$ satisfies the hypothesis of Hall's converse and is solvable.
 
-  So every proof of Hall's converse contains a proof of Burnside's $p^aq^b$ theorem ([[grp.solvable.burnside-paqb]]). The proof in this lesson cites Burnside's theorem exactly once, to rule out simple groups whose order has two prime divisors; that citation cannot be replaced by an elementary argument unless Burnside's theorem itself has one. Hall's converse and Burnside's theorem are equivalent, given the elementary part of the proof.
+  So every proof of Hall's converse contains a proof of Burnside's $p^aq^b$ theorem ([[grp.solvable.burnside-paqb]]). So one cannot hope for a proof of Hall's converse that is much easier than every proof of Burnside's theorem.
 source:
   path: lessons/groups/solvable/08-hall-theorems.md
   first: 763

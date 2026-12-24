@@ -1,0 +1,220 @@
+owner: dev.grp.actions.orbit-map.fibres-are-cosets
+piles:
+- name: sort
+  title: Sort by where a point goes
+  show: 2
+  place: before the three piles
+  note: '*Do the sorting yourself.* Ask each move one thing only, and forget everything else it does. The same can be asked
+    of the moves of a square.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-01
+    marks: {purpose: sort-by-image, needs: [permutations], world: S3, load: 1}
+  - id: dev.grp.actions.orbit-map.fibres-are-cosets/square-corner
+    marks: {purpose: sort-by-image, capability: apply, about: [grp.actions.stabiliser, grp.actions.transporter-is-coset],
+      needs: [], world: square, load: 1, belief: Every place of the figure is reached.}
+    form: numbers
+    question: 'A square with the corners $A, B, C, D$ in order has eight symmetries: four turns, counting the turn by nothing,
+      and four reflections. How many of them'
+    rows:
+    - leave $A$ where it is
+    - carry $A$ to $B$
+    - carry $A$ to $C$
+    - carry the centre to $A$
+    answer:
+    - 2
+    - 2
+    - 2
+    - 0
+    explanation: Each corner is reached from $A$ by one turn and by one reflection. The reflection in the diagonal $AC$
+      leaves $A$ alone, and so does the turn by nothing. The centre goes to the centre, whatever one does.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitMapFibres.lean
+      declaration: Arche.Drills.Items.OrbitMapFibres.square_corner
+      scope: For the square in the plane with the corners 1, i, -1, -i, the maps of the plane that keep distances and carry
+        the set of corners onto itself are exactly four turns and four reflections. Of these, 2 leave A alone, 2 carry A
+        to B, 2 carry A to C and none carries the centre to A; each corner is reached from A by exactly one turn and one
+        reflection. The permutations of the corners that keep neighbours together give the same counts for the corners.
+- name: undo
+  title: Go, and come back
+  show: 2
+  place: after the question what two solutions have to do with each other
+  note: '*Follow one point.* Do not calculate with letters. Read a product from the right, and ask after every factor where
+    the point is now. Then most of the answers rule themselves out.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-02
+    marks: {purpose: undo-one-move, needs: [], world: any, load: 1}
+  - id: dev.grp.actions.orbit-map.fibres-are-cosets/from-z-to-y
+    marks: {purpose: undo-one-move, capability: apply, about: [grp.actions.action], needs: [], world: any, load: 1, belief: The
+        first move is written first.}
+    form: choice
+    question: In an action of a group, $g \cdot x = y$ and $h \cdot x = z$. Which element is sure to carry $z$ to $y$?
+    options:
+    - $gh^{-1}$
+    - $h^{-1}g$
+    - $g^{-1}h$
+    - $hg^{-1}$
+    notes:
+    - ''
+    - It begins with $g$, but we are at $z$ and not at $x$.
+    - It begins with $h$, but we are at $z$.
+    - It carries $y$ to $z$.
+    answer: 0
+    explanation: From $z$ go back to $x$ by $h^{-1}$, and then on to $y$ by $g$. The factor on the right moves first, so
+      this is $gh^{-1}$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitMapFibres.lean
+      declaration: Arche.Drills.Items.OrbitMapFibres.from_z_to_y
+      scope: In every action of every group gh⁻¹ carries z to y, and hg⁻¹ carries y to z. Each of the three other options
+        fails for permutations of three points.
+- name: from-one-count
+  title: From one number to the others
+  show: 1
+  place: after the size of the coset
+  note: '*One count is enough.* Nothing is said about the set, or about how the group acts. Which numbers are already decided?
+    Ask each time what carries the one set of moves onto the other.'
+  items:
+  - id: dev.grp.actions.orbit-map.fibres-are-cosets/five-moves
+    marks: {purpose: one-count-gives-the-others, capability: apply, about: [grp.actions.transporter-is-coset], needs: [],
+      world: any, load: 2, belief: The way back may be longer or have fewer ways.}
+    form: numbers
+    question: A finite group acts on a set, and exactly $5$ of its elements carry $x$ to $y$. How many of its elements
+    rows:
+    - leave $x$ alone
+    - carry $y$ to $x$
+    - leave $y$ alone
+    answer:
+    - 5
+    - 5
+    - 5
+    explanation: What carries $x$ to $y$ is a coset $hG_x$, so $G_x$ has $5$ elements. The inverses of the five moves carry
+      $y$ to $x$, and nothing else does. So $y$ can be carried to $x$, and what leaves $y$ alone is as large as what carries
+      $y$ to $x$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitMapFibres.lean
+      declaration: Arche.Drills.Items.OrbitMapFibres.five_moves
+      scope: If exactly 5 elements of a group, finite or not, carry x to y, then 5 leave x alone, 5 carry y to x and 5 leave
+        y alone. What carries x to y is a coset of the stabiliser of x, and its inverses are exactly what carries y to x.
+        A finite group with two such points exists.
+- name: which-side
+  title: On which side?
+  show: 4
+  place: after the pause for the permutations that send 1 to 2
+  note: '*Before going or after arriving.* A move that leaves $x$ alone has to be made while the point is still at $x$.
+    Say this to yourself with each of the options.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-03
+    marks: {purpose: who-carries-x-to-y, needs: [permutations], world: S3, load: 2}
+  - use: grp.actions.orbit-stabiliser-bijection/left-or-right
+  - use: grp.actions.orbit-stabiliser-bijection/commutative
+  - use: grp.actions.orbit-stabiliser-bijection/three-points
+- name: no-homomorphism
+  title: Points that are elements
+  show: 2
+  place: after the pause on multiplying points
+  note: '*Do not trust the look of a formula.* Here the points are elements of a group, and so the values can be multiplied.
+    Whether the map respects this multiplication is another matter. Try the simplest element first.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-04
+    marks: {purpose: orbit-map-and-products, needs: [permutations], world: S3, load: 2}
+  - id: dev.grp.actions.orbit-map.fibres-are-cosets/conjugates-of-a
+    marks: {purpose: orbit-map-and-products, capability: recognise, about: [grp.actions.orbit-map], needs: [], world: any,
+      load: 2, belief: 'Conjugation is a homomorphism, whichever letter varies.'}
+    form: choice
+    question: Let $a$ be an element of a group $G$, and let $\omega(g) = g\,a\,g^{-1}$ for each $g$ in $G$. Which condition
+      on $a$ is necessary and sufficient for $\omega$ to be a homomorphism from $G$ to $G$?
+    options:
+    - $a = e$
+    - $a$ commutes with every element
+    - $a^2 = e$
+    - 'None is needed: it always is one'
+    notes:
+    - ''
+    - Then $\omega$ has the single value $a$. Where does it send $e$?
+    - Where does $\omega$ send $e$?
+    - You may be thinking of the map $a \mapsto gag^{-1}$.
+    answer: 0
+    explanation: $\omega(e) = a$, and a homomorphism sends $e$ to $e$. So $a = e$. Then $\omega$ sends everything to $e$,
+      and this is a homomorphism. For fixed $g$ the map $a \mapsto gag^{-1}$ is always one, but here $a$ is fixed and $g$
+      moves.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitMapFibres.lean
+      declaration: Arche.Drills.Items.OrbitMapFibres.conjugates_of_a
+      scope: For every group G and every a, the map g ↦ gag⁻¹ is a homomorphism exactly when a = e. The three other conditions
+        fail in a group with two elements. For fixed g the map a ↦ gag⁻¹ is always a homomorphism.
+- name: one-place-each
+  title: A place for each coset
+  show: 2
+  place: after the question whether each element leads to the same place
+  note: '*Three claims, and one of them is easy to forget.* A map from cosets has first to be a map. One question has an
+    infinite group, and asks what can still be counted.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-05
+    marks: {purpose: a-map-from-cosets, needs: [], world: any, load: 2}
+  - use: grp.actions.orbit-stabiliser-bijection/infinite-group
+- name: count-orbits
+  title: Count one orbit
+  show: 4
+  place: after the count
+  note: '*Read the formula from every side.* Of the three numbers two give the third. Even a group that one does not know
+    can be counted, from one face and the number of faces.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-06
+    marks: {purpose: count-by-one-orbit, needs: [], world: cube, load: 1}
+  - id: dev.grp.actions.orbit-map.fibres-are-cosets/dodecahedron
+    marks: {purpose: count-by-one-orbit, capability: apply, about: [grp.actions.orbit-stabiliser-finite-count], needs: [],
+      world: dodecahedron, load: 2, belief: One must know the group before one can count it.}
+    form: numbers
+    question: A regular dodecahedron has $12$ faces with five sides each, $30$ edges and $20$ corners. Its rotations can
+      carry any face to any other, and the same is true of the edges and of the corners. Exactly $5$ rotations, with the
+      one that does nothing, carry a given face to itself.
+    rows:
+    - How many rotations are there?
+    - How many of them carry a given edge to itself?
+    - How many leave a given corner where it is?
+    answer:
+    - 60
+    - 2
+    - 3
+    explanation: 'The faces are one orbit, so there are $12 \cdot 5 = 60$ rotations. The edges are one orbit too, and $60
+      / 30 = 2$. For a corner it is $60 / 20 = 3$: one can turn about it, and three faces meet there.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OrbitMapFibres.lean
+      declaration: Arche.Drills.Items.OrbitMapFibres.dodecahedron
+      scope: Whenever a group acts on 12 faces, 30 edges and 20 corners, each time with one orbit, and exactly 5 elements
+        carry one face to itself, it has 60 elements, 2 carry a given edge to itself and 3 leave a given corner alone. A
+        group with three such actions exists. That the rotations of a regular dodecahedron act in this way is given in the
+        question and is not proved.
+  - use: grp.actions.orbit-stabiliser-bijection/impossible-orbits
+  - use: grp.actions.orbit-stabiliser-bijection/two-conditions
+- name: two-actions
+  title: A subgroup and two actions
+  show: 1
+  place: after the question for an action that belongs to H
+  note: '*The same subgroup in two parts.* Once it is what leaves a point alone, and once it is what moves. Find the orbit
+    and the stabiliser each time from their definitions.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-07
+    marks: {purpose: two-actions-of-a-subgroup, needs: [], world: any, load: 2}
+- name: no-way-back
+  title: Without a way back
+  show: 1
+  place: after the three maps
+  note: '*Three maps are few enough to try everything.* Count first, and look for the reason only after you have seen where
+    the numbers differ from those for a group.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-08
+    marks: {purpose: without-inverses, needs: [], world: three maps, load: 1}
+- name: what-is-left
+  title: What is left
+  show: 1
+  place: after the evenness is gone
+  note: '*Take the proof apart.* Each of these statements was a line in our argument. Ask of each whether an inverse was
+    used, and test your answer on the three maps.'
+  items:
+  - check: dev.grp.actions.orbit-map.fibres-are-cosets.check-09
+    marks: {purpose: without-inverses, needs: [], world: any, load: 2}

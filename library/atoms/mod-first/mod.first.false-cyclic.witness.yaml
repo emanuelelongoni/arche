@@ -1,0 +1,47 @@
+id: mod.first.false-cyclic.witness
+kind: witness
+cluster: mod-first
+status: draft
+title: Kill the first column or the second
+gist: Exchanging the two columns of a matrix is a linear map that carries one left ideal to another.
+body: |-
+  Let $K$ be a field and $R=M_2(K)$. Let $I$ be the set of matrices whose first column is $0$, and $J$ the set of matrices whose second column is $0$. Multiplication from the left acts on each column separately, so both are left ideals. They are different.
+
+  Exchanging the two columns of a matrix is a bijective map $R\to R$. It is the multiplication from the right by $\begin{pmatrix}0&1\\1&0\end{pmatrix}$, so it is linear for the left module $R$. It maps $I$ onto $J$. Therefore it gives an isomorphism $R/I\cong R/J$. Both quotients are isomorphic to the module $K^2$ of columns.
+
+  *Where the argument breaks*
+
+  For a commutative ring, $I$ is the set of all elements that kill $R/I$. Here $I$ kills the class of the identity matrix, but not every class. If $x$ is the class of $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $r\in I$ is not $0$, then $rx\ne0$.
+
+  *What is true*
+
+  By [[mod.first.cyclic]] the left ideals $I$ with $R/I\cong M$ are the annihilators of the single generators of $M$. A different generator may have a different annihilator. In $K^2$ the annihilators of $\binom10$ and $\binom01$ are $I$ and $J$. For readers who know group actions: in the same way the stabilisers of two points of a transitive action need not be equal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: mod.first.false-cyclic
+requires:
+- atom: mod.first.false-cyclic
+  capability: read
+  reason: Find two left ideals with isomorphic quotients.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Multiplication from the left acts on each column separately.
+relations:
+- relation: contrasts-with
+  target: mod.first.cyclic
+  reason: For commutative rings the ideal can be recovered from the module.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/Cyclic.lean
+  declaration: Arche.Lessons.First.W6Modules.Cyclic.certificate_witness
+  scope: Over every field, the two left ideals of 2 by 2 matrices, the exchange of the columns, the isomorphism
+    of the quotients and their isomorphism with the column module, and the statement on annihilators of generators
+    for every ring. In the section on where the argument breaks, it is proved that I kills exactly the classes of
+    matrices with lower left entry 0. The negation of the claim itself is the theorem refuted, and the remark on
+    stabilisers is the theorem stabilisers, both in the same file.

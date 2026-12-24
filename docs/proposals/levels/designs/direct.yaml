@@ -43,6 +43,7 @@ readings:
   - id: in-and-out
     question: What does a product receive, and what does it send?
     role: spine
+    exists: dev.grp.products.product-universal-property.in-and-out
     answer: >-
       It receives pairs: a homomorphism into $G \times H$ is one into $G$ and one into $H$, chosen freely. It sends
       pairs with a condition: a homomorphism out of $G \times H$ is one from each factor, and their images must
@@ -74,6 +75,7 @@ readings:
   - id: infinitely-many
     question: What changes when there are infinitely many factors?
     role: tangent
+    exists: dev.grp.products.homs-from-sum-commuting-images.switches
     answer: >-
       The product still receives families of maps, but what a homomorphism does on the single factors no longer
       determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates
@@ -98,6 +100,7 @@ readings:
   - id: cyclic
     question: When is a product of cyclic groups cyclic?
     role: spine
+    exists: dev.grp.products.crt.two-wheels
     answer: >-
       For finitely many finite cyclic groups, when no two of the orders have a common factor. In $C_m \times C_n$ the
       element $(1,1)$ has order $\operatorname{lcm}(m,n)$, which is $mn$ just when $m$ and $n$ are coprime. So a
@@ -126,6 +129,7 @@ readings:
   - id: subgroups
     question: Which subgroups does a product have besides the obvious ones?
     role: spine
+    exists: dev.grp.products.goursat.matching-quotients
     answer: >-
       Those that match a quotient of a subgroup of one factor with a quotient of a subgroup of the other. A subgroup
       of $G \times H$ is given by $A_0 \trianglelefteq A \le G$, by $B_0 \trianglelefteq B \le H$ and by an
@@ -154,6 +158,7 @@ readings:
   - id: symmetries
     question: What are the symmetries of a product?
     role: spine
+    exists: dev.grp.products.aut-of-product-factorwise.more-than-pairs
     answer: >-
       At least the pairs of symmetries of the factors. More appear when one factor has a nontrivial homomorphism into
       the centre of the other, or when factors are isomorphic and can be exchanged. There are no more exactly when
@@ -181,6 +186,7 @@ readings:
   - id: cancelling
     question: May a common factor be cancelled?
     role: tangent
+    exists: dev.grp.products.cancellation.count-the-maps
     answer: >-
       Yes for finite groups: if $A \times G \cong B \times G$ then $A \cong B$. A finite group is determined by the
       number of homomorphisms into it from every finite group, and these numbers multiply. For infinite groups it is
@@ -205,6 +211,7 @@ readings:
   - id: central-product
     question: What is a central product?
     role: tangent
+    exists: dev.grp.products.d4-c4-is-q8-c4.a-shared-centre
     answer: >-
       Two groups that commute, generate the whole and share a central subgroup. It is $G \times H$ divided by the
       pairs $(a, \theta(a)^{-1})$, where the isomorphism $\theta$ matches a piece of one centre with a piece of the

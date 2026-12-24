@@ -5,14 +5,14 @@ status: draft
 body: |-
   **Answer.** Yes for (a) to (f); no for (g) and (h).
 
-  (a) By [[grp.order.finite-choice]], an induction on $n$ with one choice per step.
+  (a) Choose one element of $X_1$, then one of $X_2$, and so on. This is an induction on $n$ with one choice per step ([[grp.order.finite-choice]]).
   (b) $A \mapsto \min A$, since $\mathbb{N}$ is well-ordered.
   (c) Every subgroup contains the identity: $H \mapsto e$.
-  (d) The set $\mathbb{Z} \times \mathbb{Z}$ has an explicit well-ordering, for instance by $|a| + |b|$ and then lexicographically (Exercise 5). Send each coset to its least element in that order.
+  (d) The set $\mathbb{Z} \times \mathbb{Z}$ has an explicit well-ordering, for instance first by $|a| + |b|$, then by $a$, then by $b$. Send each coset to its least element in that order.
   (e) Send $\lbrace u, v \rbrace$ to the smaller of $u$ and $v$.
   (f) Send $(u, v)$ to its midpoint $(u + v)/2$.
-  (g) It is known, and quoted here, that ZF does not prove that a choice function exists for this family, if ZF is consistent: a choice function for it is the same as a transversal of $\mathbb{Q}$ in $\mathbb{R}$ (the pair).
-  (h) A choice function $c$ for all non-empty subsets of $\mathbb{R}$ would give one for (g), by restricting $c$ to the cosets of $\mathbb{Q}$, so ZF does not prove that one exists either.
+  (g) It is known, and quoted here, that the usual axioms of set theory without choice do not prove that a choice function exists for this family, if they are free of contradiction. Such a function would pick one real number from each coset $x + \mathbb{Q}$, and no rule for this is known.
+  (h) A choice function $c$ for all non-empty subsets of $\mathbb{R}$ would give one for (g), by restricting $c$ to the cosets of $\mathbb{Q}$, so the same axioms do not prove that one exists either.
 source:
   path: lessons/groups/order/08-zorn-equivalents.md
   first: 667

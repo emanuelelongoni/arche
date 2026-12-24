@@ -11,6 +11,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/atom/<atom>` | One atom of the catalogue, with what belongs to it. |
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/find` | The whole library by name. The garden holds two subjects so far, and the library many more; this is the way to the rest. An atom without a title is not found here. |
 
 The home page is for finding one's place and the others are for reading. The home page has almost no words and no chrome; the reading pages have no graph.
 

@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import { Header } from "../../components/Mark";
+import { Search } from "../../components/study/Search";
+
+export const metadata: Metadata = { title: "Find" };
+
+export default function FindPage() {
+  return (
+    <>
+      <Header />
+      <main className="page">
+        <h1 className="t-h1">Find</h1>
+        <Search />
+      </main>
+    </>
+  );
+}

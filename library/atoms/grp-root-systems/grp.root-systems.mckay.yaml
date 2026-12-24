@@ -1,0 +1,30 @@
+id: grp.root-systems.mckay
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: The graph of a finite subgroup of SU(2)
+gist: Multiply all irreducible characters of the group by the character of degree two; the multiplicities form an
+  extended diagram.
+body: |-
+  Let $G$ be a finite subgroup of $SU(2)$ with more than one element, and let $\chi$ be the character of its representation on $\mathbb C^2$. Let $\chi_0,\ldots,\chi_n$ be the irreducible complex characters of $G$, where $\chi_0$ is the trivial one, and let $d_i=\chi_i(e)$. Let $m_{ij}$ be the multiplicity of $\chi_j$ in $\chi\chi_i$. The *McKay graph* of $G$ has the vertices $0,\ldots,n$ and $m_{ij}$ edges between $i$ and $j$.
+
+  (a) We have $m_{ij}=m_{ji}$ and $m_{ii}=0$, so the graph is well defined, and it is connected.
+
+  (b) The graph is one of $\widetilde A_n$ ($n\ge1$), $\widetilde D_n$ ($n\ge4$), $\widetilde E_6$, $\widetilde E_7$, $\widetilde E_8$, and the degrees $d_i$ are the numbers $\delta_i$. So
+  $$|G|=\sum_i\delta_i^2=n+1,\quad4(n-2),\quad24,\quad48,\quad120$$
+  in these five cases. If one removes the vertex of the trivial character, the diagram $A_n$, $D_n$, $E_6$, $E_7$ or $E_8$ remains.
+
+  For the group with one element we have $\chi=2\chi_0$. Its graph would be one vertex with an edge to itself, and this case is excluded. For $G=\{e,-e\}$ the graph is $\widetilde A_1$, two vertices with two edges.
+
+  It is known that each graph of the list belongs to exactly one subgroup up to conjugation: to the cyclic groups, the binary dihedral groups, and the binary groups of the tetrahedron, the octahedron and the icosahedron. This is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.extended
+  capability: read
+  reason: Know the extended diagrams and their numbers.
+- atom: grp.chars.degree-divides
+  capability: read
+  reason: Know irreducible characters and their degrees.

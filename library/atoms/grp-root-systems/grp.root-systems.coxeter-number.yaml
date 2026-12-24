@@ -1,0 +1,25 @@
+id: grp.root-systems.coxeter-number
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: The Coxeter number and the number of roots
+gist: The product of all simple reflections has an order that is the number of roots divided by the rank.
+body: |-
+  Let $\Phi$ be an irreducible root system of rank $r$ with the simple roots $\alpha_1,\ldots,\alpha_r$ in any order, and let $c=s_{\alpha_1}s_{\alpha_2}\cdots s_{\alpha_r}$ be the product of the simple reflections.
+
+  (a) For another order and another choice of the positive roots one gets an element that is conjugate to $c$ in $W$. So the order $h$ of $c$ depends only on $\Phi$. It is called the *Coxeter number*.
+
+  (b) $|\Phi|=rh$.
+
+  For $A_r$ the group $W$ permutes $r+1$ coordinates, and $c$ is a cycle of length $h=r+1$. There are $r(r+1)$ roots. For a system that is not irreducible (b) can fail: for $A_1\times A_2$ we have $r=3$, the order of $c$ is $6$, and there are $8$ roots.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.weyl-group
+  capability: read
+  reason: Know the Weyl group and the simple reflections.
+- atom: grp.root-systems.classification
+  capability: read
+  reason: Know that the diagram has no closed path.

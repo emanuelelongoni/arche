@@ -21,7 +21,7 @@ body: |-
 
   *What it shows*
 
-  On the circle $|f^*|=|1-2\zeta|=|2-\zeta|$, and $\int\ln|f^*|dm=\ln|F(0)|=\ln2$. At the centre
+  For $\zeta\ne1$ on the circle $|f^*(\zeta)|=|1-2\zeta|=|2-\zeta|$. At $\zeta=1$ the limit along the radius is $0$, but one point has the measure $0$. So $\int\ln|f^*|dm=\ln|F(0)|=\ln2$. At the centre
   $$\ln|f(0)|=-1=\ln\tfrac12-1+\ln2.$$
   The zero contributes $-\ln2$, the singular factor $-1$ and the outer factor $\ln2$. The difference between $\ln|f(0)|$ and $\int\ln|f^*|dm$ is caused by the inner factor.
 
@@ -48,7 +48,8 @@ lean:
   path: lean/Arche/Lessons/HardySpaces/ThreeFactors.lean
   declaration: Arche.Lessons.HardySpaces.ThreeFactors.three_factors
   scope: 'All claims of the example: the bounds, the simple zero at 1/2, the three factors with the unit mass at
-    1 as the measure of the singular factor, the limits at the points of the circle and along the radius to 1, F
-    outer with the constant 1, the integral ln 2 and the values at the centre. The multiples of F by polynomials
+    1 as the measure of the singular factor, the limits at the points of the circle except 1 and along the radius
+    to 1, where the limit is 0 (the function (1 − 2ζ)S(ζ) in the certificate agrees with f* almost everywhere, not
+    at 1), F outer with the constant 1, the integral ln 2 and the values at the centre. The multiples of F by polynomials
     are dense in H² by the theorem of Beurling; those of S are not, because they lie in the closed space S H², which
     does not contain 1.'

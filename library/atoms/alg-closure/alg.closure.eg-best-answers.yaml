@@ -1,0 +1,43 @@
+id: alg.closure.eg-best-answers
+kind: example
+cluster: alg-closure
+status: draft
+title: Coffees, inverse images and implications
+gist: Rounding down, all of whose preimages lie in, and "if A then B" are best answers to questions of one form.
+body: |-
+  *Coffees*
+
+  Let $L=Q$ be the natural numbers with a greatest element $\infty$ added, and let $f(x)=3x$, the price of $x$ coffees at three euros, with $f(\infty)=\infty$. The map preserves suprema. The greatest $x$ with $3x\le y$ is $y/3$, rounded down, and $\infty$ for $y=\infty$. So $g$ is division by $3$ with rounding: $3x\le y$ if and only if $x\le g(y)$.
+
+  If each order costs one euro extra, the price is $f(x)=3x+1$. For $y=0$ no $x$ satisfies $f(x)\le y$, so there is no best answer. What fails is the supremum of the empty set. It is $0$, and $f(0)=1$ is not $0$.
+
+  *Inverse images*
+
+  Let $h:X\to Y$ be a map between sets. For $A\subseteq X$ and $B\subseteq Y$ we have
+  $$h(A)\subseteq B\iff A\subseteq h^{-1}(B)\qquad\text{and}\qquad h^{-1}(B)\subseteq A\iff B\subseteq h_*(A),$$
+  where $h_*(A)$ is the set of all $y\in Y$ all of whose preimages lie in $A$. So the inverse image is a best answer for the image, and it has a best answer itself. That is why it preserves unions and intersections.
+
+  *Implications*
+
+  Fix a subset $A$ of a set $X$. For subsets $C$ and $B$ we have $C\cap A\subseteq B$ if and only if $C\subseteq(X\setminus A)\cup B$. The set on the right consists of the $x$ for which "if $x\in A$, then $x\in B$" is true. It is the largest set that together with $A$ leads into $B$.
+
+  *Why completeness is needed*
+
+  The inclusion $\mathbb Q\to\mathbb R$ preserves every supremum that exists in $\mathbb Q$. But there is no greatest rational number $x$ with $x\le\sqrt2$. The supremum that should be the answer does not exist in $\mathbb Q$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.closure.adjoint-exists
+  capability: apply
+  reason: The best answer exists exactly if suprema are preserved.
+parts:
+- id: coffees
+  title: Coffees
+- id: inverse-images
+  title: Inverse images
+- id: implications
+  title: Implications
+- id: why-completeness-is-needed
+  title: Why completeness is needed

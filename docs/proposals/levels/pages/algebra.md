@@ -154,32 +154,32 @@ A law is a pair of written terms, and an algebra satisfies it if both have the s
 
 ### When do two orders answer each other?
 
-When a comparison on one side can always be exchanged for a comparison on the other. Going over and back is then a closure, and the closed elements of both sides correspond. Such pairs come from a table that says what fits what: numbers and multiples, points and equations, laws and models, operations and relations. The connection is free, and to know the closed elements is a theorem in each case.
+When a comparison on one side can always be exchanged for a comparison on the other. Going over and back is then a closure, and the closed elements of both sides correspond. Between sets of subsets such pairs always come from a table that says what fits what: numbers and multiples, points and equations, laws and models, operations and relations. The connection is free. To know the closed elements takes work.
 
 *What belongs here.* A reading belongs if it asks what orders, closures and pairs of maps between orders do for algebra. Subgroup lattices and Galois groups have inquiries of their own, and maps between categories take the same idea further.
 
 1. **When does every set have a best bound?** 1 atoms.
    - *Answer:* In a complete lattice. It is enough that every subset has a greatest lower bound, the empty subset included: the least upper bound is then the greatest lower bound of all upper bounds.
-   - *Opening:* A set of positive integers has common divisors, and among them one that all others divide. Has the set of all square numbers a least common multiple?
+   - *Opening:* A nonempty set of positive integers has common divisors, and among them one that all others divide. Has the set of all squares $1,4,9,16,\ldots$ a least common multiple among the positive integers? And what if $0$ is allowed?
    - *Afterwards the reader can* find suprema and infima in a given order, or show that one is missing
    - *Afterwards the reader can* say what the supremum and the infimum of the empty set are
    - *Afterwards the reader can* show that an order is a complete lattice by looking at infima alone
    - *Afterwards the reader can* give a lattice that is not complete
    - *Needs* [What does one have to name before one can speak of a part?](#structures): Orders and lattices are defined there.
    - *Helped by* [What does the pattern of subgroups remember of the group?](groups.md#subgroups): The subgroups of a group, as an order in which all bounds exist.
-   - *For the writer:* Draw the divisors of $12$ as in the inquiry on algebras of every kind, and the bounds of a pair in it. The empty set deserves a minute: every element is a lower bound of it.
+   - *For the writer:* Draw the divisors of $12$ as in the inquiry on algebras of every kind, and the bounds of a pair in it. No positive integer is a multiple of all squares, and $0$ is one, so the squares have a least common multiple in the natural numbers and none among the positive integers. The empty set deserves a minute: every element is a lower bound of it.
 2. **When is there a smallest closed set around every set?** 2 atoms.
    - *Answer:* When intersections of closed sets are closed, and the whole set is closed. Then the intersection of all closed sets around a set is the smallest one, and closing is an operation that makes sets larger, respects inclusion, and does nothing the second time. Each of the two, the family and the operation, gives back the other.
-   - *Opening:* Around any set of points in the plane one can stretch a rubber band. There is a smallest convex set that contains it. Is there a smallest open set around a closed disc? A disc around a square that lies in every other disc around it?
+   - *Opening:* Around finitely many points in the plane one can stretch a rubber band. What it encloses lies in every convex set that contains the points. Is there also a disc around a square that lies in every other disc around it?
    - *Afterwards the reader can* decide whether a family of subsets has a closure operator
    - *Afterwards the reader can* pass from the family to the operator and back
    - *Afterwards the reader can* describe joins of closed sets, and say why unions are in general not closed
    - *Needs* [When does every set have a best bound?](#two-orders): Infima and complete lattices.
    - *Helped by* [What does a set of elements generate?](groups.md#subgroups): Generated subgroups, as the closure of a set of elements.
-   - *For the writer:* Problem: x.alg.closure.which, first only the question whether a closure exists. From the statement on closure operators show the parts on sets. Picture: three points, the segments between them and the triangle, for the closure "convex hull".
-3. **Which closures come from operations?** 3 atoms.
+   - *For the writer:* Problem: x.alg.closure.which, first only the question whether a closure exists. From the statement on closure operators show the parts on sets, and of the example only its first two points here. The group in the witness has the elements $e,a,b,ab$ with $a^2=b^2=e$ and $ab=ba$. Picture: three points, the segments between them and the triangle, for the closure "convex hull".
+3. **Which closures come from operations?** 4 atoms.
    - *Answer:* Those in which every new element is there because of finitely many old ones. All generating by operations is of this kind, and every closure of this kind can be made by operations on the same set. Congruences are an example: they are the subalgebras of an algebra of pairs.
-   - *Opening:* In a group each element of the subgroup generated by $S$ is a product of finitely many. The number $0$ is a limit of the numbers $\frac1n$. Does it come from finitely many of them?
+   - *Opening:* In a group each element of the subgroup generated by $S$ is a product of finitely many elements of $S$ and inverses of such. The number $0$ is a limit of the numbers $\frac1n$. Does it come from finitely many of them?
    - *Afterwards the reader can* test whether a closure operator is algebraic
    - *Afterwards the reader can* build operations whose subalgebras are the closed sets of a given algebraic closure
    - *Afterwards the reader can* find the congruence generated by a few pairs with chains of single steps
@@ -188,7 +188,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [What does a formula need besides its symbols?](#laws): The values of terms fill the generated subalgebra.
    - *Needs* [Which equivalence relations let the classes calculate?](#structures): Congruences, tested in one place at a time.
    - *Leads to* [Which pictures are forbidden?](#lattices): The lattice of congruences of a group is modular. Its pictures are special.
-   - *For the writer:* Problem: x.alg.closure.which, now with the question on finitely many elements. Of the statement on algebraic closures the page needs the definition and the equivalence with (c), which is proved in the library. Picture: pairs as cells of a square; the diagonal is reflexivity, the mirror image is symmetry, and transitivity completes three corners to a rectangle.
+   - *For the writer:* Problem: x.alg.closure.which, now with the question on finitely many elements. Of the statement on stages show the definition of a rule and the last claim. Begin with the limit of the numbers $\frac1n$, which the problem settles. The example on joins gives an operation for one closure and a chain for two congruences: show both before the general proofs. Picture: pairs as cells of a square; the diagonal is reflexivity, the mirror image is symmetry, and transitivity completes three corners to a rectangle.
 4. **What happens if one asks for everything that fits, and then asks back?** 2 atoms.
    - *Answer:* One gets a closure. Asking a third time brings nothing new, and the closed sets on both sides correspond, with the larger on one side answering the smaller on the other. Each such pair of maps between sets of subsets comes from a table of what fits what.
    - *Opening:* Which numbers are divisible by $4$ and by $6$? The multiples of $12$. Which numbers divide all of these? Now $1$, $2$, $3$ and $12$ have joined $4$ and $6$. Ask once more: does the answer change?
@@ -198,19 +198,19 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Afterwards the reader can* find the relation behind a given pair of maps
    - *Needs* [When is there a smallest closed set around every set?](#two-orders): Closure operators.
    - *Leads to* [What does any relation between two sets give?](categories.md#adjoint-order): The same two maps read as a pair of functors between orders.
-   - *For the writer:* Picture: a table with rows and columns and marks where row and column fit. A closed pair is a largest full rectangle, after moving rows and columns together. Work through divisors first, then perpendicular lines, then the bounds of fractions.
+   - *For the writer:* Picture: a table with rows and columns and marks where row and column fit. A closed pair is a full rectangle that cannot be enlarged, after moving rows and columns together. Say that $\lambda\rho$ means first $\rho$. Work through divisors first, then perpendicular lines, then the bounds of fractions.
 5. **When can a map be undone as well as possible?** *(tangent)* 1 atoms.
-   - *Answer:* Exactly if it turns suprema into suprema. The best answer to "which $x$ has $f(x)$ at most $y$?" is then the supremum of all that fit, and this one fits as well.
+   - *Answer:* If every set has a supremum where the map starts, exactly if the map turns suprema into suprema. The best answer to "which $x$ has $f(x)$ at most $y$?" is then the supremum of all that fit, and this one fits as well.
    - *Opening:* Three euros buy one coffee. How many coffees can you buy for $y$ euros? The map from coffees to prices cannot be inverted, but the question has a best answer for each $y$.
    - *Afterwards the reader can* find the upper adjoint of a map between orders, or show that there is none
    - *Afterwards the reader can* prove that lower adjoints preserve suprema
    - *Afterwards the reader can* recognise rounding down, inverse images and implications as best answers
    - *Needs* [When does every set have a best bound?](#two-orders): Suprema of arbitrary sets.
    - *Needs* [What happens if one asks for everything that fits, and then asks back?](#two-orders): The order-preserving form of a Galois connection.
-   - *For the writer:* The coffee map $x\mapsto3x$ on the natural numbers with a greatest element $\infty$ added has the adjoint "divide by $3$ and round down". Check the formula on it. The inverse image of subsets under a map has adjoints on both sides, the image and "all of whose preimages lie in".
+   - *For the writer:* Begin with the coffees. The supremum of the empty set has to be preserved too, and an extra charge for each order destroys this. The example with $\sqrt2$ shows why every set must have a supremum on the side where the map starts.
 6. **Which laws hold in all models of given laws, and which models have all laws of given ones?** 1 atoms.
    - *Answer:* On the side of laws those that can be derived, and on the side of models the images of subalgebras of products. So sets of laws closed under derivation and varieties are the same information, read in opposite directions.
-   - *Opening:* Collect all equations that hold in the group of rotations of a square. Which other groups satisfy all of them? And which equations hold in all of these groups?
+   - *Opening:* Two people compare laws. One lists $xy=yx$ and $x^4=1$ for the rotations of a square. The other claims to know one more law that these two do not imply. Can that be? And which other groups have the same laws?
    - *Afterwards the reader can* describe the two closures for laws and algebras
    - *Afterwards the reader can* explain which theorem is needed on each side
    - *Afterwards the reader can* find the variety that one small algebra generates, in easy cases
@@ -219,9 +219,9 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Needs* [What is the freest algebra with given laws?](#laws): The free algebra lies in a product of members of the class.
    - *Leads to* [Why do the isomorphism theorems hold everywhere?](#varieties): Birkhoff's theorem and what laws say about congruences.
    - *Leads to* [Why does a consistent theory have a model?](logic.md#truth): Sentences instead of equations. The two closures are again deduction and a construction of models.
-   - *For the writer:* For the opening: the group is cyclic of order $4$, and the groups in question are the abelian groups with $x^4=1$. Say that classes of algebras do not form a set and that only the first formula of a Galois connection is used.
+   - *For the writer:* The example answers the opening, in additive notation. Show it first. Say that classes of algebras do not form a set and that only the first formula of a Galois connection is used.
 7. **Is there always a reason why an operation cannot be built?** *(tangent)* 1 atoms.
-   - *Answer:* On a finite set, yes: a relation that all available operations respect and the wanted one does not. The relation can be read off from the table of values. On infinite sets relations with finitely many places see too little.
+   - *Answer:* On a finite set, yes: a relation that all available operations respect and the wanted one does not. Its members are the tables of values of all operations that can be built. On infinite sets relations with finitely many places see too little.
    - *Opening:* With "and" and "or" alone one cannot build "not", since raising an input never lowers the output. Whenever a gate cannot be built, is there such a reason?
    - *Afterwards the reader can* check whether an operation preserves a relation
    - *Afterwards the reader can* prove that an operation cannot be composed from given ones
@@ -229,7 +229,7 @@ When a comparison on one side can always be exchanged for a comparison on the ot
    - *Afterwards the reader can* say what goes wrong on an infinite set
    - *Needs* [What happens if one asks for everything that fits, and then asks back?](#two-orders): The two maps of a relation, here of "preserves".
    - *Needs* [Which operations can be composed from given ones?](#laws): Clones and term operations.
-   - *For the writer:* Problem: x.alg.closure.gates. Picture: the members of a relation as rows of a table, an operation applied to each column, and the new row underneath. The result is due to Geiger and to Bodnarčuk, Kalužnin, Kotov and Romov.
+   - *For the writer:* Problem: x.alg.closure.gates. Work out the relation of the tables for "and" and "or" with two inputs: four rows of length four. "Relation" now means a set of rows of a fixed length. Picture: the members of a relation as rows of a table, an operation applied to each column, and the new row underneath. The result is due to Geiger and to Bodnarčuk, Kalužnin, Kotov and Romov.
 
 ## Exactness and its failure
 

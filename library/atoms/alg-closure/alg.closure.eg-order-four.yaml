@@ -1,0 +1,41 @@
+id: alg.closure.eg-order-four
+kind: example
+cluster: alg-closure
+status: draft
+title: The laws of the turns of a square
+gist: A group with four elements satisfies the laws of abelian groups and one more, and all groups with these laws
+  are built from it.
+body: |-
+  *Which laws hold*
+
+  The rotations of a square form the group $\mathbb Z/4$. We write it additively, with the symbols $+$, $-$ and $0$. It is abelian, and $x+x+x+x=0$ for all $x$. Let $E$ be the set of the identities of abelian groups together with $4x\approx0$.
+
+  By the identities of abelian groups each term in $x_1,\ldots,x_n$ can be brought to the form $m_1x_1+\cdots+m_nx_n$ with integers $m_i$. Suppose that an identity holds in $\mathbb Z/4$. Bring everything to one side, so that it reads $m_1x_1+\cdots+m_nx_n\approx0$. Insert $1$ for $x_i$ and $0$ for the other variables. Then $m_i=0$ in $\mathbb Z/4$, so $m_i$ is divisible by $4$. Hence the identity follows from $E$.
+
+  *Which groups satisfy them*
+
+  So the groups in which all identities of $\mathbb Z/4$ hold are the abelian groups with $4x=0$ for all $x$. Examples are $\mathbb Z/2$, $\mathbb Z/4\times\mathbb Z/2$ and all products of these. Not among them are $\mathbb Z/3$ and the nonabelian group of all symmetries of the square.
+
+  By the description of the models each such group is a homomorphic image of a subgroup of a product of copies of $\mathbb Z/4$. For $\mathbb Z/2$ no product is needed: it is the image of $\mathbb Z/4$ under the remainder modulo $2$.
+
+  *A smaller group with more laws*
+
+  In $\mathbb Z/2$ the identity $2x\approx0$ holds, which fails in $\mathbb Z/4$. The groups with all identities of $\mathbb Z/2$ are the abelian groups with $2x=0$. They are fewer: more laws, fewer models.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.closure.models-laws
+  capability: apply
+  reason: Describe the models of all identities of one algebra.
+- atom: alg.universal.variety
+  capability: apply
+  reason: Test an identity by inserting elements.
+parts:
+- id: which-laws-hold
+  title: Which laws hold
+- id: which-groups-satisfy-them
+  title: Which groups satisfy them
+- id: a-smaller-group-with-more-laws
+  title: A smaller group with more laws

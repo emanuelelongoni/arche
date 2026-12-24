@@ -44,7 +44,7 @@ The plan alone says which trees, treatises, inquiries and readings there are, an
 
 **Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
 
-**What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers in this browser, `lib/next.ts` works out at build what the page needs, and `/next/questions/<reading>` gives the questions of one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`.
+**What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers of the reader, `lib/next.ts` works out at build what the page needs, and `/next/questions/<reading>` gives the questions of one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`.
 
 ## Checks
 
@@ -72,6 +72,7 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 - `lib/study/store.ts` is what the pages talk to. It writes to the browser first, so nothing waits for a connection. Each account has a browser database of its own; what was written while nobody was signed in has another, and is moved into the account only when its reader says so. Signing out takes the account's copy off the browser, once everything has been sent.
 - `lib/account/sync.ts` sends what has changed 1.5 seconds after it was written, and asks for news when a window comes into view and every 30 seconds while it is in use.
 - `app/api/papers/route.ts` keeps one row for each record of each reader, with a version. It takes a record only if it was made from the version it holds; otherwise the browser gets the other form, puts the two together (`merge` in `lib/study/backup.ts`, which knows the form both came from) and sends the result. So what one device rubs out goes everywhere, and what two devices write at once stays.
+- `lib/study/done.ts` does the same for the answers to exercises and for what `/next` was told. The pages keep these in localStorage, where they can be read at once; `store.ts` joins them to records named `done:…`, one for the answers of each month, and so they go into a copy and into the account.
 - `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
 - `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
 

@@ -144,16 +144,15 @@ What an operator keeps, and the few numbers that name it.
 
 1. **What do commuting operators share?** 4 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
-2. **How large can a commuting family be?** *(tangent)* 1 atoms.
-   - *Missing, statement:* Schur's bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4 \rfloor + 1$. The tangent asks for this number.
+2. **How large can a commuting family be?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What does a subspace become among the measurements?](#dual) · [How is rank seen without choosing?](#rank) · [What do commuting operators share?](#several)
 
 <a id="exponential"></a>
 
 ### What does it mean to take the exponential of an operator?
 
-1. **How is a linear law of change solved?** 4 atoms.
+1. **How is a linear law of change solved?** 5 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical)
-   - *Missing, statement:* The Jordan–Chevalley parts of an operator and of its exponential correspond. Joins the exponential to normal forms.
 2. **What do the powers of a matrix do in the long run?** 3 atoms.
    - *Needs, traced:* [How do the factors of a polynomial split a space?](#canonical) · [When does a law of change fix the future?](analysis.md#contraction) · [How is a linear law of change solved?](#exponential) · [When is there a basis of eigenvectors?](#invariant)
 
@@ -221,10 +220,8 @@ Pairings without length: squares, signs and symplectic pairs.
 
 ### What remains of a form when its trivial planes are removed?
 
-1. **When may a part be cancelled?** 4 atoms.
+1. **When may a part be cancelled?** 6 atoms.
    - *Needs, traced:* [How is a form made diagonal?](#quadratic)
-   - *Missing, definition:* The Witt ring of a field. What is left becomes a ring, and the inquiry on fields needs it.
-   - *Missing, statement:* Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is a sum of hyperbolic planes and an anisotropic form, unique up to isometry. Cancellation is in the library; the decomposition itself is not stated.
 
 <a id="symplectic"></a>
 
@@ -252,10 +249,8 @@ Tensors, exterior powers and the space of subspaces.
 
 ### What does a bilinear map become when it is made linear?
 
-1. **What is a tensor?** 6 atoms.
+1. **What is a tensor?** 7 atoms.
    - *Needs, traced:* [How well can a matrix be compressed?](#svd)
-   - *Missing, statement:* A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^* \otimes W$ in finite dimension. tensor/1,2 span and separate; the basis is not stated.
-   - *Missing, example:* A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$ matrices is at most $7$. Joins tensors to Strassen's algorithm.
 
 <a id="grassmann"></a>
 
@@ -271,10 +266,9 @@ Tensors, exterior powers and the space of subspaces.
 
 ### How do the symmetries of a space act on its tensors?
 
-1. **What do permutations of the factors see?** *(bridge)* 2 atoms.
-   - *Needs, traced:* [What is the group algebra?](groups.md#complete-reducibility) · [Which matrices generate everything?](rings.md#semisimple)
+1. **What do permutations of the factors see?** *(bridge)* 3 atoms.
+   - *Needs, traced:* [Why are characters orthogonal?](groups.md#characters) · [What is the group algebra?](groups.md#complete-reducibility) · [When is there a basis of eigenvectors?](#invariant) · [Which matrices generate everything?](rings.md#semisimple) · [How are their characters computed?](groups.md#symmetric-reps) · [Where do the irreducible ones live?](groups.md#symmetric-reps) · [How many tableaux are there?](combinatorics.md#tableaux)
    - Joins: [What do the representations of the symmetric groups count?](groups.md#symmetric-reps) · [Why do pairs of standard tableaux count permutations?](combinatorics.md#tableaux)
-   - *Missing, construction:* Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions by semistandard tableaux. The bridge uses them without a name.
 
 ## Inequalities and positivity
 
@@ -310,8 +304,7 @@ Linear algebra over an ordered field.
 
 1. **How are errors enlarged?** 2 atoms.
    - *Needs, traced:* [Which axes does a map prefer?](#svd)
-2. **How can eigenvalues be found at all?** 1 atoms.
-   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential)
-   - *Missing, statement:* The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep changing phase. The library has the power method only.
+2. **How can eigenvalues be found at all?** 2 atoms.
+   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [How is the shadow of a vector computed?](#nearest)
 3. **How is a large system solved by walking downhill?** 3 atoms.
    - *Needs, traced:* [What does the slope promise?](analysis.md#optimise) · [Where should one sample a function?](analysis.md#orthogonal-polys)

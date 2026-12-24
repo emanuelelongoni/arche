@@ -9,11 +9,11 @@ body: |-
 
   (a) $AD = \begin{pmatrix} \lambda a & \mu b \\ \lambda c & \mu d \end{pmatrix}$ and $DA = \begin{pmatrix} \lambda a & \lambda b \\ \mu c & \mu d \end{pmatrix}$. Equality means $(\mu - \lambda) b = 0$ and $(\lambda - \mu) c = 0$, so $b = c = 0$. This is the case $n = 2$ of [[grp.cosets.eg-centraliser-of-diagonal-matrix]]. Diagonal matrices commute with each other.
 
-  (b) By the computation of Exercise 4, $AU = UA$ exactly when $c = 0$ and $a = d$. The determinant is then $a^2$, non-zero exactly when $a \ne 0$. Such a matrix is $aI + bN$ with $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, and any two matrices of the form $aI + bN$ commute, because $I$ and $N$ commute.
+  (b) $AU = \begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix}$ and $UA = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix}$. These are equal exactly when $c = 0$ and $a = d$. The determinant is then $a^2$, non-zero exactly when $a \ne 0$. Such a matrix is $aI + bN$ with $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, and any two matrices of the form $aI + bN$ commute, because $I$ and $N$ commute.
 
   (c) $AJ = \begin{pmatrix} b & -a \\ d & -c \end{pmatrix}$ and $JA = \begin{pmatrix} -c & -d \\ a & b \end{pmatrix}$. Equality means $b = -c$ and $a = d$. So $A = \begin{pmatrix} a & -c \\ c & a \end{pmatrix}$; renaming $c$ as $b$ gives the form in the answer, which is $aI + bJ$. Its determinant is $a^2 + b^2$. Any two matrices $aI + bJ$ commute, because $I$ and $J$ commute.
 
-  Over the real numbers $a^2 + b^2 \ne 0$ means that $a$ and $b$ are not both $0$, and $aI + bJ \mapsto a + bi$ identifies the centraliser of $J$ with the non-zero complex numbers under multiplication. Over the field with $5$ elements it means more: $1^2 + 2^2 = 5 = 0$, so $I + 2J$ is not invertible, and the centraliser has $25 - 1 - 8 = 16$ elements. The script checks (a), (b) and (c) over the fields with $3$, $5$ and $7$ elements; these are instances only.
+  Over the real numbers $a^2 + b^2 \ne 0$ means that $a$ and $b$ are not both $0$, and $aI + bJ \mapsto a + bi$ identifies the centraliser of $J$ with the non-zero complex numbers under multiplication. Over the field with $5$ elements it means more: $1^2 + 2^2 = 5 = 0$, so $I + 2J$ is not invertible, and the centraliser has $25 - 1 - 8 = 16$ elements.
 source:
   path: lessons/groups/cosets/12-centre-and-centralisers.md
   first: 588

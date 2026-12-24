@@ -587,7 +587,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Needs* [When do blocks multiply?](#quotient-group): It says when the rule makes sense.
    - *Leads to* [What else becomes zero?](rings.md#kill): In a ring one also sets something equal to zero, and more must go than was asked.
    - *Leads to* [What topology does a construction deserve?](topology.md#gluing-spaces): Points of a space are set equal, and it is the open sets that must be made to fit.
-3. **How is normality tested without testing everything?** 6 atoms.
+3. **How is normality tested without testing everything?** **Exists:** `dev.grp.cosets.normality-on-generators.few-checks`. 6 atoms.
    - *Answer:* On generators, with their inverses. Or by recognising the subgroup: it is normal if it is a union of classes, or the only subgroup of its order, or an intersection or product of normal ones. Normality is always relative to the group around it.
    - *Opening:* The identity and the three double transpositions form a subgroup $V_4$ of $S_4$. To show from the definition that it is normal takes $96$ checks. Two generators of each group are enough. In an infinite group, forgetting the inverses can give a wrong answer.
    - *Afterwards the reader can* prove normality from a handful of conjugates
@@ -598,7 +598,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Needs* [How do the cosets form a group?](#quotient-group): Orders are computed in the quotient to show that in a finite group a normal subgroup whose order and index are coprime is the only one of its order.
    - *Needs* [What does a set of elements generate?](#subgroups): What holds for generators holds for all, if the elements for which it holds form a subgroup.
    - *Helped by* [How many conjugates has a subgroup or an element?](#orbit-counting): Classes are computed there.
-4. **Can a subgroup be conjugated into itself without filling itself?** *(tangent)* 6 atoms.
+4. **Can a subgroup be conjugated into itself without filling itself?** *(tangent)* **Exists:** `dev.grp.cosets.one-way-monoid.into-itself`. 6 atoms.
    - *Answer:* Only if $H$ is infinite and has infinite index, and the element has infinite order. The elements $x$ with $xHx^{-1} \subseteq H$ are closed under products and contain $e$, but not always inverses. If $x$ and $x^{-1}$ both pass, then $xHx^{-1} = H$. So the test on generators is safe as soon as the set of generators contains the inverses.
    - *Opening:* The maps $t \mapsto 2^k t + b$ of the line, with $k$ an integer and $b$ a fraction whose denominator is a power of two, form a group. Let $H$ be the translations by integers. What becomes of $H$ if one conjugates it by doubling? And what becomes of it if one conjugates it by halving instead?
    - *Afterwards the reader can* give a subgroup that is conjugated properly into itself
@@ -606,7 +606,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Afterwards the reader can* repair a normality test that looks at generators only
    - *Needs* [How is normality tested without testing everything?](#quotient-group): The test on generators.
    - *For the writer:* Define $N_G(H)$ here as the set of $x$ with $xHx^{-1} = H$. In the example conjugation multiplies the length of a translation by $2^k$. So an element passes when $k \ge 0$, which is the same as $xH \subseteq Hx$, and the elements that pass together with their inverses are those with $k = 0$.
-5. **When may an argument pass from the quotient to the group?** 4 atoms.
+5. **When may an argument pass from the quotient to the group?** **Exists:** `dev.grp.cosets.lifting-from-quotient.way-back`. 4 atoms.
    - *Answer:* When one keeps track of $N$. Finiteness, order and generation pass up from $N$ and $G/N$ together, and so does being a $p$-group. Commutativity does not pass up in general, not even if both $N$ and $G/N$ are abelian. It does if $N$ is central and $G/N$ is cyclic.
    - *Opening:* The centre of the group of the square has index $4$. Could the centre of some group have index $7$?
    - *Afterwards the reader can* lift generators, orders and finiteness from $G/N$ to $G$
@@ -614,7 +614,7 @@ Exactly when they are the cosets of a normal subgroup. If a partition of a group
    - *Afterwards the reader can* find an element of order $k$ in a coset of order $k$, when $N$ is finite and $k$ is prime to $|N|$
    - *Needs* [How do the cosets form a group?](#quotient-group): The order of a coset is used throughout.
    - *Leads to* [What does a section fail by?](#cocycle): What $N$ and $G/N$ leave open is measured there.
-6. **What do centralisers and normalisers hold?** 7 atoms.
+6. **What do centralisers and normalisers hold?** **Exists:** `dev.grp.cosets.normaliser-universal-property.best-answer`. 7 atoms.
    - *Answer:* The centraliser of $H$ is what $H$ does not notice, the normaliser is the largest subgroup in which $H$ is normal. The first is normal in the second, and the quotient acts on $H$ faithfully.
    - *Opening:* A subgroup $H$ is not normal in $G$. How much of $G$ must be given up before it is? There is one best answer, and it contains every other.
    - *Afterwards the reader can* compute centralisers and normalisers in small groups from generators

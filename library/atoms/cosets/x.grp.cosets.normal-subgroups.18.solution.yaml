@@ -3,11 +3,11 @@ kind: solution
 cluster: cosets
 status: draft
 body: |-
-  (a) $D_3$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_3$. $D_4$: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$ (Exercise 2). $D_5$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_5$. $D_6$: $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_6$.
+  (a) $D_3$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_3$. $D_4$: $\lbrace e \rbrace$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_4$. $D_5$: $\lbrace e \rbrace$, $\langle r \rangle$, $D_5$. $D_6$: $\lbrace e \rbrace$, $\langle r^3 \rangle$, $\langle r^2 \rangle$, $\langle r \rangle$, $\langle r^2, s \rangle$, $\langle r^2, rs \rangle$, $D_6$.
 
   (b) Every subgroup of the rotations appears in each list, so compare the counts $3, 6, 3, 7$ with the number $d(n)$ of positive divisors of $n$, which is $2, 3, 2, 4$. They suggest: $d(n) + 1$ normal subgroups when $n$ is odd, and $d(n) + 3$ when $n$ is even.
 
-  (c) Every subgroup of $R = \langle r \rangle$ is normal (Exercise 13(a)), and these are the $d(n)$ subgroups $\langle r^m \rangle$, one for each divisor $m$ of $n$ ([[grp.foundations.subgroups-of-cyclic]]). It remains to find the normal subgroups $N$ that contain a reflection $r^k s$. By [[grp.cosets.eg-classes-of-dn]], $r^j (r^k s) r^{-j} = r^{k + 2j} s$, so $N$ contains $r^{k + 2j} s$ for every $j$.
+  (c) Every subgroup of $R = \langle r \rangle$ is normal in $D_n$ ([[x.grp.cosets.normal-subgroups.13]]), and these are the $d(n)$ subgroups $\langle r^m \rangle$, one for each divisor $m$ of $n$ ([[grp.foundations.subgroups-of-cyclic]]). It remains to find the normal subgroups $N$ that contain a reflection $r^k s$. By [[grp.cosets.eg-classes-of-dn]], $r^j (r^k s) r^{-j} = r^{k + 2j} s$, so $N$ contains $r^{k + 2j} s$ for every $j$.
 
   *$n$ odd.* Then $2$ is invertible modulo $n$, so $k + 2j$ runs through every residue modulo $n$ and $N$ contains every reflection. Then $N$ contains $(r^{k+1} s)(r^k s) = r^{k+1} r^{-k} s s = r$, using $s r^k = r^{-k} s$. So $N$ contains $r$ and $s$, and $N = D_n$.
 
@@ -15,7 +15,7 @@ body: |-
 
   So the normal subgroups are the $d(n)$ subgroups of $R$ and $D_n$ when $n$ is odd, and these together with $\langle r^2, s \rangle$ and $\langle r^2, rs \rangle$ when $n$ is even. None of the extra ones lies in $R$, so the counts are $d(n) + 1$ and $d(n) + 3$. $\blacksquare$
 
-  *What else a reader might find.* For $n$ even one of the subgroups of $R$ is $\langle r^{n/2} \rangle$, which is the centre of $D_n$ ([[grp.zoo.dn-centre]]); for $n$ odd the centre is trivial. The script confirms the counts for $3 \le n \le 12$.
+  *What else a reader might find.* For $n$ even one of the subgroups of $R$ is $\langle r^{n/2} \rangle$, which is the centre of $D_n$ ([[grp.zoo.dn-centre]]); for $n$ odd the centre is trivial.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 797

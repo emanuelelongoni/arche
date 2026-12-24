@@ -179,9 +179,8 @@ An ideal as a place and a ring as the functions there.
 1. **What is seen at a prime?** 7 atoms.
 2. **Which functions vanish everywhere?** 11 atoms.
    - *Needs, traced:* [What is seen at a prime?](#spectrum)
-3. **What do open sets mean?** 3 atoms.
-   - *Missing, statement:* The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets. The atlas's turn from ring to space. The library gives axioms and functions but not these three facts.
-   - *Missing, example:* The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number. The picture a reader needs and cannot find.
+3. **What do open sets mean?** 5 atoms.
+   - *Needs, traced:* [What is seen at a prime?](#spectrum) · [Which functions vanish everywhere?](#spectrum)
 4. **How do prime ideals treat products and unions?** *(tangent)* 7 atoms.
    - *Needs, traced:* [What is seen at a prime?](#spectrum)
 
@@ -207,11 +206,8 @@ An ideal as a place and a ring as the functions there.
    - *Needs, traced:* [How do chain conditions pass between rings?](#noetherian)
 3. **What if ideals cannot descend either?** 10 atoms.
    - *Needs, traced:* [What do the maximal ideals of an Artinian ring decide?](#noetherian)
-   - *Missing, proof:* The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has the ascending one. `ring.chains.hopkins` states it and quotes the proof.
-4. **What replaces prime factorisation for an ideal that is not a product of primes?** 2 atoms.
+4. **What replaces prime factorisation for an ideal that is not a product of primes?** 4 atoms.
    - *Needs, traced:* [Which properties can be checked at each point?](#local) · [What does finite generation give?](#noetherian)
-   - *Missing, statement:* Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes and isolated components. The reading's theorem. Only associated primes are in the library.
-   - *Missing, example:* An ideal with two different minimal primary decompositions, $(x^2, xy)$. Shows what is not unique.
 5. **How do chain conditions pass between rings?** *(tangent)* 9 atoms.
    - *Needs, traced:* [What does finite generation give?](#noetherian)
 6. **What do the maximal ideals of an Artinian ring decide?** 9 atoms.
@@ -271,9 +267,8 @@ An ideal as a place and a ring as the functions there.
    - *Needs, traced:* [What does one equation do?](#dimension-ring) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
 2. **What does a resolution say about the ring?** 5 atoms.
    - *Needs, traced:* [What is a regular sequence?](#depth) · [How can algebra tell that a point is smooth?](#dimension-ring) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [When do generators at one point generate?](#local) · [When does the chain of relations among relations stop?](#syzygies)
-3. **When does a ring have a duality with itself?** 1 atoms.
-   - *Needs, traced:* [What does an exact sequence say?](algebra.md#exact) · [Which modules lose nothing?](algebra.md#exact) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
-   - *Missing, statement:* Matlis duality over a complete local ring. The duality of dimension zero in general form; the reading has one theorem and needs the reason.
+3. **When does a ring have a duality with itself?** 3 atoms.
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is a completion?](#completion) · [What does chasing a diagram really prove?](algebra.md#exact) · [What does an exact sequence say?](algebra.md#exact) · [Which modules lose nothing?](algebra.md#exact) · [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian) · [What replaces prime factorisation for an ideal that is not a product of primes?](#noetherian)
 
 ## Ideals as numbers
 
@@ -307,10 +302,8 @@ Where elements fail to factor, ideals succeed.
    - *Needs, traced:* [Which rings have this property?](#dedekind) · [What does an exact sequence say?](algebra.md#exact)
 2. **When is a vector bundle a module?** 2 atoms.
    - *Needs, traced:* [What does a clutching map glue?](topology.md#bundles) · [Where do all bundles come from?](topology.md#bundles) · [What does an invertible derivative give?](analysis.md#implicit) · [Which projective modules are not free?](#k0)
-3. **What measures the failure to be free?** 0 atoms.
-   - *Missing, definition:* The Grothendieck group $K_0$ of a ring. Named in the question and absent.
-   - *Missing, statement:* $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$. Joins this inquiry to class groups.
-   - *Missing, statement:* The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain by patching). Says which projective modules must be free.
+3. **What measures the failure to be free?** 4 atoms.
+   - *Needs, traced:* [Which rings have this property?](#dedekind) · [Which projective modules are not free?](#k0) · [What are the modules over a principal ideal domain?](#pid-modules)
 
 ## Ideals by machine
 
@@ -403,16 +396,12 @@ A ring through its simple modules.
 
 ### What ring do multiplication by $x$ and differentiation generate?
 
-1. **Why can position and momentum not be matrices?** *(bridge)* 3 atoms.
+1. **Why can position and momentum not be matrices?** *(bridge)* 6 atoms.
    - Joins: [What can a measurement find?](physics.md#measurement) · [Which polynomial equations does an operator satisfy?](linear.md#annihilate)
-   - *Missing, statement:* Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and is not Artinian. ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent.
-   - *Missing, statement:* Bernstein's inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl algebra has dimension at least $n$. First theorem about its modules.
 
 <a id="ore"></a>
 
 ### When can fractions be formed without commutativity?
 
-- *Missing, statement:* The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left ideals meet. Nothing in the library touches this inquiry.
-- *Missing, example:* The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it. The two cases that make the condition visible.
-- *Missing, statement:* Goldie's theorem (statement, and the proof for prime rings). What the condition becomes with zero divisors.
-- No reading can be written yet.
+1. **When is there a common multiple for every two denominators?** 4 atoms.
+   - *Needs, traced:* [In how many forms does choice appear?](logic.md#choice) · [What is the group algebra?](groups.md#complete-reducibility) · [What does Schur's lemma say of a ring?](#semisimple)

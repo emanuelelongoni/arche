@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-173 atoms that the proposed readings need and the library does not hold: 125 statement, 17 definition, 11 example, 12 proof, 2 construction, 3 refuted-claim, 2 comparison, 1 explanation.
+146 atoms that the proposed readings need and the library does not hold: 108 statement, 16 definition, 7 example, 8 proof, 2 construction, 2 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -25,7 +25,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 3: The first arc from end to end, with pieces and averages
 
-6 atoms.
+5 atoms.
 
 ### Groups in iteration 3
 
@@ -36,12 +36,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite abelian $p$-group of type $\lambda$ | How many subgroups does it have? | The bridge to symmetric functions; the library counts subgroups case by case. |
 | statement | Hall's algebra: the products of types under Hall polynomials are associative and commutative | How many subgroups does it have? | Carries the bridge from abelian groups to partitions and tableaux. |
 
-### Fields in iteration 3
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| proof | The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on which the group acts (Grothendieck's form) | What is common to all such reversals? | The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof. |
-
 ### Topology in iteration 3
 
 | Kind | What | For | Why |
@@ -50,7 +44,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Iteration 4: The first treatises
 
-18 atoms.
+12 atoms.
 
 ### Groups in iteration 4
 
@@ -66,17 +60,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | proof | Two bases of an infinite-dimensional space have the same cardinality, by counting finite supports | What does equal dimension buy? | coordinates and s/47 cover the finite case. |
 | statement | Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension | What does a subspace become among the measurements? | The reading's main theorem. The library has the kernel of the dual map only. |
 | refuted-claim | Every infinite-dimensional space is isomorphic to its double dual by evaluation | What does a subspace become among the measurements? | The witness (cardinality of the dual) closes the reading. |
-
-### Fields in iteration 4
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields and restricted Lie subalgebras of derivations | What replaces symmetry when there are no automorphisms? | The tangent's question. The library has derivations of fields and no correspondence. |
-| refuted-claim | There is a formula for the roots of a quintic using radicals and also continuous single-valued functions | What do the roots do when the coefficients go round a loop? | Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New and independent of fields. |
-| proof | Abel–Ruffini by the monodromy of the coefficients (Arnold) | What do the roots do when the coefficients go round a loop? | See the line before; joins fields to coverings. |
-| proof | The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised) | Which fields are made of roots of unity? | nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions are proved; the last steps are missing. |
-| statement | Hilbert's irreducibility theorem over $\mathbb{Q}$ | Which groups come easily? | The atlas's question "how can a parameter be given a value without losing the group?" has no atom. |
-| statement | Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over $\mathbb{C}(t)$ | Which groups come easily? | Uses the coverings of the topology tree. |
 
 ### Homological algebra, Lie algebras and their relatives in iteration 4
 
@@ -97,7 +80,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-146 atoms.
+126 atoms.
 
 ### Groups
 
@@ -138,36 +121,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies in the induction of a cuspidal of a Levi subgroup | Which do not? | Says what of the $2\times2$ case is general. |
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
-
-### Rings
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets | What do open sets mean? | The atlas's turn from ring to space. The library gives axioms and functions but not these three facts. |
-| example | The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number | What do open sets mean? | The picture a reader needs and cannot find. |
-| proof | The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has the ascending one | What if ideals cannot descend either? | `ring.chains.hopkins` states it and quotes the proof. |
-| statement | Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes and isolated components | What replaces prime factorisation for an ideal that is not a product of primes? | The reading's theorem. Only associated primes are in the library. |
-| example | An ideal with two different minimal primary decompositions, $(x^2, xy)$ | What replaces prime factorisation for an ideal that is not a product of primes? | Shows what is not unique. |
-| statement | Matlis duality over a complete local ring | When does a ring have a duality with itself? | The duality of dimension zero in general form; the reading has one theorem and needs the reason. |
-| definition | The Grothendieck group $K_0$ of a ring | What measures the failure to be free? | Named in the question and absent. |
-| statement | $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$ | What measures the failure to be free? | Joins this inquiry to class groups. |
-| statement | The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain by patching) | What measures the failure to be free? | Says which projective modules must be free. |
-| statement | Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and is not Artinian | Why can position and momentum not be matrices? | ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent. |
-| statement | Bernstein's inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl algebra has dimension at least $n$ | Why can position and momentum not be matrices? | First theorem about its modules. |
-| statement | The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left ideals meet | When can fractions be formed without commutativity? | Nothing in the library touches this inquiry. |
-| example | The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it | When can fractions be formed without commutativity? | The two cases that make the condition visible. |
-| statement | Goldie's theorem (statement, and the proof for prime rings) | When can fractions be formed without commutativity? | What the condition becomes with zero divisors. |
-
-### Fields
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Liouville's theorem on elementary antiderivatives | Which integrals have no formula? | The question of an atlas inquiry; no atom. |
-| example | $e^{-x^2}$ has no elementary antiderivative | Which integrals have no formula? | The first use. |
-| statement | The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable closure | How do they form a group? | The library has crossed products and cocycles in different trees; this statement joins them. |
-| statement | The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$ | How do they form a group? | Uses unramified extensions, now in the library. |
-| statement | Galois descent for vector spaces: semilinear actions and forms correspond | What does a form of an object look like? | The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side of it. |
-| statement | Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms | What does a form of an object look like? | The general statement behind quaternions, conics and quadratic forms. |
 
 ### Homological algebra, Lie algebras and their relatives
 

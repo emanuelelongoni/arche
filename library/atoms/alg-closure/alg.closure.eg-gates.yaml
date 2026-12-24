@@ -13,7 +13,7 @@ body: |-
 
   *They suffice*
 
-  Let $f$ preserve the three relations. Then $f$ respects the order, $f(0,\ldots,0)=0$ and $f(1,\ldots,1)=1$. So $f$ is not constant, and by the description of the term operations it belongs to $C$. Hence $C=\operatorname{Pol}(\{\le,\{0\},\{1\}\})$.
+  Let $f$ preserve the three relations. Then $f$ respects the order, $f(0,\ldots,0)=0$ and $f(1,\ldots,1)=1$. So $f$ is not constant, and by [[alg.laws.boolean-operations]] it belongs to $C$. Hence $C=\operatorname{Pol}(\{\le,\{0\},\{1\}\})$.
 
   *Negation*
 
@@ -33,6 +33,10 @@ requires:
 - atom: alg.laws.boolean-operations
   capability: apply
   reason: It describes the term operations of minimum and maximum.
+relations:
+- relation: uses
+  target: alg.closure.pol-inv
+  reason: The three relations are those that the theorem promises for this clone.
 parts:
 - id: three-relations
   title: Three relations

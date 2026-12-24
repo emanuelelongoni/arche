@@ -8,6 +8,7 @@ import Arche.Lessons.First.W2Closure.PolInv
 import Arche.Lessons.First.W2Closure.Relation
 import Arche.Lessons.First.W2Closure.Subalgebras
 import Arche.Lessons.First.W2Laws.Boolean
+import Arche.Lessons.First.W2Laws.Circuits
 import Arche.Lessons.First.W2Laws.Clone
 import Arche.Lessons.First.W2Laws.Derivation
 import Arche.Lessons.First.W2Laws.Follows

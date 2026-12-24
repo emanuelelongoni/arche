@@ -1,0 +1,39 @@
+id: alg.closure.eg-joins
+kind: example
+cluster: alg-closure
+status: draft
+title: Joining closed sets
+gist: Two points, two remainders and three letters show what has to be added when closed sets are put together.
+body: |-
+  *Two points*
+
+  Call a subset of the plane closed if it is convex, that is, if it contains with two points the segment between them. Two different points $p$ and $q$ give two closed sets $\{p\}$ and $\{q\}$. Their union is not closed. The smallest closed set around it is the segment from $p$ to $q$. This is the join.
+
+  *Two remainders*
+
+  On $\mathbb Z/12$ let $\alpha$ relate numbers with the same remainder modulo $4$ and $\beta$ those with the same remainder modulo $6$. The union of $\alpha$ and $\beta$ is not transitive: $0\mathrel\beta6$ and $6\mathrel\alpha2$, but $0$ and $2$ are related by neither. The join contains the pair $(0,2)$ because of the chain $0,6,2$. In the same way $a$ and $a+2$ are joined by the chain $a,a+6,a+2$. So the join relates all numbers with the same remainder modulo $2$. It relates no others, since $\alpha$ and $\beta$ do not. The number $2$ is the greatest common divisor of $4$ and $6$.
+
+  *An operation for a closure*
+
+  Let $X=\{a,b,c\}$, and let all subsets be closed except $\{a,b\}$. The intersection of closed sets is closed: the only other subset that contains $\{a,b\}$ is $X$, so $\{a,b\}$ is not an intersection of other subsets. So there is a closure operator, and the closure of $\{a,b\}$ is $X$. One operation gives it: let $s(a,b)=c$ and $s(x,y)=x$ for all other pairs. A subset is closed under $s$ unless it contains $a$ and $b$ and not $c$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.closure-operator
+  capability: apply
+  reason: The join of closed sets is the closure of their union.
+- atom: alg.closure.congruences
+  capability: apply
+  reason: Find the join of two congruences by chains.
+- atom: alg.closure.subalgebras
+  capability: apply
+  reason: Build an operation for a given closure.
+parts:
+- id: two-points
+  title: Two points
+- id: two-remainders
+  title: Two remainders
+- id: an-operation-for-a-closure
+  title: An operation for a closure

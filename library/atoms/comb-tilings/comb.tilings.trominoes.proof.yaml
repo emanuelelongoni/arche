@@ -26,3 +26,10 @@ steps:
 - id: s1
   output: If the claim holds for $n$, it holds for $n+1$.
   title: Induction
+lean:
+  path: lean/Arche/Lessons/Tilings/Trominoes.lean
+  declaration: Arche.Lessons.Tilings.Trominoes.certificate
+  scope: 'For every n >= 0 and every square m of a 2^n x 2^n board (at any place of the integer grid) there is a
+    finite set of pairwise disjoint corner pieces, each a 2 x 2 block without one square, whose union is the board
+    without m. The proof is the induction of the prose: four quarters, a corner piece in the central block that
+    avoids the quarter of m, and nothing to cover for n = 0.'

@@ -1,0 +1,28 @@
+id: comb.tally.multinomial-coefficient
+kind: definition
+cluster: comb-tally
+status: draft
+title: Multinomial coefficients
+gist: They count the words in which it is prescribed how often each letter occurs.
+body: |-
+  Let $r\ge1$, let $k_1,\ldots,k_r\ge0$ be whole numbers, and let $n=k_1+\cdots+k_r$. The *multinomial coefficient*
+  $$\binom n{k_1,\ldots,k_r}$$
+  is the number of words of length $n$ with letters in $\{1,\ldots,r\}$ in which the letter $i$ occurs exactly $k_i$ times, for each $i$.
+
+  Read the places in the word as $n$ different objects and the letters as $r$ boxes with names. Then the same number says in how many ways the objects can be put into the boxes such that box $i$ receives $k_i$ of them.
+
+  For $r=2$ a word is known if one knows the places of the letter $1$. These form a subset with $k_1$ elements. So $\binom n{k_1,k_2}=\binom n{k_1}$.
+
+  For example there are $\binom4{2,2}=6$ words with two letters $A$ and two letters $B$: $AABB$, $ABAB$, $ABBA$, $BAAB$, $BABA$, $BBAA$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.words
+  capability: read
+  reason: The words to be counted have letters in a finite alphabet.
+relations:
+- relation: generalises
+  target: comb.count.binomial
+  reason: With two letters a word is known by the places of the first one.

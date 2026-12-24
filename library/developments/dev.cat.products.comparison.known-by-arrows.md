@@ -53,15 +53,9 @@ So let us say it without elements. [Think of a fly on a window pane][^fly], and 
 
 A motion is a map from a stretch of time $S$. For sets there is nothing special about time, and we may take any set $S$. To give a map $u : S \to P$ is the same as to give two maps, $a : S \to X$ and $b : S \to Y$. For at each $s$ in $S$ there is exactly one element of $P$ that answers $a(s)$ and $b(s)$.
 
-This sentence speaks of maps only, and of doing one after the other. It makes sense wherever there are things and arrows between them.
+This sentence speaks of maps only, and of doing one after the other. So it makes sense in every [category][^category]: for sets and maps, for groups and homomorphisms, for spaces and [continuous maps](/atom/top.limits.continuity). It makes sense even where the arrows are not maps. Draw one arrow from $a$ to $b$ whenever the positive whole number $a$ divides $b$, and none otherwise. This is a category too.
 
-:::atom cat.products.arrows | Categories
-A *category* consists of objects and of arrows, each from one object to another. An arrow $u$ from $S$ to $P$, followed by an arrow $p$ from $P$ to $X$, gives an arrow $p \circ u$ from $S$ to $X$. This composition is associative, and every object $P$ has an arrow $1_P$ from $P$ to $P$ that changes nothing when it is composed with others.
-
-An arrow $f : P \to Q$ is an *isomorphism* if there is an arrow $g : Q \to P$ with $g \circ f = 1_P$ and $f \circ g = 1_Q$.
-:::
-
-Sets and maps, groups and homomorphisms, spaces and [continuous maps](/atom/top.limits.continuity) are categories. The arrows need not be maps: the positive whole numbers form a category if we draw one arrow from $a$ to $b$ whenever $a$ divides $b$.
+[^category]: Objects, and arrows between them that can be composed. Composition is associative, and each object $P$ has an arrow $1_P$ that changes nothing. We write $p \circ u$ for first $u$, then $p$. An *isomorphism* is an arrow $f : P \to Q$ with a way back: a $g : Q \to P$ with $g \circ f = 1_P$ and $f \circ g = 1_Q$. [More about categories](/atom/cat.products.arrows).
 
 :::atom cat.products.binary | Products
 Let $X$ and $Y$ be objects of a category. A *product* of $X$ and $Y$ is an object $P$ with two arrows $p : P \to X$ and $q : P \to Y$, called projections, such that the following holds. For every object $S$ and all arrows $a : S \to X$ and $b : S \to Y$, [there is exactly one arrow][^cone] $u : S \to P$ with
@@ -117,7 +111,7 @@ $$\begin{aligned} p \circ (g \circ f) &= p' \circ f = p , \\ q \circ (g \circ f)
 
 [^round]: ![round]
 
-So $g \circ f$ is an arrow from $P$ to $P$ that keeps both projections. But $1_P$ is another. Since $P$ is a product, there is only one such arrow, and $g \circ f = 1_P$. With the roles exchanged, $f \circ g = 1_Q$.
+So $g \circ f$ is an arrow from $P$ to $P$ that keeps both projections. But $1_P$ is another. Since $P$ is a product, there is only one such arrow, and $g \circ f = 1_P$. With the roles exchanged, $f \circ g = 1_Q$. So $f$ is an isomorphism, with $g$ as the way back.
 
 :::atom cat.products.comparison | Any two products agree
 Let $P$ with $p, q$ and $Q$ with $p', q'$ be products of $X$ and $Y$ in any category. There is exactly one isomorphism $f : P \to Q$ with $p' \circ f = p$ and $q' \circ f = q$.

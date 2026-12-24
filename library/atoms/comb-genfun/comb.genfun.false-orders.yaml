@@ -1,0 +1,17 @@
+id: comb.genfun.false-orders
+kind: refuted-claim
+cluster: comb-genfun
+status: draft
+title: Does a product have as many bracketings as orders of multiplication?
+gist: Choosing which multiplication is done first, second and so on seems to describe a bracketing exactly once.
+body: Let $n\ge1$. To compute a product $x_1x_2\cdots x_{n+1}$ without changing the order of the factors one carries
+  out $n$ multiplications. They can be done in $n!$ orders. So there are $n!$ ways to put brackets into the product
+  such that every multiplication has exactly two factors.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: The true number is one of the Catalan numbers.

@@ -1,0 +1,63 @@
+id: ring.points.primes.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: Remove the denominator
+gist: A denominator is invertible, so an ideal of the fractions is known from its numerators, and a prime ideal
+  without denominators gets nothing new.
+body: |-
+  *The argument*
+
+  *Step 1.* Each $S^{-1}I$ is an ideal, and $J=S^{-1}(j^{-1}(J))$ for each ideal $J$ of $S^{-1}R$. Let $a,b\in I$. Then $\frac as+\frac bt=\frac{at+bs}{st}$ and $\frac rt\cdot\frac as=\frac{ra}{ts}$ have numerators in $I$. So $S^{-1}I$ is an ideal, which also contains $\frac01$. If $\frac as\in J$, then $\frac a1=\frac s1\cdot\frac as\in J$, so $a\in j^{-1}(J)$. Conversely if $\frac a1\in J$, then $\frac as=\frac1s\cdot\frac a1\in J$.
+
+  *Step 2.* If $Q$ is a prime ideal of $S^{-1}R$, then $j^{-1}(Q)$ is a prime ideal of $R$ that contains no element of $S$, and $S^{-1}(j^{-1}(Q))=Q$. If $ab\in j^{-1}(Q)$, then $\frac a1\cdot\frac b1\in Q$, so $a$ or $b$ is in $j^{-1}(Q)$. If $s\in S$ were in $j^{-1}(Q)$, then $Q$ would contain the invertible element $\frac s1$ and hence $1$. In particular $1\notin j^{-1}(Q)$. The last claim is Step 1.
+
+  *Step 3.* If $P$ is a prime ideal of $R$ with $P\cap S=\varnothing$, then $\frac as\in S^{-1}P$ holds exactly if $a\in P$. So $S^{-1}P$ is prime, and $j^{-1}(S^{-1}P)=P$. Let $\frac as=\frac bt$ with $b\in P$. Then $u(at-bs)=0$ for some $u\in S$, so $uta=usb\in P$. As $u,t\notin P$ and $P$ is prime, $a\in P$. Therefore $1=\frac11\notin S^{-1}P$. If $\frac as\cdot\frac bt\in S^{-1}P$, then $ab\in P$, so $a$ or $b$ is in $P$, and $\frac as$ or $\frac bt$ is in $S^{-1}P$. The last claim is the case $s=1$. Both maps clearly respect inclusions, and by Steps 2 and 3 they are inverse to each other. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.points.primes
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Add and multiply fractions.
+- atom: ring.localisation.units
+  capability: apply
+  reason: Denominators are invertible.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Say when two fractions are equal.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $S^{-1}I$ is an ideal, and $J=S^{-1}(j^{-1}(J))$ for each ideal $J$ of $S^{-1}R$.
+  title: All ideals
+- id: s2
+  output: If $Q$ is a prime ideal of $S^{-1}R$, then $j^{-1}(Q)$ is a prime ideal of $R$ that contains no element
+    of $S$, and $S^{-1}(j^{-1}(Q))=Q$.
+  title: From above
+  after:
+  - s1
+- id: s3
+  output: If $P$ is a prime ideal of $R$ with $P\cap S=\varnothing$, then $\frac as\in S^{-1}P$ holds exactly if
+    $a\in P$.
+  title: From below
+  after:
+  - s1
+hypotheses:
+- hypothesis: $P\cap S=\varnothing$
+  used_in:
+  - s3
+- hypothesis: $P$ is prime
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Primes.lean
+  declaration: Arche.Lessons.First.W6Points.Primes.certificate
+  scope: Parts (a) and (b) for every commutative ring with 1 and every multiplicative set S, also with 0 in S, by
+    the three steps of the prose. S⁻¹I is the set of fractions a/s with a in I, shown to be an ideal, and the two
+    inverse maps on prime ideals form an isomorphism for inclusion. The ring S⁻¹R is Mathlib's Localization S; its
+    theorems on prime ideals are not used.

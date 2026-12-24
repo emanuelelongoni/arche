@@ -2,6 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { foreign, reader, ready, sql } from "../../../lib/account/server";
 import { exercise } from "../../../lib/review/exercise";
 import { judge, LONGEST } from "../../../lib/review/judge";
+import { connected, invited } from "../../../lib/review/open";
 import type { Refusal, Review, ReviewReply } from "../../../lib/study/review";
 
 // A review can take a minute or two.
@@ -11,10 +12,6 @@ const DAILY = 20;
 
 const answer = (body: ReviewReply | object, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 const no = (status: number, why: Refusal) => answer({ why } satisfies ReviewReply, status);
-
-/** Until the reviewer has been measured, only the readers whose addresses stand in REVIEW_READERS have it. */
-const invited = (email: string) => (process.env.REVIEW_READERS ?? "").toLowerCase().split(/[\s,]+/).includes(email.toLowerCase());
-const connected = () => !!process.env.ANTHROPIC_API_KEY;
 
 type Row = Omit<Review, "id"> & { id: string };
 const shown = ({ id, source, remarks, outcome, disputed }: Row): Review => ({ id, source, remarks, outcome, disputed });

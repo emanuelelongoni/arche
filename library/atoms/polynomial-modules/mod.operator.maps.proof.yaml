@@ -3,6 +3,8 @@ kind: proof
 cluster: polynomial-modules
 status: draft
 proves: mod.operator.maps
+title: First the variable, then its powers, then all polynomials
+gist: A linear map that respects the operator respects its powers, and then every polynomial in it.
 body: |-
   *Idea.* Linearity over $R[t]$ asks for $f(pv) = pf(v)$ for every polynomial $p$. The constants and $t$ are among these polynomials, which gives one direction. In the other direction, a map that respects $t$ respects each power of $t$, and an $R$-linear map then respects every sum $\sum_i a_i t^i$.
 
@@ -18,6 +20,8 @@ body: |-
   The third equality is step 2. So $f$ is $R[t]$-linear. Steps 1 to 3 prove the equivalence, and the equality of the two sets of maps restates it.
 
   *Step 4: zero maps.* The zero map is $R$-linear, and $0 = S(0)$, so it intertwines $T$ and $S$ and is $R[t]$-linear by step 3. If $N = 0$, there is no other map. If $M = 0$, an additive map sends the only element $0$ to $0$. $\blacksquare$
+
+  *Remarks*
 
   *Where the hypotheses enter.* Linearity over $R$ handles the coefficients and the intertwining equation handles the powers of $t$. Both conditions are necessary by step 1. The modules $M$ and $N$ may be different, $f$ need not be invertible, and neither freeness nor commutativity of $R$ is used.
 
@@ -41,12 +45,11 @@ requires:
 lean:
   path: lean/Arche/Lessons/Modules/PolynomialAction.lean
   declaration: Arche.Lessons.Modules.PolynomialAction.maps
-  scope: >-
-    The full statement, for every function between two left modules over any ring with 1, with independent
+  scope: The full statement, for every function between two left modules over any ring with 1, with independent
     universes for R, M and N. It gives the equivalence, the equality of the two sets of maps and the degenerate
-    case. Step 1 is restrict, step 2 is powers, step 3 is polynomials, where f is pushed through the finite
-    sum, and step 4 is zero_map. Linearity over R[t] is PolyLinear, which is IsLinearMap for the module
-    structures of operatorModule T and operatorModule S.
+    case. Step 1 is restrict, step 2 is powers, step 3 is polynomials, where f is pushed through the finite sum,
+    and step 4 is zero_map. Linearity over R[t] is PolyLinear, which is IsLinearMap for the module structures of
+    operatorModule T and operatorModule S.
 steps:
 - id: restrict
   output: An R[t]-linear map from M_T to N_S is R-linear and satisfies f(T(v)) = S(f(v)).
@@ -60,3 +63,6 @@ steps:
   output: The zero map satisfies both conditions, and it is the only additive map if M = 0 or N = 0.
   after:
   - polynomials
+parts:
+- id: remarks
+  title: Remarks

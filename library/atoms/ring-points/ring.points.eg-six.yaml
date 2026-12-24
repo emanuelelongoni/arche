@@ -1,0 +1,50 @@
+id: ring.points.eg-six
+kind: example
+cluster: ring-points
+status: draft
+title: Fractions modulo six
+gist: Making 2 invertible modulo 6 kills 3, and what remains is the ring of residues modulo 3.
+body: |-
+  *Denominators 1, 2 and 4*
+
+  Let $R=\mathbb Z/6$ and $S=\{1,2,4\}$. In a ring in which $2$ is invertible, $2\cdot3=0$ gives $3=0$. So one expects the residues modulo $3$. Let $f:\mathbb Z/6\to\mathbb Z/3$ be the reduction modulo $3$. The images of $1,2,4$ are $1,2,1$, and they are invertible. If $f(a)=0$, then $a$ is $0$ or $3$, and $2a=0$. Every element of $\mathbb Z/3$ is some $f(a)$. By [[ring.points.fractions-universal]]
+  $$S^{-1}(\mathbb Z/6)\cong\mathbb Z/3,\qquad\frac as\mapsto f(a)f(s)^{-1}.$$
+  For example $\frac12$ becomes $2$, since $2\cdot2=1$ modulo $3$.
+
+  *Odd denominators*
+
+  Let $S=\{1,3,5\}$, a multiplicative set with $3\cdot3=3$, $3\cdot5=3$ and $5\cdot5=1$. Use the reduction modulo $2$, which is surjective. It sends $1,3,5$ to $1$, and $3a=0$ for even $a$. So in the same way $S^{-1}(\mathbb Z/6)\cong\mathbb Z/2$.
+
+  *What one sees*
+
+  A prime ideal of $\mathbb Z/6$ contains $2\cdot3=0$, so it contains $2$ or $3$, and not both, since $3-2=1$. If it contains $2$, it contains no odd number, since $1$ would be the difference of that number and an even one. If it contains $3$, it contains no other element than $0$ and $3$, since together with $3$ any other gives $1$ or $2$. So it is $\{0,2,4\}$ or $\{0,3\}$. Both are prime, as kernels of the reductions modulo $2$ and modulo $3$, which are maps to fields. An element of $\mathbb Z/6$ is a function with two values, one in $\mathbb Z/2$ and one in $\mathbb Z/3$. The element $2$ has the values $0$ and $2$. To make it invertible, one has to drop the point at which it is $0$. The denominators $1,3,5$ are the elements outside the prime ideal $\{0,2,4\}$, and they keep only the point that belongs to this ideal.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.points.fractions-universal
+  capability: apply
+  reason: Recognise a ring of fractions by three conditions.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Compute modulo 6, 3 and 2.
+relations:
+- relation: illuminates
+  target: ring.localisation.embedding
+  reason: The map to the fractions is not injective here.
+parts:
+- id: denominators-1-2-and-4
+  title: Denominators 1, 2 and 4
+- id: odd-denominators
+  title: Odd denominators
+- id: what-one-sees
+  title: What one sees
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Six.lean
+  declaration: Arche.Lessons.First.W6Points.Six.fractions_modulo_six
+  scope: 'Both rings of fractions with the formula f(a)f(s)⁻¹, by the three conditions of ring.points.fractions-universal
+    (b) as in the prose, and the value of 1/2. Also the prime ideals of ℤ/6 as the two kernels, the bijection of
+    ℤ/6 with the pairs of values, and the odd elements as the complement of {0, 2, 4}. ''Dropping a point'' is stated
+    thus: a homomorphism to a nonzero commutative ring that makes 2 invertible has kernel {0, 3}, and a/1 = 0 for
+    the denominators 1, 3, 5 exactly if a lies in {0, 2, 4}.'

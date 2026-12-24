@@ -1,0 +1,28 @@
+id: comb.genfun.labelled
+kind: statement
+cluster: comb-genfun
+status: draft
+title: Sharing out names
+gist: The product of two exponential series divides a set into two parts, and the derivative adds one special element.
+body: |-
+  Let $R$ be a commutative ring that contains the rational numbers. Let $f_n$ and $g_n$ be sequences in $R$ with the exponential generating functions $F$ and $G$.
+
+  (a) $FG$ is the exponential generating function of $\displaystyle h_n=\sum_{k=0}^n\binom nkf_kg_{n-k}$.
+
+  If $f_n$ and $g_n$ are the numbers of structures of two kinds on a set with $n$ elements, then $h_n$ is the number of ways to divide a set with $n$ elements into a first and a second part, where a part may be empty, and to choose a structure of the first kind on the first part and one of the second kind on the second part.
+
+  (b) The derivative $F'=\sum_{n\ge1}n\,\frac{f_n}{n!}X^{n-1}$ is the exponential generating function of the sequence $f_1,f_2,f_3,\ldots$
+
+  So $F'$ counts the structures of the first kind on a set with $n$ elements to which one new element has been added.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.exponential
+  capability: read
+  reason: It defines the series and what structures on a set are.
+relations:
+- relation: specialises
+  target: comb.species.operations
+  reason: The same rules, for numbers of structures and without transport.

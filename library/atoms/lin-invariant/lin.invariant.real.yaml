@@ -1,0 +1,24 @@
+id: lin.invariant.real
+kind: statement
+cluster: lin-invariant
+status: draft
+title: Invariant lines and planes over the real numbers
+gist: Where a real operator keeps no line, it still keeps a plane, and in odd dimension it always keeps a line.
+body: |-
+  Let $V$ be a real vector space of finite dimension $n\ge1$, and let $T$ be an operator on $V$.
+
+  (a) $V$ has a subspace of dimension $1$ or $2$ that is invariant under $T$.
+
+  (b) If $n$ is odd, $T$ has a real eigenvalue, so there is an invariant line.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Know invariant subspaces.
+relations:
+- relation: illuminates
+  target: lin.spectral.orthogonal-form
+  reason: This is why rotations of planes appear beside signs in the form of an orthogonal map.

@@ -1,0 +1,25 @@
+id: x.lin.nearest.traces
+kind: problem
+cluster: lin-nearest
+status: draft
+title: Matrices with a length
+gist: Measure a matrix by the sum of the squares of its entries, and look for the symmetric matrix that is nearest.
+body: |-
+  For real $n$ by $n$ matrices, $n\ge1$, put $\langle A,B\rangle=\operatorname{tr}(B^{\mathsf T}A)$.
+
+  (a) Show that this is an inner product and that $\|A\|^2$ is the sum of the squares of the entries of $A$.
+
+  (b) Find the space perpendicular to all symmetric matrices, and the symmetric matrix nearest to a given matrix $A$.
+
+  (c) Show that $|\operatorname{tr}A|\le\sqrt n\,\|A\|$. For which matrices is this an equality?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.nearest.projection
+  capability: apply
+  reason: Find a nearest point by splitting off a perpendicular part.
+- atom: lin.nearest.cauchy-schwarz
+  capability: apply
+  reason: Bound an inner product by two lengths.

@@ -2,6 +2,8 @@ id: lin.rail.represent.proof
 kind: proof
 cluster: rail
 status: draft
+title: Test the difference against itself
+gist: The difference of two representing vectors is orthogonal to everything, so to itself.
 body: |-
   *Idea.* Two vectors that represent the same functional have the same bracket with every $v$. So their difference has bracket $0$ with every $v$, and one of the vectors we may test is the difference itself.
 
@@ -18,6 +20,8 @@ body: |-
 
   *Step 4: conclude.* By positive definiteness only the zero vector has bracket $0$ with itself. So $w - w' = 0$, that is, $w = w'$. This proves part 2. $\blacksquare$
 
+  *Remarks*
+
   *Where the hypotheses enter.* Step 3 needs the two brackets to agree at the one vector $w - w'$, which is not known beforehand. Agreement for all $v$ provides it. Positive definiteness is used only in step 4. No basis is chosen and no dimension is counted, so $V$ may be infinite-dimensional, and it need not be complete. If $V = \lbrace 0 \rbrace$, its one vector represents its one functional.
 source:
   path: library/sources/L.p258-261.riesz.json
@@ -29,8 +33,8 @@ proves: lin.rail.represent
 requires:
 - atom: lin.rail.inner
   capability: apply
-  reason: Use linearity in the first slot in steps 1 and 2, conjugate symmetry in step 2 and positive
-    definiteness in step 4.
+  reason: Use linearity in the first slot in steps 1 and 2, conjugate symmetry in step 2 and positive definiteness
+    in step 4.
 - atom: lin.rail.slots
   capability: apply
   reason: See in step 1 that a scalar leaves the second slot conjugated.
@@ -40,11 +44,10 @@ requires:
 lean:
   path: lean/Arche/Lessons/Linear/RepresentingVector.lean
   declaration: Arche.Lessons.Linear.RepresentingVector.representing_vector_unique
-  scope: Both parts of lin.rail.represent over ℝ or ℂ, for every inner product space, without completeness
-    or finite dimension. Mathlib is linear in the second slot, so ⟨x, y⟩ is inner K y x. The haves slot,
-    subtract, test and conclude are the four steps in order. The step subtract swaps the slots, subtracts
-    where the bracket is linear and swaps back, as written. Uniqueness only, with no claim that a representing
-    vector exists.
+  scope: Both parts of lin.rail.represent over ℝ or ℂ, for every inner product space, without completeness or finite
+    dimension. Mathlib is linear in the second slot, so ⟨x, y⟩ is inner K y x. The haves slot, subtract, test and
+    conclude are the four steps in order. The step subtract swaps the slots, subtracts where the bracket is linear
+    and swaps back, as written. Uniqueness only, with no claim that a representing vector exists.
 steps:
 - id: slot
   output: For fixed w the map v ↦ ⟨v, w⟩ is linear, while a scalar in the second slot comes out conjugated.
@@ -58,3 +61,6 @@ steps:
   output: Positive definiteness gives w − w′ = 0, so w = w′.
   after:
   - test
+parts:
+- id: remarks
+  title: Remarks

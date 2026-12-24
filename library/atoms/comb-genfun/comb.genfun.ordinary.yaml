@@ -1,0 +1,41 @@
+id: comb.genfun.ordinary
+kind: definition
+cluster: comb-genfun
+status: draft
+title: Generating functions
+gist: A whole sequence, or the sizes of a whole family of objects, is written as one power series.
+body: |-
+  *Of a sequence*
+
+  Let $R$ be a commutative ring and $a_0,a_1,a_2,\ldots$ a sequence of elements of $R$. Its *generating function* is the formal power series
+  $$A=\sum_{n\ge0}a_nX^n\in R[\![X]\!].$$
+  The series and the sequence hold the same information. We write $[X^n]A=a_n$. No number is put in for $X$. The power $X^n$ only marks the place of $a_n$.
+
+  *Of a family of objects*
+
+  A *class* is a set $\mathcal A$ in which each object $u$ has a *size* $s(u)$, a whole number at least $0$, such that for every $n$ only finitely many objects have the size $n$. Let $a_n$ be their number. The generating function of $\mathcal A$ is
+  $$A=\sum_{n\ge0}a_nX^n=\sum_{u\in\mathcal A}X^{s(u)}.$$
+  So each object contributes one power of $X$, and objects of equal size are collected.
+
+  *Examples*
+
+  The six faces of a die, with the number of points as size, give $X+X^2+X^3+X^4+X^5+X^6$. The words with the two letters $a$ and $b$, with the length as size, give $\sum2^nX^n$. The subsets of a set with $m$ elements, with the number of elements as size, give $\sum_k\binom mkX^k=(1+X)^m$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: read
+  reason: The series is only a way of writing the sequence, and nothing has to converge.
+relations:
+- relation: illuminates
+  target: comb.partitions.series
+  reason: There the coefficient notation and convergence of formal series are explained.
+parts:
+- id: of-a-sequence
+  title: Of a sequence
+- id: of-a-family-of-objects
+  title: Of a family of objects
+- id: examples
+  title: Examples

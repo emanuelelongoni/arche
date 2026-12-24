@@ -1,0 +1,27 @@
+id: ana.near.limits
+kind: statement
+cluster: ana-near
+status: draft
+title: Limits and Cauchy sequences
+gist: A sequence has at most one limit, a convergent sequence is a Cauchy sequence, and the distance itself passes
+  to the limit.
+body: |-
+  Let $X$ be a metric space with the distance $d$.
+
+  (a) A sequence in $X$ converges to at most one point.
+
+  (b) Every convergent sequence is a Cauchy sequence.
+
+  (c) If $(x_n)$ is a Cauchy sequence and $a\in X$, then the numbers $d(x_n,a)$ are bounded.
+
+  (d) If a Cauchy sequence has a subsequence that converges to $p$, then the whole sequence converges to $p$.
+
+  (e) If $x_n\to x$ and $y_n\to y$, then $d(x_n,y_n)\to d(x,y)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.baire.sequences
+  capability: read
+  reason: Know what it means that a sequence converges or is a Cauchy sequence.

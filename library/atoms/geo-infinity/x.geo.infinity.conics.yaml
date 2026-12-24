@@ -1,0 +1,33 @@
+id: x.geo.infinity.conics
+kind: problem
+cluster: geo-infinity
+status: draft
+title: Circle, parabola and hyperbola
+gist: Three curves that look different in the affine plane are one curve in the projective plane, seen with different
+  lines at infinity.
+body: |-
+  In this problem the height is written last. The points of the real projective plane are $[x:y:z]$, the point $(x,y)$ of $\mathbb R^2$ is $[x:y:1]$, and the points with $z=0$ are at infinity. Let
+  $$C:\ x^2+y^2=z^2,\qquad P:\ yz=x^2,\qquad H:\ xy=z^2.$$
+
+  (a) Which curves in $\mathbb R^2$ are given by these equations? How many points at infinity does each of $C$, $P$ and $H$ have?
+
+  (b) Find a projective map that sends $C$ onto $H$, and one that sends $C$ onto $P$. Which points of the circle go to infinity?
+
+  (c) Is there a bijective affine map of $\mathbb R^2$ whose extension to the projective plane sends one of the three curves onto another?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: Know homogeneous coordinates.
+- atom: geo.infinity.height
+  capability: read
+  reason: Know the points at infinity of a plane.
+exercises:
+- atom: geo.infinity.map
+  capability: apply
+cue: named
+difficulty:
+- coordination

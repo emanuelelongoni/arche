@@ -1,0 +1,59 @@
+id: ring.free.values.proof
+kind: proof
+cluster: ring-free
+status: draft
+title: The function that is 1 at 0 and 0 elsewhere
+gist: If this one function is a polynomial function, every nonzero element divides 1, and there cannot be infinitely
+  many zeros.
+body: |-
+  *The argument*
+
+  *Step 1.* If $R$ is a finite field, then every function $R\to R$ is given by a polynomial. The formula of Lagrange [[ring.interpolation.lagrange]] gives a polynomial with prescribed values at any finite number of distinct points $a_1,\ldots,a_n$. Take all elements of $R$.
+
+  *Step 2.* If (a) holds, then $R$ is a field. Let $h(0)=1$ and $h(a)=0$ for $a\ne0$, and let $p=\sum_ic_iX^i$ be a polynomial with these values. Then $c_0=p(0)=1$. For $a\ne0$
+  $$0=p(a)=1+a\,(c_1+c_2a+c_3a^2+\cdots).$$
+  So $a$ times some element of $R$ is $-1$, and $a$ is invertible.
+
+  *Step 3.* If (a) holds, then $R$ is finite. By Step 2 $R$ is a field, and the polynomial $p$ of Step 2 is not $0$, since $p(0)=1$. All nonzero elements of $R$ are roots of $p$. By [[ring.free.roots]] there are at most $\deg p$ of them. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.free.values
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Find a polynomial with given values at finitely many points of a field.
+- atom: ring.free.roots
+  capability: apply
+  reason: A nonzero polynomial over a field has at most as many roots as its degree says.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $R$ is a finite field, then every function $R\to R$ is given by a polynomial.
+  title: A finite field
+- id: s2
+  output: If (a) holds, then $R$ is a field.
+  title: Every nonzero element is invertible
+- id: s3
+  output: If (a) holds, then $R$ is finite.
+  title: Finitely many elements
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R$ is commutative
+  used_in:
+  - s2
+  - s3
+- hypothesis: $1\ne0$ in $R$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Polynomials/Values.lean
+  declaration: Arche.Lessons.First.W6Polynomials.Values.values
+  scope: The equivalence for a commutative ring with 1 ≠ 0. As in the prose, Lagrange's formula (from Mathlib) gives
+    every function on a finite field; the polynomial with value 1 at 0 and 0 elsewhere gives the inverses, and the
+    root bound (from Mathlib) then gives finiteness.

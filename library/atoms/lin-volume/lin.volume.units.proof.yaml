@@ -1,0 +1,91 @@
+id: lin.volume.units.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: Reading a change of basis in both directions
+gist: Two matrices that undo each other have determinants that do so too, and the adjugate gives the converse.
+body: |-
+  *The idea*
+
+  The value $\omega(v_1,\ldots,v_n)$ is the determinant of the matrix that expresses the $v_j$ by the basis. The vectors form a basis exactly when the basis can be expressed by them in return.
+
+  *The argument*
+
+  Write $v_j=\sum_ix_{ij}b_i$ and $X=(x_{ij})$. Then $\omega(v_1,\ldots,v_n)=\det X$.
+
+  *Step 1.* If $v_1,\ldots,v_n$ is a basis, $\omega(v_1,\ldots,v_n)$ is invertible. Then $b_j=\sum_iy_{ij}v_i$ for a matrix $Y=(y_{ij})$. Inserting one expression into the other gives $XY=I$, since the coordinates in the basis $b$ are unique. So $\det X\det Y=1$.
+
+  *Step 2.* If $\omega(v_1,\ldots,v_n)$ is invertible, $v_1,\ldots,v_n$ is a basis. By [[lin.exterior.adjugate]] the matrix $Y=(\det X)^{-1}\operatorname{adj}(X)$ satisfies $XY=YX=I$. For $n=0$ there is nothing to show. From $XY=I$ we get $b_j=\sum_iy_{ij}v_i$, so every vector is a combination of the $v_i$. If $\sum_jc_jv_j=0$, the column $c$ satisfies $Xc=0$, so $c=YXc=0$. Hence the combination is unique. This proves (a) together with step 1.
+
+  *Step 3.* Statement (b) holds. Let $f$ be a volume with an invertible value at a basis $v_1,\ldots,v_n$. We have $f=u\,\omega$ with $u=f(b_1,\ldots,b_n)$. Since $u\,\omega(v_1,\ldots,v_n)$ is invertible and $R$ is commutative, the factor $u$ is invertible. Conversely, if $u$ is invertible, $u\,\omega$ has invertible values at all bases by step 1. If $u\,\omega$ and $u'\omega$ are two of these volumes and $c\,u\,\omega=u'\omega$, the values at $b_1,\ldots,b_n$ give $cu=u'$, so $c=u'u^{-1}$ and no other element.
+
+  *Step 4.* Statement (c) holds. A factor $u$ cancels in the quotient, so it is the same for all volumes $u\,\omega$. Let $w_j=\sum_iz_{ij}v_i$ and $Z=(z_{ij})$. The coordinates of the $w_j$ in the basis $b$ form the matrix $XZ$. So $\omega(w_1,\ldots,w_n)=\det X\det Z=\omega(v_1,\ldots,v_n)\det Z$.
+
+  *Step 5.* Statement (d) holds. Two bases have the same orientation exactly when their values under $\omega$ have the same sign. This is an equivalence relation with at most two classes. The bases $b_1,b_2,\ldots,b_n$ and $-b_1,b_2,\ldots,b_n$ have the values $1$ and $-1$, so there are two classes. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.units
+requires:
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Multiply the determinants of two changes of basis.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Invert a matrix whose determinant is invertible.
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Write every volume as its value at the basis times the volume that is 1 there.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v_1,\ldots,v_n$ is a basis, $\omega(v_1,\ldots,v_n)$ is invertible.
+  title: Bases have invertible volume
+- id: s2
+  output: If $\omega(v_1,\ldots,v_n)$ is invertible, $v_1,\ldots,v_n$ is a basis.
+  title: Invertible volume gives a basis
+- id: s3
+  output: Statement (b) holds.
+  title: The volumes that see every basis
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Statement (c) holds.
+  title: The quotient of two values
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Statement (d) holds.
+  title: Two orientations
+  after:
+  - s4
+hypotheses:
+- hypothesis: $V$ has a basis of $n$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $1\ne0$ in $R$.
+  used_in: []
+  note: It only excludes the zero module over the zero ring, where every element is invertible.
+lean:
+  path: lean/Arche/Lessons/First/L2Volume/Units.lean
+  declaration: Arche.Lessons.First.L2Volume.Units.units
+  scope: Parts (a) to (d), for any volume with the value 1 at the given basis, by the certified product rule and
+    adjugate as in the prose. Bases are ordered (indexed by Fin n), the quotient in (c) is multiplication by the
+    inverse unit, and (d) says that the relation on bases of a real space with n at least 1 is an equivalence relation
+    whose quotient has two elements. The hypothesis that 1 and 0 differ is not needed.

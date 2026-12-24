@@ -1,6 +1,6 @@
 // The readings that can be placed, from library/placement and the plan. Imports only types of ours, so that
 // the simulation reads it with the same code.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import type { Plan, PlanInquiry, PlanReading } from "./plan";
@@ -20,9 +20,19 @@ export interface Placed {
   questions: Asked[];
 }
 
+/**
+ * The trees that the page `/next` asks about and draws. Every tree has its file in library/placement as soon as it has
+ * written readings, but the page was made and tested with one. Add a name here when it can hold another.
+ */
+const TREES = ["groups"];
+/** What the files of these trees say in a folder. */
+function files<T>(...folder: string[]): T[] {
+  return TREES.map((t) => path.join(...folder, `${t}.yaml`)).filter((f) => existsSync(f)).map((f) => parse(readFileSync(f, "utf8")) as T);
+}
+
 /** Every reading that has questions, each after the readings it needs. */
 export function placed(root: string, plan: Plan): Placed[] {
-  const file = parse(readFileSync(path.join(root, "library", "placement", "groups.yaml"), "utf8")) as { readings: Record<string, Asked[]> };
+  const asked: Record<string, Asked[]> = Object.assign({}, ...files<{ readings: Record<string, Asked[]> }>(root, "library", "placement").map((f) => f.readings));
   const all = new Map<string, { inquiry: PlanInquiry; reading: PlanReading }>(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.flatMap((inquiry) => inquiry.readings.map((reading) => [`${inquiry.id}/${reading.id}`, { inquiry, reading }] as const)))));
   const out: Placed[] = [];
   const add = (id: string): number => {
@@ -30,9 +40,84 @@ export function placed(root: string, plan: Plan): Placed[] {
     if (at >= 0) return at;
     const r = all.get(id);
     if (!r) throw new Error(`library/placement: the plan has no reading ${id}`);
-    const needs = Object.keys(r.reading.needs).filter((n) => file.readings[n]).map(add);
-    return out.push({ id, ...r, needs, questions: file.readings[id] }) - 1;
+    const needs = Object.keys(r.reading.needs).filter((n) => asked[n]).map(add);
+    return out.push({ id, ...r, needs, questions: asked[id] }) - 1;
   };
-  Object.keys(file.readings).forEach(add);
+  Object.keys(asked).forEach(add);
   return out;
+}
+
+/** A step from readings that the reader has: deeper into them, or into another subject. */
+export interface Step {
+  kind: "deepen" | "expand";
+  /** The places of the readings it starts from. */
+  from: number[];
+  /** An atom, or `inquiry/reading` of the plan. */
+  to: string;
+  ask: string;
+  why: string;
+  /** The subject it leads to, if another. */
+  in?: string;
+  /** What it uses beyond the readings, from library/drills/background.yaml. */
+  needs: string[];
+  /** The idea of the plan that it follows. */
+  idea?: string;
+}
+interface Written {
+  to: string;
+  /** Not for a reading of the plan, which has its own question. */
+  ask?: string;
+  why: string;
+  in?: string;
+  after?: string[];
+  needs?: string[];
+}
+
+/** The steps that are written for the readings, and those that follow an idea of the plan into another tree. */
+export function steps(root: string, plan: Plan, readings: Placed[]): Step[] {
+  const lists = files<Partial<Record<Step["kind"], Record<string, Written[]>>>>(root, "library", "placement", "steps");
+  const at = (id: string) => {
+    const i = readings.findIndex((r) => r.id === id);
+    if (i < 0) throw new Error(`library/placement/steps: ${id} is not placed`);
+    return i;
+  };
+  const planned = new Map<string, { ask: string; in: string }>(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.flatMap((q) => q.readings.map((r) => [`${q.id}/${r.id}`, { ask: r.question, in: t.title }] as const)))));
+  const written = (["deepen", "expand"] as const).flatMap((kind) =>
+    lists.flatMap((file) => Object.entries(file[kind] ?? {})).flatMap(([id, list]) =>
+      list.map(({ after = [], needs = [], ...s }): Step => {
+        const ask = s.ask ?? planned.get(s.to)?.ask;
+        if (!ask) throw new Error(`library/placement/steps: ${s.to} has no question`);
+        return { kind, from: [id, ...after].map(at), needs, in: planned.get(s.to)?.in, ...s, ask };
+      }),
+    ),
+  );
+  // A page that was written since may show the target itself: then it is no step further. tools/placement.py names these.
+  const further = written.filter((s) => {
+    const page = readings[s.from[0]].reading.exists;
+    return !page || !new RegExp(`(?<![\\w.-])${s.to.replaceAll(".", "\\.")}(?![\\w-])`).test(readFileSync(path.join(root, "library", "developments", `${page}.md`), "utf8"));
+  });
+  return [...further, ...ideas(plan, readings)];
+}
+
+/**
+ * An idea of the plan goes through inquiries of several trees. From the first that is placed it leads to those of
+ * other trees that are designed and begin with a written reading, if that needs nothing that cannot be placed.
+ */
+function ideas(plan: Plan, readings: Placed[]): Step[] {
+  const inquiries = new Map(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.map((q) => [q.id, { q, tree: t }] as const))));
+  const at = (test: (r: Placed) => boolean) => readings.findIndex(test);
+  return plan.arcs.flatMap((arc) => {
+    const start = arc.steps.find(([q]) => at((r) => r.inquiry.id === q) >= 0);
+    if (!start) return [];
+    // Whoever has the first reading of the inquiry on its spine has met the idea.
+    const first = at((r) => r.inquiry.id === start[0] && r.reading.role === "spine");
+    return arc.steps.flatMap(([id, what]): Step[] => {
+      const there = inquiries.get(id);
+      const entry = there?.q.readings[0];
+      if (!there?.q.designed || !entry?.exists || there.tree.id === inquiries.get(start[0])!.tree.id) return [];
+      const needs = Object.keys(entry.needs).map((n) => at((r) => r.id === n));
+      if (first < 0 || needs.includes(-1)) return [];
+      return [{ kind: "expand", from: [...new Set([first, ...needs])], to: `${id}/${entry.id}`, ask: entry.question, why: `${start[1]} ${what}`, in: there.tree.title, needs: [], idea: arc.title }];
+    });
+  });
 }

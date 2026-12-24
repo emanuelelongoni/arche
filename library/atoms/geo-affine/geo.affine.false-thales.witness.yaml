@@ -1,0 +1,38 @@
+id: geo.affine.false-thales.witness
+kind: witness
+cluster: geo-affine
+status: draft
+title: Two rulers with different units
+gist: The same ratio occurs on two lines, but the step on the second line is twice the step on the first.
+body: |-
+  Let
+  $$A=(0,0),\quad B=(1,0),\quad C=(2,0),\qquad A'=(0,1),\quad B'=(2,1),\quad C'=(4,1).$$
+  Both ratios are $2$. The vectors $A'-A=(0,1)$, $B'-B=(1,1)$ and $C'-C=(2,1)$ point in three different directions. So no two of the three lines are parallel.
+
+  *What is true*
+
+  If two of the three lines are parallel, so is the third. Suppose that $AA'$ and $BB'$ are parallel. Let $t$ be the common ratio, so that $C=(1-t)A+tB$ and $C'=(1-t)A'+tB'$. Then $C'-C=(1-t)(A'-A)+t(B'-B)$. Since $A'-A$ and $B'-B$ are multiples of one vector, $C'-C$ is a multiple of it too. The other two cases follow from the same formula, because $t\ne0$ and $1-t\ne0$.
+
+  In [[geo.affine.thales]] (b) one has $C=C'=O$. Then the left side is $0$, and the formula makes $A'-A$ and $B'-B$ multiples of each other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.affine.false-thales
+requires:
+- atom: geo.affine.ratio
+  capability: apply
+  reason: Compute the two ratios.
+- atom: geo.affine.thales
+  capability: read
+  reason: Compare the claim with the theorem that it reverses.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Thales.lean
+  declaration: Arche.Lessons.First.G1Affine.Thales.false_thales
+  scope: The claim, with all its hypotheses, is false in the real plane, by the six points of the prose. The theorem
+    rulers in the same file proves that both ratios are 2 and that no two of the three lines are parallel, and third_parallel
+    proves over any field that two parallel lines force the third, with the formula of the prose. The closing comparison
+    with part (b) of the theorem of Thales is not formalised.

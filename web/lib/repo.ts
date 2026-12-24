@@ -132,6 +132,11 @@ function atomText(id: string): string | null {
   return file ? readFileSync(file, "utf8") : null;
 }
 
+/** Every atom as it is written, for whoever looks through all of them and not into one. */
+export function* atomTexts(): Generator<[id: string, text: string]> {
+  for (const id of (pack()?.places ?? atomPaths()).keys()) yield [id, atomText(id)!];
+}
+
 function atomPaths(): Map<string, string> {
   if (!store.paths) {
     store.paths = new Map();

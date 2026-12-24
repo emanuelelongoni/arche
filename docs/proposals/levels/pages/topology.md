@@ -173,10 +173,9 @@ One-dimensional probes.
    - *Needs, traced:* [What can be lifted?](#coverings) · [How does one measure the angle along a path?](#loops-first)
 3. **Where do coverings come from?** 4 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](#coverings) · [What can be lifted?](#coverings) · [How is a surface cut open and sewn up?](#surfaces)
-4. **What do coverings, field extensions and actions have in common?** *(bridge)* 6 atoms.
+4. **What do coverings, field extensions and actions have in common?** *(bridge)* 7 atoms.
    - *Needs, traced:* [When do two subgroups give the same action?](groups.md#coset-actions) · [Is every transitive action an action on cosets?](groups.md#coset-actions) · [How do coverings match subgroups?](#coverings) · [What can be lifted?](#coverings)
    - Joins: [How do the fields in between match the subgroups?](fields.md#galois) · [What does a group look like through its action on the cosets of a subgroup?](groups.md#coset-actions) · [What does an infinite extension know that its finite parts do not?](fields.md#infinite-galois)
-   - *Missing, statement:* The category of coverings of a connected, locally simply connected space is equivalent to the category of sets with an action of its fundamental group. The bridge's exact content, stated as an equivalence of categories.
 5. **What do coverings do for curved spaces and for complex curves?** *(bridge)* 6 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](#coverings) · [What can be lifted?](#coverings) · [When can every two points be joined?](geometry.md#riemannian)
    - Joins: [What does a bound on curvature forbid?](geometry.md#riemannian) · [How many functions have only the poles one allows?](geometry.md#riemann-surfaces)
@@ -202,9 +201,8 @@ Algebra from pieces.
    - *Needs, traced:* [What do Tor and Ext continue?](algebra.md#extensions-modules) · [Why has a boundary no boundary?](#homology)
 3. **What follows from the bare fact that a sphere cannot be shrunk to a point?** 4 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How often does a map cover a sphere?](#degree)
-4. **Why does the count not depend on the triangles?** 0 atoms.
-   - *Missing, statement:* Homology is a homotopy invariant (chain homotopy from the prism), and simplicial and singular homology agree. The library works with simplicial complexes and quotes invariance; every later use depends on it.
-   - *Missing, statement:* Singular homology of a pair, excision, and the long exact sequence. The standard tools are held only in simplicial form.
+4. **Why does the count not depend on the triangles?** 4 atoms.
+   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [What do Tor and Ext continue?](algebra.md#extensions-modules) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology)
 
 <a id="euler"></a>
 
@@ -223,12 +221,9 @@ Algebra from pieces.
 
 1. **What can be multiplied?** 4 atoms.
    - *Needs, traced:* [What can be lifted?](#coverings) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [Which matrices are equivalent over the integers?](rings.md#pid-modules)
-2. **Why does a closed manifold look the same from both ends of its dimensions?** 2 atoms.
-   - *Needs, traced:* [What can be multiplied?](#cohomology) · [How are holes computed from two halves?](#homology) · [Why has a boundary no boundary?](#homology) · [Why are there only even dimensions?](linear.md#symplectic)
-   - *Missing, statement:* Poincaré duality for closed triangulated manifolds of every dimension: with integer coefficients when the manifold is oriented, and with coefficients modulo 2 always. The library proves it for surfaces only.
-3. **What can integrals of differential forms detect?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [What does complex differentiability say about directions?](analysis.md#holomorphic) · [How does one measure the angle along a path?](#loops-first) · [Why are area and slope inverse to each other?](analysis.md#riemann-integral)
-   - *Missing, statement:* De Rham's theorem. The joint between forms and cohomology; both sides are held.
+2. **Why does a closed manifold look the same from both ends of its dimensions?** 3 atoms.
+   - *Needs, traced:* [What can be multiplied?](#cohomology) · [What does chasing a diagram really prove?](algebra.md#exact) · [What does an exact sequence say?](algebra.md#exact) · [How are holes computed from two halves?](#homology) · [Why does the count not depend on the triangles?](#homology) · [Why has a boundary no boundary?](#homology) · [Why are there only even dimensions?](linear.md#symplectic)
+3. **What can integrals of differential forms detect?** *(bridge)* 5 atoms.
 
 <a id="sheaves"></a>
 
@@ -281,8 +276,8 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [How do local facts become finite ones?](#compact) · [What does an invertible derivative give?](analysis.md#implicit) · [What does a determinant do to volume?](analysis.md#measure) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
 2. **How many critical points must there be?** 4 atoms.
    - *Needs, traced:* [Why does the count not depend on the cutting?](#euler) · [Why has a boundary no boundary?](#homology)
-3. **What happens to the shape when a critical height is passed?** 0 atoms.
-   - *Missing, statement:* For a Morse function on a compact manifold, passing a critical point of index $k$ attaches a cell of dimension $k$, up to homotopy equivalence, so the manifold has the homotopy type of a complex with one cell for each critical point. The library has the discrete theorem and the inequalities; the smooth theorem is the picture.
+3. **What happens to the shape when a critical height is passed?** 1 atoms.
+   - *Needs, traced:* [What do all the homotopy groups together know about a space?](#fibrations) · [How are local functions added up?](#functions-enough) · [How does a vector field move points?](#manifolds) · [What does a pass look like?](#morse)
 
 <a id="manifolds"></a>
 
@@ -293,9 +288,8 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [When does a law of change fix the future?](analysis.md#contraction) · [What are the charts for?](#manifolds)
 3. **What is true of almost every value?** 5 atoms.
    - *Needs, traced:* [What are the charts for?](#manifolds)
-4. **What can be integrated over a smooth space?** 0 atoms.
-   - *Missing, statement:* The tangent bundle and cotangent bundle as manifolds, and the exterior derivative on a manifold. ana-forms works on cubes in space; geometry and mechanics need the global form.
-   - *Missing, statement:* Stokes's theorem on a compact oriented manifold with boundary. Same reason.
+4. **What can be integrated over a smooth space?** 3 atoms.
+   - *Needs, traced:* [What are the charts for?](#manifolds) · [What does a determinant do to volume?](analysis.md#measure)
 
 <a id="bundles"></a>
 
@@ -304,9 +298,8 @@ Surfaces, manifolds, knots and bundles.
 1. **What does a clutching map glue?** 4 atoms.
    - *Needs, traced:* [Where do all bundles come from?](#bundles) · [What does compactness mean for a distance?](#compact) · [Why is no value skipped?](analysis.md#continuity) · [How often does a map cover a sphere?](#degree)
 2. **Where do all bundles come from?** 5 atoms.
-3. **How is a twist measured?** 0 atoms.
-   - *Missing, construction:* Stiefel–Whitney classes and the first Chern class, constructed (from the projective bundle or from the clutching map), with their axioms proved. top.bundles.stiefel-whitney quotes the axioms and uses them once.
-   - *Missing, statement:* Bott periodicity for complex $K$-theory (statement, and the computation for spheres). Joins bundles, Clifford algebras and Fredholm operators, all held.
+3. **How is a twist measured?** 4 atoms.
+   - *Needs, traced:* [What does a clutching map glue?](#bundles) · [Where do all bundles come from?](#bundles) · [What does chasing a diagram really prove?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
 
 <a id="fibrations"></a>
 
@@ -318,10 +311,8 @@ Surfaces, manifolds, knots and bundles.
    - *Needs, traced:* [What do maps between spheres count?](#fibrations)
 3. **What do maps between spheres count?** 2 atoms.
    - *Needs, traced:* [How does a group of matrices become a vector space?](algebra.md#bracket) · [How often does a map cover a sphere?](#degree) · [What does equal dimension buy?](linear.md#dimension)
-4. **What do all the homotopy groups together know about a space?** 0 atoms.
-   - *Missing, statement:* Whitehead's theorem: a map of connected CW complexes inducing isomorphisms on all homotopy groups is a homotopy equivalence (without connectedness, a bijection on components and isomorphisms at every base point). The atlas's "when are two spaces the same up to deformation?".
-   - *Missing, definition:* A CW complex, with cellular homology. Used silently by half of this treatise.
-   - *Missing, statement:* Hurewicz's theorem. Joins loops to holes.
+4. **What do all the homotopy groups together know about a space?** 4 atoms.
+   - *Needs, traced:* [What does chasing a diagram really prove?](algebra.md#exact) · [What does an exact sequence say?](algebra.md#exact) · [Why does the count not depend on the triangles?](#homology)
 
 <a id="knots"></a>
 
@@ -329,9 +320,7 @@ Surfaces, manifolds, knots and bundles.
 
 1. **What does colouring a diagram prove?** 3 atoms.
 2. **What does a polynomial attached to a knot detect?** 4 atoms.
-3. **How many crossings must be changed?** *(tangent)* 2 atoms.
+3. **How many crossings must be changed?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does colouring a diagram prove?](#knots)
-   - *Missing, definition:* The Alexander polynomial, from colourings or from the infinite cyclic covering. What does the space around a knot know?
-   - *Missing, statement:* Seifert surfaces exist, and genus is additive. Gives unique factorisation of knots.
 4. **Why have the two presentations of the trefoil the same group?** *(bridge)* 3 atoms.
    - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two presentations the same group?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)

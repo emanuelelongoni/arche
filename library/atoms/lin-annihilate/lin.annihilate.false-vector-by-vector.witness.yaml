@@ -1,0 +1,42 @@
+id: lin.annihilate.false-vector-by-vector.witness
+kind: witness
+cluster: lin-annihilate
+status: draft
+title: Differentiating polynomials
+gist: Every polynomial disappears after enough derivatives, but no number of derivatives is enough for all.
+body: |-
+  Let $V=\mathbb Q[x]$ and let $D$ be differentiation. If $v$ has degree at most $d$, then $D^{d+1}v=0$. So every vector satisfies an equation $f(D)v=0$ with $f=t^{d+1}$.
+
+  Suppose $f(D)=0$ on all of $V$, with $f=c_0+c_1t+\cdots+c_mt^m$. For $0\le k\le m$ apply $f(D)$ to $x^k$. The constant term of $D^ix^k$ is $k!$ for $i=k$ and $0$ for $i\ne k$. So the constant term of $f(D)x^k$ is $c_kk!$, and it is $0$. Hence every $c_k$ is $0$, and $f=0$.
+
+  *Where the argument breaks*
+
+  For finitely many vectors one multiplies their polynomials. For infinitely many there may be no polynomial except $0$ that is a multiple of all.
+
+  *What is true*
+
+  The claim holds if finitely many vectors $v_1,\ldots,v_m$, together with their images under all powers of $T$, span $V$. Then the product of polynomials for $v_1,\ldots,v_m$ is $0$ at $T$, because it commutes with the powers of $T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.annihilate.false-vector-by-vector
+requires:
+- atom: lin.annihilate.false-vector-by-vector
+  capability: read
+  reason: 'Know the claim that this example refutes: if every vector satisfies an equation, does the operator?'
+- atom: lin.annihilate.equation
+  capability: read
+  reason: Know what an equation for an operator is.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Vector.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Vector.false_vector_by_vector
+  scope: 'Differentiation on ℚ[x]: D^(d+1) kills degree at most d, the constant term of D^i x^k, the constant term
+    c_k k! of f(D)x^k, and f(D) = 0 only for f = 0. Also that finitely many vectors have a common nonzero equation,
+    that only the polynomial 0 is a multiple of all μ_v, and the true statement for finitely many generators over
+    any field. Added: no injective linear map from ℚ[t] to ℚ[x] turns multiplication by t into D.'

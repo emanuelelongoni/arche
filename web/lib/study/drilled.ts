@@ -1,6 +1,6 @@
 // How far a reader has come in each pile of drills, and what they answered. Kept in this browser, where
 // it can be read at once; store.ts joins it to the reader's records, and so to their account.
-import { drawer, reader, type Reader } from "./reader";
+import { drawer, reader, type Reader } from "./reader.ts";
 
 const STORE = "arche-drills";
 const NEXT = "arche-next";

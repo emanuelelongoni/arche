@@ -7,16 +7,27 @@ gist: The integers are the best group with one chosen element, and one and minus
 body: |-
   Let $G$ be the functor that sends a group to its set of elements, let $A=\{\ast\}$ be a set with one element, and let $u:A\to\mathbb Z$ have the value $1$. For every group $B$ and every element $b\in B$ there is exactly one homomorphism $h:\mathbb Z\to B$ with $h(1)=b$, namely $n\mapsto b^n$. So $(\mathbb Z,u)$ is a universal arrow from $A$ to $G$.
 
-  The map $n\mapsto-n$ is an isomorphism from $\mathbb Z$ to $\mathbb Z$, and it is not the identity. It does not contradict the uniqueness, because it does not keep $u$: it sends $1$ to $-1$. The pair of $\mathbb Z$ and the element $-1$ is another universal arrow.
+  The map $n\mapsto-n$ is an isomorphism from $\mathbb Z$ to $\mathbb Z$, and it is not the identity. It does not contradict the uniqueness, because it does not keep $u$: it sends $1$ to $-1$. The pair of $\mathbb Z$ and the element $-1$ is another universal arrow, by part (c) of [[cat.universal.unique]].
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 refutes: cat.universal.false-rigid
 requires:
+- atom: cat.universal.unique
+  capability: apply
+  reason: An isomorphism carries a universal arrow to a universal arrow.
 - atom: cat.universal.arrow
   capability: apply
   reason: Test the property for a set with one element.
 - atom: grp.free.pair-maps-out-of-z-and-z-squared
   capability: apply
   reason: A homomorphism from the integers is given by any choice of the image of the number one.
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Arrows.lean
+  declaration: Arche.Lessons.First.W3Universal.Arrows.false_rigid
+  scope: The universal arrow from a one-element set to the integers with 1, the isomorphism n ↦ -n, that it is not
+    the identity and does not keep u, the second universal arrow with -1, and the failure of the claim. The functor
+    is the forgetful functor on the groups of one arbitrary universe, and the integers are written multiplicatively
+    in that universe. That exactly one homomorphism has h(1) = b, namely n ↦ bⁿ, is proved here and not cited; universality
+    for -1 is obtained by carrying the arrow for 1 along n ↦ -n, a reason that the prose does not give.

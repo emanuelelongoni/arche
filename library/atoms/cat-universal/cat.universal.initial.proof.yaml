@@ -30,3 +30,11 @@ steps:
 - id: s2
   output: $X$ is initial in $\mathcal D$ if and only if $(X,1_\ast)$ is universal.
   title: Initial objects are universal arrows
+lean:
+  path: lean/Arche/Lessons/First/W3Universal/Arrows.lean
+  declaration: Arche.Lessons.First.W3Universal.Arrows.initial
+  scope: Parts (a) and (b) by the two steps of the prose. The comma category is Mathlib's StructuredArrow, whose
+    objects and arrows are those of the prose; initial is written out as exactly one arrow to every object, and
+    Mathlib's lemmas on initial objects are not used. That there is only one functor to the category with one arrow,
+    and that two initial objects of the comma category are joined by exactly one isomorphism, are proved too, the
+    latter directly and not by citing cat.quotients.initial-iso.

@@ -2,10 +2,10 @@ id: cat.quotients.initial-iso.proof
 kind: proof
 cluster: cat-quotients
 status: draft
-body: The idea is to test round trips against doing nothing. Initiality leaves only the identity as a
-  self-map. Take the unique arrow u from P to Q and the unique v back. Then v ∘ u is the identity on
-  P and u ∘ v the identity on Q. Thus u is invertible, and it was already unique among arrows from P
-  to Q.
+title: There and back must be the identity
+gist: An initial object has only one arrow to itself.
+body: |-
+  Since $P$ is initial, there is exactly one arrow $u:P\to Q$. Since $Q$ is initial, there is exactly one arrow $v:Q\to P$. The composite $v\circ u$ is an arrow $P\to P$, and so is the identity $1_P$. There is only one such arrow, so $v\circ u=1_P$. In the same way $u\circ v=1_Q$. So $u$ is an isomorphism, and there is no other arrow from $P$ to $Q$. $\blacksquare$
 source:
   path: library/sources/A.p053-056.initial.json
   part: initial-iso.proof

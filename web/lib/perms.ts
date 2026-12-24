@@ -29,7 +29,7 @@ function generated(gens: Perm[], n: number): Perm[] {
   return inOrder(out);
 }
 /** All permutations of n things. */
-export const symmetric = (n: number) => generated([mul(identity(n), [1, 0, ...identity(n).slice(2)]), [...identity(n).slice(1), 0]], n);
+export const symmetric = (n: number) => n < 2 ? [identity(n)] : generated([mul(identity(n), [1, 0, ...identity(n).slice(2)]), [...identity(n).slice(1), 0]], n);
 
 /** The subgroups that two elements generate. In the symmetric groups on three and four things those are all of them. */
 export function subgroups(G: Perm[]): Perm[][] {

@@ -4,6 +4,8 @@ import Mathlib.Data.Fintype.Pi
 import Mathlib.Algebra.Group.Action.Pointwise.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Set.Card
+import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import Mathlib.GroupTheory.GroupAction.Defs
 import Mathlib.Tactic.Abel
 
 set_option autoImplicit false
@@ -19,6 +21,10 @@ Certificate for the claim `tiles` of `docs/proposals/mastery/claims.yaml`.
 translates of `S` by the elements of `T` cover the group without overlap. The search is kept small
 in this way: the translates by `t` and `t'` do not meet exactly when `t' - t` is not a difference of
 two elements of `S`, so the elements of `T` are chosen one after another under this condition.
+
+After it come certificates for the solution of the assignment: the tiling of `ℤ/72` in which neither
+set has a period (`seventy_two`), what a period says about a set (`union_of_cosets`), and the two ways
+to say that sets tile (`shifts_tile`).
 -/
 
 /-- The translates `t + S`, for `t` in `T`, cover `ℤ/12`, and no two of them overlap. -/
@@ -187,5 +193,108 @@ theorem certificate :
     refine ⟨four three h, ?_⟩
     obtain ⟨x, y, hx, hy, hxy, rfl⟩ := written three zero
     exact (result hx hy hxy h).2
+
+/-- A set with 6 elements in `ℤ/72`. -/
+def S72 : Finset (ZMod 72) := {0, 8, 16, 18, 26, 34}
+
+/-- A set with 12 elements in `ℤ/72`. -/
+def T72 : Finset (ZMod 72) := {0, 1, 5, 24, 25, 29, 30, 36, 49, 53, 60, 66}
+
+theorem seventy_two_sums : ∀ z : ZMod 72,
+    ((S72 ×ˢ T72).filter fun p => p.1 + p.2 = z).card = 1 := by
+  decide +kernel
+
+/-- The remark on `72`: every element of `ℤ/72` is `s + t` in exactly one way, and neither set is
+carried onto itself by any `x ≠ 0`. -/
+theorem seventy_two :
+    (∀ z : ZMod 72, ∃! p : ZMod 72 × ZMod 72, p.1 ∈ S72 ∧ p.2 ∈ T72 ∧ p.1 + p.2 = z) ∧
+    ∀ x : ZMod 72, x ≠ 0 → x +ᵥ S72 ≠ S72 ∧ x +ᵥ T72 ≠ T72 := by
+  refine ⟨fun z => ?_, by decide +kernel⟩
+  obtain ⟨p, hp⟩ := Finset.card_eq_one.1 (seventy_two_sums z)
+  have mem (q : ZMod 72 × ZMod 72) : (q.1 ∈ S72 ∧ q.2 ∈ T72 ∧ q.1 + q.2 = z) ↔ q = p := by
+    rw [← Finset.mem_singleton (a := p), ← hp, Finset.mem_filter, Finset.mem_product, and_assoc]
+  exact ⟨p, (mem p).2 rfl, fun q hq => (mem q).1 hq⟩
+
+/-- `tT = T` exactly when `T` is a union of right cosets of the subgroup of all powers of `t`, namely
+of the cosets of its own elements. In a commutative group these are the left cosets too. -/
+theorem union_of_cosets (G : Type*) [Group G] (T : Set G) (t : G) :
+    (t • T = T ↔ T = ⋃ g ∈ T, (fun h => h * g) '' (Subgroup.zpowers t : Set G)) ∧
+    ((∀ a b : G, a * b = b * a) → t • T = T →
+      T = ⋃ g ∈ T, g • (Subgroup.zpowers t : Set G)) := by
+  have main : t • T = T ↔ T = ⋃ g ∈ T, (fun h => h * g) '' (Subgroup.zpowers t : Set G) := by
+    constructor
+    · intro e
+      have all : Subgroup.zpowers t ≤ MulAction.stabilizer G T := by
+        rw [Subgroup.zpowers_le]
+        exact e
+      refine Set.Subset.antisymm (fun g hg => ?_) (Set.iUnion₂_subset fun g hg => ?_)
+      · exact Set.mem_iUnion₂.2 ⟨g, hg, 1, Subgroup.one_mem _, one_mul g⟩
+      · rintro _ ⟨h, hh, rfl⟩
+        have stays : h • T = T := all hh
+        have : h • g ∈ h • T := Set.smul_mem_smul_set hg
+        rwa [stays] at this
+    · intro e
+      have closed (h : G) (hh : h ∈ Subgroup.zpowers t) (x : G) (hx : x ∈ T) : h * x ∈ T := by
+        rw [e]
+        exact Set.mem_iUnion₂.2 ⟨x, hx, h, hh, rfl⟩
+      have ht := Subgroup.mem_zpowers t
+      refine Set.Subset.antisymm ?_ fun x hx => ?_
+      · rintro _ ⟨x, hx, rfl⟩
+        exact closed t ht x hx
+      · exact ⟨t⁻¹ * x, closed _ (Subgroup.inv_mem _ ht) x hx, mul_inv_cancel_left t x⟩
+  refine ⟨main, fun comm e => ?_⟩
+  have same (g : G) : g • (Subgroup.zpowers t : Set G) =
+      (fun h => h * g) '' (Subgroup.zpowers t : Set G) :=
+    Set.image_congr fun h _ => comm g h
+  simp only [same]
+  exact main.1 e
+
+/-- The translates `t + S`, for `t` in `T`, cover the group, and those for different `t` do not
+meet. -/
+def Shifts {G : Type*} [AddCommGroup G] (S T : Set G) : Prop :=
+  (∀ z, ∃ t ∈ T, z ∈ t +ᵥ S) ∧ ∀ t ∈ T, ∀ t' ∈ T, t ≠ t' → Disjoint (t +ᵥ S) (t' +ᵥ S)
+
+/-- Every element is `s + t` in exactly one way exactly when the translates of `S` by `T` cover the
+group without overlap. Then neither set is empty, and the translates of `T` by `S` do so too. No
+hypothesis that `S` is not empty is needed: without elements in `S` both sides are false. -/
+theorem shifts_tile (G : Type*) [AddCommGroup G] (S T : Set G) :
+    (Function.Bijective (fun p : S × T => (p.1 : G) + p.2) ↔ Shifts S T) ∧
+    (Shifts S T → S.Nonempty ∧ T.Nonempty) ∧ (Shifts S T ↔ Shifts T S) := by
+  have main (S T : Set G) :
+      Function.Bijective (fun p : S × T => (p.1 : G) + p.2) ↔ Shifts S T := by
+    constructor
+    · rintro ⟨inj, onto⟩
+      refine ⟨fun z => ?_, fun t ht t' ht' ne => Set.disjoint_left.2 ?_⟩
+      · obtain ⟨⟨s, t⟩, e⟩ := onto z
+        exact ⟨t, t.2, s, s.2, (add_comm _ _).trans e⟩
+      · rintro _ ⟨s, hs, rfl⟩ ⟨s', hs', e⟩
+        have e : t' + s' = t + s := e
+        have := @inj (⟨s', hs'⟩, ⟨t', ht'⟩) (⟨s, hs⟩, ⟨t, ht⟩)
+          (show s' + t' = s + t by rw [add_comm s', e, add_comm])
+        exact ne (congrArg (fun p : S × T => (p.2 : G)) this).symm
+    · rintro ⟨cover, dis⟩
+      refine ⟨?_, fun z => ?_⟩
+      · rintro ⟨s, t⟩ ⟨s', t'⟩ e
+        have e : (s : G) + t = s' + t' := e
+        have ht : t = t' := by
+          by_contra ne
+          refine Set.disjoint_left.1 (dis t t.2 t' t'.2 fun h => ne (Subtype.ext h))
+            ⟨s, s.2, rfl⟩ ⟨s', s'.2, ?_⟩
+          show (t' : G) + s' = t + s
+          rw [add_comm (t' : G), ← e, add_comm]
+        subst ht
+        exact Prod.ext (Subtype.ext (add_right_cancel e)) rfl
+      · obtain ⟨t, ht, s, hs, e⟩ := cover z
+        exact ⟨(⟨s, hs⟩, ⟨t, ht⟩), (add_comm _ _).trans e⟩
+  have swap (S T : Set G) (h : Shifts S T) : Shifts T S := by
+    rw [← main] at h ⊢
+    have : (fun p : T × S => (p.1 : G) + p.2) =
+        (fun p : S × T => (p.1 : G) + p.2) ∘ Equiv.prodComm T S :=
+      funext fun p => add_comm _ _
+    rw [this]
+    exact h.comp (Equiv.prodComm T S).bijective
+  refine ⟨main S T, fun h => ?_, swap S T, swap T S⟩
+  obtain ⟨t, ht, s, hs, -⟩ := h.1 0
+  exact ⟨⟨s, hs⟩, ⟨t, ht⟩⟩
 
 end Arche.Drills.Claims.Tiles

@@ -116,3 +116,31 @@
     status: certified
     axioms: [propext, Classical.choice, Quot.sound]
     written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m9
+  place: 'When are two cosets the same?, the circle of numbers with |z| = 1'
+  claim: >-
+    Among the non-zero complex numbers under multiplication let H be those with |z| = 1. Then zH = wH exactly when
+    |z| = |w|, and zH is the set of all numbers with the absolute value of z.
+  lean:
+    path: lean/Arche/Drills/Items/ReadingShare.lean
+    declaration: Arche.Drills.Items.ReadingShare.share_circle
+    scope: >-
+      For non-zero complex numbers, zH = wH exactly when |z| = |w|, and zH is the circle around 0 through z. That
+      absolute values multiply is taken from Mathlib.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m10
+  place: 'Counting, after "A divisor without a subgroup"'
+  claim: >-
+    If H has index 2 in a group G and g is not in H, then g^2 H is not gH, so it is H, and g^2 is in H. Every
+    3-cycle c is the square of c^2.
+  lean:
+    path: lean/Arche/Drills/Items/Reading.lean
+    declaration: Arche.Drills.Items.Reading.what_two_did
+    scope: >-
+      For any index, g^2 H = gH exactly when g is in H. For index 2, g^2 H different from gH gives g^2 H = H. That a
+      3-cycle c is the square of c^2, because c^4 = c, is a step in the argument for A_4 above it.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

@@ -4,14 +4,19 @@ import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 import Mathlib.FieldTheory.Finiteness
+import Mathlib.Algebra.Group.Action.Pointwise.Set.Finite
+import Mathlib.Algebra.Group.Pointwise.Set.Card
 
 set_option autoImplicit false
 
 namespace Arche.Drills.Claims.Counting
 
+open Pointwise
+
 /-!
 Certificates for the claims of `docs/proposals/mastery/claims.yaml` that count by fibres:
-`round-table`, `three-pairs`, `necklaces` and `lines-in-a-plane`.
+`round-table`, `three-pairs`, `necklaces` and `lines-in-a-plane`. At the end, two facts about counting
+by fibres itself: `model` and `counts_back`.
 -/
 
 /-- Counting by uniform fibres, for a map that reaches everything. -/
@@ -258,5 +263,71 @@ theorem lines_in_a_plane (K V : Type*) [Field K] [Finite K] [AddCommGroup V] [Mo
   rw [nonzero, Module.natCard_eq_pow_finrank (K := K), plane, hp, ← product] at total
   rw [quotient]
   exact (Nat.eq_of_mul_eq_mul_left (by omega) total).symm
+
+/-- Division as counting by fibres. If `m > 0` divides `|X|`, some map from `X` onto a finite set has
+`m` elements in every fibre; and if every non-empty fibre of a map has `m` elements, then
+`m · |f(X)| = |X|`. -/
+theorem model (X : Type*) [Finite X] (m : ℕ) :
+    (0 < m → m ∣ Nat.card X → ∃ (n : ℕ) (f : X → Fin n), Function.Surjective f ∧
+      ∀ y, Nat.card {x // f x = y} = m) ∧
+    ∀ (Y : Type*) (f : X → Y), (∀ y ∈ Set.range f, Nat.card {x // f x = y} = m) →
+      m * Nat.card (Set.range f) = Nat.card X := by
+  constructor
+  · rintro hm ⟨n, hn⟩
+    -- arrange `X` in `n` rows of `m`, and send each element to its row
+    obtain ⟨e⟩ : Nonempty (X ≃ Fin n × Fin m) := Finite.card_eq.1 (by
+      rw [hn, Nat.card_prod, Nat.card_fin, Nat.card_fin, mul_comm])
+    refine ⟨n, fun x => (e x).1, fun y => ⟨e.symm (y, ⟨0, hm⟩), by simp⟩, fun y => ?_⟩
+    refine (Nat.card_congr {
+      toFun := fun x => (e x.1).2
+      invFun := fun i => ⟨e.symm (y, i), congrArg Prod.fst (e.apply_symm_apply (y, i))⟩
+      left_inv := ?_
+      right_inv := fun i => congrArg Prod.snd (e.apply_symm_apply (y, i)) }).trans (Nat.card_fin m)
+    rintro ⟨x, rfl⟩
+    exact Subtype.ext (e.symm_apply_apply x)
+  · intro Y f h
+    refine (count (Set.rangeFactorization f) Set.rangeFactorization_surjective m fun y => ?_).symm
+    rw [← h y.1 y.2]
+    exact Nat.card_congr (Equiv.subtypeEquivRight fun x => Subtype.ext_iff)
+
+/-- If finitely many subsets cover a finite set and their sizes add up to its size, then no two of
+them meet. -/
+theorem disjoint_of_sum (X I : Type*) [Finite X] [Fintype I] (s : I → Set X)
+    (cover : ∀ x, ∃ i, x ∈ s i) (sum : ∑ i, (s i).ncard = Nat.card X) (i j : I) (ne : i ≠ j) :
+    Disjoint (s i) (s j) := by
+  -- `(i, x) ↦ x`, for `x` in `s i`, is onto, and both sides have the same size
+  have onto : Function.Surjective (fun p : Σ i, s i => (p.2 : X)) := fun x => by
+    obtain ⟨i, hi⟩ := cover x
+    exact ⟨⟨i, x, hi⟩, rfl⟩
+  have size : Nat.card (Σ i, s i) = Nat.card X := by
+    rw [Nat.card_sigma, ← sum]
+    rfl
+  have inj := (onto.bijective_of_nat_card_le size.le).1
+  refine Set.disjoint_left.2 fun x hi hj => ne ?_
+  exact congrArg Sigma.fst (@inj ⟨i, x, hi⟩ ⟨j, x, hj⟩ rfl)
+
+/-- Counting backwards. If finitely many subsets cover a finite set and their sizes add up to its
+size, then no two of them meet. So if the number of different translates of a subset `S` of a finite
+group `G`, times `|S|`, is `|G|`, then different translates are disjoint; for a subgroup `S` these are
+its left cosets. -/
+theorem counts_back :
+    (∀ (X I : Type*) [Finite X] [Fintype I] (s : I → Set X), (∀ x, ∃ i, x ∈ s i) →
+      ∑ i, (s i).ncard = Nat.card X → ∀ i j, i ≠ j → Disjoint (s i) (s j)) ∧
+    ∀ (G : Type*) [Group G] [Finite G] (S : Set G),
+      Nat.card (Set.range fun g : G => g • S) * S.ncard = Nat.card G →
+      ∀ a b : G, a • S ≠ b • S → Disjoint (a • S) (b • S) := by
+  refine ⟨disjoint_of_sum, fun G _ _ S size a b ne => ?_⟩
+  have := Fintype.ofFinite (Set.range fun g : G => g • S)
+  have ⟨s, hs⟩ : S.Nonempty := by
+    by_contra h
+    rw [Set.not_nonempty_iff_eq_empty.1 h, Set.ncard_empty, mul_zero] at size
+    exact Nat.card_pos.ne size
+  refine disjoint_of_sum G (Set.range fun g : G => g • S) (fun T => T.1) (fun x => ?_) ?_
+    ⟨_, a, rfl⟩ ⟨_, b, rfl⟩ fun e => ne (congrArg Subtype.val e)
+  · exact ⟨⟨_, x * s⁻¹, rfl⟩, s, hs, by simp⟩
+  · rw [← size, Finset.sum_congr rfl (g := fun _ => S.ncard), Finset.sum_const, smul_eq_mul,
+      Finset.card_univ, Nat.card_eq_fintype_card]
+    rintro ⟨_, g, rfl⟩ -
+    exact Set.ncard_smul_set g S
 
 end Arche.Drills.Claims.Counting

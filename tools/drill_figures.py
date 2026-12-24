@@ -117,26 +117,28 @@ with Fig("three", 150) as f:
         for j in js:
             f.dot(74 + 40 * j, y, KIND[i], 6)
 
-# A line that misses the origin.
+# The line y = 2x through the origin, with equal scales, and its translate by v.
 with Fig("line", 172) as f:
-    f.path("M14 104H246M112 162V8", "h")
-    f.line(66, 160, 172, 8); f.line(126, 160, 232, 8)
+    (ox, oy), v = (112, 104), (52, 12)
+    f.path(f"M14 {oy}H246M{ox} 162V8", "h")
+    for x, y in ((ox, oy), (ox + v[0], oy + v[1])):
+        f.line(x - (160 - y) / 2, 160, x + (y - 8) / 2, 8)
     for k in (-1, 0, 1):
-        x, y = 112 + 30 * k, 104 - 43 * k
-        f.dot(x - 0, y + 0, "a"); f.dot(x + 53, y + 11.5, "b")
-        f.arrow(x, y, x + 53, y + 11.5, 0)
-    f.text(156, 14, "_H_", "end"); f.text(210, 62, "_v_ + _H_", "start")
+        x, y = ox + 20 * k, oy - 40 * k
+        f.dot(x, y, "a"); f.dot(x + v[0], y + v[1], "b")
+        f.arrow(x, y, x + v[0], y + v[1], 0)
+    f.text(148, 18, "_H_", "end"); f.text(202, 62, "_v_ + _H_", "start")
     f.text(104, 120, "0", "end")
 
 # Cosets of the circle in the non-zero complex numbers.
 with Fig("circles", 184) as f:
     f.path("M22 92H234M128 6V178", "h")
-    for i, R in enumerate((26, 50, 76)):
+    for i, R in enumerate((25, 50, 75)):
         f.raw(f'<circle class="l" cx="128" cy="92" r="{R}"/>')
         for a in ((20, 140, 255), (65, 200), (120, 330, 235))[i]:
             f.dot(128 + R * math.cos(math.radians(a)), 92 - R * math.sin(math.radians(a)), KIND[i])
     f.dot(128, 92, "x", 2.6)
-    for i, R in enumerate((26, 50, 76)):
+    for i, R in enumerate((25, 50, 75)):
         f.text(128 + R + 4, 106, str(i + 1), "start", 12)
     f.text(112, 62, "_H_", "end")
 
@@ -145,7 +147,7 @@ with Fig("names", 128) as f:
     f.box(150, 14, 74, 84, r=34)
     ys = (34, 56, 78)
     for i, y in enumerate(ys):
-        f.dot(176, y, "b"); f.arrow(70, y, 176, y, 0, cut=(16, 9)); f.text(56, y + 4.5, ("_aH_", "_bH_", "_cH_")[i])
+        f.dot(176, y, "b"); f.arrow(70, y, 150, 56, 0, cut=(6, 4)); f.text(56, y + 4.5, ("_aH_", "_bH_", "_cH_")[i])
         f.text(190, y + 4.5, ("_a_", "_b_", "_c_")[i], "start")
     f.text(187, 118, "one coset"); f.text(56, 118, "three names")
 
@@ -229,18 +231,19 @@ with Fig("divisors", 178) as f:
         f.raw(f'<circle class="{"a" if ok else "c"}" cx="{x}" cy="{y}" r="12"/>')
         f.raw(f'<text x="{x}" y="{y + 4.5}" text-anchor="middle"' + (' style="fill:var(--air)"' if ok else "") + f">{d}</text>")
 
-# Two cosets leave one place for g^2; three leave a choice.
-with Fig("twothree", 152) as f:
-    for x, k in ((66, 2), (190, 3)):
+# Where can g²H be, when g is not in H? With two cosets one place is left, with three there are two.
+with Fig("twothree", 168) as f:
+    for x, k in ((56, 2), (174, 3)):
         hh = 108 / k
         for j in range(k):
             f.box(x - 34, 12 + j * hh, 68, hh - 6, r=14)
             f.text(x, 12 + j * hh + hh / 2 + 1.5, "_H_" if j == k - 1 else ("_gH_" if j == 0 else "?"))
-        y0, y1 = 12 + hh / 2 - 3, 12 + (k - 1) * hh + hh / 2 - 3
-        f.arrow(x + 20, y0, x + 20, y1, -26, cut=(8, 8))
-        if k == 3:
-            f.arrow(x + 20, y0, x + 20, 12 + hh + hh / 2 - 3, -12, cut=(8, 8))
-    f.text(66, 142, "index 2"); f.text(190, 142, "index 3")
+        y0 = 12 + hh / 2 - 3
+        for j in range(1, k):
+            f.arrow(x + 20, y0, x + 20, y0 + j * hh, -26 if j == k - 1 else -12, cut=(8, 8))
+        f.text(x + 41, 66, "_g_²_H_" + (" ?" if k == 3 else ""), "start", 12)
+        f.text(x, 142, f"index {k}")
+    f.text(128, 162, "_g_ not in _H_", size=12)
 
 # Transversals {0,1,2} and {0,1,-1} of 3Z.
 with Fig("transversal", 142) as f:
@@ -259,10 +262,11 @@ with Fig("transversal", 142) as f:
 
 # All of Z matched with 2Z.
 with Fig("half", 104) as f:
-    for i in range(6):
-        x = 34 + 38 * i
-        f.text(x, 14, str(i)); f.dot(x, 26, "b"); f.line(x, 33, x, 65); f.dot(x, 72, "a"); f.text(x, 94, str(2 * i))
-    f.text(250, 30, "…"); f.text(250, 76, "…")
+    for i in range(-2, 4):
+        x = 109 + 38 * i
+        f.text(x, 14, str(i).replace("-", "−")); f.dot(x, 26, "b"); f.line(x, 33, x, 65); f.dot(x, 72, "a"); f.text(x, 94, str(2 * i).replace("-", "−"))
+    for x in (8, 248):
+        f.text(x, 30, "…"); f.text(x, 76, "…")
 
 # The odd integers and their two translates.
 with Fig("odds", 98) as f:
@@ -292,27 +296,30 @@ with Fig("pieces", 128) as f:
             f.dot(x - 8 + 16 * (j % 2), 30 + 25 * (j // 2), "a" if i == 0 else "b" if i % 2 else "c", 4.2)
         f.text(x, 120, ("_H_", "_aH_", "_bH_", "_cH_")[i])
 
-# G carries the coset H to every other one.
-with Fig("movecosets", 140) as f:
-    P = [(128, 112), (42, 66), (96, 32), (160, 32), (214, 66)]
-    for i in range(1, 5):
-        f.arrow(*P[0], *P[i], 0, cut=(14, 10))
-    for i, (x, y) in enumerate(P):
-        f.dot(x, y, "a" if i == 0 else "b", 6)
-    f.text(128, 134, "_H_")
-    for i, l in ((1, "_aH_"), (2, "_bH_"), (3, "_cH_"), (4, "_dH_")):
-        f.text(P[i][0], P[i][1] - 12, l)
+# G carries the coset H to every other one, and H itself to its conjugates.
+for name, labels in (("movecosets", ("_aH_", "_bH_", "_cH_", "_dH_")), ("moveconjugates", ("_aHa_⁻¹", "_bHb_⁻¹", "_cHc_⁻¹", "_dHd_⁻¹"))):
+    with Fig(name, 140) as f:
+        P = [(128, 112), (42, 66), (96, 32), (160, 32), (214, 66)]
+        for i in range(1, 5):
+            f.arrow(*P[0], *P[i], 0, cut=(14, 10))
+        for i, (x, y) in enumerate(P):
+            f.dot(x, y, "a" if i == 0 else "b", 6)
+        f.text(128, 134, "_H_")
+        for p, l in zip(P[1:], labels):
+            f.text(p[0], p[1] - 12, l)
 
-# H moves the elements round in circles of one size.
-with Fig("moveelements", 116) as f:
-    for i in range(3):
-        X = 46 + 82 * i
-        P = [(X + 27 * math.sin(2 * math.pi * j / 4), 44 - 27 * math.cos(2 * math.pi * j / 4)) for j in range(4)]
-        for j in range(4):
-            f.arrow(*P[j], *P[(j + 1) % 4], -6, cut=(7, 8), head=3.4)
-        for p in P:
-            f.dot(*p, KIND[i])
-        f.text(X, 100, ("_H_", "_Ha_", "_Hb_")[i])
+# A group moves points round in circles of one size: H from the left, H from the right, and a group of seven.
+for name, n, X0, step, R, labels in (("moveelements", 4, 46, 82, 27, ("_H_", "_Ha_", "_Hb_")), ("moveright", 4, 46, 82, 27, ("_H_", "_aH_", "_bH_")),
+                                     ("seven", 7, 70, 116, 40, ("7 points", "7 points"))):
+    with Fig(name, 62 + 2 * R) as f:
+        for i, label in enumerate(labels):
+            X, Y = X0 + step * i, R + 17
+            P = [(X + R * math.sin(2 * math.pi * j / n), Y - R * math.cos(2 * math.pi * j / n)) for j in range(n)]
+            for j in range(n):
+                f.arrow(*P[j], *P[(j + 1) % n], -6, cut=(7, 8), head=3.4)
+            for p in P:
+                f.dot(*p, KIND[i])
+            f.text(X, 2 * R + 46, label)
 
 # Conjugates of H in S3 all contain e.
 with Fig("conjugates", 162) as f:

@@ -28,6 +28,8 @@ An entry of `items` is one of four things:
 
 Ask for `yesno` only where the question is naturally a yes or a no. A question that wants a reason, a number or an example gets another form.
 
+A drill may be met on any page, so its words stand alone. Say in which order products are read wherever two permutations are multiplied. Ask “which condition is necessary and sufficient?” and not “when?”, because a condition that is only sufficient is also an answer to “when”. Say *left* coset and *non-empty* fibre where the other kind would change the answer. A choice between proofs or tools has to say what makes one of them the answer.
+
 An `explanation` may hold a figure too: `![name]` as a paragraph of its own. Figures are in `figures/<name>.svg`, 256 wide, in the style of [web/DESIGN.md](../../web/DESIGN.md). Draw them in `tools/drill_figures.py`, which computes every position that states something, such as which element lies in which coset. A figure that repeats what a sentence says as well is left out; one that lets the reader see the argument is worth drawing.
 
 ## Marks
@@ -37,13 +39,13 @@ Every drill carries `marks`. The reader never sees them. They are there so that 
 | Mark | Says |
 |---|---|
 | `purpose` | What it trains. **Drills with the same purpose can stand for each other.** |
-| `needs` | What it asks for beyond what its owner assumes: names from [background.yaml](background.yaml). |
+| `needs` | What it asks for, in the question, the notes or the explanation, beyond what its owner assumes: names from [background.yaml](background.yaml). |
 | `world` | Where it is set: `S3`, `Z/n`, `GL2`, … |
 | `capability`, `about` | Which of the seven capabilities, and which atoms. |
 | `belief` | The wrong belief that a wrong answer points to. |
 | `load` | 1 for one step, 2 for two or three, 3 for more. A judgement of the writer. |
 
-A reader who does not know determinants meets the drill on matrices of determinant 1. Its `needs` is `determinants` and its purpose is `what-a-coset-shares`, which five other drills have too. So a page that knows this reader can deal another one, and nothing has to be written again. Two rules follow for a writer: **a drill that needs more than its owner assumes must have a sibling with the same purpose that does not**, and an answer is recorded with the drill's id, and for a family with its `case`, never only as right or wrong.
+A reader who does not know determinants meets the drill on matrices of determinant 1. Its `needs` is `determinants` and its purpose is `what-a-coset-shares`, which five other drills have too. So a page that knows this reader can deal another one, and nothing has to be written again. Two rules follow for a writer: **a drill that needs more than its owner assumes must have a sibling with the same purpose that does not** (`tools/drills.py` checks that every purpose has a drill whose `needs` is empty; the explanation and the notes count too), and an answer is recorded with the drill's id, and for a family with its `case`, never only as right or wrong.
 
 ## Drills whose numbers change
 

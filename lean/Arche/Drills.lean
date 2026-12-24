@@ -6,6 +6,7 @@ import Arche.Drills.Claims.Lagrange
 import Arche.Drills.Claims.Remarks
 import Arche.Drills.Claims.Tiles
 import Arche.Drills.Count
+import Arche.Drills.Items.Coset
 import Arche.Drills.Items.Equality
 import Arche.Drills.Items.Lagrange
 import Arche.Drills.Items.Partition
@@ -13,6 +14,7 @@ import Arche.Drills.Items.Practise
 import Arche.Drills.Items.Reading
 import Arche.Drills.Items.ReadingShare
 import Arche.Drills.Items.SameSize
+import Arche.Drills.Items.Uniform
 import Arche.Drills.Json
 import Arche.Drills.Members
 import Arche.Drills.Missed

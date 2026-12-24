@@ -45,6 +45,8 @@ test("a key is a list of places: yes is the first, no the second", () => {
 });
 
 test("the permutations that readers choose from", () => {
+  assert.deepEqual([symmetric(0), symmetric(1)], [[[]], [[0]]]);
+  assert.equal(symmetric(2).length, 2);
   const [S3, S4] = [symmetric(3), symmetric(4)];
   assert.deepEqual([S3.length, S4.length, subgroups(S3).length], [6, 24, 6]);
   assert.deepEqual(S3.map(permText).sort(), ["(1 2 3)", "(1 2)", "(1 3 2)", "(1 3)", "(2 3)", "e"]);

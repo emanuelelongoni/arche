@@ -22,7 +22,8 @@ piles:
       world: any
       load: 2
     form: tool
-    question: 'Two subgroups have $8$ and $15$ elements. Show that they have only $e$ in common.'
+    question: 'Two subgroups $H$ and $K$ of one group have $8$ and $15$ elements. Show that they have only $e$ in
+      common.'
     answer: 4
     explanation: '$H \cap K$ is a subgroup of both, so its order divides $8$ and $15$. The step that one has to
       see is to apply the theorem to $H \cap K$.'
@@ -51,8 +52,8 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/Practise.lean
       declaration: Arche.Drills.Items.Practise.name_does_not_matter
-      scope: 'In every group, if aH = bH then b = ah with h in H, by the criterion for equal cosets, and aHa^{-1}
-        = bHb^{-1}. That this option is the right choice of tool or proof is a judgement and is not proved.'
+      scope: In every group, if aH = bH then b = ah with h in H, by the criterion for equal cosets, and aHa^{-1}
+        = bHb^{-1}. That this option is the right choice of tool or proof is a judgement and is not proved.
   - id: practise/level
     marks:
       purpose: choose-the-tool
@@ -63,10 +64,10 @@ piles:
       world: any
       load: 2
     form: tool
-    question: How many different words can be made from the letters of LEVEL?
+    question: How many different strings can be written with the five letters of LEVEL, each used once?
     answer: 3
-    explanation: 'Send each of the $5! = 120$ orderings of L, E, V, E′, L′ to the word one reads. Each word comes
-      from $2 \cdot 2 = 4$ orderings, so there are $30$.'
+    explanation: 'Send each of the $5! = 120$ orderings of L, E, V, E′, L′ to the string one reads. Each string
+      comes from $2 \cdot 2 = 4$ orderings, so there are $30$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Practise.lean
@@ -93,9 +94,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/Practise.lean
       declaration: Arche.Drills.Items.Practise.two_infinite_cosets
-      scope: 'For every group, subgroup H and all a, b, the map x ↦ ba^{-1}x is a bijection from aH to bH with inverse
+      scope: For every group, subgroup H and all a, b, the map x ↦ ba^{-1}x is a bijection from aH to bH with inverse
         y ↦ ab^{-1}y. Neither that H is infinite nor that the cosets differ is used. That this option is the right
-        choice of tool or proof is a judgement and is not proved.'
+        choice of tool or proof is a judgement and is not proved.
   - id: practise/index-two-both-sides
     marks:
       purpose: choose-the-tool
@@ -108,8 +109,9 @@ piles:
     form: tool
     question: '$H$ has index $2$ in $G$. Show that $gH = Hg$ for every $g$.'
     answer: 2
-    explanation: 'If $g \in H$ both are $H$. If not, $gH$ is the other left coset, so it is everything outside $H$,
-      and so is $Hg$. All that is used is that the two cosets on each side fill the group without overlapping.'
+    explanation: 'If $g \in H$ both are $H$. If not, $gH$ is the other left coset, so it is everything outside $H$.
+      Inversion turns left cosets into right cosets, so there are two of these as well, and $Hg$ is also everything
+      outside $H$. All that is used is that the two cosets on each side fill the group without overlapping.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Practise.lean
@@ -129,7 +131,8 @@ piles:
     form: tool
     question: 'A group has $35$ elements. Show that $g^{12} = e$ only when $g = e$.'
     answer: 4
-    explanation: 'The order of $g$ divides $35$ and $12$, so it is $1$.'
+    explanation: 'The powers of $g$ form a subgroup. Its number of elements, the order of $g$, divides $35$ by the
+      theorem, and it divides $12$ because $g^{12} = e$. So it is $1$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Practise.lean
@@ -143,7 +146,8 @@ piles:
       capability: select
       about:
       - grp.cosets.coset-equality
-      needs: []
+      needs:
+      - infinite-sets
       world: any
       load: 2
     form: tool

@@ -159,4 +159,76 @@ theorem infinite_copies :
     rw [Int.mem_zmultiples_iff] at this; revert this; decide
   · rw [← Set.infinite_coe_iff]; exact Infinite.of_injective e e.injective
 
+/-- Drill `grp.cosets.cosets-same-size/size-of-a-translate`. For every finite subset `S` of a group,
+subgroup or not, and every `g`, the set `gS` has as many elements as `S`, so never fewer, because
+`gs = gt` gives `s = t`. -/
+theorem size_of_a_translate (G : Type*) [Group G] :
+    (¬ ∃ (S : Set G) (g : G), S.Finite ∧ (g • S).ncard < S.ncard) ∧
+    (∀ (S : Set G) (g : G), S.Finite → (g • S).Finite ∧ (g • S).ncard = S.ncard) ∧
+    (∀ g s t : G, g * s = g * t → s = t) := by
+  have h : ∀ (S : Set G) (g : G), (g • S).ncard = S.ncard := fun S g => by
+    rw [← Set.image_smul]; exact Set.ncard_image_of_injective S (MulAction.injective g)
+  exact ⟨fun ⟨S, g, _, hl⟩ => hl.ne (h S g), fun S g hS => ⟨hS.smul_set, h S g⟩,
+    fun _ _ _ => mul_left_cancel⟩
+
+/-- `a + nℤ` as a set of integers. -/
+abbrev res (n a : ℤ) : Set ℤ := a +ᵥ (AddSubgroup.zmultiples n : Set ℤ)
+
+theorem mem_res (n a x : ℤ) : x ∈ res n a ↔ n ∣ x - a := by
+  rw [res, mem_leftAddCoset_iff, SetLike.mem_coe, Int.mem_zmultiples_iff, neg_add_eq_sub]
+
+theorem res_iff (n a b : ℤ) : res n a = res n b ↔ n ∣ b - a := by
+  rw [res, res, leftAddCoset_eq_iff, Int.mem_zmultiples_iff, neg_add_eq_sub]
+
+theorem res_infinite (n a : ℤ) (hn : n ≠ 0) : (res n a).Infinite :=
+  Set.infinite_of_injective_forall_mem (f := fun k : ℤ => a + n * k)
+    (fun k l h => mul_left_cancel₀ hn (add_left_cancel h))
+    (fun k => (mem_res n a _).2 ⟨k, by ring⟩)
+
+/-- Drill `grp.cosets.cosets-same-size/two-infinite-subgroups`. `2ℤ` has two cosets, the even and the
+odd numbers, and `3ℤ` has three, one for each remainder. All these cosets are infinite, and there is a
+bijection between any coset of `2ℤ` and any coset of `3ℤ`, so the sizes do not tell the numbers. -/
+theorem two_infinite_subgroups :
+    (Set.range (res 2)).ncard = 2 ∧ (Set.range (res 3)).ncard = 3 ∧
+    Set.range (res 2) = {{x | Even x}, {x | Odd x}} ∧
+    Set.range (res 3) = {{x | x % 3 = 0}, {x | x % 3 = 1}, {x | x % 3 = 2}} ∧
+    ((AddSubgroup.zmultiples (2 : ℤ) : Set ℤ).Infinite ∧
+      (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ).Infinite) ∧
+    (∀ a : ℤ, (res 2 a).Infinite ∧ (res 3 a).Infinite) ∧
+    (∀ a b : ℤ, Nonempty (↥(res 2 a) ≃ ↥(res 3 b))) := by
+  have r2 : Set.range (res 2) = {res 2 0, res 2 1} := by
+    ext C
+    simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨a, rfl⟩
+      simp only [res_iff]; omega
+    · rintro (h | h) <;> exact ⟨_, h.symm⟩
+  have r3 : Set.range (res 3) = {res 3 0, res 3 1, res 3 2} := by
+    ext C
+    simp only [Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]
+    constructor
+    · rintro ⟨a, rfl⟩
+      simp only [res_iff]; omega
+    · rintro (h | h | h) <;> exact ⟨_, h.symm⟩
+  have e0 : res 2 0 = {x | Even x} := by
+    ext x; rw [mem_res, Set.mem_ofPred_eq, Int.even_iff]; omega
+  have e1 : res 2 1 = {x | Odd x} := by
+    ext x; rw [mem_res, Set.mem_ofPred_eq, Int.odd_iff]; omega
+  have t : ∀ r : ℤ, 0 ≤ r → r < 3 → res 3 r = {x | x % 3 = r} := by
+    intro r h0 h1
+    ext x; rw [mem_res, Set.mem_ofPred_eq]; omega
+  have i2 : ∀ a, (res 2 a).Infinite := fun a => res_infinite 2 a (by decide)
+  have i3 : ∀ a, (res 3 a).Infinite := fun a => res_infinite 3 a (by decide)
+  refine ⟨?_, ?_, ?_, ?_, ⟨?_, ?_⟩, fun a => ⟨i2 a, i3 a⟩, fun a b => ?_⟩
+  · rw [r2, Set.ncard_pair]; rw [Ne, res_iff]; decide
+  · rw [r3, Set.ncard_eq_three]
+    refine ⟨_, _, _, ?_, ?_, ?_, rfl⟩ <;> rw [Ne, res_iff] <;> decide
+  · rw [r2, e0, e1]
+  · rw [r3, t 0 (by decide) (by decide), t 1 (by decide) (by decide), t 2 (by decide) (by decide)]
+  · simpa [res] using i2 0
+  · simpa [res] using i3 0
+  · have := (i2 a).to_subtype
+    have := (i3 b).to_subtype
+    exact nonempty_equiv_of_countable
+
 end Arche.Drills.Items.SameSize

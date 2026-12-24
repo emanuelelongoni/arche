@@ -184,6 +184,52 @@ theorem hexagon : Nat.card (DihedralGroup 6) = 12 ∧
     Nat.card {H : Subgroup (DihedralGroup 6) // Nat.card H = 6} = 3 :=
   Items.Lagrange.d6_three
 
+/-- The remark `product-map`: over `ab`, with `a` in `H` and `b` in `K`, the map `(h, k) ↦ hk` has
+exactly the pairs `(ax, x⁻¹b)` with `x` in `H ∩ K`, a different one for each `x`. Every non-empty
+fibre is the one over some `ab`. The map is a homomorphism exactly when each element of `H` commutes
+with each element of `K`. -/
+theorem product_map (G : Type*) [Group G] (H K : Subgroup G) :
+    (∀ (a : H) (b : K),
+      (∀ p : H × K, (p.1 : G) * p.2 = a * b ↔
+        ∃ x ∈ H ⊓ K, (p.1 : G) = a * x ∧ (p.2 : G) = x⁻¹ * b) ∧
+      ∃ e : (H ⊓ K : Subgroup G) ≃ {p : H × K // (p.1 : G) * p.2 = a * b},
+        ∀ x, ((e x).1.1 : G) = a * x ∧ ((e x).1.2 : G) = (x : G)⁻¹ * b) ∧
+    ((∃ f : H × K →* G, ∀ p, f p = p.1 * p.2) ↔ ∀ h ∈ H, ∀ k ∈ K, h * k = k * h) := by
+  refine ⟨fun a b => ?_, ?_, fun comm => ?_⟩
+  · have fibre (p : H × K) : (p.1 : G) * p.2 = a * b ↔
+        ∃ x ∈ H ⊓ K, (p.1 : G) = a * x ∧ (p.2 : G) = x⁻¹ * b := by
+      constructor
+      · intro e
+        have e' : (a : G)⁻¹ * p.1 = b * (p.2 : G)⁻¹ := by
+          rw [eq_mul_inv_iff_mul_eq, mul_assoc, e, inv_mul_cancel_left]
+        refine ⟨(a : G)⁻¹ * p.1, ⟨H.mul_mem (H.inv_mem a.2) p.1.2, ?_⟩,
+          (mul_inv_cancel_left _ _).symm, ?_⟩
+        · rw [e']
+          exact K.mul_mem b.2 (K.inv_mem p.2.2)
+        · rw [e', mul_inv_rev, inv_inv, inv_mul_cancel_right]
+      · rintro ⟨x, -, e, e'⟩
+        rw [e, e', mul_assoc, mul_inv_cancel_left]
+    refine ⟨fibre, Equiv.ofBijective (fun x => ⟨(⟨a * x, H.mul_mem a.2 x.2.1⟩,
+      ⟨(x : G)⁻¹ * b, K.mul_mem (K.inv_mem x.2.2) b.2⟩),
+        (fibre _).2 ⟨x, x.2, rfl, rfl⟩⟩) ⟨fun x y e => ?_, ?_⟩, fun x => ⟨rfl, rfl⟩⟩
+    · have : (a : G) * x = a * y := congrArg (fun q => (q.1.1 : G)) e
+      exact Subtype.ext (mul_left_cancel this)
+    · rintro ⟨p, hp⟩
+      obtain ⟨x, hx, e, e'⟩ := (fibre p).1 hp
+      exact ⟨⟨x, hx⟩, Subtype.ext (Prod.ext (Subtype.ext e.symm) (Subtype.ext e'.symm))⟩
+  · rintro ⟨f, hf⟩ h hh k hk
+    -- `(h, k) = (e, k)(h, e)`
+    have := f.map_mul (1, ⟨k, hk⟩) (⟨h, hh⟩, 1)
+    rw [hf, hf, hf] at this
+    simpa using this
+  · exact ⟨{
+      toFun := fun p => p.1 * p.2
+      map_one' := mul_one 1
+      map_mul' := fun p q => by
+        show (p.1 : G) * q.1 * (p.2 * q.2) = p.1 * p.2 * (q.1 * q.2)
+        rw [mul_assoc, ← mul_assoc (q.1 : G), comm q.1 q.1.2 p.2 p.2.2]
+        simp only [mul_assoc] }, fun _ => rfl⟩
+
 #print axioms not_a_subgroup_no_relation
 #print axioms two_sided
 #print axioms infinite_fibres
@@ -191,5 +237,6 @@ theorem hexagon : Nat.card (DihedralGroup 6) = 12 ∧
 #print axioms image_and_kernel
 #print axioms subsets
 #print axioms hexagon
+#print axioms product_map
 
 end Arche.Drills.Claims.Remarks

@@ -80,8 +80,9 @@ theorem fault_inverses :
 
 /-- Drill `grp.cosets.coset-equality/rules-on-cosets`. In every group `Hg⁻¹` and `gHg⁻¹` depend only on
 `gH`. In `S₃` with `H = {e, (1 2)}` neither `Hg` nor `g²H` does: `(1 3)` and `(1 3)(1 2)` give the same
-left coset. With `b = ah` the equations of the explanation hold. Here `gHg⁻¹` is the image of `H`
-under `x ↦ gxg⁻¹`. -/
+left coset. With `b = ah` the equations of the explanation hold. The example is the one named there:
+`a = (1 3)`, `b = (1 2 3) = (1 3)(1 2)`, where `aH = bH`, `Ha ≠ Hb`, `a²H = H` and `b²H ≠ H`. Here
+`gHg⁻¹` is the image of `H` under `x ↦ gxg⁻¹`. -/
 theorem rules_on_cosets :
     (∀ (G : Type*) [Group G] (L : Subgroup G) (a b : G), a • (L : Set G) = b • (L : Set G) →
       op a⁻¹ • (L : Set G) = op b⁻¹ • (L : Set G) ∧
@@ -90,11 +91,16 @@ theorem rules_on_cosets :
       (∀ k : G, k * (a * h)⁻¹ = k * h⁻¹ * a⁻¹) ∧
       op h⁻¹ • (L : Set G) = L ∧ (fun x => h * x * h⁻¹) '' (L : Set G) = L ∧
       (a * h) ^ 2 • (L : Set G) = (a * h * a) • (L : Set G)) ∧
-    (∃ a b : S3, a • (H : Set S3) = b • (H : Set S3) ∧
-      op a • (H : Set S3) ≠ op b • (H : Set S3) ∧
-      a ^ 2 • (H : Set S3) ≠ b ^ 2 • (H : Set S3)) := by
+    (s13 * s12 = c123 ∧ s13 • (H : Set S3) = c123 • (H : Set S3) ∧
+      op s13 • (H : Set S3) ≠ op c123 • (H : Set S3) ∧
+      s13 ^ 2 • (H : Set S3) = (H : Set S3) ∧ c123 ^ 2 • (H : Set S3) ≠ (H : Set S3) ∧
+      s13 ^ 2 • (H : Set S3) ≠ c123 ^ 2 • (H : Set S3)) := by
+  have sq : s13 ^ 2 • (H : Set S3) = (H : Set S3) := by
+    rw [show s13 ^ 2 = 1 by decide, one_smul]
+  have ne : s13 ^ 2 • (H : Set S3) ≠ c123 ^ 2 • (H : Set S3) := by
+    rw [Ne, left_eq]; decide
   refine ⟨fun G _ L a b e => ⟨?_, ?_⟩, fun G _ L a h hh => ⟨fun k => by group, ?_, ?_, ?_⟩,
-    s13, s13 * s12, ?_, ?_, ?_⟩
+    by decide, ?_, ?_, sq, fun h => ne (sq.trans h.symm), ne⟩
   · rw [left_eq] at e
     rw [right_eq, inv_inv]
     simpa using L.inv_mem e
@@ -120,7 +126,6 @@ theorem rules_on_cosets :
     rw [this]; exact hh
   · rw [left_eq]; decide
   · rw [Ne, right_eq]; decide
-  · rw [Ne, left_eq]; decide
 
 /-- `a + nℤ` as a set of integers. -/
 abbrev res (n a : ℤ) : Set ℤ := a +ᵥ (AddSubgroup.zmultiples n : Set ℤ)
@@ -166,5 +171,79 @@ theorem rules_on_remainders :
     rw [Int.mem_zmultiples_iff] at hx ⊢; omega
   · rw [Int.mem_zmultiples_iff]; decide
   · rw [Int.mem_zmultiples_iff]; decide
+
+/-- Drill `grp.cosets.coset-equality/an-extra-factor`. For `h ∈ H`, `ahH = aH` and `ah⁻¹H = aH` in every
+group. `haH = aH` holds exactly when `a⁻¹ha ∈ H`, and `a⁻¹H = aH` exactly when `a⁻² ∈ H`. In `S₃` with
+`H = {e, (1 2)}` the first fails for `h = (1 2)`, `a = (1 3)` and the second for `a = (1 2 3)`; for
+`a = h = (1 2)` both hold. -/
+theorem an_extra_factor :
+    (∀ (G : Type*) [Group G] (L : Subgroup G) (a h : G), h ∈ L →
+      (a * h) • (L : Set G) = a • (L : Set G) ∧ (a * h⁻¹) • (L : Set G) = a • (L : Set G) ∧
+      ((h * a) • (L : Set G) = a • (L : Set G) ↔ a⁻¹ * h * a ∈ L) ∧
+      (a⁻¹ • (L : Set G) = a • (L : Set G) ↔ (a ^ 2)⁻¹ ∈ L) ∧
+      a⁻¹ * (a * h) = h ∧ a⁻¹ * (a * h⁻¹) = h⁻¹ ∧ h⁻¹ ∈ L ∧ a⁻¹ * a⁻¹ = (a ^ 2)⁻¹) ∧
+    (s12 ∈ H ∧ (s12 * s13) • (H : Set S3) ≠ s13 • (H : Set S3) ∧ s13⁻¹ * s12 * s13 ∉ H) ∧
+    (c123⁻¹ • (H : Set S3) ≠ c123 • (H : Set S3) ∧ (c123 ^ 2)⁻¹ ∉ H) ∧
+    ((s12 * s12) • (H : Set S3) = s12 • (H : Set S3) ∧
+      s12⁻¹ • (H : Set S3) = s12 • (H : Set S3)) := by
+  refine ⟨fun G _ L a h hh => ⟨?_, ?_, ?_, ?_, by group, by group, L.inv_mem hh, by group⟩,
+    ⟨by decide, ?_, by decide⟩, ⟨?_, by decide⟩, ?_, ?_⟩
+  · rw [eq_comm, left_eq]; simpa using hh
+  · rw [eq_comm, left_eq]; simpa using hh
+  · rw [eq_comm, left_eq, mul_assoc]
+  · rw [eq_comm, left_eq, show a⁻¹ * a⁻¹ = (a ^ 2)⁻¹ by group]
+  · rw [Ne, left_eq]; decide
+  · rw [Ne, left_eq]; decide
+  · rw [left_eq]; decide
+  · rw [left_eq]; decide
+
+/-- The pairs `(a, b)` of integers with `a = b`. -/
+def Diag : AddSubgroup (ℤ × ℤ) where
+  carrier := {p | p.1 = p.2}
+  zero_mem' := rfl
+  add_mem' := fun {p q} hp hq => by
+    change p.1 + q.1 = p.2 + q.2
+    rw [show p.1 = p.2 from hp, show q.1 = q.2 from hq]
+  neg_mem' := fun {p} hp => congrArg Neg.neg (show p.1 = p.2 from hp)
+
+theorem mem_diag (p : ℤ × ℤ) : p ∈ Diag ↔ p.1 = p.2 := Iff.rfl
+
+theorem diag_eq (a b c d : ℤ) :
+    (a, b) +ᵥ (Diag : Set (ℤ × ℤ)) = (c, d) +ᵥ (Diag : Set (ℤ × ℤ)) ↔ a - b = c - d := by
+  rw [leftAddCoset_eq_iff, mem_diag]
+  change -a + c = -b + d ↔ _
+  omega
+
+/-- Drill `grp.cosets.coset-equality/share-difference`. `(a, b) + H = (c, d) + H` exactly when
+`a - b = c - d`, and `(a, b) + H` is the set of the pairs with difference `a - b`. Neither `a = c` nor
+`a + b = c + d` is sufficient or necessary, with the pairs of the notes, and `a = b` and `c = d`
+together are sufficient, since both cosets are then `H`, but not necessary. -/
+theorem share_difference :
+    (∀ a b c d : ℤ,
+      ((a, b) +ᵥ (Diag : Set (ℤ × ℤ)) = (c, d) +ᵥ (Diag : Set (ℤ × ℤ)) ↔ a - b = c - d) ∧
+      ((c - a, d - b) ∈ Diag ↔ c - a = d - b) ∧ (c - a = d - b ↔ a - b = c - d) ∧
+      ((c, d) ∈ (a, b) +ᵥ (Diag : Set (ℤ × ℤ)) ↔ c - d = a - b)) ∧
+    (((0, 0) : ℤ × ℤ) +ᵥ (Diag : Set (ℤ × ℤ)) ≠ ((0, 1) : ℤ × ℤ) +ᵥ (Diag : Set (ℤ × ℤ)) ∧
+      ((0, 1) : ℤ × ℤ) ∉ Diag) ∧
+    (((1, 0) : ℤ × ℤ) +ᵥ (Diag : Set (ℤ × ℤ)) ≠ ((0, 1) : ℤ × ℤ) +ᵥ (Diag : Set (ℤ × ℤ)) ∧
+      (1 : ℤ) + 0 = 0 + 1 ∧ ((0, 1) : ℤ × ℤ) - (1, 0) = (-1, 1) ∧ ((-1, 1) : ℤ × ℤ) ∉ Diag) ∧
+    (∀ a b c d : ℤ, a = b ∧ c = d →
+      (a, b) +ᵥ (Diag : Set (ℤ × ℤ)) = Diag ∧ (c, d) +ᵥ (Diag : Set (ℤ × ℤ)) = Diag) ∧
+    (((1, 0) : ℤ × ℤ) +ᵥ (Diag : Set (ℤ × ℤ)) = ((2, 1) : ℤ × ℤ) +ᵥ (Diag : Set (ℤ × ℤ)) ∧
+      (1 : ℤ) ≠ 2 ∧ (1 : ℤ) + 0 ≠ 2 + 1 ∧ ¬ ((1 : ℤ) = 0 ∧ (2 : ℤ) = 1)) := by
+  have self : ∀ a b : ℤ, a = b → (a, b) +ᵥ (Diag : Set (ℤ × ℤ)) = Diag := by
+    intro a b h
+    have := (diag_eq a b 0 0).2 (by omega)
+    rw [this]; exact zero_vadd _ _
+  refine ⟨fun a b c d => ⟨diag_eq a b c d, Iff.rfl, by omega, ?_⟩, ⟨?_, ?_⟩, ⟨?_, by decide, by decide, ?_⟩,
+    fun a b c d h => ⟨self a b h.1, self c d h.2⟩, ?_, by decide, by decide, by decide⟩
+  · rw [mem_leftAddCoset_iff, SetLike.mem_coe, mem_diag]
+    change -a + c = -b + d ↔ _
+    omega
+  · rw [Ne, diag_eq]; decide
+  · rw [mem_diag]; decide
+  · rw [Ne, diag_eq]; decide
+  · rw [mem_diag]; decide
+  · rw [diag_eq]; decide
 
 end Arche.Drills.Items.Equality

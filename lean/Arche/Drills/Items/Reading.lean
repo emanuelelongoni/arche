@@ -403,7 +403,8 @@ theorem cube_outside :
 /-- Drill `dev.grp.cosets.lagrange.equal-cosets/what-two-did`. For any index `g²H = gH` holds
 exactly when `g ∈ H` (so the first option is wrong), and any two cosets are in bijection (so the third
 is wrong). With index 2 and `g ∉ H` every coset is `H` or `gH`, so `g²H ≠ gH` gives `g²H = H`; with
-index 3 this step fails, for `H = {e, (1 2)}` and `g = (1 2 3)` in `S₃`. -/
+index 3 this step fails, for `H = {e, (1 2)}` and `g = (1 2 3)` in `S₃`, and in `ℤ` for `H = 3ℤ` and
+`g = 1`, where `H`, `1 + H` and `2 + H` are all different and `2 + H` is the coset `g²H`. -/
 theorem what_two_did :
     (∀ (G : Type*) [Group G] (L : Subgroup G) (g : G),
       g⁻¹ * g ^ 2 = g ∧ (g ^ 2 • (L : Set G) = g • (L : Set G) ↔ g ∈ L)) ∧
@@ -413,13 +414,134 @@ theorem what_two_did :
     (H.index = 3 ∧ c123 ^ 2 • (H : Set S3) ≠ c123 • (H : Set S3) ∧
       c123 ^ 2 • (H : Set S3) ≠ (H : Set S3)) ∧
     (∀ (G : Type*) [Group G] (L : Subgroup G) (a b : G),
-      Nonempty (↥(a • (L : Set G)) ≃ ↥(b • (L : Set G)))) := by
+      Nonempty (↥(a • (L : Set G)) ≃ ↥(b • (L : Set G)))) ∧
+    ((AddSubgroup.zmultiples (3 : ℤ)).index = 3 ∧ (1 : ℤ) ∉ AddSubgroup.zmultiples (3 : ℤ) ∧
+      (2 : ℕ) • (1 : ℤ) = 2 ∧
+      (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ≠ (1 : ℤ) +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ∧
+      (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ≠ (2 : ℤ) +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ∧
+      (1 : ℤ) +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ≠
+        (2 : ℤ) +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ)) := by
+  have z : ∀ a b : ℤ, a +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) =
+      b +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ↔ (3 : ℤ) ∣ b - a := fun a b => by
+    rw [leftAddCoset_eq_iff, Int.mem_zmultiples_iff, neg_add_eq_sub]
+  have z0 : ∀ b : ℤ, (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) =
+      b +ᵥ (AddSubgroup.zmultiples (3 : ℤ) : Set ℤ) ↔ (3 : ℤ) ∣ b := fun b => by
+    have := z 0 b
+    rwa [zero_vadd, sub_zero] at this
   refine ⟨fun G _ L g => ⟨by group, sq_left_eq L g⟩, fun G _ L h2 g => ⟨two_cosets L h2 g, fun h => ?_⟩,
-    ⟨pair_index _ _ (by decide), ?_, ?_⟩, fun G _ L a b => ?_⟩
+    ⟨pair_index _ _ (by decide), ?_, ?_⟩, fun G _ L a b => ?_,
+    by simp, by rw [Int.mem_zmultiples_iff]; decide, by decide, by rw [Ne, z0]; decide,
+    by rw [Ne, z0]; decide, by rw [Ne, z]; decide⟩
   · have hg : g ∉ L := fun hg => h ((sq_left_eq L g).2 hg)
     exact (two_cosets L h2 g hg (g ^ 2)).resolve_right h
   · rw [Ne, sq_left_eq]; decide
   · rw [Ne, left_eq_self]; decide
   · exact ⟨(Subgroup.leftCosetEquivSubgroup a).trans (Subgroup.leftCosetEquivSubgroup b).symm⟩
+
+/-- The translates of `S` by the elements of `T` cut `ℤ`: every integer is `t + s` with `t ∈ T` and
+`s ∈ S` in exactly one way. -/
+def CutsLine (S T : Set ℤ) : Prop := ∀ x : ℤ, ∃! p : ℤ × ℤ, p.1 ∈ T ∧ p.2 ∈ S ∧ p.1 + p.2 = x
+
+/-- The same in the words of the drill: the translates cover `ℤ`, and different ones do not overlap. -/
+theorem cutsLine_iff (S T : Set ℤ) :
+    CutsLine S T ↔ (∀ x : ℤ, ∃ t ∈ T, x ∈ t +ᵥ S) ∧
+      ∀ t ∈ T, ∀ u ∈ T, t ≠ u → Disjoint (t +ᵥ S) (u +ᵥ S) := by
+  constructor
+  · intro h
+    refine ⟨fun x => ?_, fun t ht u hu hn => Set.disjoint_left.2 ?_⟩
+    · obtain ⟨p, ⟨h1, h2, h3⟩, -⟩ := h x
+      exact ⟨p.1, h1, p.2, h2, h3⟩
+    · rintro x ⟨s, hs, e⟩ ⟨r, hr, e'⟩
+      exact hn (congrArg Prod.fst ((h x).unique (y₁ := (t, s)) (y₂ := (u, r)) ⟨ht, hs, e⟩ ⟨hu, hr, e'⟩))
+  · rintro ⟨hc, hd⟩ x
+    obtain ⟨t, ht, s, hs, e⟩ := hc x
+    refine ⟨(t, s), ⟨ht, hs, e⟩, ?_⟩
+    rintro ⟨u, r⟩ ⟨hu, hr, e'⟩
+    have e : t + s = x := e
+    have e' : u + r = x := e'
+    have : u = t := by
+      by_contra hn
+      exact Set.disjoint_left.1 (hd u hu t ht hn) ⟨r, hr, e'⟩ ⟨s, hs, e⟩
+    exact Prod.ext this (by change r = s; omega)
+
+/-- Drill `dev.grp.cosets.lagrange.equal-cosets/tiles-of-the-line`. The translates of `{0, 1}` by the
+even numbers, of `{0, 2}` by the numbers `4k` and `4k + 1`, and of `{0, 5}` by the numbers `10k + r` with
+`0 ≤ r ≤ 4` cut `ℤ`; no set of translates of `{0, 1, 3}` does. The two blocks of the explanation are
+covered once each. If `{0, 1, 3}` is itself a piece, a piece containing `2` is one of the three named
+there, and each of them is another piece that overlaps it. -/
+theorem tiles_of_the_line :
+    (∀ S T : Set ℤ, CutsLine S T ↔ (∀ x : ℤ, ∃ t ∈ T, x ∈ t +ᵥ S) ∧
+      ∀ t ∈ T, ∀ u ∈ T, t ≠ u → Disjoint (t +ᵥ S) (u +ᵥ S)) ∧
+    CutsLine {0, 1} {t | t % 2 = 0} ∧
+    CutsLine {0, 2} {t | t % 4 = 0 ∨ t % 4 = 1} ∧
+    (¬ ∃ T : Set ℤ, CutsLine {0, 1, 3} T) ∧
+    CutsLine {0, 5} {t | t % 10 ≤ 4} ∧
+    ((({0, 2} : Finset ℤ).image (0 + ·)) ∪ (({0, 2} : Finset ℤ).image (1 + ·)) = Finset.Icc 0 3 ∧
+      Disjoint (({0, 2} : Finset ℤ).image (0 + ·)) (({0, 2} : Finset ℤ).image (1 + ·))) ∧
+    ((Finset.Icc (0 : ℤ) 4).biUnion (fun t => ({0, 5} : Finset ℤ).image (t + ·)) = Finset.Icc 0 9 ∧
+      ∀ t ∈ Finset.Icc (0 : ℤ) 4, ∀ u ∈ Finset.Icc (0 : ℤ) 4, t ≠ u →
+        Disjoint (({0, 5} : Finset ℤ).image (t + ·)) (({0, 5} : Finset ℤ).image (u + ·))) ∧
+    (∀ t : ℤ, 2 ∈ ({0, 1, 3} : Finset ℤ).image (t + ·) →
+      (({0, 1, 3} : Finset ℤ).image (t + ·) = {2, 3, 5} ∨
+        ({0, 1, 3} : Finset ℤ).image (t + ·) = {1, 2, 4} ∨
+        ({0, 1, 3} : Finset ℤ).image (t + ·) = {-1, 0, 2}) ∧
+      t ≠ 0 ∧ ¬ Disjoint (({0, 1, 3} : Finset ℤ).image (t + ·)) {0, 1, 3}) := by
+  refine ⟨cutsLine_iff, ?_, ?_, ?_, ?_, by decide, by decide, ?_⟩
+  · intro x
+    refine ⟨(x - x % 2, x % 2), ⟨?_, ?_, ?_⟩, ?_⟩
+    · change (x - x % 2) % 2 = 0; omega
+    · change x % 2 = 0 ∨ x % 2 = 1; omega
+    · change x - x % 2 + x % 2 = x; omega
+    · rintro ⟨t, s⟩ ⟨ht, hs, e⟩
+      change t % 2 = 0 at ht
+      change s = 0 ∨ s = 1 at hs
+      change t + s = x at e
+      refine Prod.ext ?_ ?_
+      · change t = x - x % 2; omega
+      · change s = x % 2; omega
+  · intro x
+    refine ⟨(x - x % 4 / 2 * 2, x % 4 / 2 * 2), ⟨?_, ?_, ?_⟩, ?_⟩
+    · change (x - x % 4 / 2 * 2) % 4 = 0 ∨ (x - x % 4 / 2 * 2) % 4 = 1; omega
+    · change x % 4 / 2 * 2 = 0 ∨ x % 4 / 2 * 2 = 2; omega
+    · change x - x % 4 / 2 * 2 + x % 4 / 2 * 2 = x; omega
+    · rintro ⟨t, s⟩ ⟨ht, hs, e⟩
+      change t % 4 = 0 ∨ t % 4 = 1 at ht
+      change s = 0 ∨ s = 2 at hs
+      change t + s = x at e
+      refine Prod.ext ?_ ?_
+      · change t = x - x % 4 / 2 * 2; omega
+      · change s = x % 4 / 2 * 2; omega
+  · rintro ⟨T, h⟩
+    have two : ∀ t s u r : ℤ, t ∈ T → u ∈ T → (s = 0 ∨ s = 1 ∨ s = 3) → (r = 0 ∨ r = 1 ∨ r = 3) →
+        t + s = u + r → t = u := fun t s u r ht hu hs hr e =>
+      congrArg Prod.fst ((h (t + s)).unique (y₁ := (t, s)) (y₂ := (u, r)) ⟨ht, hs, rfl⟩ ⟨hu, hr, e.symm⟩)
+    obtain ⟨⟨t, _⟩, ⟨ht, -, -⟩, -⟩ := h 0
+    change t ∈ T at ht
+    obtain ⟨⟨u, r⟩, ⟨hu, hr, e⟩, -⟩ := h (t + 2)
+    change u ∈ T at hu
+    change r = 0 ∨ r = 1 ∨ r = 3 at hr
+    change u + r = t + 2 at e
+    rcases hr with rfl | rfl | rfl
+    · have := two t 3 u 1 ht hu (by omega) (by omega) (by omega); omega
+    · have := two t 1 u 0 ht hu (by omega) (by omega) (by omega); omega
+    · have := two t 0 u 1 ht hu (by omega) (by omega) (by omega); omega
+  · intro x
+    refine ⟨(x - x % 10 / 5 * 5, x % 10 / 5 * 5), ⟨?_, ?_, ?_⟩, ?_⟩
+    · change (x - x % 10 / 5 * 5) % 10 ≤ 4; omega
+    · change x % 10 / 5 * 5 = 0 ∨ x % 10 / 5 * 5 = 5; omega
+    · change x - x % 10 / 5 * 5 + x % 10 / 5 * 5 = x; omega
+    · rintro ⟨t, s⟩ ⟨ht, hs, e⟩
+      change t % 10 ≤ 4 at ht
+      change s = 0 ∨ s = 5 at hs
+      change t + s = x at e
+      refine Prod.ext ?_ ?_
+      · change t = x - x % 10 / 5 * 5; omega
+      · change s = x % 10 / 5 * 5; omega
+  · intro t ht
+    simp only [Finset.mem_image, Finset.mem_insert, Finset.mem_singleton] at ht
+    obtain ⟨s, hs, e⟩ := ht
+    have : t = 2 ∨ t = 1 ∨ t = -1 := by omega
+    clear hs e
+    rcases this with rfl | rfl | rfl <;> decide
 
 end Arche.Drills.Items.Reading

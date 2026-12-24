@@ -2,10 +2,41 @@ owner: grp.order.uniform-fibres
 piles:
 - name: practice
   title: Count and check
-  show: 4
+  show: 5
   note: |-
     ![uneven]
-    *Look before you divide.* In half of these the fibres have different sizes, as in the figure. If all of them were alike, one would stop checking the only hypothesis there is.
+    *Look before you divide.* Here the fibres have different sizes, as they may. Half of the questions ask you to test whether they are alike. Look only at points that are reached: the others have empty fibres, and these do not count.
   items:
+  - id: grp.order.uniform-fibres/squares-of-a-few
+    marks:
+      purpose: check-the-fibres
+      capability: apply
+      about:
+      - grp.order.uniform-fibres
+      needs: []
+      world: Z
+      load: 1
+      belief: A map with a tidy formula has equal fibres.
+    form: choice
+    question: Send each number to its square. On which of these sets do all non-empty fibres have the same size?
+    options:
+    - '$\lbrace -2, -1, 0, 1, 2 \rbrace$'
+    - '$\lbrace -2, -1, 1, 2 \rbrace$'
+    - '$\lbrace 0, 1, 2, 3 \rbrace$'
+    - '$\lbrace -1, 1, 2 \rbrace$'
+    answer:
+    - 1
+    - 2
+    many: true
+    explanation: 'On $\lbrace -2, -1, 1, 2 \rbrace$ the values $1$ and $4$ are reached twice each. On $\lbrace 0,
+      1, 2, 3 \rbrace$ every value is reached once. In the first set $0$ is alone and the others come in pairs,
+      and in the last $1$ is reached twice and $4$ once. The formula is the same each time; the set decides.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Uniform.lean
+      declaration: Arche.Drills.Items.Uniform.squares_of_a_few
+      scope: For squaring, all non-empty fibres have the same size on {-2, -1, 1, 2} and on {0, 1, 2, 3}, and not
+        on {-2, -1, 0, 1, 2} nor on {-1, 1, 2}. How often each value is reached is certified as the explanation
+        says.
   - family: missed
   - family: uniform

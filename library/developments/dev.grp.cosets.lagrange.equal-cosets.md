@@ -50,7 +50,7 @@ What we have noticed is really two things, and it pays to hold them apart:
 :::
 
 :::write guess line
-Before going on, guess: which of the two is the harder one? And which of them needs $H$ to be a subgroup, rather than any old subset? One line is enough.
+Before going on, guess: which of the two is the harder one? And which of them is guaranteed even when $H$ is any old subset, and not a subgroup? One line is enough.
 :::
 
 ## The sizes are the easy half
@@ -122,7 +122,7 @@ Until now all we had asked of $H$ was that it contain $e$. Here, for the first t
 *See, do not only compare.* A test for two given cosets is useful. Whoever knows the subject sees more in it: at once, what all the cosets are.
 :::
 
-The criterion does more than compare. It says what a coset *is*. Take the non-zero complex numbers under multiplication, and for $H$ the circle of numbers with $|z| = 1$. When do $z$ and $w$ give the same coset? When $z^{-1}w$ is on the circle, that is, when $|w|/|z| = 1$. So a coset is all the numbers at one distance from $0$: a circle. We found every coset without multiplying out a single one.
+The criterion does more than compare. It says what a coset *is*. Take the non-zero complex numbers under multiplication, and for $H$ the circle of numbers with $|z| = 1$. When do $z$ and $w$ give the same coset? When $z^{-1}w$ is on the circle. Absolute values multiply, so $|z^{-1}w| = |w|/|z|$, and the condition is $|z| = |w|$. So a coset is all the numbers at one distance from $0$: a circle. We found every coset without multiplying out a single one.
 
 And look at the form of the answer. Two elements are in the same coset when they give the same answer to a question: how far from $0$ are you? Try to find the question in each of these.
 
@@ -184,7 +184,7 @@ The map gives a cut for nothing, and so does the relation. In two or three sente
 +++ hint
 What does the free part give you: some cut, or the cut into cosets?
 +++
-Every map cuts $G$ into fibres, and every equivalence relation cuts it into classes, but neither says what the pieces are. The piece containing $a$ is described as the set of $g$ with $gH = aH$. That this is the set $aH$, the thing we wanted to have cut $G$ into, is exactly the criterion.
+Every map cuts $G$ into its non-empty fibres, and every equivalence relation cuts it into classes, but neither says what the pieces are. The piece containing $a$ is described as the set of $g$ with $gH = aH$. That this is the set $aH$, the thing we wanted to have cut $G$ into, is exactly the criterion.
 :::
 
 :::atom grp.order.equivalence-and-partition | Relations and partitions are the same thing
@@ -277,6 +277,8 @@ So $H$ contains every $3$-cycle. But there are eight of them, and $H$ has room f
 The group $A_4$ has order $12$ and no subgroup of order $6$.
 :::
 
+What was behind this? Let a group $G$, of any size, have a subgroup $H$ of index $2$, and let $g \notin H$. Then $g^2H \ne gH$, because $g^{-1}g^2 = g$ is not in $H$. There are only two cosets, so $g^2H = H$, and $g^2 \in H$. If $g \in H$ this is clear. [A subgroup of index $2$ contains the square of every element](/atom/grp.cosets.index-two-contains-squares), and each $3$-cycle is the square of another: $c = (c^2)^2$.
+
 ::drills index-two
 
 Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a subgroup from a number.
@@ -345,7 +347,7 @@ With $K = \lbrace e \rbrace$ this gives back $|G| = [G:H] \cdot |H|$.
 :::
 
 :::write whole-proof proof | Lagrange’s theorem, with nothing in front of you
-Let $H$ be a subgroup of a finite group $G$. Prove that $|G| = [G:H]\cdot|H|$, from the definition of a coset. Mark the one line that would fail for a subset that is not a subgroup.
+Let $H$ be a subgroup of a finite group $G$. Prove that $|G| = [G:H]\cdot|H|$, from the definition of a coset. Then mark the two places where it matters that $H$ is a subgroup and not just any subset.
 +++ hint
 Name a map out of $G$, and ask what its fibres are.
 +++ hint
@@ -353,7 +355,7 @@ The map is $\pi(g) = gH$. You need three things about it: which set the fibre ov
 +++
 Let $\pi(g) = gH$. The fibre of $\pi$ over $aH$ is the set of $b$ with $bH = aH$.
 
-This set is $aH$. If $bH = aH$ then $b \in bH = aH$. If $b = ah$ with $h \in H$, then $bH = a(hH) = aH$, because $hH = H$: products stay in $H$, and each $k \in H$ is $h(h^{-1}k)$. **This is the line that needs a subgroup.**
+This set is $aH$. If $bH = aH$ then $b \in bH = aH$. **Here $e \in H$ is used**, for $b = be$. If $b = ah$ with $h \in H$, then $bH = a(hH) = aH$. **Here $hH = H$ is used**: products stay in $H$, and each $k \in H$ is $h(h^{-1}k)$.
 
 The map $h \mapsto ah$ from $H$ to $aH$ is undone by multiplying by $a^{-1}$, so the fibre has $|H|$ elements.
 

@@ -80,10 +80,11 @@ Coset, same size, when equal, partition, uniform fibres, Lagrange. They need eac
 
 ## What was checked, and what was not
 
-- **Lean.** All 41 fixed drills, the 10 families with changing numbers (1848 cases) and the 25 claims in [claims.yaml](claims.yaml) have certificates in `lean/Arche/Drills/`, written by Opus 5.6 subagents. Each `scope` says what the theorem covers. The printed text of a case is not part of a theorem.
+- **Lean.** All 51 fixed drills, the 10 families with changing numbers (1848 cases) and the 34 claims in [claims.yaml](claims.yaml) have certificates in `lean/Arche/Drills/`, written by Opus 5.6 subagents. Each `scope` says what the theorem covers. The printed text of a case is not part of a theorem.
 - **A second computation.** `tools/drills.py` works out every case again from the definitions. `prototype/check.py` does so for 22 statements in the prose and for the tilings of $\mathbb{Z}/12$.
 - **On the page.** Every fixed drill and 1846 of the 1848 cases were answered through the page, at 1280 and at 390 pixels, and every key was accepted.
-- **Not done.** Nobody but the writer and its subagents has read the mathematics: the independent review is open. No learner has tried it. That 72 is the smallest $n$ for which the tiling question has the answer no is quoted, not proved.
+- **Reviewed.** Codex (GPT-6) reviewed the mathematics at `2f219ed99` on pull request 1215 and asked for corrections in 22 points, which have been made. Nobody but the writer and its subagents has read the corrected version.
+- **Not done.** No learner has tried it. That 72 is the smallest $n$ for which the tiling question has the answer no is quoted, not proved.
 
 ## On the site
 

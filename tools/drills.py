@@ -393,12 +393,11 @@ def check_files():
             fail(where, f"no atom {a}")
         for b in set(m.get("needs") or []) - background:
             fail(where, f"{b} is not in background.yaml")
-    # Whoever lacks something a drill needs must find another drill with the same purpose.
+    # Whoever lacks something a drill needs must find another drill with the same purpose that needs nothing more.
+    free = {m.get("purpose") for _, _, m in marks if m.get("needs") == []}
     for _, where, m in marks:
-        for b in m.get("needs") or []:
-            if b not in ("permutations", "remainders") and not any(
-                    o != where and k.get("purpose") == m["purpose"] and b not in (k.get("needs") or []) for _, o, k in marks):
-                fail(where, f"needs {b}, and no other drill has the purpose {m['purpose']} without it")
+        if m.get("needs") and m.get("purpose") not in free:
+            fail(where, f"needs {', '.join(m['needs'])}, and no drill has the purpose {m['purpose']} without it")
     for path in DRILLS.rglob("*.yaml"):
         for t in texts(load(path)):
             for f in re.findall(r"!\[([\w-]+)\]", t):

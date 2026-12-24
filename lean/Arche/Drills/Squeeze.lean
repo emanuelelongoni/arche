@@ -100,6 +100,39 @@ theorem certificate :
   obtain ⟨i, hi, e⟩ := List.getElem_of_mem (h4 _ ((k3 _).1 w)).1
   exact ⟨i, (k1 i hi).2 (e ▸ w), by rw [List.getElem?_eq_getElem hi, e]⟩
 
+/-- A finite cyclic group has a subgroup of each order that divides its own. -/
+theorem exists_card {G : Type*} [Group G] [Finite G] [IsCyclic G] (d : ℕ) (hd : d ∣ Nat.card G) :
+    ∃ H : Subgroup G, Nat.card H = d := by
+  obtain ⟨g, hg⟩ := IsCyclic.exists_ofOrder_eq_natCard (α := G)
+  obtain ⟨k, hk⟩ := hd
+  have hpos : 0 < Nat.card G := Nat.card_pos
+  have hk0 : k ≠ 0 := by rintro rfl; omega
+  refine ⟨Subgroup.zpowers (g ^ k), ?_⟩
+  rw [Nat.card_zpowers, orderOf_pow_of_dvd hk0 (by rw [hg, hk]; exact dvd_mul_left k d), hg, hk]
+  exact Nat.mul_div_cancel d (Nat.pos_of_ne_zero hk0)
+
+/-- What the explanation of the family says of the orders that are left: each occurs in some group
+with `n` elements. For `n > 0` and `d ∣ n` the cyclic group with `n` elements has a subgroup `H` with
+`d` elements, and if `a` and `b` divide `d`, then `H` contains subgroups with `a` and with `b`
+elements. -/
+theorem occurs (n d : ℕ) (hn : 0 < n) (hd : d ∣ n) :
+    ∃ (G : Type) (_ : Group G) (_ : IsCyclic G) (H : Subgroup G),
+      Nat.card G = n ∧ Nat.card H = d ∧
+      ∀ a b : ℕ, a ∣ d → b ∣ d →
+        ∃ A B : Subgroup G, A ≤ H ∧ B ≤ H ∧ Nat.card A = a ∧ Nat.card B = b := by
+  have : NeZero n := ⟨hn.ne'⟩
+  have hc : Nat.card (Multiplicative (ZMod n)) = n := by simp
+  obtain ⟨H, hH⟩ := exists_card (G := Multiplicative (ZMod n)) d (hc.symm ▸ hd)
+  have sub : ∀ a : ℕ, a ∣ d → ∃ A : Subgroup (Multiplicative (ZMod n)), A ≤ H ∧ Nat.card A = a := by
+    intro a ha
+    obtain ⟨A, hA⟩ := exists_card (G := H) a (hH.symm ▸ ha)
+    exact ⟨A.map H.subtype, Subgroup.map_subtype_le A,
+      (Subgroup.card_map_of_injective H.subtype_injective).trans hA⟩
+  refine ⟨Multiplicative (ZMod n), inferInstance, inferInstance, H, hc, hH, fun a b ha hb => ?_⟩
+  obtain ⟨A, hA, eA⟩ := sub a ha
+  obtain ⟨B, hB, eB⟩ := sub b hb
+  exact ⟨A, B, hA, hB, eA, eB⟩
+
 def Row.json (r : Row) : String :=
   rowObject s!"n{r.n}-a{r.a}-b{r.b}" "any" none
     [("n", toString r.n), ("a", toString r.a), ("b", toString r.b), ("left", elements r.left)]

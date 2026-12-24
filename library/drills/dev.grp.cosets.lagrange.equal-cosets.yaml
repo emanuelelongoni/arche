@@ -39,8 +39,8 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.coset_by_hand
-      scope: 'In S3, (1 2)K is exactly {(1 2), (1 3 2)}, and each of the six options is decided. The product (1
-        2)(1 3) is traced point by point as in the explanation.'
+      scope: In S3, (1 2)K is exactly {(1 2), (1 3 2)}, and each of the six options is decided. The product (1 2)(1
+        3) is traced point by point as in the explanation.
   - id: dev.grp.cosets.lagrange.equal-cosets/which-is-a-subgroup
     marks:
       purpose: coset-is-no-subgroup
@@ -54,7 +54,7 @@ piles:
       load: 1
       belief: Cosets are smaller subgroups.
     form: choice
-    question: 'With $H = \lbrace e, (1\,2) \rbrace$ in $S_3$ there are three cosets. How many of them are subgroups?'
+    question: 'With $H = \lbrace e, (1\,2) \rbrace$ in $S_3$ there are three left cosets. How many of them are subgroups?'
     options:
     - None
     - One
@@ -66,15 +66,15 @@ piles:
     - 'Which of them contain $e$?'
     - 'Which of them contain $e$?'
     answer: 1
-    explanation: 'Each element is in one coset only, so only one coset contains $e$, and that is $H$. A coset is
-      a copy of $H$ that has been moved away from $e$.'
+    explanation: 'Each element is in exactly one left coset, so only one of them contains $e$, and that is $H =
+      eH$. Every left coset is a translate of $H$; the others are not subgroups, because they miss $e$.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.which_is_a_subgroup
-      scope: 'H = {e, (1 2)} has three left cosets in S3 and exactly one of them is a subgroup. For every group
-        and subgroup, each element is in exactly one left coset, and a left coset contains e, or is a subgroup,
-        only when it is H.'
+      scope: H = {e, (1 2)} has three left cosets in S3 and exactly one of them is a subgroup. For every group and
+        subgroup, each element is in exactly one left coset, and a left coset contains e, or is a subgroup, only
+        when it is H.
   - check: dev.grp.cosets.lagrange.equal-cosets.check-01
     marks:
       purpose: compute-a-coset
@@ -90,7 +90,7 @@ piles:
   show: 2
   place: after the question "And what about H?"
   note: '*On which side?* That $h \mapsto gh$ can be undone is easy to follow, and easy to misplace. In the second
-    question neither coset is at $e$, and then the side on which one multiplies begins to matter.'
+    question neither coset need be $H$ itself, and then the side on which one multiplies begins to matter.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-04
     marks:
@@ -128,12 +128,12 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.carry_a_left_coset
-      scope: 'For every group, subgroup, a and b, the map x -> b a^-1 x is a bijection from aH onto bH. Each of
-        the other three maps fails to carry aH onto bH in S3 with H = {e, (1 2)}, a = (1 3), b = (1 2). The products
-        written in the notes are certified.'
+      scope: For every group, subgroup, a and b, the map x -> b a^-1 x is a bijection from aH onto bH. Each of the
+        other three maps fails to carry aH onto bH in S3 with H = {e, (1 2)}, a = (1 3), b = (1 2). The products
+        written in the notes are certified.
 - name: tiles
   title: Make one yourself
-  show: 2
+  show: 3
   place: after the live translates
   note: '*Now with a purpose.* A set chosen at random shows little. A task gives a reason to choose, and this one
     also corrects a hasty conclusion: that a set which is no subgroup can never tile.'
@@ -161,9 +161,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.make_a_tile
-      scope: 'The property asked for is stated decidably, and {0, 1, 2} has it, with the translates by 0, 3, 6,
-        9. In every group, a set that contains e is a subgroup exactly when any two of its left translates are equal
-        or disjoint. The page''s own test program is not verified.'
+      scope: The property asked for is stated decidably, and {0, 1, 2} has it, with the translates by 0, 3, 6, 9.
+        In every group, a set that contains e is a subgroup exactly when any two of its left translates are equal
+        or disjoint. The page's own test program is not verified.
   - id: dev.grp.cosets.lagrange.equal-cosets/make-no-tile
     marks:
       purpose: subsets-that-tile
@@ -187,6 +187,42 @@ piles:
       declaration: Arche.Drills.Items.Reading.make_no_tile
       scope: 'The property asked for is stated decidably, and {0, 1, 3} has it: no four translates of it in Z/12
         are even pairwise disjoint. The page''s own test program is not verified.'
+  - id: dev.grp.cosets.lagrange.equal-cosets/tiles-of-the-line
+    marks:
+      purpose: subsets-that-tile
+      capability: apply
+      about:
+      - grp.cosets.false-translates-of-any-subset-partition
+      needs: []
+      world: Z
+      load: 2
+      belief: A set that is no subgroup can never tile.
+    form: choice
+    question: 'Now in $\mathbb{Z}$, with as many translates as you like. For which of these sets can one choose
+      translates that cover $\mathbb{Z}$ without overlap?'
+    options:
+    - '$\lbrace 0, 1 \rbrace$'
+    - '$\lbrace 0, 2 \rbrace$'
+    - '$\lbrace 0, 1, 3 \rbrace$'
+    - '$\lbrace 0, 5 \rbrace$'
+    answer:
+    - 0
+    - 1
+    - 3
+    many: true
+    explanation: |-
+      $\lbrace 0, 1 \rbrace$ moved by the even numbers. $\lbrace 0, 2 \rbrace$ moved by $0$ and $1$ covers $0$ to $3$; then repeat every $4$. $\lbrace 0, 5 \rbrace$ moved by $0$ to $4$ covers $0$ to $9$; then repeat every $10$.
+
+      For $\lbrace 0, 1, 3 \rbrace$, suppose the set itself is one of the pieces. Which piece contains $2$? It could be $\lbrace 2, 3, 5 \rbrace$, $\lbrace 1, 2, 4 \rbrace$ or $\lbrace -1, 0, 2 \rbrace$, and each of these overlaps $\lbrace 0, 1, 3 \rbrace$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Reading.lean
+      declaration: Arche.Drills.Items.Reading.tiles_of_the_line
+      scope: The translates of {0, 1} by the even numbers, of {0, 2} by the numbers 4k and 4k + 1, and of {0, 5}
+        by the numbers 10k + r with r from 0 to 4 cover Z without overlap. No set of translates of {0, 1, 3}, finite
+        or infinite, does. A translate of {0, 1, 3} that contains 2 is one of the three named and overlaps {0, 1,
+        3}. The nonexistence is proved for any set of translates; the reduction “suppose the set itself is one of
+        the pieces” is not stated separately.
 - name: criterion
   title: One product decides
   show: 5
@@ -223,8 +259,8 @@ piles:
       load: 2
       belief: To know a coset one has to list it.
     form: choice
-    question: '$G$ is the invertible $2 \times 2$ real matrices and $H$ is the matrices of determinant $1$. When
-      is $AH = BH$?'
+    question: '$G$ is the invertible $2 \times 2$ real matrices and $H$ is the matrices of determinant $1$. Which
+      condition is necessary and sufficient for $AH = BH$?'
     options:
     - '$AB = BA$'
     - '$\det A = \det B$'
@@ -258,29 +294,29 @@ piles:
       load: 1
       belief: Being near each other puts two numbers in one coset.
     form: choice
-    question: '$G = \mathbb{R}$ under addition and $H = \mathbb{Z}$. When is $x + H = y + H$?'
+    question: '$G = \mathbb{R}$ under addition and $H = \mathbb{Z}$. Write $\lfloor x \rfloor$ for the largest integer
+      that is not above $x$. Which condition is necessary and sufficient for $x + H = y + H$?'
     options:
-    - '$x$ and $y$ lie between the same two whole numbers'
+    - '$x$ and $y$ lie between the same two integers'
     - '$x$ and $y$ are equal when rounded'
-    - '$x$ and $y$ have the same digits after the point, if both are positive'
+    - '$x - \lfloor x \rfloor = y - \lfloor y \rfloor$'
     - '$x - y$ is rational'
     notes:
-    - '$0.2$ and $0.7$ lie between the same two, and their difference is not whole.'
-    - '$0.9$ and $1.1$ round to the same number, and their difference is not whole.'
+    - '$0.2$ and $0.7$ lie between the same two, and their difference is not an integer.'
+    - '$0.9$ and $1.1$ round to the same number, and their difference is not an integer.'
     - ''
     - 'That is the criterion for $H = \mathbb{Q}$.'
     answer: 2
-    explanation: 'In additive writing $a^{-1}b$ is $-x + y$, and it has to be a whole number. (An expansion ending
-      in nines should be written in its other form first.) What is shared is the position within a unit step: this
-      is how a clock reads time.'
+    explanation: 'In additive writing $a^{-1}b$ is $-x + y$, and it has to be an integer. What $x$ and $y$ share
+      is their place between one integer and the next: $-0.2$ and $0.8$ are in one coset, and $x - \lfloor x \rfloor$
+      is $0.8$ for both. This is how a clock reads time.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ReadingShare.lean
       declaration: Arche.Drills.Items.ReadingShare.share_fraction
-      scope: For real x and y, x + Z = y + Z exactly when y - x is a whole number, and for positive x and y exactly
-        when all decimal digits after the point agree, in the expansion that does not end in nines. The examples
-        0.2, 0.7 and 0.9, 1.1 refute the first two options. A rational difference is the criterion for Q and does
-        not suffice for Z.
+      scope: For all real x and y, x + Z = y + Z exactly when y - x is an integer, and exactly when the fractional
+        parts x - ⌊x⌋ and y - ⌊y⌋ agree. The examples 0.2, 0.7 and 0.9, 1.1 refute the first two options. A rational
+        difference is the criterion for Q and does not suffice for Z. The pair -0.2, 0.8 is a worked number.
   - id: dev.grp.cosets.lagrange.equal-cosets/share-where-four-goes
     marks:
       purpose: what-a-coset-shares
@@ -294,7 +330,8 @@ piles:
       load: 2
       belief: Left and right cosets of a stabiliser say the same.
     form: choice
-    question: '$G = S_4$ and $H$ is the set of permutations $h$ with $h(4) = 4$. When is $aH = bH$?'
+    question: '$G = S_4$ and $H$ is the set of permutations $h$ with $h(4) = 4$. Which condition is necessary and
+      sufficient for $aH = bH$? Products are composed from right to left.'
     options:
     - '$a$ and $b$ send the same number to $4$'
     - '$a$ and $b$ send $4$ to the same number'
@@ -304,10 +341,10 @@ piles:
     - 'That says $a^{-1}(4) = b^{-1}(4)$, which is the test $ab^{-1} \in H$. It describes the right cosets.'
     - ''
     - 'Look at what $a^{-1}b$ does to $4$.'
-    - 'That is the criterion for $H = A_4$.'
+    - 'Then $a^{-1}b$ is even. That is the criterion for $A_4$, the subgroup of the even permutations.'
     answer: 1
     explanation: |-
-      $a^{-1}b$ fixes $4$ exactly when $b(4) = a(4)$. So the four cosets are four answers to one question: where does $4$ go?
+      In $a^{-1}b$ the factor $b$ acts first. So $a^{-1}b$ fixes $4$ exactly when $b(4) = a(4)$. So the four cosets are four answers to one question: where does $4$ go?
 
       ![where4]
     lean:
@@ -329,8 +366,8 @@ piles:
       load: 1
       belief: A coset of a line is another line through the origin.
     form: choice
-    question: '$G$ is the plane $\mathbb{R}^2$ under addition and $H$ is the line $y = 2x$. When is $v + H = w +
-      H$?'
+    question: '$G$ is the plane $\mathbb{R}^2$ under addition and $H$ is the line $y = 2x$. Which condition is necessary
+      and sufficient for $v + H = w + H$?'
     options:
     - '$v$ and $w$ have the same length'
     - '$v$ and $w$ have the same value of $y - 2x$'
@@ -396,7 +433,8 @@ piles:
       about:
       - grp.cosets.coset-equality
       - grp.cosets.false-gh-to-hg-well-defined
-      needs: []
+      needs:
+      - permutations
       world: any
       load: 2
       belief: H absorbs its elements at a distance.
@@ -409,22 +447,20 @@ piles:
     - 'So $Hb = Ha$.'
     answer: 2
     explanation: |-
-      $H$ absorbs only what stands next to it, and here $a$ is in the way. With $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not.
+      $H$ absorbs only what stands next to it, and here $a$ is in the way. With $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not. (Products are composed from right to left.)
 
       ![sides]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.fault_left_to_right
-      scope: 'In every group with aH = bH the first two lines hold and the fourth follows from the third. In S3
-        with H = {e, (1 2)}, a = (1 3), b = (1 2 3), the left cosets are equal, and the third line and the claim
-        fail.'
+      scope: In every group with aH = bH the first two lines hold and the fourth follows from the third. In S3 with
+        H = {e, (1 2)}, a = (1 3), b = (1 2 3), the left cosets are equal, and the third line and the claim fail.
 - name: conditions
   title: Three properties, three conditions
   show: 3
   place: after "The work has not gone away"
-  note: |-
-    *Which pays for which?* One broken example does not show it. Several do, when each breaks a different property.
+  note: '*Which pays for which?* One broken example does not show it. Several do, when each breaks a different property.'
   items:
   - check: dev.grp.cosets.lagrange.equal-cosets.check-03
     marks:
@@ -480,9 +516,9 @@ piles:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.cube_outside
-      scope: 'In every group a subgroup of index 2 contains all squares. The subgroups of index 3 in S3 are exactly
+      scope: In every group a subgroup of index 2 contains all squares. The subgroups of index 3 in S3 are exactly
         the {e, t} with t a transposition, and g^3 is outside {e, t} exactly when g is another transposition, where
-        g^3 = g. The page''s own test program is not verified.'
+        g^3 = g. The page's own test program is not verified.
   - id: dev.grp.cosets.lagrange.equal-cosets/what-two-did
     marks:
       purpose: vary-the-number
@@ -494,7 +530,8 @@ piles:
       world: any
       load: 2
     form: choice
-    question: 'Where does the argument for index $2$ break down when the index is $3$?'
+    question: 'Let $g \notin H$. Where does the argument that $g^2 \in H$, for index $2$, break down when the index
+      is $3$?'
     options:
     - '$g^2H = gH$ no longer forces $g \in H$.'
     - 'From $g^2H \ne gH$ one can no longer conclude $g^2H = H$.'
@@ -505,16 +542,17 @@ piles:
     - They have, for any index.
     answer: 1
     explanation: |-
-      With two cosets, not being one of them means being the other. With three there is a choice. The proof used the number two in the word “so”.
+      With two cosets, not being one of them means being the other. With three there is a third place to go: in $\mathbb{Z}$ with $H = 3\mathbb{Z}$ and $g = 1$ the cosets $H$, $1 + H$ and $2 + H$ are all different. The proof used the number two in the word “so”.
 
       ![twothree]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Reading.lean
       declaration: Arche.Drills.Items.Reading.what_two_did
-      scope: 'For any index, g^2H = gH exactly when g is in H, and any two cosets are in bijection. For index 2,
-        g^2H different from gH gives g^2H = H; for index 3 this fails in S3 with H = {e, (1 2)} and g = (1 2 3).
-        That this is the step where the argument breaks, and the remark on the word so, are left to judgement.'
+      scope: For any index, g^2H = gH exactly when g is in H, and any two cosets are in bijection. For index 2,
+        g^2H different from gH gives g^2H = H; for index 3 this fails in S3 with H = {e, (1 2)} and g = (1 2 3),
+        and in Z with H = 3Z and g = 1, where H, 1 + H and 2 + H are all different. That this is the step where
+        the argument breaks, and the remark on the word so, are left to judgement.
 - name: place
   title: Which coset, and where in it
   show: 3

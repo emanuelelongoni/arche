@@ -28,8 +28,10 @@ question:
 explanation:
   square-yes: '{fibres}. No theorem promised this; one has to look.'
   square-no: '{fibres}. Being given by a simple formula is no promise of equal fibres.'
-  multiple: '{fibres}. The map is a homomorphism of groups, so its fibres had to be cosets of one subgroup.'
-  units: '{fibres}. The map is a homomorphism of groups, so its fibres had to be cosets of one subgroup.'
+  multiple: '{fibres}. If $x$ is sent to $y$, then the others sent to $y$ are the $x + d$ with ${k}d = 0$. So every
+    fibre that is not empty is a copy of the one over $0$.'
+  units: '{fibres}. If $x$ is sent to $y$, then the others sent to $y$ are the $xd$ with $d^2 = 1$. So every fibre
+    that is not empty is a copy of the one over $1$.'
 correct: For every homomorphism from a finite group all non-empty fibres have the size of the kernel. For the squares
   on Z/n, n from 4 to 12 and n = 16, the answer of each row holds.
 draw: variant
@@ -37,7 +39,8 @@ lean:
   status: certified
   path: lean/Arche/Drills/Uniform.lean
   declaration: Arche.Drills.Uniform.certificate
-  scope: For every homomorphism of groups each non-empty fibre is a coset of the kernel and has its size; multiplication
-    by k on Z/n and squaring on the units of Z/n are homomorphisms, for all n and k. For each of the 40 rows the
-    listed fibres are the fibres, and the key is true exactly when all non-empty fibres have the same size. No row
-    has the variant square-yes. The printed text of the rows is not part of the theorem.
+  scope: For every homomorphism of groups, finite or not, each non-empty fibre is a coset of the kernel. The sizes
+    are compared as numbers, so that comparison says something only for finite fibres; here all are finite. Multiplication
+    by k on Z/n and squaring on the units of Z/n are homomorphisms, for all n and k. For each of the 42 rows the
+    listed fibres are the non-empty ones, and the key is true exactly when they all have the same size. Two rows
+    have the variant square-yes, n = 4 and n = 16. The printed text of the rows is not part of the theorem.

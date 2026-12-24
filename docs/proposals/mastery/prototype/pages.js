@@ -24,10 +24,10 @@ and the *right coset* is $Hg = \lbrace hg : h \in H \rbrace$. In additive writin
       { table: { head: ["What you may call it", "The group $G$", "The subgroup $H$", "The coset"], rows: [
         [R`the numbers that leave remainder $2$ when divided by $5$`, R`$\mathbb{Z}$, $+$`, R`$5\mathbb{Z}$`, R`$2 + 5\mathbb{Z}$`],
         ["a line in the plane that misses the origin", R`$\mathbb{R}^2$, $+$`, "the parallel line through the origin", "$v + H$, for any point $v$ on it"],
-        [R`all solutions of $Ax = b$`, R`$\mathbb{R}^n$, $+$`, R`the solutions of $Ax = 0$`, "$x_0 + H$, for any one solution $x_0$"],
+        [R`all solutions of $Ax = b$, if there is one`, R`$\mathbb{R}^n$, $+$`, R`the solutions of $Ax = 0$`, "$x_0 + H$, for any one solution $x_0$"],
         [R`$F(x) + C$`, R`differentiable functions on $\mathbb{R}$, $+$`, "the constants", "$F + H$"],
         ["the permutations that send $4$ to $2$", "$S_4$", "those that leave $4$ alone", "$gH$, for any one of them, $g$"]] } },
-      { say: R`In each case one solution and the subgroup give all solutions. In the last one the group is not commutative, and the side matters: $Hg$ is something else, namely the permutations that send to $4$ what $g$ sends to $4$.` },
+      { say: R`In each case one solution and the subgroup give all solutions. In the last one the group is not commutative, and the side matters. (Here and below, products of permutations are composed from right to left.) The other set, $Hg$, is something else: the permutations that send to $4$ what $g$ sends to $4$.` },
       { drills: "grp.cosets.coset#practice" },
       { h: "Why this is the right definition" },
       { keep: "grp.cosets.coset/find-it", q: R`Remainders cut $\mathbb{Z}$ into $n$ pieces: $a$ and $b$ are in one piece when $a - b$ is a multiple of $n$. Suppose you wanted to cut *any* group $G$ like this, with a subgroup $H$ in the place of the multiples of $n$. What would you say in the place of “$a - b$ is a multiple of $n$”?`,
@@ -35,35 +35,37 @@ and the *right coset* is $Hg = \lbrace hg : h \in H \rbrace$. In additive writin
       { say: R`There is no subtraction in $G$, but there is an inverse. So say that $a$ and $b$ are alike when $a^{-1}b \in H$, or when $ba^{-1} \in H$. For whole numbers these are the same condition. In general they are not, and here is where the two kinds of coset come from: the $b$ with $a^{-1}b \in H$ are the elements of $aH$, and the $b$ with $ba^{-1} \in H$ are those of $Ha$.
 
 That is how one may find the definition. What makes it the *right* one is that nothing else would do. What do we want from the cut? That it respects the group: if $a$ and $b$ are alike, then so are $ga$ and $gb$, for every $g$.` },
-      { claim: "There is no other way", say: R`Let $\sim$ be an equivalence relation on a group $G$ such that $a \sim b$ implies $ga \sim gb$ for all $g$. Then the class of $e$ is a subgroup $H$, and the classes are exactly the left cosets of $H$.`,
-        proof: R`Let $H$ be the class of $e$. If $h$ and $k$ are in $H$, multiply $h \sim e$ on the left by $k$: $kh \sim k \sim e$, so $kh \in H$. Multiply $h \sim e$ by $h^{-1}$: $e \sim h^{-1}$, so $h^{-1} \in H$. Hence $H$ is a subgroup. And $b \sim a$ exactly when $a^{-1}b \sim e$, that is, when $b \in aH$.` },
+      { claim: "There is no other way", say: R`Let $\sim$ be an equivalence relation on a group $G$ such that $a \sim b$ implies $ga \sim gb$ for all $g$. Then the class of $e$ is a subgroup $H$, and the classes are exactly the left cosets of $H$. Conversely, for every subgroup $H$ the relation “$aH = bH$” is such a relation.`,
+        proof: R`Let $H$ be the class of $e$. If $h$ and $k$ are in $H$, multiply $h \sim e$ on the left by $k$: $kh \sim k \sim e$, so $kh \in H$. Multiply $h \sim e$ by $h^{-1}$: $e \sim h^{-1}$, so $h^{-1} \in H$. Hence $H$ is a subgroup. And $b \sim a$ exactly when $a^{-1}b \sim e$, that is, when $b \in aH$.
+
+Conversely, “$aH = bH$” is an equivalence relation because equality is, and multiplying $aH = bH$ on the left by $g$ gives $gaH = gbH$.` },
       { side: R`![conjugates]
 The third rival in the table below: the sets $gHg^{-1}$ in $S_3$. They have the right size, and all of them contain $e$.` },
-      { say: R`So whoever asks for a cut that multiplication on the left does not disturb is asking for left cosets, whether they know it or not. If multiplication on the right is not to disturb it either, then $H$ has to be [[grp.cosets.normal-subgroup]], and then the pieces themselves can be multiplied ([[grp.order.congruence-on-group]]).` },
+      { say: R`So whoever asks for a cut that multiplication on the left does not disturb is asking for left cosets, whether they know it or not. If multiplication on the right is not to disturb it either, then $h \sim e$ gives $ghg^{-1} \sim e$ too. So $H$ has to be [[grp.cosets.normal-subgroup]], and then the pieces themselves can be multiplied ([[grp.order.congruence-on-group]]).` },
       { table: { head: ["What if one had said …", "What one gets"], rows: [
         [R`$a^{-1}b \in S$ for some subset $S$ that is not a subgroup`, "no equivalence relation: at least one of its three properties fails"],
         [R`$b = hak$ with $h, k \in H$`, R`a cut again, into the *double cosets* $HaH$, but the pieces need not have one size`],
-        [R`the sets $gHg^{-1}$ in place of $gH$`, R`sets of the right size that all contain $e$, so they overlap`],
-        [R`$ba^{-1} \in H$`, "the right cosets: just as good, and one has to choose"]] },
+        [R`the sets $gHg^{-1}$ in place of $gH$`, R`sets of the right size that all contain $e$, so any two of them overlap`],
+        [R`$ba^{-1} \in H$`, "the right cosets. They answer the mirror question: which cuts does multiplication on the right not disturb?"]] },
         why: R`![double]
 *Look at its rivals.* Each fails, or succeeds, for a reason that can be said in a line. Here is the second one, for $H = \lbrace e, (1\,2) \rbrace$ in $S_3$.` },
       { drills: "grp.cosets.coset#rivals" },
       { h: "Techniques that use it" },
       { tech: [
-        ["tech.absorb-a-subgroup-element", "Absorb an element", R`An element of $H$ that stands next to $H$ disappears: $(ah)H = aH$. Reach for it when a representative has picked up an extra factor. It works only next to $H$: in $haH$ the $h$ stays.`],
+        ["tech.absorb-a-subgroup-element", "Absorb an element", R`An element of $H$ that stands next to $H$ disappears: $(ah)H = aH$. Reach for it when a representative has picked up an extra factor. It works only next to $H$: in $haH$ the $h$ cannot in general be dropped. One may drop it exactly when $a^{-1}ha \in H$.`],
         ["tech.check-well-definedness", "Check that the name does not matter", R`A coset has as many names as elements. Whenever something is defined by a formula in $g$ for the coset $gH$, ask whether another name gives the same result.`]] },
       { h: "Its neighbours" },
       { near: {
         beside: {else: R`![fibres]
-The fibres of a homomorphism are the cosets of its kernel. Here $H$ is the kernel, and each coset stands above its value.`, mixup: R`![sides]
+The fibres of a homomorphism over its image are the cosets of its kernel. Here $H$ is the kernel, and each coset stands above its value.`, mixup: R`![sides]
 The same six elements, cut twice: the rows are the $gH$, the lines the $Hg$.`},
         same: [[null, R`A non-empty set $S$ such that $ab^{-1}c \in S$ for all $a, b, c \in S$`, R`This describes cosets without naming any subgroup. The subgroup can be found again as $s^{-1}S$, for any $s$ in $S$.`, "grp.cosets.cosets-characterised"]],
         weak: [["grp.foundations.subgroup", "A subgroup", R`is a coset that contains $e$.`]],
         strong: [["grp.actions.orbits-partition", "An orbit", R`A coset $gH$ is the orbit of $g$ when $H$ moves $G$ by multiplying on the right. In a general orbit the points need not correspond one to one to the elements of the group that moves them.`]],
         else: [
-          ["grp.actions.eg-linear-equation-as-a-torsor", "The solutions of a linear equation", "a case of this", R`Take vectors under addition. What is lost in this translation is scaling: a coset is moved by adding, and nothing is said about multiples.`],
-          ["grp.homs.fibres-of-homomorphism", "A fibre of a homomorphism", "a case of this", R`It is a coset of the kernel. The converse fails: a coset of a subgroup that is not normal is not a fibre of any homomorphism, for in a homomorphism left and right cosets of the kernel agree.`],
-          ["grp.actions.torsor", "A torsor", "carried over by a choice of one point", R`A set that a group moves about, with exactly one element of the group carrying any point to any other. Every coset is one, and every torsor becomes a copy of its group as soon as one point is chosen to be $e$.`]],
+          ["grp.actions.eg-linear-equation-as-a-torsor", "The solutions of a linear equation", "a case of this", R`Take vectors under addition, and an equation that has a solution: without one the set is empty, and no coset. What is lost in this translation is scaling: a coset is moved by adding, and nothing is said about multiples.`],
+          ["grp.homs.fibres-of-homomorphism", "A fibre of a homomorphism, if it is not empty", "a case of this", R`It is a coset of the kernel. The converse fails: a coset $aH$ of a subgroup that is not normal is not a fibre of any homomorphism $f$. For the fibre that contains $a$ is $a\ker f$, and from $aH = a\ker f$ one gets $H = \ker f$, which is normal.`],
+          ["grp.actions.torsor", "A torsor", "carried over by a choice of one point", R`A non-empty set that a group moves about, with exactly one element of the group carrying any point to any other. A coset $gH$ is one, when $h \in H$ moves $x$ to $xh^{-1}$, and every torsor becomes a copy of its group as soon as one point is chosen to be $e$.`]],
         mixup: [
           ["grp.cosets.false-left-coset-is-right-coset", R`$Hg$`, R`In $S_3$ with ${S3H} and $g = (1\,3)$: $gH = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $Hg = \lbrace (1\,3), (1\,3\,2) \rbrace$.`],
           ["grp.cosets.conjugate-subgroup", R`$gHg^{-1}$`, R`is always a subgroup. With the same $g$ and $H$ it is $\lbrace e, (2\,3) \rbrace$.`],
@@ -89,7 +91,7 @@ Look for the place where $H$ had to be a subgroup. There is none. For *any* subs
 *A short page, for a short fact.* What deserves time is the hypothesis that is never used.` },
       { drills: "grp.cosets.cosets-same-size#moves" },
       { h: "The technique" },
-      { tech: [["tech.translate-by-an-element", "Compare by a move that can be undone", R`To show that two sets have the same size, look for a move from one to the other that can be taken back. Nothing has to be counted, so it works for infinite sets too. The same thought shows that all fibres of a homomorphism are alike, and that every orbit of $G$ by left multiplication is a copy of $G$.`]] },
+      { tech: [["tech.translate-by-an-element", "Compare by a move that can be undone", R`To show that two sets have the same size, look for a move from one to the other that can be taken back. Nothing has to be counted, so it works for infinite sets too. The same thought shows that all non-empty fibres of a homomorphism are alike, and that every orbit of $G$ by left multiplication is a copy of $G$.`]] },
       { h: "Its neighbours" },
       { near: {
         beside: {strong: R`![overlap]
@@ -98,10 +100,10 @@ The double cosets of $H = \lbrace e, (1\,2) \rbrace$ in $S_3$.`},
         strong: [[null, R`$|gS| = |S|$ for every subset $S$`, "The same proof gives this. The proposition is the case that is used most."]],
         next: [["grp.cosets.lagrange", "Lagrange’s theorem", R`needs this and also that cosets do not overlap. Neither half is enough alone.`]],
         else: [
-          ["grp.homs.fibres-of-homomorphism", "The fibres of a homomorphism have one size", "a case of this", "They are the cosets of the kernel."],
-          [null, "Parallel lines look alike", "a case of this", R`In $\mathbb{R}^n$ the move is a translation, which also keeps lengths and angles. In a general group nothing is kept but the number of elements.`]],
+          ["grp.homs.fibres-of-homomorphism", "The non-empty fibres of a homomorphism have one size", "a case of this", "They are the cosets of the kernel."],
+          [null, "Parallel lines look alike", "a case of this", R`In $\mathbb{R}^n$ the move is a translation, which also keeps lengths and angles. A general group has neither. What $x \mapsto gx$ does keep in every group is the step $x^{-1}y$ from one element to another.`]],
         mixup: [
-          ["grp.cosets.conjugate-subgroup", R`$gHg^{-1}$ also has the size of $H$`, R`for the same reason, used twice. But the $gHg^{-1}$ all contain $e$ and do not cut $G$.`],
+          ["grp.cosets.conjugate-subgroup", R`$gHg^{-1}$ also has the size of $H$`, R`for the same reason, used twice. But the $gHg^{-1}$ all contain $e$, so different ones overlap, and they do not cut $G$ unless $H = G$.`],
           ["grp.cosets.double-coset", "Double cosets", R`$HgH$ need not all have one size. In $S_3$ with ${S3H} they have $2$ and $4$ elements.`]] } },
       { h: "A problem" },
       { problem: { id: "grp.cosets.cosets-same-size/fixed-set", title: "A set that is carried onto itself", q: R`Let $S$ be a finite non-empty subset of a group, not necessarily a subgroup, and suppose that $gS = S$ for some $g$. Show that $g$ has finite order, and that this order divides $|S|$.`,
@@ -121,7 +123,7 @@ For right cosets the test is $ab^{-1} \in H$.`,
       { h: "In use" },
       { side: R`![names]
 A coset has as many names as elements. The test tells you when two names mean the same.` },
-      { say: R`Two sets, perhaps infinite, are compared by computing one element. In $S_3$ let ${S3H}. Are $(1\,3)H$ and $(1\,2\,3)H$ the same? Compute $(1\,3)^{-1}(1\,2\,3) = (1\,2)$. It is in $H$, so they are. In $\mathbb{Z}$ with $H = 7\mathbb{Z}$, the test $-a + b \in 7\mathbb{Z}$ says that $a$ and $b$ leave the same remainder.
+      { say: R`Two sets, perhaps infinite, are compared by computing one element. In $S_3$ let ${S3H}. Are $(1\,3)H$ and $(1\,2\,3)H$ the same? Compute, from right to left, $(1\,3)^{-1}(1\,2\,3) = (1\,2)$. It is in $H$, so they are. In $\mathbb{Z}$ with $H = 7\mathbb{Z}$, the test $-a + b \in 7\mathbb{Z}$ says that $a$ and $b$ leave the same remainder.
 
 On which side does the inverse go? There is nothing to remember. To undo $aH$, multiply it on the left by $a^{-1}$: from $aH = bH$ comes $H = a^{-1}bH$. For $Ha = Hb$ one has to work from the right.` },
       { drills: "grp.cosets.coset-equality#test" },
@@ -139,22 +141,22 @@ If $h = a^{-1}b$ is in $H$, then $b = ah$ and $bH = a(hH)$. Now $hH = H$: produc
       { h: "Techniques" },
       { tech: [
         ["tech.turn-coset-equality-into-membership", "Turn an equation between sets into a membership", R`Reach for it whenever $aH = bH$ occurs in a hypothesis or in a goal. As a hypothesis it gives you an element of $H$ to work with. As a goal it leaves you one product to compute.`],
-        ["tech.check-well-definedness", "Check that a rule on cosets is a rule", R`If a map is given by $gH \mapsto f(g)$, suppose $a^{-1}b \in H$ and show $f(a) = f(b)$. The test is how the supposition enters.`]] },
+        ["tech.check-well-definedness", "Check that a rule on cosets is a rule", R`If a map is given by $gH \mapsto f(g)$, suppose $a^{-1}b \in H$ and show $f(a) = f(b)$. The test is how the supposition enters.`],
+        ["grp.order.kernel-of-a-map", "Read a coset as a fibre", R`For any map, $a$ and $b$ are in one fibre exactly when $f(a) = f(b)$. That is true by definition and says nothing about cosets. The criterion is what identifies the fibres of $f(g) = gH$: the one over $aH$ is $\lbrace g : gH = aH \rbrace = aH$.`]] },
       { drills: "grp.cosets.coset-equality#welldefined" },
       { h: "Its neighbours" },
       { near: {
         beside: {else: R`![where4]
 $S_4$ moves the numbers $1$ to $4$. Two permutations are in one coset of the stabiliser of $4$ when they send $4$ to the same place.`, mixup: R`![sides]
 $(1\,3)$ and $(1\,2\,3)$ are in one row, and on different lines.`},
-        same: [["grp.cosets.left-cosets-partition", "Different left cosets do not meet", R`Each follows quickly from the other: if $b \in aH$, then $b$ is in $aH$ and in $bH$, and cosets that meet are equal.`]],
-        strong: [["grp.order.kernel-of-a-map", R`For any map $f$: $a$ and $b$ are in one fibre exactly when $f(a) = f(b)$`, R`This is true by definition. The proposition is the work of recognising the fibres of $g \mapsto gH$.`]],
+        same: [["grp.cosets.left-cosets-partition", "Different left cosets do not meet", R`Each follows quickly from the other. If different cosets do not meet and $b \in aH$, then $b$ is in $aH$ and in $bH$, so these are equal. If the criterion holds and $x \in aH \cap bH$, then $aH = xH = bH$.`]],
         else: [
           ["grp.homs.fibres-of-homomorphism", R`$f(a) = f(b)$ exactly when $a^{-1}b \in \ker f$`, "a case of this", R`for a homomorphism $f$, with $H = \ker f$.`],
           ["grp.actions.transporter-is-coset", R`$a \cdot x = b \cdot x$ exactly when $a^{-1}b$ leaves $x$ alone`, "a case of this", R`for a group moving a set, with $H$ the stabiliser of $x$. And the proposition is a case of it in turn: let $G$ move its cosets and take $x = H$. So the two say the same in two languages.`],
           [null, R`Two solutions of $Ax = b$ differ by a solution of $Ax = 0$`, "a case of this", "for vectors under addition."]],
         mixup: [
-          [null, R`$ab^{-1} \in H$`, R`tests $Ha = Hb$. In $S_3$ with ${S3H}, $a = (1\,3)$, $b = (1\,2\,3)$: $a^{-1}b = (1\,2)$ is in $H$, and $ab^{-1} = (2\,3)$ is not.`],
-          [null, R`$ab \in H$`, R`has no meaning for cosets of $a$ and $b$. It says $a^{-1}H = bH$.`]] } },
+          [null, R`$ab^{-1} \in H$`, R`tests $Ha = Hb$. In $S_3$, composed from right to left, with ${S3H}, $a = (1\,3)$, $b = (1\,2\,3)$: $a^{-1}b = (1\,2)$ is in $H$, and $ab^{-1} = (2\,3)$ is not.`],
+          [null, R`$ab \in H$`, R`does not in general test whether $aH = bH$. It says $a^{-1}H = bH$. (Where every element is its own inverse, the two are the same.)`]] } },
       { h: "Problems" },
       { problem: "x.grp.cosets.cosets.03" },
       { problem: "x.grp.cosets.index.14" },
@@ -168,7 +170,7 @@ $(1\,3)$ and $(1\,2\,3)$ are in one row, and on different lines.`},
       { h: "What it says and what it does not" },
       { side: R`![sides]
 The three left cosets are the rows. The lines join the right cosets: another cut of the same group.` },
-      { say: R`In $S_3$ let ${S3H}. The six products $gH$ are only three sets, $\lbrace e, (1\,2) \rbrace$, $\lbrace (1\,3), (1\,2\,3) \rbrace$ and $\lbrace (2\,3), (1\,3\,2) \rbrace$, and they use up the group.
+      { say: R`In $S_3$, composed from right to left, let ${S3H}. The six products $gH$ are only three sets, $\lbrace e, (1\,2) \rbrace$, $\lbrace (1\,3), (1\,2\,3) \rbrace$ and $\lbrace (2\,3), (1\,3\,2) \rbrace$, and they use up the group.
 
 It speaks of the *different* cosets. The $gH$, one for each $g$, overlap all the time, because many of them are the same set. And it does not say that the pieces are equal in size. That is true as well, and it is [[grp.cosets.cosets-same-size]].` },
       { drills: "grp.cosets.left-cosets-partition#which" },
@@ -180,7 +182,7 @@ Say $a \sim b$ when $a^{-1}b \in H$. Then $a \sim a$ because $e \in H$; $a \sim 
         ["By an overlap", R`![steps]
 
 Each $g$ is in $gH$. If $aH$ and $bH$ share an element, then $ah = bk$ with $h, k \in H$, so $a = bkh^{-1}$ and $aH = b(kh^{-1})H = bH$.`],
-        ["By an action", R`![moveelements]
+        ["By an action", R`![moveright]
 
 Let $H$ move the set $G$: the element $h$ sends $g$ to $gh^{-1}$. The orbit of $g$ is $gH$, and the orbits of any action partition the set that is moved.`]] },
       { table: { head: ["", "Relation", "Overlap", "Action"], rows: [
@@ -205,19 +207,19 @@ Let $H$ move the set $G$: the element $h$ sends $g$ to $gh^{-1}$. The orbit of $
       { h: "Its neighbours" },
       { near: {
         beside: {else: R`![line]
-Two of the parallel lines. Every point of the plane is on exactly one.`, mixup: R`![overlap]
+Two of the parallels to $H$. Every point of the plane is on exactly one line of the whole family.`, mixup: R`![overlap]
 $S = \lbrace 0, 1, 2 \rbrace$ and $1 + S$ in $\mathbb{Z}/4$.`},
         same: [["grp.cosets.coset-equality", R`$aH = bH$ exactly when $b \in aH$`, "Each follows from the other in a line."]],
         strong: [
-          [null, R`If $S$ contains $e$, its different left translates never overlap *exactly* when $S$ is a subgroup`, R`The proposition is one direction. For the other: if $s \in S$, then $s^{-1}S$ and $S$ both contain $e$, so $s^{-1}S = S$.`],
+          [null, R`If $S$ contains $e$, its different left translates never overlap *exactly* when $S$ is a subgroup`, R`The proposition is one direction. For the other: if $s \in S$, then $s^{-1}S$ and $S$ both contain $e$, so $s^{-1}S = S$. This says that $s^{-1}t \in S$ for all $s, t \in S$, which is enough for a subgroup.`],
           ["grp.actions.orbits-partition", "The orbits of an action partition the set", "The proposition is the case of $H$ moving $G$ by multiplication."],
           ["grp.order.equivalence-and-partition", "The classes of an equivalence relation partition the set", "This is more general and knows nothing of groups."]],
         next: [["grp.cosets.lagrange", "Lagrange’s theorem", "adds that the pieces have one size, and counts."]],
         else: [
           [null, "Parallel lines fill the plane", "a case of this", "Take a line through the origin in the plane under addition."],
-          ["grp.order.kernel-of-a-map", "The fibres of any map partition its domain", "this is a case of it", R`with the map $g \mapsto gH$. And every partition comes from a map in this way: send each element to its piece.`]],
+          ["grp.order.kernel-of-a-map", "The non-empty fibres of any map partition its domain", "this is a case of it", R`with the map $g \mapsto gH$. And every partition comes from a map in this way: send each element to its piece.`]],
         mixup: [
-          ["grp.cosets.false-translates-of-any-subset-partition", "The translates of any subset", R`all have one size and cover the group, and yet may overlap: $\lbrace 0, 1, 2 \rbrace$ in $\mathbb{Z}/4$.`],
+          ["grp.cosets.false-translates-of-any-subset-partition", "The translates of a non-empty subset", R`all have one size and cover the group, since $x = (xs^{-1})s$ for any $s \in S$, and yet they may overlap: $\lbrace 0, 1, 2 \rbrace$ in $\mathbb{Z}/4$.`],
           ["grp.cosets.double-coset", "Double cosets", "partition the group too, into pieces that may have different sizes."]] } },
       { h: "A problem" },
       { problem: { id: "grp.cosets.left-cosets-partition/two-cuts", title: "Two cuts at once", q: R`Let $H$ and $K$ be subgroups of $G$. Cut $G$ into the left cosets of $H$, and also into the left cosets of $K$. Show that where a piece of the first cut meets a piece of the second, they meet in a left coset of $H \cap K$. What does this say in $\mathbb{Z}$, with $H = 4\mathbb{Z}$ and $K = 6\mathbb{Z}$?`,
@@ -249,24 +251,24 @@ $Y$ may have points that are not reached. The rule counts the others.` },
         [R`“that is not empty”`, R`The rule would hardly ever apply: a map that is not onto has empty fibres.`],
         [R`$f(X)$, and write $Y$`, R`False: the map from $\lbrace 1, 2 \rbrace$ to $\lbrace 1, 2, 3 \rbrace$ with $f(x) = x$ has $m = 1$, and $2 \ne 1 \cdot 3$.`],
         [R`“has $m$ elements”, the same $m$ for all`, R`Only a sum is left: $|X|$ is the sum of the sizes of the fibres. This always holds.`],
-        [R`“finite”`, R`The equation loses its meaning, but this survives: if every non-empty fibre is in bijection with one set $F$, choose a bijection for each, and $X$ is in bijection with $f(X) \times F$.`]] } },
+        [R`“finite”`, R`One can no longer divide to find the size of the image, but this survives: if every non-empty fibre is in bijection with one set $F$, choose a bijection for each, and $X$ is in bijection with $f(X) \times F$.`]] } },
       { h: "The proof, and how one would find it" },
       { say: R`Each $x$ is in one fibre, the one over $f(x)$. So $|X|$ is the sum of the sizes of the non-empty fibres. There are $|f(X)|$ of them, and each contributes $m$.
 
-It is hardly a theorem. The skill lies elsewhere: in finding the map, and in proving that its fibres are alike. In practice the second part nearly always goes in the same way. One finds something that moves each fibre onto any other, or something that moves about inside a single fibre and reaches each of its points exactly once.` },
+It is hardly a theorem. The skill lies elsewhere: in finding the map, and in proving that its fibres are alike. In practice the second part nearly always goes in the same way. One finds a move that carries each non-empty fibre onto any other and can be undone, or something that moves about inside a single fibre and reaches each of its points exactly once.` },
       { tech: [["tech.count-by-fibres", "Count by fibres", R`Reach for it when a set is hard to count and an easier one maps onto it; when a formula is a quotient; or when you hear yourself say “but then each is counted several times”. Then ask three questions. What is the map? What is one fibre? Why are the others like it?`]] },
       { h: "Where it is at work" },
       { say: R`These are not similar theorems. They are this one proposition, with different maps.` },
-      { table: { head: ["Statement", "Map", "Fibre", "$m$"], rows: [
+      { table: { head: ["Statement", "Map", "Fibre over a point of the image", "$m$"], rows: [
         ["[[grp.cosets.lagrange]]", R`$G \to G/H$, $g \mapsto gH$`, "a coset of $H$", "$|H|$"],
         ["[[grp.actions.orbit-stabiliser-finite-count]]", R`$G \to X$, $g \mapsto g \cdot x$`, "a coset of the stabiliser of $x$", "$|G_x|$"],
         ["the image of a homomorphism", R`$f : G \to K$`, "a coset of the kernel", R`$|\ker f|$`],
-        ["[[grp.cosets.product-formula]]", R`$H \times K \to G$, $(h, k) \mapsto hk$`, R`a copy of $H \cap K$`, R`$|H \cap K|$`],
-        ["subsets with $k$ elements", R`orderings of $n$ things $\to$ the set of the first $k$`, "the orderings that begin with these $k$", "$k!\\,(n-k)!$"]] } },
+        ["[[grp.cosets.product-formula]]", R`$H \times K \to G$, $(h, k) \mapsto hk$`, R`over $ab$: the pairs $(ax, x^{-1}b)$ with $x \in H \cap K$`, R`$|H \cap K|$`],
+        [R`subsets with $k$ elements, $0 \le k \le n$`, R`orderings of $n$ things $\to$ the set of the first $k$`, "the orderings that begin with these $k$", "$k!\\,(n-k)!$"]] } },
       { write: "grp.order.uniform-fibres/choose", size: "short", title: "Find the map",
         q: R`How many ways are there to split six people into three pairs, when the pairs have no names? Give the map, one fibre, and the answer.`,
         hints: ["Start from the orderings of the six people.", "Pair the first with the second, the third with the fourth, the fifth with the sixth. Which orderings give the same split?"],
-        model: R`Send each of the $6! = 720$ orderings to the split $\lbrace$first two, next two, last two$\rbrace$. Two orderings give the same split when they differ by exchanging people within pairs, in $2^3 = 8$ ways, and by reordering the three pairs, in $3! = 6$ ways. So every fibre has $48$ elements, and there are $720/48 = 15$ splits.
+        model: R`Send each of the $6! = 720$ orderings to the split $\lbrace$first two, next two, last two$\rbrace$. Two orderings give the same split when they differ by exchanging people within pairs, in $2^3 = 8$ ways, and by reordering the three pairs, in $3! = 6$ ways. Every split is reached: write its three pairs one after the other, in any order. So every fibre has $48$ elements, and there are $720/48 = 15$ splits.
 
 ![pairs]`,
         points: ["It names the set that is counted first, and the map.", R`It explains why a fibre has $48$ elements, with both reasons.`, "It says that every split is reached."], mistakes: [R`Divides only by $2^3$, or only by $3!$.`],
@@ -276,15 +278,15 @@ It is hardly a theorem. The skill lies elsewhere: in finding the map, and in pro
         beside: {same: R`![fibres]
 The map sends each leaf to one point. Forget the points, and the classes of a relation are left.`, weak: R`![half]
 Every fibre is a single point.`},
-        same: [["grp.order.counting-by-classes", "Counting by classes of one size", R`An equivalence relation in the place of the map. Pass from one to the other by “$x \sim x'$ when $f(x) = f(x')$”.`]],
+        same: [["grp.order.counting-by-classes", "Counting by classes of one size", R`An equivalence relation in the place of the map. From a map, say that $x \sim x'$ when $f(x) = f(x')$. From a relation, send $x$ to its class.`]],
         strong: [[null, R`$|X| = \sum_y |f^{-1}(y)|$ for every map`, "It asks for nothing and says less that is useful: the sizes still have to be found one by one."],
           ["grp.order.uniform-fibres", R`The bijection $X \to f(X) \times F$`, "holds for infinite sets too, once a bijection to $F$ is given for each fibre."]],
         weak: [[null, "A bijection preserves the number of elements", R`This is the case $m = 1$, with $f$ onto.`]],
         else: [
-          ["grp.linear.rank-nullity", R`$\dim V = \dim \ker f + \dim f(V)$ for a linear map`, "carried over by counting vectors, over a finite field", R`If the field has $q$ elements, a space of dimension $d$ has $q^d$ vectors. The product of numbers becomes a sum of exponents. Over an infinite field there is nothing to count, and the theorem needs a proof of its own.`],
-          [null, "A covering space with $n$ sheets", "only alike", R`Every fibre has $n$ points, and for finitely many points it is this proposition. In general nothing is counted: what is multiplied by $n$ is another number, the Euler characteristic, where it is defined.`]],
+          ["grp.linear.rank-nullity", R`$\dim V = \dim \ker f + \dim f(V)$ for a linear map`, "carried over by counting vectors, over a finite field", R`Let $V$ have finite dimension. If the field has $q$ elements, a space of dimension $d$ has $q^d$ vectors, because a vector is given by its $d$ coordinates in a basis. The product of numbers becomes a sum of exponents. Over an infinite field there is nothing to count, and the theorem needs a proof of its own.`],
+          ["top.surfaces.coverings", "A covering of a closed surface with $n$ sheets", "only alike", R`Every fibre has $n$ points, but there are infinitely many points, and no number of points to multiply. What is multiplied by $n$ is another number, the Euler characteristic: cut the surface below into small enough pieces, and above each corner, edge and face lie $n$ copies of it.`]],
         mixup: [
-          [null, "“$f$ is a homomorphism”", R`is a sufficient reason for equal fibres, not a necessary one. The map $(h, k) \mapsto hk$ is usually no homomorphism, and its fibres are equal.`],
+          [null, "“$f$ is a homomorphism”", R`is a sufficient reason for non-empty fibres of one size, not a necessary one. The non-empty fibres of $(h, k) \mapsto hk$, from $H \times K$ to $G$, all have the size of $H \cap K$. Yet this map is a homomorphism only if every element of $H$ commutes with every element of $K$. For $H = K = S_3$ it is not.`],
           ["comb.ramsey.pigeonhole", "The pigeonhole principle", R`From $|X| > m\,|Y|$ it concludes that *some* fibre has more than $m$ elements. Here *all* fibres are known, and the sizes of the sets are concluded.`]] } },
       { h: "A problem" },
       { problem: { id: "grp.order.uniform-fibres/necklaces", title: "A quotient that counts nothing", q: R`A necklace has four beads, each black or white, and may be turned but not flipped. There are $2^4 = 16$ strings of four beads, and four turns. Why is the number of necklaces not $16/4$? How many are there, and what should be done in place of dividing by $4$?`,
@@ -323,15 +325,15 @@ The left cosets of $H$ partition $G$, and $h \mapsto gh$ is a bijection from $H$
 $G$ moves its cosets: $g$ sends $xH$ to $gxH$. The orbit of $H$ is the set of all cosets, and the elements that leave $H$ where it is are those of $H$. The orbit–stabiliser formula says $|G| = |\text{orbit}| \cdot |\text{stabiliser}| = [G:H] \cdot |H|$.`],
         ["By moving the elements", R`![moveelements]
 
-$H$ moves the set $G$: $h$ sends $g$ to $hg$. If $hg = g$ then $h = e$, so each orbit has $|H|$ elements. The orbits are the right cosets $Hg$. Inversion pairs $gH$ with $Hg^{-1}$, so there are $[G:H]$ of these.`]] },
+$H$ moves the set $G$: $h$ sends $g$ to $hg$. The orbit of $g$ is the set of all $hg$, the right coset $Hg$. If $hg = h'g$ then $h = h'$, so $h \mapsto hg$ is a bijection from $H$ to the orbit, and each orbit has $|H|$ elements. Inversion pairs $gH$ with $Hg^{-1}$, so there are $[G:H]$ of these.`]] },
       { table: { head: ["", "Equal pieces", "Moving the cosets", "Moving the elements"], rows: [
         ["Which map has these pieces as fibres?", R`$g \mapsto gH$`, R`$g \mapsto g \cdot H = gH$, the same one`, R`$g \mapsto Hg$`],
         ["Why are the pieces alike?", R`$x \mapsto ba^{-1}x$ carries $aH$ to $bH$`, "each is a coset of the stabiliser, so for the same reason", R`$H$ reaches each point of a piece exactly once`],
         ["What must be known", "cosets", "the orbit–stabiliser formula", "orbits, and that inversion exchanges the two sides"],
-        ["What it becomes when one lets go of $H \\le G$", R`$G$ is in bijection with $T \times H$, for infinite $G$ too`, "a formula for the size of every orbit", R`if a finite group moves a finite set and only $e$ leaves any point where it is, then the order of the group divides the size of the set`]] } },
-      { say: R`The first two are one proof. The second gives the map $g \mapsto gH$ a new name, and then uses a formula whose proof counts its fibres. Before one quotes that formula here, one has to ask how it was proved: many books prove it *from* Lagrange’s theorem, and then the argument runs in a circle.
+        ["Which hypothesis can be changed, and what one gets", R`Let $G$ be infinite and keep the subgroup. Choose one element in each left coset, and call the set of them $T$: then $G$ is in bijection with $T \times H$`, R`Let the finite group $G$ move any set, in place of its cosets: a formula for the size of every orbit`, R`Let the finite group $H$ move any finite set, in place of $G$, so that only $e$ leaves any point where it is: then $|H|$ divides the size of the set`]] } },
+      { say: R`The first two are one proof, if the orbit–stabiliser formula is proved by [counting fibres](/atom/grp.actions.lagrange-and-orbit-stabiliser-which-proves-which). Then the second only gives the map $g \mapsto gH$ a new name. Before one quotes that formula here, one has to ask how it was proved: many books prove it *from* Lagrange’s theorem, and then the argument runs in a circle.
 
-The third is different. The subgroup is on the moving side, and $G$ is only a set that is moved. This is why it is the one that goes further.`, why: R`*Compare them for a reason.* Two things are at stake: a circle that is easy to walk into, and which proof to take along to the next problem.` },
+The third is different. The subgroup is on the moving side, and $G$ is only a set that is moved. So it goes on to sets that are not groups. The first goes on to infinite groups, and the second to every action. Each goes further, in its own direction.`, why: R`*Compare them for a reason.* Two things are at stake: a circle that is easy to walk into, and which proof to take along to the next problem.` },
       { drills: "grp.cosets.lagrange#carry" },
       { write: "grp.cosets.lagrange/from-memory", size: "proof", title: "From memory", q: R`Prove the theorem without looking back. Then mark the line that would fail if $H$ were only a subset.`, hints: WHOLE_PROOF.hints, model: WHOLE_PROOF.model, points: WHOLE_PROOF.points, mistakes: WHOLE_PROOF.mistakes },
       { h: "Techniques" },
@@ -344,14 +346,14 @@ The third is different. The subgroup is on the moving side, and $G$ is only a se
         beside: {strong: R`![tower]
 Three cosets of $H$, each cut into two cosets of $K$: $6 = 3 \cdot 2$.`, mixup: R`![room]
 Why $A_4$ has no subgroup with $6$ elements: it would have to contain all eight $3$-cycles.`},
-        same: [[null, "In a finite group, any two left cosets of a subgroup have the same number of elements, and different ones do not meet", "This is what the theorem says before counting. Counting forgets which element is where."]],
+        same: [[null, "In a finite group, any two left cosets of a subgroup have the same number of elements, and different ones do not meet", R`This gives the theorem, since the cosets cover $G$ and $|H|$ is one of the sizes. Back again: each coset has $|H|$ elements, because translation can be undone. The cosets cover $G$, and by the theorem their sizes add up to $|G|$. If two of them overlapped, the sum would be larger.`]],
         strong: [["grp.cosets.index-multiplicative", R`The tower law: $[G:K] = [G:H][H:K]$ for $K \le H \le G$`, R`Take $K = \lbrace e \rbrace$ to get the theorem back. The law also holds for infinite groups.`]],
         weak: [["grp.foundations.order-divides-group-order", "The order of an element divides the order of the group", R`This is the case of the subgroup of all powers of $g$. It says nothing about subgroups that need more than one generator.`]],
         else: [
-          ["fld.tower.degree", R`$[M:K] = [M:L]\,[L:K]$ for fields $K \subseteq L \subseteq M$`, "carried over by Galois theory, when M over K is finite and Galois", R`Then a field between $K$ and $M$ corresponds to a subgroup, and degrees become indices. Without Galois the formula is still true and is proved with bases, not with cosets.`],
-          ["grp.linear.rank-nullity", R`$\dim V = \dim W + \dim V/W$`, "carried over by counting vectors, over a finite field", R`$V$ is a group under addition and $W$ a subgroup, and $|V| = q^{\dim V}$. Over other fields it is only alike.`]],
+          ["fld.tower.degree", R`$[M:K] = [M:L]\,[L:K]$ for fields $K \subseteq L \subseteq M$`, "carried over by Galois theory, when M over K is finite and Galois", R`Let $G$ be the Galois group of $M$ over $K$, and $H$ the one of $M$ over $L$. Then $[M:K] = |G|$, $[M:L] = |H|$ and $[L:K] = [G:H]$, and $H$ need not be normal. Without Galois the formula is still true and is proved with bases, not with cosets.`],
+          ["grp.linear.rank-nullity", R`$\dim V = \dim W + \dim V/W$`, "carried over by counting vectors, over a finite field", R`Let $V$ have finite dimension, over a field with $q$ elements. $V$ is a group under addition and $W$ a subgroup, and $|V| = q^{\dim V}$. (It is rank–nullity for the map $V \to V/W$.) Over other fields it is only alike.`]],
         mixup: [
-          ["grp.cosets.false-converse-of-lagrange", "Its converse", R`False: $A_4$ has $12$ elements and no subgroup with $6$. It is [true for commutative groups](/atom/grp.abelian.converse-of-lagrange), and for divisors that are powers of a prime it is Sylow’s theorem.`],
+          ["grp.cosets.false-converse-of-lagrange", "Its converse", R`False: $A_4$ has $12$ elements and no subgroup with $6$. It is [true for commutative groups](/atom/grp.abelian.converse-of-lagrange), and for divisors that are powers of a prime: Sylow’s theorem gives a subgroup for the largest power, and [inside it there is one for each smaller power](/atom/grp.pgroups.subgroups-of-every-order).`],
           ["grp.actions.cauchy", "Cauchy’s theorem", R`goes the other way: from a prime divisor of $|G|$ it *produces* an element. Lagrange goes from an element to a divisor.`],
           ["grp.cosets.false-double-coset-size-divides-order", "The same for double cosets", R`False: in $S_3$ there is a double coset with $4$ elements.`]] } },
       { h: "Problems" },

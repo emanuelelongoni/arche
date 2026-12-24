@@ -20,7 +20,9 @@ piles:
       about:
       - grp.cosets.lagrange
       - grp.cosets.false-converse-of-lagrange
-      needs: []
+      needs:
+      - permutations
+      - remainders
       world: any
       load: 1
       belief: Every divisor of the order belongs to a subgroup.
@@ -32,11 +34,11 @@ piles:
     - If there is one, it has two cosets.
     - There is none.
     notes:
-    - 'Not in $A_4$, which has $12$ elements.'
+    - 'Not in $A_4$, the group of the even permutations of four things, which has $12$ elements.'
     - 'The theorem does not count subgroups. The group of symmetries of a regular hexagon has $12$ elements and
       three subgroups with $6$.'
     - ''
-    - '$\mathbb{Z}/12$ has one.'
+    - '$\mathbb{Z}/12$ has one: the even residues.'
     answer: 2
     explanation: The theorem starts from a subgroup. It never produces one.
     lean:
@@ -78,21 +80,21 @@ piles:
       capability: explain
       about:
       - grp.cosets.lagrange
-      needs:
-      - remainders
-      world: Z/n
+      needs: []
+      world: any
       load: 1
       belief: A set of the right size is a subgroup.
     form: yesno
-    question: '$S$ is a subset of $G$ containing $e$, and $|S|$ divides $|G|$. Must $S$ be a subgroup?'
+    question: '$S$ is a subset of a finite group $G$ and contains $e$, and $|S|$ divides $|G|$. Must $S$ be a subgroup?'
     answer: false
-    explanation: '$\lbrace 0, 1 \rbrace$ in $\mathbb{Z}/4$. Divisibility is a necessary condition only.'
+    explanation: 'Let $G$ consist of the four powers $e, g, g^2, g^3$ of one element. Then $\lbrace e, g \rbrace$
+      has $2$ elements, and it misses the product $g \cdot g$. Divisibility is a necessary condition only.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Lagrange.lean
       declaration: Arche.Drills.Items.Lagrange.size_of_a_subset
-      scope: 'It is false that every subset containing e whose size divides |G| is a subgroup: {0, 1} in Z/4 has
-        2 elements and is no subgroup.'
+      scope: 'It is false that every subset containing e whose size divides |G| is a subgroup: {0, 1} in Z/4, which
+        is {e, g} in additive writing, has 2 elements and is no subgroup.'
   - id: grp.cosets.lagrange/sixth-power
     marks:
       purpose: what-lagrange-does-not-say
@@ -121,8 +123,8 @@ piles:
 - name: carry
   title: Which proof would you take along?
   show: 3
-  note: '*What is a second proof good for?* The statement is no truer for having three. But each proof can do something
-    that the others cannot, and here is where one finds out.'
+  note: '*What is a second proof good for?* The statement is no truer for having three. But each proof shows something
+    of its own most directly, and that is what one takes along to the next problem.'
   items:
   - id: grp.cosets.lagrange/seven-elements-move
     marks:
@@ -143,9 +145,9 @@ piles:
     - Moving the elements
     answer: 2
     explanation: |-
-      There is no larger group here of which the seven elements are a subgroup. The set is cut into orbits, and each has $7$ points: the third proof, word for word.
+      No larger group is given here, and none is needed. The set is cut into orbits, and each has $7$ points: the third proof, word for word.
 
-      ![moveelements]
+      ![seven]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Lagrange.lean
@@ -164,8 +166,8 @@ piles:
       world: any
       load: 2
     form: choice
-    question: '$H$ is a subgroup of a finite group $G$. Show that the number of different subgroups $gHg^{-1}$ divides
-      $|G|$.'
+    question: '$H$ is a subgroup of a finite group $G$. The number of different subgroups $gHg^{-1}$ divides $|G|$.
+      Which proof shows this when one follows the orbit of $H$ under conjugation?'
     options:
     - Equal pieces
     - Moving the cosets
@@ -174,15 +176,15 @@ piles:
     explanation: |-
       They are one orbit: $G$ moves its subgroups by $K \mapsto gKg^{-1}$. In the second proof the size of an orbit times the size of a stabiliser is $|G|$, whatever is moved.
 
-      ![movecosets]
+      ![moveconjugates]
     lean:
       status: certified
       path: lean/Arche/Drills/Items/Lagrange.lean
       declaration: Arche.Drills.Items.Lagrange.conjugates_of_h
-      scope: 'For every finite group G and subgroup H, the number of conjugates of H times the number of g with
-        gHg^{-1} = H is |G|, so the number of conjugates divides |G|. It is proved by the action on subgroups, and
-        uses that G is finite, as the question says. That this option is the right choice of tool or proof is a
-        judgement and is not proved.'
+      scope: For every finite group G and subgroup H, the number of conjugates of H times the number of g with gHg^{-1}
+        = H is |G|, so the number of conjugates divides |G|. It is proved by the action on subgroups, and uses that
+        G is finite, as the question says. That this option is the right choice of tool or proof is a judgement
+        and is not proved.
   - id: grp.cosets.lagrange/infinite-coordinates
     marks:
       purpose: choose-the-proof
@@ -195,14 +197,14 @@ piles:
       load: 2
     form: choice
     question: '$G$ is infinite and $H \le G$. Find a set $T$ such that every $g \in G$ is $th$ in exactly one way,
-      with $t \in T$ and $h \in H$.'
+      with $t \in T$ and $h \in H$. Which proof gives $T$ directly, by a choice from each of its pieces?'
     options:
     - Equal pieces
     - Moving the cosets
     - Moving the elements
     answer: 0
     explanation: |-
-      Choose one element $t$ in each left coset. Every $g$ is $th$ in exactly one way. The first proof uses finiteness only to turn this into numbers. (The third would give $g = ht$, with one element from each right coset.)
+      Choose one element $t$ in each left coset. Every $g$ is $th$ in exactly one way. The first proof uses finiteness only to turn this into numbers. (The third, as it stands, cuts $G$ into right cosets and gives $g = ht$. Let $h$ move $g$ to $gh^{-1}$ instead, and it gives left cosets too.)
 
       ![pieces]
     lean:

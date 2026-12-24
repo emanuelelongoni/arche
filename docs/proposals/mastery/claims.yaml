@@ -195,8 +195,7 @@
     scope: 'Exactly 16 subsets of Z/12 with three elements, one of them 0, tile Z/12 by four translates: those whose
       elements leave three different remainders modulo 3. {0, 1, 2} tiles and {0, 1, 3} does not. In every tiling
       S + T with such an S, T has four elements and one of S and T equals its translate by some t ≠ 0. The proof
-      uses a finite search checked by the kernel. Tilings with other S, and the remark about Hajós and 72, are not
-      covered.'
+      uses a finite search checked by the kernel. Tilings with other S are not covered.'
 - id: not-a-subgroup-no-relation
   where: page Coset, table of rivals
   claim: For a subset S of a group, if “a⁻¹b is in S” is an equivalence relation then S is a subgroup.
@@ -248,8 +247,8 @@
       and |G| = |ker f| · |f(G)|, by counting the fibres.
 - id: subsets
   where: page Uniform fibres
-  claim: The map from the orderings of n things to the set of the first k has k!(n−k)! orderings over each set of
-    k things.
+  claim: For 0 ≤ k ≤ n, the map from the orderings of n things to the set of the first k has k!(n−k)! orderings
+    over each set of k things.
   lean:
     status: certified
     path: lean/Arche/Drills/Claims/Remarks.lean
@@ -266,3 +265,99 @@
     scope: The dihedral group with 12 elements has exactly three subgroups with 6 elements (the proof is that of
       the drill twelve-and-six). The group is Mathlib's DihedralGroup 6; that it is the symmetry group of a regular
       hexagon is taken as known.
+- id: seventy-two
+  where: assignment "Which sets tile?", note
+  claim: In Z/72 the sets S = {0, 8, 16, 18, 26, 34} and T = {0, 1, 5, 24, 25, 29, 30, 36, 49, 53, 60, 66} form
+    a tiling, and neither is periodic.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tiles.lean
+    declaration: Arche.Drills.Claims.Tiles.seventy_two
+    scope: Every element of Z/72 is s + t in exactly one way, and neither set equals its translate by any x ≠ 0.
+      By computation checked by the kernel. That no smaller n has such a tiling is quoted (Sands 1962, by way of
+      MathWorld, “Hajós Group”) and not covered.
+- id: union-of-cosets
+  where: assignment "Which sets tile?", part 3
+  claim: If a shift by t leaves a set T in a commutative group as it is, then T is a union of cosets of the subgroup
+    that t generates.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tiles.lean
+    declaration: Arche.Drills.Claims.Tiles.union_of_cosets
+    scope: For every subset T of every group and every t, tT = T exactly when T is the union of the right cosets
+      Cg, g in T, of the subgroup C of all powers of t. In a commutative group, tT = T makes T the union of the
+      cosets gC. That C has more than one element when t ≠ e is not stated.
+- id: shifts-tile
+  where: assignment "Which sets tile?", part 2
+  claim: In a commutative group, S tiles with the shifts T exactly when every element is t + s in exactly one way;
+    and then T tiles with the shifts S.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tiles.lean
+    declaration: Arche.Drills.Claims.Tiles.shifts_tile
+    scope: 'For any subsets S, T of any commutative group, finite or not: (s, t) ↦ s + t is a bijection from S ×
+      T to G exactly when the translates t + S, t in T, cover G and those for different t are disjoint. Then S and
+      T are not empty, and the same holds with S and T exchanged.'
+- id: product-map
+  where: page Uniform fibres, table and neighbours
+  claim: For subgroups H, K of a group, the fibre of (h, k) ↦ hk over ab consists of the pairs (ax, x⁻¹b) with x
+    in H ∩ K. The map is a homomorphism exactly when every element of H commutes with every element of K.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Remarks.lean
+    declaration: Arche.Drills.Claims.Remarks.product_map
+    scope: For any subgroups H, K of any group, the fibre over ab consists exactly of these pairs, and x ↦ (ax,
+      x⁻¹b) is a bijection from H ∩ K to it. The map is a homomorphism exactly when every element of H commutes
+      with every element of K. The formula |HK| · |H ∩ K| = |H| · |K| is not stated.
+- id: conjugates
+  where: pages Coset and Same size
+  claim: All conjugates gHg⁻¹ contain e, and they partition G exactly when H = G. And haH = aH exactly when a⁻¹ha
+    is in H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.conjugates
+    scope: 'For every subgroup H of every group: all conjugates contain e, so no two are disjoint; they partition
+      G exactly when H = G; and haH = aH exactly when a⁻¹ha is in H. That a conjugate is a subgroup is proved in
+      left_is_right.'
+- id: right-mirror
+  where: page Coset, table of rivals
+  claim: Let ~ be an equivalence relation on a group that right multiplication respects. Then its classes are the
+    right cosets of a subgroup, and conversely. Left multiplication need not respect them.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.right_mirror
+    scope: For every group and every equivalence relation that right multiplication respects, the class of e is
+      a subgroup H and the class of each a is Ha. Conversely, for every subgroup H the relation Ha = Hb is such
+      a relation. For H = {e, (1 2)} in S3 left multiplication does not respect it.
+- id: meet-then-equal
+  where: page When equal, neighbours
+  claim: If x lies in aH and in bH, then aH = xH = bH.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Cosets.lean
+    declaration: Arche.Drills.Claims.Cosets.disjoint_iff_criterion
+    scope: 'For every subgroup H of every group: if x is in aH and in bH, then aH = xH = bH. So two left cosets
+      are equal exactly when they are not disjoint.'
+- id: some-map
+  where: assignment "Every quotient hides a map", part 3
+  claim: If m > 0 divides |X| for a finite set X, some map from X has fibres that all have m elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Counting.lean
+    declaration: Arche.Drills.Claims.Counting.model
+    scope: For every finite set X and every m > 0 that divides |X| there is a map from X onto a finite set with
+      m elements in every fibre. If every non-empty fibre of a map from X has m elements, then m · |f(X)| = |X|.
+      Whether a natural map exists is not addressed.
+- id: counts-back
+  where: page Lagrange, neighbours
+  claim: If finitely many subsets cover a finite set and their sizes add up to its size, any two of them are disjoint.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Counting.lean
+    declaration: Arche.Drills.Claims.Counting.counts_back
+    scope: If finitely many subsets cover a finite set and their sizes add up to its size, any two with different
+      indices are disjoint. Hence, for every subset S of a finite group G, if the number of different left translates
+      of S times |S| is |G|, then different translates are disjoint. That the hypothesis holds for a subgroup (Lagrange)
+      is not proved here.

@@ -2,13 +2,121 @@ owner: grp.cosets.coset
 piles:
 - name: practice
   title: Find the elements
-  show: 4
+  show: 5
   note: |-
     ![three]
     *Two skills in turn:* to compute a coset, and not to take it for the two sets that look like it. Here $H = \lbrace e, (1\,2) \rbrace$ and $g = (1\,3)$.
   items:
+  - id: grp.cosets.coset/coset-in-the-integers
+    marks:
+      purpose: compute-a-coset
+      capability: apply
+      about:
+      - grp.cosets.coset
+      needs: []
+      world: Z
+      load: 1
+      belief: A coset of 5Z contains only multiples of 5.
+    form: choice
+    question: 'In $\mathbb{Z}$ under addition let $H = 5\mathbb{Z}$, the multiples of $5$. Mark every number in
+      $3 + H$.'
+    options:
+    - '$13$'
+    - '$5$'
+    - '$-2$'
+    - '$-3$'
+    - '$-7$'
+    - '$0$'
+    answer:
+    - 0
+    - 2
+    - 4
+    many: true
+    explanation: 'They are $3$ plus a multiple of $5$: $13 = 3 + 10$, $-2 = 3 - 5$ and $-7 = 3 - 10$. For $5$, $-3$
+      and $0$ the difference from $3$ is $2$, $-6$ and $-3$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Coset.lean
+      declaration: Arche.Drills.Items.Coset.coset_in_the_integers
+      scope: Of the six options 13, -2 and -7 are in 3 + 5Z, and 5, -3 and 0 are not. An integer is in 3 + 5Z exactly
+        when its difference from 3 is a multiple of 5. The sums and differences in the explanation are certified.
   - family: members
   - family: apart
+  - id: grp.cosets.coset/which-holds-e
+    marks:
+      purpose: tell-three-sets-apart
+      capability: recognise
+      about:
+      - grp.cosets.coset
+      - grp.cosets.conjugate-subgroup
+      needs: []
+      world: any
+      load: 1
+      belief: gH, Hg and gHg⁻¹ are one set.
+    form: choice
+    question: '$H$ is a subgroup of $G$, and $g$ is an element outside $H$. Which of these sets contains $e$?'
+    options:
+    - '$gH$'
+    - '$Hg$'
+    - '$gHg^{-1}$'
+    answer: 2
+    explanation: '$g e g^{-1} = e$, so $gHg^{-1}$ contains it, and this set is a subgroup. If $gh = e$ or $hg =
+      e$, then $g = h^{-1}$ would be in $H$. So when $g \notin H$ the coset $gH$ is never equal to $gHg^{-1}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Coset.lean
+      declaration: Arche.Drills.Items.Coset.which_holds_e
+      scope: In every group, for g outside H, e is not in gH and not in Hg, it is in gHg^-1, and gH is not gHg^-1.
+        For every g the set gHg^-1 is a subgroup. If gh = e or hg = e with h in H, then g = h^-1 is in H.
+  - id: grp.cosets.coset/two-subgroups
+    marks:
+      purpose: coset-is-no-subgroup
+      capability: recognise
+      about:
+      - grp.cosets.coset
+      - grp.cosets.cosets-characterised
+      needs: []
+      world: any
+      load: 1
+      belief: Cosets are smaller subgroups.
+    form: yesno
+    question: 'Can two different left cosets of one subgroup $H$ both be subgroups?'
+    answer: false
+    explanation: 'A subgroup contains $e$, and $e$ is in one left coset only: $H$ itself.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Coset.lean
+      declaration: Arche.Drills.Items.Coset.two_subgroups
+      scope: In every group no two different left cosets of a subgroup H are both subgroups. Every subgroup contains
+        e, and a left coset of H contains e exactly when it is H.
+  - id: grp.cosets.coset/count-in-the-integers
+    marks:
+      purpose: count-cosets
+      capability: apply
+      about:
+      - grp.cosets.coset
+      - grp.cosets.index
+      needs: []
+      world: Z
+      load: 1
+      belief: The number of cosets and the size of a coset are easily exchanged.
+    form: numbers
+    question: 'In $\mathbb{Z}$ under addition let $H = 7\mathbb{Z}$, the multiples of $7$.'
+    rows:
+    - 'Different cosets of $H$'
+    - 'Numbers from $1$ to $70$ in $3 + H$'
+    answer:
+    - 7
+    - 10
+    explanation: 'Adding $7$ brings $H$ back to itself, and no smaller positive number does, so the cosets are $0
+      + H$ to $6 + H$. In $3 + H$ are $3, 10, 17, \dots, 66$: one number in every seven, which makes $10$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Coset.lean
+      declaration: Arche.Drills.Items.Coset.count_in_the_integers
+      scope: 7Z has exactly 7 different cosets, and each is r + 7Z for exactly one r from 0 to 6. Moving 7Z by 7
+        gives 7Z, and moving it by a number from 1 to 6 does not. The numbers from 1 to 70 in 3 + 7Z are 3, 10,
+        ..., 66, ten of them.
 - name: rivals
   title: Test the rivals
   show: 2

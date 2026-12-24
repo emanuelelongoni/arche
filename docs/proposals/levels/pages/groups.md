@@ -899,7 +899,7 @@ Series, their factors, and what the factors do and do not decide.
 2. **How are two series refined until they agree?** 6 atoms.
    - *Needs, traced:* [How large is a product of two subgroups?](#fibres)
 3. **What do the pieces count?** 8 atoms.
-   - *Needs, traced:* [Why has a cyclic group one subgroup for each divisor?](#cyclic) · [Why do all the cosets of a subgroup have the same size?](#fibres) · [Do two complete dismantlings give the same pieces?](#jordan-holder) · [How do the cosets form a group?](#quotient-group)
+   - *Needs, traced:* [Why do all the cosets of a subgroup have the same size?](#fibres) · [How do the cosets form a group?](#quotient-group)
 4. **What can stop the dismantling from ending?** 9 atoms.
    - *Needs, traced:* [How do subnormal subgroups behave?](#minimal-normal) · [What does a set of elements generate?](#subgroups)
 5. **What are the composition factors of the groups we know?** 8 atoms.

@@ -152,7 +152,7 @@ Order from large numbers.
 ### Why does a small change of temperature change everything?
 
 1. **What does a spin model describe?** 4 atoms.
-   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [What does an eigenvalue depend on?](linear.md#invariant) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [Which triangles can be reached?](linear.md#invariant) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
 2. **Why is there a transition in the plane?** 6 atoms.
    - *Needs, traced:* [Which inequalities order the spins?](#spins) · [When does water get through?](#thresholds)
 3. **Which inequalities order the spins?** 3 atoms.

@@ -7,7 +7,7 @@ gist: Remove one vertex, and three pieces with five vertices each remain.
 body: |-
   *The idea*
 
-  By Tutte's theorem we need a set $S$ that leaves more than $|S|$ odd pieces. With one vertex of degree $3$ one can hope for three pieces.
+  By [[comb.matchings.tutte]] we need a set $S$ that leaves more than $|S|$ odd pieces. With one vertex of degree $3$ one can hope for three pieces.
 
   *The argument*
 
@@ -28,6 +28,9 @@ source:
 references: []
 solves: x.comb.matchings.bridges
 requires:
+- atom: comb.matchings.tutte
+  capability: apply
+  reason: See which set of vertices the graph has to have.
 - atom: comb.matchings.deficiency
   capability: apply
   reason: Bound the number of edges of a matching.

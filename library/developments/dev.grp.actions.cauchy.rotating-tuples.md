@@ -19,7 +19,7 @@ Take a group with an even number of elements, and pair each element with its inv
 
 We were told only that the order is even, and we have an element of order $2$. Does a group whose order is divisible by $3$ have an element of order $3$ in the same way?
 
-Pairing with the inverse is of no use now, because what is its own inverse has order $2$. We have to find out what the pairing was really about.
+Pairing with the inverse is of no use now, because an element that is its own inverse, unless it is $e$, has order $2$. We have to find out what the pairing was really about.
 
 [^inverses]: ![inverses]
   The six elements of $S_3$. The two turns are partners, and the other four are left alone.
@@ -71,7 +71,9 @@ There are $4^3 = 64$ rings with product $e$.
 
 ::check check-02
 
-Two things have gone wrong. A ring such as $(a, b, a, b)$ comes back after a half turn, so there are families of two, and the number of fixed rings is no longer sure to be a multiple of $4$. In $V_4$ it happens to be one. But even so, a fixed ring only gives $a^4 = e$, and that is true of an element of order $2$ as well. For a prime $p$, $a^p = e$ leaves no choice: the order of $a$ is $1$ or $p$.
+Two things have gone wrong. A ring such as $(a, b, a, b)$ comes back after a half turn, so there are families of two, and from the sizes of the families we learn only that the number of fixed rings is even. [It is in fact a multiple of $4$][^frobenius], but turning rings does not show it. And knowing it would not help, because a fixed ring only gives $a^4 = e$, and that is true of an element of order $2$ as well. For a prime $p$, $a^p = e$ leaves no choice: the order of $a$ is $1$ or $p$.
+
+[^frobenius]: This is so in every group whose order is divisible by $4$, by a theorem of Frobenius. See [[grp.actions.false-element-of-every-divisor-order.witness]].
 
 ## The argument counts
 

@@ -5,7 +5,7 @@ about:
 capability: explain
 form: match
 question: |-
-  Each of these orders is excluded for a different reason. Match them.
+  Each of these orders is excluded for a different reason. Match them. The primes meant are those that divide the order.
 match:
   left:
   - '$30$'
@@ -23,7 +23,7 @@ explanation: |-
 lean:
   path: lean/Arche/Developments/SylowSimpleOrdersWhatANumberForbids/Check04.lean
   declaration: Arche.Developments.SylowSimpleOrdersWhatANumberForbids.Check04.certificate
-  scope: "Each of the four reasons, written as a condition on the order alone, holds at its keyed order and at none of the other three. In its keyed place it is also proved for every group of that order: 30, several Sylow subgroups for 5 and for 3 would hold 24 and 20 elements, so one of the two numbers is 1; 36, several Sylow 3-subgroups are four, with 24 permutations, fewer than the group has elements; 40, there is one Sylow 5-subgroup; 56, eight Sylow 7-subgroups leave eight elements, which are the only Sylow 2-subgroup. No group of these orders is simple. The conditions on the order that make the reasons precise are the certificate's reading of the four phrases."
+  scope: "Each of the four reasons, written as a condition on the order alone in which every prime it speaks of must divide the order, holds at its keyed order and at none of the other three. In its keyed place it is also proved for every group of that order: 30, several Sylow subgroups for 5 and for 3 would hold 24 and 20 elements, so one of the two numbers is 1; 36, several Sylow 3-subgroups are four, with 24 permutations, fewer than the group has elements; 40, there is one Sylow 5-subgroup; 56, eight Sylow 7-subgroups leave eight elements, which are the only Sylow 2-subgroup; and no group of these orders is simple. The conditions on the order are the certificate's reading of the four phrases."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
   written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

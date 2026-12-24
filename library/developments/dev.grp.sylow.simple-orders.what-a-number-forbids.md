@@ -118,7 +118,7 @@ That is how it stands between a number and a group. The number can say no. When 
 
 ## What to take with you
 
-- To exclude a simple group, try the largest prime first. If only $1$ is allowed, there is nothing more to do.
+- To exclude a simple group, try the largest prime first. If only $1$ is allowed, the Sylow subgroup is normal, and unless it is the whole group there is nothing more to do.
 - If the Sylow subgroups are few, let the group move them. It may have more elements than there are moves.
 - If they are many, count what they hold. But count in this way only for primes that divide the order once. For another prime, count the room that is left.
 - When no argument gives a contradiction, you have learned about the arguments. To know that something exists, look for it.

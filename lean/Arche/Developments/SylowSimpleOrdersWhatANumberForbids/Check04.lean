@@ -4,20 +4,21 @@ namespace Arche.Developments.SylowSimpleOrdersWhatANumberForbids.Check04
 
 open Shared
 
-/-- `k` is one of the numbers of Sylow `p`-subgroups that Sylow's theorem allows for the order
-`n`, and it is not one. -/
-abbrev Several (p n k : ℕ) : Prop := 1 < k ∧ k ∣ n ∧ k % p = 1
+/-- `p` divides the order `n`, and `k` is one of the numbers of Sylow `p`-subgroups that Sylow's
+theorem allows for that order, and it is not one. For a prime that does not divide `n` this never
+holds: `6` is not counted for `p = 5` and `n = 36`. -/
+abbrev Several (p n k : ℕ) : Prop := p ∣ n ∧ 1 < k ∧ k ∣ n ∧ k % p = 1
 
 /-- The prime `p` divides `n` exactly once. -/
 abbrev Once (p n : ℕ) : Prop := p.Prime ∧ p ∣ n ∧ ¬ p * p ∣ n
 
-/-- Only one Sylow `5`-subgroup is allowed. -/
-abbrev OnlyOne (n : ℕ) : Prop := ∀ k ∈ Finset.range (n + 1), ¬ Several 5 n k
+/-- The prime `5` divides the order, and only one Sylow `5`-subgroup is allowed. -/
+abbrev OnlyOne (n : ℕ) : Prop := 5 ∣ n ∧ ∀ k ∈ Finset.range (n + 1), ¬ Several 5 n k
 
-/-- Several Sylow `3`-subgroups are allowed, but then the group has more elements than there are
+/-- The prime `3` divides the order and several Sylow `3`-subgroups are allowed, but then the group has more elements than there are
 permutations of them. -/
 abbrev TooFew (n : ℕ) : Prop :=
-  (∃ k ∈ Finset.range (n + 1), Several 3 n k) ∧
+  3 ∣ n ∧ (∃ k ∈ Finset.range (n + 1), Several 3 n k) ∧
     ∀ k ∈ Finset.range (n + 1), Several 3 n k → k.factorial < n
 
 /-- Two primes, each dividing `n` once and each allowed several Sylow subgroups, need together more
@@ -176,7 +177,7 @@ theorem fiftySix (hG : Nat.card G = 56) :
 end
 
 /-- Each reason, read as a condition on the order alone, holds at its keyed order and at none of the
-other three. In its keyed place it is moreover proved for every group of that order: for `30`, that
+other three. Every prime a reason speaks of has to divide the order. In its keyed place it is moreover proved for every group of that order: for `30`, that
 several Sylow `5`-subgroups hold `24` elements of order `5` and several Sylow `3`-subgroups hold
 `20` of order `3`, so that one of the two numbers is one; for `36`, that several Sylow `3`-subgroups
 are four, with `24` permutations, fewer than the group has elements; for `40`, that there is one

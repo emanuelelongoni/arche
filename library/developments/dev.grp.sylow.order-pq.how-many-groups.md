@@ -133,7 +133,7 @@ elements. But they do not hold all $n - 1$, as $n/m$ is at least $2$. So [some e
 
 ## What to take with you
 
-- When Sylow's theorem gives $1$ for a prime, the elements of that order are counted. Add them up, and see how many of the group's elements are still without an order.
+- When Sylow's theorem gives $1$ for a prime that divides the order only once, the elements of that order are counted. Add them up, and see how many of the group's elements are still without an order.
 - If the arithmetic allows a second number, it has allowed it and no more. Look for a group in which that many things are moved, and try to build it.
 - When a group has been built with choices in it, see whether the choices show in the result. Here a different multiplier was a different generator of the same group.
 - To show that an unknown group is a known one, let it act on its own Sylow subgroups, and read off what it does to the labels.

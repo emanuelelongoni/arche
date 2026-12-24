@@ -47,7 +47,7 @@ so $hgh^{-1}$ fixes the points of the line $hL$. In the same way it moves any po
 
 ## The things and their subgroups
 
-The way we found the number is worth more than the number. There is a set of things, here lines, that the group moves about. Each thing $x$ has a Sylow subgroup $P_x$ of its own, and different things have different ones. And [when $g$ moves the thing, conjugation by $g$ moves the subgroup][^moves]:
+The way we found the number is worth more than the number. Fix the prime $p$. There is a set of things, here lines, that the group moves about, and there is at least one of them. Each thing $x$ has a Sylow $p$-subgroup $P_x$ of its own, and different things have different ones. And [when $g$ moves the thing, conjugation by $g$ moves the subgroup][^moves]:
 
 $$g P_x g^{-1} = P_{gx} .$$
 
@@ -96,7 +96,7 @@ Now let $P$ move the planes that contain this line. There are $p + 1$ of them, w
 
 [^zero]: The fixed point one has for nothing is what makes the count work. Without $0$, a multiple of $p$ could be none at all.
 
-The same steps, one dimension at a time, give the general theorem.
+The same steps, one dimension at a time, show in general that $P$ keeps a flag. That a Sylow subgroup keeps only one takes a further argument, and it is part of the theorem.
 
 :::atom grp.sylow.sylow-of-gl | One Sylow subgroup for each flag
 Every Sylow $p$-subgroup of $GL_n(\mathbb{F}_p)$ keeps exactly one complete flag. Every complete flag is kept by exactly one Sylow $p$-subgroup, and the normaliser of that subgroup consists of all the matrices that keep the flag.

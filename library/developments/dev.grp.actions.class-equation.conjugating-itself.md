@@ -145,7 +145,7 @@ At $p^3$ there is room, and the symmetries of the square use it: $8 = 2^3$, the 
 - To conjugate is to change the names. A conjugacy class holds the elements of one kind.
 - The class of $x$ is as large as the index of what commutes with $x$.
 - To look for normal subgroups, add up class sizes: include the $1$, and ask whether the sum divides the order.
-- In a group of order $p^n$ the count of central elements is a multiple of $p$, and the identity makes sure that it is not zero.
+- In a group of order $p^n$ with $n \ge 1$ the count of central elements is a multiple of $p$, and the identity makes sure that it is not zero.
 
 ## Problems
 

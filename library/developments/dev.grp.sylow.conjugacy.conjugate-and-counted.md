@@ -41,7 +41,7 @@ $$hgP = gP \iff g^{-1}hg \in P \iff h \in gPg^{-1} .$$
 
 [^same]: For $x$ in $P$ we have $(gx)P(gx)^{-1} = g(xPx^{-1})g^{-1} = gPg^{-1}$.
 
-So a coset that all of $H$ leaves in place is a conjugate of $P$ that contains $H$. This is a set of the kind we like: a fixed point is what we are looking for. Its size is the index of $P$, and here it matters that $P$ has the full power of $p$, because then $p$ does not divide the index.
+So a coset $gP$ that all of $H$ leaves in place gives us a conjugate of $P$ that contains $H$, namely $gPg^{-1}$. This is a set of the kind we like: a fixed point tells us what we want to know. The size of the set is the index of $P$, and here it matters that $P$ has the full power of $p$, because then $p$ does not divide the index.
 
 :::atom grp.actions.p-subgroup-fixes-a-coset | A place for every $p$-subgroup
 Let $P$ be a subgroup of $G$ whose index is finite and not divisible by the prime $p$. Let $H$ be a subgroup of $G$ whose order is a power of $p$. Then $H \le gPg^{-1}$ for some $g$ in $G$.

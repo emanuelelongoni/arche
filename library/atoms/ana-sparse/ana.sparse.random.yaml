@@ -1,0 +1,31 @@
+id: ana.sparse.random
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Random matrices keep the length of sparse vectors
+gist: A Gaussian matrix with a number of rows that is little more than the number of nonzero entries recovers all
+  sparse vectors.
+body: |-
+  Let $1\le s\le n$ be integers and $0<\delta<1$, $0<\eta<1$. Let $G$ be an $m$ by $n$ matrix whose entries are independent standard Gaussian variables, and let $A=\frac1{\sqrt m}G$.
+
+  (a) If
+  $$m\ge\frac{48}{\delta^2}\Bigl(s\ln\frac{9en}s+\ln\frac2\eta\Bigr),$$
+  then $\delta_s(A)\le\delta$ with a probability of at least $1-\eta$.
+
+  (b) If $2s\le n$ and
+  $$m\ge300\Bigl(2s\ln\frac{9en}{2s}+\ln\frac2\eta\Bigr),$$
+  then with a probability of at least $1-\eta$ the matrix $A$ recovers all $s$-sparse vectors at once: $\|z\|_1>\|x\|_1$ for every $s$-sparse $x$ and every $z\ne x$ with $Az=Ax$.
+
+  So for fixed $\eta$ a multiple of $s\ln\frac ns+s$ measurements is enough. The number $n$ enters only through its logarithm.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.restricted-isometry
+  capability: read
+  reason: Know the constant that is bounded and why it matters.
+relations:
+- relation: same-idea-as
+  target: prob.concentration.johnson-lindenstrauss
+  reason: A random matrix keeps finitely many lengths there, and here the lengths of all sparse vectors.

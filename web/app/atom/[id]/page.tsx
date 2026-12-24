@@ -13,6 +13,7 @@ import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
 import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
+import { familyTitle } from "../../../lib/subjects";
 import { compassOf, problemsOf, proofView, said, usesOf, type ProofView } from "../../../lib/theorem";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string }> };
@@ -267,7 +268,11 @@ export default async function AtomPage({ params, searchParams }: Props) {
         )}
         <footer className="colophon">
           <p>
-            {a.status === "draft" ? "Draft." : `Status: ${a.status}.`} <code>{id}</code>
+            {a.status === "draft" ? "Draft." : `Status: ${a.status}.`} From{" "}
+            <Link href={`/family/${a.cluster}`} prefetch={false}>
+              {familyTitle(a.cluster)}
+            </Link>
+            . <code>{id}</code>
           </p>
           {places.length > 0 && (
             <ul>

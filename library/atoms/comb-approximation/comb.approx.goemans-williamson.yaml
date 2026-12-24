@@ -1,0 +1,38 @@
+id: comb.approx.goemans-williamson
+kind: statement
+cluster: comb-approximation
+status: draft
+title: A cut from vectors
+gist: If the two sides of a cut are replaced by unit vectors, the best value can be computed, and a random plane
+  turns the vectors into a cut that is almost as good.
+body: |-
+  Let $G$ be a graph with $n\ge1$ vertices and weights $w_{xy}\ge0$ on its edges. The *weight of a cut*, that is, of a division of the vertices into two sets, is the sum of the weights of the edges with an end in each set. Let $\operatorname{mc}(G)$ be the largest weight of a cut.
+
+  For a choice of unit vectors $v_x\in\mathbb R^n$, one for each vertex $x$, let
+  $$W(v)=\sum_{xy\in E}w_{xy}\,\frac{1-\langle v_x,v_y\rangle}2.$$
+
+  (a) $W$ has a largest value $\sigma(G)$, and $\operatorname{mc}(G)\le\sigma(G)$.
+
+  (b) (Goemans and Williamson) Let unit vectors $v_x$ be given, and let $g\in\mathbb R^n$ be a random vector whose coordinates are independent with the standard normal distribution. The cut into the vertices with $\langle g,v_x\rangle>0$ and the others has an expected weight of at least $0.878\,W(v)$.
+
+  (c) So $0.878\,\sigma(G)\le\operatorname{mc}(G)\le\sigma(G)$.
+
+  *The algorithm*
+
+  The numbers $\langle v_x,v_y\rangle$ are the entries of a symmetric matrix that has ones on the diagonal and only nonnegative eigenvalues, and each such matrix arises in this way. So $\sigma(G)$ is the largest value of a linear function on a convex set of matrices. Such a problem is called a *semidefinite program*.
+
+  Let the weights now be rational numbers, written with numerator and denominator in binary form. The following is quoted here without proof: for a fixed rational $\delta>0$ one can compute in polynomial time vectors $u_x\ne0$ with rational coordinates such that the unit vectors $v_x=u_x/|u_x|$ satisfy $W(v)\ge(1-\delta)\sigma(G)$. An algorithm can also not choose a normally distributed number exactly, but only a rational approximation with finitely many coin tosses. The proof of (b) gives a constant slightly larger than $0.878$, and this makes up for both errors. So there is an algorithm with random choices that finds in polynomial time a cut with an expected weight of at least $0.878\operatorname{mc}(G)$. The remarks after the proof give the details.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.max-cut
+  capability: read
+  reason: Know cuts and the simple argument that gives half of all edges.
+- atom: comb.approx.algorithm
+  capability: read
+  reason: Know what the factor of an approximation means.
+parts:
+- id: the-algorithm
+  title: The algorithm

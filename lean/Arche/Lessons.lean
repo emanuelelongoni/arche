@@ -1953,6 +1953,7 @@ import Arche.Lessons.Index.X78
 import Arche.Lessons.Index.X79
 import Arche.Lessons.Index.MissingNumbers
 import Arche.Lessons.Index.X80
+import Arche.Lessons.Index.MissingComputation
 import Arche.Lessons.Index.MissingAnalysis
 import Arche.Lessons.Colourings.Brooks
 import Arche.Lessons.Colourings.Vizing

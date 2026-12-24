@@ -1,0 +1,30 @@
+id: logic.interactive.false-early-coins.witness
+kind: witness
+cluster: logic-interactive
+status: draft
+title: A line through the right point
+gist: A prover who knows the point of the test sends a wrong polynomial that is right exactly there.
+body: |-
+  Let $F$ have an odd number $q$ of elements, $n=1$, $d=1$ and $g=0$. The sum is $0$. The prover claims that it is $1$. He knows $r=r_1$.
+
+  If $2r\ne1$, he sends
+  $$s_1(X)=\frac{X-r}{1-2r}.$$
+  Then $s_1(0)+s_1(1)=\frac{-r+1-r}{1-2r}=1$, so the verifier does not reject in the first round. And $s_1(r)=0=g(r)$, so he accepts at the end. The only $r$ with $2r=1$ is $\frac12$. So the false claim is accepted with probability at least $\frac{q-1}q$, and this is larger than $\frac{nd}q=\frac1q$, since $q\ge3$.
+
+  *What is true*
+
+  In the protocol the prover has to fix $s_i$ before he learns $r_i$. A wrong polynomial agrees with the right one for at most $d$ of the $q$ values that $r_i$ may still have. The order of the messages is a part of the proof, not only the numbers in them.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+refutes: logic.interactive.false-early-coins
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/SumCheck/Example.lean
+  declaration: Arche.Lessons.SumCheck.Example.early_coins
+  scope: For every finite field with an odd number q of elements the line of the prose is accepted with probability
+    at least (q-1)/q > 1/q, and the refuted claim, stated for all fields, n, d, g, c and all provers who know every
+    random value, is false. The section "What is true" is an explanation and is not formalised separately.

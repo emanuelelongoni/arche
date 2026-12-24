@@ -1,0 +1,22 @@
+id: comb.approx.tour-hardness
+kind: statement
+cluster: comb-approximation
+status: draft
+title: Without the triangle inequality no factor can be guaranteed
+gist: A fast algorithm that always comes within some constant factor of the shortest tour would solve all problems
+  in NP.
+body: |-
+  Let $\alpha\ge1$. Suppose that some algorithm finds in polynomial time, for all distances between any number $n\ge3$ of cities, a tour whose length is at most $\alpha\operatorname{opt}$. Then $\mathbf P=\mathbf{NP}$.
+
+  The triangle inequality is not assumed for the distances. With it such algorithms exist: see [[comb.approx.metric-tour]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.tour
+  capability: read
+  reason: Know tours and their lengths.
+- atom: comb.approx.algorithm
+  capability: state
+  reason: Say what a guarantee with the factor alpha means.

@@ -1,0 +1,42 @@
+id: comb.approx.eg-pentagon
+kind: example
+cluster: comb-approximation
+status: draft
+title: The pentagon
+gist: For a cycle with five edges the best vectors do better than every cut, and a random plane finds the best cut.
+body: |-
+  *The cuts*
+
+  Let $G$ be the cycle with the vertices $0,1,2,3,4$ and the five edges between $k$ and $k+1$ modulo $5$, each with the weight $1$. If one goes once around the cycle, one changes the side an even number of times. So a cut separates at most $4$ edges. The sets $\{0,2\}$ and $\{1,3,4\}$ separate $4$. So $\operatorname{mc}(G)=4$.
+
+  *The vectors*
+
+  In a plane let $v_k$ be the unit vector with the angle $\frac{4\pi k}5$. Since $v_5=v_0$, any two neighbours have the angle $\frac{4\pi}5$, that is, $144$ degrees. So
+  $$W(v)=5\cdot\frac{1-\cos\frac{4\pi}5}2=\frac{25+5\sqrt5}8\approx4.52.$$
+  Hence $\sigma(G)\ge4.52$, and $\frac{\operatorname{mc}(G)}{\sigma(G)}\le0.885$. So the inequality between $\operatorname{mc}(G)$ and $\sigma(G)$ would be false with the constant $0.89$ in place of $0.878$.
+
+  *Coming back*
+
+  A random hyperplane separates each edge with the probability $\frac{4\pi/5}\pi=\frac45$. The expected number of separated edges is $4$. No cut has more than $4$, so with probability $1$ the random cut is a best one.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.goemans-williamson
+  capability: read
+  reason: Know the sum for unit vectors and the cut by a random hyperplane.
+parts:
+- id: the-cuts
+  title: The cuts
+- id: the-vectors
+  title: The vectors
+- id: coming-back
+  title: Coming back
+lean:
+  path: lean/Arche/Lessons/Approximate/Pentagon.lean
+  declaration: Arche.Lessons.Approximate.Pentagon.pentagon
+  scope: 'All three parts: the largest cut has 4 edges, by the parity of the number of changes of side; the five
+    unit vectors in a plane of R^5 have neighbours at the angle 4π/5 and W(v) = (25+5√5)/8, so σ >= 4.52, 4/σ <=
+    0.885 and the constant 0.89 is impossible; each edge is separated with probability 4/5, the expected number
+    is 4, and with probability 1 the random cut is a largest one.'

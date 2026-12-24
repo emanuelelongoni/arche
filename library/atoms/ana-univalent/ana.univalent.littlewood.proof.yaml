@@ -1,0 +1,62 @@
+id: ana.univalent.littlewood.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: The mean of the absolute value
+gist: The square root turns the mean of the absolute value into a sum of squares, whose growth is controlled by
+  an area.
+body: |-
+  *The argument*
+
+  By part (e) of [[ana.univalent.operations]] there is $g\in S$ with $g(z)^2=f(z^2)$. Let $g(z)=\sum_{n\ge1}c_nz^n$.
+
+  *Step 1.* For $0<r<1$ we have $\sum_{n\ge1}n|c_n|^2r^{2n}\le\frac{r^2}{(1-r^2)^2}$. The left side times $\pi$ is $\int_{|z|<r}|g'|^2$. By [[ana.lebesgue.change-of-variables]] this is the area of the image of the disc $|z|<r$ under $g$, because $g$ is injective. By [[ana.univalent.distortion]] $|g(z)|^2=|f(z^2)|\le\frac{r^2}{(1-r^2)^2}$ for $|z|<r$. So the image lies in a disc whose area is $\pi$ times this number.
+
+  *Step 2.* Part (a) holds. Let $m(r)=\frac1{2\pi}\int_0^{2\pi}|g(re^{it})|^2dt=\sum_{n\ge1}|c_n|^2r^{2n}$. By the first step
+  $$m'(r)=\frac2r\sum_{n\ge1}n|c_n|^2r^{2n}\le\frac{2r}{(1-r^2)^2}.$$
+  Integration from $0$ gives $m(r)\le\frac{r^2}{1-r^2}$. As $|g(re^{it})|^2=|f(r^2e^{2it})|$, the number $m(r)$ is the mean of $|f|$ over the circle with the radius $r^2$. Replace $r^2$ by $r$.
+
+  *Step 3.* Part (b) holds. By [[ana.complex.analytic]] $|a_n|\le\frac1{r^n}\cdot\frac1{2\pi}\int_0^{2\pi}|f(re^{it})|dt\le\frac1{r^{n-1}(1-r)}$. For $r=1-\frac1n$ the right side is $n\bigl(1+\frac1{n-1}\bigr)^{n-1}$, and $\bigl(1+\frac1{n-1}\bigr)^{n-1}<e$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.littlewood
+requires:
+- atom: ana.univalent.operations
+  capability: apply
+  reason: Take the odd square root of $f(z^2)$.
+- atom: ana.univalent.distortion
+  capability: apply
+  reason: Bound the greatest value on a circle.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the area of the image of a disc.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Write a coefficient as an integral.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<r<1$ we have $\sum_{n\ge1}n|c_n|^2r^{2n}\le\frac{r^2}{(1-r^2)^2}$.
+  title: An area
+- id: s2
+  output: Part (a) holds.
+  title: The mean
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The coefficients
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Univalent/Littlewood.lean
+  declaration: Arche.Lessons.Univalent.Littlewood.littlewood
+  scope: 'Part (a) for all 0 < r < 1 as an integral over [0,2π], and part (b), |a_n| < e n for all n ≥ 2. The steps
+    are those of the prose: the area of the image under the odd square root, integration of the resulting bound,
+    and the coefficient as an integral with the radius 1-1/n. The first two steps are carried out for partial sums,
+    and the area is computed for rings whose inner radius tends to 0. The remark on the theorem of de Branges is
+    not formalised.'

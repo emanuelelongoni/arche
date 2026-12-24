@@ -1,0 +1,35 @@
+id: ana.fourier-pointwise.fejer-lebesgue
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Averages converge almost everywhere
+gist: For an integrable function the averages of the partial sums converge at every Lebesgue point, although the
+  partial sums themselves need not converge.
+body: |-
+  Let $f$ be periodic and integrable.
+
+  (a) Let $x\in\mathbb R$ and $s\in\mathbb C$ with
+  $$\frac1r\int_0^r|f(x+t)+f(x-t)-2s|\,dt\to0\qquad\text{for }r\to0.$$
+  Then $\sigma_Nf(x)\to s$.
+
+  (b) (Lebesgue) We have $\sigma_Nf(x)\to f(x)$ at every *Lebesgue point* of $f$, that is, at every $x$ with $\frac1{2r}\int_{-r}^r|f(x+t)-f(x)|\,dt\to0$ for $r\to0$. So $\sigma_Nf(x)\to f(x)$ for almost every $x$.
+
+  (c) If $\hat f(n)=0$ for all $n\in\mathbb Z$, then $f(x)=0$ for almost every $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: read
+  reason: Know the averages for an integrable function.
+- atom: ana.lebesgue.differentiation
+  capability: read
+  reason: Know that almost every point is a Lebesgue point.
+relations:
+- relation: generalises
+  target: ana.fourier.fejer
+  reason: There the function is continuous and the convergence is uniform.
+- relation: generalises
+  target: ana.fourier.unique
+  reason: There both functions are continuous.

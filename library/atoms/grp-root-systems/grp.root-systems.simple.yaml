@@ -1,0 +1,29 @@
+id: grp.root-systems.simple
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: Simple roots of a root system
+gist: The positive roots that are not sums of two others form a basis, and all other positive roots are built from
+  them by adding one at a time.
+body: |-
+  Let $\Phi$ be a root system in $E$. Choose a vector $v\in E$ with $(v,\alpha)\ne0$ for all $\alpha\in\Phi$. This is possible, since finitely many hyperplanes do not cover $E$. A root $\alpha$ is called *positive* if $(v,\alpha)>0$ and *negative* otherwise. Let $\Phi^+$ be the set of positive roots. A positive root is called *simple* if it is not the sum of two positive roots. Let $\Delta$ be the set of simple roots.
+
+  (a) Every positive root is a sum of simple roots, where repetitions are allowed.
+
+  (b) $(\alpha,\beta)\le0$ for different $\alpha,\beta\in\Delta$, and $\Delta$ is a basis of $E$. So the coordinates of a root in this basis are integers, and they are all at least $0$ or all at most $0$.
+
+  (c) If $\beta$ is a positive root that is not simple, there is $\alpha\in\Delta$ for which $\beta-\alpha$ is a positive root. So $\beta=\alpha_1+\cdots+\alpha_k$ with simple roots $\alpha_i$ for which every partial sum $\alpha_1+\cdots+\alpha_i$ is a root.
+
+  (d) For $\alpha\in\Delta$ the reflection $s_\alpha$ permutes the positive roots other than $\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.system
+  capability: read
+  reason: Know root systems.
+relations:
+- relation: same-idea-as
+  target: grp.reflections.simple-roots
+  reason: For unit vectors the coefficients are only real numbers. Here they are integers.

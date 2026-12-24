@@ -1,0 +1,48 @@
+id: geo.schemes.gluing
+kind: definition
+cluster: geo-schemes
+status: draft
+title: Gluing schemes
+gist: Schemes with isomorphic open parts can be put together along these parts, if the isomorphisms fit together
+  on triple intersections.
+body: |-
+  *The data*
+
+  Let $(U_i)_{i\in I}$ be a family of schemes. For all $i,j\in I$ let $U_{ij}\subseteq U_i$ be an open subset and $\theta_{ij}:U_{ij}\to U_{ji}$ an isomorphism such that
+
+  (1) $U_{ii}=U_i$, and $\theta_{ii}$ is the identity;
+
+  (2) $\theta_{ij}(U_{ij}\cap U_{ik})=U_{ji}\cap U_{jk}$ and $\theta_{jk}\circ\theta_{ij}=\theta_{ik}$ on $U_{ij}\cap U_{ik}$, for all $i,j,k$.
+
+  For $k=i$ the second condition says that $\theta_{ji}$ is the inverse of $\theta_{ij}$.
+
+  *The result*
+
+  Call $x\in U_i$ and $y\in U_j$ equivalent if $x\in U_{ij}$ and $y=\theta_{ij}(x)$. By (1) and (2) this is an equivalence relation on the disjoint union of all $U_i$. Let $X$ be the set of its classes. By (1) each map $U_i\to X$ is injective, so $U_i$ can be considered as a subset of $X$, and then $U_i\cap U_j=U_{ij}$. A subset $W\subseteq X$ is called open if $W\cap U_i$ is open in $U_i$ for all $i$. As each $U_{ij}$ is open in $U_i$, each $U_i$ is an open subset of $X$ and carries its old topology.
+
+  Let $\mathcal O_X(W)$ be the ring of all families of sections $s_i\in\mathcal O_{U_i}(W\cap U_i)$ for which $\theta_{ij}^\sharp$ sends $s_j|_{W\cap U_{ji}}$ to $s_i|_{W\cap U_{ij}}$ for all $i,j$. This is a sheaf, because sections of each $\mathcal O_{U_i}$ can be glued. For $W\subseteq U_i$ a family is determined by $s_i$, and $s_i$ can be arbitrary by (2). So the sheaf induces $\mathcal O_{U_i}$ on $U_i$, and $X$ is a scheme that is the union of the open subschemes $U_i$.
+
+  *Its morphisms*
+
+  A morphism $X\to Y$ is the same as a family of morphisms $F_i:U_i\to Y$ with $F_j\circ\theta_{ij}=F_i$ on $U_{ij}$. In this way $X$ is determined up to a unique isomorphism.
+
+  *Two pieces*
+
+  For two schemes $U,V$ with open subsets $U'\subseteq U$, $V'\subseteq V$ and an isomorphism $\theta:U'\to V'$ the conditions are satisfied automatically. A global section of the result is a pair $(s,t)\in\Gamma(U)\times\Gamma(V)$ for which $\theta^\sharp$ sends $t|_{V'}$ to $s|_{U'}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.scheme
+  capability: read
+  reason: Know schemes and their open subschemes.
+parts:
+- id: the-data
+  title: The data
+- id: the-result
+  title: The result
+- id: its-morphisms
+  title: Its morphisms
+- id: two-pieces
+  title: Two pieces

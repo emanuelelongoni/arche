@@ -1,0 +1,28 @@
+id: nt.thue.counting
+kind: statement
+cluster: nt-thue
+status: draft
+title: Gaps between very good approximations
+gist: The denominators of very good approximations grow so fast that there are few of them below a given bound.
+body: |-
+  Let $\theta$ be a real number and $\kappa>2$. Consider reduced fractions $\frac pq$ with $q\ge1$ and
+  $$\Bigl|\theta-\frac pq\Bigr|<\frac1{2q^\kappa}.$$
+
+  (a) If $\frac pq$ and $\frac{p'}{q'}$ are two different such fractions with $q\le q'$, then $q'>q^{\kappa-1}$.
+
+  (b) Let $2\le Y\le X$. The number of such fractions with $Y\le q\le X$ is at most
+  $$1+\frac1{\log(\kappa-1)}\log\frac{\log X}{\log Y}.$$
+
+  So the number of such fractions with $q\le X$ grows at most like $\log\log X$. This also holds for numbers with infinitely many such approximations.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.liouville
+  capability: read
+  reason: Know what it means that a fraction approximates a number well.
+relations:
+- relation: contrasts-with
+  target: nt.thue.thue
+  reason: Here the number need not be algebraic, and infinitely many approximations remain possible.

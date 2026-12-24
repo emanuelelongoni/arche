@@ -1,0 +1,76 @@
+id: grp.braids.temperley-lieb.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Enough pairings and few words
+gist: Every pairing is reached from the parallel one, and every word can be shortened to one of a list with the
+  same number of elements.
+body: |-
+  *The argument*
+
+  Let $C_n=\frac1{n+1}\binom{2n}n$.
+
+  *Step 1.* Part (a) holds. The new pairing $E_iq$ has no crossings, since $i$ and $i+1$ are neighbours. It pairs $i$ with $i+1$, so $E_i^2=\delta E_i$. Let $|i-j|\ge2$. Then $E_iE_jq$ and $E_jE_iq$ both arise by joining the partners at the two places, and closed curves give the same factors in both orders. Now consider $E_iE_{i+1}E_iq$. In $q'=E_iq$ the points $i,i+1$ are paired. Let $y$ be the partner of $i+2$ in $q'$. In $E_{i+1}q'$ the pairs are $\{i+1,i+2\}$ and $\{i,y\}$ instead. Then $E_i$ gives $\{i,i+1\}$ and $\{i+2,y\}$, which is $q'$ again. The relation for $E_iE_{i-1}E_i$ is proved in the same way.
+
+  Call a pair in a pairing an *upper cup* if both points are at most $n$, and a *lower cup* if both are greater than $n$.
+
+  We use these words also for noncrossing pairings of $n$ upper points $1,\ldots,n$ and $n'$ lower points $n+1,\ldots,n+n'$ with $n+n'$ even.
+
+  *Step 2.* If such a pairing $q$ has $c\ge1$ upper cups, then the maps $E_1,\ldots,E_{n-1}$ transform $q_c$, the pairing with the upper cups $\{1,2\},\{3,4\},\ldots,\{2c-1,2c\}$ and the same lower cups as $q$, into $q$, without factors $\delta$. If $\{j,j+1\}$ is an upper cup and $j+2\le n$, then $E_{j+1}$ moves this cup to $\{j+1,j+2\}$, and the former partner of $j+2$ is now paired with $j$. The other pairs and their order do not change. So a cup of two neighbours can be moved to the right, and with $E_{j-1}$ to the left. Now we use induction on $n$, for all $n'$ at once. In $q$ there is an upper cup $\{i,i+1\}$ of neighbours. If $c=1$, the cup $\{1,2\}$ can be moved to $\{i,i+1\}$. Let $c\ge2$. Remove $\{1,2\}$ from $q_c$ and $\{i,i+1\}$ from $q$. The rests have $n-2$ upper points, the same $n'$ lower points, and $c-1$ upper cups. By induction the first rest can be transformed into the second one. If the maps are shifted by two places, they do this in $q_c$ while $\{1,2\}$ is not changed. Then move $\{1,2\}$ to $\{i,i+1\}$.
+
+  *Step 3.* The set $TL_nq_0$ contains all noncrossing pairings. We have $E_iq_0=E_{2n-i}q_0$ for $i\le n-1$. By (a) $E_{2n-i}$ commutes with $E_1,\ldots,E_{n-1}$. So $TL_nq_0$ is mapped to itself by all $E_j$ with $j\ne n$. Let $q\ne q_0$. The numbers of upper and of lower cups of $q$ are equal, say $c$, and $c\ge1$, because the pairs that connect both sides are nested. The pairing $E_1E_3\cdots E_{2c-1}q_0$ has the upper cups $\{1,2\},\ldots,\{2c-1,2c\}$ and the lower cups that are symmetric to them. By the second step the upper cups can be changed into those of $q$ by $E_1,\ldots,E_{n-1}$. By symmetry the lower cups can be changed into those of $q$ by $E_{n+1},\ldots,E_{2n-1}$. The cups determine a noncrossing pairing.
+
+  *Step 4.* Every nonempty word in the $e_i$ is a power of $\delta$ times a word in which the greatest index occurs only once. Let $m$ be the greatest index in the word, and use induction on $m$. Suppose that $e_m$ occurs twice, and let $w$ be the word between two consecutive places. By induction we may assume that $e_{m-1}$ occurs at most once in $w$. If it does not occur, $e_m$ commutes with $w$, and $e_mwe_m=\delta we_m$. If $w=w_1e_{m-1}w_2$, then $e_m$ commutes with $w_1$ and $w_2$, and $e_mwe_m=w_1e_me_{m-1}e_mw_2=w_1e_mw_2$. In both cases there are fewer letters $e_m$.
+
+  *Step 5.* Every word is a power of $\delta$ times a product as in (c). The empty word is the product with $m=0$. For a nonempty word consider the following. Among all words that are equal to the given one up to a power of $\delta$ choose one of the smallest length. If it is empty, we are done. Otherwise we use induction on its greatest index $m$. By the fourth step, which does not increase the length, we may assume that $e_m$ occurs once. Write the word as $we_mw'$, and let $w'$ also contain its greatest index only once. If $e_{m-1}$ does not occur in $w'$, then $w'$ commutes with $e_m$ and can be moved to the left. If $w'=w_1e_{m-1}w_2$, then $w_1$ can be moved to the left, and we continue with $w_2$, whose indices are at most $m-2$. In the end the word is $w''e_me_{m-1}\cdots e_k$, where the indices in $w''$ are smaller than $m$. The word $w''$ is also of smallest length, so by induction it can be assumed to be a product as in (c). Let its last factor be $e_i\cdots e_l$ with $i<m$. Suppose $l\ge k$. Then the last factor $e_m\cdots e_k$ contains $e_{l+1}e_l$. The letter $e_l$ at the end of $w''$ commutes with $e_m,\ldots,e_{l+2}$ and can be moved next to $e_{l+1}$. There $e_le_{l+1}e_l=e_l$ makes the word shorter, a contradiction. So $l<k$.
+
+  *Step 6.* Parts (b) and (c) hold. There are $C_n$ noncrossing pairings: if $1$ is paired with $2i+2$, the points between them and the points after them are paired separately, so the numbers satisfy the recursion in [[comb.paths.objects]]. There are also $C_n$ products in (c). To a noncrossing pairing belongs the word with $U$ at the smaller and $D$ at the greater point of each pair. These are the words with $n$ letters $U$ and $n$ letters $D$ in which no beginning contains more $D$ than $U$. The pairing is recovered from the word, because each $D$ belongs to the nearest $U$ before it that is still free. Let $DU$ occur $m$ times in such a word, and let $i_j$ and $k_j$ be the numbers of the $U$ and of the $D$ before the end of the $j$-th run of $D$. For $j\le m$ we have $1\le i_1<\cdots<i_m\le n-1$, $1\le k_1<\cdots<k_m$ and $k_j\le i_j$, and all such numbers occur exactly once. So by the fifth step there is a surjective linear map $R^{C_n}\to TL_n$, and by the third step $TL_n\to V_n\cong R^{C_n}$ is surjective. A surjective linear map from $R^{C_n}$ to itself is bijective, because its matrix has a right inverse and so an invertible determinant. Hence both maps are bijective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.temperley-lieb
+requires:
+- atom: comb.paths.objects
+  capability: apply
+  reason: Use the recursion of the Catalan numbers.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The relations
+- id: s2
+  output: If $q$ has $c\ge1$ upper cups, then the maps $E_1,\ldots,E_{n-1}$ transform $q_c$, the pairing with the
+    upper cups $\{1,2\},\{3,4\},\ldots,\{2c-1,2c\}$ and the same lower cups as $q$, into $q$, without factors $\delta$.
+  title: Changing one side of a pairing
+- id: s3
+  output: The set $TL_nq_0$ contains all noncrossing pairings.
+  title: All pairings are reached
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Every nonempty word in the $e_i$ is a power of $\delta$ times a word in which the greatest index occurs only once.
+  title: The greatest index occurs once
+- id: s5
+  output: Every word is a power of $\delta$ times a product as in (c).
+  title: Short words
+  after:
+  - s4
+- id: s6
+  output: Parts (b) and (c) hold.
+  title: Counting
+  after:
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/Braids/TemperleyLieb.lean
+  declaration: Arche.Lessons.Braids.TemperleyLieb.temperleyLieb
+  scope: 'Over every commutative ring, for every δ and n ≥ 1: all relations for E_1, …, E_{2n-1}, the bijection
+    from the algebra (given by its presentation) to the free module on the pairings, the rank as the Catalan number,
+    and the basis of descending products. A pairing is the involution that exchanges partners. The six steps follow
+    the prose with two changes: in Steps 2 and 3 neighbouring cups are moved to the middle and opened there, by
+    induction on the number of cups, instead of starting from the standard pairing q_c; in Step 6 injections in
+    both directions replace the two exact counts, and surjectivity gives equality.'

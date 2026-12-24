@@ -1,0 +1,28 @@
+id: x.grp.permutation-groups.binary-cube
+kind: problem
+cluster: grp-permutation-groups
+status: draft
+title: The corners of a cube
+gist: The affine maps over the field with two elements are examined for the lists of points they can move.
+body: |-
+  Let $m\ge2$, and let $G$ be the group of all maps $v\mapsto Mv+b$ of $V=\mathbb F_2^m$, where $M$ is an invertible $m\times m$ matrix over $\mathbb F_2$ and $b\in V$.
+
+  (a) Show that $G$ is $3$-transitive on $V$.
+
+  (b) For which $m$ is $G$ also $4$-transitive?
+
+  (c) How does this fit to the theorem on regular normal subgroups?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.multiply-transitive
+  capability: apply
+  reason: Decide which lists of points can be moved.
+exercises:
+- atom: grp.permutation-groups.multiply
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

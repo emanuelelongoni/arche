@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  The proof for countable languages treats countably many requirements one after the other, and before each step only finitely many sentences are fixed. For an uncountable language one can omit types that are not implied by any set of fewer formulas than the language has. This is a stronger condition than not being isolated.
+  The proof for countable languages treats countably many requirements one after the other, and before each step only finitely many sentences are fixed. For an uncountable language one can omit types that are not implied by any set of formulas that is consistent with $T$ and has fewer members than the language has formulas. This is a stronger condition than not being isolated.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -26,3 +26,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/FalseUncountable.lean
+  declaration: Arche.Lessons.TypesOfModels.FalseUncountable.certificate
+  scope: 'The theory with the constants c_a, for a in a set of cardinality aleph_1, and d_n has models, p is a type
+    of it that is not isolated, and no model of any size omits p: by counting, and by giving an unused constant
+    d_n the new value a, as in the prose. The part "What is true" is certified too, in Larger.lean: for an uncountable
+    language, a type that no consistent set of fewer formulas than the size of the language implies is omitted in
+    some model, by recursion along a well-order of that length; the condition implies that the type is not isolated,
+    and p shows that it is strictly stronger.'

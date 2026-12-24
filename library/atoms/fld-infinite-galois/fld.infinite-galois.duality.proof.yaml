@@ -1,0 +1,61 @@
+id: fld.infinite-galois.duality.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: Use the duality twice
+gist: The group embeds into the homomorphisms on B, and counting leaves no room for a smaller B.
+body: |-
+  *The idea*
+
+  Every homomorphism from $A$ to the nonzero complex numbers has values among the $n$-th roots of unity. These form a cyclic group of order $n$. So the known duality for complex characters applies to $\mu$. A second use of the duality, for $B$ in place of $A$, gives (b).
+
+  *The argument*
+
+  *Step 1.* The assertion (a) holds for every finite abelian group $A$ with $x^n=1$ for all $x\in A$. Identify $\mu$ with the group of the complex $n$-th roots of unity. For $\chi:A\to\mathbb C\setminus\{0\}$ and $x\in A$ we have $\chi(x)^n=\chi(x^n)=1$. So $\operatorname{Hom}(A,\mu)$ is the group of all characters of $A$, it has $|A|$ elements, and for $x\ne1$ some character has a value different from $1$ at $x$ [[grp.abelian.character-extension]].
+
+  *Step 2.* If only $x=1$ satisfies $\chi(x)=1$ for all $\chi\in B$, then $B=\operatorname{Hom}(A,\mu)$. For $x\in A$ the map $\chi\mapsto\chi(x)$ is a homomorphism $B\to\mu$. This defines a homomorphism $A\to\operatorname{Hom}(B,\mu)$, and by hypothesis it is injective. The group $B$ is finite and abelian, and $\chi^n=1$ for all $\chi\in B$. So the first step for $B$ gives $|A|\le|\operatorname{Hom}(B,\mu)|=|B|$. Since $|B|\le|\operatorname{Hom}(A,\mu)|=|A|$, we have equality. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.duality
+requires:
+- atom: fld.infinite-galois.duality
+  capability: read
+  reason: Know the two assertions.
+- atom: grp.abelian.character-extension
+  capability: apply
+  reason: Count the characters of a finite abelian group and separate its elements by them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The assertion (a) holds for every finite abelian group $A$ with $x^n=1$ for all $x\in A$.
+  title: Homomorphisms to μ
+- id: s2
+  output: If only $x=1$ satisfies $\chi(x)=1$ for all $\chi\in B$, then $B=\operatorname{Hom}(A,\mu)$.
+  title: A subgroup that separates points
+  after:
+  - s1
+hypotheses:
+- hypothesis: x^n = 1 for all x in A
+  used_in:
+  - s1
+  - s2
+- hypothesis: μ is cyclic of order n
+  used_in:
+  - s1
+- hypothesis: A is finite and abelian
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/InfiniteGalois/Duality.lean
+  declaration: Arche.Lessons.InfiniteGalois.Duality.duality
+  scope: Parts (a) and (b) for any cyclic group of order n and any finite abelian group with x^n = 1. The cyclic
+    group is identified with the complex n-th roots of unity, and (b) follows by a second use of (a) for B and counting,
+    as in the prose. The count and the separation of elements by complex characters, which the prose cites, are
+    taken from Mathlib.

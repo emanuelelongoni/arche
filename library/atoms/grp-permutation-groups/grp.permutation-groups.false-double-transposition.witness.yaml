@@ -1,0 +1,35 @@
+id: grp.permutation-groups.false-double-transposition.witness
+kind: witness
+cluster: grp-permutation-groups
+status: draft
+title: The symmetries of a pentagon
+gist: A reflection of a regular pentagon moves four corners, and the group of all ten symmetries is primitive.
+body: |-
+  Let $G$ be the group of the ten permutations $x\mapsto\pm x+b$ of $\mathbb Z/5$. It is transitive. The parts of an invariant partition have equal size, and this size divides $5$. So the only invariant partitions are the partition into single points and the partition with one part, and $G$ is primitive. The element $x\mapsto-x$ is $(1\,4)(2\,3)$, a product of two disjoint transpositions. But $|G|=10$ and $|A_5|=60$, so $G$ does not contain $A_5$.
+
+  *What is true*
+
+  A nonidentity permutation that moves at most three points is a transposition or a $3$-cycle. For these [[grp.permutation-groups.jordan]] gives the conclusion. Four moved points are already too many.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.permutation-groups.false-double-transposition
+requires:
+- atom: grp.permutation-groups.false-double-transposition
+  capability: read
+  reason: Test the claim on five points.
+- atom: grp.permutation-groups.jordan
+  capability: recognise
+  reason: Compare with elements that move at most three points.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/FalseDoubleTransposition.lean
+  declaration: Arche.Lessons.PermutationGroups.FalseDoubleTransposition.witness
+  scope: The ten permutations ±x+b of the integers modulo 5 form a transitive group whose blocks have a size dividing
+    5, so it is primitive; it contains (1 4)(2 3), and it does not contain the alternating group because 60 > 10.
+    The negation of the claim is stated for all finite sets with at least two points and products of two disjoint
+    transpositions. Mathlib supplies that the size of a block divides the degree, and the order of the alternating
+    group. The closing remark on permutations that move at most three points is not formalised.

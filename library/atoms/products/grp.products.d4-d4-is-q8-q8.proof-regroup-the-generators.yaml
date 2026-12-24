@@ -207,3 +207,17 @@ source:
   first: 677
   last: 677
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductD4D4.lean
+  declaration: Arche.Lessons.Products.CentralProductD4D4.regroupTheGenerators
+  scope: 'Formalises all five steps in order, for Mathlib''s DihedralGroup 4 and QuaternionGroup 2. Step 1: the
+    block relations proves the fourth powers, the common squares and the two conjugation identities in the quotient.
+    Step 2: the block pairs proves the four commutations, the last through the subgroup divided out. Step 3: the
+    block maps applies quaternionLift twice (the mapping property of the presentation of the quaternion group, proved
+    in the same file for an arbitrary target group, standing for the quoted presentation and von Dyck''s theorem),
+    then quaternionRange and centralizePair to pass from commuting generators to commuting images through centralisers.
+    Step 4: MonoidHom.noncommCoprod builds the product map, and the block onto recovers the two reflections and
+    proves surjectivity from the generators of the dihedral group. Step 5: quotientKerEquivOfSurjective with the
+    orders 64 and 32 gives a kernel of order two, the common square puts (a 2, a 2) in it, and the induced isomorphism
+    has the four prescribed values. No step is left out. The closing remarks on the internal central products are
+    outside the certificate.'

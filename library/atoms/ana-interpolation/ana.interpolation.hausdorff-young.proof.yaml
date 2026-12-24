@@ -1,0 +1,83 @@
+id: ana.interpolation.hausdorff-young.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: From functions with finitely many values to all functions
+gist: Approximation in two norms at once extends the inequality to integrable functions of the space, and these
+  are dense.
+body: |-
+  *The idea*
+
+  The inequality is known for a dense set of functions, and the target space is complete. The only point to check is that the extension agrees with $\hat f$ whenever this integral exists.
+
+  *The argument*
+
+  *Step 1.* For $f\in L^1(\mathbb R)\cap L^p(\mathbb R)$ we have $\|\hat f\|_{p'}\le\|f\|_p$. There are functions $h_j$ with finitely many values that are $0$ outside of bounded sets, with $|h_j|\le|f|$ and $h_j\to f$ almost everywhere. By [[ana.measure.dominated]] $h_j\to f$ in $L^1$ and in $L^p$. So $|\hat h_j(\xi)-\hat f(\xi)|\le\|h_j-f\|_1\to0$ for all $\xi$. For $p=1$ the claim is $|\hat f(\xi)|\le\|f\|_1$. For $p>1$ [[ana.measure.fatou]] and the inequality for $h_j$ in [[x.ana.sobolev.hausdorff-young.solution]] give
+  $$\int|\hat f|^{p'}\le\liminf_{j\to\infty}\int|\hat h_j|^{p'}\le\liminf_{j\to\infty}\|h_j\|_p^{p'}=\|f\|_p^{p'}.$$
+
+  *Step 2.* Part (a) holds. Let $f\in L^p(\mathbb R)$, and let $f_j=f1_{[-j,j]}$. Then $f_j\in L^1(\mathbb R)\cap L^p(\mathbb R)$, since a bounded interval has finite measure, and $f_j\to f$ in $L^p$ by [[ana.measure.dominated]]. So $L^1(\mathbb R)\cap L^p(\mathbb R)$ is a dense linear subspace of $L^p(\mathbb R)$. By Step 1 $f\mapsto\hat f$ is a linear map from it to $L^{p'}(\mathbb R)$ that does not increase the norm. As $L^{p'}(\mathbb R)$ is complete, this map has exactly one continuous extension to $L^p(\mathbb R)$, which is linear and has the same bound.
+
+  *Step 3.* Part (b) holds. The function $g_R$ is the Fourier transform of $f1_{[-R,R]}\in L^1(\mathbb R)\cap L^p(\mathbb R)$. So by (a) $\|g_R-F_pf\|_{p'}\le\|f1_{[-R,R]}-f\|_p$, and the right side tends to $0$.
+
+  *Step 4.* Part (c) holds. By (b) $g_R\to F_pf$ in $L^{p'}$ and $g_R\to F_sf$ in $L^{s'}$. By [[ana.measure.lp]], and by uniform convergence almost everywhere if the exponent is $\infty$, there is a sequence $R_j\to\infty$ for which $g_{R_j}$ converges almost everywhere to both. So the two limits are equal almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.hausdorff-young
+requires:
+- atom: x.ana.sobolev.hausdorff-young.solution
+  capability: apply
+  reason: Use the inequality for functions with finitely many values.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Pass to the limit in a norm.
+- atom: ana.measure.lp
+  capability: apply
+  reason: Use completeness and convergence of a subsequence.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Approximate a function by truncated functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $f\in L^1(\mathbb R)\cap L^p(\mathbb R)$ we have $\|\hat f\|_{p'}\le\|f\|_p$.
+  title: Integrable functions of the space
+- id: s2
+  output: Part (a) holds.
+  title: The extension
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Truncation
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Two exponents
+  after:
+  - s3
+hypotheses:
+- hypothesis: p lies between 1 and 2
+  used_in:
+  - s1
+- hypothesis: p is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Interpolation/HausdorffYoung.lean
+  declaration: Arche.Lessons.Interpolation.HausdorffYoung.hausdorffYoung
+  scope: Parts (a), (b) and (c) for complex functions on R, 1 <= p, s <= 2 (exponents in [1, infinity], with p'
+    = infinity for p = 1) and Mathlib's Fourier integral, which is shown to be the integral of the text. The four
+    steps are those of the text; Step 1 is in HausdorffYoungBound.lean. The cited inequality for functions with
+    finitely many values is proved from the corollary rieszThorin of Stein.lean and Plancherel's theorem, taken
+    from the certificate of ana.transform.plancherel. Mathlib supplies Fatou's lemma, dominated convergence, completeness
+    of L^p and the extension of a bounded map from a dense subspace. The Hausdorff-Young theorem of TauCeti is not
+    used.

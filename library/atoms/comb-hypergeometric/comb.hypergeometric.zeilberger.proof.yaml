@@ -1,0 +1,102 @@
+id: comb.hypergeometric.zeilberger.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: More unknowns than equations
+gist: The shifted terms have a common factor and polynomial quotients of small degree, so they are linearly dependent,
+  and a relation with few shifts in one direction cannot vanish after summation.
+body: |-
+  *The idea*
+
+  Look for numbers $\alpha_{ij}(n)$ that do not depend on $k$ with $\sum\alpha_{ij}(n)F(n+i,k+j)=0$. If many shifts are allowed, there are $(I+1)(J+1)$ unknowns, but the number of equations grows only like $I+J$.
+
+  *The argument*
+
+  We write $\mu=\sum_ia_i+\sum_j|u_j|$, and $\delta$ for the degree of $P$ in $k$. For an integer $J\ge0$ let $n_0=J\max(1,b_1,\ldots,b_p)$.
+
+  *Step 1.* For each $J\ge0$ there are polynomials $Q_{ij}\in K[n,k]$ of degree at most $\delta+\mu I+IJ$ in $k$, and numbers $h(n,k)$ such that $F(n+i,k+j)=Q_{ij}(n,k)\,h(n,k)$ for $0\le i\le I$, $0\le j\le J$, $n\ge n_0$ and $k\ge-J$. For $k<-J$ the left sides are $0$. For the $j$-th factor in the denominator let $M_j\ge0$ be the maximum of $u_ji'+v_jj'$ for $0\le i'\le I$ and $0\le j'\le J$. Let
+  $$h(n,k)=x^k\,\frac{\prod_i(a_in+b_ik+c_i)!}{\prod_j(u_jn+v_jk+w_j+M_j)!}.$$
+  For $n\ge n_0$ and $k\ge-J$ we have $a_in+b_ik+c_i\ge n-b_iJ\ge0$. So the numerator is defined, and the factorials at the shifted places are obtained by multiplication with $a_ii'+b_ij'$ linear factors. A factorial in the denominator is changed with the rule $\frac1{m!}=\frac{(m+1)(m+2)\cdots(m+l)}{(m+l)!}$, which holds for all integers $m$ and $l\ge0$. For the shift $(i',j')$ it gives $M_j-u_ji'-v_jj'$ linear factors, and this number is at most $|u_j|I+|v_j|J$. For $k+j'<0$ the factor $k!$ gives the value $0$ on both sides. Together the degree in $k$ is at most $\delta+\sum_i(a_iI+b_iJ)+\sum_j(|u_j|I+|v_j|J)=\delta+\mu I+IJ$.
+
+  *Step 2.* For some $J$ there are polynomials $\alpha_{ij}\in K[n]$, not all $0$, with $\sum_{i=0}^I\sum_{j=0}^J\alpha_{ij}(n)F(n+i,k+j)=0$ for all large $n$ and all integers $k$. Consider $\sum\alpha_{ij}(n)Q_{ij}(n,k)=0$ as an equation of polynomials in $k$ over the field $K(n)$. There are $(I+1)(J+1)$ unknowns and at most $\delta+\mu I+IJ+1$ linear equations. For $J=\delta+\mu I$ we have $(I+1)(J+1)=IJ+I+J+1>\delta+\mu I+IJ+1$, because $I\ge1$. So there is a solution that is not $0$. Multiply it by a common denominator. By Step 1 the claim holds for $n\ge n_0$.
+
+  *Step 3.* For a relation as in Step 2 with the smallest possible $J$ the polynomials $A_i=\sum_{j=0}^J\alpha_{ij}$ are not all $0$. Let $p_i(z)=\sum_j\alpha_{ij}z^j\in K[n][z]$. Suppose that $A_i=p_i(1)=0$ for all $i$. Then $p_i(z)=(z-1)q_i(z)$ with $q_i(z)=\sum_{j<J}\gamma_{ij}z^j$ and $\gamma_{ij}\in K[n]$, not all $0$. In particular $J\ge1$. Let $E(n,k)=\sum_{i,j}\gamma_{ij}(n)F(n+i,k+j)$. The relation says $E(n,k+1)-E(n,k)=0$ for all large $n$ and all $k$. So $E(n,k)$ does not depend on $k$. It is $0$ for large $k$, because only finitely many $F(n+i,k)$ are not $0$. So $E=0$. This is a relation with a smaller $J$, a contradiction.
+
+  *Step 4.* Part (a) holds. Write $p_i(z)=A_i+(z-1)q_i(z)$ with $q_i(z)=\sum_{j<J}\gamma_{ij}z^j$, where $\gamma_{ij}\in K[n]$. Let $G(n,k)=-\sum_{i,j}\gamma_{ij}(n)F(n+i,k+j)$. The relation in Step 3 says $\sum_iA_i(n)F(n+i,k)-\bigl(G(n,k+1)-G(n,k)\bigr)=0$.
+
+  *Step 5.* Part (b) holds. For each large $n$ sum the equation in (a) over all integers $k$. As $G(n,k)\ne0$ for only finitely many $k$, the right side gives $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.zeilberger
+requires:
+- atom: comb.hypergeometric.term
+  capability: apply
+  reason: Write a factorial in a denominator as a multiple of a later one.
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Find a nonzero solution of a homogeneous system with more unknowns than equations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $J\ge0$ there are polynomials $Q_{ij}\in K[n,k]$ of degree at most $\delta+\mu I+IJ$ in $k$,
+    and numbers $h(n,k)$ such that $F(n+i,k+j)=Q_{ij}(n,k)\,h(n,k)$ for $0\le i\le I$, $0\le j\le J$, $n\ge n_0$
+    and $k\ge-J$.
+  title: A common factor
+- id: s2
+  output: For some $J$ there are polynomials $\alpha_{ij}\in K[n]$, not all $0$, with $\sum_{i=0}^I\sum_{j=0}^J\alpha_{ij}(n)F(n+i,k+j)=0$
+    for all large $n$ and all integers $k$.
+  title: A relation between shifts
+  after:
+  - s1
+- id: s3
+  output: For a relation as in Step 2 with the smallest possible $J$ the polynomials $A_i=\sum_{j=0}^J\alpha_{ij}$
+    are not all $0$.
+  title: A shortest relation
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The function G
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The sum
+  after:
+  - s4
+hypotheses:
+- hypothesis: the coefficients a are at least 1, and b and c are at least 0
+  used_in:
+  - s1
+- hypothesis: k! is one of the factors in the denominator
+  used_in:
+  - s1
+  - s2
+- hypothesis: another factor in the denominator has a negative coefficient of k
+  used_in:
+  - s3
+  - s5
+- hypothesis: K has characteristic 0
+  used_in:
+  - s1
+- hypothesis: x is not 0
+  used_in:
+  - s1
+- hypothesis: P is not 0, so it has a degree in k
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Zeilberger.lean
+  declaration: Arche.Lessons.Hypergeometric.Zeilberger.certificate
+  scope: 'Parts (a) and (b) for the whole family over every field of characteristic 0, with u, v, w integers of
+    any sign, the bound I of the text, polynomials A_0, ..., A_I not all 0, and G a finite sum of terms beta(n)F(n+i,k+j)
+    with 0 <= i <= I and j >= 0; also that only finitely many F(n,k) are not 0 for each n. The five steps are followed:
+    the common factor h with the degree bound delta + mu I + I J, the linear system over K(n), a shortest relation,
+    division by z-1 (written out as sums of coefficients), and the sum over k. The example of the statement with
+    I = 8 is example_squares; its shortest length is not.'

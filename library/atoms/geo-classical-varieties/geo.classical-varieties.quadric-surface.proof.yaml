@@ -1,0 +1,68 @@
+id: geo.classical-varieties.quadric-surface.proof
+kind: proof
+cluster: geo-classical-varieties
+status: draft
+title: Planes of matrices of rank one
+gist: Read the points as two by two matrices, so that a line on the quadric is a plane of singular matrices.
+body: |-
+  *The idea*
+
+  The form $x_0x_3-x_1x_2$ is the determinant of the matrix with the rows $(x_0,x_1)$ and $(x_2,x_3)$. Two singular matrices whose sums are all singular must share their row space or the relation between their rows.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[lin.forms.diagonal]] $q=c_0y_0^2+\cdots+c_3y_3^2$ in suitable coordinates. No $c_i$ is $0$, since otherwise all partial derivatives vanish at a unit vector. As $K$ is algebraically closed, we may scale to get $q=y_0^2+y_1^2+y_2^2+y_3^2$. With $i^2=-1$ this is $(y_0+iy_1)(y_0-iy_1)-(y_2+iy_3)(-y_2+iy_3)$, and the four factors are linearly independent.
+
+  *Step 2.* Part (b) holds. The given lines lie on $Q$, because the rows $av$ and $bv$ are proportional. Conversely, let the vectors $x,x'\in K^4$ span a line on $Q$. Each is a pair of proportional rows that are not both $0$, so $x=(av,bv)$ and $x'=(a'v',b'v')$ with $(a,b),(a',b'),v,v'\in K^2$ different from $0$. The determinant of the matrix of $x+x'$ is
+  $$(ab'-a'b)(v_0v_1'-v_1v_0').$$
+  This is checked by expanding: the terms with $ab$ and $a'b'$ cancel. It is $0$, so $[a:b]=[a':b']$ or $[v]=[v']$. In the first case the line is $R_{[a:b]}$, and in the second case it is $C_{[v]}$. In $R_{[a:b]}$ all rows occur, and the ratio of the two rows is always $[a:b]$. In $C_{[v]}$ only multiples of $v$ occur as rows. So the parameters can be read off, and no line is in both families.
+
+  *Step 3.* Part (c) holds. A point of $Q$ is $(av,bv)$ with $(a,b)\ne0$ and $v\ne0$, and it determines $[a:b]$ and $[v]$. It lies on $R_{[a:b]}$ and $C_{[v]}$ and on no other line of the two families. Conversely $R_{[a:b]}$ and $C_{[v]}$ have only the point $(av,bv)$ in common. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.classical-varieties.quadric-surface
+requires:
+- atom: lin.forms.diagonal
+  capability: apply
+  reason: Write the form as a sum of squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The coordinates
+- id: s2
+  output: Part (b) holds.
+  title: All lines
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: How they meet
+  after:
+  - s2
+hypotheses:
+- hypothesis: the partial derivatives have no common zero
+  used_in:
+  - s1
+- hypothesis: K is algebraically closed
+  used_in:
+  - s1
+- hypothesis: the characteristic is not two
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/Quadric.lean
+  declaration: Arche.Lessons.ClassicalVarieties.Quadric.quadric_surface
+  scope: 'For every homogeneous q of degree 2 in K[x₀,…,x₃] whose partial derivatives have no common zero except
+    0: linear coordinates with q = x₀x₃ - x₁x₂ exist, and in every such coordinate system (b) the set of lines on
+    q = 0 is exactly the union of the R and the C, two parameters give one line only if they are proportional, and
+    no R is a C, (c) different lines of one family are disjoint, R ∩ C is one point, and each point of the quadric
+    lies on exactly one line of each family. The proof is that of the prose: sum of squares (certified lin.forms.diagonal),
+    scaling, i² = -1, singular 2 by 2 matrices and the determinant of x + x''. Lines are subspaces of dimension
+    2 of K⁴.'

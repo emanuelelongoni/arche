@@ -9,13 +9,15 @@ body: |-
 
   *Counting*
 
-  By [[nt.analytic.prime-number-theorem]] the number of primes in $[N,2N)$ is $\frac N{\ln N}(1+\varepsilon_N)$ with $\varepsilon_N\to0$. So the number of $p\in A$ with $p<2\cdot4^k$ is, up to a factor that tends to $1$, equal to $\frac{4^k(1+\frac14+\frac1{16}+\cdots)}{\ln4^k}=\frac43\cdot\frac{4^k}{\ln4^k}$. All primes below $2\cdot4^k$ are about $\frac{2\cdot4^k}{\ln4^k}$. So the part of $A$ is near $\frac23$ there. Below $4^{k+1}$ the number for $A$ is the same, and there are about $\frac{4\cdot4^k}{\ln4^k}$ primes. So the part is near $\frac13$. There is no limit.
+  By [[nt.analytic.prime-number-theorem]] the number of primes in $[N,2N)$ is $\frac N{\ln N}(1+\varepsilon_N)$ with $\varepsilon_N\to0$. So the number of $p\in A$ with $p<2\cdot4^k$ is, up to a factor that tends to $1$, equal to $\frac{4^k(1+\frac14+\frac1{16}+\cdots)}{\ln4^k}=\frac43\cdot\frac{4^k}{\ln4^k}$. Here the limit may be taken in each term. For $j\ge1$ the block of $4^j$ has at most $c\,\frac{4^j}{\ln4^j}$ primes with a constant $c$, and the block for $j=0$ is empty. So for $j=k-i\ge1$ the block has, divided by $\frac{4^k}{\ln4^k}$, at most the size $c\,4^{-i}\frac kj\le c\,(1+i)4^{-i}$. These bounds have a finite sum. All primes below $2\cdot4^k$ are about $\frac{2\cdot4^k}{\ln4^k}$. So the part of $A$ is near $\frac23$ there. Below $4^{k+1}$ the number for $A$ is the same, and there are about $\frac{4\cdot4^k}{\ln4^k}$ primes. So the part is near $\frac13$. There is no limit.
 
   *Dirichlet's sums*
 
-  Let $A_k(s)$ and $B_k(s)$ be the sums of $p^{-s}$ over the primes in $[4^k,2\cdot4^k)$ and in $[2\cdot4^k,4^{k+1})$. By partial summation, with the number of primes up to $t$ from the theorem, the sum over the primes in $[N,2N)$ is
+  Let $A_k(s)$ and $B_k(s)$ be the sums of $p^{-s}$ over the primes in $[4^k,2\cdot4^k)$ and in $[2\cdot4^k,4^{k+1})$. The sum over the primes in $[N,2N)$ is
   $$\frac1{\ln N}\int_N^{2N}t^{-s}dt\,(1+\varepsilon_N(s)),\qquad\varepsilon_N(s)\to0\text{ uniformly for }1<s\le2.$$
-  The integral for $2N$ is $2^{1-s}$ times the one for $N$. So $\frac{B_k(s)}{A_k(s)}=2^{1-s}(1+\eta_k(s))$ with $\eta_k(s)\to0$ uniformly in $s$ for $k\to\infty$. For $s\to1$ the sums over $A$ and $B$ together tend to $\infty$, and finitely many blocks do not matter. So their quotient tends to $1$. The sum over all primes is $\ln\frac1{s-1}+O(1)$. So $\delta=\frac12$.
+  To see this, write the number of primes below $t$ as $\frac t{\ln N}+r(t)$ for $N\le t\le2N$. By the theorem, and as $\frac{\ln t}{\ln N}\to1$ uniformly for these $t$, the supremum $m_N$ of $|r|$ satisfies $m_N\frac{\ln N}N\to0$. By partial summation $r$ changes the sum by at most $2m_NN^{-s}+m_N\,s\int_N^{2N}t^{-s-1}dt\le3m_NN^{-s}$. The integral above is at least $N(2N)^{-s}\ge\frac14N^{1-s}$. So $|\varepsilon_N(s)|\le12\,m_N\frac{\ln N}N$.
+
+  The integral for $2N$ is $2^{1-s}$ times the one for $N$, and $\frac{\ln N}{\ln2N}\to1$. So for all large $k$ we have $\frac{B_k(s)}{A_k(s)}=2^{1-s}(1+\eta_k(s))$ with $\eta_k(s)\to0$ uniformly in $s$ for $k\to\infty$. For $s\to1$ the sums over $A$ and $B$ together tend to $\infty$, and finitely many blocks do not matter. So their quotient tends to $1$. The sum over all primes is $\ln\frac1{s-1}+O(1)$ by [[nt.analytic.dirichlet]] for the modulus $1$. So $\delta=\frac12$.
 
   *What is true*
 
@@ -32,6 +34,9 @@ requires:
 - atom: nt.analytic.prime-number-theorem
   capability: apply
   reason: Count the primes in each block.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: Know the size of the sum over all primes.
 parts:
 - id: counting
   title: Counting
@@ -39,3 +44,13 @@ parts:
   title: Dirichlet's sums
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/FalseDensity.lean
+  declaration: Arche.Lessons.AnalyticPrimes.FalseDensity.witness
+  scope: 'For the primes A in the blocks [4^k, 2*4^k): the quotient of Dirichlet''s sum by ln(1/(s-1)) tends to
+    1/2 for s -> 1, s > 1; the part of the primes p <= x in A tends to 2/3 along 2*4^k and to 1/3 along 4^(k+1),
+    so it has no limit, and the general claim is false. As in the prose: the geometric series 4/3, partial summation
+    uniform for 1 < s <= 2 (BlockSums.lean), the factor 2^(1-s) between neighbouring blocks, B/A -> 1, and the sum
+    over all primes equal to ln(1/(s-1)) + O(1). The remark "What is true" (a limit of the parts is a limit of the
+    quotients) is stated without proof in the atom and is proved here by partial summation (NaturalDensity.lean);
+    the counting is in BlockCounts.lean.'

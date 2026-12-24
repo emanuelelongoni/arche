@@ -150,3 +150,21 @@ references:
 source:
   path: library/migration/source/blueprint/grp.free.yaml
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Free/AutomorphismsOntoGLnZ.lean
+  declaration: Arche.Lessons.Free.AutomorphismsOntoGLnZ.automorphismsOntoGLnZ
+  scope: 'Follows the six steps in order; the theorem assembles the private lemmas named here. Step 1: the lemma
+    formula builds the two homomorphisms α and β of the prose and proves them equal on the basis by FreeGroup.ext_hom
+    (the uniqueness in the universal property). Step 2: columns_mul gets multiplicativity column by column from
+    formula, columns_one is the identity, and the definition of M takes the inverse matrix from the inverse automorphism.
+    Step 3: the lemma generators shows that a subgroup of GL ι ℤ containing every elementary matrix (TauCeti''s
+    transvectionUnit) and one sign change D p is everything; the determinant of A is 1 or -1 (Matrix.det_mul), D
+    p has determinant -1 (Matrix.det_diagonal) and squares to 1, and the quoted fact that an integer matrix of determinant
+    1 is a product of elementary matrices is TauCeti.elementarySubgroup_eq_ker_det_of_euclideanDomain, used through
+    TauCeti.elementarySubgroup_le_iff. Step 4, the core step: tau i j c is defined by FreeGroup.lift, tau_cancel
+    proves tau c ∘ tau (-c) = id on the basis, liftE makes it an automorphism and computes its columns to be those
+    of the elementary matrix, and delta and liftD do the same for the sign change. Step 5: the lemma onto applies
+    generators to the range of M, a subgroup because M is multiplicative. Step 6: the lemma inner computes the columns
+    of a conjugation, and nonidentity uses FreeGroup.center_eq_bot_of_nontrivial (statement 4 of grp.free.free-group-small-rank).
+    No step is left out. Two differences from the prose: the sign change is taken at an arbitrary basis element
+    p in place of the first, and the finite products of Steps 3 and 5 are expressed as membership in a subgroup.'

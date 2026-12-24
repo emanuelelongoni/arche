@@ -1,0 +1,30 @@
+id: grp.permutation-groups.primitive
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Primitive means that every orbital graph is connected
+gist: A transitive group preserves no proper partition exactly if all graphs made from its orbits on pairs are connected.
+body: |-
+  (D. G. Higman) Let $G$ act transitively on a set $X$ with at least two points.
+
+  (a) The action is primitive if and only if the graph of every nontrivial orbital is connected.
+
+  (b) If $X$ is finite, then every connected graph of a nontrivial orbital is strongly connected. So in a finite primitive action one can get from each point to each other point along the arrows of any chosen nontrivial orbital.
+
+  By [[grp.linear.primitive-iff-maximal-stabiliser]] the action is primitive also exactly if a point stabiliser is a maximal subgroup. That criterion looks at subgroups, and (a) looks at pairs of points.
+
+  Part (b) can fail for infinite $X$. Let $\mathbb Z$ act on itself by addition. The orbital of $(0,1)$ has the arrows from $x$ to $x+1$. Its graph is connected, but no path leads from $1$ to $0$ along the arrows.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.orbitals
+  capability: read
+  reason: Know orbitals and their graphs.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know invariant partitions and primitive actions.
+- atom: grp.linear.primitive-iff-maximal-stabiliser
+  capability: recognise
+  reason: Compare with the criterion by maximal subgroups.

@@ -1,0 +1,38 @@
+id: cat.monoidal.enriched
+kind: statement
+cluster: cat-monoidal
+status: draft
+title: Metric spaces as categories
+gist: If the sets of arrows are replaced by numbers and the composition by an inequality, a category becomes a space
+  with a distance.
+body: |-
+  Let $\mathcal V$ be a monoidal category. A *category enriched in $\mathcal V$*, or $\mathcal V$-category, consists of a set $X$ of objects, an object $X(x,y)$ of $\mathcal V$ for all $x,y\in X$, and arrows
+  $$1\to X(x,x),\qquad X(y,z)\otimes X(x,y)\to X(x,z)$$
+  of $\mathcal V$ for which the composition is associative and has units. A *$\mathcal V$-functor* $X\to Y$ is a map $f$ of the objects with arrows $X(x,y)\to Y(f(x),f(y))$ that are compatible with units and composition.
+
+  Let $\mathcal V=[0,\infty]$, with exactly one arrow from $a$ to $b$ if $a\ge b$ and none otherwise, with $a\otimes b=a+b$ and the unit $0$. This is a monoidal category.
+
+  (a) A $\mathcal V$-category is a set $X$ with a function $d:X\times X\to[0,\infty]$ such that $d(x,x)=0$ and $d(x,z)\le d(x,y)+d(y,z)$ for all $x,y,z$. A $\mathcal V$-functor is a map $f$ with $d(f(x),f(y))\le d(x,y)$.
+
+  (b) It is a metric space in the ordinary sense exactly if in addition $d(x,y)<\infty$, $d(x,y)=d(y,x)$, and $d(x,y)=0$ only for $x=y$.
+
+  (c) Let $\widehat X$ be the set of all functions $\varphi:X\to[0,\infty]$ with $\varphi(x)\le d(x,y)+\varphi(y)$ for all $x,y$. For $\varphi,\psi\in\widehat X$ let $D(\varphi,\psi)$ be the least $t\in[0,\infty]$ with $\psi(x)\le\varphi(x)+t$ for all $x$. This is a $\mathcal V$-category. For $a\in X$ the function $h_a(x)=d(x,a)$ is in $\widehat X$, and
+  $$D(h_a,\varphi)=\varphi(a),\qquad D(h_a,h_b)=d(a,b)$$
+  for all $\varphi\in\widehat X$ and $a,b\in X$.
+
+  The first equation in (c) is Yoneda's lemma for these categories. The second one says that the map $a\mapsto h_a$ preserves all distances. It is injective if $d(a,b)=d(b,a)=0$ holds only for $a=b$. Without this condition it need not be: if $X$ has two points and all distances are $0$, then both functions $h_a$ are $0$. A distance that is not symmetric is, for example, the time that one needs to walk from $x$ to $y$ in the mountains.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.category
+  capability: read
+  reason: Know monoidal categories.
+- atom: cat.yoneda.core
+  capability: read
+  reason: Know Yoneda's lemma for ordinary categories.
+relations:
+- relation: contrasts-with
+  target: cat.examples.metric-spaces
+  reason: There each metric space is an object of a category. Here it is a category itself.

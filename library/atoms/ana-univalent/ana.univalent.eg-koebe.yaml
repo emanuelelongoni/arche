@@ -1,0 +1,22 @@
+id: ana.univalent.eg-koebe
+kind: example
+cluster: ana-univalent
+status: draft
+title: The Koebe function
+gist: The Koebe function maps the disc onto the plane without a half-line, and its coefficients are the positive
+  integers.
+body: |-
+  Let $k(z)=\frac z{(1-z)^2}$ for $|z|<1$. From $\frac1{1-z}=\sum z^n$ we get by differentiation $k(z)=\sum_{n\ge1}nz^n$. So $k(0)=0$ and $k'(0)=1$. Moreover
+  $$k(z)=\frac14\Bigl(\frac{1+z}{1-z}\Bigr)^2-\frac14.$$
+  The function $z\mapsto\frac{1+z}{1-z}$ is a bijection from the disc to the half-plane of the numbers with positive real part. Squaring is injective on this half-plane, and the squares are all complex numbers except the real numbers $t\le0$. So $k$ is injective, $k\in S$, and the image is
+  $$k(D)=\mathbb C\setminus\{t\in\mathbb R:t\le-\tfrac14\}.$$
+
+  The point $-\frac14$ is a boundary point of the image at the distance $\frac14$ from $0$. For $|c|=1$ the functions $k_c(z)=\bar c\,k(cz)=\frac z{(1-cz)^2}$ also belong to $S$. They are called the *rotations* of $k$. Their coefficients are $a_n=nc^{n-1}$, and their images omit a half-line that starts at a point with $|w|=\frac14$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.schlicht
+  capability: read
+  reason: Know the class $S$.

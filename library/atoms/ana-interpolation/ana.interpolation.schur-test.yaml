@@ -1,0 +1,25 @@
+id: ana.interpolation.schur-test
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Schur's test for integral operators
+gist: An operator with a nonnegative kernel is bounded if two weighted integrals of the kernel are controlled by
+  the weights.
+body: |-
+  Let $\mu$ and $\nu$ be $\sigma$-finite measures on $X$ and $Y$, and let $K:X\times Y\to[0,\infty]$ be measurable. Let $1<p<\infty$ and $\frac1p+\frac1{p'}=1$. Suppose that there are measurable functions $u:X\to(0,\infty)$ and $w:Y\to(0,\infty)$ and numbers $A,B\ge0$ with
+  $$\int K(x,y)\,w(y)^{p'}\,d\nu(y)\le A\,u(x)^{p'}\quad\text{for almost all }x,\qquad\int K(x,y)\,u(x)^p\,d\mu(x)\le B\,w(y)^p\quad\text{for almost all }y.$$
+  Then for every $f\in L^p(\nu)$ the integral $(Tf)(x)=\int K(x,y)f(y)\,d\nu(y)$ converges absolutely for almost all $x$, and
+  $$\|Tf\|_p\le A^{1/p'}B^{1/p}\,\|f\|_p.$$
+
+  For $u=w=1$ this says: if the integrals of $K$ over $y$ are at most $A$ and those over $x$ are at most $B$, then $T$ has at most the norm $A^{1/p'}B^{1/p}$. Weights are needed for kernels such as $\frac1{x+y}$ on $(0,\infty)$, for which these integrals are infinite.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norm with the exponent p.
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know integrals over products.

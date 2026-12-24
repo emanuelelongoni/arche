@@ -1,0 +1,59 @@
+id: logic.termination.higman.proof
+kind: proof
+cluster: logic-termination
+status: draft
+title: A smallest bad sequence of words
+gist: Remove the first letters along a subsequence where they increase, and get a bad sequence with a shorter word.
+body: |-
+  *The idea*
+
+  This is the method of [[logic.automata.higman.proof]], where the alphabet is finite. There infinitely many words begin with the same letter. Here the first letters have an increasing subsequence.
+
+  *The argument*
+
+  The relation on $X^*$ is a quasi-order, because the places can be composed.
+
+  *Step 1.* If there is a bad sequence of words, there is a bad sequence $w_1,w_2,\ldots$ such that for each $n$ no bad sequence begins with $w_1,\ldots,w_{n-1}$ and has a shorter word than $w_n$ at place $n$. Choose $w_1,w_2,\ldots$ one after another, each as short as possible such that $w_1,\ldots,w_n$ is the beginning of a bad sequence. Every pair of places lies in such a beginning, so the whole sequence is bad.
+
+  *Step 2.* There is no bad sequence. Otherwise take the one in the first step. No $w_n$ is empty, since the empty word is below $w_{n+1}$. Let $w_n=a_nv_n$ with a letter $a_n$. By [[logic.termination.well-quasi-order]] (b) there are $n_1<n_2<\cdots$ with $a_{n_1}\le a_{n_2}\le\cdots$. The sequence
+  $$w_1,\ldots,w_{n_1-1},v_{n_1},v_{n_2},v_{n_3},\ldots$$
+  has a shorter word at the place $n_1$, so it is not bad. Since $w_1,w_2,\ldots$ is bad, there are two cases. If $w_i\le v_{n_k}$ with $i<n_1$, then $w_i\le a_{n_k}v_{n_k}=w_{n_k}$, and $i<n_k$. If $v_{n_k}\le v_{n_l}$ with $k<l$, then $w_{n_k}\le w_{n_l}$, because $a_{n_k}\le a_{n_l}$. Both contradict that the sequence is bad. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.termination.higman
+requires:
+- atom: logic.termination.well-quasi-order
+  capability: apply
+  reason: Find a subsequence with increasing first letters.
+- atom: logic.automata.higman.proof
+  capability: read
+  reason: Compare with the minimal bad sequence for a finite alphabet.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a bad sequence of words, there is a bad sequence $w_1,w_2,\ldots$ such that for each $n$ no
+    bad sequence begins with $w_1,\ldots,w_{n-1}$ and has a shorter word than $w_n$ at place $n$.
+  title: A minimal bad sequence
+- id: s2
+  output: There is no bad sequence.
+  title: Remove first letters
+  after:
+  - s1
+hypotheses:
+- hypothesis: the letters have a well-quasi-order
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Termination/Higman.lean
+  declaration: Arche.Lessons.Termination.Higman.higman
+  scope: 'For every well-quasi-order on any set of letters the relation on finite words, given by strictly increasing
+    places p with u_i ≤ v_{p_i}, is a well-quasi-order (reflexivity and transitivity included), and the empty word
+    is below every word. The proof is that of the prose: a minimal bad sequence chosen member by member (proved
+    here for any measure of size), a subsequence with increasing first letters, the first letters removed, and the
+    two cases. Mathlib''s Higman lemma and its minimal bad sequences are not used.'

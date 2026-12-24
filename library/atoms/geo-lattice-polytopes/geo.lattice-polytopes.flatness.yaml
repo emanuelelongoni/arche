@@ -1,0 +1,19 @@
+id: geo.lattice-polytopes.flatness
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Convex sets without lattice points are thin
+gist: A compact convex set in the plane that avoids all lattice points lies in a narrow strip in some integer direction.
+body: |-
+  Let $K\subseteq\mathbb R^2$ be compact, convex and not empty, and suppose that $K$ contains no point of $\mathbb Z^2$. Then there is $c\in\mathbb Z^2$, $c\ne0$, with
+  $$\max_{x\in K}\langle c,x\rangle-\min_{x\in K}\langle c,x\rangle<4.$$
+
+  So $K$ meets at most four of the parallel lines $\langle c,x\rangle=m$ with $m\in\mathbb Z$, although it can be very long. The area of such a set can be as large as one likes: consider the rectangle $[0,N]\times[\frac14,\frac34]$. The number $4$ is not the best one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know bases of the lattice of integer points.

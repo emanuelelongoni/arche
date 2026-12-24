@@ -1,0 +1,43 @@
+id: x.nt.adeles.sl2-mod.solution
+kind: solution
+cluster: nt-adeles
+status: draft
+title: Lift at each prime, then approximate
+gist: At each prime one entry can be corrected, and strong approximation finds one matrix for all primes.
+body: |-
+  *The answer*
+
+  (a) Yes, for every $N\ge1$. (b) No.
+
+  *The argument*
+
+  (a) Let integers $\alpha,\beta,\gamma,\delta$ represent the given matrix, so $\alpha\delta-\beta\gamma\equiv1$ modulo $N$. For each prime $p$ that divides $N$ let $p^{k}$ be the exact power of $p$ in $N$. We first find $g_p\in\mathrm{SL}_2(\mathbb Z_p)$ that is congruent to the given matrix modulo $p^k$. If $p$ does not divide $\alpha$, then $\alpha$ is a unit in $\mathbb Z_p$. Replace $\delta$ by $\delta'=\frac{1+\beta\gamma}\alpha\in\mathbb Z_p$. As $\alpha(\delta'-\delta)=1-(\alpha\delta-\beta\gamma)$ is divisible by $p^k$, so is $\delta'-\delta$. If $p$ divides $\alpha$, it does not divide $\beta\gamma$. Then $\beta$ is a unit in $\mathbb Z_p$, and we replace $\gamma$ by $\gamma'=\frac{\alpha\delta-1}\beta$ in the same way.
+
+  Let $g_p$ be the identity matrix for the primes that do not divide $N$. Then $g=(g_p)$ is an element of $\mathrm{SL}_2(\mathbb A^\infty)$, where $\mathbb A^\infty$ is the ring of the adeles of $\mathbb Q$ without the infinite place. The matrices $h$ such that all entries of $h_p-g_p$ are in $N\mathbb Z_p$ for all $p$ form an open set that contains $g$. By [[nt.adeles.strong-approximation]] (b) there is $h\in\mathrm{SL}_2(\mathbb Q)$ in this set. The entries of $h$ are in $\mathbb Z_p$ for all $p$, so they are integers. For each $p$ that divides $N$ they are congruent to $\alpha,\beta,\gamma,\delta$ modulo the exact power of $p$ in $N$. So $h$ is congruent to the given matrix modulo $N$.
+
+  (b) A matrix in $\mathrm{GL}_2(\mathbb Z)$ has the determinant $1$ or $-1$. So the determinant of its reduction modulo $5$ is $1$ or $4$. The matrix with the rows $(2,0)$ and $(0,1)$ is in $\mathrm{GL}_2(\mathbb Z/5\mathbb Z)$ and has the determinant $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.adeles.sl2-mod
+requires:
+- atom: nt.adeles.strong-approximation
+  capability: apply
+  reason: Find a rational matrix near to given p-adic ones.
+- atom: nt.adeles.places
+  capability: read
+  reason: Know that a number that is integral at all primes is an integer.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/Adeles/SlTwo.lean
+  declaration: Arche.Lessons.Adeles.SlTwo.solution
+  scope: 'Parts (a), for every N ≥ 1, and (b). The route of the text is followed: at each prime dividing N one entry
+    is corrected to give a p-adic matrix of determinant one, the certified strong approximation theorem without
+    the infinite place gives a rational matrix congruent to all of these modulo N, and its entries are integers.
+    The congruences at the primes are written with absolute values, so that the exact powers of p in N do not appear.
+    In (b) the matrix with the rows (2,0) and (0,1) has a determinant that is neither 1 nor 4.'

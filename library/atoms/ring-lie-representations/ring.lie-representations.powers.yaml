@@ -1,0 +1,18 @@
+id: ring.lie-representations.powers
+kind: statement
+cluster: ring-lie-representations
+status: draft
+title: Tensor powers of the plane
+gist: The numbers of irreducible parts in a tensor power of the plane are differences of neighbouring binomial coefficients.
+body: |-
+  Let $V_m$ be the irreducible representation of $\mathfrak{sl}_2(\mathbb C)$ of the dimension $m+1$. So $V_1=\mathbb C^2$ with the multiplication of matrices and vectors. For $n\ge1$ the tensor product of $n$ copies of $V_1$ is
+  $$V_1^{\otimes n}\cong\bigoplus_{0\le k\le n/2}\left(\binom nk-\binom n{k-1}\right)V_{n-2k},$$
+  where the number in front of $V_{n-2k}$ is the number of copies, and $\binom n{-1}=0$. For even $n$ the space of the vectors in $V_1^{\otimes n}$ on which $\mathfrak{sl}_2(\mathbb C)$ acts as zero has the dimension $\binom n{n/2}-\binom n{n/2-1}=\frac1{n/2+1}\binom n{n/2}$. For odd $n$ it is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie.clebsch-gordan
+  capability: recognise
+  reason: Know tensor products of representations and the case of two factors.

@@ -1,0 +1,31 @@
+id: ana.unbounded.momentum
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: The operator of the derivative on three intervals
+gist: The same formula gives a self-adjoint operator, one that cannot be made self-adjoint, or a whole circle of
+  possibilities.
+body: |-
+  Let $I$ be one of the intervals $\mathbb R$, $(0,\infty)$ and $(0,1)$, and let $\overline I$ be $\mathbb R$, $[0,\infty)$ or $[0,1]$. Let $W(I)$ be the set of all continuous functions $f:\overline I\to\mathbb C$ in $L^2(I)$ for which there is $g\in L^2(I)$ with $f(y)-f(x)=\int_x^yg(t)\,dt$ for all $x<y$ in $\overline I$. We write $f'=g$. Let $W_0(I)$ be the set of all $f\in W(I)$ that are $0$ at the endpoints of $\overline I$, if there are any. Let
+  $$Pf=-if'\quad\text{on }D(P)=W_0(I),\qquad Qf=-if'\quad\text{on }D(Q)=W(I).$$
+
+  (a) $P$ is closed and symmetric, and $P^*=Q$.
+
+  (b) For $I=\mathbb R$ we have $P=Q$. So $P$ is self-adjoint.
+
+  (c) For $I=(0,\infty)$ the deficiency indices of $P$ are $n_+=1$ and $n_-=0$. So $P$ has no self-adjoint extension.
+
+  (d) For $I=(0,1)$ the deficiency indices are $n_+=n_-=1$. The self-adjoint extensions of $P$ are exactly the operators $P_\theta$ with $\theta\in\mathbb C$, $|\theta|=1$, where
+  $$P_\theta f=-if',\qquad D(P_\theta)=\{f\in W(I):f(1)=\theta f(0)\}.$$
+  For $\theta=e^{i\alpha}$ with $\alpha\in\mathbb R$ the eigenvalues of $P_\theta$ are the numbers $\alpha+2\pi k$ with $k\in\mathbb Z$. The functions $e^{i(\alpha+2\pi k)x}$ are eigenvectors and form an orthonormal basis of $L^2(0,1)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.deficiency
+  capability: read
+  reason: Know deficiency indices.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: read
+  reason: Know functions that are integrals of their derivative.

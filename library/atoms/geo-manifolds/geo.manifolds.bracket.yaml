@@ -1,0 +1,38 @@
+id: geo.manifolds.bracket
+kind: definition
+cluster: geo-manifolds
+status: draft
+title: Vector fields and their bracket
+gist: The bracket of two vector fields measures whether differentiation along one commutes with differentiation
+  along the other.
+body: |-
+  Let $M$ be a manifold of dimension $m$. A *vector field* $X$ on $M$ assigns to each $p\in M$ a vector $X(p)\in T_pM$. It is smooth if its components $X_1,\ldots,X_m$ in charts are smooth. We write $X=\sum_iX_i\partial_i$, where $\partial_i$ is the field with the $i$-th component $1$ and the others $0$. For a smooth function $h$ let $Xh$ be the function $p\mapsto Dh(p)X(p)$. In a chart $Xh=\sum_iX_i\frac{\partial h}{\partial x_i}$.
+
+  *The bracket*
+
+  For smooth vector fields $X$ and $Y$ there is exactly one smooth vector field $[X,Y]$ with
+  $$[X,Y]h=X(Yh)-Y(Xh)$$
+  for all smooth functions $h$ on open subsets of $M$. In a chart
+  $$[X,Y]=\sum_i\Bigl(\sum_jX_j\frac{\partial Y_i}{\partial x_j}-Y_j\frac{\partial X_i}{\partial x_j}\Bigr)\partial_i,$$
+  or $DY\cdot X-DX\cdot Y$ in terms of the matrices of the derivatives. Indeed the second derivatives of $h$ cancel in $X(Yh)-Y(Xh)$, because they do not depend on the order, and the first derivatives have the stated coefficients. The coordinates $h=x_i$ show that the field is determined. So the formula gives the same field in every chart.
+
+  *Rules*
+
+  (a) $[X,Y]$ is linear in $X$ and in $Y$ over $\mathbb R$, and $[Y,X]=-[X,Y]$. We have $[\partial_i,\partial_j]=0$.
+
+  (b) $[X,hY]=h[X,Y]+(Xh)Y$ for a smooth function $h$.
+
+  (c) Let $L\subseteq M$ be a submanifold with $X(p),Y(p)\in T_pL$ for all $p\in L$. Then $[X,Y](p)\in T_pL$ for all $p\in L$. To see this, take a chart in which $L$ is given by $x_{k+1}=\cdots=x_m=0$. On $L$ we have $X_i=Y_i=0$ for $i>k$. For $i>k$ and $p\in L$ the sum over $j$ has only terms with $j\le k$. They contain derivatives of $X_i$ and $Y_i$ in directions along $L$, where these functions are constantly $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: Know tangent vectors and submanifolds.
+parts:
+- id: the-bracket
+  title: The bracket
+- id: rules
+  title: Rules

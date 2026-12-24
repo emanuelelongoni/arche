@@ -1,0 +1,34 @@
+id: top.hyperbolic-dynamics.homoclinic
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Transverse homoclinic points
+gist: If one orbit leaves a hyperbolic fixed point and returns to it transversally, some power of the map contains
+  the full shift of two symbols.
+body: |-
+  Let $F:\mathbb R^n\to\mathbb R^n$ be bijective and continuously differentiable with a continuously differentiable inverse. Let $F(0)=0$, and let $A=DF(0)$ be hyperbolic. Let $q\ne0$ be a point with
+  $$F^k(q)\to0\quad\text{for }k\to\infty\qquad\text{and}\qquad F^k(q)\to0\quad\text{for }k\to-\infty.$$
+  Such a point is called *homoclinic*. Suppose that it is *transverse*: there is no vector $v\ne0$ for which $DF^k(q)v\to0$ both for $k\to\infty$ and for $k\to-\infty$.
+
+  Then there are $M\ge1$ and a compact set $\Lambda\subseteq\mathbb R^n$ with $0\in\Lambda$ and $F^M(\Lambda)=\Lambda$, and a homeomorphism $\pi:\Sigma_2\to\Lambda$ with
+  $$\pi\circ\sigma=F^M\circ\pi.$$
+  So $F^M$ has at least $2^k$ points with $F^{Mk}(p)=p$ for every $k\ge1$.
+
+  The set $\Lambda$ can be found near the orbit of $q$: if $N$ is an open set that contains $0$ and all points $F^k(q)$, $k\in\mathbb Z$, then $M$ and $\Lambda$ can be chosen such that $F^k(\Lambda)\subseteq N$ for all $k\in\mathbb Z$.
+
+  The condition on $v$ has a geometric meaning. Let $W$ be the local stable manifold. The points that tend to $0$ in the future are those of the sets $F^{-k}(W)$, $k\ge0$. Each of these sets is contained in the next one, and it is a continuously differentiable surface of the dimension of $E^s$. In the same way the points that tend to $0$ in the past form a union of surfaces of the dimension of $E^u$. The remark after the proof shows that $DF^k(q)v\to0$ for $k\to\infty$ exactly if $v$ is a tangent vector of the first surfaces at $q$. So the condition says that the two kinds of surfaces have no common tangent vector $v\ne0$ at $q$. In the plane, if $A$ has one eigenvalue inside and one outside the unit circle, they are curves, and the condition says that the curves cross at $q$ and do not touch.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.stable
+  capability: read
+  reason: Know the stable and the unstable manifold.
+- atom: top.hyperbolic-dynamics.horseshoe
+  capability: read
+  reason: Know the shift on two-sided sequences.
+relations:
+- relation: generalises
+  target: top.hyperbolic-dynamics.horseshoe
+  reason: The horseshoe is an example in which one sees the shift directly.

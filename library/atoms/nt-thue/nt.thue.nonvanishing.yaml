@@ -1,0 +1,21 @@
+id: nt.thue.nonvanishing
+kind: statement
+cluster: nt-thue
+status: draft
+title: A derivative that does not vanish
+gist: At two rational numbers some early derivative of the auxiliary polynomial is not zero.
+body: |-
+  Let $f$ be an irreducible polynomial of degree $d\ge2$ with integer coefficients and the leading coefficient $1$, and let $\alpha$ be a real zero of $f$. Let $0<\delta<1$, let $k\ge1$ be an integer, and let $P=A(X)+Y\,B(X)\ne0$, where $A$ and $B$ have rational coefficients and degrees at most $\frac12(1+\delta)dk$. Suppose that $P_j(\alpha,\alpha)=0$ for $0\le j<k$.
+
+  Then for any rational numbers $r_1,r_2$ there is an integer $j$ with
+  $$0\le j\le\delta dk+d+1\qquad\text{and}\qquad P_j(r_1,r_2)\ne0.$$
+
+  This is necessary, because the polynomial comes from an existence theorem. Nothing prevents it from being zero at the point that one is interested in.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.thue.auxiliary
+  capability: read
+  reason: Know the form of the auxiliary polynomial and the notation for its derivatives.

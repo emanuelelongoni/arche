@@ -1,0 +1,89 @@
+id: ana.cstar.unitisation.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: Let the algebra act on itself
+gist: Multiplication by an element is an operator, and the operator norm is the right norm on the larger algebra.
+body: |-
+  *The idea*
+
+  The operators $b\mapsto ab$ and the identity operator live in one algebra, the bounded operators on the Banach space $A$. There the norm of $a+\lambda$ is the operator norm of $b\mapsto ab+\lambda b$.
+
+  *The argument*
+
+  For $x=(a,\lambda)$ let $L_x:A\to A$ be the map $b\mapsto ab+\lambda b$, and let $\|x\|=\sup\{\|L_xb\|:b\in A,\|b\|\le1\}$. We have $L_{xy}=L_xL_y$. In every nonunital $C^*$-algebra $\|a^*\|=\|a\|$, because $\|a\|^2=\|a^*a\|\le\|a^*\|\,\|a\|$, and the same holds for $a^*$.
+
+  *Step 1.* For $a\in A$ we have $\|(a,0)\|=\|a\|$. Clearly $\|ab\|\le\|a\|$ for $\|b\|\le1$. If $a\ne0$, let $b=\frac{a^*}{\|a\|}$. Then $\|b\|=1$ and $\|ab\|=\frac{\|aa^*\|}{\|a\|}=\|a\|$, since $\|aa^*\|=\|a^*\|^2$.
+
+  *Step 2.* If $L_x=0$ for $x=(a,\lambda)$, then $x=0$. For $\lambda=0$ this is the first step. Suppose $\lambda\ne0$, and let $e=-\lambda^{-1}a$. Then $eb=b$ for all $b\in A$. Apply $*$ to $eb^*=b^*$: this gives $be^*=b$ for all $b$. So $e=ee^*=e^*$, and $e$ is an identity of $A$. This is excluded. So $\|\cdot\|$ is a norm on $\tilde A$, and $\|xy\|\le\|x\|\,\|y\|$.
+
+  *Step 3.* The space $\tilde A$ is complete. By the first step $A$ is complete in it, so $A$ is a closed subspace. Hence the linear function $(a,\lambda)\mapsto\lambda$ has a closed kernel and is continuous. Let $(a_n,\lambda_n)$ be a Cauchy sequence. Then the $\lambda_n$ converge, so the $a_n$ form a Cauchy sequence in $A$ and converge.
+
+  *Step 4.* For $x\in\tilde A$ we have $\|x^*x\|=\|x\|^2$. For $b\in A$ with $\|b\|\le1$ the element $L_xb$ is in $A$, and in $\tilde A$ it is the product $xb$. So
+  $$\|L_xb\|^2=\|(xb)^*(xb)\|=\|b^*(x^*xb)\|\le\|x^*xb\|\le\|x^*x\|.$$
+  Hence $\|x\|^2\le\|x^*x\|\le\|x^*\|\,\|x\|$. So $\|x\|\le\|x^*\|$, and with $x^*$ in place of $x$ we get $\|x^*\|=\|x\|$. Therefore $\|x^*x\|\le\|x\|^2$, and equality holds.
+
+  *Step 5.* There is no other norm that makes $\tilde A$ a $C^*$-algebra. The element $(0,1)$ is the identity, and $\|(0,1)\|=1$, because $A\ne0$: the algebra $0$ has the identity $0$. So by the third and the fourth step $\tilde A$ is a $C^*$-algebra. By [[ana.cstar.identity]] its norm is determined by the algebra and the map $x\mapsto x^*$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.unitisation
+requires:
+- atom: ana.cstar.unitisation
+  capability: read
+  reason: Know the algebra $\tilde A$.
+- atom: ana.cstar.identity
+  capability: apply
+  reason: See that there is only one norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a\in A$ we have $\|(a,0)\|=\|a\|$.
+  title: The norm of a multiplication
+- id: s2
+  output: If $L_x=0$ for $x=(a,\lambda)$, then $x=0$.
+  title: The map is injective
+  after:
+  - s1
+- id: s3
+  output: The space $\tilde A$ is complete.
+  title: Completeness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $x\in\tilde A$ we have $\|x^*x\|=\|x\|^2$.
+  title: The rule for the norm
+  after:
+  - s2
+- id: s5
+  output: There is no other norm that makes $\tilde A$ a $C^*$-algebra.
+  title: Uniqueness
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: A has no identity
+  used_in:
+  - s2
+- hypothesis: A is complete
+  used_in:
+  - s3
+- hypothesis: ‖a*a‖ = ‖a‖²
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Unitisation.lean
+  declaration: Arche.Lessons.CStarAlgebras.Unitisation.unitisation
+  scope: 'For a nonunital C*-algebra without identity: product, conjugation and identity of A + C, exactly one C*-norm,
+    which extends the norm of A, A as an ideal that is closed under limits, and the quotient isomorphic to C. The
+    five steps are followed with the operators b -> ab + lb on A; uniqueness comes from Identity.lean. Mathlib''s
+    algebra Unitization is used without its norm. The example of the functions on the real line that tend to 0 (no
+    identity; with the constants the functions with equal limits at both ends) is the theorem example_real in the
+    same file.'

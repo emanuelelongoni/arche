@@ -1,0 +1,24 @@
+id: x.ana.wavelets.step
+kind: problem
+cluster: ana-wavelets
+status: draft
+title: How many Haar functions does a jump need?
+gist: The Haar series of a function with a single jump has very few terms.
+body: Let $f$ be the function on $[0,1]$ that is $1$ on $[0,\frac13)$ and $0$ on $[\frac13,1]$. Find the absolute
+  values of its Haar coefficients. For $J\ge0$ find the distance in $L^2([0,1])$ of $f$ from the part of its Haar
+  series with the function $1$ and all $\psi_{j,k}$ with $j<J$, and count how many terms of this part are different
+  from $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.haar
+  capability: read
+  reason: Know the Haar basis of the unit interval.
+exercises:
+- atom: ana.wavelets.haar
+  capability: apply
+cue: named
+difficulty:
+- idea

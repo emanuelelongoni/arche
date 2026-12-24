@@ -1,0 +1,136 @@
+id: top.hyperbolic-dynamics.homoclinic.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Choose freely between waiting and an excursion
+gist: Pieces of the homoclinic orbit and pieces of rest at the fixed point are put together in any order, and near
+  each such sequence there is exactly one true orbit.
+body: |-
+  *The idea*
+
+  Let $q_k=F^k(q)$. For $|k|$ large, $q_k$ is near $0$. So an approximate orbit can stay at $0$ for a long time, then follow the $q_k$, then stay at $0$ again, and so on. For each $s\in\Sigma_2$ this gives an approximate orbit. The transversality guarantees that all these approximate orbits can be corrected.
+
+  *The argument*
+
+  Use an adapted norm for $A$ with the factor $\lambda$. Let $X$ be the space of all bounded sequences $v=(v_k)_{k\in\mathbb Z}$ in $\mathbb R^n$ with the norm $\|v\|=\sup_k|v_k|$. It is complete. For a bounded sequence $a=(a_k)_{k\in\mathbb Z}$ of matrices let $L_a:X\to X$ be the operator with $(L_av)_k=v_{k+1}-a_kv_k$.
+
+  *Step 1.* For $a_k=DF(q_k)$ the operator $L_a$ is bijective with a bounded inverse, and the same holds for $L_A$ with the constant sequence $a_k=A$. The equation $L_Av=w$ says $v^s_{k+1}=Av^s_k+w^s_k$ and $v^u_k=A^{-1}(v^u_{k+1}-w^u_k)$. The right sides are a contraction in $v$ with the factor $\lambda$. So there is exactly one solution, and $\|v\|\le\frac1{1-\lambda}\|w\|$. We have $a_k\to A$ for $k\to\pm\infty$. Let $b_k=a_k$ for $|k|\ge m$ and $b_k=A$ for $|k|<m$. If $m$ is large, $L_b$ is so close to $L_A$ that it is invertible [[ana.contract.perturbation]]. And $L_a=L_b(\mathrm{id}-K)$, where $K=L_b^{-1}(L_b-L_a)$ has a range of finite dimension, because $(L_b-L_a)v$ depends only on the $v_k$ with $|k|<m$. For such a $K$ the map $\mathrm{id}-K$ is bijective if it is injective: it maps the range $R$ of $K$ to itself, so $R$ is mapped onto $R$, and for $w\in X$ one solves $v-Kv=w$ with $v=w+z$ and $z-Kz=Kw$, $z\in R$. The solution depends on $w$ in a bounded way, since $R$ has finite dimension. It remains to show that $L_a$ is injective. Let $v$ be bounded with $v_{k+1}=a_kv_k$. Then $v_k=DF^k(q)v_0$. Let $S=\limsup_{k\to\infty}|v^s_k|$ and $S'=\limsup_{k\to\infty}|v^u_k|$. As $a_k-A\to0$, the equations $v^s_{k+1}=Av^s_k+o(1)$ and $v^u_k=A^{-1}(v^u_{k+1}+o(1))$ give $S\le\lambda S$ and $S'\le\lambda S'$. So $v_k\to0$ for $k\to\infty$, and in the same way for $k\to-\infty$. By the transversality $v_0=0$, so $v=0$.
+
+  *Step 2.* For $M\ge4$ and $s\in\Sigma_2$ let $x(s)\in X$ be the sequence with $x(s)_{jM+i}=q_i$ if $s_j=1$ and $x(s)_{jM+i}=0$ if $s_j=0$, for $j\in\mathbb Z$ and $-\frac M2<i\le\frac M2$; then $\tau_M=\sup_{s,k}|F(x(s)_k)-x(s)_{k+1}|$ tends to $0$ for $M\to\infty$. Inside a block the difference is $0$. At the end of a block $F(x(s)_k)$ is $0$ or $q_{i+1}$, and $x(s)_{k+1}$ is $0$ or $q_{i'}$, where $i$ is the largest and $i'$ the smallest index of a block. Both numbers tend to $\pm\infty$ with $M$.
+
+  *Step 3.* There are $C>0$ and $M_0$ such that for all $M\ge M_0$ and all $s$ the operator $L_{a(s)}$ with $a(s)_k=DF(x(s)_k)$ is bijective, and $\|v\|\le C\|L_{a(s)}v\|$ for all $v\in X$. Let $C_0\ge1$ be a bound for the norms of $L_a^{-1}$ and $L_A^{-1}$ in the first step. For $j\in\mathbb Z$ let $a^j_k=DF(q_{k-jM})$ if $s_j=1$, and $a^j_k=A$ if $s_j=0$. The operator $L_j=L_{a^j}$ is a translate of one of the two in the first step, so $\|L_j^{-1}\|\le C_0$. Let $\chi(t)=1$ for $|t|\le\frac14$, $\chi(t)=\frac32-2|t|$ for $\frac14\le|t|\le\frac34$, and $\chi(t)=0$ for $|t|\ge\frac34$. Then $\sum_j\chi(t-j)=1$ for all $t$. Let $\chi_j(k)=\chi(\frac kM-j)$. So $|\chi_j(k+1)-\chi_j(k)|\le\frac2M$. If $\chi_j(k)\ne0$, then
+  $$|a(s)_k-a^j_k|\le\eta_M=2\sup_{|i|\ge M/4}|DF(q_i)-A|:$$
+  for $|k-jM|<\frac M2$ the two are equal, and otherwise $\frac M2\le|k-jM|<\frac{3M}4$, and $k$ has a distance of at least $\frac M4$ from the centre of its own block too. We have $\eta_M\to0$. For $v\in X$ and each $j$
+  $$\bigl(L_j(\chi_jv)\bigr)_k=\chi_j(k)\,(L_{a(s)}v)_k+\bigl(\chi_j(k+1)-\chi_j(k)\bigr)v_{k+1}+\chi_j(k)\,(a(s)_k-a^j_k)v_k.$$
+  So $\|\chi_jv\|\le C_0\bigl(\|L_{a(s)}v\|+(\frac2M+\eta_M)\|v\|\bigr)$. Choose $k$ with $|v_k|\ge\frac12\|v\|$ and $j$ with $\chi_j(k)\ge\frac12$, which exists because at most two of these numbers are not $0$. Then $\frac14\|v\|\le\|\chi_jv\|$. If $C_0(\frac2M+\eta_M)\le\frac18$, this gives $\|v\|\le8C_0\|L_{a(s)}v\|$. So $L_{a(s)}$ is injective. For $w\in X$ let $u^j=L_j^{-1}w$ and $Rw=\sum_j\chi_ju^j$, where for each index at most two terms are not $0$. In the same way
+  $$(L_{a(s)}Rw)_k=w_k+\sum_j\bigl(\chi_j(k+1)-\chi_j(k)\bigr)u^j_{k+1}+\sum_j\chi_j(k)\,(a^j_k-a(s)_k)u^j_k.$$
+  In each sum at most four terms are not $0$. So $\|L_{a(s)}R-\mathrm{id}\|\le4C_0(\frac2M+\eta_M)\le\frac12$. By [[ana.contract.perturbation]] $L_{a(s)}R$ is bijective, so $L_{a(s)}$ is surjective.
+
+  *Step 4.* There are $\rho$ with $0<\rho<\frac12|q|$ and $M\ge M_0$ such that for every $s$ there is exactly one orbit $y(s)=(y_k)_{k\in\mathbb Z}$ of $F$, that is, $y_{k+1}=F(y_k)$ for all $k$, with $|y_k-x(s)_k|\le\rho$ for all $k$. The points $x(s)_k$ lie in the compact set $\{0\}\cup\{q_i:i\in\mathbb Z\}$. As $DF$ is uniformly continuous on a bounded neighbourhood of it, there is $\rho$ such that $N_k(v)=F(x_k+v)-F(x_k)-DF(x_k)v$ satisfies $|N_k(v)-N_k(v')|\le\frac1{2C}|v-v'|$ for $|v|,|v'|\le\rho$, with $x_k=x(s)_k$. If a set $N$ as in the theorem is given, choose $\rho$ smaller than the distance of the compact set from the complement of $N$. Choose $M$ with $\tau_M\le\frac\rho{2C}$. The sequence $y=x(s)+v$ is an orbit exactly if
+  $$(L_{a(s)}v)_k=N_k(v_k)+F(x_k)-x_{k+1}\qquad\text{for all }k.$$
+  Apply $L_{a(s)}^{-1}$. On the ball $\|v\|\le\rho$ the right side is then a contraction with the factor $\frac12$, and its values have a norm of at most $C\bigl(\frac\rho{2C}+\frac\rho{2C}\bigr)=\rho$. Use [[ana.contract.banach]].
+
+  *Step 5.* The theorem holds with $\pi(s)=y(s)_0$ and $\Lambda=\pi(\Sigma_2)$. As $x(\sigma s)_k=x(s)_{k+M}$, the uniqueness gives $y(\sigma s)_k=y(s)_{k+M}$. For $k=0$ this is $\pi(\sigma s)=F^M(\pi(s))$. The map $\pi$ is injective: $\pi(s)$ determines the whole orbit $y(s)$, because $F$ is bijective, and $y(s)_{jM}$ has a distance of at most $\rho$ from $q$ if $s_j=1$ and from $0$ if $s_j=0$, where $2\rho<|q|$. It is continuous: let $s^{(i)}\to s$. The points $y(s^{(i)})_0$ are bounded. If a subsequence of them tends to $z$, then for each $k$ the points $y(s^{(i)})_k$ tend to $F^k(z)$ along this subsequence, and $x(s^{(i)})_k=x(s)_k$ for large $i$. So $|F^k(z)-x(s)_k|\le\rho$ for all $k$, and $z=\pi(s)$ by the uniqueness. As $\Sigma_2$ is compact, $\pi$ is a homeomorphism onto the compact set $\Lambda$. As $\sigma$ is bijective, $F^M(\Lambda)=\Lambda$. For $s=(\ldots,0,0,0,\ldots)$ the orbit is $y=0$, so $0\in\Lambda$. The $2^k$ sequences with $\sigma^ks=s$ give the periodic points. For $p=\pi(s)$ and $k\in\mathbb Z$ the point $F^k(p)=y(s)_k$ has a distance of at most $\rho$ from $x(s)_k$, which is $0$ or some $q_i$. So it lies in $N$ by the choice of $\rho$ in the fourth step. $\blacksquare$
+
+  *Remarks*
+
+  We show that $DF^k(q)v\to0$ for $k\to\infty$ exactly if $v$ is a tangent vector at $q$ of the points that tend to $0$ in the future. Let $W$ be the local stable manifold as in [[top.hyperbolic-dynamics.stable]] for a small $r$, and let $m$ be so large that all $q_k$ with $k\ge m$ lie in $B_r$. Then $q_m\in W$. As $F^m$ and its inverse are continuously differentiable, it is enough to consider the tangent vectors of $W$ at $q_m$ and the vectors $v$ with $DF^k(q_m)v\to0$. By the third step of [[top.hyperbolic-dynamics.stable.proof]] the orbit $x(\xi)$ of the point $\xi+g(\xi)$ depends on $\xi$ in a continuously differentiable way, as an element of the space of sequences that tend to $0$. Let $\xi$ be the stable coordinate of $q_m$. A tangent vector of $W$ at $q_m$ is $v_0=\eta+Dg(\xi)\eta$ with $\eta\in E^s$. The derivative of $x(\xi)$ in the direction $\eta$ is a sequence $(v_k)$ that begins with $v_0$, tends to $0$ and satisfies $v_{k+1}=DF(q_{m+k})v_k$. So $DF^k(q_m)v_0=v_k\to0$. Conversely let $v_k=DF^k(q_m)v_0\to0$, and let $\eta=v_0^s$. The bounded sequences with $v_{k+1}=DF(q_{m+k})v_k$ and $v_0^s=\eta$ are the fixed points of a contraction, as in the first step of that proof, with the linear maps $DF(q_{m+k})-A$ in the place of $\varphi$. So there is only one of them, and it is the one that belongs to the tangent vector $\eta+Dg(\xi)\eta$. So $v_0$ is this vector. For the past use $F^{-1}$ in the place of $F$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.homoclinic
+requires:
+- atom: top.hyperbolic-dynamics.homoclinic
+  capability: read
+  reason: Know the assumptions and the claim.
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the true orbit near an approximate one.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Invert an operator that is close to an invertible one.
+- atom: top.hyperbolic-dynamics.splitting
+  capability: apply
+  reason: Use an adapted norm for the matrix at the fixed point.
+- atom: top.hyperbolic-dynamics.stable
+  capability: read
+  reason: Know the local stable manifold for the remark.
+- atom: top.hyperbolic-dynamics.stable.proof
+  capability: read
+  reason: Use for the remark that the whole orbit depends smoothly on its first point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $a_k=DF(q_k)$ the operator $L_a$ is bijective with a bounded inverse, and the same holds for $L_A$
+    with the constant sequence $a_k=A$.
+  title: The equation along the homoclinic orbit
+- id: s2
+  output: For $M\ge4$ and $s\in\Sigma_2$ let $x(s)\in X$ be the sequence with $x(s)_{jM+i}=q_i$ if $s_j=1$ and $x(s)_{jM+i}=0$
+    if $s_j=0$, for $j\in\mathbb Z$ and $-\frac M2<i\le\frac M2$; then $\tau_M=\sup_{s,k}|F(x(s)_k)-x(s)_{k+1}|$
+    tends to $0$ for $M\to\infty$.
+  title: Orbits that are put together
+- id: s3
+  output: There are $C>0$ and $M_0$ such that for all $M\ge M_0$ and all $s$ the operator $L_{a(s)}$ with $a(s)_k=DF(x(s)_k)$
+    is bijective, and $\|v\|\le C\|L_{a(s)}v\|$ for all $v\in X$.
+  title: The equation along these sequences
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There are $\rho$ with $0<\rho<\frac12|q|$ and $M\ge M_0$ such that for every $s$ there is exactly one
+    orbit $y(s)=(y_k)_{k\in\mathbb Z}$ of $F$, that is, $y_{k+1}=F(y_k)$ for all $k$, with $|y_k-x(s)_k|\le\rho$
+    for all $k$.
+  title: A true orbit
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The theorem holds with $\pi(s)=y(s)_0$ and $\Lambda=\pi(\Sigma_2)$.
+  title: The coding
+  after:
+  - s4
+hypotheses:
+- hypothesis: $F$ is bijective, and $F$ and $F^{-1}$ are continuously differentiable.
+  used_in:
+  - s1
+  - s4
+  - s5
+- hypothesis: $A=DF(0)$ is hyperbolic.
+  used_in:
+  - s1
+- hypothesis: $F(0)=0$.
+  used_in:
+  - s2
+  - s5
+- hypothesis: $F^k(q)\to0$ for $k\to\infty$ and for $k\to-\infty$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: '$q$ is transverse: no $v\ne0$ has $DF^k(q)v\to0$ in both directions.'
+  used_in:
+  - s1
+- hypothesis: $q\ne0$.
+  used_in:
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/Homoclinic.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.Homoclinic.homoclinic
+  scope: 'The full statement for a finite-dimensional real normed space: M, the compact set containing 0 and mapped
+    onto itself by F^M, the homeomorphism from the two-sided sequences of two symbols that carries the shift to
+    F^M, at least 2^k points with F^(Mk)(p) = p, and all images of the set under F and its inverse in a given open
+    set that contains 0 and the orbit of q. It follows the five steps; the operators, the patching with cut-off
+    functions and the contraction are in HomoclinicOperators.lean. Blocks have odd length M = 2N+1. In the first
+    step the finitely many changed indices are those where DF(q_k) is not close to A, and bounded inverses come
+    from the open mapping theorem. Continuity of the coding is proved by the closed graph in a compact set, which
+    is the subsequence argument of the prose. The geometric meaning of the transversality, with the remark on tangent
+    vectors after the proof, is not formalised.'

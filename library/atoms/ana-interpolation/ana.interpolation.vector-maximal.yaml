@@ -1,0 +1,23 @@
+id: ana.interpolation.vector-maximal
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Many maximal functions at once
+gist: The maximal functions of a sequence of functions are controlled together, with a constant that does not depend
+  on the number of functions.
+body: |-
+  (C. Fefferman and Stein) Let $1<r\le p<\infty$. There is a constant $C$ that depends only on $n$, $p$ and $r$ such that for all sequences $f_1,f_2,\ldots$ of measurable functions $f_j:\mathbb R^n\to\mathbb C$
+  $$\Bigl\|\Bigl(\sum_{j=1}^\infty(Mf_j)^r\Bigr)^{1/r}\Bigr\|_p\le C\,\Bigl\|\Bigl(\sum_{j=1}^\infty|f_j|^r\Bigr)^{1/r}\Bigr\|_p.$$
+
+  For $p=r$ this is the inequality for one function, summed over $j$. For $p>r$ it is not a formal consequence of the inequality for one function. The inequality is also true for $1<p<r$. That case needs a different argument and is not claimed here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.interpolation.weighted-maximal
+  capability: read
+  reason: Know the inequality with a weight.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norm of a sequence of functions taken together.

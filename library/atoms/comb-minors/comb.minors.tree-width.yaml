@@ -1,0 +1,32 @@
+id: comb.minors.tree-width
+kind: statement
+cluster: comb-minors
+status: draft
+title: Tree-width
+gist: The tree-width measures how far a graph is from being a tree, by the size of the pieces that must be arranged
+  along a tree.
+body: |-
+  Let $G$ be a graph with at least one vertex. A *tree decomposition* of $G$ consists of a tree $T$ and for each vertex $t$ of $T$ a set $V_t$ of vertices of $G$, called a *bag*, such that
+
+  (1) every vertex of $G$ is in some bag,
+
+  (2) for every edge of $G$ some bag contains both ends,
+
+  (3) for every vertex $v$ of $G$ the set $\{t:v\in V_t\}$ is connected in $T$.
+
+  Its *width* is the largest number of elements of a bag minus $1$. The *tree-width* of $G$ is the least width of a tree decomposition. It exists, because one bag with all vertices is a tree decomposition.
+
+  *Example*
+
+  A graph without edges has tree-width $0$: arrange the single vertices as the bags along a path. A graph with an edge has tree-width at least $1$. A tree $G$ with at least one edge has tree-width $1$. Choose a vertex $r$ of $G$, let $T=G$, $V_r=\{r\}$, and for $t\ne r$ let $V_t$ consist of $t$ and its neighbour on the way to $r$. Each edge is in one bag. A vertex $v$ is in its own bag and in those of its neighbours that are farther from $r$, and these form a connected set. The number $1$ is subtracted in the definition so that trees have tree-width $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know trees and connected sets.
+parts:
+- id: example
+  title: Example

@@ -1,0 +1,23 @@
+id: x.ana.control.free-of-cost
+kind: problem
+cluster: ana-control
+status: draft
+title: A regulator in one dimension
+gist: In one dimension the matrix equation is a quadratic equation, and one can see what goes wrong without its
+  assumptions.
+body: Let $a,c\in\mathbb R$ and $x'=ax+u$, $x(0)=x_0$. Find the least value of $\int_0^\infty(c^2x^2+u^2)\,dt$ and
+  a control that attains it, for $c\ne0$. What happens for $c=0$ and $a>0$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.riccati
+  capability: read
+  reason: Know the regulator for all times.
+exercises:
+- atom: ana.control.riccati
+  capability: apply
+cue: named
+difficulty:
+- idea

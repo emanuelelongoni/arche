@@ -1,0 +1,73 @@
+id: cat.abelian.jordan-hoelder.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: Cutting a series along a subobject
+gist: A subobject and its quotient share the factors of any composition series between them, and the last factor
+  of one series can be split off from the other.
+body: |-
+  *The idea*
+
+  A simple object cannot be divided. So each factor of a series of $X$ belongs either to the subobject $X'$ or to the quotient $X''$.
+
+  *The argument*
+
+  *Step 1.* Let $0\to X'\to X\xrightarrow{p}X''\to0$ be exact, and let $X$ have a composition series with the factors $S_1,\ldots,S_n$. Then $X'$ and $X''$ have composition series whose factors together are $S_1,\ldots,S_n$, up to isomorphism and order. For a subobject $Y$ of $X$ let $Y'$ be the intersection with $X'$, which is a pullback, and let $Y''$ be the image of $Y\to X''$. Then $0\to Y'\to Y\to Y''\to0$ is exact. Let $Y\subseteq Z$ be two subobjects of $X$. The morphisms $Y'\to Z'$, $Y\to Z$ and $Y''\to Z''$ are monomorphisms, so by [[cat.abelian.snake]] the sequence
+  $$0\to Z'/Y'\to Z/Y\to Z''/Y''\to0$$
+  is exact. If $Z/Y$ is simple, then $Z'/Y'$ is $0$ or isomorphic to $Z/Y$. In the first case $Z/Y\cong Z''/Y''$, and in the second case $Z''/Y''=0$. Apply this to the neighbours in the composition series of $X$, and leave out repeated terms in the chains of the $X_i'$ and $X_i''$.
+
+  *Step 2.* Part (a) holds. We use induction on the length $n$ of one of the two series. If $n=0$, then $X=0$. A series of $0$ has the length $0$, because all its terms are $0$ and simple objects are not $0$. Let $n\ge1$, let $X_0\subseteq\cdots\subseteq X_n$ be the first series, and let $T_1,\ldots,T_m$ be the factors of the second. Let $X'=X_{n-1}$ and $X''=X/X_{n-1}$, which is simple. By the first step $X'$ and $X''$ have composition series whose factors together are $T_1,\ldots,T_m$. The simple object $X''$ has only the subobjects $0$ and $X''$, so its series has the one factor $X''$. By induction the factors of the series of $X'$ are $X_i/X_{i-1}$ with $i\le n-1$. So the $T_j$ are the factors of the first series.
+
+  *Step 3.* Part (b) holds. If $X$ has finite length, so have $X'$ and $X''$ by the first step, and the numbers of factors add. Conversely, let $X'$ and $X''$ have composition series. For a subobject $W$ of $X''$ let $p^{-1}(W)$ be the pullback of $W\to X''$ along $p$. It contains $X'$, and $p^{-1}(W)\to W$ is an epimorphism by [[cat.abelian.elements]]. So $p^{-1}(W)$ has the image $W$ and the intersection $X'$ with $X'$. For $W\subseteq V$ the exact sequence of the first step gives $p^{-1}(V)/p^{-1}(W)\cong V/W$. So the series of $X'$, followed by the inverse images of the terms of the series of $X''$, is a composition series of $X$.
+
+  *Step 4.* Part (c) holds. By the third step all $Y_i$ and $Y_i/Y_{i-1}$ have finite length, and $\ell(Y_i)=\ell(Y_{i-1})+\ell(Y_i/Y_{i-1})$. As $Y_{i-1}\to Y_i$ is no isomorphism, the last summand is at least $1$. So $k\le\ell(Y_k)\le\ell(X)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.jordan-hoelder
+requires:
+- atom: cat.abelian.snake
+  capability: apply
+  reason: Compare the quotients of two nested short exact sequences.
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Take pullbacks of subobjects along epimorphisms.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Take images and recognise isomorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $0\to X'\to X\xrightarrow{p}X''\to0$ be exact, and let $X$ have a composition series with the factors
+    $S_1,\ldots,S_n$.
+  title: The factors are shared
+- id: s2
+  output: Part (a) holds.
+  title: The factors are determined
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The length is additive
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Chains are bounded
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/JordanHoelder.lean
+  declaration: Arche.Lessons.AbelianCategories.JordanHoelder.jordan_hoelder
+  scope: Parts (a), (b), (c). A composition series of length n is a chain of subobjects indexed by 0, ..., n from
+    0 to X with simple cokernels; the factors of two series agree up to isomorphism and a bijection of the indices,
+    and the length function is the length of every series. The proof cuts a series along a short exact sequence
+    by the snake lemma (Mathlib's), splits off the last factor by induction on the length, joins series through
+    inverse images, and bounds chains by additivity. Inside the proof the factors are kept as a multiset of isomorphism
+    classes, with both translations proved. Mathlib's Jordan-Hölder theorem for lattices is not used.

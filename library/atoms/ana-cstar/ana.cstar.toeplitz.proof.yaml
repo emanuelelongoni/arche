@@ -1,0 +1,93 @@
+id: ana.cstar.toeplitz.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: The symbol of a polynomial
+gist: The defect of the shift generates all operators of finite rank, and without them only the trigonometric polynomial
+  is left.
+body: |-
+  *The idea*
+
+  The operator $1-SS^*$ is the projection on the line of $e_0$. With $S$ and $S^*$ it can be moved to all places of the matrix. So all compact operators are in $\mathcal T$. If they are ignored, $S$ is unitary.
+
+  *The argument*
+
+  *Step 1.* All compact operators are in $\mathcal T$. The operator $E_{mn}=S^m(1-SS^*)S^{*n}$ sends $e_n$ to $e_m$ and all other $e_k$ to $0$. For $x=\sum_{m\le M}x_me_m$ and $y=\sum_{n\le M}y_ne_n$ the operator $u\mapsto\langle u,y\rangle x$ is $\sum_{m,n}x_m\overline{y_n}E_{mn}$. Every operator of the form $u\mapsto\langle u,y\rangle x$ with $x,y\in\ell^2$ is a limit of such operators, and every bounded operator with an image of finite dimension is a finite sum of operators of this form. So these are in $\mathcal T$, and by [[ana.hilbert.compact]] $\mathcal K\subseteq\mathcal T$.
+
+  *Step 2.* There is exactly one homomorphism $s:\mathcal T\to C(\mathbb T)$ with $s(S)(z)=z$. On the Hilbert space $L^2(\mathbb T)$ let $U$ be the multiplication by the function $z$. It is unitary. By [[ana.cstar.coburn]] there is exactly one homomorphism $\mathcal T\to C^*(U)$ with $S\mapsto U$. The multiplication by $f\in C(\mathbb T)$ has the norm $\max|f|$ on $L^2(\mathbb T)$. So $f\mapsto$ (multiplication by $f$) is an injective homomorphism, and its image is closed. The image contains $U$ and $U^*$. So $C^*(U)$ lies in it, and we may regard its elements as continuous functions. A homomorphism to $C(\mathbb T)$ is continuous and is determined by the value at $S$.
+
+  *Step 3.* For $f\in C(\mathbb T)$ there is exactly one bounded operator $T_f$ with $\langle T_fe_k,e_l\rangle=\hat f(l-k)$, and $\|T_f\|\le\max|f|$. If $f(z)=\sum_jc_jz^j$ is a trigonometric polynomial, then $T_f=\sum_{j\ge0}c_jS^j+\sum_{j<0}c_jS^{*(-j)}$. So $T_f\in\mathcal T$ and $s(T_f)=f$. Let $P$ be the perpendicular projection from $L^2(\mathbb T)$ to the closed span of $1,z,z^2,\ldots$. This span is a copy of $\ell^2$, with $z^k$ in the place of $e_k$. The operator $u\mapsto P(fu)$ on it has a norm of at most $\max|f|$, and $\langle P(fz^k),z^l\rangle=\langle fz^k,z^l\rangle=\hat f(l-k)$. An operator is determined by these numbers.
+
+  *Step 4.* The kernel of $s$ is $\mathcal K$. Since $s(1-SS^*)=0$, we have $s(E_{mn})=0$, and by the first step $s=0$ on $\mathcal K$. Conversely let $s(T)=0$, and let $p_i$ be finite sums $\sum c_{mn}S^mS^{*n}$ that converge to $T$. Let $q_i=s(p_i)$. It is a trigonometric polynomial. The operator $S^mS^{*n}-T_{z^{m-n}}$ sends $e_k$ to $0$ for $k\ge n$. So $p_i-T_{q_i}$ has an image of finite dimension. By the third step and the continuity of $s$ we have $\|T_{q_i}\|\le\max|q_i|\to\max|s(T)|=0$. So $T$ is the limit of the operators $p_i-T_{q_i}$, and it is compact [[ana.hilbert.compact]].
+
+  *Step 5.* The map $s$ is onto, $T_f\in\mathcal T$, $s(T_f)=f$ and $\|T_f\|=\max|f|$ for $f\in C(\mathbb T)$, and $T_fT_g-T_{fg}$ is compact. By [[ana.fourier.fejer]] there are trigonometric polynomials $q_i$ that converge to $f$ uniformly. By the third step $\|T_f-T_{q_i}\|\le\max|f-q_i|\to0$. So $T_f\in\mathcal T$ and $s(T_f)=\lim q_i=f$. By [[ana.cstar.identity]] $\max|f|=\max|s(T_f)|\le\|T_f\|$. Finally $s(T_fT_g-T_{fg})=0$, and for $T\in\mathcal T$ with $f=s(T)$ the operator $T-T_f$ is in the kernel. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.toeplitz
+requires:
+- atom: ana.cstar.toeplitz
+  capability: read
+  reason: Know the three assertions.
+- atom: ana.cstar.coburn
+  capability: apply
+  reason: Send the shift to a unitary element.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Approximate compact operators by operators of finite rank.
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate a continuous function on the circle by trigonometric polynomials.
+- atom: ana.cstar.identity
+  capability: apply
+  reason: Know that homomorphisms do not increase the norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All compact operators are in $\mathcal T$.
+  title: Compact operators are in the algebra
+- id: s2
+  output: There is exactly one homomorphism $s:\mathcal T\to C(\mathbb T)$ with $s(S)(z)=z$.
+  title: The symbol
+- id: s3
+  output: For $f\in C(\mathbb T)$ there is exactly one bounded operator $T_f$ with $\langle T_fe_k,e_l\rangle=\hat
+    f(l-k)$, and $\|T_f\|\le\max|f|$.
+  title: Toeplitz operators
+  after:
+  - s2
+- id: s4
+  output: The kernel of $s$ is $\mathcal K$.
+  title: The kernel
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The map $s$ is onto, $T_f\in\mathcal T$, $s(T_f)=f$ and $\|T_f\|=\max|f|$ for $f\in C(\mathbb T)$, and
+    $T_fT_g-T_{fg}$ is compact.
+  title: The remaining claims
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: S*S = 1 and 1 − SS* is the projection on the line of e_0
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Toeplitz.lean
+  declaration: Arche.Lessons.CStarAlgebras.Toeplitz.toeplitzAlgebra
+  scope: 'Parts (a), (b) and (c) and the closing sentences: T = T_f + compact with exactly one f, and T_f T_g -
+    T_{fg} is compact. The Fourier coefficients are the integrals of the statement and compact is Mathlib''s IsCompactOperator.
+    The five steps are followed: the operators S^m(1 - SS*)S*^n, Coburn''s theorem for the multiplication by z on
+    L^2, T_f as a compression (ToeplitzOperators.lean), the kernel, and density of the trigonometric polynomials.
+    The compression is written with the isometry of l^2 into L^2 and its adjoint instead of the projection P, and
+    the limit argument of step 5 uses that the graph of s is closed. The approximation of compact operators is the
+    Arche certificate of ana.hilbert.compact.proof. The isomorphism of T/K with C(T) is not stated separately; it
+    follows from (b). Nothing on Toeplitz operators is taken from TauCeti.'

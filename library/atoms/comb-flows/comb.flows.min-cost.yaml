@@ -1,0 +1,30 @@
+id: comb.flows.min-cost
+kind: statement
+cluster: comb-flows
+status: draft
+title: When is a flow cheapest?
+gist: A flow with prescribed balances is cheapest exactly if no closed way in the network lowers its cost.
+body: |-
+  Let $V$ be a finite set with a capacity $c$, let $a(x,y)$ be a real number for all $x,y\in V$, the *cost* of one unit from $x$ to $y$, and let $b:V\to\mathbb R$. Consider the admissible functions $f$ with $\partial f=b$. The *cost* of $f$ is $\sum_{x,y}a(x,y)f(x,y)$.
+
+  For such an $f$ there are two kinds of *free steps*. If $f(x,y)<c(x,y)$, there is a free step from $x$ to $y$ with the cost $a(x,y)$. If $f(x,y)>0$, there is a free step from $y$ to $x$ with the cost $-a(x,y)$. A *free cycle* consists of points $x_0,x_1,\ldots,x_k=x_0$ with $k\ge2$, where $x_1,\ldots,x_k$ are different, and of a free step from $x_{i-1}$ to $x_i$ for each $i$. Its cost is the sum of the costs of its steps.
+
+  The following are equivalent for an admissible $f$ with $\partial f=b$.
+
+  (a) No admissible function with the balances $b$ has a smaller cost than $f$.
+
+  (b) No free cycle for $f$ has a negative cost.
+
+  (c) There are real numbers $p(x)$ for $x\in V$ such that $a(x,y)+p(x)-p(y)\ge0$ whenever $f(x,y)<c(x,y)$, and $a(x,y)+p(x)-p(y)\le0$ whenever $f(x,y)>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.network
+  capability: read
+  reason: Know admissible functions and balances.
+relations:
+- relation: illuminates
+  target: ana.optimisation.kkt
+  reason: The numbers $p$ play the role of the multipliers there.

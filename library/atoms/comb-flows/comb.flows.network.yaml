@@ -1,0 +1,45 @@
+id: comb.flows.network
+kind: definition
+cluster: comb-flows
+status: draft
+title: Networks with real capacities and their open steps
+gist: The steps along which a flow can still be changed, and what a change along a path does.
+body: |-
+  Let $V$ be a finite set. A *capacity* on $V$ is a function $c:V\times V\to[0,\infty)$ with $c(x,x)=0$ for all $x$. The set with its capacity is a *network*. A function $f$ on $V\times V$ is *admissible* if $0\le f(x,y)\le c(x,y)$ for all $x,y$. For any real function $f$ on $V\times V$ the *balance* at $x$ is
+  $$\partial f(x)=\sum_{y\in V}\bigl(f(x,y)-f(y,x)\bigr).$$
+  This is what leaves $x$ minus what arrives there.
+
+  *Flows and cuts*
+
+  For $S,T\subseteq V$ let $f(S,T)$ be the sum of all $f(x,y)$ with $x\in S$ and $y\in T$. If the balances of the points in $S$ are added, the terms with both ends in $S$ cancel. So
+  $$\sum_{x\in S}\partial f(x)=f(S,V\setminus S)-f(V\setminus S,S).$$
+  In particular the sum of all balances is $0$.
+
+  Let $s\ne t$ be points of $V$. A *flow* from $s$ to $t$ is an admissible $f$ with $\partial f(x)=0$ for all $x\ne s,t$. Its *value* is $\partial f(s)=-\partial f(t)$. A *cut* between $s$ and $t$ is a set $S\subseteq V$ with $s\in S$ and $t\notin S$. Its capacity is $c(S,V\setminus S)$. The formula for $S$ shows that the value of $f$ is $f(S,V\setminus S)-f(V\setminus S,S)$. So it is at most $c(S,V\setminus S)$, for each flow and each cut.
+
+  *Open steps*
+
+  Let $f$ be admissible. The *room* from $x$ to $y$ is
+  $$r_f(x,y)=c(x,y)-f(x,y)+f(y,x)\ge0.$$
+  By this amount one can increase what goes from $x$ to $y$ minus what goes from $y$ to $x$. The step from $x$ to $y$ is *open* if $x\ne y$ and $r_f(x,y)>0$. We have $r_f(x,y)+r_f(y,x)=c(x,y)+c(y,x)$. An *augmenting path* for a flow $f$ from $s$ to $t$ is a sequence $s=x_0,x_1,\ldots,x_k=t$ of different points in which every step from $x_{i-1}$ to $x_i$ is open.
+
+  *Sending along a path*
+
+  Let $x_0,\ldots,x_k$ be different points with $k\ge1$, and let $0\le\delta\le r_f(x_{i-1},x_i)$ for all $i$. To *send* $\delta$ along the path means the following for each step from $x=x_{i-1}$ to $y=x_i$: first lower $f(y,x)$ by the smaller one of the numbers $\delta$ and $f(y,x)$, then raise $f(x,y)$ by the rest of $\delta$. The rest is at most $c(x,y)-f(x,y)$. So the result $f'$ is admissible. Different steps change different pairs. So for each step
+  $$r_{f'}(x,y)=r_f(x,y)-\delta,\qquad r_{f'}(y,x)=r_f(y,x)+\delta,$$
+  and the room of all other pairs stays the same. The balance grows by $\delta$ at $x_0$, falls by $\delta$ at $x_k$ and does not change elsewhere. In particular, sending $\delta$ along an augmenting path turns a flow into a flow whose value is larger by $\delta$. The largest possible $\delta$ is the smallest room of a step of the path.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.order.max-flow
+  capability: read
+  reason: Flows, cuts and their capacities are introduced there for capacities that are integers.
+parts:
+- id: flows-and-cuts
+  title: Flows and cuts
+- id: open-steps
+  title: Open steps
+- id: sending-along-a-path
+  title: Sending along a path

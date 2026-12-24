@@ -1,0 +1,29 @@
+id: grp.modular-representations.brauer-characters
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Brauer characters
+gist: Eigenvalues in characteristic p are replaced by roots of unity in characteristic zero, and the resulting functions
+  determine the composition factors.
+body: |-
+  Let $p$ be a prime number and $K$ an algebraically closed field of characteristic $p$. Let $O$ be a complete discrete valuation ring of characteristic $0$ with the residue field $K$, for example the ring of Witt vectors of $K$, and let $F$ be a field that contains $O$. For each $\lambda\in K$ with $\lambda^m=1$, where $p$ does not divide $m$, there is exactly one $[\lambda]\in O$ with $[\lambda]^m=1$ and the residue $\lambda$. We have $[\lambda\mu]=[\lambda][\mu]$.
+
+  Let $G$ be a finite group and $M$ a $K[G]$-module of finite dimension. Let $g\in G$ be $p$-regular, and let $\lambda_1,\ldots,\lambda_n$ be the eigenvalues of $g$ on $M$ with their multiplicities. The *Brauer character* of $M$ is the function
+  $$\varphi_M(g)=[\lambda_1]+\cdots+[\lambda_n]\in O$$
+  on the set of the $p$-regular elements of $G$.
+
+  (a) $\varphi_M$ is constant on conjugacy classes. For a submodule $N$ we have $\varphi_M=\varphi_N+\varphi_{M/N}$. For modules $M,M'$ we have $\varphi_{M\otimes M'}=\varphi_M\varphi_{M'}$.
+
+  (b) Let $S_1,\ldots,S_k$ be the simple $K[G]$-modules. The functions $\varphi_{S_1},\ldots,\varphi_{S_k}$ form a basis of the space of all functions from the $p$-regular elements to $F$ that are constant on conjugacy classes.
+
+  (c) Two modules $M$ and $M'$ have the same Brauer character if and only if each $S_i$ occurs in both the same number of times as a composition factor.
+
+  The trace of $g$ in $K$ does not have the property (c), since the traces of $M^p$ are all $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.simple
+  capability: read
+  reason: Know the number of simple modules.

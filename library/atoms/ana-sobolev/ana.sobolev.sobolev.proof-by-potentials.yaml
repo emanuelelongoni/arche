@@ -8,21 +8,32 @@ gist: The function is an integral of its gradient against a power of the distanc
 body: |-
   *The idea*
 
-  (Hedberg) This proof treats all directions alike. It works for $p>1$.
+  (Hedberg) This proof treats all directions alike. For $p=1$ the maximal function has only a weak bound, and we cut $f$ into layers by its values (Maz'ya).
 
   *The argument*
 
-  Let $f\in\mathcal D(\mathbb R^n)$ and $g=|\nabla f|$. The general case follows by [[ana.sobolev.weak]] (b), as limits in $L^{p^*}$ and in $L^p$ agree almost everywhere. We write $c$ for constants that depend only on $n$ and $p$.
+  Let $f\in\mathcal D(\mathbb R^n)$ and $g=|\nabla f|$. We write $c$ for constants that depend only on $n$ and $p$.
 
   *Step 1.* $|f(x)|\le c\int g(y)\,|x-y|^{1-n}\,dy$. For a unit vector $\theta$ we have $f(x)=-\int_0^\infty\theta\cdot\nabla f(x+r\theta)\,dr$. Take the mean over all $\theta$. In polar coordinates around $x$ this is an integral over $\mathbb R^n$ with the factor $|y-x|^{1-n}$.
 
   *Step 2.* For each $r>0$ we have $|f(x)|\le c\bigl(r\,Mg(x)+r^{1-n/p}\|g\|_p\bigr)$, where $M$ is the maximal function. The shell $2^{-k-1}r\le|x-y|<2^{-k}r$ contributes to the integral at most
   $$(2^{-k-1}r)^{1-n}\int_{B(x,2^{-k}r)}g\le c\,2^{-k}r\,Mg(x),$$
-  and the sum over $k\ge0$ is at most $c\,r\,Mg(x)$. The part $|x-y|\ge r$ is by Hölder's inequality at most $\|g\|_p\bigl(\int_{|y|\ge r}|y|^{(1-n)p'}dy\bigr)^{1/p'}$ with $p'=\frac p{p-1}$. As $p<n$, $(1-n)p'<-n$. So the integral is $c\,r^{(1-n)p'+n}$, and its power with the exponent $\frac1{p'}$ is $c\,r^{1-n/p}$.
+  and the sum over $k\ge0$ is at most $c\,r\,Mg(x)$. For $p=1$ the part $|x-y|\ge r$ is at most $r^{1-n}\|g\|_1$. For $p>1$ it is by Hölder's inequality at most $\|g\|_p\bigl(\int_{|y|\ge r}|y|^{(1-n)p'}dy\bigr)^{1/p'}$ with $p'=\frac p{p-1}$. As $p<n$, $(1-n)p'<-n$. So the integral is $c\,r^{(1-n)p'+n}$, and its power with the exponent $\frac1{p'}$ is $c\,r^{1-n/p}$.
 
-  *Step 3.* The inequality holds. If $\|g\|_p=0$, then $f=0$. Otherwise $0<Mg(x)<\infty$ for almost all $x$. Take $r=\bigl(\frac{\|g\|_p}{Mg(x)}\bigr)^{p/n}$, for which both terms are equal. This gives $|f(x)|\le c\,Mg(x)^{1-p/n}\|g\|_p^{p/n}$. As $p^*\bigl(1-\frac pn\bigr)=p$,
+  *Step 3.* We have $|f(x)|\le c\,Mg(x)^{1-p/n}\|g\|_p^{p/n}$ for almost all $x$. If $\|g\|_p=0$, then $f=0$ by the first step. Otherwise $Mg(x)>0$, and $Mg(x)<\infty$ as $g$ is bounded. Take $r=\bigl(\frac{\|g\|_p}{Mg(x)}\bigr)^{p/n}$, for which $r\,Mg(x)=r^{1-n/p}\|g\|_p$.
+
+  *Step 4.* The inequality holds for $f\in\mathcal D(\mathbb R^n)$ and $p>1$. As $p^*\bigl(1-\frac pn\bigr)=p$,
   $$\int|f|^{p^*}\le c\,\|g\|_p^{p^*p/n}\int(Mg)^p\le c\,\|g\|_p^{p^*p/n+p}=c\,\|g\|_p^{p^*},$$
-  where the second inequality is (b) of [[ana.sobolev.marcinkiewicz]]. $\blacksquare$
+  where the second inequality is (b) of [[ana.sobolev.marcinkiewicz]].
+
+  *Step 5.* The inequality holds for $f\in\mathcal D(\mathbb R^n)$ and $p=1$. Here $p^*=\frac n{n-1}$. If $|f(x)|\ge t>0$, then by the third step $Mg(x)>c\,t^{p^*}\|g\|_1^{-1/(n-1)}$ up to a set of measure zero. So [[ana.lebesgue.maximal]] gives the weak inequality
+  $$\lambda(|f|\ge t)\le c\,\bigl(t^{-1}\|\nabla f\|_1\bigr)^{p^*}.$$
+  Let $\varphi:\mathbb R\to[0,1]$ be smooth and increasing with $\varphi(s)=0$ for $s\le1$ and $\varphi(s)=1$ for $s\ge2$. For $k\in\mathbb Z$ let $E_k=\{2^k\le|f|<2^{k+1}\}$ and $f_k=2^k\varphi(2^{-k}|f|)$. As $|f|$ is smooth where $f\ne0$, we have $f_k\in\mathcal D(\mathbb R^n)$. Its gradient is $0$ outside of $E_k$, and $|\nabla f_k|\le c\,g$. On $E_{k+1}$ we have $f_k=2^k$. The weak inequality for $f_k$ and $t=2^k$ gives $\lambda(E_{k+1})\le c\,\bigl(2^{-k}\int_{E_k}g\bigr)^{p^*}$. As $p^*\ge1$ and the $E_k$ are disjoint,
+  $$\int|f|^{p^*}\le\sum_{k\in\mathbb Z}2^{(k+2)p^*}\lambda(E_{k+1})\le c\sum_{k\in\mathbb Z}\Bigl(\int_{E_k}g\Bigr)^{p^*}\le c\,\|g\|_1^{p^*}.$$
+
+  *Step 6.* The inequality holds for all $f\in W^{1,p}(\mathbb R^n)$. By [[ana.sobolev.weak]] (b) there are $h_j\in\mathcal D(\mathbb R^n)$ with $h_j\to f$ in $W^{1,p}$. By the inequality for $h_i-h_j$ the sequence converges in $L^{p^*}$. Limits in $L^{p^*}$ and in $L^p$ agree almost everywhere.
+
+  *Step 7.* No other exponent is possible. Suppose the inequality holds with an exponent $q\in(0,\infty]$ in place of $p^*$. Take $f\ne0$ in $\mathcal D(\mathbb R^n)$ and $f_t(x)=f(tx)$ for $t>0$. Then $\|f_t\|_q=t^{-n/q}\|f\|_q$ and $\|\nabla f_t\|_p=t^{1-n/p}\|\nabla f\|_p$. So $t^{-n/q-1+n/p}$ is bounded for all $t>0$, and its exponent is $0$. This means $\frac1q=\frac1p-\frac1n=\frac1{p^*}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -32,6 +43,9 @@ requires:
 - atom: ana.sobolev.marcinkiewicz
   capability: apply
   reason: Bound the maximal function in the norm.
+- atom: ana.lebesgue.maximal
+  capability: apply
+  reason: Obtain the weak bound for the maximal function of an integrable function.
 - atom: ana.lebesgue.polar
   capability: apply
   reason: Integrate powers of the distance.
@@ -53,12 +67,43 @@ steps:
   after:
   - s1
 - id: s3
-  output: The inequality holds.
+  output: We have $|f(x)|\le c\,Mg(x)^{1-p/n}\|g\|_p^{p/n}$ for almost all $x$.
   title: The best radius
   after:
   - s2
+- id: s4
+  output: The inequality holds for $f\in\mathcal D(\mathbb R^n)$ and $p>1$.
+  title: Exponents greater than one
+  after:
+  - s3
+- id: s5
+  output: The inequality holds for $f\in\mathcal D(\mathbb R^n)$ and $p=1$.
+  title: The exponent one
+  after:
+  - s3
+- id: s6
+  output: The inequality holds for all $f\in W^{1,p}(\mathbb R^n)$.
+  title: All functions
+  after:
+  - s4
+  - s5
+- id: s7
+  output: No other exponent than $p^*$ is possible.
+  title: Change of scale
 hypotheses:
-- hypothesis: Here p is greater than 1.
+- hypothesis: The exponent p is less than the dimension n.
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/SobolevSpaces/SobolevPotentials.lean
+  declaration: Arche.Lessons.SobolevSpaces.SobolevPotentials.potentials
+  scope: 'The whole statement for 1 ≤ p < n: every f in W^{1,p}(R^n) lies in L^{p*}, p* = np/(n-p), and ‖f‖_{p*}
+    ≤ C‖∇f‖_p with a constant that depends only on n and p; and every exponent q with 0 < q ≤ ∞ for which such an
+    inequality holds is p*. As in the prose: the mean over all half-lines in polar coordinates, dyadic shells near
+    x, Hölder''s inequality (for p = 1 the bound r^{1-n}) far from x, the radius for which both terms are equal,
+    the certified bound for the maximal function for p > 1, and for p = 1 its weak bound, the smooth truncations
+    2^k φ(2^{-k}|f|) and the sum over the layers 2^k ≤ |f| < 2^{k+1} (in SobolevPotentialsOne.lean); the uniqueness
+    of the exponent by the scaling f(tx). One step differs: the passage from test functions to W^{1,p} uses the
+    certified density theorem and Fatou''s lemma along a subsequence that converges almost everywhere, instead of
+    the convergence of the sequence in L^{p*}.'

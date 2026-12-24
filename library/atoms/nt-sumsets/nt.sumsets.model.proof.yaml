@@ -1,0 +1,57 @@
+id: nt.sumsets.model.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Multiply by a random residue
+gist: Multiplication modulo a large prime and then reduction modulo N keeps the sums apart for a suitable factor.
+body: |-
+  *The idea*
+
+  Reduction modulo $N$ destroys differences that are multiples of $N$. First multiply all numbers by a random factor modulo a large prime. Then each difference becomes a multiple of $N$ only with a small probability, and there are few differences.
+
+  *The argument*
+
+  Let $D=sA-sA$, and let $p$ be a prime that is larger than the absolute values of all elements of $D$. For an integer $x$ let $\langle x\rangle\in\{0,\ldots,p-1\}$ be its remainder modulo $p$.
+
+  *Step 1.* There is $q\in\{1,\ldots,p-1\}$ such that $\langle qd\rangle$ is not divisible by $N$ for all $d\in D$ with $d\ne0$. Fix $d\in D$ with $d\ne0$. As $p$ does not divide $d$, the numbers $\langle qd\rangle$ for $q=1,\ldots,p-1$ are $1,\ldots,p-1$ in some order. At most $\frac{p-1}N$ of them are divisible by $N$. There are $|D|-1$ possible $d$. So at most $(|D|-1)\frac{p-1}N<p-1$ factors $q$ are bad for some $d$.
+
+  *Step 2.* There is $A'\subseteq A$ with $|A'|\ge\frac{|A|}s$ such that $|\langle qa\rangle-\langle qa'\rangle|<\frac ps$ for all $a,a'\in A'$. Divide $[0,p)$ into $s$ intervals $[\frac{jp}s,\frac{(j+1)p}s)$. One of them contains $\langle qa\rangle$ for at least $\frac{|A|}s$ elements $a\in A$.
+
+  *Step 3.* The map $\varphi$ that sends $a\in A'$ to the residue of $\langle qa\rangle$ modulo $N$ has the claimed property. Let $a_1,\ldots,a_s'\in A'$, $d=\sum a_i-\sum a_i'\in D$ and $\sigma=\sum\langle qa_i\rangle-\sum\langle qa_i'\rangle$. By the second step $|\sigma|<p$, and $\sigma$ is congruent to $qd$ modulo $p$. If $d=0$, then $p$ divides $\sigma$, so $\sigma=0$, and the sums of the $\varphi(a_i)$ and $\varphi(a_i')$ are equal. Conversely let these sums be equal. Then $N$ divides $\sigma$. If $\sigma\ge0$, then $\sigma=\langle qd\rangle$. If $\sigma<0$, then $-\sigma=\langle q(-d)\rangle$, and $-d\in D$. By the first step $d=0$. If $\varphi(a)=\varphi(a')$, take $a_1=a$, $a_1'=a'$ and all other $a_i=a_i'$ equal to $a$. This gives $a=a'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.model
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $q\in\{1,\ldots,p-1\}$ such that $\langle qd\rangle$ is not divisible by $N$ for all $d\in D$
+    with $d\ne0$.
+  title: A good factor
+- id: s2
+  output: There is $A'\subseteq A$ with $|A'|\ge\frac{|A|}s$ such that $|\langle qa\rangle-\langle qa'\rangle|<\frac
+    ps$ for all $a,a'\in A'$.
+  title: A part without carries
+- id: s3
+  output: The map $\varphi$ that sends $a\in A'$ to the residue of $\langle qa\rangle$ modulo $N$ has the claimed
+    property.
+  title: Sums are respected
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $N\ge|sA-sA|$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Sumsets/Model.lean
+  declaration: Arche.Lessons.Sumsets.Model.model
+  scope: 'The full statement for s ≥ 2 and N ≥ |sA-sA|, with the injectivity of φ on A''. The map φ is given on
+    all integers and its property is claimed on A''. The three steps are those of the prose: a factor q that is
+    good for all d ≠ 0 modulo a large prime, a part of A whose remainders lie in one of s intervals, and the comparison
+    of the sums.'

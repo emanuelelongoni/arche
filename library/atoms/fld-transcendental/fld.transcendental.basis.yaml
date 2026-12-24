@@ -1,0 +1,30 @@
+id: fld.transcendental.basis
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: Transcendence bases exist and have equal size
+gist: Every extension has a transcendence basis between any independent set and any set that generates up to algebraic
+  elements, and its size is an invariant.
+body: |-
+  Let $L/K$ be an extension of fields.
+
+  (a) Let $S\subseteq T\subseteq L$, let $S$ be algebraically independent over $K$, and let $L$ be algebraic over $K(T)$. Then $L/K$ has a transcendence basis $B$ with $S\subseteq B\subseteq T$.
+
+  (b) Any two transcendence bases of $L/K$ have the same size.
+
+  With $S=\varnothing$ and $T=L$, part (a) says that every extension has a transcendence basis. The common size of all transcendence bases is called the *transcendence degree* $\operatorname{trdeg}(L/K)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.system
+  capability: read
+  reason: Know independent sets and transcendence bases.
+- atom: set.size.same-size
+  capability: read
+  reason: Compare the sizes of infinite sets.
+relations:
+- relation: generalises
+  target: fld.indets.basis
+  reason: It treats all extensions, and the example treats one.

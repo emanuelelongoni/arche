@@ -11,7 +11,7 @@ body: |-
 
   (d) Let $s$ be the number of subgroups of order $p^n$. Adding the orbit sizes, $\binom{p^n m}{p^n} = s m + (\text{a multiple of } p)$. With the congruence, $s m \equiv m \pmod p$, and since $p \nmid m$, $s \equiv 1 \pmod p$. Once the subgroups of order $p^n$ are known to be the Sylow $p$-subgroups ([[grp.sylow.maximal-has-full-order]]), this is the congruence $n_p \equiv 1 \pmod p$ of [[grp.sylow.counting]], proved with no normalisers and no conjugacy.
 
-  *What else a reader might find.* The orbits of size prime to $p$ all have the same size $m$, while the others need not; the count is the same with $p^k$ in place of $p^n$, which is Exercise 19; and the argument says nothing about conjugacy: it counts the subgroups of order $p^n$ without relating them to one another.
+  *What else a reader might find.* The orbits of size prime to $p$ all have the same size $m$, while the others need not; with $p^k$ in place of $p^n$, where $k < n$, there are no orbits of size prime to $p$ at all, since the size of every orbit is then a multiple of $p^{n-k}$, but the number of subgroups of order $p^k$ is still congruent to $1$ modulo $p$, which is [[x.grp.sylow.existence.19]]; and the argument says nothing about conjugacy: it counts the subgroups of order $p^n$ without relating them to one another.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 832
@@ -31,6 +31,7 @@ references:
 - grp.sylow.stabiliser-of-a-subset
 - tech.count-two-ways
 - tech.tabulate-and-guess
+- x.grp.sylow.existence.19
 annotations:
   technique_note:
   - '[[tech.tabulate-and-guess]], [[tech.count-two-ways]].'

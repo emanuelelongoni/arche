@@ -1,0 +1,32 @@
+id: nt.adeles.ring
+kind: definition
+cluster: nt-adeles
+status: draft
+title: Adeles and ideles
+gist: An adele has one component in each completion, and almost all of them are integral.
+body: |-
+  Let $K$ be a number field. "Almost all" means all but finitely many.
+
+  An *adele* of $K$ is a family $x=(x_v)$ with $x_v\in K_v$ for all places $v$ and $x_v\in\mathcal O_v$ for almost all finite $v$. Adeles are added and multiplied in each component. They form the *adele ring* $\mathbb A$. The basic open sets are the products $\prod_vU_v$ with open sets $U_v\subseteq K_v$ such that $U_v=\mathcal O_v$ for almost all $v$. This is the *restricted product topology*. It has more open sets than the topology that $\mathbb A$ has as a subset of $\prod_vK_v$.
+
+  An *idele* is an element of $\mathbb A$ with an inverse in $\mathbb A$. This is a family $a=(a_v)$ with $a_v\ne0$ for all $v$ and $a_v\in\mathcal O_v^\times$ for almost all finite $v$. The *idele group* $J$ consists of all ideles. Its basic open sets are the products $\prod_vU_v$ with open sets $U_v\subseteq K_v\setminus\{0\}$ such that $U_v=\mathcal O_v^\times$ for almost all $v$. With this topology $J$ is a locally compact topological group. The *absolute value* of an idele is
+  $$|a|=\prod_v|a_v|_v,$$
+  where almost all factors are $1$. The map $a\mapsto|a|$ is a continuous homomorphism from $J$ to the positive real numbers. Its kernel is $J^1$.
+
+  An element $x\in K$ is considered as the adele with all components equal to $x$. So $K$ is a subring of $\mathbb A$, and $K^\times$ is a subgroup of $J$. By [[nt.adeles.product-formula]] $K^\times\subseteq J^1$. The elements of $K$ are called *principal* adeles.
+
+  For a place $v_0$ let $\mathbb A^{v_0}$ be the ring that is formed in the same way from the places $v\ne v_0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.completions
+  capability: read
+  reason: Know the compact open rings in the completions.
+- atom: nt.adeles.product-formula
+  capability: read
+  reason: Know that a number has the absolute value one at almost all places.
+- atom: top.groups.definition
+  capability: read
+  reason: Know topological groups.

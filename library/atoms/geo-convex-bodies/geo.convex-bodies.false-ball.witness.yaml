@@ -1,0 +1,27 @@
+id: geo.convex-bodies.false-ball.witness
+kind: witness
+cluster: geo-convex-bodies
+status: draft
+title: Dimension six after dimension five
+gist: The volume in dimension six is smaller than in dimension five, because pi is less than 16/5.
+body: |-
+  By [[ana.gamma.ball]] $V_5=\frac{\pi^{5/2}}{\Gamma(\frac72)}$ and $V_6=\frac{\pi^3}{\Gamma(4)}$. With $\Gamma(\frac72)=\frac52\cdot\frac32\cdot\frac12\sqrt\pi=\frac{15}8\sqrt\pi$ and $\Gamma(4)=6$ this gives
+  $$V_5=\frac{8\pi^2}{15},\qquad V_6=\frac{\pi^3}6,\qquad\frac{V_6}{V_5}=\frac{5\pi}{16}.$$
+  As $\pi<\frac{16}5=3.2$, we have $V_6<V_5$. The numbers are about $5.26$ and $5.17$.
+
+  The unit ball is not a natural unit of volume. It fits into the cube $[-1,1]^n$ with the volume $2^n$, and its share of this cube becomes smaller in every step. For the ball in $\mathbb R^{n+1}$ lies in the product of the ball in $\mathbb R^n$ and $[-1,1]$. The point $(1,0,\ldots,0,1)$ of this product has the length $\sqrt2>1$. So a part of the product near this point, which has a positive volume, lies outside the ball. Hence $V_{n+1}<2V_n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.convex-bodies.false-ball
+requires:
+- atom: ana.gamma.ball
+  capability: apply
+  reason: Compute the volumes in dimension five and six.
+lean:
+  path: lean/Arche/Lessons/ConvexBodies/FalseBall.lean
+  declaration: Arche.Lessons.ConvexBodies.FalseBall.refuted
+  scope: The negation of the claim for the volumes of the closed unit balls, by the dimensions 5 and 6 and π < 16/5.
+    V_5 = 8π²/15, V_6 = π³/6 and the quotient 5π/16 come from the certified file for ana.gamma.ball and are the
+    separate theorem `values`; the decimal values and the closing remark on the cube are not formalised.

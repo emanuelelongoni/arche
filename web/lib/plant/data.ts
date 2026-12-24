@@ -4,14 +4,15 @@ import { needsOf } from "../gather";
 import { designed, links, pageOf, trees, type Link, type Member } from "../inquiries";
 import { developments } from "../developments";
 import { inline, labelHtml, plainText, plainTitle } from "../render";
-import type { AtomIn, PlantIn } from "./layout";
+import { INTO_READINGS, type AtomIn, type PlantIn } from "./layout";
 
 const BELONGS = ["example-of", "non-example-of", "contrasts-with", "illuminates"];
 
 const noLinks = (html: string) => html.replace(/<\/?a\b[^>]*>/g, "");
 const light = (html: string) => html.replace(/<span class="katex-mathml">.*?<\/math><\/span>/g, "");
 
-function atomsOf(ids: string[]): AtomIn[] {
+function atomsOf(ids: string[]): AtomIn[] | string[] {
+  if (!INTO_READINGS) return ids;
   const at = new Map(ids.map((id, i) => [id, i]));
   return ids.map((id) => {
     const a = loadAtom(id);

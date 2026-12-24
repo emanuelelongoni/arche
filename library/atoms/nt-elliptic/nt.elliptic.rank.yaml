@@ -1,0 +1,28 @@
+id: nt.elliptic.rank
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: The rank and the group modulo doubles
+gist: The number of independent points of infinite order can be read off from the index of the doubles.
+body: |-
+  Let $E:y^2=x^3+ax+b$ with integers $a,b$ be an elliptic curve such that $x^3+ax+b$ has three rational roots. Let $T$ be the group of the points of finite order in $E(\mathbb Q)$.
+
+  (a) The group $T$ is finite, and there is exactly one integer $r\ge0$ with $E(\mathbb Q)\cong T\times\mathbb Z^r$. It is called the *rank* of $E$.
+
+  (b) The group $E(\mathbb Q)/2E(\mathbb Q)$ has $4\cdot2^r$ elements.
+
+  (c) Let $H$ be a subgroup of $E(\mathbb Q)$ that contains an element of every class modulo $2E(\mathbb Q)$. Then $H$ has a finite and odd index in $E(\mathbb Q)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.mordell
+  capability: apply
+  reason: It says that the group has finitely many generators.
+- atom: nt.elliptic.two-torsion
+  capability: read
+  reason: Know the points with $2P=O$.
+- atom: grp.abelian.finitely-generated-structure
+  capability: read
+  reason: Know which abelian groups have finitely many generators.

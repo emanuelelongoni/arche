@@ -1,0 +1,25 @@
+id: nt.lcf.norm-index
+kind: statement
+cluster: nt-lcf
+status: draft
+title: The index of the norms in a cyclic extension
+gist: In a cyclic extension of local fields the norms form a subgroup whose index is the degree.
+body: |-
+  Let $L/K$ be a finite Galois extension of local fields with the group $G$ and the norm $N=N_{L/K}$. Let $N L^\times$ be the group of the norms of the nonzero elements of $L$.
+
+  (a) If $G$ is cyclic, then $[K^\times:N L^\times]=[L:K]$.
+
+  (b) If $G$ is abelian, then $[K^\times:N L^\times]\le[L:K]$.
+
+  (c) If $L/K$ is unramified, $\sigma$ generates $G$ and $x$ is a unit of $\mathcal O_L$ with $N(x)=1$, then $x=\frac{\sigma(y)}y$ for a unit $y$ of $\mathcal O_L$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.field
+  capability: read
+  reason: Know local fields and their units.
+- atom: nt.local-fields.extension
+  capability: read
+  reason: Know finite extensions of local fields and the norm.

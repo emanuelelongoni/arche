@@ -1,0 +1,24 @@
+id: nt.explicit.zeros
+kind: statement
+cluster: nt-explicit
+status: draft
+title: How the zeros control the logarithmic derivative
+gist: At a given height there are few zeros, and near this height they account for the logarithmic derivative up
+  to a small error.
+body: |-
+  Let $\rho=\beta+i\gamma$ run through the zeros of $\zeta$ with $0<\beta<1$, each as often as its order says. There is a constant $C$ with the following properties.
+
+  (a) For every real $T$ there are at most $C\ln(|T|+2)$ zeros with $|\gamma-T|\le1$.
+
+  (b) If $s=\sigma+iT$ is not a zero, $-1\le\sigma\le3$ and $|T|\ge8$, then
+  $$\Bigl|\frac{\zeta'(s)}{\zeta(s)}-\sum_{|\gamma-T|\le1}\frac1{s-\rho}\Bigr|\le C\ln|T|.$$
+
+  (c) If $\operatorname{Re}s\le-1$ and $s$ has at least the distance $\frac14$ from each of the points $-2,-4,\ldots$, then $\Bigl|\dfrac{\zeta'(s)}{\zeta(s)}\Bigr|\le C\ln(2|s|)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.explicit.continuation
+  capability: state
+  reason: It defines the function in the plane and the zeros that are not trivial.

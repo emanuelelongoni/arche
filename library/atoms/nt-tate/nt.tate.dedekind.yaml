@@ -1,0 +1,30 @@
+id: nt.tate.dedekind
+kind: statement
+cluster: nt-tate
+status: draft
+title: The zeta function of a number field
+gist: The sum over the ideals of a number field continues to the whole plane, with one pole and a symmetry that
+  contains the discriminant.
+body: |-
+  Let $K$ be a number field with the discriminant $d$, with $r_1$ real and $r_2$ complex places. Let $\zeta_K$ be the function of [[nt.dedekind-zeta.function]], $\zeta_K(s)=\sum_AN(A)^{-s}$ for $\operatorname{Re}s>1$, where $A$ runs through the ideals $\ne0$ of the ring of integers. Let
+  $$\Lambda_K(s)=|d|^{s/2}\,\bigl(\pi^{-s/2}\,\Gamma(\tfrac s2)\bigr)^{r_1}\bigl((2\pi)^{1-s}\,\Gamma(s)\bigr)^{r_2}\,\zeta_K(s).$$
+
+  (a) The function $\zeta_K$ has a meromorphic continuation to $\mathbb C$, and $\Lambda_K(s)=\Lambda_K(1-s)$.
+
+  (b) The only pole of $\zeta_K$ is at $s=1$. It is simple and has the residue $\frac\kappa{\sqrt{|d|}}$, where $\kappa$ is the volume of $J^1/K^\times$ in [[nt.tate.measure]].
+
+  (c) At $s=0$ the function $\zeta_K$ has a zero of the order $r_1+r_2-1$. For $r_1+r_2=1$ this means $\zeta_K(0)\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know the norm of an ideal, the discriminant and the numbers $r_1$ and $r_2$.
+- atom: nt.tate.measure
+  capability: read
+  reason: Know the volume $\kappa$.
+- atom: nt.dedekind-zeta.function
+  capability: read
+  reason: Know the series over the ideals.

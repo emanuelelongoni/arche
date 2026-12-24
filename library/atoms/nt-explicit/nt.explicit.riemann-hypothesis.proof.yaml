@@ -1,0 +1,92 @@
+id: nt.explicit.riemann-hypothesis.proof
+kind: proof
+cluster: nt-explicit
+status: draft
+title: From zeros to primes and back
+gist: The explicit formula bounds the error by the zeros, and a small error leaves the logarithmic derivative without
+  poles.
+body: |-
+  *The idea*
+
+  A zero $\rho=\beta+i\gamma$ contributes the term $\frac{x^\rho}\rho$ of the size $\frac{x^\beta}{|\rho|}$. If all $\beta$ are $\frac12$, the sum of these terms is not much larger than $\sqrt x$. Conversely a small error makes an integral converge, and this integral has no poles.
+
+  *The argument*
+
+  As in the explicit formula, $A\ll B$ means $|A|\le C'B$ with a constant $C'$ that does not depend on $x$.
+
+  *Step 1.* Statement (a) implies (b). It is enough to consider $x\ge10$. Use [[nt.explicit.formula]] with $T=x$. The error $E(x,x)$ is $\ll\ln^2x$, the logarithms are bounded, and $\psi$ differs from $\psi_0$ by at most $\ln x$. By (a) $|x^\rho|=\sqrt x$. By [[nt.explicit.zeros]] there are $\ll\ln(j+3)$ zeros with $j\le|\gamma|<j+1$, and finitely many with $|\gamma|<1$, all with $|\rho|=|\frac12+i\gamma|\ge\frac12$. So
+  $$\Bigl|\sum_{|\gamma|\le x}\frac{x^\rho}\rho\Bigr|\ll\sqrt x\Bigl(1+\sum_{1\le j\le x}\frac{\ln(j+3)}j\Bigr)\ll\sqrt x\,\ln^2x.$$
+
+  *Step 2.* Statement (b) implies (c). Let $\vartheta(x)=\sum_{p\le x}\ln p$. The difference $\psi(x)-\vartheta(x)$ counts the prime powers $p^k\le x$ with $k\ge2$. Only primes $p\le\sqrt x$ occur, each with a total weight of at most $\ln x$. So $0\le\psi(x)-\vartheta(x)\le\sqrt x\ln x$, and $R(x)=\vartheta(x)-x\ll\sqrt x\ln^2x$. We have
+  $$\pi(x)=\frac{\vartheta(x)}{\ln x}+\int_2^x\frac{\vartheta(u)}{u\ln^2u}\,du,\qquad\operatorname{li}(x)=\frac x{\ln x}-\frac2{\ln2}+\int_2^x\frac{du}{\ln^2u}.$$
+  For the first equation write $\frac1{\ln p}=\frac1{\ln x}+\int_p^x\frac{du}{u\ln^2u}$, multiply by $\ln p$ and add over $p\le x$. The second is an integration by parts. Subtract:
+  $$\pi(x)-\operatorname{li}(x)=\frac{R(x)}{\ln x}+\frac2{\ln2}+\int_2^x\frac{R(u)}{u\ln^2u}\,du\ll\sqrt x\ln x+\int_2^x\frac{du}{\sqrt u}\ll\sqrt x\ln x.$$
+
+  *Step 3.* Statement (c) implies (b), and (b) implies (d). Let $r(x)=\pi(x)-\operatorname{li}(x)$. In the same way as in Step 2
+  $$\vartheta(x)=\pi(x)\ln x-\int_2^x\frac{\pi(u)}u\,du,\qquad x-2=\operatorname{li}(x)\ln x-\int_2^x\frac{\operatorname{li}(u)}u\,du.$$
+  So $\vartheta(x)-x=r(x)\ln x-\int_2^x\frac{r(u)}udu-2\ll\sqrt x\ln^2x$. As $\psi(x)-\vartheta(x)\le\sqrt x\ln x$, (b) follows. The function $\frac{\ln^2x}{x^{a-1/2}}$ is bounded for $a>\frac12$.
+
+  *Step 4.* Statement (d) implies (a). For $\operatorname{Re}s>1$ we have $n^{-s}=s\int_n^\infty x^{-s-1}dx$, so by [[nt.analytic.zeta]] with $\psi(x)=0$ for $x<2$
+  $$-\frac{\zeta'(s)}{\zeta(s)}=\sum_n\Lambda(n)n^{-s}=s\int_1^\infty\psi(x)x^{-s-1}dx=\frac s{s-1}+s\int_1^\infty(\psi(x)-x)\,x^{-s-1}dx.$$
+  Let $\frac12<a<1$. By (d) the last integral converges absolutely for $\operatorname{Re}s>a$, and uniformly for $\operatorname{Re}s\ge a'>a$. So it is holomorphic there. By [[ana.complex.identity]] the equation holds for $\operatorname{Re}s>a$ at all points that are neither $1$ nor zeros of $\zeta$, because these points form a connected open set. At a zero of $\zeta$ the left side has a pole, and the right side is holomorphic except at $1$. So there are no zeros with $\operatorname{Re}s>a$. As $a$ is arbitrary, there are none with $\operatorname{Re}s>\frac12$. If $\rho$ is a zero with $0<\operatorname{Re}\rho<\frac12$, then by [[nt.explicit.continuation]] $1-\rho$ is a zero with the real part greater than $\frac12$, which is impossible. $\blacksquare$
+
+  *Remarks*
+
+  Step 4 needs only one bound for each $a$. A single zero with the real part $\beta>\frac12$ would make the error larger than $x^a$ for every $a<\beta$ at some arbitrarily large $x$, up to any constant factor.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.explicit.riemann-hypothesis
+requires:
+- atom: nt.explicit.formula
+  capability: apply
+  reason: It is used with the height equal to x.
+- atom: nt.explicit.zeros
+  capability: apply
+  reason: It counts the zeros up to a given height.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: The symmetry of the zeros excludes those to the left of the critical line.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: It connects the logarithmic derivative with the weights of the prime powers.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Two functions that agree in a half-plane agree further to the left.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: From (a) to (b)
+- id: s2
+  output: Statement (b) implies (c).
+  title: From (b) to (c)
+- id: s3
+  output: Statement (c) implies (b), and (b) implies (d).
+  title: From (c) to (b)
+- id: s4
+  output: Statement (d) implies (a).
+  title: From (d) to (a)
+hypotheses:
+- hypothesis: $x\ge2$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/RiemannHypothesis.lean
+  declaration: Arche.Lessons.ExplicitFormula.RiemannHypothesis.equivalent
+  scope: 'The equivalence of (a) to (d), for Mathlib''s riemannZeta, Chebyshev function ψ and prime counting function,
+    with li(x) the integral of 1/ln u from 2 to x; the implications are those of the prose. (a) to (b) uses the
+    explicit formula with T = x and the zeros grouped by the integer part of |γ|; the partial summations between
+    ψ, ϑ, π and li in Steps 2 and 3 are carried out in PartialSums.lean; Step 4 integrates the series term by term,
+    and the symmetry of the zeros ends the proof. Difference: in Step 4 the identity theorem is applied after multiplication
+    by (s-1)ζ(s), so it is used on the whole half-plane Re s > a and not on the half-plane without 1 and the zeros;
+    the pole at a zero then gives the contradiction as in the prose. The final remark on a single zero is not formalised.'

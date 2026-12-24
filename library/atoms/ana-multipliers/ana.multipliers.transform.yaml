@@ -1,0 +1,36 @@
+id: ana.multipliers.transform
+kind: statement
+cluster: ana-multipliers
+status: draft
+title: The Fourier transform in several variables
+gist: Inversion, Plancherel's theorem and the rules for derivatives hold in every dimension, because the transform
+  can be done one variable at a time.
+body: |-
+  For $f\in L^1(\mathbb R^n)$ let
+  $$\hat f(\xi)=\int_{\mathbb R^n}f(x)e^{-2\pi ix\cdot\xi}\,dx\qquad(\xi\in\mathbb R^n).$$
+  Let $\mathcal S(\mathbb R^n)$ be the set of the functions $f:\mathbb R^n\to\mathbb C$ with continuous partial derivatives of all orders for which $x^\alpha\partial^\beta f(x)$ is bounded for all $\alpha,\beta$. Here $x^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$, $\partial^\alpha=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}$ and $|\alpha|=\alpha_1+\cdots+\alpha_n$ for a list $\alpha$ of $n$ integers $\alpha_j\ge0$.
+
+  (a) $\hat f$ is continuous with $|\hat f|\le\|f\|_1$ for $f\in L^1(\mathbb R^n)$. If $f\in\mathcal S(\mathbb R^n)$, then $\hat f\in\mathcal S(\mathbb R^n)$, the transform of $\partial_jf$ is $2\pi i\xi_j\hat f(\xi)$, and the transform of $-2\pi ix_jf(x)$ is $\partial_j\hat f$.
+
+  (b) For $f\in\mathcal S(\mathbb R^n)$ and all $x$ we have $f(x)=\int\hat f(\xi)e^{2\pi ix\cdot\xi}\,d\xi$.
+
+  (c) There is exactly one continuous linear map $F:L^2(\mathbb R^n)\to L^2(\mathbb R^n)$ with $Ff=\hat f$ for $f\in\mathcal S(\mathbb R^n)$. It is bijective, $\int Ff\,\overline{Fg}=\int f\,\overline g$, and $Ff=\hat f$ for $f\in L^1\cap L^2$. We write $\hat f$ for $Ff$.
+
+  (d) For $K\in L^1(\mathbb R^n)$ and $f\in L^2(\mathbb R^n)$ the convolution $(K*f)(x)=\int K(x-y)f(y)\,dy$ exists for almost every $x$, $\|K*f\|_2\le\|K\|_1\|f\|_2$, and its transform is $\hat K\hat f$.
+
+  (e) Let $a\in\mathbb R^n$, $t>0$ and $f\in L^1(\mathbb R^n)$. The transforms of $f(x-a)$, $e^{2\pi ia\cdot x}f(x)$ and $f\bigl(\frac xt\bigr)$ are $e^{-2\pi ia\cdot\xi}\hat f(\xi)$, $\hat f(\xi-a)$ and $t^n\hat f(t\xi)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know the transform and the Schwartz functions of one variable.
+relations:
+- relation: generalises
+  target: ana.transform.plancherel
+  reason: That is the case of one variable.
+- relation: generalises
+  target: ana.transform.inversion
+  reason: That is the case of one variable.

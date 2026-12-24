@@ -1,0 +1,28 @@
+id: nt.modforms.petersson
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: The inner product of cusp forms
+gist: Integrating a product of two cusp forms over the orbits of the modular group gives an inner product.
+body: |-
+  Let $\Gamma=SL_2(\mathbb Z)$, let $\mu$ be the hyperbolic area $\frac{dx\,dy}{y^2}$ on the upper half-plane $\mathbb H$, where $z=x+iy$, and let
+  $$\mathcal F=\{z\in\mathbb H:\ |z|\ge1,\ |x|\le\tfrac12\}.$$
+
+  (a) If $f\in S_k$, then the function $y^{k/2}|f(z)|$ is bounded on $\mathbb H$ and does not change under $\Gamma$. There is a constant $C$ with $|a_n|\le Cn^{k/2}$ for all $n\ge1$, where $f=\sum a_nq^n$.
+
+  (b) Let $\Gamma'$ be a subgroup of finite index in $\Gamma$. A *domain* for $\Gamma'$ is a Borel set $D\subseteq\mathbb H$ that contains exactly one point of each orbit of $\Gamma'$. Domains exist and have finite area. If $h:\mathbb H\to\mathbb C$ is a bounded Borel function with $h(\gamma z)=h(z)$ for $\gamma\in\Gamma'$, then $\int_Dh\,d\mu$ is the same number for all domains $D$ for $\Gamma'$.
+
+  (c) For $f,g\in S_k$ let
+  $$\langle f,g\rangle=\int_Df(z)\overline{g(z)}\,y^k\,d\mu$$
+  with a domain $D$ for $\Gamma$. This is an inner product on $S_k$, and one may integrate over $\mathcal F$ instead of $D$. It is called the *Petersson inner product*.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.form
+  capability: state
+  reason: The integrand is built from two cusp forms of the same weight.
+- atom: geo.hyperbolic.area
+  capability: state
+  reason: The integral is taken with respect to this measure.

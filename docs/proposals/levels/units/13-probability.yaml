@@ -1,0 +1,513 @@
+id: probability
+title: Probability
+shape: A coin, tossed again and again; everything else is what one asks about it.
+treatises:
+  - id: coins
+    title: Finite chance
+    about: Expectation, variance and independence.
+    inquiries:
+      - id: independence
+        question: What does it mean that two events know nothing of each other?
+        readings:
+          - id: what-new-information-chance
+            question: What does new information do to a chance?
+            role: spine
+            atoms:
+              - prob.finite.bayes
+              - prob.finite.birthday
+              - prob.statistics.bayes
+          - id: why-may-expectations-always-added
+            question: Why may expectations always be added?
+            role: spine
+            atoms:
+              - prob.finite.expectation
+              - prob.finite.coupons
+              - prob.finite.fixed-points
+              - prob.finite.markov-chebyshev
+          - id: when-may-gambler-stop
+            question: When may a gambler stop?
+            role: tangent
+            atoms:
+              - prob.finite.optional-stopping
+              - prob.finite.ruin
+      - id: averages-settle
+        question: When do averages settle down?
+        readings:
+          - id: what-variance-promise
+            question: What does a variance promise?
+            role: spine
+            atoms:
+              - prob.finite.markov-chebyshev
+              - prob.finite.second-moment
+              - ana.measure.borel-cantelli
+          - id: why-average-coins-converge
+            question: Why does the average of coins converge?
+            role: spine
+            atoms:
+              - ana.measure.strong-law
+              - prob.martingales.strong-law
+              - prob.limits.normal-numbers
+          - id: which-events-far-future-certain
+            question: Which events of the far future are certain?
+            role: spine
+            atoms:
+              - prob.limits.zero-one
+              - prob.limits.random-signs
+      - id: bell
+        question: Why does the bell curve appear?
+        readings:
+          - id: what-convergence-laws-mean
+            question: What does convergence of laws mean?
+            role: spine
+            atoms:
+              - prob.limits.weak
+              - prob.limits.helly
+              - prob.limits.levy
+          - id: how-many-proofs-has-central
+            question: How many proofs has the central limit theorem?
+            role: spine
+            atoms:
+              - prob.limits.clt
+              - prob.central-limit.lindeberg
+              - prob.central-limit.moments
+              - prob.central-limit.stein
+          - id: how-large-error-when-fail
+            question: How large is the error, and when does it fail?
+            role: spine
+            atoms:
+              - prob.central-limit.berry-esseen
+              - prob.central-limit.poisson
+              - prob.central-limit.stable
+              - prob.limits.poisson
+      - id: rare
+        question: How rare is a rare event?
+        readings:
+          - id: how-fast-chances-coin-decay
+            question: How fast do the chances of a coin decay?
+            role: spine
+            atoms:
+              - prob.deviations.coin
+              - prob.deviations.cramer
+              - prob.deviations.legendre
+              - prob.deviations.rate
+              - prob.limits.large-deviations
+              - prob.finite.hoeffding
+          - id: what-rare-event-look-like
+            question: What does a rare event look like?
+            role: spine
+            atoms:
+              - prob.deviations.gibbs
+              - prob.deviations.projection
+              - prob.deviations.sanov
+              - prob.entropy.sanov
+          - id: how-rate-move-through-map
+            question: How does the rate move through a map?
+            role: spine
+            atoms:
+              - prob.deviations.contraction
+              - prob.deviations.gaertner
+              - prob.deviations.varadhan
+  - id: processes
+    title: Processes
+    about: Chance in time.
+    inquiries:
+      - id: walks
+        question: Does a random walk return?
+        readings:
+          - id: depend-on-dimension
+            question: Does it depend on the dimension?
+            role: spine
+            atoms:
+              - prob.finite.no-return
+              - prob.finite.polya
+          - id: what-last-zero-know
+            question: What does the last zero know?
+            role: spine
+            atoms:
+              - prob.brownian.arcsine
+              - prob.brownian.reflection
+      - id: chains
+        question: When does a random walk forget where it began?
+        readings:
+          - id: what-chain
+            question: What is a chain?
+            role: spine
+            atoms:
+              - prob.chains.steps
+              - prob.chains.aperiodic
+              - prob.chains.hitting-finite
+              - prob.chains.kac
+              - prob.chains.commute
+              - prob.chains.hitting
+              - lin.positive.stationary
+          - id: what-look-like-backwards
+            question: What does it look like backwards?
+            role: spine
+            atoms:
+              - prob.chains.reversible
+              - prob.chains.metropolis
+              - prob.chains.harmonic
+              - lin.positive.detailed-balance
+          - id: how-long-take
+            question: How long does it take?
+            role: spine
+            atoms:
+              - prob.mixing.coupling
+              - prob.mixing.distance
+              - prob.mixing.spectral
+              - prob.mixing.time
+              - prob.mixing.conductance
+              - prob.mixing.top-to-random
+              - prob.chains.shuffle
+          - id: how-can-one-sample-from
+            question: How can one sample from what one cannot count?
+            role: spine
+            atoms:
+              - prob.mixing.from-the-past
+              - prob.mixing.hastings
+              - prob.mixing.colourings
+              - prob.mixing.path-coupling
+              - ana.finfourier.random-walk
+              - prob.mixing.hypercube
+      - id: fair-games
+        question: Can a fair game be beaten?
+        readings:
+          - id: what-martingale
+            question: What is a martingale?
+            role: spine
+            atoms:
+              - prob.martingales.closed
+              - prob.martingales.conditional
+              - prob.martingales.doob
+              - prob.martingales.reverse
+          - id: when-must-converge
+            question: When must it converge?
+            role: spine
+            atoms:
+              - prob.limits.martingale
+              - prob.martingales.square
+              - prob.martingales.stopping
+              - prob.martingales.patterns
+          - id: when-family-die-out
+            question: When does a family die out?
+            role: spine
+            atoms:
+              - prob.finite.galton-watson
+              - prob.martingales.families
+              - prob.processes.critical-branching
+      - id: brownian
+        question: What does a random walk look like from far away?
+        readings:
+          - id: such-motion-exist
+            question: Does such a motion exist?
+            role: spine
+            atoms:
+              - prob.brownian.construction
+              - prob.brownian.gaussian
+              - prob.brownian.scaling
+              - prob.brownian.rough
+              - prob.brownian.quadratic
+          - id: what-happens-when-starts-again
+            question: What happens when it starts again?
+            role: spine
+            atoms:
+              - prob.brownian.markov
+              - prob.brownian.reflection
+              - prob.brownian.zeros
+              - prob.brownian.exit
+              - prob.brownian.stopping
+          - id: what-know-about-harmonic-functions
+            question: What does it know about harmonic functions?
+            role: spine
+            atoms:
+              - prob.brownian.dirichlet
+              - prob.brownian.recurrence
+              - ana.pde.perron
+          - id: what-integral-along
+            question: What is an integral along it?
+            role: spine
+            atoms:
+              - prob.processes.ito
+              - prob.processes.ito-formula
+              - prob.processes.girsanov
+          - id: why-every-walk-same-limit
+            question: Why do all walks have the same limit?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'Donsker''s theorem: rescaled random walks converge to Brownian motion'
+                why: The question of the inquiry is this theorem.
+      - id: jumps
+        question: What if chance waits before it acts?
+        readings:
+          - id: what-independent-increments
+            question: What are independent increments?
+            role: spine
+            atoms:
+              - prob.processes.increments
+              - prob.processes.thinning
+              - prob.processes.markov
+              - prob.processes.renewal
+          - id: how-long-queue
+            question: How long is a queue?
+            role: tangent
+            atoms:
+              - prob.processes.queue
+  - id: many
+    title: Many small chances
+    about: Order from large numbers.
+    inquiries:
+      - id: gaussian-vectors
+        question: What is a Gaussian vector?
+        readings:
+          - id: what-characterises
+            question: What characterises it?
+            role: spine
+            atoms:
+              - prob.gaussian.vector
+              - prob.gaussian.maxwell
+              - prob.gaussian.sphere
+              - prob.gaussian.conditioning
+          - id: how-two-them-compared
+            question: How are two of them compared?
+            role: spine
+            atoms:
+              - prob.gaussian.slepian
+              - prob.gaussian.sudakov
+          - id: what-moments-count
+            question: What do its moments count?
+            role: tangent
+            atoms:
+              - prob.gaussian.wick
+              - prob.gaussian.isserlis-graph
+      - id: concentration
+        question: Why is a function of many chances almost constant?
+        readings:
+          - id: how-single-changes-bounded
+            question: How are single changes bounded?
+            role: spine
+            atoms:
+              - prob.finite.azuma
+              - prob.finite.hoeffding
+              - prob.concentration.differences
+              - prob.concentration.variance
+          - id: what-special-about-gaussian-case
+            question: What is special about the Gaussian case?
+            role: spine
+            atoms:
+              - prob.concentration.chi-square
+              - prob.concentration.gaussian
+              - prob.concentration.johnson-lindenstrauss
+              - prob.gaussian.concentration
+              - prob.gaussian.log-sobolev
+              - prob.gaussian.poincare
+          - id: what-large-random-matrix-look
+            question: What does a large random matrix look like?
+            role: spine
+            atoms:
+              - prob.concentration.random-matrix
+              - prob.concentration.semicircle
+              - prob.concentration.wigner-moments
+      - id: thresholds
+        question: When does a small local chance change the whole?
+        readings:
+          - id: when-random-graph-hold-together
+            question: When does a random graph hold together?
+            role: spine
+            atoms:
+              - prob.graphs.connected
+              - prob.graphs.giant
+              - prob.graphs.isolated
+              - prob.graphs.subgraphs
+              - prob.graphs.threshold
+          - id: when-water-get-through
+            question: When does water get through?
+            role: spine
+            atoms:
+              - prob.percolation.critical
+              - prob.percolation.bounds
+              - prob.percolation.contours
+              - prob.percolation.no-infinite
+              - prob.percolation.uniqueness
+              - prob.percolation.tree
+          - id: how-critical-point-found
+            question: How is the critical point found?
+            role: spine
+            atoms:
+              - prob.percolation.crossing
+              - prob.percolation.harris
+              - prob.percolation.russo
+          - id: how-regular-random-graph
+            question: How regular is a random graph?
+            role: tangent
+            atoms:
+              - prob.graphs.chromatic
+              - prob.graphs.clique
+              - prob.graphs.ramsey
+      - id: spins
+        question: Why does a small change of temperature change everything?
+        readings:
+          - id: what-spin-model-describe
+            question: What does a spin model describe?
+            role: spine
+            atoms:
+              - prob.ising.consistent
+              - prob.ising.curie-weiss
+              - prob.ising.one-dimension
+              - prob.ising.gibbs-existence
+          - id: why-there-transition-plane
+            question: Why is there a transition in the plane?
+            role: spine
+            atoms:
+              - prob.ising.peierls
+              - prob.ising.high-temperature
+              - prob.ising.phase-transition
+              - prob.ising.uniqueness
+              - prob.ising.duality
+              - prob.ising.expansion
+          - id: which-inequalities-order-spins
+            question: Which inequalities order the spins?
+            role: spine
+            atoms:
+              - prob.ising.fkg
+              - prob.ising.four-functions
+              - prob.ising.griffiths
+          - id: where-zeros-partition-function
+            question: Where are the zeros of the partition function?
+            role: tangent
+            atoms:
+              - prob.ising.lee-yang
+              - prob.ising.contraction
+  - id: information
+    title: Information and evidence
+    about: What data can say.
+    inquiries:
+      - id: entropy
+        question: How far can a message be squeezed?
+        readings:
+          - id: how-uncertainty-measured
+            question: How is uncertainty measured?
+            role: spine
+            atoms:
+              - prob.finite.entropy
+              - prob.entropy.gibbs
+              - prob.entropy.submodular
+              - prob.codes.divergence
+              - prob.codes.pinsker
+          - id: what-typical-message
+            question: What is a typical message?
+            role: spine
+            atoms:
+              - prob.entropy.typical
+              - prob.entropy.types
+              - prob.entropy.second-law
+              - prob.codes.huffman
+              - prob.codes.mcmillan
+          - id: how-entropy-count
+            question: How does entropy count?
+            role: spine
+            atoms:
+              - prob.entropy.cube
+              - prob.entropy.independent-sets
+              - prob.entropy.permanent
+              - prob.finite.shearer
+      - id: noisy
+        question: How can a message survive errors?
+        readings:
+          - id: what-limits-code
+            question: What limits a code?
+            role: spine
+            atoms:
+              - prob.codes.ball
+              - prob.codes.gilbert-varshamov
+              - prob.codes.hamming
+              - comb.algebraic.code-bounds
+              - comb.algebraic.macwilliams
+              - comb.algebraic.reed-solomon
+          - id: what-shannon-promise
+            question: What does Shannon promise?
+            role: spine
+            atoms:
+              - prob.codes.noisy-channel
+              - prob.codes.random-code
+              - prob.codes.information
+          - id: when-secret-perfect
+            question: When is a secret perfect?
+            role: tangent
+            atoms:
+              - prob.codes.secrecy
+      - id: statistics
+        question: What does a sample say about the law it came from?
+        readings:
+          - id: how-well-can-parameter-estimated
+            question: How well can a parameter be estimated?
+            role: spine
+            atoms:
+              - prob.statistics.cramer-rao
+              - prob.statistics.maximum
+              - prob.statistics.rao-blackwell
+              - prob.statistics.sufficient
+              - prob.statistics.bootstrap
+          - id: when-evidence-count-against-hypothesis
+            question: When does evidence count against a hypothesis?
+            role: spine
+            atoms:
+              - prob.statistics.affinity
+              - prob.statistics.neyman-pearson
+              - prob.statistics.glivenko
+              - prob.statistics.uniform
+          - id: what-should-one-believe-after
+            question: What should one believe after seeing the data?
+            role: spine
+            atoms:
+              - prob.statistics.bayes
+              - prob.statistics.bayes-consistent
+              - prob.statistics.de-finetti
+          - id: can-three-unrelated-guesses-help
+            question: Can three unrelated guesses help each other?
+            role: tangent
+            atoms:
+              - prob.statistics.stein-lemma
+              - prob.statistics.stein-paradox
+      - id: learning
+        question: When does an example teach a rule?
+        readings:
+          - id: what-class-finite-dimension-allow
+            question: What does a class of finite dimension allow?
+            role: spine
+            atoms:
+              - prob.learning.sauer
+              - prob.learning.growth
+              - prob.learning.vc
+              - prob.learning.consistent
+              - prob.learning.epsilon-net
+              - prob.learning.lower
+          - id: how-weak-rules-made-strong
+            question: How are weak rules made strong?
+            role: spine
+            atoms:
+              - prob.learning.boosting
+              - prob.learning.perceptron
+              - prob.learning.contraction
+              - prob.learning.rademacher
+      - id: sparse
+        question: How few measurements determine a sparse signal?
+        readings:
+          - id: when-sparse-solution-only-one
+            question: When is the sparse solution the only one?
+            role: spine
+            atoms:
+              - ana.sparse.spark
+              - ana.sparse.coherence-recovery
+              - ana.sparse.null-space
+              - ana.sparse.duality
+              - ana.sparse.greedy
+          - id: why-random-measurements-work
+            question: Why do random measurements work?
+            role: spine
+            atoms:
+              - ana.sparse.random
+              - ana.sparse.restricted-isometry
+              - ana.sparse.welch
+              - prob.concentration.johnson-lindenstrauss

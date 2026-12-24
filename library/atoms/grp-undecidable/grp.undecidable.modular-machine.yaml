@@ -1,0 +1,30 @@
+id: grp.undecidable.modular-machine
+kind: definition
+cluster: grp-undecidable
+status: draft
+title: Modular machines
+gist: A modular machine computes with two numbers, and each step depends only on their remainders for one fixed
+  modulus.
+body: |-
+  A *modular machine* $M$ consists of a number $m\ge2$ and a finite set of quadruples $(a,b,c,D)$ with $0\le a,b<m$, $0\le c<m^2$ and $D\in\{R,L\}$. For each pair $(a,b)$ there is at most one quadruple that begins with $a,b$.
+
+  The machine works on pairs $(\alpha,\beta)\in\mathbb N^2$, where $0\in\mathbb N$. Write $\alpha=um+a$ and $\beta=vm+b$ with $0\le a,b<m$. If there is a quadruple $(a,b,c,D)$, one step leads from $(\alpha,\beta)$ to
+  $$(um^2+c,\ v)\quad\text{if }D=R,\qquad(u,\ vm^2+c)\quad\text{if }D=L.$$
+  If there is no such quadruple, the machine stops at $(\alpha,\beta)$.
+
+  If the machine stops at $(0,0)$, let $H_0(M)$ be the set of all pairs $(\alpha,\beta)$ from which it reaches $(0,0)$ after finitely many steps.
+
+  *An example*
+
+  Let $m=2$ with the single quadruple $(1,0,0,R)$. From $(2u+1,2v)$ the machine goes to $(4u,v)$ and stops there. So $H_0(M)=\{(0,0),(1,0)\}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.computable
+  capability: recognise
+  reason: Know what it means that a set of numbers is decidable.
+parts:
+- id: an-example
+  title: An example

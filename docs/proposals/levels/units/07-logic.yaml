@@ -1,0 +1,565 @@
+id: logic
+title: Logic and sets
+shape: 'A grove beside a ladder: what can be said, what can be proved, what can be computed, and how large things are.'
+treatises:
+  - id: languages
+    title: Languages and structures
+    about: What a sentence can and cannot see.
+    inquiries:
+      - id: truth
+        question: Why does everything that is true in every structure have a proof?
+        readings:
+          - id: what-rules-proof
+            question: What are the rules of proof?
+            role: spine
+            atoms:
+              - logic.models.deduction
+              - logic.models.completeness
+          - id: why-consistent-theory-have-model
+            question: Why does a consistent theory have a model?
+            role: spine
+            atoms:
+              - logic.models.completeness
+              - logic.models.boolean-ultrafilter
+              - logic.models.vaught
+      - id: compactness
+        question: What does the finiteness of proofs force on infinite structures?
+        readings:
+          - id: what-compactness-what-build
+            question: What is compactness, and what does it build?
+            role: spine
+            atoms:
+              - logic.models.compactness
+              - logic.models.colouring
+              - logic.models.nonstandard
+              - logic.models.ordered-groups
+          - id: how-ultraproduct-prove-again
+            question: How does an ultraproduct prove it again?
+            role: spine
+            atoms:
+              - logic.models.los
+              - logic.models.boolean-ultrafilter
+              - logic.types.ultrapower
+          - id: how-large-can-models
+            question: How large can models be?
+            role: spine
+            atoms:
+              - logic.models.lowenheim-skolem
+          - id: why-injective-polynomial-maps-hit
+            question: Why do injective polynomial maps hit everything?
+            role: bridge
+            joins:
+              - transcendence
+            atoms:
+              - logic.models.ax
+              - logic.models.closed-fields
+              - logic.types.ax
+          - id: compactness-logic-compactness-spaces
+            question: Is the compactness of logic the compactness of spaces?
+            role: bridge
+            joins:
+              - compact
+              - opens
+              - ramsey
+              - matching-c
+              - infinite-galois
+            atoms:
+              - logic.models.compactness
+              - logic.models.colouring
+              - top.compact.tychonoff
+              - top.compact.ultrafilter
+              - comb.ramsey.konig
+              - comb.ramsey.infinite
+              - comb.order.hall-infinite
+              - fld.infinite-galois.profinite
+      - id: categorical
+        question: When does a theory have just one model of a given size?
+        readings:
+          - id: how-one-go-back-forth
+            question: How does one go back and forth?
+            role: spine
+            atoms:
+              - logic.models.dense-orders
+              - logic.models.games
+              - logic.models.random-graph
+              - top.characterisations.rationals
+              - top.characterisations.line
+          - id: what-type
+            question: What is a type?
+            role: spine
+            atoms:
+              - logic.types.type
+              - logic.types.omitting
+              - logic.types.counting
+              - logic.types.saturated
+          - id: which-theories-have-one-countable
+            question: Which theories have one countable model?
+            role: spine
+            atoms:
+              - logic.types.ryll-nardzewski
+              - logic.types.fraisse
+          - id: what-cannot-told-apart
+            question: What cannot be told apart?
+            role: tangent
+            atoms:
+              - logic.types.indiscernibles
+          - id: when-one-large-size-decides
+            question: When does one uncountable size decide all the others?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for strongly
+                  minimal theories)
+                why: The question continues past the countable case and the library stops.
+      - id: definable
+        question: What can be defined once the language is fixed?
+        readings:
+          - id: which-properties-finite-graphs-have
+            question: Which properties of finite graphs have a probability of zero or one?
+            role: spine
+            atoms:
+              - logic.models.zero-one
+              - logic.models.random-graph
+          - id: what-can-theory-define-without
+            question: What can a theory define without saying so?
+            role: spine
+            atoms:
+              - logic.proof-theory.beth
+              - logic.proof-theory.interpolation
+          - id: what-can-defined-with-addition
+            question: What can be defined with addition, multiplication and order?
+            role: spine
+            atoms:
+              - logic.real.elimination
+              - logic.real.semialgebraic
+              - logic.real.growth
+              - logic.real.transfer
+      - id: real-algebra
+        question: When does an order rule out wild sets?
+        readings:
+          - id: which-statements-about-real-numbers
+            question: Which statements about real numbers can be decided?
+            role: spine
+            atoms:
+              - logic.real.elimination
+              - logic.real.sturm
+              - logic.real.transfer
+          - id: what-certifies-inequalities-have-no
+            question: What certifies that inequalities have no solution?
+            role: spine
+            atoms:
+              - logic.real.positivstellensatz
+              - logic.real.seventeen
+              - geo.convex.farkas
+          - id: what-inequalities-draw
+            question: What can finitely many inequalities draw?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Cell decomposition for semialgebraic sets, and finiteness of the number of components
+                why: The inquiry "wild sets" needs the tame picture in more than one dimension.
+      - id: modal
+        question: What does a box know about other worlds?
+        readings:
+          - id: what-true-all-frames
+            question: What is true in all frames?
+            role: spine
+            atoms:
+              - logic.modal.kripke
+              - logic.modal.bisimulation
+              - logic.modal.correspondence
+              - logic.modal.types
+          - id: what-box-say-provability
+            question: What does the box say of provability?
+            role: spine
+            atoms:
+              - logic.modal.loeb
+              - logic.modal.provability
+              - logic.modal.fixed-points
+          - id: what-box-say-space
+            question: What does the box say of space?
+            role: bridge
+            atoms:
+              - logic.modal.topology
+              - logic.modal.finite
+              - logic.modal.translation
+      - id: nonstandard
+        question: What would infinitesimals be?
+        readings:
+          - id: how-one-calculate-with-them
+            question: How does one calculate with them?
+            role: spine
+            atoms:
+              - logic.nonstandard.hyperreals
+              - logic.nonstandard.calculus
+              - logic.nonstandard.internal
+          - id: how-counting-give-measure
+            question: How does counting give measure?
+            role: spine
+            atoms:
+              - logic.nonstandard.loeb
+              - logic.nonstandard.mean
+  - id: proofs
+    title: What a proof contains
+    about: Proofs as objects.
+    inquiries:
+      - id: cut
+        question: What does a proof contain besides its theorem?
+        readings:
+          - id: can-every-detour-removed
+            question: Can every detour be removed?
+            role: spine
+            atoms:
+              - logic.proof-theory.calculus
+              - logic.proof-theory.existence
+              - logic.proof-theory.herbrand
+          - id: what-intuitionistic-proof-give
+            question: What does an intuitionistic proof give?
+            role: spine
+            atoms:
+              - logic.lambda.disjunction
+              - logic.lambda.glivenko
+              - logic.lambda.kripke
+              - logic.proof-theory.negative
+      - id: proofs-programs
+        question: In what sense is a proof a program?
+        readings:
+          - id: what-term-compute
+            question: What does a term compute?
+            role: spine
+            atoms:
+              - logic.lambda.church-rosser
+              - logic.lambda.fixed-point
+              - logic.lambda.numerals
+              - logic.lambda.undecidable
+          - id: when-must-computation-end
+            question: When must a computation end?
+            role: spine
+            atoms:
+              - logic.lambda.simple-types
+              - logic.lambda.normalisation
+              - logic.lambda.system-t
+              - logic.lambda.curry-howard
+          - id: what-proof-checker-checks
+            question: What does a proof checker check?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an inductive
+                  type'
+                why: The question "when are two things equal?" and "what must one trust when a machine accepts a proof?" need
+                  them; every certificate of the library rests on them.
+              - kind: explanation
+                what: What the Lean kernel checks, and what a certificate of an atom does and does not establish
+                why: Joins the subject to the way this library is verified.
+      - id: strength
+        question: How is the strength of a theory measured?
+        readings:
+          - id: which-processes-end-for-reason
+            question: Which processes end for a reason that arithmetic cannot give?
+            role: spine
+            atoms:
+              - logic.sets.goodstein
+              - logic.sets.hydra
+              - logic.sets.normal-form
+              - logic.termination.hierarchy
+              - logic.termination.primitive
+            missing:
+              - kind: statement
+                what: Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$
+                why: The library measures functions by ordinals; the theory itself is not measured.
+              - kind: proof
+                what: Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function)
+                why: logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion is
+                  not.
+          - id: which-orders-have-no-infinite
+            question: Which orders have no infinite bad sequence?
+            role: spine
+            atoms:
+              - logic.termination.well-quasi-order
+              - logic.termination.higman
+              - logic.termination.kruskal
+              - logic.termination.rewriting
+              - logic.automata.higman
+  - id: computability
+    title: What can be computed at all
+    about: Programs, and the sets out of their reach.
+    inquiries:
+      - id: one-argument
+        question: What one argument do Cantor, Russell, Gödel and Turing share?
+        readings:
+          - id: what-program-not-know-about
+            question: What does a program not know about programs?
+            role: spine
+            atoms:
+              - logic.diagonal.halting
+              - logic.diagonal.inseparable
+              - logic.diagonal.listable
+              - logic.diagonal.rice
+              - logic.diagonal.universal
+          - id: can-program-use-own-number
+            question: Can a program use its own number?
+            role: spine
+            atoms:
+              - logic.diagonal.recursion-theorem
+              - logic.diagonal.busy-beaver
+              - logic.diagonal.ackermann
+              - logic.lambda.fixed-point
+          - id: what-can-theory-arithmetic-not
+            question: What can a theory of arithmetic not prove about itself?
+            role: spine
+            atoms:
+              - logic.diagonal.incompleteness
+              - logic.diagonal.tarski
+              - logic.diagonal.halting-listable
+              - logic.modal.loeb
+            missing:
+              - kind: statement
+                what: Gödel's second incompleteness theorem, with the derivability conditions
+                why: Löb's theorem is held in modal form; the arithmetic is missing.
+      - id: degrees
+        question: When is one unsolvable problem harder than another?
+        readings:
+          - id: what-oracle-add
+            question: What does an oracle add?
+            role: spine
+            atoms:
+              - logic.degrees.oracle
+              - logic.degrees.jump
+              - logic.degrees.hierarchy
+              - logic.degrees.friedberg-muchnik
+          - id: there-problems-not-help-each
+            question: Are there problems that do not help each other?
+            role: spine
+            atoms:
+              - logic.degrees.incomparable
+              - logic.degrees.trees
+              - logic.diagonal.simple-set
+          - id: what-makes-single-sequence-random
+            question: What makes a single sequence random?
+            role: spine
+            atoms:
+              - logic.diagonal.complexity-facts
+              - logic.degrees.randomness
+      - id: undecidable-math
+        question: Which ordinary mathematical questions admit no procedure?
+        missing:
+          - kind: statement
+            what: Diophantine sets are exactly the listable sets (Davis, Putnam, Robinson, Matiyasevich)
+            why: The library has all solutions of Pell's equation, which is the main tool; the theorem is absent.
+          - kind: statement
+            what: Post's correspondence problem is undecidable, with two reductions from it (matrices, grammars)
+            why: The common source of undecidability in other trees.
+        readings: []
+  - id: sets
+    title: Infinite sets
+    about: How large, in what order, and at what price.
+    inquiries:
+      - id: sizes
+        question: When do two infinite sets have the same size?
+        readings:
+          - id: what-fits-into-list
+            question: What fits into a list?
+            role: spine
+            atoms:
+              - set.size.calkin-wilf
+              - set.size.countable-subset
+              - set.size.countable-union
+              - top.base.sizes
+              - top.base.words
+              - top.base.many
+              - nt.approx.transcendental-count
+            nearby:
+              - cat.exponentials.sizes
+              - set.size.algebraic
+              - top.base.cards
+          - id: how-two-injections-turned-into
+            question: How are two injections turned into a bijection?
+            role: spine
+            atoms:
+              - set.size.schroeder-bernstein
+              - set.size.continuum
+              - set.size.square
+          - id: what-always-larger
+            question: What is always larger?
+            role: spine
+            atoms:
+              - set.size.hartogs
+              - set.size.konig-sum
+              - cat.transpose.cantor
+      - id: choice
+        question: What does it cost to choose?
+        readings:
+          - id: how-many-forms-choice-appear
+            question: In how many forms does choice appear?
+            role: spine
+            atoms:
+              - grp.order.well-ordering-theorem
+              - grp.order.zorn
+              - grp.order.hausdorff-maximality
+              - grp.order.tukey-finite-character
+              - grp.order.zorn-equivalents
+              - grp.order.choice-formulations
+              - grp.order.group-structures-imply-choice
+              - grp.order.finitely-many-subgroups
+            nearby:
+              - grp.order.bourbaki-witt
+              - grp.order.zorn-for-set-families
+          - id: what-choice-make-nobody-can
+            question: What does choice make that nobody can show?
+            role: spine
+            atoms:
+              - set.size.hats
+              - set.size.two-points
+              - set.size.vitali
+              - set.size.delta-system
+              - set.size.almost-disjoint
+              - grp.amenable.banach-tarski
+          - id: which-theorems-other-fields-choice
+            question: Which theorems of other fields are choice in disguise?
+            role: bridge
+            joins:
+              - compact
+              - spectrum
+              - basis
+            atoms:
+              - top.compact.tychonoff-choice
+              - ring.maximal.existence
+              - grp.order.finite-choice
+              - lin.coords.maximal
+            nearby:
+              - grp.order.product-empty-cases
+      - id: order-laws
+        question: What can be said when things are only compared?
+        readings:
+          - id: what-every-closed-family-sets
+            question: What does every closed family of sets share?
+            role: spine
+            atoms:
+              - grp.order.intersection-structure
+              - grp.order.closure-operator
+              - grp.order.complete-lattice
+              - grp.order.finite-lattice-is-complete
+              - grp.order.algebraic-closure-operator
+              - grp.order.knaster-tarski
+              - grp.order.galois-adjoints-preserve-bounds
+              - grp.order.maximal-and-greatest
+              - grp.order.supremum-unique
+            nearby:
+              - grp.order.one-maximal-subgroup
+              - ring.sets.subfields
+          - id: what-parts-quotients-order
+            question: What are the parts and quotients of an order?
+            role: spine
+            atoms:
+              - grp.order.order-isomorphism
+              - grp.order.preorder-quotient
+              - grp.order.covering-and-hasse
+              - grp.order.convex-sets
+              - grp.order.down-set-embedding
+              - grp.order.sublattice-and-homomorphism
+              - grp.order.acc-iff-maximal-condition
+              - grp.order.finite-poset-has-maximal
+            nearby:
+              - grp.order.finite-monotone-bijection
+              - grp.order.finite-monotone-bijection-equal-relation-sizes
+              - grp.order.finite-poset-antichain-cover
+              - grp.order.isomorphism-invariants
+      - id: ordinals
+        question: How does one count beyond the finite?
+        readings:
+          - id: what-ordinal
+            question: What is an ordinal?
+            role: spine
+            atoms:
+              - logic.sets.ordinals
+              - logic.sets.normal-form
+              - logic.sets.omega-one
+              - grp.order.well-founded-induction
+              - grp.order.kernel-of-a-map
+            nearby:
+              - grp.order.equivalence-partition-correspondence
+              - ring.sets.degrees
+          - id: what-uncountable-order-allow
+            question: What does an uncountable order allow?
+            role: spine
+            atoms:
+              - logic.sets.fodor
+              - logic.sets.aronszajn
+              - logic.sets.ulam
+              - logic.sets.erdos-rado
+              - logic.sets.sierpinski-colouring
+              - grp.order.height-and-levels
+          - id: what-axioms-make-continuum-plane
+            question: What do the axioms make of the continuum in the plane?
+            role: tangent
+            atoms:
+              - logic.sets.sierpinski-plane
+              - logic.sets.wetzel
+      - id: real-sets
+        question: Which sets of real numbers behave well, and why?
+        readings:
+          - id: how-borel-sets-made
+            question: How are Borel sets made?
+            role: spine
+            atoms:
+              - logic.games.hierarchy
+              - logic.games.analytic
+              - logic.games.universal-space
+              - logic.games.suslin
+          - id: they-have-size-one-hopes
+            question: Do they have the size one hopes for?
+            role: spine
+            atoms:
+              - logic.games.analytic-size
+              - logic.games.perfect
+              - logic.games.measurable
+              - logic.games.kuratowski-ulam
+          - id: what-infinite-games-decide
+            question: What do infinite games decide?
+            role: spine
+            atoms:
+              - logic.games.closed-games
+              - logic.games.banach-mazur
+              - comb.games.open-games
+      - id: forcing
+        question: How can a new set be added to a universe?
+        readings:
+          - id: what-dense-sets-ask-filter
+            question: What do dense sets ask of a filter?
+            role: spine
+            atoms:
+              - logic.forcing.dense
+              - logic.forcing.baire
+              - logic.forcing.linked
+              - logic.forcing.ccc
+          - id: what-martin-s-axiom-decide
+            question: What does Martin's axiom decide?
+            role: spine
+            atoms:
+              - logic.forcing.almost-disjoint
+              - logic.forcing.continuum
+              - logic.forcing.null
+              - logic.forcing.suslin
+          - id: how-condition-decide-formula
+            question: How does a condition decide a formula?
+            role: spine
+            atoms:
+              - logic.forcing.cohen
+              - logic.forcing.truth
+            missing:
+              - kind: statement
+                what: The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum
+                  hypothesis
+                why: The library has forcing without models; the result everyone comes for is absent.
+          - id: which-universe-is-smallest
+            question: Which universe holds nothing that it need not hold?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Gödel's constructible universe satisfies choice and the continuum hypothesis
+                why: The atlas's "smallest universe".

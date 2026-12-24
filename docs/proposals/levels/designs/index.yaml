@@ -1,0 +1,152 @@
+title: The index
+question: What does the index of a subgroup control?
+answer: >-
+  How far $H$ can be from normal, and how far apart two subgroups can lie. The index is the number of points on which
+  $G$ acts, so a small index leaves the group little room: at index two there is no room at all, at the smallest prime
+  that divides a finite $|G|$ still none, and at index $n$ a normal subgroup must exist whose index divides $n!$.
+belongs: >-
+  A reading belongs if it draws a conclusion from the number $[G:H]$ alone, or from two such numbers. Why the cosets
+  are equal belongs to the fibres, and what the action on them is belongs to coset actions.
+readings:
+  - id: multiply-and-meet
+    question: How do indices multiply and intersect?
+    role: spine
+    answer: >-
+      Along a chain they multiply. Across two subgroups the index of the intersection is at most the product, because a
+      coset of $H \cap K$ is known from the coset of $H$ and the coset of $K$ in which it lies. Coprime indices reach
+      the bound.
+    opening: >-
+      A number is known modulo $4$ and modulo $6$. How much is known about it? Modulo $12$, not modulo $24$. With $3$
+      and $4$ nothing is lost.
+    able:
+      - bound the index of an intersection, and decide when the bound is reached
+      - conclude $G = HK$ from two coprime indices
+      - show that finitely many subgroups of finite index still meet in one, and that infinitely many need not
+    needs:
+      fibres/without-finiteness: One index bounds another through a matching of cosets, and indices multiply along a chain.
+    atoms: [grp.cosets.index-multiplicative, grp.cosets.poincare, grp.cosets.poincare-several-subgroups, grp.cosets.coprime-indices]
+    shows:
+      proofs: [grp.cosets.poincare.proof-inject-into-pairs-of-cosets, grp.cosets.coprime-indices.proof-both-indices-divide]
+      examples: [grp.cosets.pair-4z-6z-and-3z-4z, grp.cosets.eg-s4-dihedral-meets-others]
+      refutes: [grp.cosets.false-infinite-intersection-finite-index, grp.cosets.false-converse-of-coprime-indices]
+    leaves:
+      grp.cosets.index-multiplicative-finite-group: The case of a finite group, had by division.
+      grp.cosets.index-splits-across-a-subgroup: A finer form for a chain cut by a third subgroup.
+      grp.cosets.index-splits-across-finite-subgroups: The same for finite subgroups.
+      grp.cosets.poincare-cardinal: The bound for infinite indices.
+      grp.cosets.finite-intersection-index-bound: The bound for several subgroups, by induction.
+      grp.cosets.index-left-right-cardinal: Left and right cosets are equally many. Said in a note.
+    leads:
+      split-ring/which-remainders-occur: The same two moduli in a ring, where one also asks which pairs of remainders occur.
+
+  - id: index-two
+    question: Why is a subgroup of index two normal?
+    role: spine
+    answer: >-
+      Because there is nothing to choose. One coset is $H$, so the other is everything else, on the left as on the
+      right. An element is then even or odd, products obey the rule of signs, and every square lies in $H$.
+    opening: >-
+      Half of the symmetries of a square keep its face up, half of the permutations of four letters are even. Why does a
+      half always behave like the even numbers?
+    able:
+      - prove normality at index two in one line, and show that the line fails at index three
+      - use squares to show that a group has no subgroup of index two
+      - show that a subgroup of index two cuts every other subgroup in half or not at all
+    needs:
+      fibres/equal-cosets: Two cosets, left and right.
+    helps:
+      quotient-group/blocks-that-multiply: It says what normality is good for.
+    atoms: [grp.cosets.index-two-normal, grp.cosets.index-two-parity, grp.cosets.index-two-contains-squares, grp.cosets.index-two-meets-subgroup, grp.cosets.two-subgroups-of-index-two]
+    shows:
+      proofs: [grp.cosets.index-two-normal.proof-complement-is-the-other-coset, grp.cosets.index-two-contains-squares.proof-parity-rule, grp.cosets.index-two-meets-subgroup.proof-restrict-the-parity-map]
+      examples: [grp.cosets.eg-standard-index-two, grp.cosets.eg-index-two-in-v4-d4-q8]
+      refutes: [grp.actions.false-prime-index-is-normal, grp.cosets.false-contains-squares-means-index-two, grp.cosets.false-index-three-meets-subgroup]
+    leaves:
+      grp.cosets.index-two-binary-parity: The rule of signs for two factors, part of the parity rule.
+      grp.cosets.normality-at-index-two: The same theorem, proved by the action on two points. The next pages start from that proof.
+      grp.cosets.index-two-largest-proper: Two is the least index of a proper subgroup.
+      grp.cosets.index-two-meets-finite-subgroup-product: The finite case, by the product formula.
+      grp.zoo.index-two-subgroup-contains-squares: Repeated from the statement on squares.
+
+  - id: small-index
+    question: When does a subgroup of small index force a normal one?
+    role: spine
+    exists: dev.grp.actions.n-factorial.small-index
+    answer: >-
+      As soon as $G$ does not embed in $S_n$, for instance when $|G|$ is finite and does not divide $n!$, where $n >
+      1$ is the index of $H$. The action on $n$ cosets is a homomorphism into a group of order $n!$, so the core of
+      $H$ has an index that is a multiple of $n$ and divides $n!$.
+    opening: >-
+      Suppose a group of order $36$ has a subgroup of order $9$. The group moves its four cosets, and four things can
+      be moved in only $24$ ways. What does that force?
+    able:
+      - bound the index of the core from above and below
+      - show that a group of given order is not simple by finding a subgroup of small index
+      - explain what the theorem leaves open at a given index
+    needs:
+      coset-actions/kernel: The kernel of the action is the core of $H$.
+    atoms: [grp.actions.n-factorial, grp.actions.coset-stabiliser-core-factorial-index, grp.actions.core-nontrivial-criterion, grp.actions.simple-group-index-bound]
+    shows:
+      proofs: [grp.actions.n-factorial.proof-act-on-cosets, grp.actions.n-factorial.proof-stabiliser-acts-on-the-other-cosets]
+      refutes: [grp.actions.false-index-of-core-is-n-factorial, grp.actions.false-non-normal-index-n-gives-all-of-sn]
+    leaves:
+      grp.order.finite-index-core-factorial-bound: The same bound, stated in the lattice of subgroups.
+    leads:
+      no-simple-order/what-a-number-forbids: With Sylow's theorem supplying the subgroups, whole lists of orders fall.
+
+  - id: smallest-prime
+    question: Why is a subgroup of smallest prime index normal?
+    role: spine
+    exists: dev.grp.actions.smallest-prime-index.image-or-orbits
+    answer: >-
+      Let $p$ be the smallest prime that divides the order of a finite group $G$, and let $H$ have index $p$. Let $H$
+      act on its $p$ cosets. It fixes one and has $p - 1$ left, and no orbit can have a size between $1$ and $p$,
+      because every orbit size divides $|H|$. So $H$ fixes them all, and that is normality.
+    opening: >-
+      Index two forces normality, index three does not: look at $S_3$. Yet in a group of order $15$ or $45$ index three
+      does force it. What has changed?
+    able:
+      - prove the theorem by the size of an image and again by the sizes of orbits, and say why the smallest prime means the smallest that divides the order of the group
+      - find the exact step at which each proof fails when a smaller prime divides $|G|$
+      - use the first proof at an index that is not prime
+    needs:
+      index/small-index: The first proof is that bound with $p$ in place of $n$.
+      coset-actions/maps: The second reads normality from fixed cosets.
+    helps:
+      index/index-two: The case $p = 2$, seen without any theory.
+    atoms: [grp.actions.smallest-prime-index, grp.actions.small-primes-missing-from-h, grp.actions.prime-index-quotient, grp.cosets.prime-index-maximal]
+    shows:
+      proofs: [grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial, grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]
+      refutes: [grp.actions.false-smallest-prime-index-exists, grp.actions.false-index-three-is-normal-in-an-infinite-group]
+      compares: [grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points.comparison]
+
+  - id: double-cosets
+    question: In how many ways can an element of a double coset be written?
+    role: spine
+    exists: dev.grp.cosets.double-cosets.count
+    answer: >-
+      An element of $HgK$ is $hgk$, with $g$ fixed, in $|H \cap gKg^{-1}|$ ways. This number can change with $g$. So
+      the double cosets cut $G$ into pieces that may differ in size, $|G|$ is a sum over them, and the size of a piece
+      need not divide $|G|$. If $H$ or $K$ is normal, all pieces have the same size.
+    opening: >-
+      Take $H = K = \lbrace e, (1\,2) \rbrace$ in $S_3$. The sets $HgK$ cut the six elements into a piece of two and a
+      piece of four. Four does not divide six. What decides how large a piece is?
+    able:
+      - compute the size of a double coset from an overlap with a conjugate
+      - write $|G|$ or $[G:K]$ as a sum over double cosets
+      - see a double coset as an orbit in two ways
+    needs:
+      fibres/ambiguity: The same argument with $g = e$.
+      coset-actions/conjugate-subgroups: The subgroup that does the counting is an intersection with a conjugate.
+    atoms: [grp.cosets.double-coset-fibres, grp.cosets.double-coset-size-divisibility, grp.cosets.double-coset-counting, grp.actions.double-cosets, grp.actions.orbits-on-cosets-are-double-cosets]
+    shows:
+      proofs: [grp.cosets.double-coset-fibres.proof-solve-for-the-overlap, grp.cosets.double-coset-counting.proof-sum-over-the-partition]
+      refutes: [grp.cosets.false-double-coset-size-divides-order]
+    leaves:
+      grp.cosets.double-coset-coprime-orders: The case with no overlap, an exercise.
+      grp.cosets.double-coset-overlap-conjugate: The overlap for another representative.
+      grp.cosets.double-cosets-with-a-normal-factor: When one factor is normal the double cosets are cosets again.
+      grp.actions.double-cosets-by-orbit-counting: How many there are. It waits for the count of orbits.
+    leads:
+      orbit-counting/average: How many double cosets are there? Dividing no longer answers, and an average is one way that does.
+      flags/how-many-double-cosets-triangular: For the invertible matrices and the triangular ones, the double cosets are numbered by permutations.

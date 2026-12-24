@@ -1,11 +1,10 @@
-// The plant's data, from the maps, the developments and the atoms. Server only.
+// The plant's data, from the plan, the developments and the atoms. Server only.
 import { loadAtom } from "../repo";
 import { needsOf } from "../gather";
-import { across, between, inquiries, pageOf, trees, type Member } from "../inquiries";
+import { designed, links, pageOf, trees, type Link, type Member } from "../inquiries";
 import { developments } from "../developments";
-import { reasonOf } from "../reason";
 import { inline, labelHtml, plainText, plainTitle } from "../render";
-import type { AtomIn, PlantIn, TreeIn } from "./layout";
+import type { AtomIn, PlantIn } from "./layout";
 
 const BELONGS = ["example-of", "non-example-of", "contrasts-with", "illuminates"];
 
@@ -23,25 +22,33 @@ function atomsOf(ids: string[]): AtomIn[] {
   });
 }
 
-function treeOf(t: (typeof trees)[number]): TreeIn {
-  return {
-    name: t.name,
-    title: t.title,
-    chapters: t.chapters ? { href: `/library/${t.name}`, label: `${t.title} by subject` } : null,
-  };
-}
-
 const question = (m: Member) => (m.dev ? (developments().get(m.dev)?.title ?? m.handle) : plainText(m.question));
+
+/** What joins two trees, one strand for two inquiries. If either cannot be read without the other, that is what the strand says. */
+function across(): PlantIn["across"] {
+  const strands = new Map<string, Link[]>();
+  for (const l of links()) {
+    if (l.from.tree === l.to.tree || !l.from.designed || !l.to.designed) continue;
+    const pair = `${l.from.name} ${l.to.name}`;
+    strands.set(pair, [...(strands.get(pair) ?? []), l]);
+  }
+  return [...strands.values()].map((all) => {
+    const needs = all.filter((l) => l.kind === "need");
+    const told = needs.length ? needs : all;
+    const reason = [...new Set(told.map((l) => l.reason))].join(" ");
+    return { from: told[0].from.name, to: told[0].to.name, kind: needs.length ? "need" : "comparison", reason: noLinks(light(inline(reason))), spoken: plainText(reason) };
+  });
+}
 
 export function plantData(): PlantIn {
   return {
-    trees: trees.map(treeOf),
-    inquiries: inquiries().map((q) => ({
+    trees: trees().map((t) => ({ name: t.id, title: t.title, chapters: { href: `/plan/${t.id}`, label: `All of ${t.title.toLowerCase()}` } })),
+    inquiries: designed().map((q) => ({
       tree: q.tree,
       place: q.place,
       name: q.name,
       title: q.title,
-      question: q.question,
+      question: plainText(q.question),
       edges: q.edges.map(({ from, to, optional }) => ({ from, to, optional })),
       members: q.members.map((m) => ({
         handle: m.handle,
@@ -52,7 +59,9 @@ export function plantData(): PlantIn {
         atoms: atomsOf(m.dev ? (developments().get(m.dev)?.shows ?? []) : (m.gathered?.shows ?? [])),
       })),
     })),
-    between: between().map(({ from, needs, to, for: f }) => ({ from, needs, to, for: f })),
-    across: across().map((l) => ({ from: l.from, to: l.to, kind: l.kind, reason: noLinks(light(inline(reasonOf(l)))), spoken: plainText(reasonOf(l)) })),
+    between: links()
+      .filter((l) => l.kind === "need" && l.from.designed && l.from.tree === l.to.tree)
+      .map((l) => ({ from: l.from.name, needs: l.start.handle, to: l.to.name, for: l.end.handle })),
+    across: across(),
   };
 }

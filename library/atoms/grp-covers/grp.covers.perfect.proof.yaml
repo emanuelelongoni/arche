@@ -1,0 +1,79 @@
+id: grp.covers.perfect.proof
+kind: proof
+cluster: grp-covers
+status: draft
+title: Commutators do not see central factors
+gist: A commutator does not change if its entries are multiplied by central elements, so a map from a perfect group
+  has at most one lift to a central extension, and the commutators of a free group give a central extension from
+  which every other one can be reached.
+body: |-
+  *The argument*
+
+  *Step 1.* If $G$ has a universal central extension $\pi:E\to G$, then $G$ is perfect. Let $Q=G/[G,G]$. The projection $G\times Q\to G$ is a central extension, because $Q$ is abelian. The homomorphisms $e\mapsto(\pi(e),1)$ and $e\mapsto(\pi(e),\pi(e)[G,G])$ are both maps from $\pi$ to it. So they are equal. As $\pi$ is surjective, $Q$ is trivial.
+
+  *Step 2.* Let $G$ be perfect, and let $E=[F,F]/[F,R]$. Then $\pi$ induces a surjective homomorphism $E\to G$ with the central kernel $(R\cap[F,F])/[F,R]$. Its image is $[G,G]=G$. The kernel is central, because elements of $R$ commute with all elements of $F$ modulo $[F,R]$.
+
+  *Step 3.* The group $E$ is perfect. Since $\pi$ maps $[F,F]$ onto $G$, we have $F=[F,F]R$. In $F/[F,R]$ the image of $R$ is central, so a commutator does not change if its entries are multiplied by elements of $R$. So every commutator of elements of $F$ is, modulo $[F,R]$, a commutator of elements of $[F,F]$.
+
+  *Step 4.* The extension $E\to G$ is universal. Let $p:X\to G$ be a central extension. As $F$ is free, there is a homomorphism $f:F\to X$ with $pf=\pi$. It sends $R$ into the kernel of $p$, which is central. So $f$ is trivial on $[F,R]$, and its restriction to $[F,F]$ induces a map $E\to X$ over $G$. If $f_1,f_2:E\to X$ are two such maps, then $f_2(e)=f_1(e)z(e)$ with $z(e)$ in the kernel of $p$. As $z(e)$ is central, $z$ is a homomorphism from $E$ to an abelian group. It is trivial, because $E$ is perfect. So $f_1=f_2$.
+
+  With the first step this proves (a) and (b).
+
+  *Step 5.* The kernel of every universal central extension of $G$ is isomorphic to $H_2(G)$. By the first step $G$ is perfect. Universal central extensions are isomorphic over $G$, so their kernels are isomorphic to the kernel $(R\cap[F,F])/[F,R]$ of $E\to G$. By [[grp.covers.hopf]] this group is isomorphic to $H_2(G)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.covers.perfect
+requires:
+- atom: grp.covers.hopf
+  capability: apply
+  reason: Identify the kernel with the second homology.
+- atom: grp.free.homs-out-of-a-presentation
+  capability: apply
+  reason: Lift the map from the free group to any central extension.
+- atom: grp.solvable.abelianisation
+  capability: apply
+  reason: The abelian quotient of G gives two different maps if it is not trivial.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ has a universal central extension $\pi:E\to G$, then $G$ is perfect.
+  title: Perfect is necessary
+- id: s2
+  output: If $G$ is perfect and $E=[F,F]/[F,R]$, then $\pi$ induces a surjective homomorphism $E\to G$ with the
+    central kernel $(R\cap[F,F])/[F,R]$.
+  title: The candidate
+- id: s3
+  output: The group $E$ is perfect.
+  title: The candidate is perfect
+  after:
+  - s2
+- id: s4
+  output: The extension $E\to G$ is universal.
+  title: The candidate is universal
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The kernel of every universal central extension of $G$ is isomorphic to $H_2(G)$.
+  title: The kernel
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: G is perfect, in (b), (c) and one direction of (a)
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/GroupCovers/Perfect.lean
+  declaration: Arche.Lessons.GroupCovers.Perfect.perfect
+  scope: Parts (a), (b) and (c) and the remark on the trivial group, by the five steps of the prose; the second
+    homology is identified by the certified formula of Hopf. In (a) and (c) all groups lie in the universe of G,
+    and in (b) the free group and the test extensions may lie in any universe. The closing remark that other groups
+    may have many central extensions is not formalised.

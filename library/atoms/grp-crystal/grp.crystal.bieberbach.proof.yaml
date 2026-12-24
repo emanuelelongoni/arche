@@ -1,0 +1,108 @@
+id: grp.crystal.bieberbach.proof
+kind: proof
+cluster: grp-crystal
+status: draft
+title: A nearly parallel motion is a translation
+gist: Commutators with elements that hardly turn would produce ever shorter motions, and this is impossible in a
+  discrete group.
+body: |-
+  *The idea*
+
+  Suppose that a motion $\alpha$ in $\Gamma$ turns space by a small angle. Take a motion $\beta$ in $\Gamma$ that moves far in a direction that $\alpha$ turns the most, but hardly turns itself. The commutator of $\alpha$ and $\beta$ turns still less than $\beta$, and it is shorter. So there cannot be a shortest such $\beta$. This argument is due to Buser.
+
+  *Notation*
+
+  For an orthogonal matrix $A$ let $m(A)$ be the greatest value of $|Ax-x|$ for $|x|=1$. Then $m(A)=0$ exactly for $A=1$, and $m(AB)\le m(A)+m(B)$, $m(A^{-1})=m(A)$, $m(BAB^{-1})=m(A)$. For the commutator $[A,B]=ABA^{-1}B^{-1}$ we have
+  $$[A,B]-1=\bigl((A-1)(B-1)-(B-1)(A-1)\bigr)A^{-1}B^{-1},\qquad\text{so }m([A,B])\le2m(A)m(B).$$
+
+  *The argument*
+
+  *Step 1.* For every unit vector $u$ and every $\varepsilon>0$ there is $(B,b)\in\Gamma$ with $b\ne0$ such that $m(B)\le\varepsilon$ and the angle between $u$ and $b$ is at most $\varepsilon$. For $k=1,2,3,\ldots$ choose $\beta_k=(B_k,b_k)\in\Gamma$ with $|b_k-ku|\le R$. This is possible by cocompactness. Then $|b_k|\to\infty$, and the angle between $b_k$ and $u$ tends to $0$. The orthogonal matrices form a bounded set. So there is $i$ such that infinitely many $j>i$ satisfy $m(B_jB_i^{-1})\le\varepsilon$. For these $j$
+  $$\beta_j\beta_i^{-1}=\bigl(B_jB_i^{-1},\ b_j-B_jB_i^{-1}b_i\bigr).$$
+  As $|B_jB_i^{-1}b_i|=|b_i|$ is fixed and $|b_j|\to\infty$, the direction of the translation part also tends to $u$. So a large $j$ gives the element we want.
+
+  *Step 2.* If $(A,a)\in\Gamma$ and $m(A)\le\frac12$, then $A=1$. Suppose that this is false. By discreteness we can choose $\alpha=(A,a)\in\Gamma$ with $0<m(A)\le\frac12$ such that $|a|$ is as small as possible.
+
+  Let $m=m(A)$. The number $m^2$ is the largest eigenvalue of the symmetric matrix $(A-1)^{\mathsf T}(A-1)=2-A-A^{\mathsf T}$, which commutes with $A$. Let $E$ be the space of its eigenvectors for this value. Then $AE=E$, and $|Ax-x|=m|x|$ for $x\in E$. On $E^\perp$ we have $AE^\perp=E^\perp$ and $|Ax-x|\le m'|x|$ with some $m'<m$, where $m'=0$ if $E^\perp=0$. We write $x=x'+x''$ with $x'\in E$ and $x''\in E^\perp$.
+
+  By the first step for a unit vector in $E$ there is $\beta=(B,b)\in\Gamma$ with
+  $$|b''|<|b'|\quad\text{and}\quad m(B)\le\tfrac18(m-m').\qquad(*)$$
+  By discreteness we can choose $\beta$ with $(*)$ such that $|b|$ is as small as possible. Note that $b\ne0$, and $|b|<\sqrt2\,|b'|$. If $B\ne1$, then $m(B)\le\frac12$ and the choice of $\alpha$ give $|a|\le|b|$.
+
+  Let $\beta_1=[\alpha,\beta]=(B_1,b_1)$. Then $B_1=[A,B]$, and $m(B_1)\le2m\,m(B)\le m(B)$. The translation part is
+  $$b_1=a+Ab-ABA^{-1}a-[A,B]b=(A-1)b+r,\qquad r=(1-[A,B])b+A(1-B)A^{-1}a.$$
+  If $B=1$, then $r=0$. Otherwise $|r|\le m(B)|b|+m(B)|a|\le2m(B)|b|\le\frac14(m-m')|b|$. So in both cases
+  $$|b_1'|\ge m|b'|-\tfrac14(m-m')|b|,\qquad|b_1''|\le m'|b''|+\tfrac14(m-m')|b|.$$
+  With $|b''|<|b'|$ and $|b|<\sqrt2\,|b'|$ we get
+  $$|b_1'|-|b_1''|\ge(m-m')|b'|-\tfrac12(m-m')|b|>(m-m')\bigl(1-\tfrac{\sqrt2}2\bigr)|b'|>0.$$
+  So $\beta_1$ satisfies $(*)$. But $|b_1|\le m|b|+\frac14(m-m')|b|\le\frac12|b|+\frac18|b|<|b|$. This contradicts the choice of $\beta$.
+
+  *Step 3.* Part (a) holds. Choose a basis $u_1,\ldots,u_n$ of $\mathbb R^n$ of unit vectors. If vectors $b_i\ne0$ have directions that are close enough to the $u_i$, they also form a basis. By the first step there are such $(B_i,b_i)\in\Gamma$ with $m(B_i)\le\frac12$, and by the second step they are translations. So $L$ contains a basis of $\mathbb R^n$. By discreteness every bounded set contains only finitely many elements of $L$. So $L$ is a lattice.
+
+  *Step 4.* Parts (b) and (c) hold. The set of orthogonal matrices is bounded, so it is covered by finitely many sets in which any two matrices $A,B$ satisfy $m(AB^{-1})\le\frac12$. If two elements of $\Gamma$ have linear parts $A,B$ in the same set, then $AB^{-1}$ is the linear part of an element of $\Gamma$, and $AB^{-1}=1$ by the second step. So $P$ is finite. If $A\in P$ acts trivially on $L$, it fixes a basis of $\mathbb R^n$, and $A=1$. In a basis of $L$ the elements of $P$ are integer matrices with integer inverses.
+
+  *Step 5.* Part (d) holds. Let $M$ be an abelian normal subgroup of finite index in $\Gamma$, and let $(A,a)\in M$. The group $M\cap L$ has finite index in $L$, so it contains a basis of $\mathbb R^n$. As $M$ is abelian, $(A,a)$ commutes with the translations by these vectors, and $Ab=b$ for them. So $A=1$ and $(A,a)\in L$. Hence $L$ is the largest abelian normal subgroup of finite index, and this description is preserved by isomorphisms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+proves: grp.crystal.bieberbach
+requires:
+- atom: grp.crystal.group
+  capability: apply
+  reason: Use the two defining properties.
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: A discrete subgroup of space that spans it is a lattice.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Infinitely many orthogonal matrices contain two that are close.
+parts:
+- id: idea
+  title: The idea
+- id: notation
+  title: Notation
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every unit vector $u$ and every $\varepsilon>0$ there is $(B,b)\in\Gamma$ with $b\ne0$ such that $m(B)\le\varepsilon$
+    and the angle between $u$ and $b$ is at most $\varepsilon$.
+  title: Long motions in every direction that hardly turn
+- id: s2
+  output: If $(A,a)\in\Gamma$ and $m(A)\le\frac12$, then $A=1$.
+  title: Elements that turn little do not turn at all
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The lattice
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The point group
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: The lattice is determined by the group
+  after:
+  - s3
+hypotheses:
+- hypothesis: the group is cocompact
+  used_in:
+  - s1
+- hypothesis: the group is discrete
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Crystals/Bieberbach.lean
+  declaration: Arche.Lessons.Crystals.Bieberbach.bieberbach
+  scope: Parts (a) to (d) for a discrete and cocompact group of affine isometries of a Euclidean space of dimension
+    n, with the integral matrices of the point group and the statement on isomorphisms. The proof is Buser's argument
+    in the five steps of the prose; in step 1 the closeness of two directions is measured by the distance of the
+    unit vectors instead of the angle. The example of a screw motion in the statement is not formalised.

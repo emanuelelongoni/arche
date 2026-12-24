@@ -1,0 +1,211 @@
+<!-- made by tools/levels.py from the files in units/ and arcs.yaml; change those -->
+
+# Probability
+
+A coin, tossed again and again; everything else is what one asks about it.
+
+## Finite chance
+
+Expectation, variance and independence.
+
+<a id="independence"></a>
+
+### What does it mean that two events know nothing of each other?
+
+1. **What does new information do to a chance?** 3 atoms.
+   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [May one integrate in either order?](analysis.md#limit-integral)
+2. **Why may expectations always be added?** 4 atoms.
+3. **When may a gambler stop?** *(tangent)* 2 atoms.
+
+<a id="averages-settle"></a>
+
+### When do averages settle down?
+
+1. **What does a variance promise?** 3 atoms.
+   - *Needs, traced:* [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [What is length for a complicated set?](analysis.md#measure)
+2. **Why does the average of coins converge?** 3 atoms.
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [What are the three theorems?](analysis.md#limit-integral)
+3. **Which events of the far future are certain?** 2 atoms.
+   - *Needs, traced:* [What is length for a complicated set?](analysis.md#measure)
+
+<a id="bell"></a>
+
+### Why does the bell curve appear?
+
+1. **What does convergence of laws mean?** 3 atoms.
+   - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
+2. **How many proofs has the central limit theorem?** 4 atoms.
+   - *Needs, traced:* [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral)
+3. **How large is the error, and when does it fail?** 4 atoms.
+   - *Needs, traced:* [How many proofs has the central limit theorem?](#bell) · [What does convergence of laws mean?](#bell) · [What are the three theorems?](analysis.md#limit-integral)
+
+<a id="rare"></a>
+
+### How rare is a rare event?
+
+1. **How fast do the chances of a coin decay?** 6 atoms.
+   - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
+2. **What does a rare event look like?** 4 atoms.
+   - *Needs, traced:* [How is uncertainty measured?](#entropy) · [What is a typical message?](#entropy)
+3. **How does the rate move through a map?** 3 atoms.
+   - *Needs, traced:* [What does its sign say?](analysis.md#derivative-first) · [How fast do the chances of a coin decay?](#rare)
+
+## Processes
+
+Chance in time.
+
+<a id="walks"></a>
+
+### Does a random walk return?
+
+1. **Does it depend on the dimension?** 2 atoms.
+   - *Needs, traced:* [How is a sum compared with an integral?](analysis.md#riemann-integral)
+2. **What does the last zero know?** 2 atoms.
+   - *Needs, traced:* [Does such a motion exist?](#brownian) · [What happens when it starts again?](#brownian)
+
+<a id="chains"></a>
+
+### When does a random walk forget where it began?
+
+1. **What is a chain?** 7 atoms.
+2. **What does it look like backwards?** 4 atoms.
+   - *Needs, traced:* [What is a chain?](#chains) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)
+3. **How long does it take?** 7 atoms.
+   - *Needs, traced:* [What does it look like backwards?](#chains) · [Why may expectations always be added?](#independence)
+4. **How can one sample from what one cannot count?** 6 atoms.
+   - *Needs, traced:* [How long does it take?](#chains) · [What does it look like backwards?](#chains)
+
+<a id="fair-games"></a>
+
+### Can a fair game be beaten?
+
+1. **What is a martingale?** 4 atoms.
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [May one integrate in either order?](analysis.md#limit-integral)
+2. **When must it converge?** 4 atoms.
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [What are the three theorems?](analysis.md#limit-integral)
+3. **When does a family die out?** 3 atoms.
+   - *Needs, traced:* [When must it converge?](#fair-games)
+
+<a id="brownian"></a>
+
+### What does a random walk look like from far away?
+
+1. **Does such a motion exist?** 5 atoms.
+   - *Needs, traced:* [How close is almost everywhere to everywhere?](analysis.md#limit-integral)
+2. **What happens when it starts again?** 5 atoms.
+   - *Needs, traced:* [Does such a motion exist?](#brownian) · [What are the three theorems?](analysis.md#limit-integral)
+3. **What does it know about harmonic functions?** 3 atoms.
+   - *Needs, traced:* [What happens when it starts again?](#brownian) · [What does the boundary know about the inside?](analysis.md#heat-wave) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+4. **What is an integral along it?** 3 atoms.
+   - *Needs, traced:* [Does such a motion exist?](#brownian) · [What is a martingale?](#fair-games) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral)
+5. **Why do all walks have the same limit?** 0 atoms.
+   - *Missing, statement:* Donsker's theorem: rescaled random walks converge to Brownian motion. The question of the inquiry is this theorem.
+
+<a id="jumps"></a>
+
+### What if chance waits before it acts?
+
+1. **What are independent increments?** 4 atoms.
+   - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [How is a linear law of change solved?](linear.md#exponential) · [What are the three theorems?](analysis.md#limit-integral)
+2. **How long is a queue?** *(tangent)* 1 atoms.
+   - *Needs, traced:* [What are independent increments?](#jumps)
+
+## Many small chances
+
+Order from large numbers.
+
+<a id="gaussian-vectors"></a>
+
+### What is a Gaussian vector?
+
+1. **What characterises it?** 4 atoms.
+   - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What does convergence of laws mean?](#bell) · [Does such a motion exist?](#brownian) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [What is the square root of a positive operator?](linear.md#spectral)
+2. **How are two of them compared?** 2 atoms.
+   - *Needs, traced:* [What characterises it?](#gaussian-vectors) · [What are the three theorems?](analysis.md#limit-integral)
+3. **What do its moments count?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What do words that never go below zero count?](combinatorics.md#count-first) · [Why does the count not depend on the cutting?](topology.md#euler) · [What characterises it?](#gaussian-vectors)
+
+<a id="concentration"></a>
+
+### Why is a function of many chances almost constant?
+
+1. **How are single changes bounded?** 4 atoms.
+   - *Needs, traced:* [What is a martingale?](#fair-games) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral)
+2. **What is special about the Gaussian case?** 6 atoms.
+   - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
+3. **What does a large random matrix look like?** 3 atoms.
+   - *Needs, traced:* [How are single changes bounded?](#concentration) · [What do words that never go below zero count?](combinatorics.md#count-first) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why may expectations always be added?](#independence) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral)
+
+<a id="thresholds"></a>
+
+### When does a small local chance change the whole?
+
+1. **When does a random graph hold together?** 5 atoms.
+2. **When does water get through?** 6 atoms.
+3. **How is the critical point found?** 3 atoms.
+   - *Needs, traced:* [When must it converge?](#fair-games) · [What is length for a complicated set?](analysis.md#measure)
+4. **How regular is a random graph?** *(tangent)* 3 atoms.
+   - *Needs, traced:* [What does a variance promise?](#averages-settle) · [How are single changes bounded?](#concentration)
+
+<a id="spins"></a>
+
+### Why does a small change of temperature change everything?
+
+1. **What does a spin model describe?** 4 atoms.
+   - *Needs, traced:* [What does a closed interval give?](analysis.md#continuity) · [What does an eigenvalue depend on?](linear.md#invariant) · [What is length for a complicated set?](analysis.md#measure) · [Which inequalities order the spins?](#spins) · [Why is there a transition in the plane?](#spins)
+2. **Why is there a transition in the plane?** 6 atoms.
+   - *Needs, traced:* [Which inequalities order the spins?](#spins) · [When does water get through?](#thresholds)
+3. **Which inequalities order the spins?** 3 atoms.
+4. **Where are the zeros of the partition function?** *(tangent)* 2 atoms.
+
+## Information and evidence
+
+What data can say.
+
+<a id="entropy"></a>
+
+### How far can a message be squeezed?
+
+1. **How is uncertainty measured?** 5 atoms.
+2. **What is a typical message?** 5 atoms.
+3. **How does entropy count?** 4 atoms.
+   - *Needs, traced:* [How is uncertainty measured?](#entropy) · [What does Shannon promise?](#noisy)
+
+<a id="noisy"></a>
+
+### How can a message survive errors?
+
+1. **What limits a code?** 6 atoms.
+2. **What does Shannon promise?** 3 atoms.
+   - *Needs, traced:* [How is uncertainty measured?](#entropy) · [Why may expectations always be added?](#independence) · [What limits a code?](#noisy)
+3. **When is a secret perfect?** *(tangent)* 1 atoms.
+
+<a id="statistics"></a>
+
+### What does a sample say about the law it came from?
+
+1. **How well can a parameter be estimated?** 5 atoms.
+   - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
+2. **When does evidence count against a hypothesis?** 4 atoms.
+   - *Needs, traced:* [Why does the average of coins converge?](#averages-settle) · [What are the three theorems?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
+3. **What should one believe after seeing the data?** 3 atoms.
+   - *Needs, traced:* [What is the Gamma function?](analysis.md#continuation) · [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral) · [What are the three theorems?](analysis.md#limit-integral) · [When does evidence count against a hypothesis?](#statistics)
+4. **Can three unrelated guesses help each other?** *(tangent)* 2 atoms.
+   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral)
+
+<a id="learning"></a>
+
+### When does an example teach a rule?
+
+1. **What does a class of finite dimension allow?** 6 atoms.
+   - *Needs, traced:* [Why may expectations always be added?](#independence) · [May one integrate in either order?](analysis.md#limit-integral)
+2. **How are weak rules made strong?** 4 atoms.
+   - *Needs, traced:* [How are single changes bounded?](#concentration) · [What does its sign say?](analysis.md#derivative-first) · [Why may expectations always be added?](#independence) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [May one integrate in either order?](analysis.md#limit-integral) · [What is $e$?](analysis.md#series)
+
+<a id="sparse"></a>
+
+### How few measurements determine a sparse signal?
+
+1. **When is the sparse solution the only one?** 5 atoms.
+2. **Why do random measurements work?** 4 atoms.
+   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What is special about the Gaussian case?](#concentration) · [How is a product of sums bounded?](analysis.md#inequalities-ana) · [When is the sparse solution the only one?](#sparse) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](linear.md#spectral)

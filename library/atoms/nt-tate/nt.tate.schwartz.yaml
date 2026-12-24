@@ -1,0 +1,56 @@
+id: nt.tate.schwartz
+kind: definition
+cluster: nt-tate
+status: draft
+title: Schwartz functions on the adeles of a number field
+gist: A character that is trivial on the field, a measure and a class of test functions make a Fourier transform
+  on the adeles.
+body: |-
+  Let $K$ be a number field of degree $n$ with the ring of integers $\mathcal O$, the discriminant $d$ and the adele ring $\mathbb A$. We write $\mathbb A=K_\infty\times\mathbb A_f$, where $K_\infty$ is the product of the $K_v$ for the infinite places and $\mathbb A_f$ contains the components at the finite places. Let $\widehat{\mathcal O}=\prod_{v\text{ finite}}\mathcal O_v\subseteq\mathbb A_f$.
+
+  *Ideals*
+
+  Every fractional ideal is $I=\prod_PP^{k_P}$, with almost all $k_P=0$. Let $\widehat I$ be the set of all $x\in\mathbb A_f$ with $|x_P|_P\le N(P)^{-k_P}$ for all $P$. This is a compact open subgroup of $\mathbb A_f$ with $\widehat I\cap K=I$. The norm extends to fractional ideals by $N(I)=\prod_PN(P)^{k_P}$. Let
+  $$I^\vee=\{y\in K:\operatorname{tr}(xy)\in\mathbb Z\text{ for all }x\in I\}.$$
+
+  *The character*
+
+  For $x\in K_\infty$ let $T(x)$ be the sum of $x_v$ over the real places and of $2\operatorname{Re}x_v$ over the complex ones. For $x\in\mathbb A_f$ choose $y\in K$ with $x-y\in\widehat{\mathcal O}$, and let $\psi_f(x)=e^{2\pi i\operatorname{tr}(y)}$. For $x=(x_\infty,x_f)\in\mathbb A$ let
+  $$\psi_K(x)=e^{-2\pi iT(x_\infty)}\,\psi_f(x_f).$$
+
+  *The measure*
+
+  On $\mathbb R$ let $dx$ be the usual measure, and on $\mathbb C$ twice the usual area. On $K_\infty$ we use the product measure. A function $\varphi:\mathbb A_f\to\mathbb C$ is called *locally constant with compact support* if there are fractional ideals $I\subseteq J$ such that $\varphi$ is $0$ outside of $\widehat J$ and constant on each coset of $\widehat I$. For such a function let
+  $$\int_{\mathbb A_f}\varphi(x)\,dx=\frac1{\sqrt{|d|}\,N(I)}\sum_{x\in\widehat J/\widehat I}\varphi(x).$$
+
+  *The functions*
+
+  Let $\mathcal S(K_\infty)$ be the set of the smooth functions on $K_\infty=\mathbb R^n$ for which every partial derivative of every order remains bounded after multiplication by any polynomial. The *Schwartz functions* on $\mathbb A$ are the finite sums of functions $f(x)=f_\infty(x_\infty)\varphi(x_f)$ with $f_\infty\in\mathcal S(K_\infty)$ and $\varphi$ locally constant with compact support. They form the space $\mathcal S(\mathbb A)$. The *Fourier transform* of $f\in\mathcal S(\mathbb A)$ is
+  $$\hat f(y)=\int_{\mathbb A}f(x)\,\psi_K(xy)\,dx.$$
+  For $f=f_\infty\varphi$ it is the product of $\hat f_\infty(y)=\int_{K_\infty}f_\infty(x)e^{-2\pi iT(xy)}dx$ and $\hat\varphi(y)=\int_{\mathbb A_f}\varphi(x)\psi_f(xy)\,dx$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the adele ring and its topology.
+- atom: nt.adeles.places
+  capability: read
+  reason: Know the completions and the normalised absolute values.
+- atom: nt.units.integers
+  capability: read
+  reason: Know the norm of an ideal and the discriminant.
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know Schwartz functions of one real variable.
+parts:
+- id: ideals
+  title: Ideals
+- id: the-character
+  title: The character
+- id: the-measure
+  title: The measure
+- id: the-functions
+  title: The functions

@@ -1,5 +1,7 @@
 # A map of the inquiry "orbit sums"
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: 24 December 2026. The map was proposed on 21 December by Fable for issue 581 under the common brief of issue 580. On 24 December, at the owner's request, Opus 5.6 rewrote its readings in the new form and redrew sections 2 to 4 to match. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the map of the first inquiry](../level-2-map.md), and uses the capabilities defined in [the gluing trial](../gluing-trial.md#the-capabilities-defined).
 
 **What changed on 24 December.** Seven readings became five on the spine, and one tangent was written.

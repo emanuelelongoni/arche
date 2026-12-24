@@ -1,0 +1,515 @@
+id: algebra
+title: Homological algebra, Lie algebras and their relatives
+shape: 'A row of young trees that share a root: linear algebra with extra structure.'
+treatises:
+  - id: homological
+    title: Exactness and its failure
+    about: What a construction loses, and how to keep account of it.
+    inquiries:
+      - id: exact
+        question: What is lost when an exact sequence passes through a construction?
+        readings:
+          - id: what-exact-sequence-say
+            question: What does an exact sequence say?
+            role: spine
+            atoms:
+              - mod.exact.euler
+              - mod.exact.hom
+              - mod.exact.split
+              - mod.exact.tensor
+              - mod.balance.test
+              - mod.balance.vanishing
+          - id: what-chasing-diagram-really-prove
+            question: What does chasing a diagram really prove?
+            role: spine
+            atoms:
+              - mod.exact.five
+              - mod.exact.nine
+              - mod.exact.snake
+              - mod.cone.chase
+              - mod.cone.row
+          - id: which-modules-lose-nothing
+            question: Which modules lose nothing?
+            role: spine
+            atoms:
+              - mod.exact.baer
+              - mod.exact.enough-injectives
+              - mod.exact.flat
+              - mod.exact.projective
+              - mod.exact.schanuel
+          - id: what-one-long-sequence-compute
+            question: What does one long sequence compute in four subjects?
+            role: bridge
+            joins:
+              - extensions-modules
+              - homology
+              - fibrations
+              - sheaves
+            atoms:
+              - mod.exact.snake
+              - mod.exact.long
+              - mod.homological.long
+              - top.simplicial.mayer-vietoris
+              - top.fibrations.sequence
+              - top.sheaves.exponential
+      - id: extensions-modules
+        question: In how many ways can two modules be stuck together?
+        readings:
+          - id: what-pair-extensions-add-up
+            question: What does a pair of extensions add up to?
+            role: spine
+            atoms:
+              - mod.homological.baer-sum
+              - mod.exact.extensions
+              - cat.abelian.yoneda-ext
+          - id: what-tor-ext-continue
+            question: What do Tor and Ext continue?
+            role: spine
+            atoms:
+              - mod.homological.balance
+              - mod.homological.coefficients
+              - mod.homological.flat
+              - mod.homological.lifting
+              - mod.homological.long
+              - mod.exact.long
+          - id: what-common-extensions-modules-groups
+            question: What is common to extensions of modules and of groups?
+            role: bridge
+            joins:
+              - cocycle
+            atoms:
+              - mod.homological.baer-sum
+              - grp.extensions.split-iff-class-zero
+              - grp.extensions.finite-derived-finitely-generated
+              - grp.extensions.equivalence-is-isomorphism
+            missing:
+              - kind: comparison
+                what: 'The Baer sum of module extensions and the sum of cocycles for group extensions: the same diagonal and
+                  codiagonal, with the place where commutativity of the kernel is used'
+                why: The bridge's whole content.
+      - id: resolutions
+        question: How long must a resolution be?
+        readings:
+          - id: why-may-one-choose-any
+            question: Why may one choose any resolution?
+            role: spine
+            atoms:
+              - mod.homological.lifting
+              - mod.resolution.start
+              - mod.resolution.start-abelian
+              - mod.exact.schanuel
+          - id: what-length-measure
+            question: What does the length measure?
+            role: spine
+            atoms:
+              - mod.homological.dimension
+              - mod.homological.polynomial
+              - mod.homological.syzygy
+      - id: complexes
+        question: Why work with complexes when only their homology is wanted?
+        readings:
+          - id: what-cone-compare
+            question: What does a cone compare?
+            role: spine
+            atoms:
+              - mod.cone.cancel
+              - mod.cone.detect
+              - mod.cone.homotopic-homology
+              - mod.cone.homotopic-homology-abelian
+              - mod.cone.implications
+              - mod.cone.maps
+              - mod.cone.parity
+              - mod.cone.return
+          - id: how-total-complex-read-by
+            question: How is a total complex read by its rows?
+            role: tangent
+            atoms:
+              - mod.columns.match
+              - mod.columns.pages
+              - mod.columns.square-zero
+              - mod.columns.total
+              - mod.columns.wire
+          - id: what-remains-when-only-homology-counts
+            question: What remains of complexes when only their homology counts?
+            role: spine
+            atoms: []
+            missing:
+              - kind: definition
+                what: The derived category of an abelian category, with triangles from cones
+                why: The question's answer. The library has cones of two-term complexes and localisation at a Serre subcategory.
+              - kind: statement
+                what: Derived functors by acyclic resolutions agree
+                why: Lets sheaf cohomology and Ext be computed by whatever is at hand.
+      - id: spectral-sequences
+        question: What can be computed one page at a time?
+        readings:
+          - id: what-filtered-complex-converge
+            question: What does a filtered complex converge to?
+            role: spine
+            atoms:
+              - mod.columns.total
+              - mod.columns.pages
+            missing:
+              - kind: definition
+                what: The spectral sequence of a filtered complex, with its pages and convergence for bounded filtrations
+                why: The atlas inquiry has one worked example and no general atom.
+              - kind: statement
+                what: The two spectral sequences of a double complex, and the balance of Tor from them
+                why: First use, and a second proof of a theorem already held.
+              - kind: statement
+                what: The Lyndon–Hochschild–Serre spectral sequence in low degrees (inflation–restriction with five terms)
+                why: Joins it to group extensions.
+  - id: quivers
+    title: Algebras drawn as pictures
+    about: Modules as diagrams of vector spaces.
+    inquiries:
+      - id: gabriel
+        question: When do finitely many pictures describe every module?
+        readings:
+          - id: what-representations-line
+            question: What are the representations of a line?
+            role: spine
+            atoms:
+              - ring.quivers.interval
+              - ring.quivers.barcode
+              - ring.quivers.krull-schmidt
+          - id: which-diagrams-have-positive-form
+            question: Which diagrams have a positive form?
+            role: spine
+            atoms:
+              - ring.quivers.dynkin
+              - ring.quivers.tits-form
+              - ring.quivers.gabriel
+              - grp.root-systems.extended
+              - grp.root-systems.classification
+          - id: what-four-lines-plane-know
+            question: What do four lines in a plane know?
+            role: tangent
+            atoms:
+              - ring.quivers.four-lines
+          - id: what-cloud-points-look-like
+            question: What does a cloud of points look like at every scale?
+            role: bridge
+            atoms:
+              - ring.quivers.barcode
+              - ring.quivers.stability
+          - id: what-first-infinite-list
+            question: What does the first infinite list of pictures look like?
+            role: spine
+            atoms: []
+            missing:
+              - kind: example
+                what: 'The Kronecker quiver: a one-parameter family of indecomposable modules, listed'
+                why: What survives when the diagram is no longer of finite type.
+      - id: krull-schmidt
+        question: Is the decomposition into indecomposable pieces unique?
+        readings:
+          - id: why-local-endomorphism-rings-enough
+            question: Why are local endomorphism rings enough?
+            role: spine
+            atoms:
+              - cat.abelian.krull-schmidt
+              - cat.abelian.jordan-hoelder
+              - grp.series.fitting-lemma
+              - grp.series.krull-remak-schmidt
+              - ring.quivers.krull-schmidt
+            missing:
+              - kind: refuted-claim
+                what: Decompositions into indecomposable modules are unique over every ring (witness over $\mathbb{Z}[\sqrt{-5}]$)
+                why: Shows what fails without finite length. ring-valuations/7 (Steinitz) contains the computation.
+      - id: morita
+        question: When do two different rings have the same modules?
+        readings:
+          - id: why-matrices-have-modules-their
+            question: Why do matrices have the modules of their entries?
+            role: spine
+            atoms:
+              - ring.ideals.matrix-lattice
+              - ring.ideals.matrix-quotient
+              - ring.ideals.simple-matrices
+            missing:
+              - kind: statement
+                what: 'Morita''s theorem: rings with equivalent module categories are exactly endomorphism rings of progenerators'
+                why: An inquiry of two trees with no atom.
+              - kind: statement
+                what: The centre is a Morita invariant, and commutative Morita equivalent rings are isomorphic
+                why: First thing one asks.
+  - id: lie
+    title: The bracket
+    about: 'Lie algebras: linear algebra of infinitesimal symmetry.'
+    inquiries:
+      - id: bracket
+        question: What does the bracket remember of a product?
+        readings:
+          - id: how-group-matrices-become-vector
+            question: How does a group of matrices become a vector space?
+            role: spine
+            atoms:
+              - grp.lie.derivative
+              - grp.lie.homomorphisms
+              - grp.lie.polar
+              - grp.lie.products
+              - grp.lie.torus
+              - top.haar.closed-subgroups
+          - id: bracket-determine-product
+            question: Does the bracket determine the product?
+            role: spine
+            atoms:
+              - grp.lie.bch
+              - ring.lie-representations.enveloping
+              - ring.lie-representations.pbw
+      - id: lie-solvable
+        question: When must a family of operators share an eigenvector?
+        readings:
+          - id: what-nilpotent-operators-share
+            question: What do nilpotent operators share?
+            role: spine
+            atoms:
+              - ring.lie.engel
+              - ring.lie.lie
+              - grp.extensions.commutators-depend-on-cosets
+          - id: how-semisimplicity-tested
+            question: How is semisimplicity tested?
+            role: spine
+            atoms:
+              - ring.lie.cartan
+              - ring.lie.semisimple
+              - ring.lie-representations.converse
+              - ring.lie-representations.weyl
+      - id: sl2
+        question: Why does $\mathfrak{sl}_2$ control so much?
+        readings:
+          - id: what-representations
+            question: What are its representations?
+            role: spine
+            atoms:
+              - ring.lie.sl2
+              - ring.lie.sl2-reducible
+              - ring.lie.clebsch-gordan
+              - ring.lie-representations.verma
+              - ring.lie-representations.powers
+          - id: where-appear-without-being-invited
+            question: Where does it appear without being invited?
+            role: spine
+            atoms:
+              - top.haar.su-two
+              - ring.lie-representations.casimir
+            nearby:
+              - top.haar.orthogonality
+            missing:
+              - kind: statement
+                what: 'The theorem of Jacobson and Morozov: every nilpotent element of a semisimple Lie algebra lies in a
+                  copy of $\mathfrak{sl}_2$'
+                why: The question "why so much?" is answered by this.
+              - kind: example
+                what: 'The hard Lefschetz pattern: $\mathfrak{sl}_2$ acting on the subsets of a finite set, and a proof of
+                  Sperner''s theorem from it'
+                why: Bridge to combinatorics with a new proof of a theorem already held.
+      - id: lie-classification
+        question: Why are there so few simple Lie algebras?
+        readings:
+          - id: what-root-system-record
+            question: What does a root system record?
+            role: spine
+            atoms:
+              - grp.root-systems.angles
+              - grp.root-systems.cartan-matrix
+              - grp.root-systems.simple
+              - grp.root-systems.weyl-group
+          - id: which-diagrams-possible
+            question: Which diagrams are possible?
+            role: spine
+            atoms:
+              - grp.root-systems.classification
+              - grp.root-systems.rank-two
+              - grp.root-systems.extended
+          - id: what-solids-have-with
+            question: What do the solids have to do with it?
+            role: bridge
+            joins:
+              - gabriel
+              - rotations
+            atoms:
+              - grp.root-systems.mckay
+              - ring.quivers.dynkin
+              - grp.reflections.platonic
+          - id: how-algebra-becomes-roots
+            question: How does a Lie algebra become a set of roots, and come back?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The root space decomposition of a semisimple Lie algebra over $\mathbb{C}$, and that its roots form
+                  a root system
+                why: The library has both ends (Cartan's criterion, root systems) and not the passage.
+              - kind: statement
+                what: 'Serre''s relations: a semisimple Lie algebra from its Cartan matrix'
+                why: The passage back.
+      - id: weights
+        question: What labels the representations of a simple Lie algebra?
+        readings:
+          - id: what-happens-for-three-by
+            question: What happens for three by three matrices?
+            role: spine
+            atoms:
+              - ring.lie-representations.highest
+              - ring.lie-representations.sl-three
+            missing:
+              - kind: statement
+                what: The theorem of the highest weight for semisimple Lie algebras
+                why: The library proves it for $\mathfrak{sl}_3$.
+              - kind: statement
+                what: Weyl's character formula, with the case of $\mathfrak{sl}_n$ from Schur polynomials
+                why: Joins weights to tableaux.
+  - id: hopf
+    title: Multiplications with symmetry
+    about: Clifford algebras, Hopf algebras and knots.
+    inquiries:
+      - id: clifford
+        question: What algebra does a quadratic form generate?
+        readings:
+          - id: how-sign-rule-make-rotations
+            question: How does a sign rule make rotations?
+            role: spine
+            atoms:
+              - ring.clifford.universal
+              - ring.clifford.graded
+              - ring.clifford.spin
+              - ring.clifford.exceptional
+          - id: why-table-repeat-after-eight
+            question: Why does the table repeat after eight steps?
+            role: spine
+            atoms:
+              - ring.clifford.periodicity
+              - ring.clifford.small
+              - ring.clifford.modules
+          - id: how-many-fields-directions-has
+            question: How many fields of directions has a sphere?
+            role: spine
+            atoms:
+              - ring.clifford.fields
+              - ring.clifford.hurwitz
+              - geo.quaternions.composition
+          - id: what-square-root-laplace-operator
+            question: What is the square root of the Laplace operator?
+            role: bridge
+            atoms:
+              - ring.clifford.dirac
+      - id: hopf-algebras
+        question: What must an algebra have for its modules to have a tensor product?
+        readings:
+          - id: what-antipode
+            question: What is an antipode?
+            role: spine
+            atoms:
+              - ring.hopf.antipode
+              - ring.hopf.bialgebra
+              - ring.hopf.group-like
+              - ring.hopf.representations
+          - id: what-integrals-average
+            question: What do integrals average?
+            role: spine
+            atoms:
+              - ring.hopf.hopf-modules
+              - ring.hopf.integral
+              - ring.hopf.maschke
+          - id: every-hopf-algebra-group-disguise
+            question: Is every Hopf algebra a group in disguise?
+            role: tangent
+            atoms:
+              - ring.hopf.function-algebras
+              - ring.hopf.taft
+            missing:
+              - kind: statement
+                what: 'The theorem of Tannaka for finite groups: a group is the group of tensor automorphisms of the forgetful
+                  functor on its representations'
+                why: The atlas question "can a group be recovered from its representations?" sits in two trees with no atom.
+      - id: yang-baxter
+        question: How does a solution of the Yang–Baxter equation tie a knot?
+        readings:
+          - id: what-braiding
+            question: What is a braiding?
+            role: spine
+            atoms:
+              - cat.monoidal.braided
+              - cat.monoidal.strings
+              - grp.braids.burau
+              - grp.braids.temperley-lieb
+          - id: how-knot-get-polynomial
+            question: How does a knot get a polynomial?
+            role: bridge
+            joins:
+              - braids
+              - knots
+              - monoidal
+            atoms:
+              - grp.braids.jones
+              - grp.braids.markov
+              - top.knots.bracket
+              - top.knots.jones
+              - cat.monoidal.traces
+            missing:
+              - kind: example
+                what: The quantum group $U_q(\mathfrak{sl}_2)$, its two-dimensional module and its $R$-matrix
+                why: The link between Hopf algebras and the bracket polynomial; both ends are held.
+  - id: universal
+    title: Laws and structures
+    about: Algebra that does not say which algebra it is.
+    inquiries:
+      - id: varieties
+        question: Which classes of structures can be defined by equations?
+        readings:
+          - id: why-isomorphism-theorems-hold-everywhere
+            question: Why do the isomorphism theorems hold everywhere?
+            role: spine
+            atoms:
+              - grp.order.congruence-on-group
+              - grp.order.map-between-quotients
+              - grp.order.quotient-operation-from-binary-compatibility
+              - grp.order.well-defined-map
+              - cat.forks.image-scheme
+              - cat.forks.scheme-group
+              - grp.homs.first-isomorphism
+            nearby:
+              - cat.forks.scheme-law
+              - grp.order.classes-equal-or-disjoint
+              - grp.order.equivalence-from-subset
+              - grp.order.well-defined-operation
+            missing:
+              - kind: statement
+                what: 'Birkhoff''s theorem: varieties are the classes closed under homomorphic images, subalgebras and products'
+                why: The inquiry has no theorem.
+              - kind: statement
+                what: Mal'cev's condition for permuting congruences
+                why: The atlas asks what commuting congruences mean; groups are the example held.
+      - id: lattices
+        question: When is a lattice a lattice of sets?
+        readings:
+          - id: which-pictures-forbidden
+            question: Which pictures are forbidden?
+            role: spine
+            atoms:
+              - grp.order.m3-n5-criterion
+              - grp.order.modular-lattice
+              - grp.order.modular-lattice-finite
+              - grp.order.pentagon-criterion
+              - grp.order.lattice
+              - comb.order.birkhoff
+          - id: which-lattices-come-from-boolean
+            question: Which lattices come from Boolean spaces?
+            role: spine
+            atoms:
+              - logic.models.stone
+              - logic.models.boolean-ultrafilter
+          - id: which-lattices-have-dimension
+            question: Which lattices have a dimension?
+            role: tangent
+            atoms:
+              - grp.order.distributive-lattice
+              - grp.order.modular-chain-length-bound
+              - grp.order.modular-chain-lengths
+              - grp.order.modular-finite-maximal-chains-same-length
+              - grp.order.modular-lattice-rank-identity
+              - grp.order.lattice-inequalities
+              - grp.order.diamond-isomorphism
+              - grp.order.chain-length-bound

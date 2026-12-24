@@ -1,0 +1,98 @@
+id: nt.modforms.eigenforms.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: The coefficients are the eigenvalues
+gist: A commuting family of self-adjoint operators has a common orthogonal basis, and an eigenform is recovered
+  from its eigenvalues.
+body: |-
+  *The idea*
+
+  The coefficient of $q$ in $T_pf$ is $a_p$. So for a normalised eigenform the eigenvalues can be read off as coefficients, and the equation $T_pf=a_pf$ becomes a recursion that gives all coefficients from the $a_p$.
+
+  *The argument*
+
+  *Step 1.* If $T_pf=\lambda_pf$ for all primes $p$ and $f\ne0$, then $a_1\ne0$ and $a_p=\lambda_pa_1$, and $f$ is determined by $a_1$ and the numbers $\lambda_p$. Comparing the coefficients of $q^n$ gives
+  $$a_{pn}=\lambda_pa_n-p^{k-1}a_{n/p}\qquad(n\ge1).$$
+  For $n=1$ this is $a_p=\lambda_pa_1$. Every integer $m>1$ is $pn$ with a prime $p$ and $n<m$, so the equation gives $a_m$ from coefficients with smaller index. By induction all $a_m$ are determined by $a_1$ and the $\lambda_p$. If $a_1=0$, then all of them are $0$.
+
+  *Step 2.* Parts (a) and (b) hold. By [[nt.modforms.structure]] the space $S_k$ has finite dimension. By [[nt.modforms.self-adjoint]] the $T_p$ are self-adjoint and commute. So by [[lin.spectral.commuting]] $S_k$ has an orthonormal basis of eigenforms. By Step 1 each of them has $a_1\ne0$. Divide by $a_1$. This gives a basis $f_1,\ldots,f_m$ of normalised eigenforms that are orthogonal to each other. The eigenvalues of self-adjoint operators are real, and by Step 1 with $a_1=1$ they are the coefficients $a_p$. It remains to show that every normalised eigenform $f$ is one of the $f_i$. Write $f=\sum c_if_i$, and let $c_j\ne0$. Apply $T_p$. As the $f_i$ are a basis, $c_j$ times the eigenvalue of $f$ is $c_j$ times that of $f_j$. So $f$ and $f_j$ have the same eigenvalue for every $p$. By Step 1 $f=f_j$.
+
+  *Step 3.* For a form $f$ with $a_1=1$ the following are equivalent: $f$ is an eigenform, and the coefficients satisfy $a_{mn}=a_ma_n$ for coprime $m,n$ and $a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}$ for primes $p$ and $r\ge1$. Let $f$ be an eigenform. The recursion of Step 1 with $n=p^r$ is the second relation. Let $p\nmid n'$. The recursion with $n=p^rn'$ shows that the numbers $a_{p^rn'}$ for $r\ge0$ satisfy the same recursion as the numbers $a_{p^r}a_{n'}$. Both sequences agree for $r=0$ and $r=1$, so they are equal. Splitting off one prime after the other gives $a_{mn}=a_ma_n$ for coprime $m,n$. Conversely, let the relations hold, let $p$ be a prime and $n=p^rn'$ with $p\nmid n'$. Then
+  $$a_{pn}+p^{k-1}a_{n/p}=\bigl(a_{p^{r+1}}+p^{k-1}a_{p^{r-1}}\bigr)a_{n'}=a_pa_{p^r}a_{n'}=a_pa_n,$$
+  where $a_{p^{-1}}=0$. So $T_pf=a_pf$.
+
+  *Step 4.* If the relations of Step 3 hold, then the equation of (c) holds, with absolute convergence. By [[nt.modforms.petersson]] $|a_n|\le Cn^{k/2}$. So the series converges absolutely for $\operatorname{Re}s>\frac k2+1$. Let $x=p^{-s}$. The second relation says that in
+  $$\Bigl(1-a_px+p^{k-1}x^2\Bigr)\sum_{r=0}^\infty a_{p^r}x^r$$
+  all coefficients except the first are $0$. So this product is $1$, and the factor for $p$ in (c) is $\sum_ra_{p^r}p^{-rs}$. Multiply these absolutely convergent sums for all primes $p\le N$. By the first relation and the unique factorisation of integers the result is the sum of $a_nn^{-s}$ over all $n$ whose prime factors are at most $N$. It differs from the whole series by at most $\sum_{n>N}|a_nn^{-s}|$, which tends to $0$. The product converges absolutely, because $\sum_p\sum_{r\ge1}|a_{p^r}p^{-rs}|\le\sum_n|a_nn^{-s}|$.
+
+  *Step 5.* If the equation of (c) holds, then $f$ is an eigenform. Define numbers $b_n$ by $b_1=1$, $b_p=a_p$ and the two relations of Step 3. Put $\frac1{1-a_px+p^{k-1}x^2}=\sum b_{p^r}x^r$. We multiply the product out for large real $s$. From $|a_p|\le Cp^{k/2}$ and the recursion we get $|b_{p^r}|\le(C+1)^rp^{rk/2}$, because $p^{k-1}\le p^k$ and $(C+1)C+1\le(C+1)^2$. For all but finitely many $p$ we have $C+1\le\sqrt p$, so $\sum_{r\ge1}|b_{p^r}|p^{-rs}$ is at most a constant times $p^{(k+1)/2-s}$. For the finitely many other $p$ this sum is finite once $s$ is large enough. So there is $s_0$ such that for $s\ge s_0$ the product of the sums $\sum_r|b_{p^r}|p^{-rs}$ converges. Then $\sum b_nn^{-s}$ converges absolutely and is the product in (c). So $\sum(a_n-b_n)n^{-s}=0$ for all real $s\ge s_0$. If some $a_n\ne b_n$, let $N$ be the smallest such $n$. Multiply by $N^s$ and let $s\to\infty$. All members with $n>N$ tend to $0$, and their sum too, because the sum converges absolutely for $s=s_0$. So $a_N-b_N=0$, a contradiction. Therefore $a_n=b_n$ for all $n$, and by Step 3 $f$ is an eigenform. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.modforms.eigenforms
+requires:
+- atom: nt.modforms.self-adjoint
+  capability: apply
+  reason: It supplies the two properties that make a common basis of eigenvectors possible.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: It shows that the space of cusp forms has finite dimension.
+- atom: nt.modforms.petersson
+  capability: apply
+  reason: It bounds the coefficients, so that the series converges.
+- atom: lin.spectral.commuting
+  capability: apply
+  reason: It gives the common basis of eigenvectors.
+- atom: nt.analytic.zeta
+  capability: recognise
+  reason: The product is found in the same way as for the zeta function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T_pf=\lambda_pf$ for all primes $p$ and $f\ne0$, then $a_1\ne0$ and $a_p=\lambda_pa_1$, and $f$ is
+    determined by $a_1$ and the numbers $\lambda_p$.
+  title: The first coefficient decides
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The basis
+  after:
+  - s1
+- id: s3
+  output: 'For a form $f$ with $a_1=1$ the following are equivalent: $f$ is an eigenform, and the coefficients satisfy
+    $a_{mn}=a_ma_n$ for coprime $m,n$ and $a_{p^{r+1}}=a_pa_{p^r}-p^{k-1}a_{p^{r-1}}$ for primes $p$ and $r\ge1$.'
+  title: Coefficients multiply
+  after:
+  - s1
+- id: s4
+  output: If the relations of Step 3 hold, then the equation of (c) holds, with absolute convergence.
+  title: From the coefficients to the product
+- id: s5
+  output: If the equation of (c) holds, then $f$ is an eigenform.
+  title: From the product to an eigenform
+  after:
+  - s4
+hypotheses:
+- hypothesis: $f$ is a cusp form
+  used_in:
+  - s2
+  - s4
+  note: Eisenstein series are also eigenvectors, but the inner product and the bound for the coefficients are not
+    available for them.
+lean:
+  path: lean/Arche/Lessons/ModularForms/Eigenforms.lean
+  declaration: Arche.Lessons.ModularForms.Eigenforms.eigenforms
+  scope: 'Parts (a), (b), (c) for every weight k ≥ 1. The five steps are followed: the recursion for the coefficients
+    and the induction on n, the orthonormal basis of common eigenvectors from our certificate of lin.spectral.commuting
+    with the argument that every normalised eigenform is a basis vector, the equivalence with the two relations,
+    the factor 1 - a_p x + p^{k-1}x² times the sum over the powers of p, the finite products as sums over integers
+    with small prime factors, and in step 5 the numbers b_n, their absolute convergence and the comparison at the
+    smallest index as s grows. In step 5 one large s₀ bounds all primes at once, so the primes with C + 1 > √p are
+    not treated apart. In (c) the series converges absolutely for every cusp form with a₁ = 1; for the product,
+    absolute convergence and non-zero denominators are stated for eigenforms, which is what the proof shows. Mathlib
+    supplies the finite form of unique factorisation for multiplicative functions, not its Euler product.'

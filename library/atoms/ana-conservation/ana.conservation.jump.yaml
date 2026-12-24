@@ -1,0 +1,24 @@
+id: ana.conservation.jump
+kind: statement
+cluster: ana-conservation
+status: draft
+title: The jump condition
+gist: A jump can travel in a weak solution only with one speed, which is the slope of a chord of the flux.
+body: |-
+  (Rankine, Hugoniot) Let $f:\mathbb R\to\mathbb R$ be continuously differentiable, let $s:(\alpha,\beta)\to\mathbb R$ be continuously differentiable, and let $V\subseteq\mathbb R\times(\alpha,\beta)$ be an open set that contains the points $(s(t),t)$ for $\alpha<t<\beta$. Let $V_-$ and $V_+$ be the sets of the $(x,t)\in V$ with $x<s(t)$ and with $x>s(t)$. Let $u$ be continuously differentiable on $V_-$ and on $V_+$, and suppose that $u(x,t)$ has limits $u_-(t)$ and $u_+(t)$ at $(s(t),t)$ from $V_-$ and from $V_+$, so that $u$ with these values is continuous on $V_-$ together with the curve, and on $V_+$ together with the curve. Then
+  $$\int\int_V\bigl(u\,\varphi_t+f(u)\,\varphi_x\bigr)\,dx\,dt=0\qquad\text{for all }\varphi\in\mathcal D(V)$$
+  if and only if
+
+  (a) $u_t+f(u)_x=0$ in $V_-$ and in $V_+$, and
+
+  (b) $s'(t)\,\bigl(u_+(t)-u_-(t)\bigr)=f(u_+(t))-f(u_-(t))$ for $\alpha<t<\beta$.
+
+  For $f(u)=\frac{u^2}2$ and $u_-\ne u_+$ condition (b) says that the speed is the mean $\frac{u_-+u_+}2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.weak
+  capability: read
+  reason: Know the weak form of the equation.

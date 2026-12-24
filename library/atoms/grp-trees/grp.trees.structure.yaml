@@ -1,0 +1,28 @@
+id: grp.trees.structure
+kind: statement
+cluster: grp-trees
+status: draft
+title: The structure theorem for groups that act on trees
+gist: A group that acts on a tree without inversions is glued from the stabilisers of vertices along the stabilisers
+  of edges, as the quotient graph prescribes.
+body: |-
+  (Bass and Serre) Let a group $G$ act on a nonempty tree $X$, and suppose that $g\tilde e\ne\bar{\tilde e}$ for every $g\in G$ and every oriented edge $\tilde e$ of $X$. Let $Y=G\backslash X$ be the graph of the orbits, and let $T$ be a maximal subtree of $Y$.
+
+  (a) There is a subtree of $X$ that is mapped bijectively onto $T$. Let $j(v)$ be its vertex over the vertex $v$ of $Y$, and let $G_v$ be the stabiliser of $j(v)$ in $G$.
+
+  (b) There is a graph of groups on $Y$ with these vertex groups, whose edge groups are stabilisers of edges of $X$, such that its fundamental group with respect to $T$ is isomorphic to $G$. The isomorphism is the inclusion on each $G_v$.
+
+  *Consequences*
+
+  These are the special cases in [[grp.trees.graph-of-groups]]. If $Y$ has one edge and two vertices, $G$ is the amalgam of the stabilisers of two neighbours over the stabiliser of the edge between them. If only $1$ fixes a vertex, all vertex groups and edge groups are trivial, and $G$ is free. So the theorem contains the theorem that subgroups of free groups are free.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.trees.graph-of-groups
+  capability: read
+  reason: Know the fundamental group of a graph of groups.
+parts:
+- id: consequences
+  title: Consequences

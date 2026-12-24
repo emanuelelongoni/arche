@@ -1,0 +1,28 @@
+id: grp.modular-representations.first-main-theorem
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Brauer's first main theorem
+gist: The blocks with a given defect group are the same for the whole group and for the normaliser of the defect
+  group.
+body: |-
+  (Brauer) Let $K$ be an algebraically closed field of characteristic $p>0$, let $G$ be a finite group, $D$ a $p$-subgroup of $G$ and $N=N_G(D)$ its normaliser. For $a=\sum_{g\in G}a_gg$ in $K[G]$ let
+  $$\operatorname{Br}(a)=\sum_{g\in C_G(D)}a_gg\in K[C_G(D)].$$
+
+  There is a bijection between the blocks of $G$ with the defect group $D$ and the blocks of $N$ with the defect group $D$. The block $b$ of $G$ corresponds to the block $b'$ of $N$ with
+  $$\operatorname{Br}(b)=\operatorname{Br}(b').$$
+
+  *An example*
+
+  Let $G=S_3$, $p=2$ and $D=\langle s\rangle$ with a transposition $s$. Then $N=C_G(D)=D$. The group $N$ has the only block $1$, and its defect group is $D$. So $G$ has exactly one block with the defect group $D$. It is $1+c+c^2$ with $c=(1\,2\,3)$, and in fact $\operatorname{Br}(1+c+c^2)=1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.defect-group
+  capability: read
+  reason: Know defect groups.
+parts:
+- id: an-example
+  title: An example

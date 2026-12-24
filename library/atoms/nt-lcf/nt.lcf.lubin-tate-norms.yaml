@@ -1,0 +1,30 @@
+id: nt.lcf.lubin-tate-norms
+kind: statement
+cluster: nt-lcf
+status: draft
+title: The reciprocity map on Lubin–Tate extensions
+gist: A uniformiser acts trivially on its own torsion points, and a unit acts by its inverse, so the norms of these
+  extensions are known.
+body: |-
+  Let $K$ be a local field with a uniformiser $\pi$, and for $m\ge1$ let $\Lambda_m$ and $K_{\pi,m}=K(\Lambda_m)$ be as in [[nt.local-fields.lubin-tate]]. Let $U_m=1+\mathfrak p^m$, and let $K_n$ be the unramified extension of degree $n$.
+
+  (a) Let $x=\pi^ku$ with $k\in\mathbb Z$ and a unit $u$ of $\mathcal O$. Then
+  $$(x,K_{\pi,m}/K)(\lambda)=[u^{-1}](\lambda)\qquad\text{for all }\lambda\in\Lambda_m.$$
+
+  (b) The group of the norms from $K_{\pi,m}$ is $\{\pi^ku:k\in\mathbb Z,\ u\in U_m\}$.
+
+  (c) The group of the norms from $K_{\pi,m}K_n$ is $\{\pi^{nk}u:k\in\mathbb Z,\ u\in U_m\}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.lcf.reciprocity
+  capability: read
+  reason: Know the reciprocity map $(x,L/K)$.
+- atom: nt.local-fields.lubin-tate
+  capability: read
+  reason: Know the fields $K_{\pi,m}$ and the torsion points $\Lambda_m$.
+- atom: nt.local-fields.units
+  capability: read
+  reason: Know the groups $U_m$.

@@ -1,0 +1,24 @@
+id: grp.wreath.baumslag
+kind: statement
+cluster: grp-wreath
+status: draft
+title: Which wreath products have a finite presentation
+gist: A restricted regular wreath product of a nontrivial group with an infinite group always needs infinitely many
+  relations.
+body: |-
+  Let $A\ne1$ and $Q$ be groups, and let $W=A\wr Q$ be the restricted regular wreath product. So $W=B\rtimes Q$, where $B$ is the group of all functions $Q\to A$ that are $1$ outside a finite set.
+
+  The group $W$ is finitely presented if and only if $A$ is finitely presented and $Q$ is finite. (Baumslag)
+
+  For $A=1$ we have $W=Q$, so the condition $A\ne1$ is needed. If $A$ and $Q$ are only finitely generated, $W$ is finitely generated too, by the generators of $A$ in one place and those of $Q$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.products.wreath-product
+  capability: read
+  reason: Know the restricted regular wreath product.
+- atom: grp.free.finitely-presented-on-any-generators
+  capability: read
+  reason: Know that finite presentability does not depend on the generators.

@@ -1,0 +1,20 @@
+id: nt.explicit.perron
+kind: statement
+cluster: nt-explicit
+status: draft
+title: An integral that switches
+gist: An integral along a vertical line tells whether a number is larger or smaller than one, and its cut-off version
+  does so with a known error.
+body: |-
+  Let $c,T,y>0$ and
+  $$I(y,T)=\frac1{2\pi i}\int_{c-iT}^{c+iT}\frac{y^s}s\,ds,$$
+  where the integral is along the segment. Let $\delta(y)$ be $1$ for $y>1$, $\frac12$ for $y=1$ and $0$ for $0<y<1$. Then
+  $$|I(y,T)-\delta(y)|\le y^c\min\Bigl(1,\frac1{T|\ln y|}\Bigr)\ \text{ for }y\ne1,\qquad\Bigl|I(1,T)-\tfrac12\Bigr|\le\frac cT.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: It defines integrals along paths and their basic estimate.

@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* $E(e^{s(f(X)-f(Y))})\le e^{\pi^2s^2L^2/8}$ for all real $s$. We have $f(X)-f(Y)=\int_0^{\pi/2}\langle\nabla f(X_\theta),X_\theta'\rangle d\theta$. By Jensen's inequality for the mean over $\theta\in[0,\frac\pi2]$
   $$e^{s(f(X)-f(Y))}\le\frac2\pi\int_0^{\pi/2}e^{\frac{\pi s}2\langle\nabla f(X_\theta),X_\theta'\rangle}d\theta.$$
-  Given $X_\theta$, the inner product is a Gaussian variable with the variance $|\nabla f(X_\theta)|^2\le L^2$. The exponential mean of a Gaussian variable with variance $\sigma^2$ at $u$ is $e^{u^2\sigma^2/2}$. So each mean on the right is at most $e^{\pi^2s^2L^2/8}$.
+  By the first step $X_\theta'$ is independent of $X_\theta$ and has the mean $0$. So given $X_\theta$, the inner product is a Gaussian variable with the mean $0$ and the variance $|\nabla f(X_\theta)|^2\le L^2$. The exponential mean of a Gaussian variable with the mean $0$ and the variance $\sigma^2$ at $u$ is $e^{u^2\sigma^2/2}$. So each mean on the right is at most $e^{\pi^2s^2L^2/8}$.
 
   *Step 3.* The bound holds. By Jensen's inequality for $Y$, $E(e^{-sf(Y)})\ge e^{-sE(f(Y))}$. The product $E(e^{sf(X)})E(e^{-sf(Y)})$ is finite by the second step and both factors are positive, so both are finite. So $E(e^{s(f(X)-E(f(X)))})\le e^{\pi^2s^2L^2/8}$, and the probability is at most $e^{-sr+\pi^2s^2L^2/8}$. Take $s=\frac{4r}{\pi^2L^2}$.
 

@@ -17,7 +17,7 @@ body: |-
 
   *Remarks*
 
-  The indicators of the events that single boxes are empty are not independent. So the inequality for sums does not apply directly.
+  Let $n\ge2$ and $m\ge1$. The indicators of the events that single boxes are empty are not independent. Two given boxes are both empty with the probability $\bigl(1-\frac2n\bigr)^m$, and this is smaller than $\bigl(1-\frac1n\bigr)^{2m}$, because $\bigl(1-\frac1n\bigr)^2=1-\frac2n+\frac1{n^2}$. So the inequality for sums does not apply directly.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -48,3 +48,4 @@ lean:
     on any probability space. As in the prose the mean is added up over the boxes, one moved ball changes the number
     by at most one, and part (b) of the theorem is applied to Z and to -Z. For m = 0, where the exponent r²/m has
     no meaning, Lean reads the quotient as 0.
+    The remark on the indicators is not formalised.

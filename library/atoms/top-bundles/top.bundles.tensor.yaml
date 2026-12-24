@@ -6,7 +6,7 @@ title: The tensor product of vector bundles
 gist: Tensor products of the fibres of two vector bundles form a vector bundle, the usual rules hold, and every
   line bundle has an inverse.
 body: |-
-  Let $K$ be $\mathbb R$ or $\mathbb C$, let $X$ be a topological space, and let $E$ and $F$ be vector bundles over $X$. Let $E\otimes F$ be the disjoint union of the spaces $E_x\otimes_KF_x$ for $x\in X$. We identify $K^k\otimes K^l$ with $K^{kl}$ by the basis of all $e_i\otimes e_j$. For matrices $A$ and $B$ let $A\otimes B$ be the matrix of the map $u\otimes v\mapsto Au\otimes Bv$. Its entries are the products of an entry of $A$ and an entry of $B$.
+  Let $K$ be $\mathbb R$ or $\mathbb C$, let $X$ be a topological space, and let $E$ and $F$ be vector bundles over $X$. Let $E\otimes F$ be the disjoint union of the spaces $E_x\otimes_KF_x$ for $x\in X$. The elements $e_i\otimes e_j$ form a basis of $K^k\otimes K^l$. They span, because $u\otimes v=\sum_{i,j}u_iv_j\,e_i\otimes e_j$. They are linearly independent, because the bilinear map $(u,v)\mapsto u_iv_j$ gives a linear map $K^k\otimes K^l\to K$ that is $1$ on $e_i\otimes e_j$ and $0$ on the other ones. By this basis we identify $K^k\otimes K^l$ with $K^{kl}$. For matrices $A$ and $B$ let $A\otimes B$ be the matrix of the map $u\otimes v\mapsto Au\otimes Bv$. Its entries are the products of an entry of $A$ and an entry of $B$.
 
   (a) There is exactly one topology on $E\otimes F$ that makes it a vector bundle such that for all frames $\varphi$ of $E$ and $\psi$ of $F$ over the same open set $U$ the map
   $$(x,u\otimes v)\mapsto\varphi(x,u)\otimes\psi(x,v)$$

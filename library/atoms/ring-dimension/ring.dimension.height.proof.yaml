@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Use induction on $r$. For $r=0$ the ideal $P$ is minimal over $0$ and has height $0$. Let $r\ge1$ and let $P$ be minimal over $(a_1,\ldots,a_r)$. After localisation at $P$ we may assume that $P$ is the only maximal ideal. Let $Q\subset P$ be a prime ideal without one in between. Not all $a_i$ lie in $Q$, say $a_r\notin Q$. Then $P$ is the only prime ideal that contains $Q+(a_r)$, so there is $k$ with
+  *Step 1.* Part (a) holds. Use induction on $r$. For $r=0$ the ideal $P$ is minimal over $0$ and has height $0$. Let $r\ge1$ and let $P$ be minimal over $(a_1,\ldots,a_r)$. After localisation at $P$, which keeps the prime ideals inside $P$ by [[ring.comm.fraction-ideals]], we may assume that $P$ is the only maximal ideal. Let $Q\subset P$ be a prime ideal without one in between. Not all $a_i$ lie in $Q$, say $a_r\notin Q$. Then $P$ is the only prime ideal that contains $Q+(a_r)$, so there is $k$ with
   $$a_i^k=q_i+c_ia_r,\qquad q_i\in Q,\ c_i\in R,\qquad i=1,\ldots,r-1.$$
   A prime ideal that contains $q_1,\ldots,q_{r-1},a_r$ contains all $a_i$, so it is $P$. So in $R/(q_1,\ldots,q_{r-1})$ the image of $P$ is minimal over the image of $a_r$, and by [[ring.comm.principal-ideal]] it has height at most $1$. So $Q$ is minimal over $(q_1,\ldots,q_{r-1})$, and $\operatorname{ht}Q\le r-1$ by induction. This holds for all such $Q$, so $\operatorname{ht}P\le r$. Heights are finite, since $P$ is minimal over itself and has finitely many generators.
 
-  *Step 2.* Part (b) holds. We find $a_1,\ldots,a_r\in P$ such that for each $i\le r$ every prime ideal minimal over $(a_1,\ldots,a_i)$ has height at least $i$. Let $a_1,\ldots,a_i$ be chosen, $i<r$. A Noetherian ring has only finitely many prime ideals that are minimal over a given ideal. Those over $(a_1,\ldots,a_i)$ have height $i$ by (a). So none of them contains $P$. By [[ring.comm.avoidance]] there is $a_{i+1}\in P$ outside all of them. A prime ideal that is minimal over $(a_1,\ldots,a_{i+1})$ contains one of them properly, so its height is at least $i+1$. Now $P$ contains a prime ideal that is minimal over $(a_1,\ldots,a_r)$. It has height at least $r=\operatorname{ht}P$, so it is $P$. $\blacksquare$
+  *Step 2.* Part (b) holds. We find $a_1,\ldots,a_r\in P$ such that for each $i\le r$ every prime ideal minimal over $(a_1,\ldots,a_i)$ has height at least $i$. Let $a_1,\ldots,a_i$ be chosen, $i<r$. A Noetherian ring $R$ has only finitely many prime ideals that are minimal over a given ideal $I$, by [[ring.depth.associated]] for the module $R/I$. Those over $(a_1,\ldots,a_i)$ have height $i$ by (a). So none of them contains $P$. By [[ring.comm.avoidance]] there is $a_{i+1}\in P$ outside all of them. A prime ideal that is minimal over $(a_1,\ldots,a_{i+1})$ contains one of them properly, so its height is at least $i+1$. Now $P$ contains a prime ideal that is minimal over $(a_1,\ldots,a_r)$. It has height at least $r=\operatorname{ht}P$, so it is $P$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -28,6 +28,12 @@ requires:
 - atom: ring.comm.avoidance
   capability: apply
   reason: Choose an element outside finitely many prime ideals.
+- atom: ring.comm.fraction-ideals
+  capability: apply
+  reason: Pass to a ring in which $P$ is the only maximal ideal.
+- atom: ring.depth.associated
+  capability: apply
+  reason: Know that only finitely many prime ideals are minimal over the elements chosen so far.
 parts:
 - id: idea
   title: The idea

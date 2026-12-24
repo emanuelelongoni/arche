@@ -24,6 +24,10 @@ source:
   original: true
 references: []
 proves: comb.probabilistic.random-choice
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Compute the mean of $|W|$ minus the number of bad sets in $W$.
 parts:
 - id: idea
   title: The idea

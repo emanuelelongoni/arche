@@ -40,9 +40,13 @@ steps:
 - id: s2
   output: If $\sum_{j\in J}k_j\omega_j=0$ with integers $k_j$ that are not all $0$, the orbit is not dense.
   title: A relation gives a gap
+  after:
+  - s1
 - id: s3
   output: If there is no such relation, the orbit is dense.
   title: No relation
+  after:
+  - s1
 lean:
   path: lean/Arche/Lessons/Mechanics/OscillatorOrbits.lean
   declaration: Arche.Lessons.Mechanics.OscillatorOrbits.oscillators

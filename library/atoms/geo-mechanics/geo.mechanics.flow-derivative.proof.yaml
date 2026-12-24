@@ -50,6 +50,7 @@ steps:
   title: Continuity
   after:
   - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Mechanics/FlowDerivative.lean
   declaration: Arche.Lessons.Mechanics.FlowDerivative.flowDerivative
@@ -59,5 +60,5 @@ lean:
     M'' = Df(φ_t(x))M, M(0) = 1 on [0,T]. The flow is defined by the solution on the interval from 0 to t, and FlowMap.lean
     proves that it is the largest solution. The proof follows the three steps with the inequality of Gronwall and
     the local theorem of Picard and Lindelöf from Mathlib; step 1 with the continuation of solutions is in Solutions.lean.
-    The existence of M on all of [0,T], which the prose takes as known, is proved in LinearEquation.lean by the
+    The existence of M on all of [0,T], which the prose gets by continuing local solutions, is proved in LinearEquation.lean by the
     iterated integral equation. No theorem of Mathlib on differentiable dependence is used.'

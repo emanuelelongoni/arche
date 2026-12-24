@@ -3,8 +3,8 @@ kind: proof
 cluster: comb-probabilistic
 status: draft
 title: Choose at random, then repair
-gist: The mean size of a random set together with everything that it misses is computed, and the best probability
-  is taken.
+gist: The mean size of a random set together with everything that it misses is computed, and the probability
+  is taken that is best for a simpler upper bound.
 body: |-
   *The idea*
 
@@ -20,6 +20,10 @@ source:
   original: true
 references: []
 proves: comb.probabilistic.alteration
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Add the probabilities over all vertices to get the mean size of the random set and of its repair.
 parts:
 - id: idea
   title: The idea

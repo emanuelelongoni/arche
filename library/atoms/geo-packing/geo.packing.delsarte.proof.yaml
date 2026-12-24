@@ -4,7 +4,7 @@ cluster: geo-packing
 status: draft
 title: One sum computed in two ways
 gist: The sum of the polynomial over all pairs is large because of the constant part and small because only the
-  diagonal contributes.
+  diagonal can contribute positive members.
 body: |-
   *The idea*
 
@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The zeros of $f$ are exactly the scalar products $-1,-\frac12,0,\frac12$ that occur between shortest vectors of $E_8$. In this way one finds $f$. The same method gives the exact number $196560$ in dimension $24$. In dimension $3$ it gives only $13$, while the true number is $12$.
+  The zeros of $f$ are exactly the scalar products $-1,-\frac12,0,\frac12$ that occur between the directions of two different shortest vectors of $E_8$. In this way one finds $f$. The same method gives the exact number $196560$ in dimension $24$. In dimension $3$ it gives only $13$, while the true number is $12$.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -32,6 +32,9 @@ requires:
 - atom: geo.packing.positive-polynomials
   capability: apply
   reason: Bound the sum from below.
+- atom: nt.modforms.e8
+  capability: apply
+  reason: Take $240$ shortest vectors and use that their scalar products are integers.
 parts:
 - id: idea
   title: The idea

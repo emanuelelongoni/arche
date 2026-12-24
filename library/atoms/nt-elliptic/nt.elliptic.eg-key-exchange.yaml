@@ -39,6 +39,10 @@ requires:
 - atom: nt.elliptic.group
   capability: read
   reason: Know that the points form an abelian group, so that multiples make sense.
+relations:
+- relation: same-idea-as
+  target: grp.foundations.diffie-hellman
+  reason: The same exchange with the group of a curve in place of the numbers modulo a prime.
 parts:
 - id: the-curve
   title: The curve

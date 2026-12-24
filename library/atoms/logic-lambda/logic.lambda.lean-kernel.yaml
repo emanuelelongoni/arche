@@ -33,6 +33,10 @@ requires:
 - atom: logic.lambda.dependent-types
   capability: read
   reason: Know the judgement that a term has a type.
+relations:
+- relation: illuminates
+  target: logic.diagonal.second-incompleteness
+  reason: The second incompleteness theorem explains why the kernel's soundness is argued outside the system.
 parts:
 - id: what-the-kernel-is
   title: What the kernel is

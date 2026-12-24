@@ -28,6 +28,10 @@ requires:
 - atom: ana.quantum.factor-from-order
   capability: apply
   reason: Compute a factor from an order.
+relations:
+- relation: illuminates
+  target: ana.quantum.period-finding
+  reason: The example runs the period-finding algorithm on 15.
 parts:
 - id: the-order
   title: The order

@@ -42,6 +42,10 @@ requires:
 - atom: grp.linear.transvections-generate
   capability: apply
   reason: Write a complex matrix of determinant 1 as a product of matrices that are squares.
+relations:
+- relation: illuminates
+  target: geo.quaternions.rotation
+  reason: The same double cover for rotations is given by unit quaternions.
 parts:
 - id: idea
   title: The idea

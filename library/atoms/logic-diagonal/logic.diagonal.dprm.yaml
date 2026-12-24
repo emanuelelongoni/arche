@@ -22,3 +22,10 @@ requires:
 - atom: logic.diagonal.listable
   capability: read
   reason: Know listable sets.
+relations:
+- relation: implies-in-context
+  target: logic.diagonal.hilbert-tenth
+  reason: With an undecidable set, the theorem gives the negative answer to Hilbert's tenth problem.
+- relation: illuminates
+  target: nt.approx.pell-all
+  reason: The solutions of Pell's equation give the exponential Diophantine relation in Matiyasevich's step.

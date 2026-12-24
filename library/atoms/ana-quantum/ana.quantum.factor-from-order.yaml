@@ -25,6 +25,13 @@ requires:
 - atom: ring.crt.family-product
   capability: read
   reason: Compute modulo several prime powers at the same time.
+relations:
+- relation: illuminates
+  target: ana.quantum.period-finding
+  reason: The order this reduction needs is what period finding computes.
+- relation: illuminates
+  target: ana.quantum.fourier-gates
+  reason: The quantum Fourier transform built there is the step that finds the order.
 parts:
 - id: the-algorithm-of-shor
   title: The algorithm of Shor

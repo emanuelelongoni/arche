@@ -64,7 +64,20 @@ steps:
   - s2
   - s3
 hypotheses:
+- hypothesis: $\beta\ge0$
+  used_in:
+  - s1
+  - s4
+  note: So the inequalities of Griffiths apply.
 - hypothesis: The boundary spins are $1$
   used_in:
   - s1
   note: For general boundary conditions the limit need not exist.
+lean:
+  path: lean/Arche/Lessons/IsingModel/GibbsExistence.lean
+  declaration: Arche.Lessons.IsingModel.GibbsExistence.existence
+  scope: 'The full statement, for every d: existence, the Gibbs condition and uniqueness of the plus and of the
+    minus measure, the relation by the change of all signs, and invariance under all translations. The four steps
+    are those of the prose: products of spins have monotone limits, the limits of the probabilities of cylinders
+    fit together, the condition for finite boxes passes to the limit (Gibbs.lean, theorem `boxes`), and the boxes
+    moved by v lie between two boxes. The definitions of local functions and Gibbs measures are in Gibbs.lean.'

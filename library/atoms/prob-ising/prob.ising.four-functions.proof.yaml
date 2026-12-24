@@ -36,6 +36,16 @@ steps:
   after:
   - s1
 hypotheses:
+- hypothesis: $a(S)b(T)\le c(S\cup T)d(S\cap T)$ for all $S,T$
+  used_in:
+  - s2
 - hypothesis: The functions have no negative values
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/IsingModel/FourFunctions.lean
+  declaration: Arche.Lessons.IsingModel.FourFunctions.four_functions
+  scope: 'The full statement for real functions on the subsets of any finite set, by the route of the prose: the
+    inequality for eight numbers with the products u, v, s and the case s = 0 (`one_point`), then induction on the
+    set, where the values at S and S with p are added. Nonnegativity and the assumption are needed only on subsets
+    of X. Mathlib''s four functions theorem is not used.'

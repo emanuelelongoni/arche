@@ -20,7 +20,7 @@ body: |-
   $$0\le\mu^+(u_A)-\mu^-(u_A)\le\sum_{x\in A}\bigl(\mu^+(u_x)-\mu^-(u_x)\bigr)=\sum_{x\in A}\mu^+(\sigma_x).$$
   The last equation holds because $\mu^-(\sigma_x)=-\mu^+(\sigma_x)$. By invariance under translations $\mu^+(\sigma_x)=\mu^+(\sigma_0)=m(\beta)=0$. So $\mu^-(u_A)=\mu^+(u_A)$ for all finite $A$. If $\mu$ is any Gibbs measure, (a) gives $\mu(u_A)=\mu^+(u_A)$. The indicator of a cylinder is a product of factors $u_x$ and $1-u_x$, so it is a linear combination of functions $u_A$. So $\mu$ and $\mu^+$ agree on all cylinders. By [[prob.ising.consistent]] they are equal.
 
-  *Step 3.* If $m(\beta)\ne0$, there are at least two Gibbs measures. Then $\mu^+(\sigma_0)=m(\beta)>0$ and $\mu^-(\sigma_0)=-m(\beta)<0$, so $\mu^+\ne\mu^-$. $\blacksquare$
+  *Step 3.* If $m(\beta)\ne0$, there are at least two Gibbs measures. Then $\mu^+(\sigma_0)=m(\beta)>0$ and $\mu^-(\sigma_0)=-m(\beta)<0$, so $\mu^+\ne\mu^-$. Here $m(\beta)\ge0$ by [[prob.ising.phase-transition]]. For $d=2$ part (c) of that theorem says for which $\beta$ the magnetisation is $0$, and this gives the claim about the plane. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -33,6 +33,9 @@ requires:
 - atom: prob.ising.gibbs-existence
   capability: apply
   reason: The two extreme measures are limits for growing boxes and do not change under translations.
+- atom: prob.ising.phase-transition
+  capability: apply
+  reason: It says that the magnetisation is a limit, is not negative, and has a critical value in the plane.
 - atom: prob.ising.consistent
   capability: apply
   reason: A measure is determined by its values on cylinders.
@@ -57,7 +60,19 @@ hypotheses:
 - hypothesis: $\mu$ is a Gibbs measure
   used_in:
   - s1
+- hypothesis: $d\ge1$
+  used_in: []
+  note: The proof does not use it. For $d=0$ there is one spin without neighbours.
 - hypothesis: The couplings are at least $0$
   used_in:
   - s1
   note: So larger spins outside pull the spins inside upwards.
+lean:
+  path: lean/Arche/Lessons/IsingModel/Uniqueness.lean
+  declaration: Arche.Lessons.IsingModel.Uniqueness.uniqueness
+  scope: 'Parts (a) and (b) for every d and every beta >= 0, and the last sentence about the plane with a critical
+    value between 1/4 and 1 taken from the certificate of the phase transition. The route is that of the prose:
+    the FKG comparison of fields, integrated over the boundary condition; then the increasing functions u_A and
+    the sum of the u_x minus u_A, invariance under translations, and cylinders as combinations of functions u_A;
+    for m > 0 the averages of one spin differ. One small difference: that the sum minus u_A is increasing is shown
+    for all changed spins at once, not one spin after the other.'

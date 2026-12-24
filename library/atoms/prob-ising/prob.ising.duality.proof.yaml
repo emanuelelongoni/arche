@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* We have $Z_G(K)=2^{(a+1)(b+1)}(\cosh K)^e\sum_F(\tanh K)^{|F|}$ and $Z^+_\Lambda(L)=e^{Le}\sum_\sigma e^{-2L|F(\sigma)|}$ for $L\ge0$, where $F$ runs through the even sets of edges of $G$ and $F(\sigma)$ is the set of the edges of $G$ that cross edges with different spins at the ends. The first formula is [[prob.ising.expansion]] with $A=\varnothing$. Pairs that are not edges have the factor $\cosh0=1$ and $\tanh0=0$. For the second one extend $\sigma$ by $1$ outside $\Lambda$. The edges of $G$ between $(i+\frac12,j-\frac12)$ and $(i+\frac12,j+\frac12)$ cross the edges from $(i,j)$ to $(i+1,j)$ with $0\le i\le a$ and $1\le j\le b$. These are the horizontal edges of $\mathbb Z^2$ with an end in $\Lambda$. The vertical ones are treated in the same way. So there are $e$ edges with an end in $\Lambda$. The exponent of the weight is $L$ times the sum of the products of the spins at their ends, and this sum is $e-2|F(\sigma)|$.
 
-  *Step 2.* The map $\sigma\mapsto F(\sigma)$ is a bijection from the configurations on $\Lambda$ to the even sets of edges of $G$, and so $Z_G(K)=2^{(a+1)(b+1)}(\tfrac12\sinh2K)^{e/2}Z^+_\Lambda(K^*)$. Around a unit square the spin changes an even number of times, so $F(\sigma)$ is even. Let $F$ be an even set of edges of $G$. By part (a) of [[prob.percolation.contours]] there is exactly one function $h:\mathbb Z^2\to\{0,1\}$ that changes exactly at the edges crossed by $F$ and is $0$ outside a finite set. No edge with both ends outside $\Lambda$ is crossed, and the points outside $\Lambda$ are connected by such edges. So $h=0$ outside $\Lambda$. The configuration $\sigma=(-1)^h$ on $\Lambda$ is therefore the only one with $F(\sigma)=F$. Now take $L=K^*$ in the first step. Then $e^{-2L|F|}=(\tanh K)^{|F|}$, and the two sums agree. So
+  *Step 2.* The map $\sigma\mapsto F(\sigma)$ is a bijection from the configurations on $\Lambda$ to the even sets of edges of $G$, and so $Z_G(K)=2^{(a+1)(b+1)}(\tfrac12\sinh2K)^{e/2}Z^+_\Lambda(K^*)$. Around a unit square the spin changes an even number of times. If a dual edge at a vertex of $G$ is not in $G$, it crosses an edge with both ends outside $\Lambda$, where the spin does not change. So $F(\sigma)$ is even. Let $F$ be an even set of edges of $G$. Dual vertices outside $G$ lie on no edge of $F$. By part (a) of [[prob.percolation.contours]] there is exactly one function $h:\mathbb Z^2\to\{0,1\}$ that changes exactly at the edges crossed by $F$ and is $0$ outside a finite set. No edge with both ends outside $\Lambda$ is crossed, and the points outside $\Lambda$ are connected by such edges. So $h=0$ outside $\Lambda$. The configuration $\sigma=(-1)^h$ on $\Lambda$ is therefore the only one with $F(\sigma)=F$. Now take $L=K^*$ in the first step. Then $e^{-2L|F|}=(\tanh K)^{|F|}$, and the two sums agree. So
   $$Z_G(K)=2^{(a+1)(b+1)}(\cosh K)^e\,e^{-K^*e}\,Z^+_\Lambda(K^*),$$
   and $\cosh K\,e^{-K^*}=\cosh K\sqrt{\tanh K}=\sqrt{\sinh K\cosh K}=\sqrt{\tfrac12\sinh2K}$.
 
@@ -72,3 +72,12 @@ hypotheses:
   - s1
   - s2
   note: The two boundary conditions are exchanged by the duality.
+lean:
+  path: lean/Arche/Lessons/IsingModel/Duality.lean
+  declaration: Arche.Lessons.IsingModel.Duality.certificate
+  scope: 'Existence and uniqueness of K*, the numbers of vertices and edges of G, part (a) for all a, b >= 1, and
+    part (b): the equation, (K*)* = K, the strict decrease, and K = K* exactly for K = (1/2) log(1 + sqrt 2). The
+    vertex (i + 1/2, j + 1/2) of G is written (i, j). As in the prose the free partition function is the expansion
+    over even sets of edges, the one with plus boundary the sum over borders, and sigma -> F(sigma) is a bijection
+    between configurations and even sets (lemma bijection), by the unique function belonging to an even set of dual
+    edges (Contours.lean). The remark on the critical value is not formalised.'

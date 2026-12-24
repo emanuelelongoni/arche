@@ -50,8 +50,21 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: $V$ is not empty
+  used_in:
+  - s2
+  note: For $V=\varnothing$ the polynomial is the constant $1$.
 - hypothesis: $J_{xy}\ge0$
   used_in:
   - s1
+  - s2
+  - s3
   note: For negative couplings the factor is larger than $1$. For two points with $e^{-2J}=a>1$ the polynomial $1+2az+z^2$
     has a zero with $|z|<1$.
+lean:
+  path: lean/Arche/Lessons/IsingModel/LeeYang.lean
+  declaration: Arche.Lessons.IsingModel.LeeYang.lee_yang
+  scope: All three parts for a finite nonempty V and symmetric couplings that are nonnegative for different points,
+    with p a complex polynomial and complex h. The couplings are added by induction over a finite set of unordered
+    pairs, each by the contraction lemma; then the symmetry of S and its complement, and the formula for Z(h) by
+    the set of minus spins. `Z_ofReal` identifies Z(h) for real h with the partition function of the shared model.

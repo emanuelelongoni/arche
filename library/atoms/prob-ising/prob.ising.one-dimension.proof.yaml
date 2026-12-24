@@ -56,6 +56,7 @@ steps:
   title: The mean spin
   after:
   - s1
+  - s2
 - id: s4
   output: For $h=0$ and $k=j-i$ we have $\langle\sigma_i\sigma_j\rangle=(t^k+t^{n-k})/(1+t^n)$, and this tends to
     $t^k$.
@@ -63,6 +64,8 @@ steps:
 hypotheses:
 - hypothesis: $n\ge3$
   used_in:
+  - s1
+  - s3
   - s4
   note: For $n=2$ the two connections would join the same pair.
 - hypothesis: $e^{-2K}>0$
@@ -70,3 +73,12 @@ hypotheses:
   - s2
   - s3
   note: So $R>0$, and the square root is taken only of positive numbers.
+lean:
+  path: lean/Arche/Lessons/IsingModel/OneDimension.lean
+  declaration: Arche.Lessons.IsingModel.OneDimension.certificate
+  scope: 'Parts (a), (b), (c) for the circle with n = m + 3 points and all real K, h: the formula for Z_n, the limit
+    of (1/n) log Z_n and its analyticity in (K, h), the limit of the mean spin with its continuity in h, and the
+    correlations with their limit for fixed positions i and i + k. The route is that of the prose: trace of a power
+    of the transfer matrix (by the certificate of lin.charpoly.trace-sum), derivative of log Z by the field, and
+    the expansion on the circle (Circle.lean), where the two arcs are found by comparing a set of connections with
+    one arc.'

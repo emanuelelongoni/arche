@@ -47,7 +47,18 @@ steps:
   - s1
   - s2
 hypotheses:
+- hypothesis: The given polynomial has no zeros in the open discs
+  used_in:
+  - s1
+  - s3
 - hypothesis: $-1\le a\le1$
   used_in:
   - s2
+  - s3
   note: For $a>1$ the special polynomial has zeros in the discs.
+lean:
+  path: lean/Arche/Lessons/IsingModel/Contraction.lean
+  declaration: Arche.Lessons.IsingModel.Contraction.contraction
+  scope: Parts (a) and (b) for complex A, B, C, D and real a. Step 1 uses the two roots of the diagonal polynomial
+    and their product A/D (written out with a complex square root of the discriminant), step 2 the identity for
+    the difference of the two squares, step 3 the product with the special polynomial and two contractions.

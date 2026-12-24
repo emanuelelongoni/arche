@@ -72,8 +72,19 @@ steps:
   - s3
   - s4
 hypotheses:
+- hypothesis: $\beta\ge0$
+  used_in: []
+  note: The proof does not use it. For $\beta<0$ the spins repel each other, and the case $\beta\le1$ covers this.
 - hypothesis: $h=0$
   used_in:
   - s4
   - s5
   note: A field chooses one of the two signs.
+lean:
+  path: lean/Arche/Lessons/IsingModel/CurieWeiss.lean
+  declaration: Arche.Lessons.IsingModel.CurieWeiss.curie_weiss
+  scope: 'Parts (a), (b) and (c), including that the solution of m = tanh(beta m) in (0,1) is unique; the assumption
+    beta >= 0 is not needed. Steps 1 to 3 are in CurieWeissCount.lean (`count` with `card_mean`, `free_energy`,
+    `unlikely`), where `w_eq_ising` also proves the remark that up to the factor exp(beta/2) this is the Ising model
+    with coupling beta/n; steps 4 and 5 are in CurieWeiss.lean. One small difference: instead of the limit minus
+    infinity of the derivative at 1, the negative value of the derivative at tanh(beta) gives the zero.'

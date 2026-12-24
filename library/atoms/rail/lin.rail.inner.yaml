@@ -2,8 +2,27 @@ id: lin.rail.inner
 kind: definition
 cluster: rail
 status: draft
-body: Over ℝ or ℂ write ⟨x, y⟩ for the inner product. It is linear in x, swapping inputs conjugates
-  the result, and ⟨x, x⟩ is real nonnegative with equality exactly for x = 0.
+title: Inner products
+gist: A product of two vectors with a number as its value, for which every vector except zero has a positive product
+  with itself.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, and let $V$ be a vector space over $K$. An *inner product* on $V$ gives a number $\langle x,y\rangle\in K$ for all $x,y\in V$, with three properties.
+
+  (a) It is linear in the first argument: $\langle ax+a'x',y\rangle=a\langle x,y\rangle+a'\langle x',y\rangle$.
+
+  (b) Exchanging the arguments conjugates the value: $\langle y,x\rangle=\overline{\langle x,y\rangle}$. Over $\mathbb R$ this says that the value stays the same.
+
+  (c) $\langle x,x\rangle$ is a real number with $\langle x,x\rangle\ge0$, and $\langle x,x\rangle=0$ only for $x=0$.
+
+  A space with an inner product is called an *inner product space*.
+
+  *The second argument*
+
+  By (a) and (b) the inner product is additive in the second argument, and $\langle x,ay\rangle=\overline a\,\langle x,y\rangle$. Over $\mathbb R$ it is a symmetric bilinear form. Over $\mathbb C$ it is not bilinear, unless $V=\{0\}$. The conjugate is needed: if $\langle ix,ix\rangle$ were $i^2\langle x,x\rangle=-\langle x,x\rangle$, not both could be positive. Some authors make the second argument the linear one.
+
+  *The standard example*
+
+  On $K^n$ put $\langle x,y\rangle=x_1\overline{y_1}+\cdots+x_n\overline{y_n}$. Then $\langle x,x\rangle=|x_1|^2+\cdots+|x_n|^2$.
 source:
   path: library/sources/L.p202-205.slots.json
   part: inner
@@ -16,3 +35,8 @@ requires:
 annotations:
   entry:
   - Use the field laws, the usual conjugation on ℂ and identity conjugation on ℝ.
+parts:
+- id: the-second-argument
+  title: The second argument
+- id: the-standard-example
+  title: The standard example

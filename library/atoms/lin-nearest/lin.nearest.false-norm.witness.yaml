@@ -1,0 +1,35 @@
+id: lin.nearest.false-norm.witness
+kind: witness
+cluster: lin-nearest
+status: draft
+title: The larger of two coordinates
+gist: Both diagonals of the unit square have the length one, like its sides.
+body: |-
+  On $\mathbb R^2$ let $N(x,y)$ be the larger of $|x|$ and $|y|$. It is positive for $(x,y)\ne(0,0)$, and $N(cv)=|c|N(v)$. Each coordinate of $v+w$ has an absolute value of at most $N(v)+N(w)$, so the triangle inequality holds.
+
+  For $v=(1,0)$ and $w=(0,1)$ we have $N(v+w)=N(1,1)=1$ and $N(v-w)=N(1,-1)=1$. So $N(v+w)^2+N(v-w)^2=2$, but $2N(v)^2+2N(w)^2=4$. A length from an inner product would give the same number twice.
+
+  *What is true*
+
+  If a length does come from an inner product, it comes from only one, because the inner product can be computed from it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.nearest.false-norm
+requires:
+- atom: lin.nearest.false-norm
+  capability: read
+  reason: 'Know the claim that this example refutes: does every way to measure lengths come from an inner product?'
+- atom: lin.nearest.polarisation
+  capability: apply
+  reason: Test the rule of the parallelogram.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Lengths.lean
+  declaration: Arche.Lessons.First.L2Nearest.Lengths.false_norm
+  scope: 'The claim is refuted by the larger of |x| and |y| on pairs of real numbers: the three rules hold, and
+    the rule of the parallelogram would give 2 = 4. The passage "What is true" is formalised over the real and over
+    the complex numbers: two inner products on one space with the same lengths are equal.'

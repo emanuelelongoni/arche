@@ -1,0 +1,37 @@
+id: geo.infinity.height
+kind: statement
+cluster: geo-infinity
+status: draft
+title: An affine space with its points at infinity
+gist: Put an affine space at the height 1 of a vector space with one more dimension; the lines through 0 that never
+  reach this height are the directions of the space.
+body: |-
+  Let $X$ be an affine space over a field $K$ with the direction $V$, and let $O$ be a point of $X$. Let $W=K\times V$. For a point $P$ of $X$ put $\iota(P)=(1,P-O)\in W$ and $\hat P=K\iota(P)\in\mathbb P(W)$. Let $H_\infty=\mathbb P(\{0\}\times V)$.
+
+  (a) The map $P\mapsto\hat P$ is a bijection from $X$ to the set of the points of $\mathbb P(W)$ that are not in $H_\infty$. The points of $H_\infty$ are the points $K(0,v)$ with $v\ne0$, and they correspond to the directions $Kv$ of the lines of $X$. They are called the *points at infinity* of $X$, and $H_\infty$ is the *hyperplane at infinity*.
+
+  (b) For a flat $F=P+U$ of $X$ let $\hat F=\mathbb P\bigl(K\iota(P)+(\{0\}\times U)\bigr)$. The points of $\hat F$ outside $H_\infty$ are the points $\hat Q$ with $Q\in F$, and its points at infinity are the points $K(0,u)$ with $u\in U$, $u\ne0$. The map $F\mapsto\hat F$ is a bijection from the set of the flats of $X$ to the set of the flats of $\mathbb P(W)$ that are not contained in $H_\infty$.
+
+  (c) Two flats $F$ and $G$ of $X$ are parallel if and only if one of the flats $\hat F$ and $\hat G$ contains all points at infinity of the other. Two lines of $X$ are parallel if and only if they have the same point at infinity.
+
+  (d) If $O'$ is another point and $\iota'(P)=(1,P-O')$, then $T(t,v)=(t,v+t(O-O'))$ is a linear bijection $W\to W$ with $\iota'=T\circ\iota$, and it fixes every point of $H_\infty$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.infinity.space
+  capability: read
+  reason: The larger space is a projective space.
+- atom: geo.affine.flat
+  capability: read
+  reason: Flats of the affine space are compared with flats of the projective space.
+relations:
+- relation: generalises
+  target: geo.projective.completion
+  reason: There one point is added to a plane for each class of parallel lines. Here all points and flats are found
+    inside one projective space.
+- relation: illuminates
+  target: geo.affine.combination
+  reason: The height of a combination of points is the sum of its weights. It is a point if the height is 1 and
+    a shift if it is 0.

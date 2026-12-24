@@ -128,6 +128,8 @@ $H$ moves the set $G$: $h$ sends $g$ to $hg$. The orbit of $g$ is the set of all
 *Compare them for a reason.* Two things are at stake: a circle that is easy to walk into, and which proof to take along to the next problem.
 :::
 
+::proofs lagrange-three
+
 The first two are one proof, if the orbit–stabiliser formula is proved by [counting fibres](/atom/grp.actions.lagrange-and-orbit-stabiliser-which-proves-which). Then the second only gives the map $g \mapsto gH$ a new name. Before one quotes that formula here, one has to ask how it was proved: many books prove it *from* Lagrange’s theorem, and then the argument runs in a circle.
 
 The third is different. The subgroup is on the moving side, and $G$ is only a set that is moved. So it goes on to sets that are not groups. The first goes on to infinite groups, and the second to every action. Each goes further, in its own direction.

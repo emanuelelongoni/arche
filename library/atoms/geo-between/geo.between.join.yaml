@@ -1,0 +1,22 @@
+id: geo.between.join
+kind: statement
+cluster: geo-between
+status: draft
+title: The hull of two convex sets
+gist: To fill the space between two convex sets, it is enough to draw the segments from one to the other.
+body: |-
+  Let $A$ and $B$ be convex sets in an affine space over an ordered field, both not empty. Then $\operatorname{conv}(A\cup B)$ is the union of all segments $[P,Q]$ with $P\in A$ and $Q\in B$.
+
+  In particular, if $C$ is convex and not empty and $P$ is a point, then $\operatorname{conv}(C\cup\{P\})$ is the union of the segments $[P,Q]$ with $Q\in C$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.hull
+  capability: read
+  reason: It says what a convex hull is.
+relations:
+- relation: same-idea-as
+  target: geo.affine.meet
+  reason: There the smallest flat around two flats is found from their directions.

@@ -1,0 +1,51 @@
+# How the three proofs of Lagrange's theorem on its page hang together (web/lib/proofmap.ts).
+alt: >-
+  Three proofs of |G| = [G:H] |H|, drawn as three stems that meet at the top. The proof by equal pieces and
+  the proof by moving the cosets rest on one statement, if the formula for orbits is proved by counting fibres: each fibre of g to gH
+  is a copy of H. The proof by moving the elements does not use it. It rests on the orbits Hg, of which there are as
+  many as left cosets, because inversion exchanges the two sides. All three stand on one ground: equal pieces are counted by
+  multiplying.
+caption: 'If the formula for orbits is proved by counting fibres, the first two proofs share a room: they are one proof told twice. The third meets them only at the ground and at the top.'
+height: {wide: 768, narrow: 900}
+ground: {wide: 496, narrow: 612}
+rooms:
+  goal:
+    text: '$|G| = [G:H]\,|H|$'
+    wide: [50, 50, 36, 78]
+    narrow: [50, 46, 70, 70]
+    tone: goal
+  pieces:
+    text: '$G$ is cut into<br>$[G:H]$ copies of $H$'
+    wide: [17, 200, 29, 94]
+    narrow: [23, 176, 44, 92]
+  cosets:
+    text: '$|G| =$<br>$|\text{orbit}| \cdot |\text{stabiliser}|$<br>for $G$ moving cosets'
+    wide: [50, 200, 30, 104]
+    narrow: [52, 326, 44, 112]
+  elements:
+    text: '$H$ cuts $G$ into $[G:H]$<br>orbits $Hg$, each with<br>$|H|$ elements: multiply'
+    wide: [84, 200, 29, 106]
+    narrow: [77, 176, 44, 124]
+  fibre:
+    text: 'Each fibre of $g \mapsto gH$<br>is a copy of $H$,<br>so multiply'
+    wide: [31, 366, 30, 108]
+    narrow: [30, 500, 50, 116]
+    tone: shared
+  count:
+    figure: pieces
+    text: 'equal pieces: number times size'
+    wide: [50, 626, 62, 218]
+    narrow: [50, 756, 97, 222]
+    tone: ground
+struts:
+  - [pieces, goal, 14, -20]
+  - [cosets, goal, 14]
+  - [elements, goal, 14, 20]
+  - [fibre, pieces, 14, [0, -40]]
+  - [fibre, cosets, 14]
+  - [count, fibre, 15]
+  - [count, elements, 15, [90, 180]]
+routes:
+  - {text: equal pieces, wide: [16, 116], narrow: [13, 108]}
+  - {text: moving<br> the cosets, wide: [59.5, 128], narrow: [37, 254]}
+  - {text: moving<br> the elements, wide: [88, 112], narrow: [88, 92]}

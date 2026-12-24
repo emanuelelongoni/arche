@@ -299,10 +299,69 @@ An operator is a linear map from a space to itself, so it can be repeated. A lin
 
 ### Which polynomial equations does an operator satisfy?
 
-1. **Why does an operator satisfy its own polynomial?** 5 atoms.
-2. **What do the powers of a nilpotent matrix show?** 5 atoms.
-   - *Needs, traced:* [Why does an operator satisfy its own polynomial?](#annihilate) · [What does equal dimension buy?](#dimension)
-3. **When does one vector carry the whole operator?** 6 atoms.
+An operator can be put into a polynomial, and in finite dimension some nonzero polynomial gives zero. All such polynomials are multiples of one, the minimal polynomial. Its roots are the eigenvalues, and its constant term decides whether there is an inverse. The characteristic polynomial is one of these multiples. If polynomials are read as scalars, the space with its operator becomes a module, and one vector may be enough to generate it.
+
+*What belongs here.* A reading belongs if it draws conclusions from an equation $f(T)=0$, or finds one. Splitting the space by the factors of the polynomial, and normal forms, belong with canonical. Modules over other principal ideal domains belong with pid-modules. Power series of an operator belong with exponential.
+
+1. **What does one equation tell about an operator?** 1 atoms.
+   - *Answer:* Which numbers can be eigenvalues, and how to write the inverse. An equation means $f(T)=0$ with a nonzero polynomial $f$. If it holds, every eigenvalue is a root of $f$. If the constant term of $f$ is not zero, solving the equation for it gives the inverse as a polynomial in $T$. If $T$ has an equation, it has a smallest one, all others are multiples of it, and all of its roots in the field are eigenvalues. In finite dimension there is always an equation. In infinite dimension there may be none, even if each vector has one of its own.
+   - *Opening:* An operator satisfies $T^2=T+1$. What is its inverse? What can its eigenvalues be? Nothing else about it is known, not even the space.
+   - *Afterwards the reader can* find the inverse and all possible eigenvalues from an equation
+   - *Afterwards the reader can* prove that a polynomial vanishes at an operator exactly when the minimal polynomial divides it
+   - *Afterwards the reader can* describe all operators with $T^2=T$, in any dimension
+   - *Afterwards the reader can* give an operator without an equation, and one for which each vector has an equation and the operator has none
+   - *Needs* [Which lines does a map keep?](#invariant): Eigenvalues and eigenvectors.
+   - *Helped by* [When is there a basis of eigenvectors?](#invariant): The minimal polynomial is met there for a matrix.
+   - *Leads to* [Is there a field where nothing is missing?](fields.md#adjoin): The same division by a smallest polynomial describes a number that satisfies an equation over a smaller field. A theorem joins the two, since multiplication by the number is an operator.
+   - *Leads to* [Why does an operator satisfy its own polynomial?](#annihilate): An equation that can be written down without searching.
+   - *For the writer:* The picture shows a projection of the plane onto a line along another line, with one vector and its two parts. The page says in a line that polynomials in one operator commute with each other, since everything rests on that. It recalls the trace, and has one paragraph on dividing polynomials: division with remainder, irreducible and coprime polynomials, and unique factorisation, beside the same facts on whole numbers. The minimal polynomial of a matrix is that of the operator $x\mapsto Ax$.
+2. **Why does an operator satisfy its own polynomial?** 2 atoms.
+   - *Answer:* Because $\chi_A(t)$ times the identity is a multiple of $tI-A$, if polynomials with matrices as coefficients are allowed. The other factor is the adjugate. Comparing coefficients and adding up makes everything cancel in pairs. This works over every commutative ring. Over a field it follows that the minimal polynomial has at most the degree $n$, and it has the same irreducible factors as the characteristic polynomial. One must not put the matrix for the variable inside the determinant.
+   - *Opening:* For a two by two matrix, compute $A^2-(a+d)A+(ad-bc)I$. All four entries are zero, whatever the numbers were. The quick reason, that $\det(A\cdot I-A)=\det 0=0$, is wrong.
+   - *Afterwards the reader can* use the characteristic polynomial to compute high powers and the inverse of a matrix
+   - *Afterwards the reader can* say what is wrong with putting the matrix into the determinant, and give a function for which the same words prove something false
+   - *Afterwards the reader can* find the minimal polynomial by testing the products of the factors of the characteristic polynomial
+   - *Afterwards the reader can* bound the number of different powers of a matrix over a finite field
+   - *Needs* [What does one equation tell about an operator?](#annihilate): The minimal polynomial and what it says.
+   - *Needs* [What does a determinant say where one cannot divide?](#determinant): The adjugate, and determinants over a commutative ring.
+   - *Leads to* [How do the factors of a polynomial split a space?](#canonical): Different irreducible factors cut the space into pieces.
+   - *Leads to* [Why are the units modulo a prime cyclic?](groups.md#cyclic): The powers of an invertible matrix over a finite field form a cyclic group, and the problem of this page bounds its order.
+   - *For the writer:* The picture shows the $n+1$ equations between coefficients, one below the other, with the terms that cancel joined by lines. The page mentions the proof over the complex numbers by triangular matrices, which was met with the triangles. Problem x.lin.annihilate.finite-field belongs here.
+3. **What do the powers of a nilpotent matrix show?** 3 atoms.
+   - *Answer:* Nilpotent means that some power is zero. Then the power $n$ is already zero, the characteristic polynomial is $t^n$, and zero is the only eigenvalue if the space is not zero. In characteristic zero the traces of the first $n$ powers are zero only for nilpotent matrices. The trace also shows that no two matrices of size at least 1 have $AB-BA=I$ in characteristic zero, while differentiation and multiplication by $x$ satisfy this equation in infinite dimension.
+   - *Opening:* A matrix of size 2 has its hundredth power equal to zero. Must its square be zero? And what if its entries are remainders modulo 4?
+   - *Afterwards the reader can* decide whether a matrix is nilpotent, by its characteristic polynomial or by traces
+   - *Afterwards the reader can* give a matrix that is not nilpotent although all its powers have trace zero, over a field of characteristic $p$
+   - *Afterwards the reader can* prove that the identity of size at least 1 is not a commutator of matrices in characteristic zero, and give two operators for which it is
+   - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The two polynomials have the same irreducible factors.
+   - *Needs* [What does a kept subspace look like in the matrix?](#invariant): The trace is the sum over two parts of the space.
+   - *Leads to* [What are the chains of a nilpotent operator?](#canonical): The ranks of the powers describe a nilpotent operator completely.
+   - *Leads to* [What do the two central series count?](groups.md#nilpotent): Only alike. A nilpotent group also reaches the trivial group after finitely many steps, but the steps are quotients by centres and not powers of one map.
+   - *For the writer:* The picture shows a strictly triangular matrix whose zeros grow by one diagonal with each power. The page says what the characteristic of a field is. In the witness on commutators it takes the matrices of size $p$ directly, without a quotient. Problem x.lin.charpoly.two-by-two answers the opening. That the traces of $AB$ and $BA$ agree was proved with the determinant.
+4. **When does one vector carry the whole operator?** 4 atoms.
+   - *Answer:* If the vector and its images span the space. In finite dimension such a vector exists exactly when the minimal and the characteristic polynomial agree. In any case some vector has the minimal polynomial of the operator as its own. The matrix in the basis $v,Tv,T^2v,\ldots$ is then the companion matrix, which consists of ones, zeros and the coefficients of the polynomial with a minus sign, and only polynomials in $T$ commute with $T$.
+   - *Opening:* The sequence $0,1,5,19,65,\ldots$ obeys $x_{m+2}=5x_{m+1}-6x_m$. Move it one place to the left, and again. Every solution of the recurrence is a combination of the sequence and its first shift.
+   - *Afterwards the reader can* find a vector that generates the space under an operator, or prove that there is none
+   - *Afterwards the reader can* write the operator in that basis, and read its polynomial from the matrix
+   - *Afterwards the reader can* solve a recurrence whose polynomial has different roots in the field
+   - *Afterwards the reader can* describe everything that commutes with an operator that has such a vector
+   - *Needs* [What does one equation tell about an operator?](#annihilate): The minimal polynomial.
+   - *Needs* [Why does an operator satisfy its own polynomial?](#annihilate): The minimal polynomial divides the characteristic polynomial.
+   - *Leads to* [Is there a normal form over every field?](#canonical): Every space of finite dimension with an operator is a direct sum of pieces that one vector carries.
+   - *Leads to* [How is a linear law of change solved?](#exponential): A linear differential equation with constant coefficients is the same story, with differentiation in the place of the shift.
+   - *Leads to* [How large can a commuting family be?](#several): How many operators can commute with each other.
+   - *For the writer:* The page proves in a line that the matrix of $T$ in the basis $v,Tv,\ldots,T^{n-1}v$ is the companion matrix of $\mu_v$: the last image $T^nv$ is the combination that $\mu_v(T)v=0$ gives. The older entries write $x$ for the variable, and the page writes $t$ throughout. The picture shows a chain of arrows from $v$ to $Tv$ to $T^2v$, with a last arrow that returns to a combination. The proof that some vector has the whole minimal polynomial is the longest. Do it first for a polynomial with two different irreducible factors. The word cyclic is the one used for groups, and the next page says why.
+5. **What if polynomials are the scalars?** 4 atoms.
+   - *Answer:* Then a space with an operator is one object, a module over $K[t]$. The variable acts as the operator, and every operator gives such a module and every module such an operator. Kept subspaces are the submodules, the subspace generated by one vector is a quotient of $K[t]$, and similar matrices are isomorphic modules. So a question about matrices can be answered by a theorem about modules over a ring in which one can divide with remainder.
+   - *Opening:* An abelian group is a module over the integers. Multiplying by 3 means adding three times. What is a module over $K[t]$? One must be able to multiply by numbers, and by $t$.
+   - *Afterwards the reader can* pass from an operator to a module and back, and translate kept subspace, similar, and generated by one vector
+   - *Afterwards the reader can* prove that a map is linear over the polynomials exactly when it respects the operators
+   - *Afterwards the reader can* say which modules over $K[t]$ have finite dimension over $K$
+   - *Needs* [When does one vector carry the whole operator?](#annihilate): The subspace that one vector generates.
+   - *Needs* [What does a kept subspace look like in the matrix?](#invariant): Kept subspaces.
+   - *Leads to* [One theorem, two uses: abelian groups and operators](rings.md#pid-modules): One theorem classifies the finitely generated modules over the integers and over $K[t]$. For the integers it gives the finite abelian groups, and here it gives normal forms of matrices.
+   - *Leads to* [What are the subgroups of the integers?](groups.md#cyclic): A cyclic group is the integers with the multiples of one number identified. A cyclic subspace is the polynomials with the multiples of one polynomial identified. One theorem on modules with a single generator contains both.
+   - *For the writer:* The picture is a table with two columns, one for abelian groups and one for operators: finite and of finite dimension, order of an element and minimal polynomial of a vector, exponent and minimal polynomial of the operator, order of the group and characteristic polynomial, cyclic group and cyclic subspace. The statement that operators and module structures are the same is a universal property of $K[t]$: a homomorphism of $K$-algebras out of it is given by the image of $t$, and this image can be chosen freely. A line says what a $K$-algebra is. The page explains the idea in this example. Lane w6 defines rings and modules. The page says in a line what an ideal is and what a quotient ring is, and that $\operatorname{ann}(v)$ consists of the multiples of $\mu_v$. It speaks of $K[t]$ only and leaves the generality of the statements, rings that need not commute, to the entries.
 
 <a id="canonical"></a>
 
@@ -342,22 +401,79 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 
 ### What is the nearest point of a subspace?
 
-1. **How is the shadow of a vector computed?** 7 atoms.
-   - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
-2. **What does Gram and Schmidt's procedure give?** 4 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How is the shadow of a vector computed?](#nearest) · [What is the adjoint of an operator?](#spectral) · [What is the square root of a positive operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
-3. **Which solution is best when none exists?** 2 atoms.
-   - *Needs, traced:* [How is the shadow of a vector computed?](#nearest) · [Which axes does a map prefer?](#svd)
+A form that gives a number for two vectors decides what perpendicular means, and in finite dimension it is described by a matrix. If only the zero vector has the product zero with itself, every subspace of finite dimension and its perpendicular space together make up the whole. If the product of every nonzero vector with itself is positive, there are lengths too, and the foot of the perpendicular is the one nearest point. It can be computed from an orthonormal basis, and it gives the best answer to a system that has none.
+
+*What belongs here.* A reading belongs if it is about perpendicular vectors, lengths or nearest points in a vector space with a form. Operators and their adjoints belong with spectral. The classification of forms belongs with quadratic and symplectic, and nearest points in spaces of functions with hilbert.
+
+1. **What does a form say without lengths?** 2 atoms.
+   - *Answer:* Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole. But the two may overlap, and a line may even be perpendicular to itself.
+   - *Opening:* Multiply lists of zeros and ones entry by entry and add, with $1+1=0$. The list $(1,1)$ has the product zero with itself. What does perpendicular mean here, and what can still be proved?
+   - *Afterwards the reader can* write a form as a matrix, and change the basis
+   - *Afterwards the reader can* find the space perpendicular to a given one, and predict its dimension
+   - *Afterwards the reader can* decide whether a subspace and its perpendicular space make up the whole
+   - *Afterwards the reader can* give a nondegenerate form and a line that is its own perpendicular space
+   - *Needs* [Why is the row rank the column rank?](#rank): A table has as many independent rows as columns.
+   - *Helped by* [What does a subspace become among the measurements?](#dual): A nondegenerate form turns each vector into a linear map to the numbers, a measurement.
+   - *Leads to* [How is a form made diagonal?](#quadratic): A symmetric form has a basis of vectors that are perpendicular to each other, if $1+1\ne0$.
+   - *Leads to* [Why are there only even dimensions?](#symplectic): If every vector is perpendicular to itself and only zero is perpendicular to everything, there is a basis whose vectors come in pairs.
+   - *Leads to* [What does a subspace become among the measurements?](#dual): The perpendicular space is the space of measurements that are zero on the subspace, carried back by the form. This is a theorem and an example of duality.
+   - *For the writer:* The picture shows the hyperbola $xy=1$ with the two axes, each perpendicular to itself for its form. The idea of duality is met here: taking the perpendicular space reverses inclusions, and doing it twice gives the subspace back, if the form is nondegenerate and the dimension finite. The page explains the sign $\oplus$. Problem x.lin.nearest.self-perpendicular belongs here and leads to codes that correct errors.
+2. **What does positivity add?** 3 atoms.
+   - *Answer:* Lengths. If the product of every nonzero vector with itself is positive, its square root behaves like a length: it obeys the triangle inequality, because the product of two vectors is at most the product of their lengths. The lengths know the whole product. Over the complex numbers the product must be conjugated in one place, or it could not be positive. Not every notion of length comes from such a product.
+   - *Opening:* The numbers $x$, $y$, $z$ satisfy $x^2+y^2+z^2=1$. How large can $x+2y+2z$ be? The answer is 3, and one line proves it once the sum is read as a product of two vectors.
+   - *Afterwards the reader can* prove bounds for sums by reading them as inner products, and say when they are reached
+   - *Afterwards the reader can* compute an inner product from lengths alone
+   - *Afterwards the reader can* show with one parallelogram that a length does not come from an inner product
+   - *Afterwards the reader can* bound the trace of a matrix by the sum of the squares of its entries
+   - *Needs* [What does a form say without lengths?](#nearest): Symmetric bilinear forms.
+   - *Leads to* [How is a product of sums bounded?](analysis.md#inequalities-ana): The inequality for lists of real numbers, with other proofs and with other exponents.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): The distance of two vectors obeys the triangle inequality, so an inner product space is a metric space. The theorem there also needs that there are no gaps, which holds in finite dimension.
+   - *For the writer:* The picture shows a parallelogram with its two diagonals, once for the usual length and once for the larger coordinate. The page says which argument is linear, since authors differ. Part (c) of the problem on traces, x.lin.nearest.traces, belongs here, and part (b) waits for the next page.
+3. **How is the shadow of a vector computed?** 1 atoms.
+   - *Answer:* Add the parts along the vectors of an orthonormal basis of the subspace. What remains is perpendicular to the subspace, and by the theorem of Pythagoras every other point is farther away. This needs a basis of finite size for the subspace only, and the whole space may be as large as one likes. For a subspace of infinite dimension there may be no nearest point.
+   - *Opening:* Light falls straight down on a table, and a stick has a shadow. The end of the shadow is the point of the table nearest to the end of the stick. How is it computed from the coordinates?
+   - *Afterwards the reader can* compute the nearest point of a line, and of a subspace with a given orthonormal basis
+   - *Afterwards the reader can* prove that a point is nearest by checking finitely many products, for example a symmetric matrix
+   - *Afterwards the reader can* recognise an orthogonal projection $P$ by the equations $P^2=P$ and $\langle Pv,w\rangle=\langle v,Pw\rangle$
+   - *Afterwards the reader can* give a subspace without a nearest point, and say which step of the proof fails
+   - *Needs* [What does positivity add?](#nearest): Lengths and the theorem of Pythagoras.
+   - *Needs* [What does one equation tell about an operator?](#annihilate): The equation $P^2=P$ describes the projections.
+   - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): With a condition on the subspace and on the space the theorem holds in infinite dimension.
+   - *Leads to* [What is a martingale?](probability.md#fair-games): The guess of a random number from partial knowledge with the least average square of the error is the nearest point in a space of random numbers.
+   - *For the writer:* The picture is the triangle with the vector, its shadow and the difference, and a second point of the subspace with its longer distance. The page proves the converse of (c) in a line, since $\langle v-Pv,Pw\rangle=\langle Pv-P^2v,w\rangle=0$, and says that the next page finds an orthonormal basis for every subspace of finite dimension. The form that sees only $v_1-2v_2$ shows that without positivity for all nonzero vectors a nearest point may exist and not be unique.
+4. **What does the procedure of Gram and Schmidt give?** 3 atoms.
+   - *Answer:* An orthonormal basis, and with it all that was assumed so far. From each new vector subtract its shadow on the span of the earlier ones. If something is left, it is perpendicular to them, and divided by its length it is the next basis vector. The lengths of what is left multiply to a volume. So the determinant is at most the product of the lengths of its columns.
+   - *Opening:* Which line $a+bx$ is nearest to the parabola $x^2$ between $-1$ and $1$, if the square of the difference is averaged? The answer is a horizontal line, and finding it is one step of a procedure that uses only inner products, subtraction and division, and a square root when lengths are made 1.
+   - *Afterwards the reader can* make an orthonormal basis from a finite basis, or from one that is listed as a sequence, also in a space of polynomials
+   - *Afterwards the reader can* extend an orthonormal list to an orthonormal basis
+   - *Afterwards the reader can* find the best approximation of a polynomial by polynomials of smaller degree
+   - *Afterwards the reader can* decide by one determinant of products whether vectors are independent
+   - *Needs* [How is the shadow of a vector computed?](#nearest): What is subtracted in each step.
+   - *Needs* [Why are all volumes multiples of one?](#determinant): Adding a multiple of one column to another does not change a determinant.
+   - *Leads to* [Which axes does a map prefer?](#svd): The best orthonormal bases for a given map.
+   - *Leads to* [How is a large system solved by walking downhill?](#numerics): The procedure written as a factorisation of matrices.
+   - *For the writer:* The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
+5. **Which solution is best when none exists?** 2 atoms.
+   - *Answer:* The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
+   - *Opening:* Three points are measured, and they do not lie on a line. Which line fits them best?
+   - *Afterwards the reader can* fit a line, or any combination of given functions, to measured points
+   - *Afterwards the reader can* write down and solve the normal equations, and say when the solution is unique
+   - *Afterwards the reader can* recognise the matrix that gives the shortest best solution
+   - *Needs* [How is the shadow of a vector computed?](#nearest): The foot of the perpendicular.
+   - *Needs* [What does the procedure of Gram and Schmidt give?](#nearest): Every subspace of finite dimension has an orthonormal basis.
+   - *Leads to* [Which axes does a map prefer?](#svd): The same matrix, read from the axes that the map prefers.
+   - *For the writer:* The picture shows the three points with the best line and the three vertical errors, beside the same errors as one vector perpendicular to two columns. The page recalls $A^*$ and proves the one equation it uses, $\langle Ay,z\rangle=\langle y,A^*z\rangle$. The solution is unique exactly when the columns are independent, since two solutions differ by a vector of the kernel. The other proof about the pseudo-inverse needs the axes of the next inquiry but one, so the page takes the one by projections.
 
 <a id="spectral"></a>
 
 ### Which operators have perpendicular eigenvectors?
 
 1. **What is the adjoint of an operator?** 7 atoms.
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](#nearest)
 2. **Why has a symmetric matrix an orthonormal basis of eigenvectors?** 8 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
 3. **What does an orthogonal map look like?** 4 atoms.
-   - *Needs, traced:* [What may a map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [How is the shadow of a vector computed?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [What may a map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [What does the procedure of Gram and Schmidt give?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 4. **What is the square root of a positive operator?** 3 atoms.
    - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 
@@ -366,7 +482,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 ### What does a linear map do to the unit sphere?
 
 1. **Which axes does a map prefer?** 4 atoms.
-   - *Needs, traced:* [How is the shadow of a vector computed?](#nearest) · [How does an extremal principle find an eigenvalue?](#perturb) · [What is the square root of a positive operator?](#spectral)
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](#nearest) · [How does an extremal principle find an eigenvalue?](#perturb) · [What is the square root of a positive operator?](#spectral)
 2. **How well can a matrix be compressed?** 10 atoms.
 
 <a id="perturb"></a>
@@ -483,6 +599,6 @@ Linear algebra over an ordered field.
 1. **How are errors enlarged?** 2 atoms.
    - *Needs, traced:* [Which axes does a map prefer?](#svd)
 2. **How can eigenvalues be found at all?** 2 atoms.
-   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [How is the shadow of a vector computed?](#nearest)
+   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [What does the procedure of Gram and Schmidt give?](#nearest)
 3. **How is a large system solved by walking downhill?** 3 atoms.
    - *Needs, traced:* [What does the slope promise?](analysis.md#optimise) · [Where should one sample a function?](analysis.md#orthogonal-polys)

@@ -1,0 +1,30 @@
+id: geo.between.regions
+kind: statement
+cluster: geo-between
+status: draft
+title: The regions around a triangle
+gist: The lines through the sides of a triangle cut the plane into seven regions, one for each pattern of signs
+  of the three weights except the one with three minus signs.
+body: |-
+  Let $X$ be an affine space of dimension $n\ge1$ over an ordered field $K$ with a frame $P_0,\ldots,P_n$, and let $\lambda_0,\ldots,\lambda_n$ be the barycentric coordinates.
+
+  (a) The convex hull of $P_0,\ldots,P_n$ is the set of the points with $\lambda_i\ge0$ for all $i$.
+
+  (b) Let $\varepsilon_0,\ldots,\varepsilon_n$ be signs, each $+$ or $-$. The points $P$ for which every $\lambda_i(P)$ is not $0$ and has the sign $\varepsilon_i$ form a convex set. This set is empty if all $\varepsilon_i$ are $-$, and it is not empty in all other cases.
+
+  So the $n+1$ hyperplanes $\{\lambda_i=0\}$ divide the rest of the space into $2^{n+1}-1$ regions. For $n=2$ there are seven of them: the interior of the triangle, three regions behind its sides and three behind its corners.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.coordinates
+  capability: read
+  reason: Every point has exactly one list of weights with respect to a frame.
+- atom: geo.between.sides
+  capability: read
+  reason: The signs of the weights say on which sides of the hyperplanes the point lies.
+relations:
+- relation: illuminates
+  target: geo.affine.coordinates
+  reason: The signs of the barycentric coordinates have a meaning.

@@ -1,0 +1,56 @@
+id: lin.nearest.cauchy-schwarz.proof
+kind: proof
+cluster: lin-nearest
+status: draft
+title: What is left has a length too
+gist: Subtract from one vector its part along the other, and use that the square of the remaining length is not
+  negative.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $|\langle v,w\rangle|\le\|v\|\,\|w\|$. If $w=0$, both sides are $0$. Let $w\ne0$, put $a=\langle v,w\rangle/\|w\|^2$ and $r=v-aw$. Then $\langle r,w\rangle=\langle v,w\rangle-a\|w\|^2=0$. So $v=aw+r$ is a sum of two perpendicular vectors, and
+  $$\|v\|^2=|a|^2\|w\|^2+\|r\|^2=\frac{|\langle v,w\rangle|^2}{\|w\|^2}+\|r\|^2.$$
+  Since $\|r\|^2\ge0$, the inequality follows.
+
+  *Step 2.* Equality holds exactly when $v$ and $w$ are dependent. If $w=0$, both statements are true. If $w\ne0$, step 1 shows that equality holds exactly when $r=0$. If $r=0$, then $v=aw$. Conversely, if $v$ and $w$ are dependent and $w\ne0$, then $v=cw$ for some number $c$. Then $a=c$ and $r=0$.
+
+  *Step 3.* We have $\|v+w\|\le\|v\|+\|w\|$, and the distance obeys the triangle inequality. For the first,
+  $$\|v+w\|^2=\|v\|^2+2\operatorname{Re}\langle v,w\rangle+\|w\|^2\le\|v\|^2+2\|v\|\,\|w\|+\|w\|^2=(\|v\|+\|w\|)^2,$$
+  because the real part of a number is at most its absolute value. For the second, apply this to $u-w=(u-v)+(v-w)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.nearest.cauchy-schwarz
+requires:
+- atom: lin.rail.pythagoras
+  capability: apply
+  reason: Add the squares of the lengths of two perpendicular vectors.
+- atom: lin.rail.slots
+  capability: apply
+  reason: Move numbers out of the two places of the inner product.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|\langle v,w\rangle|\le\|v\|\,\|w\|$.
+  title: The inequality
+- id: s2
+  output: Equality holds exactly when $v$ and $w$ are dependent.
+  title: When it is an equality
+  after:
+  - s1
+- id: s3
+  output: We have $\|v+w\|\le\|v\|+\|w\|$, and the distance obeys the triangle inequality.
+  title: The triangle inequality
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/L2Nearest/Lengths.lean
+  declaration: Arche.Lessons.First.L2Nearest.Lengths.cauchy_schwarz
+  scope: Parts (a), (b) and (c) over the real or the complex numbers, in any dimension, with the case of equality
+    (dependent means not linearly independent). The proof splits v = aw + r with r perpendicular to w, as in the
+    prose. The bracket br v w is Mathlib's inner w v, so that it is linear in the first argument; Mathlib's own
+    inequality of Cauchy and Schwarz is not used, nor is the triangle inequality that its normed spaces carry as
+    an axiom.

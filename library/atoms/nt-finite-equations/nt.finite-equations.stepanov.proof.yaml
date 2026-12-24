@@ -12,15 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $\eta=1$ and $\eta=-1$ let $M_\eta$ be the number of the $x$ with $h(x)=\eta$ or $f(x)=0$. If $M_\eta\le\frac p2+\frac52d\sqrt p$ for both, then $|N-p|\le5d\sqrt p$. Let $z$ be the number of the zeros of $f$. Then $M_1+M_{-1}=p+z$ and $N=2M_1-z=2p+z-2M_{-1}$. Use both expressions.
+  *Step 1.* If for $\eta=1$ and for $\eta=-1$ the number $M_\eta$ of the $x$ with $h(x)=\eta$ or $f(x)=0$ is at most $\frac p2+\frac52d\sqrt p$, then $|N-p|\le5d\sqrt p$. Let $z$ be the number of the zeros of $f$. Then $M_1+M_{-1}=p+z$ and $N=2M_1-z=2p+z-2M_{-1}$. Use both expressions.
 
   We may assume $p\ge100d^2$, since otherwise $|N-p|\le p\le10d\sqrt p$. Then $f$ has a place with $f(x)\ne0$, and after a translation $f(0)\ne0$. Let $\ell$ be the least integer $\ge\sqrt p$ and $k=c-d$.
 
-  *Step 2.* Let $r_j,s_j$ with $0\le j<J$ be polynomials of degree at most $k$, not all $0$. Then $\sum_j(r_j+s_jh)X^{jp}\ne0$. Otherwise divide by a power of $X^p$ and assume that $r_0$ or $s_0$ is not $0$. Let $R=\sum r_jX^{jp}$ and $T=\sum s_jX^{jp}$. From $R=-Th$ and $h^2f=f^p$ we get $R^2f=T^2f^p$. As $f(X)^p=f(X^p)$, this gives $r_0^2f\equiv s_0^2f(0)\pmod{X^p}$. Both sides have a degree at most $2k+d<p$, so they are equal. But $r_0^2f$ has odd degree or is $0$, and $s_0^2f(0)$ has even degree or is $0$. So both are $0$, a contradiction.
+  *Step 2.* If $r_j,s_j$ with $0\le j<J$ are polynomials of degree at most $k$, not all $0$, then $\sum_j(r_j+s_jh)X^{jp}\ne0$. Otherwise divide by a power of $X^p$ and assume that $r_0$ or $s_0$ is not $0$. Let $R=\sum r_jX^{jp}$ and $T=\sum s_jX^{jp}$. From $R=-Th$ and $h^2f=f^p$ we get $R^2f=T^2f^p$. As $f(X)^p=f(X^p)$, this gives $r_0^2f\equiv s_0^2f(0)\pmod{X^p}$. Both sides have a degree at most $2k+d<p$, so they are equal. But $r_0^2f$ has odd degree or is $0$, and $s_0^2f(0)$ has even degree or is $0$. So both are $0$, a contradiction.
 
-  *Step 3.* Let $G=f^\ell\sum_j(r_j+s_jh)X^{jp}$. For $0\le i<\ell$ the $i$-th derivative is
-  $$G^{(i)}=f^{\ell-i}\sum_j(r_{j,i}+s_{j,i}h)X^{jp}$$
-  with polynomials $r_{j,i}$ and $s_{j,i}$ of degree at most $k+i(d-1)$ that depend linearly on the $r_j,s_j$. The derivative of $X^{jp}$ is $0$, and $h'=cf'f^{c-1}$. So $(f^mrX^{jp})'=f^{m-1}(mf'r+fr')X^{jp}$ and $(f^mshX^{jp})'=f^{m-1}\bigl((m+c)f's+fs'\bigr)hX^{jp}$.
+  *Step 3.* For $0\le i<\ell$ the $i$-th derivative of $G=f^\ell\sum_j(r_j+s_jh)X^{jp}$ is $G^{(i)}=f^{\ell-i}\sum_j(r_{j,i}+s_{j,i}h)X^{jp}$ with polynomials $r_{j,i}$ and $s_{j,i}$ of degree at most $k+i(d-1)$ that depend linearly on the $r_j,s_j$. The derivative of $X^{jp}$ is $0$, and $h'=cf'f^{c-1}$. So $(f^mrX^{jp})'=f^{m-1}(mf'r+fr')X^{jp}$ and $(f^mshX^{jp})'=f^{m-1}\bigl((m+c)f's+fs'\bigr)hX^{jp}$.
 
   *Step 4.* If $J(2k-\ell)>\ell k+\frac{d\ell^2}2$, one can choose the $r_j,s_j$ not all $0$ such that $G$ vanishes to the order $\ell$ at all $x$ with $h(x)=\eta$ or $f(x)=0$. At zeros of $f$ this holds anyway. For $h(x)=\eta$ we have $x^p=x$, so $G^{(i)}(x)=f(x)^{\ell-i}\sum_j(r_{j,i}(x)+\eta s_{j,i}(x))x^j$. We require that the polynomials $\sum_j(r_{j,i}+\eta s_{j,i})X^j$ are $0$ for $0\le i<\ell$. These are at most $\sum_{i<\ell}(k+i(d-1)+J)\le\ell(k+J)+\frac{d\ell^2}2$ linear equations for the $2J(k+1)$ coefficients. By assumption there are more unknowns. As $\ell<p$, vanishing derivatives up to the order $\ell-1$ give a zero of order $\ell$.
 
@@ -38,8 +36,11 @@ references: []
 proves: nt.finite-equations.stepanov
 requires:
 - atom: grp.linear.rank-nullity
-  capability: read
+  capability: apply
   reason: Know that a linear system with more unknowns than equations has a nonzero solution.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Read off from the power $f(x)^{(p-1)/2}$ whether $f(x)$ is a square.
 parts:
 - id: idea
   title: The idea
@@ -49,19 +50,22 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: For $\eta=1$ and $\eta=-1$ let $M_\eta$ be the number of the $x$ with $h(x)=\eta$ or $f(x)=0$.
+  output: If for $\eta=1$ and for $\eta=-1$ the number $M_\eta$ of the $x$ with $h(x)=\eta$ or $f(x)=0$ is at most $\frac p2+\frac52d\sqrt p$, then $|N-p|\le5d\sqrt p$.
   title: The aim
 - id: s2
-  output: Let $r_j,s_j$ with $0\le j<J$ be polynomials of degree at most $k$, not all $0$.
+  output: If $r_j,s_j$ with $0\le j<J$ are polynomials of degree at most $k$, not all $0$, then $\sum_j(r_j+s_jh)X^{jp}\ne0$.
   title: A family of polynomials that are not zero
+  after:
+  - s1
 - id: s3
-  output: Let $G=f^\ell\sum_j(r_j+s_jh)X^{jp}$.
+  output: For $0\le i<\ell$ the $i$-th derivative of $G=f^\ell\sum_j(r_j+s_jh)X^{jp}$ is $G^{(i)}=f^{\ell-i}\sum_j(r_{j,i}+s_{j,i}h)X^{jp}$ with polynomials $r_{j,i}$ and $s_{j,i}$ of degree at most $k+i(d-1)$ that depend linearly on the $r_j,s_j$.
   title: Derivatives
 - id: s4
   output: If $J(2k-\ell)>\ell k+\frac{d\ell^2}2$, one can choose the $r_j,s_j$ not all $0$ such that $G$ vanishes
     to the order $\ell$ at all $x$ with $h(x)=\eta$ or $f(x)=0$.
   title: Counting equations
   after:
+  - s1
   - s2
   - s3
 - id: s5
@@ -69,6 +73,7 @@ steps:
   title: The bound
   after:
   - s1
+  - s2
   - s4
 lean:
   path: lean/Arche/Lessons/FiniteEquations/Stepanov.lean

@@ -16,9 +16,9 @@ body: |-
   $$P(v)=\bigl(2(1-|v|)v,\ 2|v|-1\bigr)\ \text{ for }|v|<1,\qquad P(v)=(0,1)\ \text{ otherwise}.$$
   This is continuous and never $0$, and $v\mapsto[P(v)]$ maps the open unit ball homeomorphically to $S^n\setminus\{e\}$: the projection from $e$ sends $[P(v)]$ to $\frac v{1-|v|}$. The *standard map* is $\iota(x)=[P(2(x-m))]$ with the centre $m$ of $I^n$.
 
-  *Step 1.* Each $f$ is homotopic to a map that consists of finitely many pieces: there are points $p_i$ inside $I^n$ and linear isomorphisms $A_i$ such that the sets $Q_i=\{x:|A_i(x-p_i)|<1\}$ are disjoint and inside $I^n$, and the map is $[P(A_i(x-p_i))]$ on $Q_i$ and $e$ elsewhere. By the first step of [[top.fibrations.low-spheres.proof]] let $f=[g]$ with $g=(w,h):I^n\to(\mathbb R^n\times\mathbb R)\setminus\{0\}$ affine on the simplices of a triangulation and $g=e$ on the border.
+  *Step 1.* Each $f$ is homotopic to a map that consists of finitely many pieces: there are points $p_i$ inside $I^n$ and linear isomorphisms $A_i$ such that the sets $Q_i=\{x:|A_i(x-p_i)|<1\}$ are disjoint and inside $I^n$, and the map is $[P(A_i(x-p_i))]$ on $Q_i$ and $e$ elsewhere. By the first step of [[top.fibrations.low-spheres.proof]], which does not use that the dimension of the cube is smaller, let $f=[g]$ with $g=(w,h):I^n\to(\mathbb R^n\times\mathbb R)\setminus\{0\}$ affine on the simplices of a triangulation and $g=e$ on the border.
 
-  Consider the faces of dimension less than $n$, and those simplices whose image under $g$ spans a space of dimension at most $n$. Their images lie in finitely many proper subspaces of $\mathbb R^{n+1}$. Choose $q\in\mathbb R^n$ such that $(q,-1)$ is in none of them, and let $a=w+hq$. If $a(p)=0$, then $g(p)=-h(p)\,(q,-1)$. So $p$ is inside of one of the other simplices, and there $a(x)=A(x-p)$ with a linear map $A$. It is injective: otherwise $g(p)$ and the linear part of $g$ would span a space of dimension at most $n$. So $a$ has only finitely many zeros. Let $p_1,\ldots,p_r$ be those with $h(p_i)<0$, and $A_i$ the linear maps that belong to them.
+  Consider the faces of dimension less than $n$, and those simplices whose image under $g$ spans a space of dimension at most $n$. Their images lie in finitely many proper subspaces of $\mathbb R^{n+1}$. By [[lin.dimension.union]] these subspaces and $\mathbb R^n\times\{0\}$ do not cover $\mathbb R^{n+1}$. So one can choose $q\in\mathbb R^n$ such that $(q,-1)$ is in none of them, and let $a=w+hq$. If $a(p)=0$, then $g(p)=-h(p)\,(q,-1)$. So $p$ is inside of one of the other simplices, and there $a(x)=A(x-p)$ with a linear map $A$. It is injective: otherwise $g(p)$ and the linear part of $g$ would span a space of dimension at most $n$. So $a$ has only finitely many zeros. Let $p_1,\ldots,p_r$ be those with $h(p_i)<0$, and $A_i$ the linear maps that belong to them.
 
   Now change $g$ in three steps, always through vectors that are not $0$ and that are positive multiples of $e$ on the border. First go along straight lines from $(w,h)$ to $(\max(-h,0)\,w,\ |w|+h)$. If the first component is $0$ on the way, then $w=0$ and the second one is $h\ne0$, or one is at the end with $h\ge0$ and $w\neq0$, where the second one is positive. Then replace $w$ by $w+thq$ for $0\le t\le1$. This gives the map $b=(\max(-h,0)\,a,\ |a|+h)$. Thirdly, choose $c>0$ so large that the sets $Q_i$ with $cA_i$ in place of $A_i$ are disjoint and contained in the simplices around $p_i$, and that $h<0$ on all of them. This is possible, as $h(p_i)<0$. Go along straight lines from $b$ to the vectors $P(cA_i(x-p_i))$ on $Q_i$ and $(0,1)$ elsewhere. On $Q_i$ the first component is on the way a positive multiple of $a$. It is $0$ only at $p_i$, where the second one is negative. Outside of these sets the second component is positive if $h\ge0$. If $h<0$, then $a\ne0$, and the first component is not $0$ until the end.
 
@@ -52,6 +52,9 @@ requires:
 - atom: top.degree.degree
   capability: apply
   reason: Count zeros with signs, without a change in a homotopy.
+- atom: lin.dimension.union
+  capability: apply
+  reason: Find a direction outside of the finitely many subspaces that contain the images of the small faces.
 parts:
 - id: idea
   title: The idea

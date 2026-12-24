@@ -12,22 +12,28 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $f=X^n-c_1X^{n-1}+\cdots+(-1)^nc_n$ over $F$ let $\lambda(f)=\chi(c_n)\psi(c_1)$, and $\lambda(1)=1$. Then $\lambda(fh)=\lambda(f)\lambda(h)$, and the sum of $\lambda(f)$ over all $f$ of degree $n$ is $g(\chi)$ for $n=1$ and $0$ for $n\ge2$. In a product the $c_n$ are multiplied, and the $c_1$ are added. For $n=1$ the sum is $\sum_c\chi(c)\psi(c)$. For $n\ge2$ the coefficients $c_1$ and $c_n$ are independent, and $\sum\chi(c_n)=0$.
+  *Step 1.* The weight $\lambda(f)=\chi(c_n)\psi(c_1)$ of $f=X^n-c_1X^{n-1}+\cdots+(-1)^nc_n$ over $F$, with $\lambda(1)=1$, satisfies $\lambda(fh)=\lambda(f)\lambda(h)$, and the sum of $\lambda(f)$ over all $f$ of degree $n$ is $g(\chi)$ for $n=1$ and $0$ for $n\ge2$. In a product the $c_n$ are multiplied, and the $c_1$ are added. For $n=1$ the sum is $\sum_c\chi(c)\psi(c)$. For $n\ge2$ the coefficients $c_1$ and $c_n$ are independent, and $\sum\chi(c_n)=0$.
 
   *Step 2.* As formal power series $1+g(\chi)Y=\prod_P(1-\lambda(P)Y^{\deg P})^{-1}$, where $P$ runs through the irreducible polynomials with highest coefficient $1$. Multiply out the product. By unique factorisation and the first step it is $\sum_f\lambda(f)Y^{\deg f}$.
 
   *Step 3.* The theorem holds. Take logarithms and compare the coefficients of $Y^s$, multiplied by $s$:
   $$(-1)^{s-1}g(\chi)^s=\sum_{\deg P\mid s}\deg P\;\lambda(P)^{s/\deg P}.$$
-  Each $x\in F_s$ is a root of exactly one $P$, with a degree $d$ that divides $s$, and each such $P$ has $d$ different roots in $F_s$. The conjugates of $x$ are the roots of $P$, each taken $\frac sd$ times. So $\chi(N(x))\psi(T(x))=\lambda(P)^{s/d}$. So the right side is $g_s(\chi)$. $\blacksquare$
+  Each $x\in F_s$ is a root of exactly one $P$, and its degree $d$ divides $s$, because $F(x)$ is a field between $F$ and $F_s$. Conversely let $P$ have a degree $d$ that divides $s$, and let $x$ be a root of $P$ in an algebraic closure of $F_s$. Then $F(x)$ has $q^d$ elements, so $x^{q^d}=x$. Hence $x^{q^s}=x$, and $x$ lies in $F_s$. By [[ring.multiple.finite]] the $d$ roots of $P$ are different. The conjugates of $x$ are the roots of $P$, each taken $\frac sd$ times. So $\chi(N(x))\psi(T(x))=\lambda(P)^{s/d}$. So the right side is $g_s(\chi)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: nt.finite-equations.hasse-davenport
 requires:
-- atom: ring.poly.division
-  capability: read
-  reason: Know factorisation of polynomials in one variable.
+- atom: ring.factors.field-series
+  capability: apply
+  reason: Multiply out the product over the irreducible polynomials and get each polynomial with highest coefficient 1 once.
+- atom: fld.finite.fixed-field
+  capability: apply
+  reason: Recognise the elements of the field with $q^s$ elements by the equation $x^{q^s}=x$.
+- atom: ring.multiple.finite
+  capability: apply
+  reason: Know that an irreducible polynomial of degree d over F has d different roots.
 parts:
 - id: idea
   title: The idea
@@ -35,7 +41,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $f=X^n-c_1X^{n-1}+\cdots+(-1)^nc_n$ over $F$ let $\lambda(f)=\chi(c_n)\psi(c_1)$, and $\lambda(1)=1$.
+  output: The weight $\lambda(f)=\chi(c_n)\psi(c_1)$ of $f=X^n-c_1X^{n-1}+\cdots+(-1)^nc_n$ over $F$, with $\lambda(1)=1$, satisfies $\lambda(fh)=\lambda(f)\lambda(h)$, and the sum of $\lambda(f)$ over all $f$ of degree $n$ is $g(\chi)$ for $n=1$ and $0$ for $n\ge2$.
   title: The weights
 - id: s2
   output: As formal power series $1+g(\chi)Y=\prod_P(1-\lambda(P)Y^{\deg P})^{-1}$, where $P$ runs through the irreducible

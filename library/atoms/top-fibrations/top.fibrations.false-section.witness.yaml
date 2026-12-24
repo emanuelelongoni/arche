@@ -5,7 +5,7 @@ status: draft
 title: The Hopf map has no section
 gist: A section would make the three-sphere a product with a circle, but it is simply connected.
 body: |-
-  Take the Hopf map $h:S^3\to S^2$ with $h(q)=qi\bar q$. By [[top.fibrations.hopf]] its fibres are circles. Suppose that $s:S^2\to S^3$ is continuous with $h(s(x))=x$. Then
+  Take the Hopf map $h:S^3\to S^2$ with $h(q)=qi\bar q$. By [[top.fibrations.hopf]] it is locally trivial with the fibre $S^1$, which is path connected. By [[geo.quaternions.hopf]] the fibre through $q$ is the circle $\{qz:z\in S^1\}$. Suppose that $s:S^2\to S^3$ is continuous with $h(s(x))=x$. Then
   $$S^2\times S^1\to S^3,\qquad(x,z)\mapsto s(x)z$$
   is continuous and bijective, because the fibre over $x$ is $\{s(x)z:z\in S^1\}$. The inverse map $q\mapsto(h(q),s(h(q))^{-1}q)$ is continuous too. So $S^3$ is homeomorphic to $S^2\times S^1$. But in $S^2\times S^1$ the loop $z\mapsto(x_0,z)$ is not homotopic to a constant loop, as its projection to $S^1$ is not, by [[top.coverings.examples]]. In $S^3$ every loop can be contracted. This is a contradiction.
 
@@ -26,7 +26,10 @@ requires:
   reason: Know that the three-sphere is simply connected.
 - atom: top.fibrations.hopf
   capability: apply
-  reason: Know the fibres of the Hopf map.
+  reason: Know that the Hopf map is locally trivial, so that the claim applies to it.
+- atom: geo.quaternions.hopf
+  capability: apply
+  reason: Reach each point of a fibre from the value of the section by a unique factor in the circle.
 - atom: top.coverings.examples
   capability: apply
   reason: Know the fundamental group of the circle.

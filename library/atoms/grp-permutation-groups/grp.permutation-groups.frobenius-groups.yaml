@@ -1,0 +1,28 @@
+id: grp.permutation-groups.frobenius-groups
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Groups in which only the identity fixes two points
+gist: In a transitive group where only the identity fixes two points, the elements without fixed points and the
+  identity form a regular normal subgroup.
+body: |-
+  Let a finite group $G$ act transitively on a set $X$ with $n\ge2$ points. Let $x\in X$ and suppose that $G_x\ne1$, but that no element of $G$ other than $1$ fixes two different points. Such a group is called a *Frobenius group*. Let $N$ consist of $1$ and the elements of $G$ that fix no point.
+
+  (a) $|N|=n$, and $|G_x|$ divides $n-1$.
+
+  (b) $N$ is a normal subgroup of $G$, it acts regularly on $X$, and $G=NG_x$ with $N\cap G_x=1$.
+
+  (c) If $G$ is $2$-transitive, then $N$ is an elementary abelian $p$-group for a prime $p$, so that $n$ is a power of $p$. Moreover $|G|=n(n-1)$.
+
+  For example, let $q>2$ be a prime power, and let $\mathbb F_q$ be a field with $q$ elements. The maps $v\mapsto av+b$ of $\mathbb F_q$ with $a\ne0$ form a group as in (c), and $N$ is the group of translations.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.derangements
+  capability: read
+  reason: Know the least possible number of elements without fixed points.
+- atom: grp.induction.frobenius-kernel
+  capability: recognise
+  reason: Know the theorem that is proved with characters.

@@ -32,7 +32,8 @@ proves: ring.quivers.tits-form
 requires:
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
-  reason: Bound the number of representations in one class by the number of automorphisms.
+  reason: Divide the order of the group by the number of automorphisms to get the number of representations in one
+    class, so that many automorphisms make the class small.
 - atom: ring.quivers.krull-schmidt
   capability: apply
   reason: Count the classes of representations.

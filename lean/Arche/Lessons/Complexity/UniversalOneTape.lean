@@ -18,7 +18,7 @@ of the tape to the right (for the pushes) and once back (for the pops).
 
 namespace Arche.Lessons.Complexity.UniversalOneTape
 
-open Machine UniversalCore UniversalCode
+open TapeMachine UniversalCore UniversalCode
 
 variable (M : Machine)
 

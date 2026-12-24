@@ -11,7 +11,7 @@ answer. When the marks are used up it rejects.
 
 namespace Arche.Lessons.Complexity.UniversalDiagonal
 
-open Machine Universal UniversalCore
+open TapeMachine Universal UniversalCore
 
 /-- `N` writes `t |x|` marks `μ` on its work tape `k`: when it has stopped, exactly `t |x|` cells of
 this tape hold `μ`. It makes at most `C t(|x|)` steps. -/

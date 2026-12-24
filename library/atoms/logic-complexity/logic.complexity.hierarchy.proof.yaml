@@ -46,21 +46,21 @@ lean:
   path: lean/Arche/Lessons/Complexity/Hierarchy.lean
   declaration: Arche.Lessons.Complexity.Hierarchy.certificate
   scope: 'The full statement for actual machines: the time hierarchy theorem for all t, r with the hypotheses of the
-    statement, and P different from EXP. The machine is that of the atom (Machine.lean): finite sets of states and symbols,
-    an input tape that is only read, any finite number of work tapes infinite in both directions, one cell read on each
-    tape and head moves of at most one cell in each step, accepting and rejecting states; every bound counts its steps,
-    and programs of a small structured language are compiled to such machines with exact step counts. "Writes t(n) marks"
-    means that, when the machine has stopped, exactly t(n) cells of one work tape hold a fixed symbol other than the
-    blank. Step 1 is Universal.simulation: a fixed machine with four work tapes, started with the description of M (followed
-    by any word) and with x on two of them, gives the answer of M on x in at most c_M T^2 steps if M stops on x after
-    at most T steps, T >= 1. This is all that step 2 uses; nothing is stated about the first T steps of a run that has
-    not stopped by then. All work tapes of M lie on one tape in blocks, side by side and not one after the other; there
-    are no marks for the heads, since the two halves of each tape are stored as stacks beginning at its head, and for
-    each step of M the used part of the tape, at most c(T+1) cells, is run over once in each direction. This is done
-    by a machine with one binary work tape made from M; its transition table, a list of numbers each written as 1...10,
-    is the description of M, which the universal machine looks up in a number of steps depending only on M. In step 2
-    the diagonal machine copies x, makes one mark for each step of the clock machine (so at least t(n) and at most C
-    t(n) marks), uses one mark for each step of the universal machine and gives the opposite answer. Step 3 constructs
-    a machine that writes 8^(n+1) marks in at most 200*8^(n+1) steps, and the machine that stores the answers for short
-    inputs in its states (at most 2n+2 steps for them, which is at most 2^n+n+1, where the prose says n+1). The constants
-    C, k, C'' are natural numbers.'
+    statement, and P different from EXP. The machine is that of the atom (TapeMachine.lean): finite sets of states and
+    symbols, an input tape that is only read, any finite number of work tapes infinite in both directions, one cell read
+    on each tape and head moves of at most one cell in each step, accepting and rejecting states; every bound counts
+    its steps, and programs of a small structured language are compiled to such machines with exact step counts. "Writes
+    t(n) marks" means that, when the machine has stopped, exactly t(n) cells of one work tape hold a fixed symbol other
+    than the blank. Step 1 is Universal.simulation: a fixed machine with four work tapes, started with the description
+    of M (followed by any word) and with x on two of them, gives the answer of M on x in at most c_M T^2 steps if M stops
+    on x after at most T steps, T >= 1. This is all that step 2 uses; nothing is stated about the first T steps of a
+    run that has not stopped by then. All work tapes of M lie on one tape in blocks, side by side and not one after the
+    other; there are no marks for the heads, since the two halves of each tape are stored as stacks beginning at its
+    head, and for each step of M the used part of the tape, at most c(T+1) cells, is run over once in each direction.
+    This is done by a machine with one binary work tape made from M; its transition table, a list of numbers each written
+    as 1...10, is the description of M, which the universal machine looks up in a number of steps depending only on M.
+    In step 2 the diagonal machine copies x, makes one mark for each step of the clock machine (so at least t(n) and
+    at most C t(n) marks), uses one mark for each step of the universal machine and gives the opposite answer. Step 3
+    constructs a machine that writes 8^(n+1) marks in at most 200*8^(n+1) steps, and the machine that stores the answers
+    for short inputs in its states (at most 2n+2 steps for them, which is at most 2^n+n+1, where the prose says n+1).
+    The constants C, k, C'' are natural numbers.'

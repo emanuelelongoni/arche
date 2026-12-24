@@ -16,7 +16,7 @@ rules for total correctness with a step bound (`Triple`).
 
 set_option linter.dupNamespace false
 
-namespace Arche.Lessons.Complexity.Machine
+namespace Arche.Lessons.Complexity.TapeMachine
 
 /-! ### Tapes and machines -/
 
@@ -413,4 +413,4 @@ lemma marks_pop (n : ℕ) : Function.update (marks (n + 1)) n none = marks n := 
   · subst h; simp [marks]
   · rw [Function.update_of_ne h]; unfold marks; push_cast; congr 1; apply propext; omega
 
-end Arche.Lessons.Complexity.Machine
+end Arche.Lessons.Complexity.TapeMachine

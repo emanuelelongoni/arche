@@ -4,13 +4,13 @@ import Mathlib.Analysis.SpecificLimits.Normed
 /-!
 # More time, more problems
 
-The time hierarchy theorem and `P ≠ EXP`, for the machines of `Machine.lean`. The universal machine
+The time hierarchy theorem and `P ≠ EXP`, for the machines of `TapeMachine.lean`. The universal machine
 is built in the files `Universal….lean`; see `Universal.simulation` for step 1.
 -/
 
 namespace Arche.Lessons.Complexity.Hierarchy
 
-open Filter Topology Machine Universal UniversalDiagonal UniversalExp
+open Filter Topology TapeMachine Universal UniversalDiagonal UniversalExp
 
 variable {r t : ℕ → ℕ}
 

@@ -14,7 +14,7 @@ symbol of the input, as at the beginning, or one symbol for each stack.
 namespace Arche.Lessons.Complexity.CookLevinTape
 
 open Function Universal
-open Machine hiding P
+open TapeMachine hiding P
 open UniversalOneTape (Stk pushes pops pushed popped)
 
 variable (N : Machine)

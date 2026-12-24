@@ -17,7 +17,7 @@ exactly those in `P` for Mathlib's stack machines; `inEXP_iff` is the same for `
 
 namespace Arche.Lessons.Complexity.Models
 
-open Function Machine Universal UniversalCode TauCeti.Computability
+open Function TapeMachine Universal UniversalCode TauCeti.Computability
 open Turing.TM2 (Stmt stepAux)
 open Loops (Word)
 
@@ -470,7 +470,7 @@ theorem tape_of_stack {L : Set Word} {t : ℕ → ℕ} (h : NpFacts.DecidedIn L 
 
 /-- **P is the same for both machine models**: the tape machines of the atom
 `logic.complexity.machine` and Mathlib's machines with stacks. -/
-theorem inP_iff {L : Set Word} : L ∈ Machine.P ↔ InP L := by
+theorem inP_iff {L : Set Word} : L ∈ TapeMachine.P ↔ InP L := by
   refine Iff.trans ?_ (NpFacts.inP_iff_decidedIn (L := L)).symm
   constructor
   · rintro ⟨C, k, h⟩
@@ -491,7 +491,7 @@ theorem inP_iff {L : Set Word} : L ∈ Machine.P ↔ InP L := by
     rw [mul_assoc]; gcongr; nlinarith
 
 /-- **EXP is the same for both machine models.** -/
-theorem inEXP_iff {L : Set Word} : L ∈ Machine.EXP ↔ NpFacts.InEXP L := by
+theorem inEXP_iff {L : Set Word} : L ∈ TapeMachine.EXP ↔ NpFacts.InEXP L := by
   have key (D C k n A : ℕ) (hA : A ≤ D * 2 ^ (C * (n + 1) ^ k)) :
       A ≤ 2 ^ ((D + C) * (n + 1) ^ k) := by
     have h₁ : 1 ≤ (n + 1) ^ k := Nat.one_le_pow _ _ (by omega)

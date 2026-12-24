@@ -12,7 +12,7 @@ universal machine.
 
 namespace Arche.Lessons.Complexity.Universal
 
-open Machine UniversalCode UniversalOneTape
+open TapeMachine UniversalCode UniversalOneTape
 
 variable {M : Machine}
 

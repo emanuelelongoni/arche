@@ -14,7 +14,7 @@ conditions `Good` is the table of a computation that accepts, for some word `w` 
 namespace Arche.Lessons.Complexity.CookLevinTable
 
 open Function CookLevinMachine
-open Machine (Tape)
+open TapeMachine (Tape)
 open Loops (Word)
 
 variable (M : Mono)

@@ -10,7 +10,7 @@ number of steps of the machine; the constant depends on the description.
 
 namespace Arche.Lessons.Complexity.UniversalCode
 
-open Machine UniversalCore
+open TapeMachine UniversalCore
 
 /-- A machine with one work tape, on which it writes `0` and `1`. -/
 structure OneTape where

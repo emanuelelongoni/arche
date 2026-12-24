@@ -1,4 +1,4 @@
-import Arche.Lessons.Complexity.Machine
+import Arche.Lessons.Complexity.TapeMachine
 
 /-!
 # A program that runs every machine with one work tape
@@ -16,7 +16,7 @@ as many numbers as a counter says.
 
 namespace Arche.Lessons.Complexity.UniversalCore
 
-open Machine
+open TapeMachine
 
 /-- The tapes of `core`: the description, the input of the simulated machine, its work tape and a
 counter. -/

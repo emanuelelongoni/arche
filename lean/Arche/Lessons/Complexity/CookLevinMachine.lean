@@ -15,7 +15,7 @@ all tapes are written on one tape (`CookLevinTape.simulate_spec`).
 namespace Arche.Lessons.Complexity.CookLevinMachine
 
 open Function TauCeti.Computability Polynomial Universal CookLevinTape
-open Machine hiding P
+open TapeMachine hiding P
 open UniversalOneTape (Stk)
 open TauCeti.BitString (pair delim)
 open Loops (Word)
@@ -407,7 +407,7 @@ theorem exists_mono {R : Language Bool} (hR : InP R) : ∃ (M : Mono) (p : Polyn
   obtain ⟨d, hd, hR⟩ := inP_iff_poly.mp hR
   let e (y : Word) : Bool := d (pair (cut y).1 (cut ((cut y).2 ++ [false])).1)
   have he : Poly e := hd.comp (by fun_prop)
-  have hP : {y | e y = true} ∈ Machine.P :=
+  have hP : {y | e y = true} ∈ TapeMachine.P :=
     Models.inP_iff.mpr (inP_iff_poly.mpr ⟨e, he, fun _ => Iff.rfl⟩)
   obtain ⟨c, k, M, hM⟩ := hP
   let T : Polynomial ℕ := Polynomial.C c * (2 * (X + 1) + 1) ^ k

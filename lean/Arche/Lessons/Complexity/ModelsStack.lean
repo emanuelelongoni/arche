@@ -5,7 +5,7 @@ import Arche.Lessons.Complexity.NpFacts
 # A stack is a tape whose head stands at its top
 
 One half of the comparison of the two machine models: each finite stack machine (`FinTM2` of
-Mathlib) is simulated by a machine with tapes (`Machine.lean`). Each stack becomes a work tape.
+Mathlib) is simulated by a machine with tapes (`TapeMachine.lean`). Each stack becomes a work tape.
 The head stands on the first free cell above the top. For one step of the stack machine all tapes
 are read down to a fixed depth, the finitely many letters that are seen determine the new state and
 the new top parts of the stacks, and these are written. So `T` steps of the stack machine cost at
@@ -14,7 +14,7 @@ most `C (T + |x| + 1)` steps (`tape_of_stack`); the term `|x|` is for moving the
 
 namespace Arche.Lessons.Complexity.ModelsStack
 
-open Function Machine TauCeti.Computability
+open Function TapeMachine TauCeti.Computability
 open Turing (FinTM2 initList haltList TM2ComputableInTime)
 
 attribute [local instance] FinTM2.kFin FinTM2.ΛFin FinTM2.σFin

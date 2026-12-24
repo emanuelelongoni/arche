@@ -10,7 +10,7 @@ the answers for short inputs by heart.
 
 namespace Arche.Lessons.Complexity.UniversalExp
 
-open Machine UniversalCore UniversalDiagonal
+open TapeMachine UniversalCore UniversalDiagonal
 
 /-! ### The clock -/
 

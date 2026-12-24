@@ -60,9 +60,9 @@ A set with a metric is a *metric space*.
 The points of a line, of the plane or of ordinary space, with the usual distance, are metric spaces. So is any subset of them.
 
 :::atom ana.contract.contraction | Contractions
-Let $X$ be a metric space. A map $T : X \to X$ is a *contraction* if there is one number $q$ with $0 \le q < 1$ and
+Let $X$ be a metric space. A map $T : X \to X$ is a *contraction* if there is one number $q$ with $0 \le q < 1$ such that, for all $x$ and $y$ in $X$,
 
-$$d(Tx, Ty) \le q\,d(x, y) \qquad\text{for all } x, y \in X .$$
+$$d(Tx, Ty) \le q\,d(x, y).$$
 
 A *fixed point* of $T$ is a point $p$ with $Tp = p$.
 :::

@@ -100,7 +100,7 @@ Symbols, entropy, stretching.
 ### What must happen when a map stretches and folds?
 
 1. **What does a horseshoe contain?** 3 atoms.
-   - *Needs, traced:* [Why has a contraction a fixed point?](analysis.md#contraction) · [When is a map the same as its linear part?](#fixed) · [What does an invertible derivative give?](analysis.md#implicit)
+   - *Needs, traced:* [When does repeating a step lead to a solution?](analysis.md#contraction) · [When is a map the same as its linear part?](#fixed) · [What does an invertible derivative give?](analysis.md#implicit)
 2. **Why does chaos survive small changes?** 5 atoms.
 
 <a id="complex-dyn"></a>

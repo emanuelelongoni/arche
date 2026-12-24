@@ -1,0 +1,59 @@
+# How the three proofs of [G:K] = [G:H][H:K] hang together. The format is that of web/lib/proofmap.ts:
+# rooms are [x, y, width, height], x and width in hundredths of the width. A strut is a true dependence.
+alt: >-
+  Three proofs drawn as three stems that meet at the top, in [G:K] = [G:H][H:K]. Left: divide the orders,
+  which rests on Lagrange's theorem. Middle: choose representatives, so that each small coset is ahK for
+  exactly one pair. Right: look at the map gK to gH, whose fibres all have [H:K] elements, and multiply. In the middle,
+  holding all three: the left cosets cut the group, and multiplication by a carries what lies in H to what
+  lies in aH. Under the ground: equal pieces are counted by multiplying. This holds Lagrange's theorem and
+  the proof by fibres, but not the proof by representatives.
+caption: 'What stands lower is used by what stands higher. Two of the proofs count equal pieces. The one in the middle does not count: it makes a list.'
+height: {wide: 785, narrow: 900}
+ground: {wide: 510, narrow: 612}
+rooms:
+  goal:
+    text: '$[G:K] = [G:H]\,[H:K]$'
+    wide: [50, 50, 42, 78]
+    narrow: [50, 46, 78, 70]
+    tone: goal
+  divide:
+    text: '$\dfrac{|G|}{|H|} \cdot \dfrac{|H|}{|K|} = \dfrac{|G|}{|K|}$'
+    wide: [16, 196, 29, 96]
+    narrow: [22, 176, 42, 92]
+  pairs:
+    text: 'Each small coset<br>is $ahK$ for exactly<br>one pair $a$, $h$'
+    wide: [50, 206, 29, 106]
+    narrow: [47, 316, 40, 108]
+  fibres:
+    text: 'Each fibre of<br>$gK \mapsto gH$ has<br>$[H:K]$ elements,<br>so multiply'
+    wide: [84, 196, 27, 116]
+    narrow: [78, 176, 42, 122]
+  lagrange:
+    text: '*Lagrange''s theorem*<br>$|G| = [G:H]\,|H|$'
+    wide: [15, 362, 28, 92]
+    narrow: [16, 440, 31, 104]
+  carry:
+    text: 'The left cosets cut the group, and multiplying by $a$ carries what is in $H$ to what is in $aH$'
+    wide: [50, 382, 37, 116]
+    narrow: [54, 486, 40, 148]
+    tone: shared
+  count:
+    figure: pieces
+    text: 'equal pieces: number times size'
+    wide: [50, 642, 62, 218]
+    narrow: [50, 756, 97, 222]
+    tone: ground
+struts:
+  - [divide, goal, 14, -20]
+  - [pairs, goal, 14]
+  - [fibres, goal, 14, 20]
+  - [lagrange, divide, 14]
+  - [carry, lagrange, 12]
+  - [carry, pairs, 14]
+  - [carry, fibres, 13, [10, 6]]
+  - [count, lagrange, 15, [-50, -40]]
+  - [count, fibres, 15, [120, 226]]
+routes:
+  - {text: divide, wide: [18, 110], narrow: [12, 112]}
+  - {text: list, wide: [55, 122], narrow: [56, 250]}
+  - {text: map, wide: [82, 110], narrow: [89, 108]}

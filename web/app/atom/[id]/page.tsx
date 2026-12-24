@@ -119,7 +119,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const places = entriesOf(id);
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
-  // Six atoms have a page that teaches; what the library lists about them stands below it.
+  // Some atoms have a page that teaches; what the library lists about them stands below it.
   const page = pageOf(id);
   const ties = compassOf(a);
   if (page) {
@@ -187,6 +187,18 @@ export default async function AtomPage({ params, searchParams }: Props) {
         )}
         <Lean lean={a.lean} />
         {page?.needs && <p className="assumes" dangerouslySetInnerHTML={{ __html: page.needs }} />}
+        {page && page.readings.length > 0 && (
+          <div className="around">
+            <p>{page.readings.length > 1 ? "Whole readings are built around it:" : "A whole reading is built around it:"}</p>
+            <ul>
+              {page.readings.map((r) => (
+                <li key={r.id}>
+                  <Link href={`/read/${r.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: r.title }} /> <span dangerouslySetInnerHTML={{ __html: r.says }} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {page && <Reading blocks={page.blocks} id={id} page={page} />}
         {page?.reading && (
           <p className="taught__from">

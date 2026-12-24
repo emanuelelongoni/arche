@@ -9,7 +9,7 @@ body: |-
 
   *Step 1.* For $T>0$ only $x_0=0$ satisfies $Ce^{tA}x_0=0$ on $[0,T]$ exactly if $(A^T,C^T)$ is controllable. The matrix $W_T$ of the pair $(A^T,C^T)$ is $\int_0^Te^{sA^T}C^TCe^{sA}ds$. So $x_0^TW_Tx_0=\int_0^T|Ce^{sA}x_0|^2ds$. As $W_T$ is symmetric and $x_0^TW_Tx_0\ge0$ for all $x_0$, it is invertible exactly if $x_0^TW_Tx_0=0$ holds only for $x_0=0$. By [[ana.control.gramian]] and [[ana.control.kalman]] this is controllability of $(A^T,C^T)$, for each $T>0$.
 
-  *Step 2.* If $(A,C)$ is observable, the characteristic polynomial of $A-LC$ can be prescribed, and for stable $A-LC$ the error $x-\hat x$ decays exponentially. By [[ana.control.poles]] there is $F$ such that $A^T+C^TF$ has the characteristic polynomial $p$. The transposed matrix $A+F^TC$ has the same one. Let $L=-F^T$. The error $e=x-\hat x$ satisfies $e'=Ax+Bu-A\hat x-Bu-LC(x-\hat x)=(A-LC)e$. By [[ana.ode.stability]] $|e(t)|=|e^{t(A-LC)}e(0)|\le ce^{-\alpha t}|e(0)|$.
+  *Step 2.* If $(A,C)$ is observable, the characteristic polynomial of $A-LC$ can be prescribed, and for stable $A-LC$ the error $x-\hat x$ decays exponentially. By [[ana.control.poles]] there is $F$ such that $A^T+C^TF$ has the characteristic polynomial $p$. The transposed matrix $A+F^TC$ has the same one. Let $L=-F^T$. The error $e=x-\hat x$ satisfies, as an integral equation, $e'=Ax+Bu-A\hat x-Bu-LC(x-\hat x)=(A-LC)e$. By [[ana.ode.stability]] $|e(t)|=|e^{t(A-LC)}e(0)|\le ce^{-\alpha t}|e(0)|$.
 
   *Step 3.* For $u=F\hat x$ the system for $(x,\hat x)$ has the characteristic polynomial $\chi_{A+BF}\cdot\chi_{A-LC}$. In the coordinates $x$ and $e=x-\hat x$ the equations are $x'=(A+BF)x-BFe$ and $e'=(A-LC)e$. A linear change of coordinates does not change the characteristic polynomial. The matrix of the new system has the blocks $A+BF$ and $A-LC$ on the diagonal and $0$ below them. $\blacksquare$
 source:
@@ -46,3 +46,12 @@ steps:
 - id: s3
   output: For $u=F\hat x$ the system for $(x,\hat x)$ has the characteristic polynomial $\chi_{A+BF}\cdot\chi_{A-LC}$.
   title: State and error
+lean:
+  path: lean/Arche/Lessons/Control/Observer.lean
+  declaration: Arche.Lessons.Control.Observer.observer
+  scope: 'Parts (a), (b) and (c). In (b) the constants c and α are chosen for the matrix M = A - LC before A, B,
+    C, L, the control, the state and the estimate, for the Euclidean norm; state and estimate are continuous solutions
+    of the integral equations on [0,∞), so the control need only be square integrable on each [0,T]. In (c) the
+    2n equations are written down with their block matrix, and its characteristic polynomial is the product. The
+    proof is that of the text: the matrix W of the transposed pair, transposition of the certified theorem on feedback,
+    the equation of the error, and the coordinates x and x - x̂.'

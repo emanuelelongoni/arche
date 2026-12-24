@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  For a control $u$ let $\Lambda u=\int_0^Te^{(T-s)A}Bu(s)\,ds$. So $u$ steers $x_0$ to $x_1$ exactly if $\Lambda u=z$. For $y\in\mathbb R^n$ let $v_y(s)=B^Te^{(T-s)A^T}y$. Then for each control $u$
+  For a control $u$ let $\Lambda u=\int_0^Te^{(T-s)A}Bu(s)\,ds$. So $u$ steers $x_0$ to $x_1$ exactly if $\Lambda u=z$. The matrix $W_T$ is symmetric, because the transposed matrix of $e^{sA}BB^Te^{sA^T}$ is this matrix itself, and $y^TW_Ty=\int_0^T|B^Te^{sA^T}y|^2ds\ge0$. For $y\in\mathbb R^n$ let $v_y(s)=B^Te^{(T-s)A^T}y$. Substitute $T-s$ for $s$ in the second integral. Then for each control $u$
   $$y^T\Lambda u=\int_0^Tv_y(s)^Tu(s)\,ds,\qquad\Lambda v_y=\int_0^Te^{(T-s)A}BB^Te^{(T-s)A^T}y\,ds=W_Ty.$$
 
   *Step 1.* The set of all $\Lambda u$ is the set of all $W_Ty$, and the system is controllable in the time $T$ exactly if $W_T$ is invertible. As $\Lambda v_y=W_Ty$, the second set is contained in the first one. Let $y$ be perpendicular to all $W_Ty'$. Then $0=y^TW_Ty=\int_0^T|v_y|^2ds$. So $v_y=0$ almost everywhere, and $y^T\Lambda u=0$ for all $u$. So each $\Lambda u$ is perpendicular to the orthogonal complement of the image of $W_T$, and it lies in this image. If the system is controllable, all $x_1$ can be reached from $0$, so the image is $\mathbb R^n$. If the image is $\mathbb R^n$, then $\Lambda u=z$ has a solution for each $z$.
@@ -50,3 +50,11 @@ hypotheses:
   used_in:
   - s2
   note: Otherwise some states cannot be reached.
+lean:
+  path: lean/Arche/Lessons/Control/Gramian.lean
+  declaration: Arche.Lessons.Control.Gramian.gramian
+  scope: 'The whole statement for n, m ≥ 0 and T > 0: W_T (defined entry by entry) is symmetric and positive semidefinite,
+    parts (a) and (b) with the formula for the energy of every control that steers x₀ to x₁. The proof is that of
+    the text: the map Λ from controls to final states, the controls v_y with yᵀΛu = ∫v_yᵀu and Λv_y = W_T y, the
+    orthogonal complement of the image, and the vanishing of the mixed term. Controls are the measurable functions
+    that are square integrable on [0,T]; energies are interval integrals of uᵀu.'

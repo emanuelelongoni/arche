@@ -39,3 +39,11 @@ steps:
   output: If $\alpha_1=\alpha_2=\alpha$, the states that can be reached from $0$ are the $(a,b,a,b)$ with $a,b\in\mathbb
     R$.
   title: Equal frequencies
+lean:
+  path: lean/Arche/Lessons/Control/TwoPendulums.lean
+  declaration: Arche.Lessons.Control.TwoPendulums.twoPendulums
+  scope: For positive α₁, α₂ the system with the state (y₁, y₁', y₂, y₂') is controllable, for one or for every
+    time T > 0, exactly if α₁ ≠ α₂; for α₁ = α₂ the states that can be reached from 0 in any time T > 0 are those
+    with y₁ = y₂ and y₁' = y₂'. As in the text a complex row vector orthogonal to B is excluded with the certified
+    test of Hautus, and for equal frequencies the column space is computed from B, AB, A²B = -αB and A³B and used
+    with Kalman's theorem.

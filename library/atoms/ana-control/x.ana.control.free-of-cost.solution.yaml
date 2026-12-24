@@ -7,7 +7,7 @@ gist: One of the two zeros is negative if the state costs something, and both ar
 body: |-
   *The answer*
 
-  For $c\ne0$ the least value is $Px_0^2$ with $P=a+\sqrt{a^2+c^2}$, and it is attained by $u=-Px$. For $c=0$ and $a>0$ the least value is $0$ and belongs to $u=0$, but then $x$ grows exponentially. The equation has two nonnegative solutions, $0$ and $2a$, and only $2a$ gives a stable system.
+  For $c\ne0$ the least value is $Px_0^2$ with $P=a+\sqrt{a^2+c^2}$, and it is attained by $u=-Px$. For $c=0$ and $a>0$ the least value is $0$ and belongs to $u=0$, but then $x$ grows exponentially for $x_0\ne0$. The equation has two nonnegative solutions, $0$ and $2a$, and only $2a$ gives a stable system.
 
   *The argument*
 
@@ -36,3 +36,12 @@ steps:
   output: For $c=0$ and $a>0$ the least value is $0$, and the equation has the two nonnegative solutions $0$ and
     $2a$.
   title: The state is free of cost
+lean:
+  path: lean/Arche/Lessons/Control/FreeOfCost.lean
+  declaration: Arche.Lessons.Control.FreeOfCost.freeOfCost
+  scope: 'For c ≠ 0: P = a + √(a²+c²) is the only nonnegative zero of the equation, the control u = -Px with the
+    state e^{-√(a²+c²)t}x₀ has the cost Px₀², and no control costs less. For c = 0 and a > 0: the control 0 costs
+    nothing and has the state e^{at}x₀, whose absolute value tends to ∞ for x₀ ≠ 0; the nonnegative zeros are 0
+    and 2a, only 2a gives a stable system, with the state e^{-at}x₀, and the pair is not detectable. State and cost
+    are written with real functions; the certified theorem on the regulator for all times is applied to matrices
+    with one entry.'

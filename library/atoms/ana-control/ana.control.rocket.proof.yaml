@@ -9,7 +9,7 @@ body: |-
 
   Here $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and $b=\begin{pmatrix}0\\1\end{pmatrix}$. We have $Ab=\begin{pmatrix}1\\0\end{pmatrix}$, so $(A,b)$ is controllable. The only eigenvalue is $0$.
 
-  *Step 1.* If $(x_0,v_0)$ can be steered to $(0,0)$ by an admissible control, the control with the least time is unique, has the values $1$ and $-1$ and changes its value at most once. This is [[ana.control.bang-bang]] with $n=2$.
+  *Step 1.* If $(x_0,v_0)$ can be steered to $(0,0)$ by an admissible control, the control with the least time is unique up to sets of measure $0$, has almost everywhere only the values $1$ and $-1$ and changes its value at most once. This is [[ana.control.bang-bang]] with $n=2$.
 
   *Step 2.* The control is the one given in (b). Let $u=\varepsilon$ for the time $t_1\ge0$ and then $u=-\varepsilon$ for the time $t_2\ge0$, with $\varepsilon=\pm1$. First let $\varepsilon=-1$. The final velocity is $v_0-t_1+t_2$, and if it is $0$, the final place is
   $$x_0+v_0t_1-\tfrac12t_1^2-\tfrac12t_2^2.$$
@@ -32,7 +32,8 @@ parts:
 steps:
 - id: s1
   output: If $(x_0,v_0)$ can be steered to $(0,0)$ by an admissible control, the control with the least time is
-    unique, has the values $1$ and $-1$ and changes its value at most once.
+    unique up to sets of measure $0$, has almost everywhere only the values $1$ and $-1$ and changes its value at
+    most once.
   title: The form of the control
 - id: s2
   output: The control is the one given in (b).
@@ -44,3 +45,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Control/Rocket.lean
+  declaration: Arche.Lessons.Control.Rocket.rocket
+  scope: 'Parts (a) and (b) in full, in both cases of the sign: the first time is nonnegative, the explicit control
+    steers (x₀,v₀) to the origin at the stated time, no admissible control does so in a shorter time, and every
+    admissible control that does so at this time agrees with it almost everywhere. The route is that of the text:
+    the certified theorem on time-optimal controls for n = 2 gives at most one change, the two equations for place
+    and velocity determine the times, and on the curve x₀ = -v₀|v₀|/2 the two descriptions agree.'

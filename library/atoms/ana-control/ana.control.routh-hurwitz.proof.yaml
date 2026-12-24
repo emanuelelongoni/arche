@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $p$ is stable, all $a_i$ are positive. Real zeros give factors $X+r$ with $r>0$. Pairs of conjugate zeros $-r\pm is$ give factors $X^2+2rX+r^2+s^2$ with $r>0$. A product of polynomials with only positive coefficients has only positive coefficients.
+  *Step 1.* If $p$ is stable, then $a_0,\ldots,a_n$ are positive. Real zeros give factors $X+r$ with $r>0$. Pairs of conjugate zeros $-r\pm is$ give factors $X^2+2rX+r^2+s^2$ with $r>0$. A product of polynomials with only positive coefficients has only positive coefficients.
 
   Now let $a_1>0$, let $h=a_1X^{n-1}+a_3X^{n-3}+\cdots$ and $g=p-h=a_0X^n+a_2X^{n-2}+\cdots$. For $0\le s\le s_1=\frac{a_0}{a_1}$ let $p_s=p-sXh$. So $p_0=p$ and $p_{s_1}=q$. The polynomial $p_s$ has the first two coefficients $a_0-sa_1$ and $a_1$.
 
@@ -41,7 +41,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: If $p$ is stable, all $a_i$ are positive.
+  output: If $p$ is stable, then $a_0,\ldots,a_n$ are positive.
   title: Positive coefficients
 - id: s2
   output: All $p_s$ with $0\le s\le s_1$ have the same zeros on the imaginary axis.
@@ -69,3 +69,12 @@ hypotheses:
   - s3
   - s4
   note: So $q$ is defined, and one zero leaves to the left.
+lean:
+  path: lean/Arche/Lessons/Control/RouthHurwitz.lean
+  declaration: Arche.Lessons.Control.RouthHurwitz.routhHurwitz
+  scope: 'Parts (a), (b) and (c) in full, for real polynomials of every degree n ≥ 2 with a₀ > 0; in (a) the positive
+    coefficients are a₀,…,aₙ. The route is that of the text: positive factors for (a), the path p - sXh with the
+    same zeros on the imaginary axis, stability as an open and closed condition on [0,a₀/a₁), and the passage to
+    the end with the constant κ (these steps are in RouthPath.lean); in step 4 the contradiction with |z_k| → ∞
+    is written as a bound for the zeros. The criteria for the degrees 2, 3 and 4 follow by the reduction step from
+    the case of degree 1.'

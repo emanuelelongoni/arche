@@ -11,11 +11,11 @@ body: |-
 
   *Step 1.* If $-x_0\in K(T)$ for some $T$, there is a least such $T$, and it is positive. Let $T_*$ be the greatest lower bound of these $T$. By part (c) of [[ana.control.reachable]] $-x_0\in K(T_*)$. As $K(0)=\{0\}$ and $x_0\ne0$, we have $T_*>0$.
 
-  *Step 2.* If $u$ steers $x_0$ to $0$ in the time $T_*$, there is $\eta\ne0$ as in (b). By part (d) of [[ana.control.reachable]] $-x_0$ is not an interior point of $K(T_*)$. So there is $\eta\ne0$ with $\eta^T(-x_0)\ge\eta^Ty$ for all $y\in K(T_*)$. This means that for all admissible $v$
+  *Step 2.* If $u$ steers $x_0$ to $0$ in the time $T_*$, there is $\eta\ne0$ as in (b). By part (d) of [[ana.control.reachable]] $-x_0$ is not an interior point of $K(T_*)$. So there are points $z_k\notin K(T_*)$ with $z_k\to-x_0$. As $K(T_*)$ is convex and compact, [[ana.duality.separation]] gives $\eta_k$ with $|\eta_k|=1$ and $\eta_k^Tz_k\ge\eta_k^Ty$ for all $y\in K(T_*)$. A subsequence of $(\eta_k)$ converges to some $\eta$ with $|\eta|=1$, and $\eta^T(-x_0)\ge\eta^Ty$ for all $y\in K(T_*)$. This means that for all admissible $v$
   $$\int_0^{T_*}\sum_i\eta^Te^{-tA}b_i\,u_i(t)\,dt\ge\int_0^{T_*}\sum_i\eta^Te^{-tA}b_i\,v_i(t)\,dt.$$
   Take for $v_i(t)$ the sign of $\eta^Te^{-tA}b_i$, and $0$ where this is $0$. The right side is $\int\sum_i|\eta^Te^{-tA}b_i|dt$. The left side is not greater, so there is equality. As $\eta^Te^{-tA}b_iu_i(t)\le|\eta^Te^{-tA}b_i|$, equality holds in this inequality for each $i$ and almost all $t$.
 
-  *Step 3.* If $(A,b_i)$ is controllable for each $i$, then $u$ is unique up to sets of measure $0$ and has the form stated in (c). The function $\varphi_i(t)=\eta^Te^{-tA}b_i$ is given by a power series that converges for all $t$. If it were $0$ on an interval of positive length, all its derivatives $(-1)^k\eta^TA^ke^{-tA}b_i$ would be $0$ there. For a point $t$ of the interval the row vector $\eta^Te^{-tA}\ne0$ would be perpendicular to all $A^kb_i$, against [[ana.control.kalman]]. So $\varphi_i$ has only finitely many zeros in $[0,T_*]$, and between them $u_i$ is almost everywhere $1$ or $-1$ by the second step. Let $v$ also steer $x_0$ to $0$ in the time $T_*$. Then $\frac12(u+v)$ is admissible and does so too. By what was shown, all components of $u$, $v$ and $\frac12(u+v)$ have the values $1$ and $-1$ almost everywhere. So $u=v$ almost everywhere.
+  *Step 3.* If $(A,b_i)$ is controllable for each $i$, then $u$ is unique up to sets of measure $0$ and has the form stated in (c). The function $\varphi_i(t)=\eta^Te^{-tA}b_i$ is given by a power series that converges for all $t$. If it were $0$ on an interval of positive length, all its derivatives $(-1)^k\eta^TA^ke^{-tA}b_i$ would be $0$ there. For a point $t$ of the interval the row vector $\eta^Te^{-tA}\ne0$ would be perpendicular to all $A^kb_i$, against [[ana.control.kalman]]. A power series that is not $0$ on any interval has only finitely many zeros in $[0,T_*]$, since at a limit point of zeros all its derivatives would be $0$. This holds for $\varphi_i$, and between them $u_i$ is almost everywhere $1$ or $-1$ by the second step. Let $v$ also steer $x_0$ to $0$ in the time $T_*$. Then $\frac12(u+v)$ is admissible and does so too. By what was shown, all components of $u$, $v$ and $\frac12(u+v)$ have the values $1$ and $-1$ almost everywhere. So $u=v$ almost everywhere.
 
   *Step 4.* If all eigenvalues of $A$ are real, each $\varphi_i$ has at most $n-1$ real zeros. By the theorem of Cayley and Hamilton $\varphi_i$ satisfies a linear differential equation of the order $n$ with constant coefficients, whose polynomial has the zeros $-\lambda$ for the eigenvalues $\lambda$ of $A$. By [[ana.ode.constant-coefficients]] $\varphi_i=\sum_jp_j(t)e^{\mu_jt}$ with different real $\mu_j$ and real polynomials $p_j$, where the numbers $\deg p_j+1$ have a sum of at most $n$. We show by induction on this sum $N$, taken over the $p_j\ne0$, that such a function that is not $0$ has at most $N-1$ real zeros. Multiply it by $e^{-\mu_1t}$, so that $\mu_1=0$. This does not change the zeros. If $N=1$, the function is a constant different from $0$. For $N>1$ the derivative has the same form with the sum $N-1$, because $p_1$ is replaced by $p_1'$ and the degrees of the other polynomials stay the same. The derivative is not $0$, or the function is a constant different from $0$ and has no zeros. By Rolle's theorem the function has at most one zero more than its derivative. $\blacksquare$
 source:
@@ -29,7 +29,7 @@ requires:
   reason: The reachable sets are convex, compact and continuous in the time.
 - atom: ana.duality.separation
   capability: apply
-  reason: At a boundary point of a convex set there is a supporting hyperplane.
+  reason: Separate points outside the reachable set from it, and pass to a limit.
 - atom: ana.control.kalman
   capability: apply
   reason: For a controllable pair the function that decides about the sign is not zero.
@@ -65,3 +65,14 @@ hypotheses:
   - s3
   - s4
   note: Otherwise the function can vanish for all $t$, and it says nothing about $u_i$.
+lean:
+  path: lean/Arche/Lessons/Control/BangBang.lean
+  declaration: Arche.Lessons.Control.BangBang.bangBang
+  scope: 'Parts (a) to (d) in full, each (A,bᵢ) being controllable in some time S > 0. In (c) uniqueness almost
+    everywhere, and finitely many points of (0,T⋆) such that every uᵢ is almost everywhere constant with the value
+    1 or -1 on each interval without these points; in (d) at most n-1 such points for each i. The route is that
+    of the text: the certified theorem on K(T), a supporting vector at -x₀, comparison with the sign control, Kalman''s
+    condition and analyticity, the mean of two optimal controls; the zeros are counted by Rolle''s theorem and induction
+    for sums of polynomials times exponentials (ExpPoly.lean, which uses the certified theorem on constant coefficients).
+    The supporting vector is a limit of separating vectors, and the φᵢ that vanishes on an interval is excluded
+    through the identity theorem and the derivatives at 0.'

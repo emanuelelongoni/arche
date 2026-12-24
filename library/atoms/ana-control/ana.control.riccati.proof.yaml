@@ -66,3 +66,12 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Control/Riccati.lean
+  declaration: Arche.Lessons.Control.Riccati.riccati
+  scope: 'Parts (a) and (b): there is exactly one symmetric positive semidefinite solution P, A-BK is stable, x₀ᵀPx₀
+    is the least value of J, and it is attained by u = -Kx, where x solves x'' = (A-BK)x. J is a lower Lebesgue
+    integral with values in [0,∞], and controls are square integrable on every [0,T]. The three steps are those
+    of the text: the limit of S(T) for final cost 0, with a bound from a stabilising feedback; the eigenvalue argument
+    for A-BK, where the complex vector v is taken apart into real and imaginary part; and the formula of the certified
+    theorem on finite intervals for the constant solution. Horizon.lean holds the facts on J.'

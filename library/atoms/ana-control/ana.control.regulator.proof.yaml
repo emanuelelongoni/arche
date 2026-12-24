@@ -17,7 +17,7 @@ body: |-
   $$\frac d{dt}\bigl(x^TPx\bigr)=(u+Kx)^TR(u+Kx)-u^TRu-x^TQx.$$
   The function $x^TPx$ is the integral of its derivative. Integrate from $0$ to $T$.
 
-  *Step 2.* If $S$ is a symmetric solution on $[0,T]$, the least value of $J_T$ is $x_0^TS(T)x_0$, and it is attained exactly by the feedback. The linear equation $x'=(A-BK(t))x$ with continuous coefficients has a solution on $[0,T]$ with $x(0)=x_0$. For the continuous control $u=-Kx$ the integral in (b) is $0$. If $u$ is any control for which the integral is $0$, then $u=-Kx$ almost everywhere. So its state solves the same equation and is the same function.
+  *Step 2.* If $S$ is a symmetric solution on $[0,T]$, the least value of $J_T$ is $x_0^TS(T)x_0$, and it is attained exactly by the feedback, up to sets of measure $0$. The linear equation $x'=(A-BK(t))x$ with continuous coefficients has exactly one solution on $[0,T]$ with $x(0)=x_0$. This is the integral equation $x(t)=x_0+\int_0^t(A-BK(s))x(s)\,ds$. The proof of [[ana.contract.volterra]] applies word for word to functions with values in $\mathbb R^n$ and a continuous kernel of matrices, with norms in place of absolute values. For the continuous control $u=-Kx$ the integral in (b) is $0$. If $u$ is any control for which the integral is $0$, then $u=-Kx$ almost everywhere. So its state solves the same equation and is the same function.
 
   *Step 3.* The equation for $S$ has exactly one solution on $[0,\infty)$, and all $S(\tau)$ are symmetric and positive semidefinite. The right side is a polynomial in the entries of $S$. So by [[ana.contract.picard]] two solutions agree as long as both exist, and there is a solution on a largest interval $[0,\tau_1)$. The transposed function solves the same equation, so $S$ is symmetric. For $T<\tau_1$ the second step gives $x_0^TS(T)x_0=\min J_T\ge0$, and this is at most the cost $J_T(0)$ of the control $0$. If $\tau_1$ were finite, $J_T(0)$ would be at most $c|x_0|^2$ with one $c$ for all $T<\tau_1$. So the entries of $S$ would be bounded on $[0,\tau_1)$. In [[ana.contract.picard]] the length of the interval depends only on a bound for the starting value, so $S$ could be continued beyond $\tau_1$. So $\tau_1=\infty$. $\blacksquare$
 source:
@@ -30,8 +30,8 @@ requires:
   capability: apply
   reason: It gives the solution for a short time, and more as long as the solution stays bounded.
 - atom: ana.contract.volterra
-  capability: read
-  reason: Linear equations with continuous coefficients have solutions on the whole interval.
+  capability: apply
+  reason: The same iteration solves a linear equation for vectors on the whole interval.
 - atom: ana.control.system
   capability: apply
   reason: The state is an integral, so products can be differentiated almost everywhere.
@@ -46,7 +46,7 @@ steps:
   title: Completing the square
 - id: s2
   output: If $S$ is a symmetric solution on $[0,T]$, the least value of $J_T$ is $x_0^TS(T)x_0$, and it is attained
-    exactly by the feedback.
+    exactly by the feedback, up to sets of measure $0$.
   title: The best control
   after:
   - s1
@@ -66,3 +66,13 @@ hypotheses:
   used_in:
   - s3
   note: Otherwise the solution of the quadratic equation can explode in finite time.
+lean:
+  path: lean/Arche/Lessons/Control/Regulator.lean
+  declaration: Arche.Lessons.Control.Regulator.regulator
+  scope: 'Parts (a) and (b): S exists on [0,∞), is the only solution there, is symmetric and positive semidefinite;
+    the formula for J_T(u) for every square integrable control; the least value, the solution x of the equation
+    with the feedback on [0,T], and that a control attains the least value exactly if it is -K(t)x(t) for almost
+    all t in [0,T]. The three steps are those of the text (steps 1 and 2 in RegulatorSquare.lean): the product rule
+    for xᵀPx in integrated form and the completed square, the linear equation with continuous coefficients by the
+    contraction principle, and the continuation of S (Continuation.lean), whose entries are bounded by the cost
+    of the control 0.'

@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $\varphi$ is a continuous linear function on $\ell^p$ or on $c_0$ and $y_n=\varphi(e_n)$, then $\|y\|\le\|\varphi\|$ in $\ell^q$ or in $\ell^1$. For $p=1$ we have $|y_n|=|\varphi(e_n)|\le\|\varphi\|$. For $1<p<\infty$ let $x_n=|y_n|^{q-1}\operatorname{sgn}y_n$ for $n\le N$ and $0$ for $n>N$. Then $\varphi(x)=\sum_{n\le N}|y_n|^q$, and $\|x\|_p=\bigl(\sum_{n\le N}|y_n|^q\bigr)^{1/p}$, since $(q-1)p=q$. So $\bigl(\sum_{n\le N}|y_n|^q\bigr)^{1/q}\le\|\varphi\|$ for all $N$. For $c_0$ take $x_n=\operatorname{sgn}y_n$ for $n\le N$ and $0$ for $n>N$. Then $\sum_{n\le N}|y_n|\le\|\varphi\|$.
 
-  *Step 2.* Parts (a) and (b) hold. By Hölder's inequality $\varphi_y$ is defined with $\|\varphi_y\|\le\|y\|$. Let $\varphi$ be continuous, and let $y$ be as in the first step. Then $\varphi$ and $\varphi_y$ agree on the finite sequences. These are dense in $\ell^p$ for $p<\infty$ and in $c_0$. So $\varphi=\varphi_y$, and $\|y\|\le\|\varphi\|$.
+  *Step 2.* Parts (a) and (b) hold. First, $\sum|x_ny_n|\le\|x\|\,\|y\|$, so $\varphi_y$ is defined with $\|\varphi_y\|\le\|y\|$. For $1<p<\infty$ apply [[ana.ineq.holder]] to $|x_1|,\ldots,|x_N|$ and $|y_1|,\ldots,|y_N|$, and let $N\to\infty$. For $p=1$ bound each $|y_n|$ by $\sup|y_n|$, and for $c_0$ bound each $|x_n|$ by $\sup|x_n|$. Let $\varphi$ be continuous, and let $y$ be as in the first step. Then $\varphi$ and $\varphi_y$ agree on the finite sequences. These are dense in $\ell^p$ for $p<\infty$ and in $c_0$. So $\varphi=\varphi_y$, and $\|y\|\le\|\varphi\|$.
 
   *Step 3.* Part (c) holds. On the space of the convergent sequences the limit is a linear function with $|\lim x_n|\le\|x\|_\infty$. Let $\varphi$ be an extension to $\ell^\infty$. It is $0$ on all $e_n$. So $\varphi=\varphi_y$ would give $y=0$, but $\varphi(1,1,1,\ldots)=1$. $\blacksquare$
 source:
@@ -23,9 +23,9 @@ source:
 references: []
 proves: ana.duality.sequence-spaces
 requires:
-- atom: ana.measure.lp
+- atom: ana.ineq.holder
   capability: apply
-  reason: Bound a sum of products.
+  reason: Bound the finite sums of products.
 - atom: ana.duality.extension
   capability: apply
   reason: Extend the limit to all bounded sequences.

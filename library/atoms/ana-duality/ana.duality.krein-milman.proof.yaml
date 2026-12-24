@@ -3,7 +3,7 @@ kind: proof
 cluster: ana-duality
 status: draft
 title: Smaller and smaller faces
-gist: The points where a linear function is greatest form a face, and a smallest closed face is a single point.
+gist: The points where a linear function is greatest form a face, and a minimal closed face is a single point.
 body: |-
   *The idea*
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Every face $F$ of $K$ contains an extreme point of $K$. If faces form a chain, their intersection is a face, since it is not empty by compactness. By Zorn's lemma $F$ contains a minimal face $F_0$. Suppose that it has two points $x\ne y$. There is a continuous linear $f$ with $f(x)<f(y)$. The set of the points of $F_0$ where $f$ takes its maximum on $F_0$ is a face of $F_0$ and does not contain $x$, a contradiction.
 
-  *Step 2.* Part (a) holds. Let $C$ be the closure of the set of the convex combinations. Suppose that $x\in K\setminus C$. There is a continuous linear $f$ with $f(x)>\sup_Cf$. The points of $K$ where $f$ takes its maximum form a face. By the first step it contains an extreme point, which lies in $C$, a contradiction.
+  *Step 2.* Part (a) holds. Let $C$ be the closure of the set of the convex combinations. Suppose that $x\in K\setminus C$. By part (c) of [[ana.duality.separation]] for $\{x\}$ and $C$ there is a continuous linear $g$ with $g(x)<\inf_Cg$. For $f=-g$ we have $f(x)>\sup_Cf$. The points of $K$ where $f$ takes its maximum form a face. By the first step it contains an extreme point, which lies in $C$, a contradiction.
 
   *Step 3.* Part (b) holds. For $\varphi\in P$ we have $|\varphi(f)|\le\max|f|$, since $\max|f|\pm f\ge0$. So $P$ is a closed subset of the unit ball of $C(T)^*$, which is compact.
 

@@ -33,7 +33,12 @@ Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the m
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
-A review can also be asked for on GitHub, without the owner carrying a prompt to Codex: once the PR is finished and its checks pass, comment `@codex review for false or overstated mathematics in` and at most three readings by path, or as much of anything else. Add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. For a larger PR ask again for the next three when a review has arrived. The size matters: on nine readings with known errors one request found 1 of about 19, and a request for three of them, worded like this, found 4 of 7 ([PR 1237](https://github.com/emanuelelongoni/arche/pull/1237)). So a review without findings does not show that the text is right. It follows "Code Review Rules" below. Ask once per finished state, not per commit, since each one uses the owner's allowance, and check each finding before you act on it. It is posted by `chatgpt-codex-connector` and does not say which model ran, so record it as "Codex review on GitHub, model not stated". Until the owner rules otherwise it comes on top of GPT-6.3 Astra's review and does not replace it.
+Reviews start on GitHub, without the owner carrying a prompt:
+
+- **`/astra`** as a comment on a finished pull request has GPT-6.3 Astra read each reading, page, drill and atom it changes. This is the independent review. If it answers **Not read**, there has been none, so say so in the PR. What Astra has not read waits in a queue, from which the owner starts batches in Codex. How both work, what they cost and what a batch reviewer does: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
+- **`@codex review`** is a first pass, and the way to have code reviewed. It posts as `chatgpt-codex-connector`, only serious findings, and does not say which model ran: record it as "Codex review on GitHub, model not stated". For mathematics write `@codex review for false or overstated mathematics in` and at most three readings by path, and add: "Go through each page sentence by sentence, takeaways and pauses included, and for each ask whether it still holds" in the edge cases of that subject, which you name. Ask for the next three when a review has arrived. On nine readings with known errors one request found 1 of about 19; a request for three of them, worded like this, found 4 of 7 ([PR 1237](https://github.com/emanuelelongoni/arche/pull/1237)). So no findings does not mean that the text is right.
+
+Ask once per finished state, not per commit, since each review uses an allowance, and check each finding before you act on it.
 
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 
@@ -90,7 +95,7 @@ Keep the owner's personal details out of everything public: files, commit messag
 
 ## Code Review Rules
 
-These rules are for a review of a pull request on GitHub, started with `@codex review`. Such a review posts only P0 and P1 findings. In this library a false sentence does the harm that a crash does elsewhere, so rank by what the reader would come to believe, not by whether anything stops working.
+These rules are for every reviewer. A review started with `@codex review` posts only P0 and P1 findings; the others report all. In this library a false sentence does the harm that a crash does elsewhere, so rank by what the reader would come to believe, not by whether anything stops working.
 
 ### Mathematics (`library/`, `docs/proposals/`)
 

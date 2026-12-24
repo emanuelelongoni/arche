@@ -1,0 +1,67 @@
+id: top.knots.code.parity.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Count what lies to the right
+gist: Count the segments that a ray to the right meets, and let the lower end of a segment count but not the upper
+  one.
+body: |-
+  *The idea*
+
+  Go from a point to the right until everything is left behind, and count the segments on the way. The number is even outside and changes when one crosses a segment. Only the ends of segments need care.
+
+  *The argument*
+
+  *Step 1.* We can choose coordinates such that no segment of $Z$ is horizontal, and then define $\pi$. There are only finitely many directions of segments, and a rotation of the plane makes all of them different from the horizontal one. Let the segment $s\in Z$ have the lower end at height $u_s$ and the upper one at height $v_s$, so $u_s<v_s$. For $u_s\le y\le v_s$ let $f_s(y)$ be the first coordinate of its point at height $y$. We say that $s$ *counts* for a point $(x,y)$ if $u_s\le y<v_s$ and $f_s(y)>x$. Let $\pi(x,y)$ be the number of the segments that count, modulo $2$.
+
+  *Step 2.* Property (a) holds. Let $p=(x,y)\notin|Z|$. We compare $p$ with points $p'=(x',y')$ near $p$. Let first $s$ be a segment with $u_s<y<v_s$. As $f_s(y)\ne x$ and $f_s$ is continuous, $s$ counts for $p'$ exactly if it counts for $p$. If $y<u_s$ or $y>v_s$, then $s$ counts for neither of them. Let now $y$ be the height of an end $P=(t,y)$ of $s$. We have $t\ne x$. If $t<x$, then $s$ counts neither for $p$ nor for $p'$. So let $t>x$. For $y'\ge y$ the segment $s$ counts for $p'$ exactly if $P$ is its lower end. For $y'<y$ it counts exactly if $P$ is its upper end. For $y'\ge y$ this is also the rule for $p$. So only for $y'<y$ something changes: instead of the segments with the lower end $P$ those with the upper end $P$ count. As both numbers together are even, the parity is the same. This holds for each of the finitely many points $P$ of this kind.
+
+  A function that is constant near each point is constant along each path in $\mathbb R^2\setminus|Z|$.
+
+  *Step 3.* Property (b) holds. Let $x$ be an inner point of $s$ and on no other segment. The set $Z\setminus\{s\}$ need not have even numbers of ends, but the comparison in the second step can still be made. If the height of $x$ is not the height of an end, each other segment counts for all points near $x$ or for none. Let the height of $x$ be the height of some ends. These ends are different from $x$. For each such point $P$ the segments with the end $P$ contribute the same number modulo $2$ for all points near $x$, as in the second step. If $s$ itself had its end there, it would be horizontal. So the contribution of all segments except $s$ is constant near $x$. The segment $s$ counts for the points near $x$ on its left side and not for those on its right side. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.code.parity
+requires:
+- atom: top.knots.code.parity
+  capability: read
+  reason: Know the two properties.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We can choose coordinates such that no segment of $Z$ is horizontal, and then define $\pi$.
+  title: The function
+- id: s2
+  output: Property (a) holds.
+  title: Inside the plane
+  after:
+  - s1
+- id: s3
+  output: Property (b) holds.
+  title: At a segment
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each point is an end of an even number of segments.
+  used_in:
+  - s2
+- hypothesis: $Z$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Knots/CodeParity.lean
+  declaration: Arche.Lessons.Knots.CodeParity.parity
+  scope: Both properties for a finite family of segments of positive length in ℝ × ℝ with an even number of ends
+    at each point; (a) near each point and along each path off the segments, (b) near each inner point of exactly
+    one segment, with the two sides given by the sign of a determinant. The proof counts the segments to the right
+    with the lower end included and the upper one not, and cancels the changes at the ends in pairs, as in the prose;
+    a shear (x, y - m x) takes the place of the rotation that makes no segment horizontal. A family may repeat a
+    segment, so sets are a special case.

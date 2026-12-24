@@ -1,0 +1,55 @@
+id: top.knots.code.deformation.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: The winding number stays one
+gist: A small circle around a crossing is deformed to a curve that still goes once around the image of the crossing.
+body: |-
+  *The idea*
+
+  A reflection would reverse the order of the ends. A deformation cannot do this, because a winding number cannot jump.
+
+  *The argument*
+
+  Let $\varphi=H_1$.
+
+  *Step 1.* Up to the order of the ends around the crossings the codes of $D$ and $D'$ agree. The homeomorphism $\varphi$ maps crossings to crossings, edges to edges with their ends, upper strands to upper strands and free circles to free circles. It remains to show that at each crossing $\varphi$ keeps the counterclockwise order of the four ends.
+
+  *Step 2.* Let $x$ be a crossing, let $C$ be a circle around $x$ that is so small that inside it $D$ consists of four radii, and let $C$ run counterclockwise. Then $\varphi(C)$ has the winding number $1$ around $\varphi(x)$. The closed curve $H_t(C)$ does not go through the point $H_t(x)$. So its winding number around $H_t(x)$ is defined. It is an integer and depends continuously on $t$. For $t=0$ it is $1$, so it is $1$ for all $t$.
+
+  *Step 3.* $\varphi$ keeps the counterclockwise order of the four ends at $x$. Let $B$ be the closed disc bounded by $C$. The four ends cut $B$ into four closed sectors $T_0,T_1,T_2,T_3$ in counterclockwise order, where $T_k$ lies between the ends $k$ and $k+1$. Let $C'$ be a circle around $\varphi(x)$ inside $\varphi(B\setminus C)$ that is so small that inside it $D'$ consists of four radii. Let $Q_k$ be the point of $C'$ on the image of the end $k$. The points $Q_k$ cut $C'$ into four arcs. Without its ends each arc is connected and lies in $\varphi(B)$ outside the images of the ends, so it lies in one of the sets $\varphi(T_j)$. Near $Q_k$ the image of the end $k$ has two sides. The point $Q_k$ is a limit of points of $\varphi(T_{k-1})$ and of $\varphi(T_k)$ outside the image of the end, so one side belongs to $\varphi(T_{k-1})$ and the other one to $\varphi(T_k)$. So exactly one arc begins at $Q_k$ and runs in $\varphi(T_k)$. Its other end lies on the border of this set and is not $Q_k$, because each arc joins two different points. So it is $Q_{k+1}$. We call this arc $\gamma_k$ and give it the direction from $Q_k$ to $Q_{k+1}$. The curves $\gamma_0,\gamma_1,\gamma_2,\gamma_3$ together run once through $C'$, in one of the two directions.
+
+  It remains to show that the direction is counterclockwise. Let $\lambda_k$ be the closed curve that runs from $Q_k$ outwards on the image of the end $k$ to $\varphi(C)$, then on $\varphi(C)$ inside $\varphi(T_k)$ to the image of the end $k+1$, on this inwards to $Q_{k+1}$ and back on $\gamma_k$ to $Q_k$. It lies in $\varphi(T_k\setminus\{x\})$. The set $T_k\setminus\{x\}$ is a sector without its tip, and each closed curve in it can be contracted to a point in it. So $\lambda_k$ has the winding number $0$ around $\varphi(x)$. If one adds the changes of the angle along $\lambda_0,\ldots,\lambda_3$, the pieces on the ends cancel. So $\varphi(C)$ and $\gamma_0\gamma_1\gamma_2\gamma_3$ have the same winding number. By the second step it is $1$, so the points $Q_0,Q_1,Q_2,Q_3$ follow each other counterclockwise. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.code.deformation
+requires:
+- atom: top.knots.code.deformation
+  capability: read
+  reason: Know the hypotheses.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Up to the order of the ends around the crossings the codes of $D$ and $D'$ agree.
+  title: What is clear
+- id: s2
+  output: Let $x$ be a crossing, let $C$ be a circle around $x$ that is so small that inside it $D$ consists of
+    four radii, and let $C$ run counterclockwise.
+  title: The image of a small circle
+  after:
+  - s1
+- id: s3
+  output: $\varphi$ keeps the counterclockwise order of the four ends at $x$.
+  title: The order of the ends
+  after:
+  - s2
+hypotheses:
+- hypothesis: The homeomorphism is the end of a deformation from the identity.
+  used_in:
+  - s2

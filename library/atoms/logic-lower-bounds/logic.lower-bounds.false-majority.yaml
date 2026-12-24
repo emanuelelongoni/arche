@@ -1,0 +1,17 @@
+id: logic.lower-bounds.false-majority
+kind: refuted-claim
+cluster: logic-lower-bounds
+status: draft
+title: Can few layers find the majority?
+gist: Counting votes looks like a simple task, but with a fixed number of layers it needs too many gates.
+body: 'For $n\ge1$ let $M_n:\{0,1\}^n\to\{0,1\}$ have the value $1$ if at least $\frac n2$ of the $n$ bits are $1$,
+  and $0$ otherwise. The functions $M_n$ belong to $AC^0$: there are a number $d$ and a polynomial $q$ such that
+  every $M_n$ is computed by a wide circuit with a depth of at most $d$ and a size of at most $q(n)$.'
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.wide-circuit
+  capability: read
+  reason: Know the depth and the size of a wide circuit.

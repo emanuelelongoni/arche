@@ -12,6 +12,10 @@ import Arche.Lessons.MachinesAndEquations.Pell
 import Arche.Lessons.MachinesAndEquations.Post
 import Arche.Lessons.MachinesAndEquations.RegisterMachine
 import Arche.Lessons.MachinesAndEquations.Rewriting
+import Arche.Lessons.ModelsOfSetTheory.Cardinals
+import Arche.Lessons.ModelsOfSetTheory.Collapse
+import Arche.Lessons.ModelsOfSetTheory.ForcingTheorem
+import Arche.Lessons.ModelsOfSetTheory.Reflection
 import Arche.Lessons.OrdinalsAndArithmetic.Gentzen
 import Arche.Lessons.OrdinalsAndArithmetic.GoodsteinLength
 import Arche.Lessons.OrdinalsAndArithmetic.GoodsteinUnprovable
@@ -26,5 +30,14 @@ import Arche.Lessons.Spacetime.Lorentz
 import Arche.Lessons.Spacetime.Maxwell
 import Arche.Lessons.Spacetime.Twins
 import Arche.Lessons.Spacetime.Velocities
+import Arche.Lessons.TypesAndTruth.Cells
+import Arche.Lessons.TypesAndTruth.CircleCells
+import Arche.Lessons.TypesAndTruth.DependentTypes
+import Arche.Lessons.TypesAndTruth.EgDependentTypes
+import Arche.Lessons.TypesAndTruth.FixedPoint
+import Arche.Lessons.TypesAndTruth.SecondIncompleteness
+import Arche.Lessons.TypesAndTruth.Semialgebraic
+import Arche.Lessons.TypesAndTruth.SetModel
+import Arche.Lessons.TypesAndTruth.StronglyMinimal
 
 /-! The certificates of the atoms that the proposed readings miss: logic, dynamics, computation, nature. `tools/lean_accept.py --attach L81` adds the imports. -/

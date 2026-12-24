@@ -11,7 +11,7 @@ body: |-
 
   *What the two questions have to do with each other*
 
-  A closed walk through all edges may visit a vertex several times. Its existence can be read off the degrees, one vertex after another. For a cycle through all vertices no such simple test is known. A sufficient condition is that there are many edges [[comb.graphs.ore]].
+  A closed walk through all edges may visit a vertex several times. Its existence can be read off the degrees, one vertex after another. For a cycle through all vertices no such simple test is known. A sufficient condition is that any two different vertices that are not neighbours have together at least as many neighbours as the graph has vertices, where common neighbours count twice [[comb.graphs.ore]].
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,3 +28,11 @@ relations:
 parts:
 - id: what-the-two-questions-have-to-do-with-each-other
   title: What the two questions have to do with each other
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/TourClaim.lean
+  declaration: Arche.Lessons.First.W9Graphs.TourClaim.refuted
+  scope: 'The two triangles with a common point: edges, connectedness, degrees 4 and 2, the closed walk of the text
+    using every edge exactly once, and no cycle through all vertices, since without the common point it would be
+    a path between the two sides. The remarks that the degrees decide the first question and that Ore''s condition
+    suffices for the second are separate theorems in the file, taken from comb.graphs.eulerian and comb.graphs.ore;
+    the sentence that no simple test is known is not formalised.'

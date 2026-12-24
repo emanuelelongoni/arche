@@ -35,3 +35,11 @@ steps:
 - id: s2
   output: In the order of the answer every vertex gets at most the number of its colour in the chosen colouring.
   title: A good order
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/BadOrder.lean
+  declaration: Arche.Lessons.First.W9Graphs.BadOrder.bad_order
+  scope: Both parts. The greedy method is defined on a list that contains each vertex once, with the least colour
+    from 1, 2, 3, … that no neighbour has so far. In (a), for k ≥ 2, the vertices a_i and b_i get the colour i by
+    induction, k colours are used, and the chromatic number is 2. In (b), for every finite graph, the order by the
+    classes of a best colouring uses exactly χ(G) colours, by the induction of the text; that the method always
+    gives a colouring is proved too.

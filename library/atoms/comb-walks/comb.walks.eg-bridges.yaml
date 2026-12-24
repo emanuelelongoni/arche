@@ -11,7 +11,7 @@ body: |-
 
   *The graph*
 
-  Between two vertices of a graph there is at most one edge. So we also take each bridge as a vertex and join it with the two pieces of land at its ends. The graph has $4+7=11$ vertices and $14$ edges. Each bridge has the degree $2$. The degrees of the pieces of land are the numbers of their bridges, $5$ for $I$ and $3$ for $N$, $S$ and $E$.
+  Between two vertices of a graph there is at most one edge. So we also take each bridge as a vertex and join it with the two pieces of land at its ends. The graph has $4+7=11$ vertices and $14$ edges. Each bridge has the degree $2$, so to cross it means to use its two edges one after the other. The degrees of the pieces of land are the numbers of their bridges, $5$ for $I$ and $3$ for $N$, $S$ and $E$.
 
   *The answer*
 
@@ -33,3 +33,12 @@ parts:
   title: The graph
 - id: answer
   title: The answer
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Bridges.lean
+  declaration: Arche.Lessons.First.W9Graphs.Bridges.bridges
+  scope: The graph with 11 vertices and 14 edges and its degrees; no single walk uses every edge once, two walks
+    do, and the ends of any two such walks are the four pieces of land. After one more bridge between any two different
+    pieces of land exactly the other two have an odd number of bridges, and a walk over all bridges leads from either
+    of them to the other. It is also proved, where the text takes it as clear, that a walk through the town over
+    each bridge once and a walk in the graph over each edge once give each other. The degrees are computed; the
+    history is not formalised.

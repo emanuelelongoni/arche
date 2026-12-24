@@ -8,13 +8,13 @@ gist: Two cities in different parts of the train network are joined by a bus, an
 body: |-
   *The answer*
 
-  (b) At most once. (c) It is possible for one city and for every number of cities from four on, and not for two or three.
+  (b) At most once, and this can be necessary. (c) It is possible for one city and for every number of cities from four on, and not for two or three.
 
   *The argument*
 
   The trains form a graph $G$ with the cities as vertices, and the buses form its complement.
 
-  *Step 1.* If $G$ is not connected, then any two different cities $x,y$ are joined by one bus or by two. This proves (a) and (b). If $x$ and $y$ lie in different components of $G$, they are not neighbours in $G$, so a bus connects them. If they lie in the same component, take a city $z$ in another one. Buses connect $x$ with $z$ and $z$ with $y$.
+  *Step 1.* If $G$ is not connected, then any two different cities $x,y$ are joined by one bus or by two. This proves (a) and (b). If $x$ and $y$ lie in different components of $G$, they are not neighbours in $G$, so a bus connects them. If they lie in the same component, take a city $z$ in another one. Buses connect $x$ with $z$ and $z$ with $y$. One change can be necessary: if there are three cities and only one train line, between $1$ and $2$, then one goes from $1$ to $2$ by bus through $3$.
 
   *Step 2.* For two and for three cities not both networks can connect all cities, and for one city both do. By [[comb.graphs.tree]] a connected graph with $n$ vertices has at least $n-1$ edges. So both networks together would need $2(n-1)$ edges. For $n=2$ this is $2$, but there is only one pair. For $n=3$ it is $4$, but there are only three pairs. For one city there is nothing to connect.
 
@@ -46,3 +46,10 @@ steps:
 - id: s3
   output: For $n\ge4$ cities both can be connected.
   title: From four cities on
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Complement.lean
+  declaration: Arche.Lessons.First.W9Graphs.Complement.complement
+  scope: 'Parts (a) and (b) for any nonempty set of cities, by going through another component, and part (c) for
+    every n ≥ 1, by counting edges for n = 2, 3 and by the path 1,…,n for n ≥ 4. The bound that a connected graph
+    has at least n − 1 edges is taken from Mathlib. Added to the text: an example with three cities in which one
+    change is needed, so the bound in (b) cannot be improved.'

@@ -7,7 +7,7 @@ gist: Drawn as a graph, the board becomes a ring on which nobody can overtake.
 body: |-
   *The question*
 
-  On a board with $3\times3$ cells two white knights stand in the upper corners and two black ones in the lower corners. A knight moves two cells in one direction and one cell sideways, and only to an empty cell. Can the knights reach a position with the white ones below and the black ones above? Can they reach one in which equal colours stand in opposite corners?
+  On a board with $3\times3$ cells two white knights stand in the upper corners and two black ones in the lower corners. A knight moves two cells in one direction and one cell sideways, and only to an empty cell. Can the knights reach a position with the white ones in the lower corners and the black ones in the upper ones? Can they reach one in which equal colours stand in opposite corners?
 
   *The graph*
 
@@ -35,3 +35,12 @@ parts:
   title: The graph
 - id: the-answers
   title: The answers
+lean:
+  path: lean/Arche/Lessons/First/W9Graphs/Knights.lean
+  declaration: Arche.Lessons.First.W9Graphs.Knights.knights
+  scope: Positions are injective placements of four named knights on the nine cells. The ring of eight cells and
+    the isolated cell 5 are checked cell by cell, in the separate lemmas ring_numbers, ring_jump and middle. That
+    nobody passes is the invariant x₀<x₁<x₂<x₃<x₀+8 for the numbers of places gone along the ring, proved for each
+    single move; it gives the 16 moves as a lower bound, the final corner of each knight, and that equal colours
+    never stand in opposite corners. The 16 moves of the text are given explicitly. White below is read as white
+    on 7 and 9.

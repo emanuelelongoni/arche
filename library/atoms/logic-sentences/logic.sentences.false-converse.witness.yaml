@@ -1,0 +1,30 @@
+id: logic.sentences.false-converse.witness
+kind: witness
+cluster: logic-sentences
+status: draft
+title: Even, but not divisible by four
+gist: The two implications differ in the row where only the second part is true.
+body: |-
+  *The example*
+
+  Let $A$ be "$n$ is divisible by $4$" and $B$ be "$n$ is even", for $n=2$. Then $A$ has the value $0$ and $B$ the value $1$. So $A\to B$ has the value $1$ and $B\to A$ the value $0$.
+
+  *Where the argument breaks*
+
+  The sentence about the soup states what happens in one case and is silent about the other. The listener adds the second case because it is usually meant. In mathematics it must be said, and the words are "if and only if": $A\leftrightarrow B$ stands for $(A\to B)\land(B\to A)$.
+
+  *What is equivalent*
+
+  $A\to B$ is equivalent to $\neg B\to\neg A$. Both have the value $0$ only if $A$ is true and $B$ is false.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.sentences.false-converse
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-equivalent
+  title: What is equivalent

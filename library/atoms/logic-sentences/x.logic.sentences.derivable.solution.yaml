@@ -1,0 +1,57 @@
+id: x.logic.sentences.derivable.solution
+kind: solution
+cluster: logic-sentences
+status: draft
+title: Two elements are enough for the counterexamples
+gist: Even and odd refute the first two, and the third holds because a counterexample to the conclusion serves as
+  the element.
+body: |-
+  *The answer*
+
+  (a) and (b) are not true in every structure, and so they are not derivable without assumptions. (c) and (d) are true in every structure.
+
+  *The argument*
+
+  *Step 1.* In $M=\{0,1\}$ with $P$ true exactly for $0$ and $Q$ exactly for $1$ the sentences (a) and (b) are false. Every element satisfies $P$ or $Q$, but neither is satisfied by both elements. There are elements with $P$ and elements with $Q$, and none with both.
+
+  *Step 2.* The sentence (c) is true in every structure $M$. If $P$ is true for all elements, then $\forall y\,P(y)$ is true, and any element of $M$ will do for $x$. There is one, since $M$ is not empty. If $P$ is not true for some element $m$, then $P(x)\to\forall y\,P(y)$ is true for $x=m$, because its first part is false.
+
+  *Step 3.* The sentence (d) is derivable without assumptions. Let $\Gamma$ consist of $\forall x\,(P(x)\to Q(x))$ and $\forall x\,P(x)$. From $\Gamma$ one derives $P(x)\to Q(x)$ and $P(x)$, hence $Q(x)$. Since $x$ is free in no formula of $\Gamma$, one gets $\forall x\,Q(x)$. Two applications of the rule for *if* remove the assumptions. By [[logic.sentences.soundness]] the sentence is true in every structure.
+
+  *Step 4.* The sentences (a) and (b) are not derivable without assumptions. By [[logic.sentences.soundness]] they would otherwise be true in the structure of Step 1. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.logic.sentences.derivable
+requires:
+- atom: logic.sentences.soundness
+  capability: apply
+  reason: What is derivable is true in every structure.
+- atom: logic.sentences.rules
+  capability: apply
+  reason: The derivation of (d) uses the rules for every and for if.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $M=\{0,1\}$ with $P$ true exactly for $0$ and $Q$ exactly for $1$ the sentences (a) and (b) are false.
+  title: The first two fail
+- id: s2
+  output: The sentence (c) is true in every structure $M$.
+  title: The third holds
+- id: s3
+  output: The sentence (d) is derivable without assumptions.
+  title: The fourth is derivable
+- id: s4
+  output: The sentences (a) and (b) are not derivable without assumptions.
+  title: What is not derivable
+  after:
+  - s1
+hypotheses:
+- hypothesis: structures are not empty
+  used_in:
+  - s2

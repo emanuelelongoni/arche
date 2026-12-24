@@ -1,0 +1,53 @@
+id: x.logic.sentences.orders.solution
+kind: solution
+cluster: logic-sentences
+status: draft
+title: Next, between and first
+gist: Next means larger with nothing in between, and with this word everything else can be said.
+body: |-
+  *The answer*
+
+  (a) $\exists x\,\forall y\,(x=y\lor x<y)$. With $N(x,y)$ for $x<y\land\neg\exists z\,(x<z\land z<y)$, the second is $\forall x\,\exists y\,N(x,y)$. The third is $\forall x\,\forall y\,(x<y\to\exists z\,(x<z\land z<y))$.
+
+  (b) The first is true only in $\mathbb N$, the second in $\mathbb N$ and $\mathbb Z$, the third only in $\mathbb Q$.
+
+  (c) $\exists y\,\exists z\,\bigl(\neg\exists w\;w<z\land N(z,y)\land N(y,x)\bigr)$.
+
+  (d) $\exists x\,\exists y\,\bigl(\neg x=y\land\forall z\,(z=x\lor z=y)\bigr)$ and $\exists x\,\exists y\,\exists z\,\bigl(\neg x=y\land\neg x=z\land\neg y=z\bigr)$.
+
+  *The argument*
+
+  *Step 1.* The answers in (b) are right. The number $0$ is the least element of $\mathbb N$, and in $\mathbb Z$ and $\mathbb Q$ there is always a smaller one, $x-1$. In $\mathbb N$ and $\mathbb Z$ the next element after $x$ is $x+1$. In $\mathbb Q$ the number $\frac{x+y}2$ lies between $x$ and $y$. So the third sentence is true there, and the second is false. In $\mathbb N$ and $\mathbb Z$ nothing lies between $0$ and $1$.
+
+  *Step 2.* The formula in (c) is true in $\mathbb N$ exactly for $x=2$. The only $z$ without a smaller number is $0$, the only number next after $0$ is $1$, and the only one next after $1$ is $2$.
+
+  *Step 3.* The sentences in (d) say what they should. The first names two different elements and says that there are no others. The second names three, any two of them different. No order is needed for this. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.logic.sentences.orders
+requires:
+- atom: logic.sentences.truth
+  capability: apply
+  reason: Each sentence is translated back into a statement on numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The answers in (b) are right.
+  title: The table
+- id: s2
+  output: The formula in (c) is true in $\mathbb N$ exactly for $x=2$.
+  title: The number two
+- id: s3
+  output: The sentences in (d) say what they should.
+  title: Counting elements
+hypotheses:
+- hypothesis: $\mathbb N$ contains $0$
+  used_in:
+  - s1
+  - s2

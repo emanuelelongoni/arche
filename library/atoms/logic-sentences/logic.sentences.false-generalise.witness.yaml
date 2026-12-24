@@ -1,0 +1,28 @@
+id: logic.sentences.false-generalise.witness
+kind: witness
+cluster: logic-sentences
+status: draft
+title: Zero is zero, so everything is zero
+gist: From the assumption that x is zero one would derive that every element is zero.
+body: |-
+  *The example*
+
+  Assume $x=0$. Without the condition the rule would give $\forall x\;x=0$ from this assumption. By the rule for *if* we would have $x=0\to\forall x\;x=0$ without any assumption, and hence $\forall x\,(x=0\to\forall x\;x=0)$. Inserting $0$ and using $0=0$ would give $\forall x\;x=0$. This is false in the integers.
+
+  *Where the argument breaks*
+
+  After the assumption $x=0$ the variable $x$ no longer stands for an arbitrary element. In a structure with the elements $0$ and $1$ the assumption is true for $x=0$ only, and the conclusion $\forall x\;x=0$ is false. In the correct step nothing has been assumed about $x$, so its value may be changed without disturbing the assumptions.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.sentences.false-generalise
+requires:
+- atom: logic.sentences.soundness
+  capability: recognise
+  reason: With the condition the rule is correct.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks

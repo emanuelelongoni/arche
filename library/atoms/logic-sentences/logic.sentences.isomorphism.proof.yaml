@@ -1,0 +1,49 @@
+id: logic.sentences.isomorphism.proof
+kind: proof
+cluster: logic-sentences
+status: draft
+title: Translate element by element
+gist: The claim passes from the parts of a formula to the whole, and surjectivity is what makes the quantifiers
+  agree.
+body: |-
+  For an assignment $a$ in $M$ let $h\circ a$ be the assignment in $N$ that gives $x$ the element $h(a(x))$. We show that $M\models\varphi[a]$ if and only if $N\models\varphi[h\circ a]$.
+
+  *Step 1.* For every term $t$ we have $h(t^M[a])=t^N[h\circ a]$. For variables and constants this is the definition. It passes from $t_1,\ldots,t_k$ to $f(t_1,\ldots,t_k)$, because $h$ respects $f$.
+
+  *Step 2.* The claim holds for atomic formulas and passes to combinations with $\land$, $\lor$ and $\to$. The formula $s=t$ is true for $a$ if $s^M[a]=t^M[a]$. Since $h$ is injective, this is the case exactly if $h(s^M[a])=h(t^M[a])$, and by Step 1 this says that $s=t$ is true for $h\circ a$. For $R(t_1,\ldots,t_k)$ use that $h$ respects $R$ in both directions. For combinations the truth of the whole is computed from the truth of the parts.
+
+  *Step 3.* If the claim holds for $\varphi$, then it holds for $\forall x\,\varphi$ and $\exists x\,\varphi$. We have $h\circ(a[x\mapsto m])=(h\circ a)[x\mapsto h(m)]$. So $\varphi$ is true for $a[x\mapsto m]$ for all $m\in M$ exactly if it is true for $(h\circ a)[x\mapsto h(m)]$ for all $m\in M$. Since $h$ is surjective, $h(m)$ runs through all of $N$. The same argument with "some" in place of "all" settles $\exists x\,\varphi$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.sentences.isomorphism
+requires:
+- atom: logic.sentences.truth
+  capability: apply
+  reason: Each case of the definition is used once.
+steps:
+- id: s1
+  output: For every term $t$ we have $h(t^M[a])=t^N[h\circ a]$.
+  title: Terms
+- id: s2
+  output: The claim holds for atomic formulas and passes to combinations with $\land$, $\lor$ and $\to$.
+  title: Formulas without quantifiers
+  after:
+  - s1
+- id: s3
+  output: If the claim holds for $\varphi$, then it holds for $\forall x\,\varphi$ and $\exists x\,\varphi$.
+  title: Quantifiers
+  after:
+  - s2
+hypotheses:
+- hypothesis: $h$ is injective
+  used_in:
+  - s2
+- hypothesis: $h$ is surjective
+  used_in:
+  - s3
+- hypothesis: $h$ respects the symbols in both directions
+  used_in:
+  - s1
+  - s2

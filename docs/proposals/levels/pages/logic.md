@@ -148,6 +148,68 @@ From counting. A first element, a next one for each, and no way back: this descr
    - *Leads to* [What is compactness, and what does it build?](#compactness): There are ordered fields with numbers larger than all natural numbers. They satisfy the laws of calculation, and some bounded sets in them have no least upper bound.
    - *For the writer:* Mention the cuts of the fractions into two parts and the infinite decimals as two other ways to make the numbers, and say that the uniqueness theorem settles the question of the opening. For the square root of a, the picture is a square that is a little too small or a little too large. In the uniqueness proof a real number is known from the fractions below it. Square roots are needed at its end, to see that a map that respects sums and products also respects the order, since the positive numbers are the squares of the others. This is an idea that returns: what looks like an additional structure may be hidden in the calculation. Problem to use: `x.set.numbers.two-decimals`.
 
+<a id="sentences"></a>
+
+### What is a sentence, and when is it true?
+
+A sentence is built from fixed symbols by fixed rules, and it says nothing until a structure gives the symbols a meaning. Then its truth can be computed from the truth of its parts. The same sentence may be true in one structure and false in another. What two structures with the same shape have in common, every sentence shares. And a proof is a chain of rules that lead from true sentences to true ones, whatever the structure is.
+
+*What belongs here.* A reading belongs if it says what formulas, truth or proofs are, or what follows directly from these definitions. That every sentence without a counterexample has a proof belongs to the inquiry on truth and provability, and what can be built from the finiteness of proofs to the one on compactness.
+
+1. **What do "and", "or", "if" and "not" mean?** 1 atoms.
+   - *Answer:* Each is a table. The value of a combined statement depends only on the values of its parts. An implication is false only if its first part is true and its second false, and so it is not the same as its converse. Whatever table one writes down, "and", "or" and "not" are enough to express it, and even a single sign is.
+   - *Opening:* Four cards lie on the table: E, K, 4, 7. Each has a letter on one side and a number on the other. Someone says "if there is a vowel on one side, there is an even number on the other". Which cards must be turned to check this?
+   - *Afterwards the reader can* compute the value of a formula, and show by a table that two formulas are equivalent
+   - *Afterwards the reader can* deny an implication, and tell it from its converse
+   - *Afterwards the reader can* find a formula for a given table
+   - *Helped by* [What does a map do to the subsets of a set?](#maps): A statement about the elements of a set is a map to the set with the two truth values.
+   - *Leads to* [What are the rules of proof?](#truth): For formulas without quantifiers a table decides what is true. The surprising theorem is that a few axioms and one rule produce exactly these formulas.
+   - *For the writer:* Return to the cards after the table for "if": only E and 7 can refute the claim, since only a true first part with a false second part does. The definition of "if" is for saying "for every n: if … then" with one meaning in all cases. Name the laws of De Morgan for the denial of "and" and "or", and let the reader check them by tables. Problem to use: `x.logic.sentences.one-sign`. The tempting step from an implication to its converse breaks in the row where the first part is false. That this is the most frequent error in proofs may be said.
+2. **When is a sentence true?** 2 atoms.
+   - *Answer:* When the structure in which it is read makes it true. A language fixes the symbols, terms name elements, and formulas are statements about them. A structure gives the symbols a meaning, and truth is defined along the way in which the formula is built. It depends only on the variables that are free. A term may be put in place of a variable, if none of its variables gets caught.
+   - *Opening:* "There is a number whose square is two." True or false? It is the wrong question, and saying why takes the whole page.
+   - *Afterwards the reader can* read a formula, and tell its free variables from its bound ones
+   - *Afterwards the reader can* decide whether a sentence is true in a given structure by following the definition
+   - *Afterwards the reader can* insert a term into a formula without changing what is said
+   - *Needs* [What do "and", "or", "if" and "not" mean?](#sentences): Formulas are combined with the same signs, by the same tables.
+   - *Needs* [What can a proof by induction use?](#numbers): Proofs about all formulas are strong inductions on the number of steps.
+   - *Leads to* [What do adding, shuffling and turning have in common?](groups.md#group-laws): The laws of a group are three sentences, and a group is a structure in which they are true.
+   - *For the writer:* Draw one formula as a tree, with the terms at the leaves, and compute its truth from the leaves to the root. The signs $+$ in a formula and $+$ on the real numbers are different things: one is a mark on paper, the other a map. Say this once, clearly. The definition of truth looks as if it said nothing, since "and" is explained by "and". What it gives is that sentences become objects about which one can prove theorems. The two theorems have proofs of the same kind. Show the first in full and of the second only the step in which the condition is used. The integral with a caught variable is an example of the same accident that readers have met.
+3. **What changes if "every" and "some" change places?** 1 atoms.
+   - *Answer:* Everything. "For each there is one" lets the second thing depend on the first, so it gives a map. "There is one for all" gives a map that is constant. Only the step from the second to the first is allowed. A denial exchanges every "every" with a "some" and moves inwards.
+   - *Opening:* Every person has a mother. There is a mother of every person. Two sentences with nearly the same words. Now compare "for every point and every tolerance there is a distance" with "for every tolerance there is a distance for every point". In this form the confusion lasted for decades in the nineteenth century.
+   - *Afterwards the reader can* deny a sentence with several quantifiers without thinking about its meaning
+   - *Afterwards the reader can* find the map that a sentence of the form "for every there is" gives
+   - *Afterwards the reader can* write properties of an order as sentences
+   - *Needs* [When is a sentence true?](#sentences): The meaning of the two quantifiers is defined there.
+   - *Needs* [What does a choice function give?](#maps): Choosing one element for each of infinitely many others is the axiom of choice.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Uniform statements are what makes limits behave. There a single factor less than one serves for all points.
+   - *For the writer:* Problem to use: `x.logic.sentences.orders`, whose sentences return in the next reading. The picture for the two sentences is a table of zeros and ones: in every column there is a one, or there is a row that has only ones. The false claim breaks where the map $g$ is taken to be constant. Continuity is defined in the text of the example, and nothing more about it is needed here.
+4. **What can a language say about the elements of a structure?** 2 atoms.
+   - *Answer:* Nothing that a symmetry destroys. If a bijection respects the symbols, it respects the truth of every formula. So a set that some symmetry moves has no definition. The converse is false: a structure without symmetries has more subsets than there are formulas.
+   - *Opening:* You talk by telephone with someone who knows the complex numbers only by their sums and products. Try to explain to them which of the two square roots of $-1$ you call $i$.
+   - *Afterwards the reader can* show that two structures are not isomorphic by one sentence
+   - *Afterwards the reader can* define a set by a formula, or show by a symmetry that no formula defines it
+   - *Afterwards the reader can* explain why there are sets that no formula defines, even without any symmetry
+   - *Needs* [When is a sentence true?](#sentences): Truth in a structure is what the symmetry respects.
+   - *Needs* [What changes if "every" and "some" change places?](#sentences): The defining formulas use several quantifiers.
+   - *Helped by* [When can a map be undone?](#maps): A symmetry is a bijection of the structure with itself.
+   - *Leads to* [What does an isomorphism keep?](groups.md#homs): Isomorphic groups satisfy the same sentences. The theorem carries across without change.
+   - *Leads to* [What is compactness, and what does it build?](#compactness): The converse fails. There are structures with the same true sentences as the natural numbers that are not isomorphic to them.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](groups.md#fibres): A point that no symmetry can move is special, and where a symmetry moves every point none is. The affine line has no origin for the same reason as the ordered integers have no zero.
+   - *For the writer:* Answer the telephone question with complex conjugation. The complex numbers may be used here as pairs of real numbers with the usual product. If the reader has not met them, take the ordered integers and ask for the number $0$. This is one of the ideas that return everywhere: the symmetries of a structure and what can be said in it determine each other as far as they can. In the false claim the counting argument is the one by which Cantor showed that there are more sets of numbers than numbers. The theorem on four squares is quoted.
+5. **What is a proof?** 1 atoms.
+   - *Answer:* A finite chain of lines, each obtained from earlier ones by a rule. There are two rules for every sign, one to prove a statement with it and one to use it. They are the steps that everybody makes in proofs. Each leads from true lines to true lines in every structure. So one structure in which a sentence fails shows that it has no proof.
+   - *Opening:* Assume that $x$ is zero. Then $x$ is zero. As $x$ was arbitrary, every number is zero. Which word is wrong?
+   - *Afterwards the reader can* write a short derivation, and say in words what each step does
+   - *Afterwards the reader can* name the condition on variables that a wrong proof violates
+   - *Afterwards the reader can* show that a sentence cannot be derived, by giving a structure
+   - *Needs* [When is a sentence true?](#sentences): The rules for quantifiers insert terms, and soundness speaks of truth in structures.
+   - *Needs* [What changes if "every" and "some" change places?](#sentences): The example derives one order of the quantifiers from the other.
+   - *Leads to* [What are the rules of proof?](#truth): Are there enough rules? For formulas without quantifiers the inquiry on truth proves that whatever is true in all cases can be derived.
+   - *Leads to* [Why does a consistent theory have a model?](#truth): The same for sentences with quantifiers is Gödel's completeness theorem.
+   - *For the writer:* Put each rule beside the sentence that one writes in a proof: "assume", "let x be arbitrary", "there is such an x, call it c", "we distinguish two cases". The rules are for checking a proof without understanding it, and for proving theorems about all proofs. The opening is the false claim. It breaks at "arbitrary": something had been assumed about $x$. The completeness theorem is stated and not proved. Problem to use: `x.logic.sentences.derivable`. Its third sentence is a famous one: in every room with somebody in it there is a person such that, if this person wears a hat, everybody does.
+
 ## Languages and structures
 
 What a sentence can and cannot see.

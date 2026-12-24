@@ -1,0 +1,30 @@
+id: logic.sentences.false-substitution.witness
+kind: witness
+cluster: logic-sentences
+status: draft
+title: Something else, but not something other than itself
+gist: Inserting y for x in "there is something other than x" gives "there is something other than itself".
+body: |-
+  *The example*
+
+  Let $M=\{0,1\}$, and let $\varphi$ be $\exists y\;\neg\,y=x$. Then $\forall x\,\varphi$ is true in $M$: for each element there is another one. For the term $t=y$ the formula $\varphi[y/x]$ is $\exists y\;\neg\,y=y$. It is false.
+
+  *Where the argument breaks*
+
+  The inserted $y$ was meant as a name for some element. In its new place it is bound by $\exists y$ and no longer names this element. The term $y$ is not free for $x$ in $\varphi$.
+
+  *The same accident elsewhere*
+
+  For $F(x)=\int_0^1(x+y)\,dy=x+\frac12$ the value $F(y)$ is $y+\frac12$ and not $\int_0^1(y+y)\,dy=1$. The way out is always the same. Rename the bound variable before inserting: $\exists z\;\neg\,z=x$ becomes $\exists z\;\neg\,z=y$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.sentences.false-substitution
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: the-same-accident-elsewhere
+  title: The same accident elsewhere

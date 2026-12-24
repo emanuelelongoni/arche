@@ -1,0 +1,52 @@
+id: x.logic.sentences.one-sign.solution
+kind: solution
+cluster: logic-sentences
+status: draft
+title: Not both, and the valuation that makes everything true
+gist: Some signs keep the value true when all variables are true, and then they can never express a denial.
+body: |-
+  *The answer*
+
+  (a) $\neg p\equiv p\mid p$, and $p\land q\equiv(p\mid q)\mid(p\mid q)$, and $p\lor q\equiv(p\mid p)\mid(q\mid q)$.
+
+  *The argument*
+
+  *Step 1.* The three formulas have the right values. The value of $p\mid p$ is $0$ exactly if $p$ has the value $1$. The second formula is the denial of $p\mid q$. The third has the value $0$ exactly if $\neg p$ and $\neg q$ both have the value $1$.
+
+  *Step 2.* Every truth table is the table of a formula with $\mid$ only. By [[logic.sentences.normal-form]] there is a formula with $\neg$, $\land$ and $\lor$. Replace these signs one after the other, from the inside to the outside, by the formulas of Step 1.
+
+  *Step 3.* A formula built from variables with $\land$, $\lor$ and $\to$ has the value $1$ if all variables have the value $1$. This holds for the variables. If $A$ and $B$ have the value $1$, so have $A\land B$, $A\lor B$ and $A\to B$. But $\neg p$ has the value $0$ if $p$ has the value $1$. So no such formula is equivalent to $\neg p$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.logic.sentences.one-sign
+requires:
+- atom: logic.sentences.normal-form
+  capability: apply
+  reason: Formulas with the three signs give every table, so it is enough to express these signs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three formulas have the right values.
+  title: The three signs
+- id: s2
+  output: Every truth table is the table of a formula with $\mid$ only.
+  title: All tables
+  after:
+  - s1
+- id: s3
+  output: A formula built from variables with $\land$, $\lor$ and $\to$ has the value $1$ if all variables have
+    the value $1$.
+  title: What cannot be said
+hypotheses:
+- hypothesis: $n\ge1$
+  used_in:
+  - s2
+- hypothesis: in (b), the sign $\bot$ is not used
+  used_in:
+  - s3

@@ -1,0 +1,37 @@
+id: logic.sentences.eg-derivation
+kind: example
+cluster: logic-sentences
+status: draft
+title: A derivation, line by line
+gist: From one x for all y the rules lead to an x for each y, and the order of the steps shows why the way back
+  is closed.
+body: |-
+  Let $R$ be a relation symbol with two places, and let $\Gamma$ consist of the one sentence $\exists x\,\forall y\,R(x,y)$. We derive $\forall y\,\exists x\,R(x,y)$.
+
+  1. $\Gamma,\forall y\,R(x,y)\vdash\forall y\,R(x,y)$, an assumption.
+  2. $\Gamma,\forall y\,R(x,y)\vdash R(x,y)$, by the second rule for *every* with the term $y$.
+  3. $\Gamma,\forall y\,R(x,y)\vdash\exists x\,R(x,y)$, by the first rule for *some* with the term $x$.
+  4. $\Gamma,\forall y\,R(x,y)\vdash\forall y\,\exists x\,R(x,y)$, by the first rule for *every*. The variable $y$ is free in no assumption.
+  5. $\Gamma\vdash\exists x\,\forall y\,R(x,y)$, an assumption.
+  6. $\Gamma\vdash\forall y\,\exists x\,R(x,y)$, by the second rule for *some* from the lines 5 and 4. The variable $x$ is free neither in $\Gamma$ nor in the last formula.
+
+  *In words*
+
+  Let $x$ be such that $R(x,y)$ holds for all $y$. Take any $y$. Then $R(x,y)$, so there is an $x$ with $R(x,y)$. Since $y$ was arbitrary, this holds for every $y$.
+
+  *Why the way back fails*
+
+  Start with $\forall y\,\exists x\,R(x,y)$. One gets $\exists x\,R(x,y)$ and may assume $R(x,y)$ for a new $x$. Now $y$ is free in an assumption, and the rule for *every* may not be applied to it. No other way helps either, by [[logic.sentences.soundness]]: in the natural numbers with $R(x,y)$ for $y<x$ the first sentence is true and the second is false.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.rules
+  capability: apply
+  reason: Each line names the rule that gives it.
+parts:
+- id: in-words
+  title: In words
+- id: why-the-way-back-fails
+  title: Why the way back fails

@@ -1,0 +1,31 @@
+id: logic.sentences.definable
+kind: definition
+cluster: logic-sentences
+status: draft
+title: Definable sets
+gist: A set is definable if a formula of the language picks out its elements.
+body: |-
+  Let $M$ be a structure for a language and $k\ge1$. A set $D\subseteq M^k$ is *definable* in $M$ if there is a formula $\varphi(x_1,\ldots,x_k)$ with
+  $$D=\{(m_1,\ldots,m_k)\in M^k:M\models\varphi(m_1,\ldots,m_k)\}.$$
+
+  It is *definable with parameters from* $A\subseteq M$ if there are a formula $\varphi(x_1,\ldots,x_k,y_1,\ldots,y_l)$ and elements $b_1,\ldots,b_l\in A$ such that $D$ is the set of all $(m_1,\ldots,m_k)$ with $M\models\varphi(m_1,\ldots,m_k,b_1,\ldots,b_l)$. An element $m$ is definable if the set $\{m\}$ is.
+
+  *Examples*
+
+  The set of squares in a ring is defined by $\exists y\;y\cdot y=x$. In $\mathbb R$ with $+$ and $\cdot$ alone the order is definable: $x\le y$ holds exactly if $\exists z\;y=x+z\cdot z$. The circle is defined in $\mathbb R^2$ by $x\cdot x+y\cdot y=1$.
+
+  *Definable sets can be combined.* If $D$ and $E$ are definable subsets of $M^k$, so are $D\cap E$, $D\cup E$ and $M^k\setminus D$, by $\land$, $\lor$ and $\neg$. The image of a definable subset of $M^{k+1}$ under the projection that forgets the last entry is definable, by $\exists$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.truth
+  capability: read
+  reason: A formula with free variables is true for some elements and false for others.
+- atom: logic.sentences.free-variables
+  capability: read
+  reason: The truth depends only on the elements given to the free variables.
+parts:
+- id: examples
+  title: Examples

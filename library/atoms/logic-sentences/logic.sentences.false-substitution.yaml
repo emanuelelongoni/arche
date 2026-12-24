@@ -1,0 +1,24 @@
+id: logic.sentences.false-substitution
+kind: refuted-claim
+cluster: logic-sentences
+status: draft
+title: A true general statement stays true for every term
+gist: If a variable of the inserted term is caught by a quantifier, the formula suddenly speaks about something
+  else.
+body: |-
+  Let $\varphi$ be a formula, and let $\forall x\,\varphi$ be true in $M$. Then $\varphi[t/x]$ is true in $M$ for every term $t$ and every assignment.
+
+  *Why it is tempting*
+
+  $\forall x\,\varphi$ says that $\varphi$ holds for every element, and the value of $t$ is an element.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.sentences.substitution
+  capability: recognise
+  reason: The theorem has a condition on the term.
+parts:
+- id: why-it-is-tempting
+  title: Why it is tempting

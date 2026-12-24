@@ -1,0 +1,63 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: fibre-of-gk-to-gh
+  place: third proof
+  claim: For K ≤ H ≤ G and a in G, gK ↦ gH is well defined, the cosets gK with gH = aH are exactly the ahK with h
+    in H, and hK ↦ ahK is a bijection from the left cosets of K in H onto them, with inverse multiplication by a⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tower.lean
+    declaration: Arche.Drills.Claims.Tower.fibre_of_gk_to_gh
+    scope: 'All of the claim, for every group, finite or not: the map gK ↦ gH exists, its fibre over aH consists of
+      the ahK with h in H, and hK ↦ ahK is a bijection from the left cosets of K in H onto that fibre, whose inverse
+      sends gK to a⁻¹gK.'
+- id: chosen-names
+  place: second proof
+  claim: If A has exactly one element in each left coset of H in G and B exactly one element in each left coset of
+    K in H, then (a, h) ↦ ahK is a bijection from A × B onto the left cosets of K in G.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tower.lean
+    declaration: Arche.Drills.Claims.Tower.chosen_names
+    scope: All of the claim, for every group and all K ≤ H, with nothing finite. A is a set with exactly one element
+      in each left coset of H in G, B a subset of H with exactly one in each left coset of K in H.
+- id: two-steps-to-six
+  place: the text
+  claim: In Z the index of 6Z is 6, that of 2Z is 2, and 6Z has index 3 in 2Z. The even numbers have remainder 0,
+    2 or 4 modulo 6 and the odd ones 1, 3 or 5.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tower.lean
+    declaration: Arche.Drills.Claims.Tower.two_steps_to_six
+    scope: All of the claim. 6Z has index 6 and 2Z index 2 in Z, 6Z lies in 2Z with index 3, an integer is even exactly
+      if its remainder modulo 6 is 0, 2 or 4, and odd exactly if it is 1, 3 or 5.
+- id: nothing-between
+  place: problem
+  claim: If [G:K] is a prime and K ≤ H ≤ G then H = K or H = G. In A4 the subgroup of the powers of (1 2 3) has index
+    4, not a prime, and no subgroup of A4 lies strictly between it and A4.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tower.lean
+    declaration: Arche.Drills.Claims.Tower.nothing_between
+    scope: All of the claim. The first part is for every group, finite or not. In A_4 the powers of (1 2 3) have index
+      4, and no subgroup lies strictly between them and A_4.
+- id: intersection-tower
+  place: neighbours, easily confused
+  claim: '[G : H ∩ K] = [G:H][H : H ∩ K] for any two subgroups, and for H = K the index [G : H ∩ K] is [G:H], which
+    is not [G:H][G:K] when [G:H] is finite and larger than 1.'
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tower.lean
+    declaration: Arche.Drills.Claims.Tower.intersection_tower
+    scope: For any two subgroups of any group the left cosets of H ∩ K in G are in bijection with the pairs of a left
+      coset of H in G and one of H ∩ K in H, and the equation of numbers holds, with 0 for an infinite index. For
+      H = K the index is [G:H], and it is not [G:H][G:H] when [G:H] is finite and larger than 1.
+- id: vector-counting
+  place: neighbours, elsewhere
+  claim: For subspaces U ⊆ W ⊆ V of a finite-dimensional space over a field with q elements, dim V/U = dim V/W + dim
+    W/U, and the index of U in V as additive groups is q^(dim V/U).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/Tower.lean
+    declaration: Arche.Drills.Claims.Tower.vector_counting
+    scope: All of the claim. The equation of dimensions is proved over every field, for a space of finite dimension;
+      the index of U in V is q^(dim V/U) when the field has q elements.

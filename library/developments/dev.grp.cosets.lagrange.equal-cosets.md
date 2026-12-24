@@ -24,7 +24,8 @@ Six multiplications, and again only three sets. Again they use up the whole grou
 [^shifts]: ![shifts]
   The multiples of three, moved by $0$, by $1$ and by $2$. Moved by $3$ they would be the first row again.
 
-[^compose]: So $(1\,3)(1\,2)$ means: first swap $1$ and $2$, then swap $1$ and $3$. The result is $(1\,2\,3)$.
+[^compose]: ![strands]
+  So $(1\,3)(1\,2)$ means: first swap $1$ and $2$, then swap $1$ and $3$. The result is $(1\,2\,3)$.
 
 :::atom grp.cosets.coset | The sets we are looking at
 Let $H$ be a subgroup of a group $G$, and let $g \in G$. The [left coset][^right] of $H$ by $g$ is
@@ -34,17 +35,22 @@ $$gH = \lbrace gh : h \in H \rbrace .$$
 It contains $g$ itself, because $H$ contains $e$.
 :::
 
-[^right]: Multiplying on the other side gives the *right cosets* $Hg$. All we do here can be done on the right as well, but the two families need not be the same sets: in $S_3$, with this $H$, they are not.
+[^right]: ![sides]
+  Multiplying on the other side gives the *right cosets* $Hg$. All we do here can be done on the right as well, but the two families need not be the same sets: in $S_3$, with this $H$, they are not.
 
-::check check-01
+::drills cosets
 
 What we have noticed is really two things, and it pays to hold them apart:
 
 - the cosets cut the group into pieces: nothing is left over, and no two pieces overlap;
 - the pieces all have the same size.
 
-:::pause
-Before going on, guess: which of the two is the harder one? And which of them needs $H$ to be a subgroup, rather than any old subset?
+:::note
+*Write it down.* A guess that is only thought is soon forgotten, and then the answer seems to have been obvious. This one will come back, after the proofs, and show you what you have learned.
+:::
+
+:::write guess line
+Before going on, guess: which of the two is the harder one? And which of them is guaranteed even when $H$ is any old subset, and not a subgroup? One line is enough.
 :::
 
 ## The sizes are the easy half
@@ -64,7 +70,7 @@ That answers the question in the title, and in one line, so it is worth asking w
 
 [^habit]: When a proof ends, look for the hypothesis it never touched. Either the theorem is more general than it looked, or the real work is somewhere else.
 
-::check check-04
+::drills any-subset
 
 About $H$ we used nothing at all: the same line works for the translates $gS$ of any subset $S$. So equal sizes, alone, do not make a tidy cut. In $\mathbb{Z}/4$ the set $S = \lbrace 0, 1, 2 \rbrace$ has four translates, all with three elements, and [they overlap][^overlap].
 
@@ -75,9 +81,16 @@ Choose a set of your own, and see where it goes when it is moved.
 
 ::live translates n=12 set=0,4,8
 
+::drills tiles
+
 Whatever is special about subgroups must be in the other half: that the pieces do not overlap.
 
 ## When are two cosets the same?
+
+:::note
+![names]
+Which name one uses does not matter. What matters is to notice when two of them mean the same.
+:::
 
 The trouble with cosets is that one coset can have many names. In $S_3$ we found that $(2\,3)H$ and $(1\,3\,2)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
 
@@ -102,15 +115,30 @@ In other words, a coset can be named by any one of its elements, and by nothing 
 
 Until now all we had asked of $H$ was that it contain $e$. Here, for the first time, it had to be closed under products and inverses.
 
-:::pause
-Could some other set do as well? Let $G$ be a group and $e \in S \subseteq G$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
+::drills criterion
+
+:::note
+![circles]
+*See, do not only compare.* A test for two given cosets is useful. Whoever knows the subject sees more in it: at once, what all the cosets are.
+:::
+
+The criterion does more than compare. It says what a coset *is*. Take the non-zero complex numbers under multiplication, and for $H$ the circle of numbers with $|z| = 1$. When do $z$ and $w$ give the same coset? When $z^{-1}w$ is on the circle. Absolute values multiply, so $|z^{-1}w| = |w|/|z|$, and the condition is $|z| = |w|$. So a coset is all the numbers at one distance from $0$: a circle. We found every coset without multiplying out a single one.
+
+And look at the form of the answer. Two elements are in the same coset when they give the same answer to a question: how far from $0$ are you? Try to find the question in each of these.
+
+::drills share
+
+:::recall guess
+This is what you guessed before the proofs. Would you still say so?
+:::
+
+:::pause yes
+Could some other set do as well? Let $S$ be a subset of a group that contains $e$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
 +++
 It must. Let $s \in S$. The translate $s^{-1}S$ contains $s^{-1}s = e$, and so does $S$. They overlap, so they are the same set: $s^{-1}S = S$. This says that $s^{-1}t \in S$ for all $s$ and $t$ in $S$, which is enough for a subgroup.
 
 And a subgroup does have this property: if $x$ lies in $aH$ and in $bH$, the criterion gives $aH = xH = bH$. So the subgroups are exactly the sets containing $e$ whose different translates never overlap.
 :::
-
-::check check-02
 
 ## Two ways to see the cut
 
@@ -145,6 +173,20 @@ The relation is fine, and so are its classes. What nobody has said is that *the 
 
 The short proof is a good one once it says what its classes are. And then the two proofs meet: the fibre over $aH$ and the class of $a$ are both the set of $g$ with $gH = aH$, and both need the criterion to become $aH$. Even the free part is the same.
 
+::drills fault
+
+:::note
+*The one question in words* before the end. This is the finest point of the reading, and the easiest to read past. Saying it yourself is the only way to know that it has arrived.
+:::
+
+:::write no-escape short | Why neither telling avoids the criterion
+The map gives a cut for nothing, and so does the relation. In two or three sentences: why is the criterion for equal cosets still needed in both?
++++ hint
+What does the free part give you: some cut, or the cut into cosets?
++++
+Every map cuts $G$ into its non-empty fibres, and every equivalence relation cuts it into classes, but neither says what the pieces are. The piece containing $a$ is described as the set of $g$ with $gH = aH$. That this is the set $aH$, the thing we wanted to have cut $G$ into, is exactly the criterion.
+:::
+
 :::atom grp.order.equivalence-and-partition | Relations and partitions are the same thing
 To give an equivalence relation on a set $X$ is to give a partition of $X$. From a relation, take the classes. From a partition, call two points related when they lie in the same piece.
 :::
@@ -169,9 +211,10 @@ Most often the relation is given as: $a \sim b$ when $a^{-1}b \in H$. Now the cl
 
 [The work has not gone away; it has moved][^moved]. Each property of the relation now uses one condition for a subgroup, so we can say what breaks when a condition is dropped.
 
-[^moved]: With $aH = bH$, the properties are free and the classes cost something. With $a^{-1}b \in H$, the classes are free and the properties cost something.
+[^moved]: ![properties]
+  With $aH = bH$, the properties are free and the classes cost something. With $a^{-1}b \in H$, the classes are free and the properties cost something.
 
-::check check-03
+::drills conditions
 
 The translates of $\lbrace 0, 1, 2, \dots \rbrace$ are [nested, each strictly inside the one before][^nested]. Cosets of a subgroup can never do that.
 
@@ -188,6 +231,13 @@ Let $f : X \to Y$ be a map from a finite set, and suppose that every fibre that 
 $$|X| = m \cdot |f(X)| .$$
 :::
 
+:::note
+![missed]
+It counts the points that are reached. About the others it says nothing.
+:::
+
+::drills fibres
+
 For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. The number of cosets is called the *index* of $H$ in $G$ and written $[G:H]$. So $G$ has $[G:H] \cdot |H|$ elements, and we have proved a theorem that has a name.
 
 :::atom grp.cosets.lagrange | Lagrange’s theorem
@@ -198,7 +248,14 @@ $$|G| = [G:H] \cdot |H| .$$
 In particular, the order of $H$ divides the order of $G$.
 :::
 
-::check check-06
+:::note
+![prime]
+*First see it do something.* What a theorem forbids comes later. In a group with $7$ elements the powers of any $g \ne e$ visit every element before they return.
+:::
+
+Here is what it gives at once. Let $G$ have a prime number $p$ of elements, and take any $g \ne e$ in it. The powers of $g$ form a subgroup with more than one element, and its order divides $p$. So its order is $p$, and it is all of $G$. A group of prime order consists of the powers of any one of its elements except $e$, and we know this without having seen the group.
+
+::drills squeeze
 
 This is a strong restriction from very little. A group of order $12$ has no subgroup of order $5$, whatever the group is.
 
@@ -210,13 +267,19 @@ Take an element $g$ outside $H$. The other coset is $gH$. Where is $g^2H$? It is
 
 Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But there are eight of them, and $H$ has room for six elements.
 
+:::note
+![room]
+:::
+
 :::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
 The group $A_4$ has order $12$ and no subgroup of order $6$.
 :::
 
-Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a subgroup from a number.
+What was behind this? Let a group $G$, of any size, have a subgroup $H$ of index $2$, and let $g \notin H$. Then $g^2H \ne gH$, because $g^{-1}g^2 = g$ is not in $H$. There are only two cosets, so $g^2H = H$, and $g^2 \in H$. If $g \in H$ this is clear. [A subgroup of index $2$ contains the square of every element](/atom/grp.cosets.index-two-contains-squares), and each $3$-cycle is the square of another: $c = (c^2)^2$.
 
-::check check-05
+::drills index-two
+
+Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a subgroup from a number.
 
 ## When the group is infinite
 
@@ -224,7 +287,8 @@ The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are three infinite sets, and their s
 
 They say that an element can be found by two pieces of information: which coset it is in, and where in that coset. To say *where*, choose one element $t$ in each coset, to measure from. A set $T$ of such choices, one from each left coset, is called a [left transversal][^choice].
 
-[^choice]: Nothing singles out one $T$. For $3\mathbb{Z}$ one can take $\lbrace 0, 1, 2 \rbrace$, or just as well $\lbrace 0, 1, -1 \rbrace$. With infinitely many cosets and no rule for choosing, that some $T$ exists is an instance of the axiom of choice.
+[^choice]: ![transversal]
+  Nothing singles out one $T$. For $3\mathbb{Z}$ one can take $\lbrace 0, 1, 2 \rbrace$, or just as well $\lbrace 0, 1, -1 \rbrace$. With infinitely many cosets and no rule for choosing, that some $T$ exists is an instance of the axiom of choice.
 
 Now take any $g$. It lies in the coset $gH$, and $T$ has exactly one element $t$ there, so $g = th$ for some $h$ in $H$. Was there another way? No, for $g$ leaves no choice: $t$ has to be the element of $T$ in the coset $gH$, and then $h$ has to be $t^{-1}g$.
 
@@ -241,11 +305,16 @@ With $T = \lbrace 0, 1, 2 \rbrace$ and $H = 3\mathbb{Z}$ this is [division with 
 [^division]: ![division]
   Each integer has a column, its remainder, and a row, a multiple of three: $7 = 1 + 6$.
 
-::check check-07
+::drills place
 
 For a finite group we may also divide, and find $[G:H] = |G| / |H|$. Can the sizes of $G$ and $H$ still tell us the index when both are infinite?
 
-::check check-08
+::drills infinite
+
+:::note
+![half]
+Each integer above its double: $\mathbb{Z}$ and $2\mathbb{Z}$ matched one to one, although one is part of the other.
+:::
 
 They cannot. The subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have the same size, and so has $\mathbb{Z}$ itself, but one has index $2$ and the other index $3$.
 
@@ -270,14 +339,43 @@ The group need not be finite. If an index is infinite, the product is the size o
 
 With $K = \lbrace e \rbrace$ this gives back $|G| = [G:H] \cdot |H|$.
 
-::check check-09
+::drills tower
+
+:::note
+![pieces]
+*Nothing in front of you.* To put given lines in order one needs grammar, not the idea. Writing the proof is the real test.
+:::
+
+:::write whole-proof proof | Lagrange’s theorem, with nothing in front of you
+Let $H$ be a subgroup of a finite group $G$. Prove that $|G| = [G:H]\cdot|H|$, from the definition of a coset. Then mark the two places where it matters that $H$ is a subgroup and not just any subset.
++++ hint
+Name a map out of $G$, and ask what its fibres are.
++++ hint
+The map is $\pi(g) = gH$. You need three things about it: which set the fibre over $aH$ is, how many elements that set has, and how many values $\pi$ takes.
++++
+Let $\pi(g) = gH$. The fibre of $\pi$ over $aH$ is the set of $b$ with $bH = aH$.
+
+This set is $aH$. If $bH = aH$ then $b \in bH = aH$. **Here $e \in H$ is used**, for $b = be$. If $b = ah$ with $h \in H$, then $bH = a(hH) = aH$. **Here $hH = H$ is used**: products stay in $H$, and each $k \in H$ is $h(h^{-1}k)$.
+
+The map $h \mapsto ah$ from $H$ to $aH$ is undone by multiplying by $a^{-1}$, so the fibre has $|H|$ elements.
+
+So $G$ is cut into $[G:H]$ fibres, one for each coset, with $|H|$ elements in each. Hence $|G| = [G:H]\cdot|H|$.
+:::
 
 ## What to take with you
 
+:::note
+*Yours first.* One agrees with a list of lessons, and forgets it.
+:::
+
+:::pause
+What would you take with you? Say it to yourself in a few words, and then compare.
++++
 - A coset can be named by any of its elements, and by nothing else. This is what a subgroup has and other subsets lack, and it is why cosets do not overlap.
 - That the pieces have the same size is a separate fact, and an easier one: multiplication can be undone.
 - To show that some sets cut a larger one into pieces, look for a map of which they are the fibres. The cutting is then free, and what is left is to recognise the fibres.
 - When a proof seems too short, try it on a case where the conclusion is false. The step that breaks is the step that matters.
+:::
 
 ## Problems
 

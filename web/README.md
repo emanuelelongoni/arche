@@ -25,6 +25,7 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
 | The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
+| `library/placement/groups.yaml` | `lib/placed.ts`, `lib/next.ts` | at build |
 | `design/*.css` | `app/globals.css` | at build |
 
 The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
@@ -43,6 +44,8 @@ The plan alone says which trees, treatises, inquiries and readings there are, an
 
 **Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
 
+**What next.** `/next` finds what a reader has and proposes what to read ([the proposal](../docs/proposals/next/README.md)). `lib/study/known.ts` is the calculation alone, `lib/study/next.ts` joins it to the answers of the reader, `lib/next.ts` works out at build what the page needs, and `/next/questions/<reading>` gives the questions of one reading. `node scripts/simulate-placement.mjs 40` compares ways of asking on invented learners; run it after a change to `known.ts`.
+
 ## Checks
 
 ```sh
@@ -60,7 +63,19 @@ npm run check:pages -- http://localhost:3100
 
 ## Not here
 
-Accounts, progress, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
+Progress, comments, analytics, dark mode. What the owner sets up for accounts and for reviews is in [SETUP.md](SETUP.md).
+
+## Reviews
+
+A reader may ask for a review of a typed answer. A model looks for faults in it. It never says that an answer is correct. Only the readers named in `REVIEW_READERS` have reviews, until the reviewer has been measured, and nobody has them without `ANTHROPIC_API_KEY`.
+
+- `lib/review/exercise.ts` finds the question, a good answer and the rubric ([library/rubrics](../library/rubrics/README.md)) by the exercise's id. The browser sends only the id and what was typed.
+- `lib/review/judge.ts` holds the instructions, the request to Claude and the checks on its reply. A remark must quote the answer; one that quotes something else is dropped. The outcome is worked out from the remarks that are left. A refusal, a reply cut short or one out of form is no review.
+- `app/api/review/route.ts` lets in who may ask, 20 times in 24 hours, and keeps each review with the answer it was about in the table `study_reviews`. Nothing that says who the reader is goes to Anthropic. Deleting everything in the account deletes the reviews too.
+- `components/study/Review.tsx` shows it with the renderer for readers' words, never with the one for the library, which lets HTML through.
+- `node scripts/eval-review.mjs` runs the same code on answers whose faults are known, and says first what that would cost. See [docs/proposals/ai-review](../docs/proposals/ai-review/README.md). Run it whenever the model or the instructions change.
+
+The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
 
 ## Accounts
 
@@ -69,6 +84,7 @@ Reading needs no account. Someone who signs in, with a code sent to their email,
 - `lib/study/store.ts` is what the pages talk to. It writes to the browser first, so nothing waits for a connection. Each account has a browser database of its own; what was written while nobody was signed in has another, and is moved into the account only when its reader says so. Signing out takes the account's copy off the browser, once everything has been sent.
 - `lib/account/sync.ts` sends what has changed 1.5 seconds after it was written, and asks for news when a window comes into view and every 30 seconds while it is in use.
 - `app/api/papers/route.ts` keeps one row for each record of each reader, with a version. It takes a record only if it was made from the version it holds; otherwise the browser gets the other form, puts the two together (`merge` in `lib/study/backup.ts`, which knows the form both came from) and sends the result. So what one device rubs out goes everywhere, and what two devices write at once stays.
+- `lib/study/done.ts` does the same for the answers to exercises and for what `/next` was told. The pages keep these in localStorage, where they can be read at once; `store.ts` joins them to records named `done:…`, one for the answers of each month, and so they go into a copy and into the account.
 - `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
 - `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
 

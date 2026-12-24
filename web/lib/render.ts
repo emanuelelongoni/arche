@@ -8,8 +8,11 @@ const marked = new Marked({ gfm: true });
 export const escapeHtml = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 
+/** An index `[G : K]` is one word: without the braces TeX may end a line after the colon. */
+const INDEX = /(?<![\\\w])(?<!\\left|\\bigl|\\Bigl)\[([^[\]\\{}]+:[^[\]{}]+)\](?!\w)/g;
+
 export function tex(src: string, displayMode = false): string {
-  return katex.renderToString(src, { displayMode, throwOnError: false, strict: "ignore" });
+  return katex.renderToString(displayMode ? src : src.replace(INDEX, "{[$1]}"), { displayMode, throwOnError: false, strict: "ignore" });
 }
 
 const MATH = /\$\$([\s\S]+?)\$\$|\$([\s\S]+?)\$/g;

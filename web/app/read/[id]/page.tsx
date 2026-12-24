@@ -40,7 +40,10 @@ export default async function Read({ params }: Props) {
   const next = place && nextOf(place.inquiry, place.member.handle);
   const back = `/?at=${id}`;
   const reading = dev && readingOf(dev);
-  const certified = reading?.blocks.flatMap((b) => (b.type === "check" && b.check.lean ? [b.check] : [])) ?? [];
+  const certified =
+    reading?.blocks.flatMap((b, i) =>
+      b.type === "check" && b.check.lean ? [{ key: b.check.id, name: `Exercise ${b.check.n}`, ...b.check.lean }] : b.type === "pile" ? b.pile.lean.map((l, j) => ({ key: `${i}.${j}`, name: b.pile.title, ...l })) : [],
+    ) ?? [];
   return (
     <>
       <Header home={back}>
@@ -111,8 +114,8 @@ export default async function Read({ params }: Props) {
               <summary>Which answers a computer has proved</summary>
               <ul>
                 {certified.map((c) => (
-                  <li key={c.id}>
-                    <a href={`#${c.id}`}>Exercise {c.n}.</a> {c.lean!.scope} <code>{c.lean!.declaration}</code>
+                  <li key={c.key}>
+                    <em dangerouslySetInnerHTML={{ __html: c.name }} />. {c.scope} <code>{c.declaration}</code>
                   </li>
                 ))}
               </ul>

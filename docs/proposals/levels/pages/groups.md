@@ -634,7 +634,7 @@ It forgets its kernel and keeps the rest. Every homomorphism is a quotient follo
 
 *What belongs here.* A reading belongs if it compares a group with its image under a homomorphism, or finds all homomorphisms of a kind. The making of quotients is the inquiry before. Homomorphisms from a group to itself have their own.
 
-1. **What does an isomorphism keep?** 5 atoms.
+1. **What does an isomorphism keep?** **Exists:** `dev.grp.homs.isomorphism.what-is-kept`. 5 atoms.
    - *Answer:* Everything that can be said in terms of the multiplication: orders, commuting, the centre, the number of elements of each kind. So one difference is enough to tell two groups apart. To show that they are the same one needs a map.
    - *Opening:* Six symmetries of a triangle, six permutations of three letters, six invertible matrices over the field of two elements. Three groups or one?
    - *Afterwards the reader can* tell two groups of the same order apart by an invariant
@@ -678,7 +678,7 @@ It forgets its kernel and keeps the rest. Every homomorphism is a quotient follo
    - *Needs* [What survives of the product formula without finiteness?](#fibres): The matching of cosets without normality.
    - *Leads to* [What is a complement?](#complements): When $H$ meets $N$ trivially and $HN = G$, the subgroup $H$ is a copy of the quotient inside the group.
    - *Leads to* [Do two complete dismantlings give the same pieces?](#jordan-holder): The diamond, used on two chains at once, shows that the pieces of a group do not depend on the chain.
-6. **What are all the homomorphisms out of a cyclic group?** 5 atoms.
+6. **What are all the homomorphisms out of a cyclic group?** **Exists:** `dev.grp.homs.maps-from-cyclic.one-choice`. 5 atoms.
    - *Answer:* One for each element that satisfies the relation of the generator. A homomorphism out of $\mathbb{Z}$ is a free choice of an element of $H$, and out of $C_n$ it is a choice of an element with $h^n = e$.
    - *Opening:* How many homomorphisms are there from $C_{12}$ to $C_{18}$, and how many the other way? And how many from $C_4$ to $Q_8$?
    - *Afterwards the reader can* count homomorphisms between cyclic groups

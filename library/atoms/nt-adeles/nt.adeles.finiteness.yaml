@@ -1,0 +1,30 @@
+id: nt.adeles.finiteness
+kind: statement
+cluster: nt-adeles
+status: draft
+title: Finite class number and S-units from one compact group
+gist: The class group is finite and the units form a finitely generated group of known rank, and both follow from
+  one statement on ideles.
+body: |-
+  Let $K$ be a number field with the ring of integers $\mathcal O$.
+
+  (a) The *class group*, which is the group of the fractional ideals of $\mathcal O$ modulo the principal ones $x\mathcal O$ with $x\in K^\times$, is finite.
+
+  (b) Let $S$ be a finite set of places that contains all infinite ones. The *$S$-units* are the elements of
+  $$\mathcal O_S^\times=\{x\in K^\times:|x|_v=1\text{ for all }v\notin S\}.$$
+  The roots of unity in $K$ form a finite cyclic group $\mu$, and there are $\varepsilon_1,\ldots,\varepsilon_r\in\mathcal O_S^\times$ with $r=|S|-1$ such that every $S$-unit can be written in exactly one way as $\zeta\,\varepsilon_1^{k_1}\cdots\varepsilon_r^{k_r}$ with $\zeta\in\mu$ and $k_i\in\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know ideles.
+- atom: nt.units.integers
+  capability: read
+  reason: Know number fields and their integers.
+relations:
+- relation: generalises
+  target: nt.units.dirichlet
+  reason: The units of the ring of integers are the case without finite places.

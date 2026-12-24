@@ -2,9 +2,17 @@ id: x.lin.pivot.last
 kind: problem
 cluster: pivots
 status: draft
-body: For rational t take rows (0,2,1), (1,3,2), (2,8,5+t). Swap the first two and clear downwards.
-  Determine the determinant and when this is invertible. Try to make the last diagonal entry 1 by
-  scaling its row. Locate the failure at t = 0.
+title: The last pivot
+gist: A matrix depends on a number t, and elimination shows where t matters.
+body: |-
+  For a rational number $t$ let
+  $$A=\begin{pmatrix}0&2&1\\1&3&2\\2&8&5+t\end{pmatrix}.$$
+
+  (a) Exchange the first two rows, and then clear downwards. What is the determinant of $A$?
+
+  (b) For which $t$ is $A$ invertible?
+
+  (c) Try to make the last diagonal entry $1$ by multiplying its row by a number. What goes wrong for $t=0$?
 source:
   path: library/sources/L.p389-392.moves.json
   part: last

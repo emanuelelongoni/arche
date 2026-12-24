@@ -1,0 +1,35 @@
+id: lin.annihilate.false-always.witness
+kind: witness
+cluster: lin-annihilate
+status: draft
+title: Multiplication by the variable
+gist: Applied to the constant one, a polynomial of this operator gives the polynomial back.
+body: |-
+  Let $V=K[t]$ and $T(g)=tg$. For every $f\in K[t]$ and every $g\in V$ we have $f(T)g=fg$. With $g=1$ this is $f$. So $f(T)=0$ only for $f=0$.
+
+  *What is true*
+
+  On a space of finite dimension every operator satisfies an equation. If $T$ satisfies none, different polynomials $f$ give different operators $f(T)$, so the operators on $V$ contain a copy of $K[t]$. A copy inside $V$ on which $T$ acts as multiplication by $t$ needs more, namely one vector $v$ with $f(T)v\ne0$ for every $f\ne0$. In the example $v=1$ is such a vector.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.annihilate.false-always
+requires:
+- atom: lin.annihilate.false-always
+  capability: read
+  reason: 'Know the claim that this example refutes: does every operator satisfy an equation?'
+- atom: ring.content.polynomials
+  capability: read
+  reason: Know that a polynomial is zero only if all its coefficients are.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/L2Annihilate/Equation.lean
+  declaration: Arche.Lessons.First.L2Annihilate.Equation.false_always
+  scope: 'Over every field K, multiplication by t on K[t]: f(T)g = fg, f(T)1 = f, and f(T) = 0 only for f = 0. Also
+    that every operator in finite dimension has an equation, and that every vector of the example is f(T)1. The
+    last remark of the prose is formalised only in the form that f ↦ f(T) embeds K[t] in the operators on V; that
+    it embeds K[t] in the space V itself fails for differentiation on ℚ[x], as Vector.false_vector_by_vector in
+    the same folder shows. That the space is as small as it can be is not formalised.'

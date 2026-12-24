@@ -1,0 +1,37 @@
+id: lin.invariant.subspace
+kind: definition
+cluster: lin-invariant
+status: draft
+title: Invariant subspaces, and what a map does inside and outside them
+gist: A subspace that a map sends into itself lets the map be split into a part inside and a part on the quotient.
+body: |-
+  Let $V$ be a vector space over a field $K$. A linear map $T\colon V\to V$ from a space to itself is called an *operator* on $V$. A subspace $U$ of $V$ is *invariant* under $T$ if $Tu\in U$ for every $u\in U$. It is not required that $T$ keeps the single vectors of $U$ where they are.
+
+  The subspaces $\{0\}$ and $V$ are always invariant. So are the kernel and the image of $T$, and sums and intersections of invariant subspaces.
+
+  *Lines*
+
+  Let $v\ne0$. The line $\{cv:c\in K\}$ is invariant exactly when $Tv=\lambda v$ for some $\lambda\in K$, that is, when $v$ is an eigenvector of $T$. The value $\lambda=0$ is allowed.
+
+  *Two smaller operators*
+
+  Let $U$ be invariant. The *restriction* $T|_U\colon U\to U$ sends $u$ to $Tu$. The *induced operator* $\overline T$ on the quotient space $V/U$ sends the class $v+U$ to the class $Tv+U$. It does not depend on the choice of $v$: if $v-v'\in U$, then $Tv-Tv'=T(v-v')\in U$. For this the invariance of $U$ is needed.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Know linear maps from a space to itself.
+- atom: lin.dimension.quotient
+  capability: read
+  reason: Know the quotient space, on which the second part acts.
+- atom: lin.turn.eigen
+  capability: recognise
+  reason: Compare an eigenvector with the line that it spans.
+parts:
+- id: lines
+  title: Lines
+- id: two-smaller-operators
+  title: Two smaller operators

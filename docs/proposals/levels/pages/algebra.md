@@ -1,6 +1,6 @@
 <!-- made by tools/levels.py from the files in units/ and arcs.yaml; change those -->
 
-# Homological algebra, Lie algebras and their relatives
+# Algebras
 
 A row of young trees that share a root: linear algebra with extra structure.
 
@@ -182,7 +182,7 @@ Clifford algebras, Hopf algebras and knots.
 ### How does a solution of the Yang–Baxter equation tie a knot?
 
 1. **What is a braiding?** 4 atoms.
-   - *Needs, traced:* [What do words that never go below zero count?](combinatorics.md#count-first)
+   - *Needs, traced:* [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 2. **How does a knot get a polynomial?** *(bridge)* 5 atoms.
    - *Needs, traced:* [What does it mean for an object to have a dual?](categories.md#monoidal) · [What is a braiding?](#yang-baxter)
    - Joins: [What do strands know that permutations forget?](groups.md#braids) · [How does one prove that a knot cannot be undone?](topology.md#knots) · [Why may brackets be ignored?](categories.md#monoidal)

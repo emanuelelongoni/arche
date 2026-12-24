@@ -1,0 +1,33 @@
+id: nt.division.euclid
+kind: statement
+cluster: nt-division
+status: draft
+title: Euclid's algorithm and Bézout's identity
+gist: Repeated division with remainder finds the greatest common divisor and writes it as a combination of the two
+  numbers.
+body: |-
+  (a) Let $a,b,q,r$ be integers with $a=qb+r$. Then $a$ and $b$ have the same common divisors as $b$ and $r$. In particular $\gcd(a,b)=\gcd(b,r)$.
+
+  (b) (Euclid's algorithm) Let $a\ge0$ and $b\ge1$ be integers. Put $r_0=a$ and $r_1=b$. As long as $r_i\ne0$, divide with remainder:
+  $$r_{i-1}=q_ir_i+r_{i+1},\qquad 0\le r_{i+1}<r_i.$$
+  After finitely many divisions the remainder is $0$. If $r_{N+1}=0$ is the first remainder that is $0$, then $r_N=\gcd(a,b)$.
+
+  (c) (Bézout) For all integers $a$ and $b$ there are integers $x$ and $y$ with $ax+by=\gcd(a,b)$.
+
+  (d) For all integers $a$ and $b$ the integers of the form $ax+by$ with integers $x,y$ are exactly the multiples of $\gcd(a,b)$. Every common divisor of $a$ and $b$ divides $\gcd(a,b)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: nt.division.divides
+  capability: read
+  reason: Know what a common divisor is and that the greatest one is chosen by size.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Each stage of the algorithm divides one remainder by the next.
+relations:
+- relation: specialises
+  target: ring.euclid.algorithm
+  reason: There the algorithm runs in any domain with a Euclidean norm, and here the domain is the ring of integers
+    and the remainders are not negative.

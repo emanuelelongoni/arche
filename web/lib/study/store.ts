@@ -32,6 +32,25 @@ export interface Hand {
   strokes: Pt[][];
   width: number;
   height: number;
+  /** What a model read in it. The strokes are the original; this can always be made again. */
+  read?: Read;
+}
+/** A line of handwriting in words. */
+export interface ReadLine {
+  /** The names of its strokes (lib/handwriting/lines.ts). */
+  ink: string[];
+  /** Words with LaTeX between dollar signs, as the reader left them. */
+  text: string;
+  /** As the model gave them, so that its mistakes can be counted. */
+  said: string;
+  unsure: boolean;
+  /** Another way to read it, or nothing. */
+  other: string;
+}
+export interface Read {
+  lines: ReadLine[];
+  /** The reader has said that this is what they wrote. */
+  checked: boolean;
 }
 export interface Written {
   source: string;

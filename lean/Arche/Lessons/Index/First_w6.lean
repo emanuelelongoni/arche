@@ -16,6 +16,7 @@ import Arche.Lessons.First.W6Polynomials.Fibonacci
 import Arche.Lessons.First.W6Polynomials.IntegerValues
 import Arche.Lessons.First.W6Polynomials.MonoidRing
 import Arche.Lessons.First.W6Polynomials.Ordered
+import Arche.Lessons.First.W6Polynomials.Roots
 import Arche.Lessons.First.W6Polynomials.Shift
 import Arche.Lessons.First.W6Polynomials.Substitutions
 import Arche.Lessons.First.W6Polynomials.Universal

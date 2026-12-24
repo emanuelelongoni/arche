@@ -10,5 +10,20 @@ import Arche.Lessons.First.W9Counting.Number
 import Arche.Lessons.First.W9Counting.Overlaps
 import Arche.Lessons.First.W9Counting.Table
 import Arche.Lessons.First.W9Counting.Words
+import Arche.Lessons.First.W9Series.Bell
+import Arche.Lessons.First.W9Series.BellTriangle
+import Arche.Lessons.First.W9Series.Change
+import Arche.Lessons.First.W9Series.Cycles
+import Arche.Lessons.First.W9Series.EqualSteps
+import Arche.Lessons.First.W9Series.Golden
+import Arche.Lessons.First.W9Series.Handshakes
+import Arche.Lessons.First.W9Series.Hats
+import Arche.Lessons.First.W9Series.Invertible
+import Arche.Lessons.First.W9Series.Labelled
+import Arche.Lessons.First.W9Series.Operations
+import Arche.Lessons.First.W9Series.Orders
+import Arche.Lessons.First.W9Series.Push
+import Arche.Lessons.First.W9Series.Recurrence
+import Arche.Lessons.First.W9Series.Sicherman
 
 -- Certificates of lane w9 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w9` writes the imports.

@@ -253,6 +253,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
 5. **Why are principal ideal domains factorial?** 6 atoms.
 6. **What fails with $\sqrt{-5}$?** 5 atoms.
 7. **Is there a principal ideal domain without division?** *(tangent)* 7 atoms.
+   - *Needs, traced:* [Which numbers can be reached from two?](numbers.md#division)
 8. **How much freedom is there in the size that makes division work?** *(tangent)* 13 atoms.
 9. **What do greatest common divisors do to ideals?** *(tangent)* 10 atoms.
    - *Needs, traced:* [When does a greatest common divisor exist?](#unique-factorisation)
@@ -370,7 +371,6 @@ An ideal as a place and a ring as the functions there.
 1. **What is a completion?** 6 atoms.
    - *Needs, traced:* [When do generators at one point generate?](#local) · [What does finite generation give?](#noetherian)
 2. **When does a factorisation lift?** 5 atoms.
-   - *Needs, traced:* [What is a $p$-adic number?](numbers.md#hasse)
 3. **What does a power series look like near a zero?** 4 atoms.
    - *Needs, traced:* [What is a completion?](#completion) · [What rings do sequences form?](#first-rings) · [What does a circle know about its inside?](analysis.md#holomorphic) · [What does the content of a polynomial carry?](#polynomials) · [Why does unique factorisation pass to polynomials?](#polynomials) · [How does an integral count zeros?](analysis.md#residues) · [What happens near a hole?](analysis.md#residues)
 4. **Are fractional exponents enough?** *(tangent)* 2 atoms.

@@ -51,7 +51,7 @@ If all squares are $e$, then $(ab)^2 = e$ and $a^2b^2 = e$. So the rule for squa
 
 ## The third power
 
-Now let $x^3 = e$ for every $x$. If one tries the same, one gets $x^{-1} = x^2$. From $(ab)^{-1} = b^{-1}a^{-1}$ it follows that $(ab)^2 = b^2a^2$. Here the letters stand in the wrong order for our rule. So nothing follows about $ab$ and $ba$. Perhaps we are only not clever enough? No.
+Now let $x^3 = e$ for every $x$. If one tries the same, one gets $x^{-1} = x^2$. From $(ab)^{-1} = b^{-1}a^{-1}$ it follows that $(ab)^2 = b^2a^2$. Here the letters stand in the wrong order for our rule. So this argument does not give $ab = ba$. Is there a better one? No.
 
 :::atom grp.foundations.false-exponent-three-abelian | Twenty-seven triples
 *"A group in which $x^3 = e$ for every $x$ is abelian."*
@@ -60,7 +60,7 @@ Take the triples $(x, y, z)$ of residues modulo $3$, and multiply them by
 
 $$(x, y, z)(x', y', z') = (x + x',\ y + y',\ z + z' + xy') .$$
 
-They form a group with $27$ elements in which every third power is $e$. But it is not abelian.
+They form a group with $27$ elements and the neutral element $(0, 0, 0)$. Every element satisfies $x^3 = e$. But the group is not abelian.
 :::
 
 :::pause
@@ -81,10 +81,14 @@ Let us look at the rules $(ab)^n = a^nb^n$ for other integers $n$. For $n = 0$ a
 For all $a$ and $b$ and every integer $n$ we have $(ab)^n = a(ba)^{n-1}b$. So $(ab)^n = a^nb^n$ holds exactly when $(ba)^{n-1} = a^{n-1}b^{n-1}$.
 :::
 
-For $n \ge 1$ one sees it if one writes $abab \cdots ab$ and moves the brackets by one letter. For all $n$ one uses $ab = a(ba)a^{-1}$. So $(ab)^n = a(ba)^na^{-1} = a(ba)^{n-1}(ba)a^{-1} = a(ba)^{n-1}b$.
+For $n \ge 1$ one sees it if one writes $abab \cdots ab$ and moves the brackets by one letter. For all $n$ one uses $ab = a(ba)a^{-1}$. In a power of $a(ba)a^{-1}$ the inner $a^{-1}a$ cancel, and for negative $n$ one takes inverses. So
+
+$$(ab)^n = a(ba)^na^{-1} = a(ba)^{n-1}(ba)a^{-1} = a(ba)^{n-1}b .$$
+
+And $a^nb^n = a \cdot a^{n-1}b^{n-1} \cdot b$. Cancel $a$ on the left and $b$ on the right.
 
 :::atom grp.foundations.eg-power-laws-in-s3 | Six permutations
-In $S_3$ the rule $(ab)^n = a^nb^n$ holds for all $a$ and $b$ [exactly when][^sixes] $n$ leaves the remainder $0$ or $1$ on division by $6$.
+In $S_3$, the group of the permutations of $1, 2, 3$, the rule $(ab)^n = a^nb^n$ holds for all $a$ and $b$ [exactly when][^sixes] $n$ leaves the remainder $0$ or $1$ on division by $6$.
 :::
 
 [^sixes]: ![sixes]
@@ -96,9 +100,9 @@ Why does the rule hold for $n = 6$ and for $n = 7$ in $S_3$?
 The elements of $S_3$ have the orders $1$, $2$ and $3$. So $x^6 = e$ and $x^7 = x$ for every $x$. For $n = 6$ both sides of the rule are $e$. For $n = 7$ both sides are $ab$.
 :::
 
-For the other remainders take $t = (1\,2)$ and $u = (1\,3)$. The product $tu$ has order $3$. If $n$ is even, $t^nu^n = e$. But $(tu)^n = e$ only if $3$ divides $n$. If $n$ is odd, $t^nu^n = tu$. But $(tu)^n = tu$ only if $3$ divides $n - 1$. So $n$ is even and divisible by $3$, or $n$ is odd and $n - 1$ is divisible by $3$. These are the remainders $0$ and $1$ modulo $6$.
+In the same way it holds for all $n = 6q$ and $n = 6q + 1$. For the other remainders let $t = (1\,2)$ exchange $1$ and $2$, and let $u = (1\,3)$ exchange $1$ and $3$. Do first $u$ and then $t$. Then $1$ goes to $3$, $3$ to $2$ and $2$ to $1$. So $tu$ has order $3$. If $n$ is even, $t^nu^n = e$. But $(tu)^n = e$ only if $3$ divides $n$. If $n$ is odd, $t^nu^n = tu$. But $(tu)^n = tu$ only if $3$ divides $n - 1$. So $n$ is even and divisible by $3$, or $n$ is odd and $n - 1$ is divisible by $3$. These are the remainders $0$ and $1$ modulo $6$.
 
-So one rule with $n \ge 3$ does not make a group abelian.
+So one rule with $n \ge 3$ need not make a group abelian. The exponent $n = 6$ is an example. What about $n = -1$? The rule $(ab)^{-1} = a^{-1}b^{-1}$ says that $b^{-1}a^{-1} = a^{-1}b^{-1}$, so all inverses commute, and every element is an inverse. This rule does make a group abelian.
 
 :::atom grp.foundations.false-one-exponent-law-forces-abelian | One exponent
 *"If the rule $(ab)^n = a^nb^n$ holds for all $a$ and $b$ and some $n$ other than $0$ and $1$, the group is abelian."*
@@ -128,7 +132,7 @@ $(ab)^{n+1} = (ab)^nab = a^nb^nab$, and $(ab)^{n+1} = a^{n+1}b^{n+1} = a^nab^nb$
 As we have just seen, the rules for $n$ and $n + 1$ give $b^na = ab^n$. In the same way the rules for $n + 1$ and $n + 2$ give $b^{n+1}a = ab^{n+1}$. So $a$ commutes with $b^n$ and with $b^{n+1}$. Then it also commutes with $b^{n+1}(b^n)^{-1} = b$.
 :::
 
-So each pair of neighbours says that a power is well behaved. Two powers whose exponents differ by $1$ are needed to reach $b$ itself.
+So each pair of neighbours says that $a$ commutes with one power of $b$. Two powers whose exponents differ by $1$ are enough to reach $b$ itself.
 
 ## The rule for cubes
 
@@ -148,18 +152,20 @@ $(ab)^3 = a^3b^3 = b^3a^3 = (ba)^3$, since cubes commute with everything. And if
 
 So the $27$ triples are no accident. If the rule for cubes holds in a group that is not abelian, this group has elements of order $3$.
 
-## How large is a group of involutions?
+## How large is a group in which every square is $e$?
 
 Back to the groups in which $x^2 = e$ for all $x$. The group of the rectangle has four elements. Is there one with six?
 
 :::atom grp.foundations.exponent-two-order | Powers of two
-Let $G$ be a finite group with $x^2 = e$ for all $x$. Then there are $k \ge 0$ and elements $a_1, \ldots, a_k$ such that each element of $G$ is in exactly one way a product of some of them, each used at most once. So $|G| = 2^k$. Two such groups are isomorphic exactly when they have equally many elements.
+Let $G$ be a finite group with $x^2 = e$ for all $x$. Then there are $k \ge 0$ and elements $a_1, \ldots, a_k$ such that each element of $G$ is in exactly one way a product of some of them, each used at most once. So $|G| = 2^k$. The product of no elements is $e$. Two such groups are isomorphic exactly when they have equally many elements.
 :::
+
+Two groups are *isomorphic* if there is a bijection between them that respects products.
 
 :::atom grp.foundations.exponent-two-order.proof-each-new-generator-doubles | Each new element doubles
 We know that $G$ is abelian. Let $H$ be a subgroup, and let $a$ be an element outside $H$. Let $aH$ be the set of all $ah$ with $h$ in $H$.
 
-It has as many elements as $H$. It has no element in common with $H$, for if $ah = h'$, then $a = h'h^{-1}$ would lie in $H$. And $H$ and $aH$ together are closed under products, since $ah \cdot ah' = a^2hh' = hh'$. So they form a subgroup with [twice as many elements][^doubling].
+It has as many elements as $H$. It has no element in common with $H$, for if $ah = h'$, then $a = h'h^{-1}$ would lie in $H$. And $H$ and $aH$ together are closed under products, since $h \cdot ah' = a \cdot hh'$ and $ah \cdot ah' = a^2hh' = hh'$. So they form a subgroup with [twice as many elements][^doubling].
 
 [^doubling]: ![doubling]
   From one element to two, four and eight. In each step the new half is the old one, multiplied by a new element.
@@ -174,7 +180,7 @@ So there is no such group with six elements, and for each $k$ there is essential
 :::pause
 Why does the doubling not work for the $27$ triples, with tripling in place of doubling?
 +++
-We used that $G$ is abelian, to write $ah \cdot ah'$ as $a^2hh'$. If $a$ and $h$ do not commute, the parts $H$, $aH$ and $a^2H$ together need not be closed under products.
+We used that $G$ is abelian, to write $ah \cdot ah'$ as $a^2hh'$. If $a$ and $h$ do not commute, the parts $H$, $aH$ and $a^2H$ together need not be closed under products. For example let $H$ consist of the triples $(0, y, 0)$, and let $a = (1, 0, 0)$. Then $(0, 1, 0) \cdot a = (1, 1, 0)$. But the elements of $aH$ are the triples $(1, y, y)$. So $(1, 1, 0)$ lies in none of the three parts.
 :::
 
 ## What to take with you
@@ -187,12 +193,12 @@ We used that $G$ is abelian, to write $ah \cdot ah'$ as $a^2hh'$. If $a$ and $h$
 
 ## Problems
 
-In the third problem $D_4$ is the group of the eight symmetries of a square, and $Q_8$ is the group of the quaternions $\pm 1, \pm i, \pm j, \pm k$. In the last one you may use that a group with $9$ elements is abelian, that a finite group whose order is divisible by a prime $p$ has an element of order $p$, and that a group is abelian if its quotient by the centre is cyclic.
+In the first problem $S_4$ is the group of the permutations of $1, 2, 3, 4$. In the third one $D_4$ is the group of the eight symmetries of a square, and $Q_8$ is the group of the quaternions $\pm 1, \pm i, \pm j, \pm k$, with $i^2 = j^2 = k^2 = -1$ and $ij = k = -ji$. Some of the first two parts of that problem you know already, and $L(S_3)$ too.
 
-::problem x.grp.foundations.exponents.10
+::problem x.grp.foundations.exponents.15
 
 ::problem x.grp.foundations.mixed-sheet.05
 
 ::problem x.grp.foundations.exponents.16
 
-::problem x.grp.foundations.exponents.17
+::problem x.grp.foundations.exponents.18

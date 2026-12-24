@@ -39,10 +39,10 @@ Can the first place that you meet again be another one than the start?
 No. Suppose $g^i = g^j$ with $0 < j < i$. Multiply by $g^{-1}$. Then $g^{i-1} = g^{j-1}$, so there was an earlier meeting. Go on like this until you reach $g^{i-j} = e$. The walk was back at the start before it came to $g^i$.
 :::
 
-So a walk in a group [has no tail][^tail]. It is a circle, or it never comes back. So we need only one number.
+So a walk in a group [has no tail][^tail]. It is a circle, or it never comes back. So one number describes the walk: the length of the circle.
 
 [^tail]: ![tail]
-  A circle through $e$ is possible, and so is a line without end. A circle with a tail is not possible in a group.
+  Three shapes: a circle through $e$, a line without end, and a circle with a tail.
 
 :::atom grp.foundations.order-of-element | The order of an element
 Let $g$ be an element of a group. If $g^k = e$ for some $k \ge 1$, the least such $k$ is the *order* of $g$. We write $|g|$ for it. If there is no such $k$, then $g$ has *infinite order*, $|g| = \infty$.
@@ -55,11 +55,11 @@ Among the invertible real $2 \times 2$ matrices, the quarter turn
 
 $$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$$
 
-has order $4$. Its powers are $I, A, A^2, A^3$, and then they repeat. The matrix
+has order $4$. For $A^2 = -I$, so $A^4 = I$, and none of $A$, $A^2 = -I$, $A^3 = -A$ is $I$. The matrix
 
 $$B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad B^m = \begin{pmatrix} 1 & m \\ 0 & 1 \end{pmatrix},$$
 
-has infinite order.
+has infinite order, since $B^m \neq I$ for every $m \ge 1$.
 :::
 
 ## Which powers agree?
@@ -94,13 +94,13 @@ On the clock $12 \cdot 6 = 0$, but $6$ has order $2$. The equation $g^k = e$ onl
 :::pause
 You know that $g^{12} = e$. Which powers of $g$ do you have to calculate to be sure that the order is $12$?
 +++
-The order divides $12$. If it is not $12$, it divides $6$ or $4$. So it is enough to see that $g^6 \neq e$ and $g^4 \neq e$. In general, if $g^k = e$, one tests $g^{k/p}$ for each prime $p$ that divides $k$.
+The order divides $12$. If it is not $12$, it divides $6$ or $4$. So it is enough to see that $g^6 \neq e$ and $g^4 \neq e$. In general let $g^k = e$ with $k \ge 1$. If $g^{k/p} \neq e$ for each prime $p$ that divides $k$, the order is $k$. For a proper divisor of $k$ divides one of the numbers $k/p$.
 :::
 
 ## In a finite group everyone comes back
 
 :::atom grp.foundations.finite-group-is-torsion | Finite groups
-In a finite group $G$ every element has finite order, and $|g| \le |G|$.
+Let $|G|$ be the number of elements of $G$, also called the *order* of $G$. In a finite group $G$ every element has finite order, and $|g| \le |G|$.
 :::
 
 :::atom grp.foundations.finite-group-is-torsion.proof-two-powers-coincide | One place too few
@@ -123,10 +123,10 @@ Take all infinite sequences of zeros and ones, and add them place by place modul
 
 Back to the clock. The hour $k$ is the $k$-th multiple of the hour $1$, which has order $12$. So our question is this. If $g$ has order $n$, what is the order of $g^k$?
 
-We look for the least $m \ge 1$ with $g^{km} = e$. That is the least $m$ for which $n$ divides $km$. So it has become a question about integers.
+We look for the least $m \ge 1$ with $g^{km} = e$. That is the least $m \ge 1$ for which $n$ divides $km$. So it has become a question about integers.
 
 :::atom grp.foundations.order-of-power | The order of a power
-1. If $|g| = n$ is finite, then
+1. If $|g| = n$ is finite, then (with $\gcd(n, 0) = n$)
 $$|g^k| = \frac{n}{\gcd(n, k)} .$$
 2. If $|g|$ is infinite and $k \neq 0$, then $|g^k|$ is infinite.
 :::
@@ -136,13 +136,13 @@ Let $d = \gcd(n, k)$, and write $n = dn'$ and $k = dk'$. Then $n'$ and $k'$ have
 
 $$n \mid km \iff n' \mid k'm \iff n' \mid m .$$
 
-First we have divided by $d$. In the second step we have used that $n'$ and $k'$ have no common divisor. So the least $m$ is $n'$, and this is $n/d$.
+First we have divided by $d$. In the second step we have used that $n'$ and $k'$ have no common divisor except $1$ and $-1$. So the least $m \ge 1$ is $n'$, and this is $n/d$.
 
 If $|g|$ is infinite and $(g^k)^m = e$, then $km = 0$. As $k \neq 0$, we get $m = 0$.
 :::
 
 :::atom grp.foundations.eg-orders-of-residues-mod-12 | All the hours
-The order of the hour $k$ is $12/\gcd(12, k)$.
+The order of the hour $k$ is $12/\gcd(12, k)$. So in steps of $k$ hours one visits $12/\gcd(12, k)$ hours.
 
 | hour | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -165,7 +165,7 @@ Let $|g| = n$ be finite, and let $\langle x \rangle$ be the set of all powers of
 3. All powers of $g$ are powers of $g^k$ exactly when $\gcd(n, k) = 1$.
 :::
 
-For the first part, $k$ is a multiple of $d$. So each power of $g^k$ is a power of $g^d$. Both sets have $n/d$ elements. So they are equal. If the greatest common divisors of $j$ and $k$ with $n$ are equal, the sets are equal by the first part. If the sets are equal, they have equally many elements, so the orders are equal, and so are the greatest common divisors. The third part is the second one with $j = 1$.
+An element $x$ of finite order has exactly $|x|$ different powers. So $\langle x \rangle$ has $|x|$ elements. For the first part, $k$ is a multiple of $d$. So each power of $g^k$ is a power of $g^d$. The element $g^k$ has order $n/d$, and so has $g^d$, since $d$ divides $n$. So both sets have $n/d$ elements, and they are equal. If the greatest common divisors of $j$ and $k$ with $n$ are equal, the sets are equal by the first part. If the sets are equal, they have equally many elements, so the orders are equal, and so are the greatest common divisors. The third part is the second one with $j = 1$.
 
 :::pause
 Let $|g| = 100$. What is the order of $g^{35}$? Is $g^5$ a power of $g^{35}$?
@@ -184,7 +184,7 @@ How many powers $x$ of $g$ satisfy $x^8 = e$, if $g$ has order $12$? For $x = g^
 Let $|g| = n$ be finite, let $m$ be an integer, and let $d = \gcd(m, n)$. Exactly $d$ powers $x$ of $g$ satisfy $x^m = e$. They are the powers of $g^{n/d}$.
 :::
 
-For $x = g^j$ the equation says that $n$ divides $jm$. As before, this holds exactly when $n/d$ divides $j$.
+For $x = g^j$ the equation says that $n$ divides $jm$. As before, this holds exactly when $n/d$ divides $j$. So the solutions are the powers of $g^{n/d}$. This element has order $d$, so there are $d$ of them.
 
 :::atom grp.foundations.eg-powers-of-an-element-of-order-100 | Order one hundred
 Let $|g| = 100$. The powers $x$ of $g$ with $x^{15} = e$ are $e, g^{20}, g^{40}, g^{60}, g^{80}$, since $\gcd(100, 15) = 5$. The powers of order $10$ are $g^{10}, g^{30}, g^{70}, g^{90}$.
@@ -208,20 +208,20 @@ The orders are $1$, $2$ and $3$. So $x^n = e$ for all $x$ exactly when $n$ is di
 A group has an exponent exactly when all its elements have finite order and only finitely many different orders occur. Then the exponent is the least common multiple of these orders. So every finite group has one.
 :::
 
-For $x^n = e$ says that $|x|$ divides $n$. So the $n \ge 1$ with $x^n = e$ for all $x$ are the positive common multiples of all orders.
+For $x^n = e$ says that $|x|$ divides $n$. So the $n \ge 1$ with $x^n = e$ for all $x$ are the positive common multiples of all orders. If there is one, every order divides it, so only finitely many orders occur. Conversely, finitely many positive integers always have a common multiple, for instance their product.
 
 ## What to take with you
 
 - Bring an equation between powers to the form $g^k = e$. Then it is a question about divisibility.
-- If you know one positive exponent $k$ with $g^k = e$, the order divides it. Test the exponents $k/p$ for the primes $p$ that divide $k$.
-- To find something about $g^k$, look at $\gcd(n, k)$, where $n$ is the order of $g$.
+- If you know one exponent $k \ge 1$ with $g^k = e$, the order divides it. Test the exponents $k/p$ for the primes $p$ that divide $k$.
+- If $g$ has the finite order $n$ and you want to know something about $g^k$, look at $\gcd(n, k)$.
 - If there are more names than things, two names mean the same thing. This is how one shows that something comes back.
 
 ## Problems
 
 In the third problem you have to find the mistake in a proof. In the last one, try the example first. Then guess the general rule before you prove it.
 
-::problem x.grp.foundations.order-of-power.04
+::problem x.grp.foundations.order-of-power.03
 
 ::problem x.grp.foundations.order-of-power.06
 

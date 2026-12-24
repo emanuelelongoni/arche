@@ -16,11 +16,11 @@ assumes:
 Take the residues modulo $12$ under addition. The residue $4$ has order $3$, since $4, 8, 0$ are its multiples. The residue $6$ has order $2$. Their sum is $10$, and its multiples are [$10, 8, 6, 4, 2, 0$][^ten]. So it has order $6$, the product of the two orders.
 
 [^ten]: ![ten]
-  The steps of $10$ visit $0$ and $6$, the multiples of $6$ (dark dots). They visit $4$ and $8$ (hollow dots), which are multiples of $4$, and two more places (light dots).
+  The steps of $10$ visit $0$ and $6$, the multiples of $6$ (dark dots). They visit $4$ and $8$ (hollow dots), which are multiples of $4$, and two more places (green dots).
 
 Now take $3$ and $9$. Both have order $4$. But $3 + 9 = 0$ has order $1$. And $3 + 3 = 6$ has order $2$.
 
-So the order of the sum does not depend only on the two orders. But they cannot say nothing at all. What do they say?
+So the two orders do not decide the order of the sum. But they must say something about it. What do they say?
 
 ## Powers of a product
 
@@ -42,16 +42,16 @@ For the second part, $(ab)^{n+1} = (ab)^nab = a^nb^nab = a^nab^nb = a^{n+1}b^{n+
 From now on let $|a| = m$ and $|b| = n$ be finite, and let $ab = ba$.
 
 :::pause
-Find an exponent $k \ge 1$ with $(ab)^k = e$, as small as you can, that works for all such $a$ and $b$.
+Find an exponent $k \ge 1$ with $(ab)^k = e$ that works for all such $a$ and $b$. Can you do better than $k = mn$?
 +++
-$(ab)^k = a^kb^k$. This is certainly $e$ if both $m$ and $n$ divide $k$. The least such $k$ is $\operatorname{lcm}(m, n)$.
+$(ab)^k = a^kb^k$. This is certainly $e$ if both $m$ and $n$ divide $k$. The least such $k$ is the least common multiple $\operatorname{lcm}(m, n)$.
 :::
 
 So the order of $ab$ divides $\operatorname{lcm}(m, n)$. This is a bound from above. The example $3 + 9 = 0$ shows that the order can be much smaller. It can happen that $a^kb^k = e$ although neither $a^k$ nor $b^k$ is $e$. Then they are inverse to each other.
 
 ## Orders without a common divisor
 
-If the two orders have no common divisor except $1$, this cannot happen. How does one see it?
+Two integers are called *coprime* if they have no common divisor except $1$ and $-1$. If the two orders are coprime, this cannot happen. How does one see it?
 
 Let $(ab)^k = e$, so $a^kb^k = e$. We would like to get rid of $b$.
 
@@ -71,7 +71,7 @@ First, $(ab)^{mn} = a^{mn}b^{mn} = e$. So $|ab|$ divides $mn$.
 Now let $(ab)^k = e$. Raise this to the power $n$. Then $e = a^{kn}b^{kn} = a^{kn}$. So $m$ divides $kn$. As $m$ and $n$ have no common divisor except $1$, it divides $k$. In the same way, raising to the power $m$, one sees that $n$ divides $k$. So $mn$ divides $k$, again since $\gcd(m, n) = 1$. With $k = |ab|$ this shows that $mn$ divides $|ab|$.
 :::
 
-To get $a$ back from $ab$, use integers $u$ and $v$ with $um + vn = 1$. Then $(ab)^{vn} = a^{vn}b^{vn} = a^{vn} = a^{1 - um} = a$.
+To get $a$ back from $ab$, use integers $u$ and $v$ with $um + vn = 1$. Then $(ab)^{vn} = a^{vn}b^{vn} = a^{vn} = a^{1 - um} = a$. In the same way $(ab)^{um} = b$.
 
 This works for several elements too, one after the other.
 
@@ -79,6 +79,8 @@ This works for several elements too, one after the other.
 Let $a_1, \ldots, a_r$ commute with each other, and let their orders $n_1, \ldots, n_r$ be finite. If no two of these orders have a common divisor greater than $1$, then
 $$|a_1a_2 \cdots a_r| = n_1n_2 \cdots n_r .$$
 :::
+
+For $a_1a_2 \cdots a_{r-1}$ has the order $n_1 \cdots n_{r-1}$, if we have already come so far. It commutes with $a_r$, and $n_1 \cdots n_{r-1}$ and $n_r$ are coprime. So the theorem on two elements gives the next step.
 
 ## The general case
 
@@ -108,7 +110,7 @@ Here the orders are those in the residues modulo $12$.
 | $1$ | $2$ | $12$ | $6$ | $12$ | $2$ | $4$ |
 :::
 
-In the second and in the third row the orders of $a$ and $b$ are the same, $6$ and $3$. In one of them the lower bound is reached and in the other the upper one. In the last two rows the order lies strictly between the bounds. So one cannot improve much if one knows only $m$ and $n$.
+In the second and in the third row the orders of $a$ and $b$ are the same, $6$ and $3$. In one of them the lower bound is reached and in the other the upper one. So for the orders $6$ and $3$ neither bound can be improved. For other orders one can sometimes say more, as the last problem shows. In the last two rows the order lies strictly between the bounds.
 
 :::atom grp.foundations.false-commuting-product-order-is-lcm | The usual mistake
 *"If $ab = ba$, then $|ab| = \operatorname{lcm}(|a|, |b|)$."*
@@ -116,31 +118,35 @@ In the second and in the third row the orders of $a$ and $b$ are the same, $6$ a
 Take $b = a^{-1}$ for some $a \neq e$ of finite order. Then $|a| = |b|$, but $ab = e$ has order $1$.
 :::
 
-And when is the order of the product equal to the product of the orders?
-
-:::atom grp.foundations.product-order-forces-pairwise-coprime | Only for coprime orders
-Let $a_1, \ldots, a_r$ commute with each other and have the finite orders $n_1, \ldots, n_r$. If $|a_1 \cdots a_r| = n_1 \cdots n_r$, then no two of the orders have a common divisor greater than $1$.
-:::
-
-For the order of the product divides the least common multiple of the orders. If two of them have a common divisor greater than $1$, this multiple is smaller than their product.
+For several elements the upper bound looks the same.
 
 :::atom grp.foundations.order-of-several-commuting-product | The upper bound for several
 Let $a_1, \ldots, a_r$ commute with each other and have the finite orders $n_1, \ldots, n_r$. Then $|a_1 \cdots a_r|$ divides $\operatorname{lcm}(n_1, \ldots, n_r)$.
 :::
 
+For if $k$ is a common multiple of the orders, then $(a_1 \cdots a_r)^k = a_1^k \cdots a_r^k = e$.
+
+When is the order of the product as large as the product of the orders?
+
+:::atom grp.foundations.product-order-forces-pairwise-coprime | Only for coprime orders
+Let $a_1, \ldots, a_r$ commute with each other and have the finite orders $n_1, \ldots, n_r$. If $|a_1 \cdots a_r| = n_1 \cdots n_r$, then no two of the orders have a common divisor greater than $1$.
+:::
+
+The order of the product divides the least common multiple of the orders. If two of them have a common divisor greater than $1$, this multiple is smaller than their product.
+
 ## An element whose order is the least common multiple
 
 The product $ab$ may fail to have the order $L = \operatorname{lcm}(m, n)$. But we are free to take powers of $a$ and $b$ first. Can one always reach $L$ in this way?
 
-We know how to multiply orders that have no common divisor. So write $L$ as such a product, $L = m'n'$, with $m'$ taken from $m$ and $n'$ taken from $n$. Let $|a| = 12 = 2^2 \cdot 3$ and $|b| = 90 = 2 \cdot 3^2 \cdot 5$, for example. Then $L = 2^2 \cdot 3^2 \cdot 5$. [Take each prime from the side][^primes] where it has the larger exponent.
+We know how to multiply orders that have no common divisor. So write $L$ as such a product, $L = m'n'$, with $m'$ taken from $m$ and $n'$ taken from $n$. Let $|a| = 60 = 2^2 \cdot 3 \cdot 5$ and $|b| = 90 = 2 \cdot 3^2 \cdot 5$, for example. Then $L = 180 = 2^2 \cdot 3^2 \cdot 5$. [Take each prime from the side][^primes] where it has the larger exponent. If both exponents are equal, as for $5$, take it from the left.
 
 [^primes]: ![primes]
-  The primes in $12$ and in $90$, one dot for each factor. The dots with a frame are taken: $4$ on the left and $45$ on the right.
+  The primes in $60$ and in $90$, one dot for each factor. The dots with a frame are taken: $4$ and $5$ on the left, $9$ on the right.
 
 :::pause
-Which powers of $a$ and $b$ have the orders $4$ and $45$? What is the order of their product?
+Find a power of $a$ of order $20$ and a power of $b$ of order $9$. What is the order of their product?
 +++
-$a^3$ has order $12/3 = 4$, and $b^2$ has order $90/2 = 45$. They commute, and $4$ and $45$ have no common divisor except $1$. So $a^3b^2$ has order $180$, and this is $\operatorname{lcm}(12, 90)$.
+$a^3$ has order $60/3 = 20$, and $b^{10}$ has order $90/10 = 9$. They commute, and $20$ and $9$ are coprime. So $a^3b^{10}$ has order $180$, and this is $\operatorname{lcm}(60, 90)$.
 :::
 
 :::atom grp.foundations.element-of-lcm-order | One can always reach it
@@ -157,22 +163,22 @@ Now $a^{m/m'}$ has order $m'$, and $b^{n/n'}$ has order $n'$. They commute, and 
 Let $|a| = 4$ and $|b| = 6$. The prime $2$ is taken from $4$, and the prime $3$ from $6$. So $m' = 4$ and $n' = 3$, and $ab^2$ has order $12$. For $a = 3$ and $b = 2$ modulo $12$ this is $3 + 2 \cdot 2 = 7$, and $7$ has order $12$.
 :::
 
+The change can be necessary. Modulo $30$ the residue $5$ has order $6$, and $3$ has order $10$. Their sum $8$ has only the order $15$. But $5 + 2 \cdot 3 = 11$ has order $30$.
+
 ## If they do not commute
 
 Everything began with $(ab)^k = a^kb^k$. What is left if $a$ and $b$ do not commute?
 
 :::pause
-In $S_3$ let $s = (1\,2)$, $t = (2\,3)$ and $c = (1\,2\,3)$, and read products from right to left. Find the orders of $st$ and of $sc$.
+In $S_3$, the group of the permutations of $1, 2, 3$, let $s = (1\,2)$ and $t = (2\,3)$. Each exchanges two numbers. Let $c = (1\,2\,3)$, which sends $1$ to $2$, $2$ to $3$ and $3$ to $1$. Read products from right to left. Find the orders of $st$ and of $sc$.
 +++
-$st = (1\,2\,3)$ has order $3$. But $s$ and $t$ have order $2$, so $3$ does not divide the least common multiple. And $sc = (2\,3)$ has order $2$, although $2$ and $3$ have no common divisor and one might expect $6$.
+$st = (1\,2\,3)$ has order $3$. But $s$ and $t$ have order $2$, and $3$ does not divide $\operatorname{lcm}(2, 2) = 2$. And $sc = (2\,3)$ has order $2$. For commuting elements of the orders $2$ and $3$ it would be $6$.
 :::
 
-So both bounds fail.
-
-:::atom grp.foundations.false-coprime-orders-without-commuting | The lower bound
+:::atom grp.foundations.false-coprime-orders-without-commuting | Coprime orders without commuting
 *"If $|a| = m$ and $|b| = n$ have no common divisor except $1$, then $|ab| = mn$."*
 
-In $S_3$ the elements $(1\,2)$ and $(1\,2\,3)$ have the orders $2$ and $3$. Their product $(1\,2)(1\,2\,3) = (2\,3)$ has order $2$.
+The elements $s$ and $c$ of $S_3$ have the orders $2$ and $3$, and $sc$ has order $2$.
 :::
 
 It can be worse than this.
@@ -186,20 +192,20 @@ On the real line let $s(x) = -x$ and $r(x) = 1 - x$. These are reflections in th
 [^mirrors]: ![mirrors]
   First $r$, the reflection in $\frac12$, and then $s$, the reflection in $0$. The point $2$ goes to $-1$ and then to $1$.
 
-If you stand between two mirrors, you see this group. There are infinitely many pictures of you.
+If you stand between two parallel mirrors, you see infinitely many pictures of yourself. The products of $s$ and $r$ carry you to all of them, and so they form an infinite group, although it is made from two elements of order $2$.
 
 ## What to take with you
 
 - If elements commute, one can sort a product. Ask first whether they do.
-- To make one factor disappear from an equation, raise it to the power of the order of this factor.
+- To make one of two commuting factors disappear from an equation, raise it to the power of the order of this factor.
 - A bound that comes from divisibility has two sides: what does the order divide, and what divides the order? Try small examples to see whether the bounds are reached.
-- If the product has not the order that you want, change the factors first. Orders without a common divisor multiply.
+- If the product does not have the order that you want, change the factors first. If elements commute and their orders are coprime, the orders multiply.
 
 ## Problems
 
-For the third problem, the exponent $\exp(G)$ is the least $n \ge 1$ with $x^n = e$ for all $x$ in $G$. It is the least common multiple of the orders of the elements. In the last one $v_p(x)$ is the exponent of the prime $p$ in $x$.
+In the first problem $(\mathbb{Z}/31)^\times$ is the group of the residues $1, \ldots, 30$ modulo $31$ under multiplication. In the third one, the exponent $\exp(G)$ is the least $n \ge 1$ with $x^n = e$ for all $x$ in $G$. Every finite group has one, and it is the least common multiple of the orders of the elements. A group is *cyclic* if it consists of the powers of one element. In the last problem $v_p(k)$ is the exponent of the prime $p$ in the integer $k \ge 1$.
 
-::problem x.grp.foundations.coprime-orders.10
+::problem x.grp.foundations.coprime-orders.08
 
 ::problem x.grp.foundations.coprime-orders.15
 

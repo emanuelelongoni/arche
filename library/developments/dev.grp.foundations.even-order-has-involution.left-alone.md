@@ -36,7 +36,7 @@ Reflections are involutions. In the residues modulo $8$ under addition [only $4$
 :::pause
 Can you find a group with ten elements and no involution? Try it with the pairs.
 +++
-All elements other than $e$ would stand in pairs. So their number would be even, and with $e$ the group would have an odd number of elements. But $10$ is even. So there is no such group.
+There is none. All elements other than $e$ would stand in pairs. So their number would be even, and with $e$ the group would have an odd number of elements. But $10$ is even.
 :::
 
 :::atom grp.foundations.even-order-has-involution | The parity
@@ -55,19 +55,19 @@ The set $F$ consists of $e$ and the involutions. If $|G|$ is even, then $F$ has 
 Conversely, if $t$ is an involution, its order $2$ divides $|G|$.
 :::
 
-So a single number, whether $|G|$ is even or odd, tells whether there is an element of order $2$. We did not have to know the group at all.
+So the parity of $|G|$ alone tells whether there is an element of order $2$. We did not have to know anything else about the group.
 
 ## If there is only one
 
-The number of involutions in a group of even order is $1$, or $3$, or $5$, and so on. Suppose that it is $1$. Then the involution has nobody with whom it could be exchanged.
+The number of involutions in a group of even order is $1$, or $3$, or $5$, and so on. Suppose that it is $1$. Then the involution is the only element of its kind. What does this say about it?
 
-To make this precise, look at the *conjugates* $xgx^{-1}$ of an element $g$.
+To use it, we need something that sends involutions to involutions. For each $x$ in the group, the element $xgx^{-1}$ is called a *conjugate* of $g$.
 
 :::atom grp.foundations.order-of-conjugate | Conjugates have the same order
 Let $g$ and $x$ be elements of a group. Then $(xgx^{-1})^k = xg^kx^{-1}$ for every integer $k$. So $xgx^{-1}$ has the same order as $g$. Also $|g^{-1}| = |g|$, and $|ab| = |ba|$ for all $a$ and $b$.
 :::
 
-In the product $xgx^{-1} \cdot xgx^{-1} \cdots xgx^{-1}$ all the inner $x^{-1}x$ disappear. So $(xgx^{-1})^k = e$ exactly when $g^k = e$. And $ba = b(ab)b^{-1}$ is a conjugate of $ab$.
+For $k \ge 1$ all the inner $x^{-1}x$ disappear in the product $xgx^{-1} \cdot xgx^{-1} \cdots xgx^{-1}$. For $k = 0$ both sides are $e$, and for negative $k$ one takes inverses. So $(xgx^{-1})^k = e$ exactly when $g^k = e$. As $(g^{-1})^k = (g^k)^{-1}$, also $g^{-1}$ has the same order as $g$. And $ba = b(ab)b^{-1}$ is a conjugate of $ab$.
 
 :::atom grp.foundations.unique-involution-central | A single involution
 If a group has exactly one involution $t$, then $t$ commutes with every element.
@@ -80,11 +80,11 @@ For each $x$ the element $xtx^{-1}$ has order $2$. As $t$ is the only such eleme
 :::atom grp.foundations.false-every-involution-is-central | If there are several
 *"Every involution commutes with every element."*
 
-In $S_3$ there are three involutions, $(1\,2)$, $(2\,3)$ and $(1\,3)$. Products are read from right to left. Then $(1\,2)(2\,3) = (1\,2\,3)$, but $(2\,3)(1\,2) = (1\,3\,2)$. Conjugation by $(1\,2)$ exchanges [the other two][^mirrors].
+In $S_3$, the group of the permutations of $1, 2, 3$, there are three involutions, $(1\,2)$, $(2\,3)$ and $(1\,3)$. Each exchanges two numbers. Products are read from right to left. Then $(1\,2)(2\,3) = (1\,2\,3)$, but $(2\,3)(1\,2) = (1\,3\,2)$. The first sends $1$ to $2$, $2$ to $3$ and $3$ to $1$, and the second goes the other way round. Conjugation by $(1\,2)$ exchanges [the other two][^mirrors].
 :::
 
 [^mirrors]: ![mirrors]
-  The three reflections of a triangle. The reflection in the vertical axis exchanges the two dashed axes.
+  The three reflections of a triangle. Each exchanges two corners. The reflection in the vertical axis is $(1\,2)$, and it exchanges the two dashed axes.
 
 ## The product of all elements
 
@@ -96,13 +96,13 @@ Let $x$ and $y$ be in $T$. Is $xy$ in $T$?
 Yes. As $G$ is abelian, $(xy)^2 = x^2y^2 = e$. So $T$ is closed under products, and it is a subgroup.
 :::
 
-So now we can work inside $T$. There inverses do not help any more, since each element is its own inverse. But there is [a second way to form pairs][^pairs]. Choose some $a \neq e$ in $T$, and put $x$ together with $ax$. Then $ax$ is put together with $a \cdot ax = x$. The product of the two is $x \cdot ax = a$, for each pair.
+So now we can work inside $T$. There inverses do not help any more, since each element is its own inverse. But there is [a second way to form pairs][^pairs]. Choose some $a \neq e$ in $T$, and put $x$ together with $ax$. As $a \neq e$, these are different. And $ax$ is put together with $a \cdot ax = x$. The product of the two is $x \cdot ax = a$, for each pair.
 
 [^pairs]: ![pairs]
   Four elements with $x^2 = e$. On the left each $x$ is joined to $ax$, on the right to $bx$.
 
 :::pause
-What does this say about $P$, if $T$ has more than two elements? Use two different elements $a$ and $b$.
+What does this say about $P$, if $T$ has more than two elements? Use two different elements $a$ and $b$ other than $e$.
 +++
 $P$ is a product of factors that are all equal to $a$. As $a^2 = e$, it is $e$ or $a$. For the same reason it is $e$ or $b$. As $a \neq b$, it is $e$.
 :::
@@ -127,7 +127,7 @@ In the group $\lbrace e, a, b, ab \rbrace$ with $a^2 = b^2 = e$ and $ab = ba$ th
 
 ## Modulo a prime
 
-For a prime $p$ the residues $1, 2, \ldots, p - 1$ form a group under multiplication. Which of them are their own inverses?
+For a prime $p$ the residues $1, 2, \ldots, p - 1$ form a group under multiplication. For if $x$ is one of them, then $x$ and $p$ are coprime, so there are integers $u$ and $v$ with $ux + vp = 1$, and $u$ is the inverse of $x$ modulo $p$. Which of them are their own inverses?
 
 If $x^2 = 1$ modulo $p$, then $p$ divides $x^2 - 1 = (x - 1)(x + 1)$. As $p$ is a prime, it divides one of the two factors. So $x$ is $1$ or $-1$ modulo $p$. If $p$ is odd, these are different, and $-1$ is the only involution.
 
@@ -152,7 +152,7 @@ The residues $2$, $4$ and $6$ have no inverse for multiplication modulo $8$. So 
 For $n = 4$ we get $3! = 6 \equiv 2$, and $-1 \equiv 3$. For $n = 6$ we get $5! = 120 \equiv 0$.
 :::
 
-It never holds if $n$ is not a prime.
+In fact it never holds if $n \ge 2$ is not a prime.
 
 :::atom grp.foundations.wilson-primality-criterion | A test for primes
 Let $n \ge 2$. Then $(n - 1)! \equiv -1$ modulo $n$ holds exactly when $n$ is a prime.
@@ -162,13 +162,13 @@ Let $n \ge 2$. Then $(n - 1)! \equiv -1$ modulo $n$ holds exactly when $n$ is a 
 For a prime this is Wilson's theorem. If $n$ is not a prime, it has a divisor $d$ with $1 < d < n$. This $d$ is one of the factors of $(n - 1)!$. If $n$ divided $(n - 1)! + 1$, then $d$ would divide both $(n - 1)!$ and $(n - 1)! + 1$. So $d$ would divide $1$. That is impossible.
 :::
 
-So there is an exact test for primes. But it is not a quick one. To test a number with twenty digits in this way, one would have to multiply about as many factors as the number says.
+So there is an exact test for primes. But it is not a quick one. To test $n$ in this way one has to multiply $n - 1$ factors. For a number with twenty digits this is hopeless.
 
 ## What to take with you
 
 - If something undoes itself when it is done twice, use it to form pairs. Then count those that stay alone.
 - To show that something exists, show that the number of such things is odd.
-- If a thing is the only one of its kind, everything that keeps the kind leaves it where it is.
+- If a group has only one element of some kind, look at its conjugates. If they are of the same kind, the element commutes with everything.
 - If one way to form pairs says nothing more, look for a second one.
 
 ## Problems

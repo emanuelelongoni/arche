@@ -1,0 +1,25 @@
+id: lin.spaces.quotient-maps
+kind: statement
+cluster: lin-spaces
+status: draft
+title: The linear maps out of a quotient space
+gist: To give a map on the quotient is to give a map on the space that forgets the subspace.
+body: |-
+  Let $W$ be a subspace of a vector space $V$ over a field $K$, with projection $\pi\colon V\to V/W$, and let $Y$ be a vector space over $K$.
+
+  (a) If $T\colon V\to Y$ is linear and $T(w)=0$ for all $w\in W$, then there is exactly one linear map $\bar T\colon V/W\to Y$ with $\bar T\circ\pi=T$. It is given by $\bar T(v+W)=T(v)$.
+
+  (b) The image of $\bar T$ is the image of $T$, and its kernel consists of the cosets $v+W$ with $v\in\ker T$.
+
+  (c) The map $S\mapsto S\circ\pi$ is an isomorphism from $L(V/W,Y)$ to the space of the linear maps $V\to Y$ that are zero on $W$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know the quotient space and its projection.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Know the space of the linear maps between two spaces.

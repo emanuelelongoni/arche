@@ -1,0 +1,25 @@
+id: lin.spaces.quotient-operations
+kind: statement
+cluster: lin-spaces
+status: draft
+title: Cosets can be added and scaled
+gist: Calculating with cosets works because one divides by a subspace, and only then.
+body: |-
+  Let $V$ be a vector space over a field $K$.
+
+  (a) Let $W$ be a subspace of $V$. The operations $(v+W)+(v'+W)=(v+v')+W$ and $r(v+W)=rv+W$ depend only on the cosets, not on the vectors $v$ and $v'$ that were chosen in them. With them $V/W$ is a vector space over $K$.
+
+  (b) The projection $\pi\colon V\to V/W$, $\pi(v)=v+W$, is linear and surjective, and its kernel is $W$. So every subspace is the kernel of a linear map.
+
+  (c) Conversely, let $W\subseteq V$ be closed under addition and negatives and contain $0$. If the rule $r(v+W)=rv+W$ gives a result that depends only on the coset $v+W$, for all $r\in K$ and $v\in V$, then $W$ is a subspace.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know the operations whose meaning is in question.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Know what the kernel of the projection is.

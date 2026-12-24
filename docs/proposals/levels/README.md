@@ -55,7 +55,7 @@ A statement may stand in several readings. Its home is the first reading on a sp
 | [Linear algebra](pages/linear.md) | 7 | 25 | 67 | 13 |
 | [Rings](pages/rings.md) | 6 | 27 | 98 | 14 |
 | [Fields](pages/fields.md) | 5 | 14 | 48 | 13 |
-| [Homological algebra, Lie algebras and their relatives](pages/algebra.md) | 5 | 18 | 44 | 20 |
+| [Algebras](pages/algebra.md) | 5 | 18 | 44 | 20 |
 | [Category theory](pages/categories.md) | 5 | 18 | 55 | 8 |
 | [Logic and sets](pages/logic.md) | 4 | 19 | 54 | 11 |
 | [Topology](pages/topology.md) | 4 | 25 | 82 | 15 |

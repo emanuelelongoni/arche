@@ -1,0 +1,48 @@
+id: lin.spaces.eg-three-columns
+kind: example
+cluster: lin-spaces
+status: draft
+title: Three columns that reach everything, or only a plane
+gist: The same three columns span different spaces over different fields.
+body: |-
+  *The columns*
+
+  Let $K$ be a field, and in $K^3$ let, with columns written as rows,
+  $$a=(1,1,0),\qquad b=(0,1,1),\qquad c=(1,0,1).$$
+
+  *If $1+1\ne0$ in $K$*
+
+  Let $h$ be the inverse of $1+1$. Then
+  $$h(a+c-b)=(1,0,0),\qquad h(a+b-c)=(0,1,0),\qquad h(b+c-a)=(0,0,1).$$
+  So the span of $a,b,c$ contains the three unit columns, and it is all of $K^3$.
+
+  *If $1+1=0$ in $K$*
+
+  Then $a+b=(1,1+1,1)=(1,0,1)=c$. So $c$ reaches nothing new, and the span is that of $a$ and $b$. It consists of the vectors $xa+zb=(x,x+z,z)$, and these are exactly the vectors with coordinate sum $0$. For the field with two elements this is a set of $4$ vectors out of $8$.
+
+  *What it shows*
+
+  Whether vectors reach everything is a question about the vectors and the field. Here the answer depends on whether one may divide by $2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.linear-span
+  capability: apply
+  reason: Decide which vectors are combinations of three given ones.
+parts:
+- id: the-columns
+  title: The columns
+- id: if-1-1-ne0-in-k
+  title: If $1+1\ne0$ in $K$
+- id: if-1-1-0-in-k
+  title: If $1+1=0$ in $K$
+- id: what-it-shows
+  title: What it shows
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Spans.lean
+  declaration: Arche.Lessons.First.L1Spaces.Spans.three_columns
+  scope: 'Both cases over any field: the three identities with h and the span K³ if 1+1 is not 0; c=a+b, the span
+    of a and b as the vectors (x,x+z,z) and as those with coordinate sum 0 if 1+1=0. Also the count of 4 vectors
+    out of 8 for the field with two elements.'

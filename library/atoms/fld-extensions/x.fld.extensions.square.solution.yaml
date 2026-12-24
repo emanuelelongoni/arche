@@ -1,0 +1,59 @@
+id: x.fld.extensions.square.solution
+kind: solution
+cluster: fld-extensions
+status: draft
+title: A step of degree one or two
+gist: The step from the square to the element has degree 1 or 2, and an odd number has no even divisor.
+body: |-
+  *Answer*
+
+  (a) The degree $[K(a):K(a^2)]$ is $1$ or $2$ and divides an odd number, so it is $1$.
+
+  (b) For $a=\sqrt2$ the fields differ. For $a=1+\sqrt2$ they are equal.
+
+  *The argument*
+
+  *Step 1.* $[K(a):K(a^2)]$ is $1$ or $2$. The element $a$ is a root of $X^2-a^2$, a polynomial over $K(a^2)$. Its minimal polynomial over $K(a^2)$ divides this one, so its degree is $1$ or $2$. And $K(a)=K(a^2)(a)$.
+
+  *Step 2.* If $[K(a):K]$ is odd, then $K(a)=K(a^2)$. By [[fld.extensions.product-basis]] $[K(a):K(a^2)]$ divides $[K(a):K]$, so it is not $2$. So it is $1$, and the two fields are equal.
+
+  *Step 3.* For $a=\sqrt2$ we have $a^2=2$ and $\mathbb Q(a^2)=\mathbb Q\ne\mathbb Q(a)$, and for $a=1+\sqrt2$ we have $a^2=3+2\sqrt2$ and $\mathbb Q(a^2)=\mathbb Q(\sqrt2)=\mathbb Q(a)$. In both cases $\mathbb Q(a)=\mathbb Q(\sqrt2)$ has degree $2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.extensions.square
+requires:
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: The minimal polynomial of $a$ over $K(a^2)$ divides $X^2-a^2$.
+- atom: fld.extensions.product-basis
+  capability: apply
+  reason: The degree of the step divides $[K(a):K]$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $[K(a):K(a^2)]$ is $1$ or $2$.
+  title: The step has degree one or two
+- id: s2
+  output: If $[K(a):K]$ is odd, then $K(a)=K(a^2)$.
+  title: Odd degree leaves only one
+  after:
+  - s1
+- id: s3
+  output: For $a=\sqrt2$ we have $a^2=2$ and $\mathbb Q(a^2)=\mathbb Q\ne\mathbb Q(a)$, and for $a=1+\sqrt2$ we
+    have $a^2=3+2\sqrt2$ and $\mathbb Q(a^2)=\mathbb Q(\sqrt2)=\mathbb Q(a)$.
+  title: Two examples of degree two
+hypotheses:
+- hypothesis: $[K(a):K]$ is odd in part (a).
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/Problems.lean
+  declaration: Arche.Lessons.First.W7Extensions.Problems.square
+  scope: Part (a) for every extension of fields, with the step that [K(a²)(a):K(a²)] is 1 or 2, and both examples
+    of part (b) with their degree 2. The route is that of the prose.

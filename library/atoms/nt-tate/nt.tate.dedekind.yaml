@@ -6,9 +6,7 @@ title: The zeta function of a number field
 gist: The sum over the ideals of a number field continues to the whole plane, with one pole and a symmetry that
   contains the discriminant.
 body: |-
-  Let $K$ be a number field with the discriminant $d$, with $r_1$ real and $r_2$ complex places. For $\operatorname{Re}s>1$ let
-  $$\zeta_K(s)=\sum_{A}N(A)^{-s}=\prod_P\bigl(1-N(P)^{-s}\bigr)^{-1},$$
-  where $A$ runs through the ideals $\ne0$ of the ring of integers and $P$ through the prime ideals $\ne0$. Let
+  Let $K$ be a number field with the discriminant $d$, with $r_1$ real and $r_2$ complex places. Let $\zeta_K$ be the function of [[nt.dedekind-zeta.function]], $\zeta_K(s)=\sum_AN(A)^{-s}$ for $\operatorname{Re}s>1$, where $A$ runs through the ideals $\ne0$ of the ring of integers. Let
   $$\Lambda_K(s)=|d|^{s/2}\,\bigl(\pi^{-s/2}\,\Gamma(\tfrac s2)\bigr)^{r_1}\bigl((2\pi)^{1-s}\,\Gamma(s)\bigr)^{r_2}\,\zeta_K(s).$$
 
   (a) The function $\zeta_K$ has a meromorphic continuation to $\mathbb C$, and $\Lambda_K(s)=\Lambda_K(1-s)$.
@@ -27,3 +25,6 @@ requires:
 - atom: nt.tate.measure
   capability: read
   reason: Know the volume $\kappa$.
+- atom: nt.dedekind-zeta.function
+  capability: read
+  reason: Know the series over the ideals.

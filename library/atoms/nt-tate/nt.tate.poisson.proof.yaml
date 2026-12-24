@@ -29,7 +29,10 @@ proves: nt.tate.poisson
 requires:
 - atom: nt.tate.transform
   capability: apply
-  reason: It computes the finite part of the transform and the effect of an idele.
+  reason: It describes the effect of an idele on the transform.
+- atom: nt.tate.transform.proof
+  capability: apply
+  reason: Its first and sixth steps approximate finite adeles and compute the finite part of the transform.
 - atom: nt.units.integers
   capability: apply
   reason: It gives the covolume of an ideal.
@@ -62,7 +65,7 @@ hypotheses:
   - s1
   - s2
   - s3
-  note: In Step 1 only the part at the infinite places occurs.
+  note: In s1 only the part at the infinite places occurs.
 - hypothesis: $a$ is an idele
   used_in:
   - s3

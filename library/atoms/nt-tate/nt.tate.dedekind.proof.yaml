@@ -31,7 +31,7 @@ body: |-
 
   *Remarks*
 
-  The volume is $\kappa=\frac{2^{r_1}(2\pi)^{r_2}hR}w$, where $h$ is the class number, $R$ the regulator and $w$ the number of roots of unity in $K$. With this value (b) is the class number formula. It is quoted here and not proved.
+  The class number formula [[nt.dedekind-zeta.class-number-formula]] gives the same residue as $\frac{2^{r_1}(2\pi)^{r_2}hR}{w\sqrt{|d|}}$, where $h$ is the class number, $R$ the regulator and $w$ the number of roots of unity in $K$. So the volume of $J^1/K^\times$ is $\kappa=\frac{2^{r_1}(2\pi)^{r_2}hR}w$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-numbers.md
   original: true
@@ -43,7 +43,10 @@ requires:
   reason: It continues the zeta integral and reflects it.
 - atom: nt.tate.transform
   capability: apply
-  reason: It gives the norm of the dual ideal and the transform at the finite places.
+  reason: It gives the norm of the dual ideal.
+- atom: nt.tate.transform.proof
+  capability: apply
+  reason: Its sixth step computes the transform at the finite places.
 - atom: nt.tate.measure
   capability: apply
   reason: It says how the cosets of the units correspond to ideals.
@@ -53,6 +56,10 @@ requires:
 - atom: nt.explicit.continuation
   capability: apply
   reason: It says that the Gamma function has no zeros, and where its poles are.
+relations:
+- relation: uses
+  target: nt.dedekind-zeta.class-number-formula
+  reason: Comparing the two formulas for the residue gives the volume.
 parts:
 - id: argument
   title: The argument

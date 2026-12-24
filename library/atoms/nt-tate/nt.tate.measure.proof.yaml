@@ -2,7 +2,7 @@ id: nt.tate.measure.proof
 kind: proof
 cluster: nt-tate
 status: draft
-title: Logarithms, cosets and Euler's product
+title: Logarithms and cosets
 gist: At the infinite places logarithms turn the measure into a volume, and at the finite places the integral is
   a sum over ideals.
 body: |-
@@ -20,9 +20,7 @@ body: |-
 
   *Step 4.* Part (d) holds. Let $\sigma=\operatorname{Re}s>1$. It is enough to consider $f=f_\infty\varphi$. There is a constant $C$ with
   $$|f_\infty(x)|\le C\prod_v(1+|x_v|_v)^{-\sigma-1},$$
-  since $f_\infty$ decays faster than every power. For each $v$ the integral $\int_{K_v^\times}(1+|x|_v)^{-\sigma-1}|x|_v^\sigma d^\times x$ is $2$ or $2\pi$ times $\int_0^\infty(1+u)^{-\sigma-1}u^{\sigma-1}du<\infty$. The function $\varphi$ is bounded and is $0$ outside of $\widehat I$ for some fractional ideal $I$. There is $b\in J_f$ with $\widehat I=b\widehat{\mathcal O}$. The substitution $a=ba'$ shows that it is enough to integrate $|a|_f^\sigma$ over $J_f\cap\widehat{\mathcal O}$. This set consists of the cosets of $\widehat{\mathcal O}^\times$ that belong to the ideals $A\ne0$ of $\mathcal O$, and there $|a|_f=N(A)^{-1}$. So the integral is
-  $$\sum_{A}N(A)^{-\sigma}=\prod_P\bigl(1-N(P)^{-\sigma}\bigr)^{-1}$$
-  by [[ring.comm.dedekind]] and [[nt.units.integers]]. Let $P_1,\ldots,P_g$ be the prime ideals that contain a prime number $p$. Their product contains $p\mathcal O$, so the product of the numbers $N(P_i)$, each of which is at least $p$, divides $N(p\mathcal O)=p^n$. So $g\le n$, and the product over all $P$ is at most $\prod_p(1-p^{-\sigma})^{-n}=\zeta(\sigma)^n<\infty$. $\blacksquare$
+  since $f_\infty$ decays faster than every power. For each $v$ the integral $\int_{K_v^\times}(1+|x|_v)^{-\sigma-1}|x|_v^\sigma d^\times x$ is $2$ or $2\pi$ times $\int_0^\infty(1+u)^{-\sigma-1}u^{\sigma-1}du<\infty$. The function $\varphi$ is bounded and is $0$ outside of $\widehat I$ for some fractional ideal $I$. There is $b\in J_f$ with $\widehat I=b\widehat{\mathcal O}$. The substitution $a=ba'$ shows that it is enough to integrate $|a|_f^\sigma$ over $J_f\cap\widehat{\mathcal O}$. This set consists of the cosets of $\widehat{\mathcal O}^\times$ that belong to the ideals $A\ne0$ of $\mathcal O$, and there $|a|_f=N(A)^{-1}$. So the integral is $\sum_AN(A)^{-\sigma}=\zeta_K(\sigma)$, which is finite by [[nt.dedekind-zeta.euler]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-numbers.md
   original: true
@@ -35,12 +33,9 @@ requires:
 - atom: nt.adeles.ideles
   capability: apply
   reason: It says that the field is discrete in $J^1$ and that the quotient is compact.
-- atom: nt.units.integers
+- atom: nt.dedekind-zeta.euler
   capability: apply
-  reason: It says that the norm of ideals is multiplicative.
-- atom: ring.comm.dedekind
-  capability: apply
-  reason: It writes each ideal as a product of prime ideals in one way.
+  reason: It says that the sum over the ideals converges for exponents above one.
 parts:
 - id: argument
   title: The argument

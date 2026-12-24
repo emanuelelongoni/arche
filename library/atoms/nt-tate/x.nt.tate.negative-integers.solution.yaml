@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The function $\Lambda_K$ of [[nt.tate.dedekind]] is finite and not $0$ at $-m$. By the functional equation $\Lambda_K(-m)=\Lambda_K(1+m)$. As $1+m\ge2$, the product $\zeta_K(1+m)=\prod_P(1-N(P)^{-1-m})^{-1}$ converges, and it is not $0$. The Gamma values $\Gamma(\frac{1+m}2)$ and $\Gamma(1+m)$ are positive numbers.
+  *Step 1.* The function $\Lambda_K$ of [[nt.tate.dedekind]] is finite and not $0$ at $-m$. By the functional equation $\Lambda_K(-m)=\Lambda_K(1+m)$. As $1+m\ge2$, we have $\zeta_K(1+m)\ne0$ by [[nt.dedekind-zeta.euler]]. The Gamma values $\Gamma(\frac{1+m}2)$ and $\Gamma(1+m)$ are positive numbers.
 
   *Step 2.* The order of the zero of $\zeta_K$ at $-m$ is the number of poles of the Gamma factors there. This follows from Step 1, since the powers of $|d|$, $\pi$ and $2\pi$ have no zeros. By [[nt.explicit.continuation]] $\Gamma$ has no zeros, and its poles are simple and lie at $0,-1,-2,\ldots$. The factor $\Gamma(s)$ has a pole at each $-m$, and it occurs $r_2$ times. The factor $\Gamma(\frac s2)$ has a pole at $-m$ only for even $m$, and it occurs $r_1$ times.
 
@@ -28,6 +28,9 @@ requires:
 - atom: nt.explicit.continuation
   capability: apply
   reason: It gives the poles of the Gamma function and says that it has no zeros.
+- atom: nt.dedekind-zeta.euler
+  capability: apply
+  reason: The product over the prime ideals shows that the zeta function is not zero to the right of one.
 parts:
 - id: answer
   title: The answer

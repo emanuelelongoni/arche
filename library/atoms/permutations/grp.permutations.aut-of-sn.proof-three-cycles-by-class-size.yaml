@@ -125,3 +125,14 @@ source:
   first: 787
   last: 787
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutByThreeCycles.lean
+  declaration: Arche.Lessons.Permutations.AutByThreeCycles.symmetricByThreeCycles
+  scope: Proves parts 1 to 3 for Perm (Fin n), n other than 6 (degree 0 included), by the steps of the atom in order.
+    Step 1 is smallDegreeIdentity for n at most 2 and degreeThreeInner for n = 3, which takes the quoted theorem
+    on the automorphisms of S_3 from the repository's certificate automorphismsS3CountByAction. Step 2 is transportClass
+    with classCardOfShape and the count of orderThreeCompareCounts for the class of 3-cycles. Step 3, the core step,
+    is onlyOne, which uses the comparison of class sizes in orderThreeCompareCounts to force k = 1 outside degree
+    6. Step 4 is the symmetric group case of AutPreservingThreeCycles.overlapInTwoPoints, for n at least 4. Step
+    5 is the lemma conjugationIsomorphism shared with the proof by transpositions, since that step is the same in
+    both. No step is left out. The general argument does not use transpositions.

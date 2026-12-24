@@ -158,3 +158,17 @@ source:
   first: 813
   last: 813
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/FiniteOrderIntegerMatrices.lean
+  declaration: Arche.Lessons.Linear.FiniteOrderIntegerMatrices.finiteOrderIntegerMatrices
+  scope: 'All five steps, in order. Step 1 is primeOrder, which uses Mathlib''s orderOf_pow_orderOf_div to get an
+    element of prime order in the kernel of reduction. Step 2 is writeExact with factorEntries: the exponent is
+    bounded by a non-zero entry and the greatest common power of p is taken out. Step 3 is the theorem expand: Commute.add_pow,
+    the constant and linear terms separated, and the rest shown divisible by p^(2k) when r ≠ p and by p^(k+2) when
+    r = p, with Nat.Prime.dvd_choose_self for the middle coefficients and (p - 1)k ≥ 2 for the last term. Step 4
+    is exclude and conclude: the three lemmas are applied, an element congruent to I modulo 2 is squared into the
+    subgroup modulo 4, and a modulus m ≥ 3 is split into an odd prime divisor or a multiple of 4. Step 5 is the
+    last part of finiteOrderIntegerMatrices, with isOfFinOrder_of_finite, injective_iff_map_eq_one, MonoidHom.ofInjective,
+    Subgroup.card_subgroup_dvd_card and Mathlib''s Matrix.card_GL_field for the quoted order formula. No step is
+    omitted and no quoted result is a hypothesis. The small cases p = r = 3 and p = r = 2 of the prose are illustrations
+    and are not formalised.'

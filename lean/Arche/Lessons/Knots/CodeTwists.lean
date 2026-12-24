@@ -1,4 +1,4 @@
-import Arche.Lessons.Knots.Shared
+import Arche.Lessons.Knots.CodeShared
 import TauCeti.KnotTheory.PDCode.Trefoil
 import TauCeti.KnotTheory.PDCode.RotateCrossing
 
@@ -11,7 +11,7 @@ strand through the slots `0` and `2` is the upper one (`ε = 0`).
 -/
 
 namespace Arche.Lessons.Knots.CodeTwists
-open TauCeti TauCeti.PDCode Equiv Equiv.Perm Shared
+open TauCeti TauCeti.PDCode Equiv Equiv.Perm CodeShared
 open scoped Fin.CommRing
 
 variable (m : ℕ)

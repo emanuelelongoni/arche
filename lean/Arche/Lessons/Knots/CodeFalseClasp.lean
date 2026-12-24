@@ -1,4 +1,4 @@
-import Arche.Lessons.Knots.Shared
+import Arche.Lessons.Knots.CodeShared
 import Arche.Lessons.Knots.CodeFaces
 import Arche.Lessons.Knots.CodeKinkDrawing
 import TauCeti.KnotTheory.PDCode.ClaspInsertion.Basic
@@ -9,7 +9,7 @@ two new crossings `a` and `b` are the last two, and its six new edges are listed
 -/
 
 namespace Arche.Lessons.Knots.CodeFalseClasp
-open TauCeti TauCeti.PDCode Equiv Equiv.Perm Shared
+open TauCeti TauCeti.PDCode Equiv Equiv.Perm CodeShared
 
 /-- The circle with one kink: the edges `(c,0) - (c,1)` and `(c,2) - (c,3)`, and any `ε`. -/
 def circle (ε : Bool) : PDCode 1 where

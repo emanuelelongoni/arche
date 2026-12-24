@@ -1,0 +1,26 @@
+id: ring.completion.division
+kind: statement
+cluster: ring-completion
+status: draft
+title: Division by a power series
+gist: A series with a unit at place $n$ and small coefficients before it divides like a polynomial of degree $n$.
+body: |-
+  Let $R$ be a local ring that is complete with respect to its maximal ideal $\mathfrak m$. Let $f=\sum_ia_iX^i\in R[\![X]\!]$, and suppose that not all $a_i$ are in $\mathfrak m$. Let $n$ be the smallest index with $a_n\notin\mathfrak m$. We call $n$ the *order of $f$ modulo $\mathfrak m$*.
+
+  For every $g\in R[\![X]\!]$ there are exactly one series $q\in R[\![X]\!]$ and exactly one polynomial $r\in R[X]$ with
+  $$g=qf+r,\qquad\deg r<n.$$
+  For $n=0$ this means $r=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know what a complete ring is.
+- atom: ring.seq.series
+  capability: read
+  reason: Know the ring in which one divides.
+- atom: ring.local.nonunits
+  capability: read
+  reason: Know local rings.

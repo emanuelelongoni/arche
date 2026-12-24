@@ -151,3 +151,17 @@ source:
   path: library/migration/source/blueprint/grp.linear.yaml
   first: 762
   last: 762
+lean:
+  path: lean/Arche/Lessons/Linear/SU2CoversSO3.lean
+  declaration: Arche.Lessons.Linear.SU2CoversSO3.su2CoversSO3
+  scope: 'The theorem and its lemmas follow the six steps. Step 1: mat and pureStep, by the conjugate of a product,
+    bilinearity, the multiplicative norm and polarisation, give a linear map of pure quaternions that is orthogonal.
+    Step 2: homStep, by associativity. Step 3 (the core step): frameProducts proves (a), the products uv = w, vw
+    = u, wu = v and their reverses in a positive orthonormal frame, with the sign taken from the determinant; rotationStep
+    proves (b) that u is fixed, (c) the two displayed products with the double angle formulas, and (d) the block
+    form and the equality with rho(u, 2t); mat_mem then gets determinant 1 for every unit quaternion from the polar
+    form and this rotation. Step 4: onto, from EulerRotation.eulerRotation and EulerRotation.rotation, then halving
+    the angle. Step 5: kernel, from the polar form and the fact that rho is the identity exactly at multiples of
+    2 pi; fibers and ne_neg give the two different preimages. Step 6: quotient is Mathlib''s first isomorphism theorem
+    for a surjection, and centre reduces a central element to the kernel through the pure unit quaternions. All
+    six steps are formalised.'

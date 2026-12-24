@@ -126,3 +126,15 @@ source:
   first: 842
   last: 842
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AverageNumberOfCycles.lean
+  declaration: Arche.Lessons.Permutations.AverageNumberOfCycles.chooseTheCycleFirst
+  scope: Proves both parts and the fixed-point case for every finite type with at least one element, by the steps
+    of the atom in order. Step 1 is the lemma agreement, which follows the orbit of a moved point to show that a
+    cycle agreeing with σ on its support is a cycle of σ, with pairs and fixedPairs, which write the sums as counts
+    of pairs. Step 2, the core step, is the lemma completions, which restricts a permutation to the complement of
+    an invariant set and glues an arbitrary permutation of the complement to the prescribed part. Step 3 is countCycles,
+    which quotes Equiv.Perm.card_of_cycleType_singleton, and countPoints for length 1. Step 4 is byLength, which
+    exchanges the pair counts and applies completions in both cases, with fixedPointsTotal for k = 1. Step 5 is
+    allCycles through sumLengths, which exchanges the finite sums. No step is left out. The file does not use the
+    uniform cycle length theorem in this proof.

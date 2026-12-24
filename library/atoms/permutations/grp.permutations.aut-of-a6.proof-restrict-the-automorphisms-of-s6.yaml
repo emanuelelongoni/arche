@@ -152,3 +152,18 @@ references:
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.restrictTheAutomorphismsOfS6
+  scope: 'Proves parts 1 to 3 for alternatingGroup (Fin 6) by the steps of the atom in order, without the enumeration
+    of the images of two generators that the statement''s earlier certificate uses. Step 1 is alternatingImage,
+    restrictionAction and restrictToA6, through the uniqueness of the subgroup of index 2. Step 2 is restrictToA6Injective,
+    through the trivial centraliser. Step 3, the core step, is orderThreeSix, unsplitSix, AutOfSn.transportClass
+    and twoClasses; the quoted splitting criterion is proved for the two types of degree 6 in unsplitSix from Mathlib''s
+    centralizer_le_alternating_iff, by correcting an odd conjugating permutation with an odd centralising one. Step
+    4 is preservingCase, through the alternating group case of AutPreservingThreeCycles.overlapInTwoPoints, and
+    ontoByComposition, which composes with the restriction of an automorphism of S_6 that is not inner and uses
+    its exchange of the two classes (threeImages). Step 5 is restrictionOrders: 1440 automorphisms, the conjugations
+    by S_6 of index 2 with 720 elements, r injective, and the inner automorphisms of index 4 by the multiplicativity
+    of the index. Step 6 is outsideByClasses with classSizesInSix, both sets having 40 elements. No step is left
+    out.'

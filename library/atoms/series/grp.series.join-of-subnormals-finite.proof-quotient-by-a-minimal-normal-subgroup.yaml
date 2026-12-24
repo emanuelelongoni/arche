@@ -163,3 +163,18 @@ source:
   path: library/migration/source/blueprint/grp.series.yaml
   first: 20
   last: 20
+lean:
+  path: lean/Arche/Lessons/Series/JoinOfSubnormals.lean
+  declaration: Arche.Lessons.Series.JoinOfSubnormals.join
+  scope: 'Strong induction on the order of G over all finite groups, with the five steps in order inside the one
+    theorem. Step 1: the trivial group by Subgroup.IsSubnormal.top; otherwise a minimal normal subgroup M from the
+    lemma findMinimal (part 1 of grp.series.minimal-normal-subgroup-exists, proved in the file), and the quotient
+    has smaller order by Subgroup.card_eq_card_quotient_mul_card_subgroup. Step 2: Subgroup.IsSubnormal.map along
+    QuotientGroup.mk'' for the images of H and K (part 4 of grp.series.subnormal-closure-properties), then the induction
+    hypothesis in G ⧸ M. Step 3: Subgroup.IsSubnormal.comap (part 5 of the same atom) and the lemma pullBack, which
+    proves by the two inclusions of the prose that the preimage of the join of the images is (H ⊔ K) ⊔ M; the product
+    JM of the prose is written as this join (Subgroup.mem_sup_of_normal_right). Step 4: the theorem normalises of
+    the same file is applied to M with H and to M with K, the lemma normaliseJoin deduces that M normalises H ⊔
+    K by the two inclusions with m and with its inverse, and Subgroup.normal_subgroupOf_iff_le_normalizer gives
+    that H ⊔ K is normal in (H ⊔ K) ⊔ M. Step 5: Subgroup.Normal.isSubnormal and Subgroup.IsSubnormal.trans (part
+    1 of the closure properties). No step is omitted and no quoted result is a hypothesis.'

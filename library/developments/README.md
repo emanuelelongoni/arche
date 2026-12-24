@@ -38,7 +38,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 | `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
 | `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
 | `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
-| `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about) |
+| `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about), `counts` (the numbers of Sylow subgroups that an order allows) |
 
 **What an adapted atom may do.** Leave out, reorder, rename, and choose the case the reading needs. It may not say more than its atom proves; if it has to, the library is missing an atom, so ask for it.
 

@@ -1,0 +1,65 @@
+id: top.hyperbolic-dynamics.false-smooth.witness
+kind: witness
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Four times one half is two
+gist: One eigenvalue is the product of the two others, and this produces a term that no continuously differentiable
+  change of coordinates can remove.
+body: |-
+  *The witness*
+
+  (Hartman) $F(x,y,z)=\bigl(4x,\ 2(y+xz),\ \tfrac z2\bigr)$ on $\mathbb R^3$. The derivative at $0$ is the diagonal matrix $A$ with the entries $4,2,\frac12$.
+
+  *The argument*
+
+  Suppose that $V$ and $h$ are as in the claim. Let $h_2$ be the second coordinate of $h$. So $h_2(F(p))=2h_2(p)$ if $p$ and $F(p)$ are in $V$. Let $\delta\in(0,1)$ be such that all points with coordinates of absolute value at most $\delta$ are in $V$.
+
+  *Step 1.* We have $F^k(x,y,z)=\bigl(4^kx,\ 2^k(y+kxz),\ 2^{-k}z\bigr)$ for $k\ge0$. This is clear for $k=0$. The product of the first and the last coordinate of $F^k(x,y,z)$ is $2^kxz$. So the second coordinate of the next point is $2\bigl(2^k(y+kxz)+2^kxz\bigr)=2^{k+1}(y+(k+1)xz)$.
+
+  *Step 2.* We have $h_2(x,0,0)=0$ for $|x|\le\delta$ and $h_2(0,0,z)=0$ for $|z|\le\delta$. As $F(x,0,0)=(4x,0,0)$, we get $h_2(x,0,0)=2^kh_2(4^{-k}x,0,0)$ for $k\ge0$. As $h$ is differentiable at $0$ with $h(0)=0$, the right side is at most $2^k\cdot c\,4^{-k}$ with a constant $c$. So it tends to $0$. As $F(0,0,z)=(0,0,\frac z2)$, we get $h_2(0,0,z)=2^{-k}h_2(0,0,2^{-k}z)\to0$.
+
+  *Step 3.* We have $Dh_2(0)=0$, so $Dh(0)$ is not invertible. By the second step the partial derivatives of $h_2$ in the directions of $x$ and $z$ at $0$ are $0$. Let $0<x\le\delta$ and $z=\delta$, and consider $p_k=(4^{-k}x,0,z)$. By the first step $F^i(p_k)=\bigl(4^{i-k}x,\ i\,2^i4^{-k}xz,\ 2^{-i}z\bigr)$ for $0\le i\le k$. These points have coordinates of absolute value at most $\delta$, because $i\,2^i4^{-k}\le i\,2^{-i}\le1$. So $h_2(F^k(p_k))=2^kh_2(p_k)$, that is,
+  $$h_2\bigl(x,\ k2^{-k}xz,\ 2^{-k}z\bigr)=2^kh_2(4^{-k}x,0,z).$$
+  As $h_2(0,0,z)=0$ and the derivatives are bounded, the right side is at most $c\,2^k4^{-k}=c\,2^{-k}$ in absolute value. As $h_2(x,0,0)=0$, the left side is $\partial_yh_2(x,0,0)\,k2^{-k}xz+\partial_zh_2(x,0,0)\,2^{-k}z+r_k$ with $k^{-1}2^kr_k\to0$. Divide by $k2^{-k}$ and let $k\to\infty$. This gives $\partial_yh_2(x,0,0)\,xz=0$. So $\partial_yh_2(x,0,0)=0$ for all small $x>0$, and as the derivative is continuous, $\partial_yh_2(0,0,0)=0$. $\blacksquare$
+
+  *Remarks*
+
+  The resonance $4\cdot\frac12=2$ is essential. If no eigenvalue is a product of others, with at least two factors, a map with derivatives of all orders can be made linear by a change of coordinates with derivatives of all orders. This theorem of Sternberg is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.hyperbolic-dynamics.false-smooth
+requires:
+- atom: top.hyperbolic-dynamics.false-smooth
+  capability: read
+  reason: Know the claim.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $F^k(x,y,z)=\bigl(4^kx,\ 2^k(y+kxz),\ 2^{-k}z\bigr)$ for $k\ge0$.
+  title: The iterates
+- id: s2
+  output: We have $h_2(x,0,0)=0$ for $|x|\le\delta$ and $h_2(0,0,z)=0$ for $|z|\le\delta$.
+  title: The coordinate axes
+  after:
+  - s1
+- id: s3
+  output: We have $Dh_2(0)=0$, so $Dh(0)$ is not invertible.
+  title: The derivative vanishes
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/FalseSmooth.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.FalseSmooth.witness
+  scope: 'The negation of the false claim, stated for all n and F, by Hartman''s map in dimension three. It follows
+    the three steps: the iterates, the vanishing of the second coordinate on the two axes, and the limit that kills
+    the derivative in the direction of y. The bounds on h use a Lipschitz constant near 0 instead of bounds on the
+    derivatives. The remark on Sternberg''s theorem is not formalised.'

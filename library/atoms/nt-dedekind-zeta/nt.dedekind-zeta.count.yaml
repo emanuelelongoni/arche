@@ -1,0 +1,30 @@
+id: nt.dedekind-zeta.count
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: How many ideals have a norm up to x
+gist: The number of ideals grows linearly, and the factor contains the class number, the regulator and the discriminant.
+body: |-
+  Let $K$ be a number field with $r_1$ real homomorphisms and $r_2$ pairs of other ones, the discriminant $d$, the regulator $R$, the class number $h$, and $w$ roots of unity.
+
+  (a) For every ideal class $C$
+  $$\frac1x\,\bigl|\{I\in C:N(I)\le x\}\bigr|\to\frac{2^{r_1}(2\pi)^{r_2}R}{w\sqrt{|d|}}\qquad(x\to\infty).$$
+  The limit is the same for all classes.
+
+  (b) So
+  $$\frac1x\,\bigl|\{I:N(I)\le x\}\bigr|\to\kappa,\qquad\kappa=\frac{2^{r_1}(2\pi)^{r_2}hR}{w\sqrt{|d|}}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.regulator
+  capability: read
+  reason: Know the regulator.
+- atom: nt.units.minkowski
+  capability: read
+  reason: Know the ideal classes and the class number.
+relations:
+- relation: generalises
+  target: nt.units.class-number-formula
+  reason: Its first step is this count for imaginary quadratic fields.

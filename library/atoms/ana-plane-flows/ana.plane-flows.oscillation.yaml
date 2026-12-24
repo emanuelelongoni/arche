@@ -1,0 +1,23 @@
+id: ana.plane-flows.oscillation
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: When solutions oscillate forever
+gist: The total size of the coefficient decides in one case that all solutions have infinitely many zeros, and a
+  comparison with a power decides in another case that they have at most one.
+body: |-
+  Let $q:[1,\infty)\to\mathbb R$ be continuous, and let $y$ be a real solution of $y''+q(t)y=0$ on $[1,\infty)$ that is not $0$ everywhere.
+
+  (a) (Wintner, Leighton) If $\int_1^Tq(t)\,dt\to\infty$ for $T\to\infty$, then $y$ has infinitely many zeros.
+
+  (b) (Kneser) If $q(t)\le\frac1{4t^2}$ for all $t\ge1$, then $y$ has at most one zero.
+
+  In (a) the function $q$ may have both signs. So there need not be a constant $c>0$ with $q\ge c$, as would be needed for a direct comparison with $\sin(\sqrt c\,t)$. The number $\frac14$ in (b) is best possible: for $c>\frac14$ the equation $y''+\frac c{t^2}y=0$ has the solution $\sqrt t\,\sin\bigl(\sqrt{c-\tfrac14}\,\ln t\bigr)$, which has infinitely many zeros.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.sturm
+  capability: read
+  reason: Know the comparison of zeros.

@@ -1,0 +1,31 @@
+id: ana.hardy.space
+kind: definition
+cluster: ana-hardy
+status: draft
+title: Hardy spaces of the disc
+gist: A holomorphic function on the disc belongs to a Hardy space if its means over the circles around the centre
+  stay bounded.
+body: |-
+  Let $D$ be the open unit disc in $\mathbb C$ and $\mathbb T$ the unit circle. Let $m$ be the measure on $\mathbb T$ that is the length divided by $2\pi$, so that $\int_{\mathbb T}g\,dm=\frac1{2\pi}\int_0^{2\pi}g(e^{it})\,dt$. The spaces $L^p(\mathbb T)$ belong to $m$. For $g\in L^1(\mathbb T)$ and an integer $n$ let $\hat g(n)=\int g(\zeta)\zeta^{-n}dm(\zeta)$.
+
+  For a function $f$ on $D$ and $0\le r<1$ let $f_r(\zeta)=f(r\zeta)$ for $\zeta\in\mathbb T$. Let $0<p<\infty$. The *Hardy space* $H^p$ is the set of the holomorphic functions $f:D\to\mathbb C$ with
+  $$\|f\|_p=\sup_{0\le r<1}\Bigl(\int_{\mathbb T}|f_r|^pdm\Bigr)^{1/p}<\infty.$$
+  The space $H^\infty$ consists of the bounded holomorphic functions, with $\|f\|_\infty=\sup_{z\in D}|f(z)|$. All these sets are vector spaces. For $p<q\le\infty$ we have $H^q\subseteq H^p$ and $\|f\|_p\le\|f\|_q$, since $m(\mathbb T)=1$. For $p<1$ the number $\|f\|_p$ is not a norm.
+
+  Let $f(z)=\sum_{n\ge0}a_nz^n$. The functions $\zeta^n$ are orthonormal in $L^2(\mathbb T)$, so $\int|f_r|^2dm=\sum|a_n|^2r^{2n}$. So $f\in H^2$ if and only if $\sum|a_n|^2<\infty$, and $\|f\|_2^2=\sum|a_n|^2$. So $H^2$ is a Hilbert space with $\langle\sum a_nz^n,\sum b_nz^n\rangle=\sum a_n\overline{b_n}$. For $a\in D$ let
+  $$k_a(z)=\frac1{1-\bar az}=\sum_{n\ge0}\bar a^nz^n.$$
+  Then $\langle f,k_a\rangle=f(a)$ for all $f\in H^2$, and $\|k_a\|_2^2=\frac1{1-|a|^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.power-series
+  capability: read
+  reason: Know the power series of a holomorphic function.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the spaces of functions with an integrable power.
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know Hilbert spaces.

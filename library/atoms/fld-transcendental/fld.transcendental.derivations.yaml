@@ -1,0 +1,31 @@
+id: fld.transcendental.derivations
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: Derivations see separable generation
+gist: A finitely generated extension has at least as many independent derivations as its transcendence degree, with
+  equality exactly if it is separable over some basis.
+body: |-
+  Let $L/K$ be an extension of fields and $L=K(a_1,\ldots,a_m)$. Let $\operatorname{Der}_K(L)$ be the vector space over $L$ of all derivations $L\to L$ that are $0$ on $K$. The extension is called *separably generated* if it has a transcendence basis $B$ such that every element of $L$ is separable over $K(B)$.
+
+  (a) $\operatorname{trdeg}(L/K)\le\dim_L\operatorname{Der}_K(L)\le m$.
+
+  (b) $\operatorname{trdeg}(L/K)=\dim_L\operatorname{Der}_K(L)$ if and only if $L/K$ is separably generated.
+
+  (c) Let $\Omega_{L/K}$ be the space of differentials, that is, a vector space over $L$ with a derivation $d:L\to\Omega_{L/K}$ that is $0$ on $K$, such that for every derivation $D:L\to V$ into a vector space over $L$ that is $0$ on $K$ there is exactly one linear map $\varphi$ with $D=\varphi\circ d$. Then $\dim_L\Omega_{L/K}=\dim_L\operatorname{Der}_K(L)$.
+
+  In characteristic $0$ every algebraic element is separable. So equality always holds there.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.basis
+  capability: read
+  reason: Know the transcendence degree.
+- atom: fld.transcendental.derivation-extension
+  capability: read
+  reason: Know derivations of fields.
+- atom: fld.galois.group
+  capability: read
+  reason: Know when an element is separable over a field.

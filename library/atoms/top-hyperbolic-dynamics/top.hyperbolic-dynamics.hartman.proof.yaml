@@ -1,0 +1,68 @@
+id: top.hyperbolic-dynamics.hartman.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Forget the map outside a small ball
+gist: Inside a small ball the difference from the derivative is small, and outside it can be continued in a harmless
+  way.
+body: |-
+  *The idea*
+
+  Only a neighbourhood of $0$ matters. So we can replace $F$ outside of it by a map to which the global theorem applies.
+
+  *The argument*
+
+  *Step 1.* Let $|\cdot|$ be an adapted norm and $\varepsilon$ as in [[top.hyperbolic-dynamics.global]]; then there are $r>0$ and a bounded map $\varphi:\mathbb R^n\to\mathbb R^n$ with $|\varphi(x)-\varphi(y)|\le\varepsilon|x-y|$ for all $x,y$ and $F(x)=Ax+\varphi(x)$ for $|x|\le r$. The map $F-A$ has the derivative $0$ at $0$. As its derivative is continuous, it has a norm of at most $\frac\varepsilon2$ on some ball $|x|\le r$ in $U$. By the mean value inequality $|(F-A)(x)-(F-A)(y)|\le\frac\varepsilon2|x-y|$ on this ball. Let $\rho(x)=x$ for $|x|\le r$ and $\rho(x)=\frac r{|x|}x$ otherwise. Then $|\rho(x)-\rho(y)|\le2|x-y|$: for $|x|\ge|y|\ge r$ we have $\bigl|\frac{rx}{|x|}-\frac{ry}{|y|}\bigr|\le\frac r{|x|}|x-y|+r|y|\bigl(\frac1{|y|}-\frac1{|x|}\bigr)\le2|x-y|$, and for $|x|\ge r\ge|y|$ we have $|\rho(x)-y|\le|x-y|+|x|-r\le2|x-y|$. Let $\varphi=(F-A)\circ\rho$.
+
+  *Step 2.* The theorem holds. By [[top.hyperbolic-dynamics.global]], used with $\psi=0$, there is a homeomorphism $h$ of $\mathbb R^n$ with $h\circ(A+\varphi)=A\circ h$. Let $V$ be the set of all $x$ with $|x|<r$. For $x\in V$ we have $h(F(x))=Ah(x)$. As $F(0)=0$, the point $h(0)$ is fixed by $A$. As $1$ is not an eigenvalue of $A$, $h(0)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.hartman
+requires:
+- atom: top.hyperbolic-dynamics.hartman
+  capability: read
+  reason: Know the claim.
+- atom: top.hyperbolic-dynamics.global
+  capability: apply
+  reason: Compare the changed map with its linear part.
+- atom: top.hyperbolic-dynamics.splitting
+  capability: apply
+  reason: Take an adapted norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $|\cdot|$ be an adapted norm and $\varepsilon$ as in [[top.hyperbolic-dynamics.global]]; then there
+    are $r>0$ and a bounded map $\varphi:\mathbb R^n\to\mathbb R^n$ with $|\varphi(x)-\varphi(y)|\le\varepsilon|x-y|$
+    for all $x,y$ and $F(x)=Ax+\varphi(x)$ for $|x|\le r$.
+  title: Change the map outside a ball
+- id: s2
+  output: The theorem holds.
+  title: The homeomorphism
+  after:
+  - s1
+hypotheses:
+- hypothesis: $F$ is continuously differentiable.
+  used_in:
+  - s1
+- hypothesis: $F(0)=0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A=DF(0)$ is hyperbolic.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/Hartman.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.Hartman.hartman
+  scope: 'The full statement for a finite-dimensional real normed space, with F of class C^1 on the open set U and
+    the homeomorphism given between open sets, its source being V. It follows the two steps: cut-off by the radial
+    retraction with Lipschitz constant 2, then the global theorem with psi = 0 in an adapted norm. The remark that
+    h cannot be chosen continuously differentiable with an invertible
+    derivative at 0 belongs to another atom and is not formalised here.'

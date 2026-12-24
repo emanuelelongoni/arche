@@ -1,0 +1,24 @@
+id: ana.control.kalman
+kind: statement
+cluster: ana-control
+status: draft
+title: Kalman's rank condition
+gist: Whether a linear system can be steered is decided by the rank of one matrix, and the time does not matter.
+body: |-
+  Let $[A\,|\,B]=(B,AB,A^2B,\ldots,A^{n-1}B)$ be the $n\times nm$ matrix that consists of these $n$ blocks. For every $T>0$ the states to which $0$ can be steered in the time $T$ are exactly the vectors in the column space of $[A\,|\,B]$. So the following are equivalent.
+
+  (1) The system is controllable in the time $T$ for some $T>0$.
+
+  (2) It is controllable in the time $T$ for every $T>0$.
+
+  (3) The matrix $[A\,|\,B]$ has the rank $n$.
+
+  In this case the system, or the pair $(A,B)$, is called *controllable*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.system
+  capability: read
+  reason: Know controllable systems.

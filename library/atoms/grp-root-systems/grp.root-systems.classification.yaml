@@ -1,0 +1,35 @@
+id: grp.root-systems.classification
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: The connected Dynkin diagrams
+gist: An irreducible root system belongs to one of four infinite series or is one of five single systems.
+body: |-
+  Let $\Phi$ be a root system with the simple roots $\alpha_1,\ldots,\alpha_r$. Its *Dynkin diagram* has the vertices $1,\ldots,r$. Two different vertices $i,j$ are joined by $n(\alpha_i,\alpha_j)\,n(\alpha_j,\alpha_i)\in\{0,1,2,3\}$ edges. If this number is $2$ or $3$, the two roots have different lengths, and an arrow on the edges points to the shorter root. The diagram determines the Cartan matrix, and so it determines $\Phi$ up to isomorphism.
+
+  (a) If $\Phi$ is irreducible, its diagram is one of the following.
+
+  - $A_r$, $r\ge1$: a path with $r$ vertices and single edges.
+  - $B_r$, $r\ge2$: a path with $r$ vertices. The last edge is double, and the arrow points to the last vertex. The other edges are single.
+  - $C_r$, $r\ge3$: the same path, but the arrow points away from the last vertex.
+  - $D_r$, $r\ge4$: three paths with $2$, $2$ and $r-2$ vertices that have exactly one common vertex, an end of each, and single edges.
+  - $E_6$, $E_7$, $E_8$: the same with paths of $2,3,3$, of $2,3,4$ and of $2,3,5$ vertices.
+  - $F_4$: a path with $4$ vertices. The edge in the middle is double, the others are single.
+  - $G_2$: two vertices and a triple edge.
+
+  (b) Each of these diagrams belongs to an irreducible root system.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.cartan-matrix
+  capability: read
+  reason: Know the Cartan matrix and that it determines the system.
+- atom: grp.root-systems.angles
+  capability: read
+  reason: Know that the product of the two integers is at most three.
+relations:
+- relation: generalises
+  target: ring.quivers.dynkin
+  reason: The graphs there are the diagrams in which all edges are single.

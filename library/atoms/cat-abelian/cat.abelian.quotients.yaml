@@ -1,0 +1,32 @@
+id: cat.abelian.quotients
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Neglecting a Serre subcategory
+gist: If a class of objects is closed under subobjects, quotients and extensions, the morphisms with kernel and
+  cokernel in it behave like isomorphisms.
+body: |-
+  Let $\mathcal A$ be an abelian category. A class $\mathcal S$ of objects that contains $0$ is a *Serre subcategory* if for each exact sequence $0\to X'\to X\to X''\to0$ the object $X$ belongs to $\mathcal S$ if and only if $X'$ and $X''$ do. A morphism is an *$\mathcal S$-isomorphism* if its kernel and its cokernel belong to $\mathcal S$.
+
+  (a) For $f:X\to Y$ and $g:Y\to Z$ there is an exact sequence
+  $$0\to\ker f\to\ker gf\to\ker g\to\operatorname{coker}f\to\operatorname{coker}gf\to\operatorname{coker}g\to0.$$
+
+  (b) Let $\mathcal S$ be a Serre subcategory. If two of the morphisms $f$, $g$ and $gf$ are $\mathcal S$-isomorphisms, so is the third. A pullback of an $\mathcal S$-isomorphism along any morphism is an $\mathcal S$-isomorphism, and so is a pushout.
+
+  (c) Let $F:\mathcal A\to\mathcal B$ be an *exact* functor to an abelian category: it is additive and takes short exact sequences to short exact sequences. The objects $X$ with $F(X)=0$ form a Serre subcategory $\mathcal S_F$, and $F(f)$ is an isomorphism if and only if $f$ is an $\mathcal S_F$-isomorphism. So if $F(X)=0$ for all $X$ in a Serre subcategory $\mathcal S$, then $F$ takes all $\mathcal S$-isomorphisms to isomorphisms.
+
+  A theorem of Gabriel says that for an essentially small $\mathcal A$ every Serre subcategory $\mathcal S$ is $\mathcal S_F$ for an exact functor $F:\mathcal A\to\mathcal A/\mathcal S$ through which all exact functors that vanish on $\mathcal S$ factor. This *Serre quotient* is not constructed here. Part (b) contains the rules for morphisms that the construction uses.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: state
+  reason: Know kernels, cokernels and exact sequences.
+- atom: cat.pullback.corner
+  capability: recognise
+  reason: Know pullbacks.
+- atom: cat.pushouts.pushout
+  capability: recognise
+  reason: Know pushouts.

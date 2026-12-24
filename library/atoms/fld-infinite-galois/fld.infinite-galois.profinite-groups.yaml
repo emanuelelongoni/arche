@@ -1,0 +1,31 @@
+id: fld.infinite-galois.profinite-groups
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Profinite groups
+gist: Compact groups with arbitrarily small open and closed neighbourhoods are exactly the limits of finite groups.
+body: |-
+  Let $G$ be a Hausdorff topological group. The following are equivalent.
+
+  (a) $G$ is compact, and every neighbourhood of the identity contains a neighbourhood of the identity that is open and closed.
+
+  (b) $G$ is compact, and every neighbourhood of the identity contains an open normal subgroup of $G$.
+
+  (c) Let $\mathcal N$ be the set of all open normal subgroups of $G$. All $G/N$ with $N\in\mathcal N$ are finite, and the map
+  $$G\to\varprojlim_{N\in\mathcal N}G/N,\qquad g\mapsto(gN)_N$$
+  is an isomorphism of groups and a homeomorphism. Here the limit is the group of all families $(g_NN)_N$ with $g_{N'}N=g_NN$ whenever $N'\subseteq N$, as a subspace of the product of the discrete groups $G/N$.
+
+  (d) $G$ is isomorphic, as a topological group, to a closed subgroup of a product of finite discrete groups.
+
+  Such a group is called *profinite*. By [[fld.infinite-galois.profinite]] every Galois group is profinite. Every finite group with the discrete topology is profinite.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.groups.definition
+  capability: read
+  reason: Know what a topological group is.
+- atom: fld.infinite-galois.profinite
+  capability: recognise
+  reason: See Galois groups as the examples that matter here.

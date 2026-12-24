@@ -1,0 +1,18 @@
+id: comb.flows.false-termination
+kind: refuted-claim
+cluster: comb-flows
+status: draft
+title: Improving a flow always comes to an end
+gist: The claim that repeated improvement along arbitrary augmenting paths reaches a largest flow after finitely
+  many rounds.
+body: Let a finite network with real capacities be given, and begin with the flow $0$. As long as there is an augmenting
+  path, choose any such path, and send along it the largest possible amount. Then this process ends after finitely
+  many rounds.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.network
+  capability: read
+  reason: Know augmenting paths and the largest amount that can be sent along one.

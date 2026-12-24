@@ -1,0 +1,67 @@
+id: grp.braids.alexander-theorem.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Throw each wrong side over the axis
+gist: A side that runs in the wrong direction is divided into short pieces, and each piece is replaced by two sides
+  on the other side of the axis.
+body: |-
+  *The argument*
+
+  *Step 1.* There is a straight line $a$ that does not meet the link and does not lie in a common plane with any side of the link. For each side the lines of a given direction $d$ that are not coplanar with it are all lines outside one plane, if $d$ is not parallel to the side. So choose $d$ parallel to no side, and then a line outside finitely many planes. Each side is then either positive, if the angle around $a$ increases along it, or negative, if it decreases. The angle changes by less than $\pi$ along a side.
+
+  *Step 2.* Every point $X$ of a negative side $PQ$ of a link $L$ has a neighbourhood $J$ in $PQ$ such that for all points $P'\ne Q'$ of $J$, in the direction from $P$ to $Q$, there is a point $C$ with two properties: the triangle $P'Q'C$ meets $L$ only in $P'Q'$, and the segments $P'C$ and $CQ'$ are positive. The plane through $X$ and $a$ contains no side of $L$, so it meets $L$ in finitely many points. Hence for all but finitely many points $O$ of $a$ the line through $X$ and $O$ meets $L$ only in $X$. Choose such a point $O$. If a side next to $PQ$ is not on the line $PQ$, it spans a plane with $PQ$, and this plane does not contain $a$. We choose $O$ outside these planes as well.
+
+  Let $E$ be the plane through $P,Q,O$. It meets $a$ only in $O$. For $P',Q'$ near $X$ let $X'$ be the midpoint of $P'Q'$, and let $C=2O-X'$. Then $O$ is an inner point of the triangle $P'Q'C$ in $E$. A walk around this triangle turns around $O$, and so around $a$, always in the same direction. It turns in the positive direction, since the side from $Q'$ to $P'$ is positive. So $P'C$ and $CQ'$ are positive.
+
+  If $P'$ and $Q'$ tend to $X$, the triangle tends to the segment from $X$ to $2O-X$, which meets $L$ only in $X$. So for a small $J$ the triangle can meet $L$ only near $X$. There $L$ consists of a part of $PQ$ and, if $X$ is an end of $PQ$, of a part of the next side. The triangle meets the line $PQ$ only in $P'Q'$. A next side that is not on this line meets $E$ only in $X$. So $L$ meets the triangle only in $P'Q'$.
+
+  *Step 3.* A negative side $PQ$ can be replaced by finitely many positive sides. By the second step and by compactness there are points $P=X_0,X_1,\ldots,X_k=Q$ in this order on $PQ$ and points $C_1,\ldots,C_k$ such that each triangle $X_{j-1}X_jC_j$ meets $L$ only in $X_{j-1}X_j$, and the segments $X_{j-1}C_j$ and $C_jX_j$ are positive. In the second step all points $O$ of $a$ in a small interval are possible for one $J$, and different $O$ give different planes through $PQ$. So we may assume that the planes of the $k$ triangles are different. All these planes contain the line $PQ$. So two of the triangles can only meet on this line, and there at most in a common point $X_j$. Divide $PQ$ at the points $X_j$. Then replace the pieces $X_{j-1}X_j$ one after the other by $X_{j-1}C_j$ and $C_jX_j$. Each replacement is an elementary deformation, because the triangle meets the sides that were introduced before at most in a common end.
+
+  To divide a side $PQ$ at $X$, choose a plane through $PQ$ that contains no neighbouring side, except those on the line $PQ$. In this plane choose a point $C$ so near to $X$ that the triangle $PQC$ meets the link only in $PQ$. Replace $PQ$ by $PC,CQ$, then $PC$ by $PX,XC$, and then $XC,CQ$ by $XQ$. These are three elementary deformations.
+
+  *Step 4.* The theorem holds. The third step makes the number of negative sides smaller by $1$, and all new sides are positive. So after finitely many repetitions no negative side is left. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.alexander-theorem
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Know what links are.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a straight line $a$ that does not meet the link and does not lie in a common plane with any side
+    of the link.
+  title: The position of the axis
+- id: s2
+  output: 'Every point $X$ of a negative side $PQ$ of a link $L$ has a neighbourhood $J$ in $PQ$ such that for all
+    points $P''\ne Q''$ of $J$, in the direction from $P$ to $Q$, there is a point $C$ with two properties: the
+    triangle $P''Q''C$ meets $L$ only in $P''Q''$, and the segments $P''C$ and $CQ''$ are positive.'
+  title: One point of a wrong side
+  after:
+  - s1
+- id: s3
+  output: A negative side $PQ$ can be replaced by finitely many positive sides.
+  title: One wrong side
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: All wrong sides
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Braids/Alexander.lean
+  declaration: Arche.Lessons.Braids.Alexander.alexander
+  scope: Every polygonal link in Euclidean space is connected by finitely many elementary deformations to a link
+    with an axis that it does not meet and around which the angle increases strictly along each side. A link is
+    a finite set of directed sides in which each side has a successor and a predecessor and different sides meet
+    only where one ends and the other begins; the deformations are those of the statement, with a triangle that
+    meets the link only in the side. The four steps are those of the prose; the planes of the triangles are chosen
+    different by the choice of the points O instead of a small movement of the points C. The remarks after the theorem
+    (the same number of points in each half-plane, cutting to a braid, Reidemeister's theorem) are not formalised.

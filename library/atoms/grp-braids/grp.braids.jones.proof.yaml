@@ -1,0 +1,93 @@
+id: grp.braids.jones.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: A symmetric form on pairings
+gist: The number of closed curves defines a form for which all generators are symmetric, and the rules of the trace
+  follow from it.
+body: |-
+  *The argument*
+
+  Let $\langle\cdot,\cdot\rangle$ be the bilinear form on $V_n$ with $\langle q,q'\rangle=\delta^{|q\cup q'|}$ for pairings. So $\operatorname{tr}_n(a)=\langle aq_0,q_0\rangle$.
+
+  *Step 1.* For $1\le i\le2n-1$ we have $\langle E_iq,q'\rangle=\langle q,E_iq'\rangle$. Cut the curves of $q\cup q'$ at the points $i$ and $i+1$. Then join the two ends that belong to $q$ with each other, and the two ends that belong to $q'$ with each other. The number $l$ of closed curves after this does not depend on the order of $q$ and $q'$. If $i$ and $i+1$ are paired in $q$, the join in $q$ is a separate closed curve, which accounts for the factor $\delta$ in $E_iq=\delta q$. If they are not paired in $q$, then in $E_iq\cup q'$ the ends that belong to $q$ are joined, and the curve through $i$ and $i+1$ joins the ends that belong to $q'$. In both cases $\langle E_iq,q'\rangle=\delta^l$, and by symmetry $\langle q,E_iq'\rangle=\delta^l$.
+
+  *Step 2.* We have $\operatorname{tr}_n(ab)=\operatorname{tr}_n(ba)$. It is enough to take $a=e_i$. We use $E_iq_0=E_{2n-i}q_0$, and that $E_{2n-i}$ commutes with the action of $TL_n$ by [[grp.braids.temperley-lieb]]. With the first step
+  $$\langle e_ibq_0,q_0\rangle=\langle bq_0,E_iq_0\rangle=\langle bq_0,E_{2n-i}q_0\rangle=\langle E_{2n-i}bq_0,q_0\rangle=\langle bE_{2n-i}q_0,q_0\rangle=\langle be_iq_0,q_0\rangle.$$
+
+  *Step 3.* Part (a) holds. In $q_0\cup q_0$ there are $n$ closed curves, so $\operatorname{tr}_n(1)=\delta^n$. For a pairing $q$ of $\{1,\ldots,2n\}$ let $q^+$ be the pairing of $\{1,\ldots,2n+2\}$ in which $n+1$ and $n+2$ are paired, and the other points are paired as in $q$, where the points after $n$ are shifted by $2$. For $a\in TL_n$ the element $aq_0$, formed in $V_{n+1}$, arises from $aq_0\in V_n$ by $q\mapsto q^+$. In $q^+\cup q_0$ there is one closed curve more than in $q\cup q_0$. This gives the first rule. By the first two steps $\operatorname{tr}_{n+1}(ae_n)=\operatorname{tr}_{n+1}(e_na)=\langle aq_0,E_nq_0\rangle$. In $E_nq_0$ the pairs are $\{n,n+1\}$, $\{n+2,n+3\}$, and those of $q_0$ for the other points. Together with the pair $\{n+1,n+2\}$ of $q^+$ they form a path from $n$ to $n+3$, which replaces the pair $\{n,n+1\}$ of $q_0$ in $V_n$. So $|q^+\cup E_nq_0|=|q\cup q_0|$.
+
+  *Step 4.* Part (b) holds. As $e_i^2=\delta e_i$ and $A^2+A^{-2}+\delta=0$, the element $A^{-1}+Ae_i$ is inverse to $A+A^{-1}e_i$. For $|i-j|\ge2$ the images commute. For $j=i+1$ expand
+  $$(A+A^{-1}e_i)(A+A^{-1}e_j)(A+A^{-1}e_i)=A^3+(2A+A^{-1}\delta+A^{-3})e_i+Ae_j+A^{-1}(e_ie_j+e_je_i).$$
+  The coefficient of $e_i$ is $A$. So the result does not change if $i$ and $j$ are exchanged.
+
+  *Step 5.* Part (c) holds. Every $q\cup q_0$ has at least one closed curve, so $\operatorname{tr}_n(\theta(\beta))$ is divisible by $\delta$. The invariance under conjugation follows from the second step, since $e(\gamma\beta\gamma^{-1})=e(\beta)$. Let $a=\theta(\beta)$. By the third step
+  $$\operatorname{tr}_{n+1}(a(A+A^{-1}e_n))=(A\delta+A^{-1})\operatorname{tr}_n(a)=-A^3\operatorname{tr}_n(a),$$
+  $$\operatorname{tr}_{n+1}(a(A^{-1}+Ae_n))=(A^{-1}\delta+A)\operatorname{tr}_n(a)=-A^{-3}\operatorname{tr}_n(a).$$
+  The factor $(-A^3)^{-e}$ cancels this.
+
+  *Step 6.* Part (d) holds. The crossing $\sigma_i$ is positive. Its $A$-smoothing respects the directions, so it is the picture of $1$, and its $B$-smoothing is the picture of $e_i$. For $\sigma_i^{-1}$ the two are exchanged. If we multiply out $\theta(\beta)$, each choice of a term at every crossing is a state $s$ of $D$. It contributes $A^{a(s)-b(s)}$ times a product of some $e_i$. The trace of this product is $\delta^{|s|}$, because each closed curve inside the product gives a factor $\delta$ and the joined ends give the others. So $\delta^{-1}\operatorname{tr}_n(\theta(\beta))=\langle D\rangle$ by [[top.knots.bracket]]. The sum of the signs of the crossings is $e(\beta)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.jones
+requires:
+- atom: grp.braids.temperley-lieb
+  capability: apply
+  reason: Use the action on pairings and the isomorphism with the algebra.
+- atom: grp.braids.braid-group
+  capability: apply
+  reason: Check the braid relations.
+- atom: top.knots.bracket
+  capability: apply
+  reason: Write the bracket as a sum over all states.
+- atom: top.knots.jones
+  capability: apply
+  reason: Compare the factor for the signs of the crossings.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $1\le i\le2n-1$ we have $\langle E_iq,q'\rangle=\langle q,E_iq'\rangle$.
+  title: The generators are symmetric
+- id: s2
+  output: We have $\operatorname{tr}_n(ab)=\operatorname{tr}_n(ba)$.
+  title: The rule for products
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: One more strand
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The homomorphism
+- id: s5
+  output: Part (c) holds.
+  title: Invariance
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  output: Part (d) holds.
+  title: The diagram
+  after:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Braids/Jones.lean
+  declaration: Arche.Lessons.Braids.Jones.jones
+  scope: All rules of (a), the homomorphism (b), and (c) with J(β) as the only Laurent polynomial whose product
+    with δ is the normalized trace, invariant under conjugation and both stabilizations. For (d) the closed diagram
+    of a word with m letters is modelled by the points (k,j) on m+1 vertical lines with n positions, with the arcs
+    of the smoothed crossings between neighbouring lines and an arc from each point of the last line to the point
+    of the first line in the same position; the closed curves of a state are the connected pieces of this picture,
+    and the bracket is the sum over all choices of a smoothing at each crossing. It is taken as the definition,
+    as in the prose, that the A-smoothing of σ_i and the B-smoothing of its inverse are the ones that respect the
+    directions, and that σ_i is a positive crossing; plane pictures themselves are not formalised, and the bracket
+    is not linked to the resolution trees in the folder Knots. The steps follow the prose; Step 6 removes the last
+    letter of the word by induction.

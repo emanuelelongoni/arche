@@ -1,0 +1,26 @@
+id: nt.local-fields.expansion
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Digits in a local field
+gist: Every integer of a local field has one expansion in powers of a uniformiser, and sequences of integers have
+  limits after thinning.
+body: |-
+  Let $K$ be a local field with a uniformiser $\pi$. Let $R\subseteq\mathcal O$ contain exactly one element of each class of $\mathcal O/\mathfrak p$, and let $0\in R$.
+
+  (a) The ideals of $\mathcal O$ different from $0$ are the $\mathfrak p^m$ with $m\ge0$, and $\mathcal O/\mathfrak p^m$ has $q^m$ elements.
+
+  (b) Every series $\sum_{i\ge0}a_i\pi^i$ with $a_i\in\mathcal O$ converges in $\mathcal O$. Every $x\in\mathcal O$ can be written in exactly one way as $x=\sum_{i\ge0}a_i\pi^i$ with $a_i\in R$. If $x\ne0$, then $v(x)$ is the smallest $i$ with $a_i\ne0$.
+
+  (c) Every sequence in $\mathcal O$ has a subsequence that converges in $\mathcal O$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.field
+  capability: read
+  reason: Know the notation for a local field.
+- atom: nt.padic.expansion
+  capability: recognise
+  reason: Compare with the digits of a $p$-adic number.

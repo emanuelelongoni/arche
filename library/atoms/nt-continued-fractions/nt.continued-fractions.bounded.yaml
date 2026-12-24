@@ -1,0 +1,44 @@
+id: nt.continued-fractions.bounded
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: Badly approximable numbers
+gist: The numbers that resist approximation are those with bounded digits, and they are rare in the sense of measure.
+body: |-
+  An irrational number $\alpha$ is *badly approximable* if there is a number $c>0$ with
+  $$\Bigl|\alpha-\frac pq\Bigr|\ge\frac c{q^2}\qquad\text{for all integers }p\text{ and }q\ge1.$$
+
+  (a) The number $\alpha$ is badly approximable if and only if its partial quotients are bounded.
+
+  (b) The set of all badly approximable numbers has Lebesgue measure $0$.
+
+  (c) This set is uncountable.
+
+  *Typical numbers*
+
+  Almost every number behaves differently. Gauss's map shifts the digits and is ergodic [[ana.ergodic.gauss-map]]. It follows that every digit has a fixed frequency and that the geometric mean of the digits tends to Khinchin's constant [[ana.ergodic.digits]]. The growth of the denominators is given by Lévy's constant [[x.ana.ergodic.levy]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the partial quotients.
+relations:
+- relation: contrasts-with
+  target: nt.continued-fractions.hurwitz
+  reason: The constant $\sqrt5$ works for all numbers, and a badly approximable number does not allow arbitrarily
+    large constants.
+- relation: contrasts-with
+  target: ana.ergodic.digits
+  reason: There the digits of almost every number are described, and they are not bounded.
+- relation: illuminates
+  target: ana.ergodic.gauss-map
+  reason: The map that shifts the digits is behind every statement on almost all numbers.
+- relation: illuminates
+  target: x.ana.ergodic.levy
+  reason: For almost every number the denominators grow at one rate.
+parts:
+- id: typical-numbers
+  title: Typical numbers

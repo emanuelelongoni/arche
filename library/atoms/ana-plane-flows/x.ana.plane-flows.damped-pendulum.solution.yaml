@@ -1,0 +1,50 @@
+id: x.ana.plane-flows.damped-pendulum.solution
+kind: solution
+cluster: ana-plane-flows
+status: draft
+title: The energy stops falling only at rest
+gist: The energy does not increase, so the solution stays in a compact set, and the only solution in this set that
+  keeps its energy is the resting one.
+body: |-
+  *The answer*
+
+  The set of all states with $|\theta|<\pi$ and an energy of at most $E(0)$ is compact and positively invariant, and LaSalle's principle leaves only the state of rest.
+
+  *The argument*
+
+  Write $\theta'=y$. The system is $\theta'=y$, $y'=-\sin\theta-cy$, and $\dot E=y\,y'+y\sin\theta=-cy^2\le0$.
+
+  *Step 1.* The set $K=\{(\theta,y):|\theta|\le\pi,\ E(\theta,y)\le h\}$ with $h=E(0)$ is compact and positively invariant, and it contains the starting point. As $\frac12y^2\le h+\cos\theta\le h+1$, $K$ is bounded, and it is closed. For $|\theta|=\pi$ we have $E\ge1>h$. So $|\theta|<\pi$ on $K$. A solution that starts in $K$ has $E\le h$ for $t\ge0$ as long as it exists, so it cannot reach $|\theta|=\pi$ and stays in $K$. So it exists for all $t\ge0$.
+
+  *Step 2.* The claim holds. By [[ana.plane-flows.lasalle]] the solution approaches the largest invariant set $M$ in $\{(\theta,y)\in K:y=0\}$. Let a solution stay in this set. Then $y=0$ for all times, so $y'=0$ and $\sin\theta=0$. As $|\theta|<\pi$, we get $\theta=0$. So $M=\{(0,0)\}$, and the solution tends to $(0,0)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.plane-flows.damped-pendulum
+requires:
+- atom: ana.plane-flows.lasalle
+  capability: apply
+  reason: Find the limit set from the set where the energy does not change.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $K=\{(\theta,y):|\theta|\le\pi,\ E(\theta,y)\le h\}$ with $h=E(0)$ is compact and positively invariant,
+    and it contains the starting point.
+  title: A compact set
+- id: s2
+  output: The claim holds.
+  title: The invariant set
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/DampedPendulum.lean
+  declaration: Arche.Lessons.PlaneFlows.DampedPendulum.pendulum
+  scope: 'For c > 0 and every start with |θ(0)| < π and E(0) < 1 there is exactly one motion on [0, ∞), written
+    as θ'' = y, y'' = -sin θ - c y, and θ and y = θ'' tend to 0. The proof follows the two steps: the set K is compact
+    and positively invariant, and by the certificate of LaSalle''s principle the motion tends to the largest invariant
+    set with y = 0, which is the state of rest.'

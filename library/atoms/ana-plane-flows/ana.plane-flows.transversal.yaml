@@ -1,0 +1,25 @@
+id: ana.plane-flows.transversal
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: Solutions cross a section in order
+gist: In the plane the successive crossings of a solution with a short segment move along the segment in one direction.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open, and let $f:U\to\mathbb R^2$ be continuously differentiable. A *section* is a closed segment $\Sigma\subseteq U$ of positive length, with a vector $e\ne0$ perpendicular to $\Sigma$, such that $\langle f(w),e\rangle>0$ for all $w\in\Sigma$. The interior of $\Sigma$ is $\Sigma$ without its two end points.
+
+  (a) Every $z\in U$ with $f(z)\ne0$ is in the interior of a section. If $z$ is in the interior of a section $\Sigma$, then for every $\varepsilon>0$ there is a neighbourhood $V$ of $z$ such that for each $w\in V$ there is $t$ with $|t|<\varepsilon$, $\varphi_t(w)\in\Sigma$ and $|\varphi_t(w)-z|<\varepsilon$.
+
+  (b) Let $x$ be a solution on an interval that contains $t_1<t_2<t_3$, let $x(t_1),x(t_2),x(t_3)\in\Sigma$, and let $x(t)\notin\Sigma$ for all other $t\in[t_1,t_3]$. If $x(t_1)\ne x(t_2)$, then $x(t_2)$ lies on $\Sigma$ strictly between $x(t_1)$ and $x(t_3)$.
+
+  (c) If $x$ is a solution that exists for all $t\ge0$, then $\omega(x)$ has at most one point in the interior of $\Sigma$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know solutions, orbits and limit sets.
+- atom: ana.forms.winding
+  capability: read
+  reason: Know the winding number of a closed curve.

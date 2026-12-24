@@ -1,0 +1,52 @@
+id: x.comb.hypergeometric.three-binomials.solution
+kind: solution
+cluster: comb-hypergeometric
+status: draft
+title: Look at the quotient of neighbouring terms
+gist: The quotient of neighbouring terms shows the parameters of the series, and they satisfy the condition for
+  a closed form.
+body: |-
+  *The answer*
+
+  The sum is a hypergeometric series with the upper parameters $-m,-n,-x$ and the lower parameters $1$ and $-x-m-n$, and its value follows from the identity of Pfaff and Saalschütz.
+
+  *The argument*
+
+  *Step 1.* The term with the number $k$ is $\binom{x+m+n}{m+n}\cdot\dfrac{(-m)_k(-n)_k(-x)_k}{(1)_k(-x-m-n)_k\,k!}$ for $0\le k\le m$. For $k=0$ this is true. The quotient of the terms with the numbers $k+1$ and $k$ is
+  $$\frac{(m-k)(n-k)}{(k+1)^2}\cdot\frac{x-k}{x+m+n-k}=\frac{(-m+k)(-n+k)(-x+k)}{(1+k)(-x-m-n+k)(k+1)},$$
+  if $k<m$ and the term with the number $k$ is not $0$. Here $x+m+n-k>0$. If a term is $0$, then $k>n$ or $k>x$, and all later terms on both sides are $0$.
+
+  *Step 2.* The identity holds. Use (b) of [[comb.hypergeometric.saalschuetz]] with $a=-n$, $b=-x$ and $c=1$. Then $1+a+b-c-m=-x-m-n$. The products $(1)_m$ and $(1+n+x)_m$ are not $0$. The sum is
+  $$\binom{x+m+n}{m+n}\cdot\frac{(1+n)_m(1+x)_m}{m!\,(1+n+x)_m}=\frac{(x+m+n)!}{(m+n)!\,x!}\cdot\frac{(m+n)!}{n!}\cdot\frac{(x+m)!}{x!}\cdot\frac{(n+x)!}{m!\,(x+m+n)!}.$$
+  This is $\frac{(x+m)!}{m!\,x!}\cdot\frac{(x+n)!}{n!\,x!}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.hypergeometric.three-binomials
+requires:
+- atom: comb.hypergeometric.saalschuetz
+  capability: apply
+  reason: Sum the series.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The term with the number $k$ is $\binom{x+m+n}{m+n}\cdot\dfrac{(-m)_k(-n)_k(-x)_k}{(1)_k(-x-m-n)_k\,k!}$
+    for $0\le k\le m$.
+  title: The parameters
+- id: s2
+  output: The identity holds.
+  title: The value
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/ThreeBinomials.lean
+  declaration: Arche.Lessons.Hypergeometric.ThreeBinomials.threeBinomials
+  scope: The form of the terms with the parameters -m, -n, -x over 1, -x-m-n for all k ≤ m, the identity with the
+    sum over all k ≥ 0, and the example m = n = 1. The quotients of neighbouring terms are used as in the text,
+    cleared of denominators, which also covers the terms that are 0; the value comes from the certificate of comb.hypergeometric.saalschuetz
+    (b) with a = -n, b = -x, c = 1.

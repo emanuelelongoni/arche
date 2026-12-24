@@ -1,0 +1,15 @@
+# Mathematics that the reading argues in its own prose and that no atom states. One entry per claim (R16).
+claims:
+- id: m1
+  place: 'the opening, "Let us put a group together from its parts"'
+  claim: >-
+    Let G be a finite group whose order is divisible by exactly two primes p and q, let P be a Sylow
+    p-subgroup and Q a Sylow q-subgroup. Then every element of G is xy for exactly one x in P and exactly
+    one y in Q.
+  lean:
+    path: lean/Arche/Developments/SylowAllNormalProductOfItsSylows/Claim01.lean
+    declaration: Arche.Developments.SylowAllNormalProductOfItsSylows.Claim01.certificate
+    scope: "For every finite group whose order has exactly the two prime divisors p and q, and all Sylow subgroups P and Q for them, each element is xy for exactly one pair of x in P and y in Q. The proof is that of the prose: P and Q meet in the identity, so the products are all different, and there are |P| |Q| = |G| of them."
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

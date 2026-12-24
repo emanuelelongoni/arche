@@ -1,0 +1,65 @@
+id: cat.monoidal.unit-endomorphisms.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Two multiplications on one set
+gist: Composition and tensor product share their unit and satisfy interchange, so they are the same commutative
+  operation.
+body: |-
+  *The idea*
+
+  Two endomorphisms of the unit can be multiplied one after the other or side by side.
+
+  *The argument*
+
+  *Step 1.* The two equations hold. By [[cat.monoidal.coherence]] we can assume that the category is strict. On the set of all arrows $1\to1$ there are the two operations $s\circ t$ and $s\otimes t$. The arrow $1_1$ is a unit for both. For the second one this holds because $1_1\otimes s=s=s\otimes1_1$ in a strict category. The interchange law says $(s'\otimes t')\circ(s\otimes t)=(s'\circ s)\otimes(t'\circ t)$. By [[top.interchange.laws]] the operations are equal and commutative.
+
+  *Step 2.* A category with one object whose monoid $M$ of arrows is not commutative is not monoidal. The only object would be the unit, and its endomorphisms are the elements of $M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.unit-endomorphisms
+requires:
+- atom: cat.monoidal.unit-endomorphisms
+  capability: read
+  reason: Know the claim.
+- atom: top.interchange.laws
+  capability: apply
+  reason: Conclude that both operations agree and are commutative.
+- atom: cat.monoidal.coherence
+  capability: apply
+  reason: Assume that the category is strict.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two equations hold.
+  title: Two operations
+- id: s2
+  output: A category with one object whose monoid $M$ of arrows is not commutative is not monoidal.
+  title: One object
+  after:
+  - s1
+hypotheses:
+- hypothesis: The interchange law holds.
+  used_in:
+  - s1
+- hypothesis: The unit $1$ is a unit for $\otimes$.
+  used_in:
+  - s1
+- hypothesis: For the last claim, the monoid is not commutative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Monoidal/UnitEndomorphisms.lean
+  declaration: Arche.Lessons.Monoidal.UnitEndomorphisms.unit_endomorphisms
+  scope: 'For every monoidal category, both equations, with s ⊗ t read as λ_1 (s ⊗ t) λ_1⁻¹, and the statement that
+    a noncommutative monoid as a category with one object has no monoidal structure. Follows the prose: two operations
+    with one unit and the interchange law, then the repository''s certificate of top.interchange.laws. Difference:
+    the category is not replaced by a strict one; the only instance of coherence that is needed, λ_1 = ρ_1, is taken
+    from the certificate of cat.monoidal.coherence. The two examples of the statement (vector spaces, sets) are
+    a separate theorem in the file.'

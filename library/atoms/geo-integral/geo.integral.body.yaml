@@ -1,0 +1,22 @@
+id: geo.integral.body
+kind: definition
+cluster: geo-integral
+status: draft
+title: Width and perimeter of a convex set
+gist: The perimeter of a plane convex set is the integral of its widths in all directions.
+body: |-
+  Let $\mathcal K$ be the set of all compact convex subsets of $\mathbb R^2$, including the empty set. Let $K\in\mathcal K$ be nonempty. With $u_\theta=(\cos\theta,\sin\theta)$ put
+  $$h_K(\theta)=\max_{x\in K}\langle x,u_\theta\rangle,\qquad w_K(\theta)=h_K(\theta)+h_K(\theta+\pi),\qquad P(K)=\int_0^\pi w_K(\theta)\,d\theta=\int_0^{2\pi}h_K(\theta)\,d\theta.$$
+  Here $w_K(\theta)\ge0$ is the *width* of $K$ in the direction $u_\theta$, the length of its shadow on a line with this direction. The function $h_K$ is continuous, because $|h_K(\theta)-h_K(\theta')|\le R|u_\theta-u_{\theta'}|$ if $K$ lies in the disc of radius $R$ around $0$. The number $P(K)$ is called the *perimeter*. Let $A(K)$ be the area. Put $P(\emptyset)=A(\emptyset)=0$.
+
+  Let $B$ be the closed unit disc. For nonempty $K,L\in\mathcal K$ let $K+L=\{x+y:x\in K,\ y\in L\}$, and for $r\ge0$ let $rK=\{rx:x\in K\}$. These sets are again compact and convex, and $h_{K+L}=h_K+h_L$, $h_{rK}=rh_K$. The *distance* $\delta(K,L)$ is the least $r\ge0$ with $K\subseteq L+rB$ and $L\subseteq K+rB$.
+
+  For $rB$ the width is $2r$ in all directions, so $P(rB)=2\pi r$. For a segment of length $l$ the width is $l$ times the absolute value of a cosine, and $P=2l$. A segment is counted as a region with two equal sides.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex sets and convex hulls.

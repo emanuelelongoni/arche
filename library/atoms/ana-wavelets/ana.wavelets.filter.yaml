@@ -1,0 +1,19 @@
+id: ana.wavelets.filter
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: Two filters split a sequence
+gist: If the even translates of a sequence are orthonormal, it has a partner, and the even translates of both are
+  an orthonormal basis of the square summable sequences.
+body: |-
+  Let $h=(h_n)_{n\in\mathbb Z}$ be a sequence of complex numbers with $\sum|h_n|^2<\infty$ and
+  $$\sum_{n\in\mathbb Z}h_n\overline{h_{n-2k}}=\begin{cases}1&k=0,\\0&k\ne0\end{cases}\qquad\text{for all }k\in\mathbb Z.$$
+  Let $g_n=(-1)^n\,\overline{h_{1-n}}$. Then the sequences $(h_{n-2k})_n$ and $(g_{n-2k})_n$ with $k\in\mathbb Z$ together are an orthonormal basis of $\ell^2(\mathbb Z)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal bases and the space of square summable sequences.

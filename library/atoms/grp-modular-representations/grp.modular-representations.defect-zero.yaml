@@ -1,0 +1,31 @@
+id: grp.modular-representations.defect-zero
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Representations of full p-power degree stay simple
+gist: If the degree of an irreducible representation contains the full power of p in the group order, its reduction modulo p
+  is simple and projective.
+body: |-
+  Let $F$ be an algebraically closed field of characteristic $0$, and let $O\subset F$ be a valuation ring, that is, a ring that contains $x$ or $x^{-1}$ for every $x\ne0$ in $F$. Let $\mathfrak m$ be its maximal ideal, and let the field $K=O/\mathfrak m$ have the characteristic $p>0$. Let $G$ be a finite group of order $p^am$, where $p$ does not divide $m$. Let $V$ be an irreducible representation of $G$ over $F$ such that $p^a$ divides $n=\dim V$.
+
+  (a) There is a basis of $V$ whose combinations with coefficients in $O$ form a set $L$ with $gL=L$ for all $g\in G$.
+
+  (b) For every such $L$ the $K[G]$-module $L/\mathfrak mL$ is simple and projective.
+
+  Such a $V$ is said to have *defect zero*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.relative
+  capability: read
+  reason: Know the trace of an endomorphism.
+- atom: grp.chars.degree-divides
+  capability: read
+  reason: Know that degrees divide the order of the group.
+relations:
+- relation: contrasts-with
+  target: grp.extensions.maschke-converse
+  reason: If p divides the order of the group, some modules are not sums of simple ones. The reduction of a representation
+    of defect zero is simple and even projective.

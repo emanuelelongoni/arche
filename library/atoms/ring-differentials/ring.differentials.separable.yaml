@@ -1,0 +1,19 @@
+id: ring.differentials.separable
+kind: statement
+cluster: ring-differentials
+status: draft
+title: Extensions of fields without differentials
+gist: For finitely generated extensions, vanishing differentials mean finite and separable.
+body: Let $L/K$ be an extension of fields such that $L$ is generated as a field over $K$ by finitely many elements.
+  Then $\Omega_{L/K}=0$ if and only if $L/K$ is finite and every element of $L$ is separable over $K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.kaehler
+  capability: read
+  reason: Know the module of differentials.
+- atom: fld.galois.group
+  capability: read
+  reason: Know when an element is separable over a field.

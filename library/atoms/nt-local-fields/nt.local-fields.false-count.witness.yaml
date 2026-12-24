@@ -1,0 +1,54 @@
+id: nt.local-fields.false-count.witness
+kind: witness
+cluster: nt-local-fields
+status: draft
+title: Poles of different orders
+gist: The equations with the right sides 1/t, 1/t² and so on, without exponents divisible by p, give different fields.
+body: |-
+  For each integer $m\ge1$ that is not divisible by $p$ let $\alpha_m\in\Omega$ be a root of $x^p-x-t^{-m}$, and let $L_m=K(\alpha_m)$. We show that $[L_m:K]=p$ and that these infinitely many fields are different.
+
+  *The values of $y^p-y$*
+
+  Let $y\in K$ and $z=y^p-y$. If $v(y)\ge0$, then $v(z)\ge0$. If $v(y)<0$, then $v(y^p)=p\,v(y)<v(y)$, so $v(z)=p\,v(y)$. So $v(z)$ is never a negative number that is not divisible by $p$.
+
+  *The degree*
+
+  By this remark $t^{-m}$ is not of the form $y^p-y$ with $y\in K$. So $x^p-x-t^{-m}$ has no root in $K$. By [[fld.galois.artin-schreier]] it is irreducible, and $L_m/K$ is Galois of degree $p$.
+
+  *The fields are different*
+
+  Suppose that $L_l=L_m$ with $l<m$, both not divisible by $p$. Let $\sigma\ne1$ be an automorphism of this field over $K$. The roots of $x^p-x-t^{-m}$ are $\alpha_m+c$ with $c\in\mathbb F_p$, by [[ring.characteristic.additive-power]] and [[grp.cosets.fermat-euler]]. So $\sigma(\alpha_m)=\alpha_m+a$ and $\sigma(\alpha_l)=\alpha_l+b$ with $a,b\in\mathbb F_p$. Since $\alpha_l$ generates the field, $b\ne0$. The element $y=b\alpha_m-a\alpha_l$ is fixed by $\sigma$. The group has prime order, so $\sigma$ generates it, and $y\in K$. Then
+  $$y^p-y=b(\alpha_m^p-\alpha_m)-a(\alpha_l^p-\alpha_l)=bt^{-m}-at^{-l}.$$
+  As $l<m$ and $b\ne0$, this has the value $-m$, which is negative and not divisible by $p$. This is a contradiction.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.local-fields.false-count
+requires:
+- atom: nt.local-fields.false-count
+  capability: read
+  reason: Know the claim that is tested.
+- atom: fld.galois.artin-schreier
+  capability: apply
+  reason: Know that $x^p-x-c$ is irreducible if it has no root.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Take $p$-th powers of sums.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Know that $c^p=c$ for $c\in\mathbb F_p$.
+parts:
+- id: the-values-of-y-p-y
+  title: The values of $y^p-y$
+- id: the-degree
+  title: The degree
+- id: the-fields-are-different
+  title: The fields are different
+lean:
+  path: lean/Arche/Lessons/LocalFields/FalseCount.lean
+  declaration: Arche.Lessons.LocalFields.FalseCount.falseCount
+  scope: 'For every prime p the set of all intermediate fields L of an algebraic closure of 𝔽_p((t)) with [L : 𝔽_p((t))]
+    = p is infinite. The values of y^p - y, the degree and the comparison of two fields follow the text; the theorem
+    of Artin and Schreier is taken from its own certificate, and only the exponents m = pn + 1 are used for the
+    infinite family. The closure is taken in the lowest universe.'

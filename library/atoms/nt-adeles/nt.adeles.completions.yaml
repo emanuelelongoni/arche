@@ -1,0 +1,24 @@
+id: nt.adeles.completions
+kind: statement
+cluster: nt-adeles
+status: draft
+title: The completions of a number field are locally compact
+gist: Balls in the completion for a prime ideal are compact and open at the same time.
+body: |-
+  Let $v$ be a finite place of a number field $K$, given by the prime ideal $P$ of $\mathcal O$.
+
+  (a) For every $x\in\mathcal O_v$ and every $k\ge0$ there is $z\in\mathcal O$ with $|x-z|_v\le N(P)^{-k}$.
+
+  (b) $\mathcal O_v$ is compact and open in $K_v$. So $K_v$ is locally compact.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.places
+  capability: read
+  reason: Know the places and the completions.
+relations:
+- relation: generalises
+  target: nt.padic.inverse-limit
+  reason: There the field consists of the rational numbers.

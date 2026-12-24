@@ -1,0 +1,97 @@
+id: fld.infinite-galois.krull.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: Compare on one finite layer at a time
+gist: Membership in a closed subgroup can be tested on finite extensions, and there the finite theory applies.
+body: |-
+  *The idea*
+
+  An automorphism $\sigma$ is in the closure of $H$ if on every finite layer $E$ it agrees with some element of $H$. For a finite Galois layer the usual correspondence decides this: it is enough to know that $\sigma$ fixes those elements of $E$ which $H$ fixes.
+
+  *The argument*
+
+  *Step 1.* $G$ is a Hausdorff topological group. By [[fld.infinite-galois.layers]] every intermediate field of finite degree is contained in one that is finite and Galois over $K$. So the sets $\sigma U$ with $U=\operatorname{Gal}(L/E)$, $E/K$ finite and Galois, are a basis at $\sigma$. These $U$ are normal subgroups, since $E$ is mapped to itself by $G$. Hence $(\sigma U)(\tau U)=\sigma\tau U$ and $(\sigma U)^{-1}=\sigma^{-1}U$, and multiplication and inversion are continuous. If $\sigma\ne\tau$, there is $\alpha\in L$ with $\sigma(\alpha)\ne\tau(\alpha)$. For $E=K(\alpha)$ the open sets $\sigma\operatorname{Gal}(L/E)$ and $\tau\operatorname{Gal}(L/E)$ are disjoint.
+
+  *Step 2.* The fixed field of $\operatorname{Gal}(L/M)$ is $M$. It contains $M$. Let $\alpha\in L$ be not in $M$. The minimal polynomial of $\alpha$ over $M$ has a degree greater than $1$ and splits over $L$ with simple roots. So it has a root $\beta\ne\alpha$ in $L$. The homomorphism $M(\alpha)\to L$ with $\alpha\mapsto\beta$ that fixes $M$ extends to an element of $\operatorname{Gal}(L/M)$ by [[fld.infinite-galois.layers]] for $L/M$. This element moves $\alpha$.
+
+  *Step 3.* The subgroup $\operatorname{Gal}(L/M)$ is closed. If $\sigma$ is not in it, then $\sigma(\alpha)\ne\alpha$ for some $\alpha\in M$. All elements of the open set $\sigma\operatorname{Gal}(L/K(\alpha))$ move $\alpha$, so this set does not meet $\operatorname{Gal}(L/M)$.
+
+  *Step 4.* For every subgroup $H$ of $G$ the closure of $H$ is $\operatorname{Gal}(L/L^H)$. The group $\operatorname{Gal}(L/L^H)$ is closed and contains $H$. Conversely let $\sigma$ fix every element of $L^H$, and let $E/K$ be finite and Galois. Let $H_E\subseteq\operatorname{Gal}(E/K)$ be the group of restrictions of elements of $H$. Its fixed field is $E\cap L^H$, and $\sigma$ fixes it. By [[fld.galois.correspondence]] the restriction of $\sigma$ to $E$ is in $H_E$. So some element of $H$ agrees with $\sigma$ on $E$, which means that $\sigma\operatorname{Gal}(L/E)$ meets $H$. As $E$ was arbitrary, $\sigma$ is in the closure of $H$.
+
+  Together the last three steps show that the two maps are inverse bijections between intermediate fields and closed subgroups.
+
+  *Step 5.* The degree $[M:K]$ is finite if and only if $\operatorname{Gal}(L/M)$ is open, and then it is the index of $\operatorname{Gal}(L/M)$ in $G$. If $[M:K]$ is finite, then $\operatorname{Gal}(L/M)$ contains with $\sigma$ also $\sigma\operatorname{Gal}(L/M)$, so it is open. Let $E\supseteq M$ be finite and Galois over $K$. The restriction $G\to\operatorname{Gal}(E/K)$ is surjective, and $\operatorname{Gal}(L/M)$ is the preimage of $\operatorname{Gal}(E/M)$. So the index is that of $\operatorname{Gal}(E/M)$ in $\operatorname{Gal}(E/K)$, which is $[M:K]$ by [[fld.galois.correspondence]]. Conversely let $\operatorname{Gal}(L/M)$ be open. Then it contains $\operatorname{Gal}(L/E)$ for some $E$ of finite degree. By the second step $M=L^{\operatorname{Gal}(L/M)}\subseteq L^{\operatorname{Gal}(L/E)}=E$.
+
+  *Step 6.* The extension $M/K$ is Galois if and only if $\operatorname{Gal}(L/M)$ is normal in $G$, and then $G/\operatorname{Gal}(L/M)\cong\operatorname{Gal}(M/K)$. For $\sigma\in G$ we have $\sigma\operatorname{Gal}(L/M)\sigma^{-1}=\operatorname{Gal}(L/\sigma(M))$. Since different intermediate fields have different groups, $\operatorname{Gal}(L/M)$ is normal if and only if $\sigma(M)=M$ for all $\sigma$. If $M/K$ is Galois, this holds by [[fld.infinite-galois.layers]], which also gives the isomorphism. Conversely let $\sigma(M)=M$ for all $\sigma$. Let $\alpha\in M$, and let $\beta\in L$ be a root of its minimal polynomial over $K$. The homomorphism $K(\alpha)\to L$ with $\alpha\mapsto\beta$ extends to some $\sigma\in G$. So $\beta=\sigma(\alpha)\in M$. Hence all minimal polynomials of elements of $M$ split over $M$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.krull
+requires:
+- atom: fld.infinite-galois.krull
+  capability: read
+  reason: Know the five assertions.
+- atom: fld.infinite-galois.layers
+  capability: apply
+  reason: Extend automorphisms and enlarge finite extensions to finite Galois extensions.
+- atom: fld.galois.correspondence
+  capability: apply
+  reason: Recognise the restriction of $H$ to a finite layer by its fixed field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ is a Hausdorff topological group.
+  title: G is a Hausdorff topological group
+- id: s2
+  output: The fixed field of $\operatorname{Gal}(L/M)$ is $M$.
+  title: The fixed field of Gal(L/M)
+- id: s3
+  output: The subgroup $\operatorname{Gal}(L/M)$ is closed.
+  title: Gal(L/M) is closed
+- id: s4
+  output: For every subgroup $H$ of $G$ the closure of $H$ is $\operatorname{Gal}(L/L^H)$.
+  title: The closure of a subgroup
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The degree $[M:K]$ is finite if and only if $\operatorname{Gal}(L/M)$ is open, and then it is the index
+    of $\operatorname{Gal}(L/M)$ in $G$.
+  title: Open subgroups
+  after:
+  - s2
+- id: s6
+  output: The extension $M/K$ is Galois if and only if $\operatorname{Gal}(L/M)$ is normal in $G$, and then $G/\operatorname{Gal}(L/M)\cong\operatorname{Gal}(M/K)$.
+  title: Normal subgroups
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: L/K is Galois
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+  - s6
+- hypothesis: H is a subgroup
+  used_in:
+  - s4
+- hypothesis: L/K is finite
+  used_in: []
+  note: Not assumed. For finite extensions the topology is discrete, and every subgroup is closed.
+lean:
+  path: lean/Arche/Lessons/InfiniteGalois/Krull.lean
+  declaration: Arche.Lessons.InfiniteGalois.Krull.krull
+  scope: All five parts and the inclusion-reversing inverse bijections between intermediate fields and closed subgroups;
+    isOpen_iff shows that Mathlib's Krull topology is the one of the definition. The six steps of the prose are
+    followed, with the finite correspondence taken from Galois/Correspondence.lean and automorphisms extended by
+    Layers.lean; Mathlib's infinite Galois theory is not used. The isomorphism in (e) is given with its effect on
+    M.

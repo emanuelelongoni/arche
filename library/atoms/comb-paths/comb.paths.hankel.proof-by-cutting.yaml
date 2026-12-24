@@ -32,3 +32,11 @@ steps:
 - id: s2
   output: The second determinant is $1$.
   title: The second determinant
+lean:
+  path: lean/Arche/Lessons/LatticePaths/HankelCutting.lean
+  declaration: Arche.Lessons.LatticePaths.HankelCutting.hankel
+  scope: Both determinants are 1 for every n ≥ 1, with C_n = binom(2n,n)/(n+1), and the two 3×3 examples of the
+    statement. As in the prose, the paths that never go below 0 are cut after 2i steps (2i+1 for the second determinant),
+    the second part is read backwards, the matrix is B Bᵀ, and B is triangular with ones on the diagonal. Both steps
+    are one lemma with a parameter e = 0, 1. That C_n counts the Dyck paths is the cited fact comb.count.catalan,
+    imported from its certificate.

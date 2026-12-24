@@ -6,6 +6,12 @@ body: |-
   Let $H$ be a subgroup of a group $G$. The distinct right cosets of $H$ partition $G$.
 cluster: cosets
 status: draft
+lean:
+  path: lean/Arche/Lessons/Cosets/Cosets.lean
+  declaration: Arche.Lessons.Cosets.BasicCosets.rightCosetPartitionByOrbits
+  scope: A right coset is the pointwise product of the subgroup and a singleton. For every subgroup of an arbitrary
+    group, each element lies in its own coset and any two right cosets are equal or disjoint. The membership clause
+    gives coverage and nonempty blocks.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 122
@@ -25,3 +31,6 @@ requires:
 - atom: grp.cosets.coset
   capability: read
   reason: The blocks are right translates of the subgroup.
+- atom: grp.order.partition
+  capability: read
+  reason: The conclusion is that the right cosets form a partition.

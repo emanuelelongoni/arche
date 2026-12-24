@@ -1,0 +1,29 @@
+id: comb.algorithms.merge-sort
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: Merge sort
+gist: Sorting two halves separately and merging them costs almost as little as any method can.
+body: |-
+  *Merge sort* puts a list of $n\ge1$ real numbers into increasing order, where equal numbers may occur. A list of length $1$ is left as it is. A list of length $n\ge2$ is cut into its first $\lfloor n/2\rfloor$ numbers and the other $\lceil n/2\rceil$ numbers. Both pieces are sorted by merge sort. Then the two sorted pieces are *merged*: compare their first numbers, move the smaller one to the end of the result, and repeat. If the two are equal, move the one from the first piece. When one piece is empty, append the rest of the other.
+
+  (a) The result contains the same numbers, each as often as before, in increasing order.
+
+  (b) At most $n\lceil\log_2n\rceil$ comparisons are made.
+
+  (c) For $n$ different numbers, let $w$ be the number of comparisons that merge sort needs in the worst case. Every method of sorting by comparisons needs more than $w-3n$ comparisons in the worst case.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: read
+  reason: Count comparisons in the worst case.
+- atom: logic.complexity.sorting
+  capability: state
+  reason: Compare the cost with what every method needs.
+relations:
+- relation: contrasts-with
+  target: comb.algorithms.quicksort
+  reason: Merge sort has a guarantee for every input, quicksort one for the average input.

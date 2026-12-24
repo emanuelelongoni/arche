@@ -1,0 +1,24 @@
+id: ring.lie-representations.converse
+kind: statement
+cluster: ring-lie-representations
+status: draft
+title: Only semisimple algebras split everything
+gist: If every representation of a Lie algebra splits, the algebra is a sum of simple ones.
+body: Let $L$ be a Lie algebra of finite dimension over $\mathbb C$. Suppose that in every representation of $L$
+  of finite dimension every invariant subspace has an invariant complement. Then $L$ has no solvable ideal except
+  $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.lie-representations.weyl
+  capability: state
+  reason: Know the theorem whose converse this is.
+- atom: ring.lie.semisimple
+  capability: read
+  reason: Know the equivalent descriptions of semisimple algebras.
+relations:
+- relation: same-idea-as
+  target: grp.extensions.maschke-converse
+  reason: For finite groups the splitting of all representations also determines when the theorem holds.

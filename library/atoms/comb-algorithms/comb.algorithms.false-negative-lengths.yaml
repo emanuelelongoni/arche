@@ -1,0 +1,20 @@
+id: comb.algorithms.false-negative-lengths
+kind: refuted-claim
+cluster: comb-algorithms
+status: draft
+title: Shortest ways when some lengths are negative?
+gist: A settled value is never looked at again, and a negative arc could still improve it.
+body: Let a directed graph have real lengths on its arcs, where negative lengths are allowed, but no walk that returns
+  to its first vertex has negative length. Then Dijkstra's algorithm from a vertex $s$ still ends with $D(v)$ equal
+  to the smallest length of a walk from $s$ to $v$, for every vertex $v$ that can be reached.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.dijkstra
+  capability: read
+  reason: Know the rules of the algorithm.
+- atom: comb.algorithms.lengths
+  capability: read
+  reason: Know the length of a walk.

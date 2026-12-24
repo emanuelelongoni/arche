@@ -1,0 +1,71 @@
+id: comb.hypergeometric.saalschuetz.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Two neighbouring terms make the next one
+gist: Each term for m plus one is a combination of two neighbouring terms for m, and in the sum the coefficients
+  collapse to one factor.
+body: |-
+  *The idea*
+
+  Let $T(m,k)$ be the term with the number $k$ in (a). We look for a rule like Pascal's rule that expresses $T(m+1,k)$ by $T(m,k)$ and $T(m,k-1)$.
+
+  *The argument*
+
+  Put $T(m,k)=\binom mk(a)_k(b)_k(c+k)_{m-k}(e)_{m-k}$ for $0\le k\le m$ and $T(m,k)=0$ for other integers $k$.
+
+  *Step 1.* For all $m\ge0$ and $0\le k\le m+1$
+  $$T(m+1,k)=\bigl[(c-a+m)(c-b+m)-(a+k)(b+k)\bigr]T(m,k)+(a+k-1)(b+k-1)\,T(m,k-1).$$
+  For $k=m+1$ both sides are $(a)_{m+1}(b)_{m+1}$. For $k=0$ the last term is $0$. Let $k\le m$. The bracket is $(c+m+k)(e+m-k)$, since both are $(c+m)^2-(a+b)(c+m+k)-k^2$. Let $E=(a)_k(b)_k(c+k)_{m-k}(e)_{m-k}$. Then
+  $$T(m+1,k)=\binom{m+1}k(c+m)(e+m-k)E,\qquad T(m,k)=\binom mkE,$$
+  $$(a+k-1)(b+k-1)T(m,k-1)=\binom m{k-1}(c+k-1)(e+m-k)E.$$
+  So it is enough to show $\binom{m+1}k(c+m)=\binom mk(c+m+k)+\binom m{k-1}(c+k-1)$. By Pascal's rule this says $0=k\binom mk-(m+1-k)\binom m{k-1}$, which is true.
+
+  *Step 2.* Part (a) holds. Let $S_m$ be the sum. For $m=0$ both sides are $1$. Sum the rule in Step 1 over all $k$. The term $T(m,k)$ appears with the factor $(c-a+m)(c-b+m)-(a+k)(b+k)$, and once more with the factor $(a+k)(b+k)$ from the place $k+1$. So $S_{m+1}=(c-a+m)(c-b+m)S_m$, and the claim follows by induction.
+
+  *Step 3.* Part (b) holds. We have $\frac{(-m)_k}{k!}=(-1)^k\binom mk$ and $(c)_m=(c)_k(c+k)_{m-k}$. Also $(1+a+b-c-m)_k=(1-e-m)_k=(-1)^k(e+m-k)_k$ and $(e)_m=(e)_{m-k}(e+m-k)_k$. So none of the denominators is $0$, and (b) is (a) divided by $(c)_m(e)_m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.saalschuetz
+requires:
+- atom: comb.count.pascal
+  capability: apply
+  reason: Combine two binomial coefficients.
+- atom: comb.hypergeometric.term
+  capability: apply
+  reason: Rewrite rising products with negative numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $m\ge0$ and $0\le k\le m+1$ $T(m+1,k)=\bigl[(c-a+m)(c-b+m)-(a+k)(b+k)\bigr]T(m,k)+(a+k-1)(b+k-1)\,T(m,k-1)$.
+  title: A rule for the terms
+- id: s2
+  output: Part (a) holds.
+  title: The sum
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The quotient form
+  after:
+  - s2
+hypotheses:
+- hypothesis: the two products in the denominator are not 0, in part (b)
+  used_in:
+  - s3
+- hypothesis: the field has characteristic 0, in part (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Saalschuetz.lean
+  declaration: Arche.Lessons.Hypergeometric.Saalschuetz.saalschuetz
+  scope: Part (a) in every commutative ring and part (b) in every field of characteristic 0, with the remark on
+    the sum of the parameters. The proof uses the rule for T(m+1,k) from the text (with the places k = 0 and k =
+    m+1 treated apart), sums it, and divides by (c)_m (c-a-b)_m; it is also proved that no denominator in (b) is
+    0.

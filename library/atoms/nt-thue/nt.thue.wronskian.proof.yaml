@@ -1,0 +1,67 @@
+id: nt.thue.wronskian.proof
+kind: proof
+cluster: nt-thue
+status: draft
+title: Different degrees and a Vandermonde determinant
+gist: Independent polynomials can be replaced by polynomials with different degrees, and then the leading coefficient
+  can be computed.
+body: |-
+  *The idea*
+
+  The Wronskian changes only by a constant factor if the polynomials are replaced by another basis of the same space. So we can choose a convenient basis.
+
+  *The argument*
+
+  *Step 1.* If the polynomials are dependent, the Wronskian is $0$. A relation $\sum c_jf_j=0$ with constants $c_j$ remains true for all derivatives. So the columns of the matrix are dependent.
+
+  *Step 2.* If $f_1,\ldots,f_n$ are independent, there is an invertible matrix $T$ over $K$ such that the polynomials $g_j=\sum_iT_{ij}f_i$ are different from $0$ and have different degrees. If two of the polynomials have the same degree, subtract from one of them a multiple of the other, such that its degree becomes smaller. It does not become $0$, because the polynomials remain independent. The sum of the degrees becomes smaller each time, so this ends. We have $W(g_1,\ldots,g_n)=\det(T)\,W(f_1,\ldots,f_n)$, because the matrix of the $g_j$ is the matrix of the $f_j$ multiplied by $T$.
+
+  *Step 3.* If $g_1,\ldots,g_n$ have the different degrees $m_1,\ldots,m_n$ and the leading coefficients $b_1,\ldots,b_n$, then $W(g_1,\ldots,g_n)\ne0$. Let $N=\sum m_j-\frac{n(n-1)}2$. This is at least $0$, because the $m_j$ are $n$ different numbers $\ge0$. In the expansion of the determinant each product has a degree of at most $N$ or is $0$, since the $i$-th row has been differentiated $i-1$ times. The coefficient of $X^N$ is
+  $$b_1\cdots b_n\det\bigl(m_j(m_j-1)\cdots(m_j-i+2)\bigr)_{i,j}.$$
+  The entry in the row $i$ is a polynomial in $m_j$ of degree $i-1$ with the leading coefficient $1$. By row operations the determinant is the Vandermonde determinant $\det(m_j^{i-1})=\prod_{i<j}(m_j-m_i)$. It is an integer different from $0$, so it is not $0$ in $K$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.thue.wronskian
+requires:
+- atom: nt.thue.wronskian
+  capability: read
+  reason: Know the claim.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Change the polynomials without changing the space that they generate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the polynomials are dependent, the Wronskian is $0$.
+  title: Dependent polynomials
+- id: s2
+  output: If $f_1,\ldots,f_n$ are independent, there is an invertible matrix $T$ over $K$ such that the polynomials
+    $g_j=\sum_iT_{ij}f_i$ are different from $0$ and have different degrees.
+  title: Different degrees
+- id: s3
+  output: If $g_1,\ldots,g_n$ have the different degrees $m_1,\ldots,m_n$ and the leading coefficients $b_1,\ldots,b_n$,
+    then $W(g_1,\ldots,g_n)\ne0$.
+  title: The leading coefficient
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ has the characteristic $0$.
+  used_in:
+  - s3
+- hypothesis: For one direction, $f_1,\ldots,f_n$ are linearly independent.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Thue/Wronskian.lean
+  declaration: Arche.Lessons.Thue.Wronskian.linearIndependent_iff_wronskian_ne_zero
+  scope: 'Both directions, for n polynomials over any field of characteristic zero, with the three steps of the
+    prose: a relation holds for all derivatives; subtracting multiples makes the degrees different while the Wronskian
+    changes by det T; the leading coefficient is a Vandermonde determinant. The i-th row is multiplied by a power
+    of X, so that the exponent N of the prose becomes the sum of the degrees. The formula for n = 2 and the example
+    1, X^p in characteristic p are separate theorems.'

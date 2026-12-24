@@ -1,0 +1,22 @@
+id: geo.conics.reflection
+kind: statement
+cluster: geo-conics
+status: draft
+title: A ray from one focus goes to the other
+gist: The tangent of an ellipse makes equal angles with the segments to the two foci.
+body: |-
+  Let $a\ge b>0$, let $c=\sqrt{a^2-b^2}$, and let $F_1=(c,0)$ and $F_2=(-c,0)$ be the foci of the ellipse $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$. Let $P=(x_0,y_0)$ be a point of the ellipse. Its *tangent* $\ell$ at $P$ is the line $\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1$.
+
+  (a) Every point $X\ne P$ of $\ell$ satisfies $|X-F_1|+|X-F_2|>2a$.
+
+  (b) Let $F_1'$ be the mirror image of $F_1$ in the line $\ell$. Then $P$ lies on the segment from $F_2$ to $F_1'$, and $|F_2-F_1'|=2a$.
+
+  So the segments $PF_1$ and $PF_2$ have the same angle with $\ell$. A ray of light from $F_1$ that is reflected by the ellipse at $P$ passes through $F_2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: Know the foci and the constant sum of distances.

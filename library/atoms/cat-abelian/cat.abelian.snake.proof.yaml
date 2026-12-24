@@ -1,0 +1,69 @@
+id: cat.abelian.snake.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: The connecting morphism from a pullback
+gist: All choices of a preimage are collected in one pullback, and the connecting morphism is what the pullback
+  induces on its quotient.
+body: |-
+  *The idea*
+
+  For modules one chooses $b$ with $g(b)=c$. Here nothing can be chosen, so we take all pairs $(b,c)$ at once. They form a pullback $P$. A formula on $P$ goes over to $\ker\gamma$ if it does not depend on the first component.
+
+  *The argument*
+
+  We use [[cat.abelian.elements]] without further mention. All $p$ with an index are epimorphisms.
+
+  *Step 1.* Part (a) holds. Let $P$ with $b:P\to B$ and $p:P\to\ker\gamma$ be a pullback of $g$ and $k$. As $g$ is an epimorphism, $p$ is one. From $g'\beta b=\gamma gb=\gamma kp=0$ we get exactly one $s:P\to A'$ with $\beta b=f's$, because $f'$ is a kernel of $g'$. Let $j:T\to P$ satisfy $pj=0$. Then $gbj=kpj=0$, so $bjp_1=fa$ for some $p_1$ and $a$. So $f'sjp_1=\beta fa=f'\alpha a$, which gives $sjp_1=\alpha a$ and $qsjp_1=0$. So $qsj=0$. Hence there is exactly one $\delta$ with $\delta p=qs$. It has the property: let $x,c,a'$ be given with $gx=kc$ and $\beta x=f'a'$. There is $t:T\to P$ with $bt=x$ and $pt=c$. Then $f'st=\beta x=f'a'$, so $st=a'$ and $\delta c=\delta pt=qst=qa'$. The property for $x=b$, $c=p$ and $a'=s$ says $\delta p=qs$, so $\delta$ is unique.
+
+  *Step 2.* The sequence is exact at $\ker\gamma$. Let $x:T\to B$ satisfy $\beta x=0$, and let $gx=kc$. The property with $a'=0$ gives $\delta c=0$. Conversely, let $c:T\to\ker\gamma$ satisfy $\delta c=0$. There are $p_1$ and $x$ with $gx=kcp_1$. As $g'\beta x=\gamma kcp_1=0$, there is $a'$ with $\beta x=f'a'$. So $qa'=\delta cp_1=0$, and there are $p_2$ and $a$ with $\alpha a=a'p_2$. Let $y=xp_2-fa$. Then $\beta y=f'a'p_2-f'\alpha a=0$ and $gy=gxp_2=kcp_1p_2$. So $y$ gives a generalised element of $\ker\beta$ whose image in $\ker\gamma$ is $cp_1p_2$.
+
+  *Step 3.* The sequence is exact at $\operatorname{coker}\alpha$. Let $q':B'\to\operatorname{coker}\beta$ be the cokernel of $\beta$ and $\bar f$ the morphism with $\bar fq=q'f'$. With the notation of the first step, $\bar f\delta p=\bar fqs=q'f's=q'\beta b=0$, so $\bar f\delta=0$. Conversely, let $z:T\to\operatorname{coker}\alpha$ satisfy $\bar fz=0$. There are $p_1$ and $a'$ with $qa'=zp_1$. As $q'f'a'=0$, there are $p_2$ and $x$ with $\beta x=f'a'p_2$. Then $\gamma gx=g'\beta x=0$, so $gx=kc$ for some $c$. The property of $\delta$ gives $\delta c=qa'p_2=zp_1p_2$.
+
+  *Step 4.* The sequence is exact at $\ker\beta$ and at $\operatorname{coker}\beta$. In both cases the composition is $0$, because $gf=0$ and $g'f'=0$. Let $x:T\to B$ satisfy $\beta x=0$ and $gx=0$. There are $p_1$ and $a$ with $xp_1=fa$. Then $f'\alpha a=\beta xp_1=0$, so $\alpha a=0$, and $a$ belongs to $\ker\alpha$. Now let $q'':C'\to\operatorname{coker}\gamma$ be the cokernel of $\gamma$, and let $z:T\to\operatorname{coker}\beta$ have the image $0$ in $\operatorname{coker}\gamma$. There are $p_1$ and $y$ with $q'y=zp_1$. Then $q''g'y=0$, so there are $p_2$ and $c$ with $g'yp_2=\gamma c$, and there are $p_3$ and $x$ with $cp_3=gx$. Hence $g'(yp_2p_3-\beta x)=\gamma cp_3-\gamma gx=0$, and $yp_2p_3-\beta x=f'a'$ for some $a'$. Applying $q'$ we get $zp_1p_2p_3=q'f'a'=\bar fqa'$.
+
+  *Step 5.* The statements on the two ends hold. If $f$ is a monomorphism, $\ker\alpha\to\ker\beta\to B$ is the composition of the monomorphisms $\ker\alpha\to A$ and $f$. So its first factor is a monomorphism. If $g'$ is an epimorphism, then $B'\to\operatorname{coker}\beta\to\operatorname{coker}\gamma$ is the composition of the epimorphisms $g'$ and $q''$. So its last factor is an epimorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.snake
+requires:
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Lift generalised elements after refinements and define a morphism on a quotient.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Factor through the kernel $f'$ of $g'$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The connecting morphism
+- id: s2
+  output: The sequence is exact at $\ker\gamma$.
+  title: Exactness at the third kernel
+  after:
+  - s1
+- id: s3
+  output: The sequence is exact at $\operatorname{coker}\alpha$.
+  title: Exactness at the first cokernel
+  after:
+  - s1
+- id: s4
+  output: The sequence is exact at $\ker\beta$ and at $\operatorname{coker}\beta$.
+  title: The other two places
+- id: s5
+  output: The statements on the two ends hold.
+  title: The two ends
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/Snake.lean
+  declaration: Arche.Lessons.AbelianCategories.Snake.snake
+  scope: Existence and uniqueness of the connecting morphism with the property in (a), exactness at the four inner
+    places, and the statements on the two ends. The morphism is constructed from the pullback of g and the kernel
+    of γ, and the chases are those of the five steps. The exact rows with a 0 at one end are written as exactness
+    in the middle with g an epimorphism and f' a monomorphism.

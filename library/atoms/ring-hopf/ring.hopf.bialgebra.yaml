@@ -1,0 +1,22 @@
+id: ring.hopf.bialgebra
+kind: statement
+cluster: ring-hopf
+status: draft
+title: There is at most one antipode
+gist: Linear maps from a coalgebra to an algebra form a ring, in which the antipode is the inverse of the identity.
+body: |-
+  (a) Let $C$ be a coalgebra and $A$ an algebra over the field $k$. For linear maps $f,g:C\to A$ let
+  $$(f*g)(c)=\sum f(c_1)g(c_2).$$
+  With this product, the *convolution*, the linear maps $C\to A$ form an algebra. Its unit is the map $c\mapsto\varepsilon(c)1$.
+
+  (b) A bialgebra has at most one antipode.
+
+  (c) Let $H$ and $K$ be Hopf algebras with the antipodes $S_H$ and $S_K$. Every homomorphism of bialgebras $f:H\to K$ satisfies $f\circ S_H=S_K\circ f$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the condition for an antipode.

@@ -1,0 +1,23 @@
+id: ana.complex-dynamics.blow-up
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Small discs grow over the plane
+gist: The images of any disc around a point of the Julia set cover the plane, except possibly for one point.
+body: |-
+  Let $P$ be a polynomial of degree $d\ge2$ with complex coefficients.
+
+  (a) Let $U\subseteq\mathbb C$ be open and contain a point of $J(P)$. Then at most one complex number is in none of the sets $P(U),P^2(U),P^3(U),\ldots$.
+
+  (b) Let $z\in J(P)$. The set of all $w$ with $P^n(w)=z$ for some $n\ge1$ is contained in $J(P)$, and every point of $J(P)$ is a limit of such $w$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.fatou-julia
+  capability: state
+  reason: Know that the iterates are not normal at the points of the Julia set.
+- atom: ana.complex-dynamics.montel-two
+  capability: recognise
+  reason: Know how two missing values force normality.

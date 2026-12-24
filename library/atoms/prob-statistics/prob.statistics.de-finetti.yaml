@@ -1,0 +1,23 @@
+id: prob.statistics.de-finetti
+kind: statement
+cluster: prob-statistics
+status: draft
+title: Exchangeable coin tosses
+gist: If the order of infinitely many yes-or-no results does not matter, they behave like tosses of one coin whose
+  chance was itself drawn at random.
+body: |-
+  Let $X_1,X_2,\ldots$ be an infinite sequence of random variables with the values $0$ and $1$ on one probability space. It is called *exchangeable* if for all $n\ge1$, all $e_1,\ldots,e_n\in\{0,1\}$ and all permutations $\pi$ of $\{1,\ldots,n\}$
+  $$P(X_1=e_1,\ldots,X_n=e_n)=P(X_1=e_{\pi(1)},\ldots,X_n=e_{\pi(n)}).$$
+
+  (de Finetti) If the sequence is exchangeable, there is exactly one probability measure $\nu$ on the Borel sets of $[0,1]$ such that for all $n\ge1$ and all $e_1,\ldots,e_n\in\{0,1\}$ with the sum $k$
+  $$P(X_1=e_1,\ldots,X_n=e_n)=\int_{[0,1]}p^k(1-p)^{n-k}\,d\nu(p).$$
+
+  Here $0^0=1$. Conversely, a sequence for which this formula holds with some $\nu$ is exchangeable, because the right side depends only on $n$ and $k$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.probability
+  capability: read
+  reason: Know random variables and their laws.

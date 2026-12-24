@@ -1,0 +1,40 @@
+id: geo.manifolds.manifold
+kind: definition
+cluster: geo-manifolds
+status: draft
+title: Submanifolds, boundaries and proper maps
+gist: The conventions on manifolds that the theorems of differential topology need beyond the definition of a chart.
+body: |-
+  Manifolds, charts and smooth maps are those of [[cat.internal.manifolds]]. So a *manifold* is Hausdorff and second countable, has a dimension $m\ge0$ and has no boundary. The empty set counts as a manifold of every dimension. A *diffeomorphism* is a bijective smooth map whose inverse is smooth.
+
+  *Submanifolds*
+
+  Let $M$ be a manifold of dimension $m$ and $0\le k\le m$. A subset $L\subseteq M$ is a *submanifold* of dimension $k$ if each point of $L$ lies in the domain $W$ of a chart $\varphi:W\to\mathbb R^m$ of $M$ with
+  $$\varphi(W\cap L)=\varphi(W)\cap(\mathbb R^k\times\{0\}).$$
+  The first $k$ coordinates of these charts make $L$ with the topology of a subspace a manifold of dimension $k$. The inclusion $L\to M$ is smooth. A smooth map to $M$ whose values lie in $L$ is also smooth as a map to $L$. The number $m-k$ is the *codimension* of $L$.
+
+  *Boundaries*
+
+  Let $m\ge1$ and $H^m=\{x\in\mathbb R^m:x_m\ge0\}$. A map on an open subset of $H^m$ is called smooth if near each point it is the restriction of a smooth map on an open subset of $\mathbb R^m$. A *manifold with boundary* is defined like a manifold, but the charts are homeomorphisms onto open subsets of $H^m$. The *boundary* $\partial M$ consists of the points that a chart sends to a point with $x_m=0$. By the inverse function theorem this does not depend on the chart, since a diffeomorphism between open sets of $\mathbb R^m$ is an open map. The points outside $\partial M$ form a manifold of dimension $m$. The word manifold without an addition means that there is no boundary.
+
+  *Proper maps*
+
+  A continuous map $f:M\to N$ between manifolds is *proper* if $f^{-1}(K)$ is compact for each compact $K\subseteq N$. If $M$ is compact, every continuous map is proper. A proper map is *closed*: the image of a closed set $A\subseteq M$ is closed. Indeed let $a_j\in A$ and $f(a_j)\to y$. The set $K$ of all $f(a_j)$ together with $y$ is compact. So the $a_j$ lie in the compact set $f^{-1}(K)$, and a subsequence converges to some $a\in A$. Then $f(a)=y$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.internal.manifolds
+  capability: read
+  reason: Smooth manifolds, their charts and smooth maps are taken from there.
+- atom: top.base.lists
+  capability: read
+  reason: Second countable means that there is a countable base of open sets.
+parts:
+- id: submanifolds
+  title: Submanifolds
+- id: boundaries
+  title: Boundaries
+- id: proper-maps
+  title: Proper maps

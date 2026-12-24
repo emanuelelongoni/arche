@@ -9,6 +9,8 @@ body: |-
 
   In fact the spectrum in $A$ is the circle $|\lambda|=1$, and in $B$ it is the whole disc $|\lambda|\le1$: for $|\lambda|\le1$ the map $a\mapsto\sum_{n\ge0}a_n\lambda^n$ is a character of $B$ with the value $\lambda$ at $b$.
 
+  For the circle in $A$: we have $\|\delta_1\|=1$, so the spectrum lies in the disc $|\lambda|\le1$. If $|\lambda|<1$, then $\lambda-\delta_1=-\delta_1(1-\lambda\delta_{-1})$ is invertible, because $\|\lambda\delta_{-1}\|<1$. If $|\lambda|=1$, then $a\mapsto\sum_na_n\lambda^n$ is a character of $A$ with the value $\lambda$ at $\delta_1$, so $\lambda-\delta_1$ is not invertible.
+
   *What is true*
 
   The spectrum in $B$ contains the one in $A$. If $A$ is a $C^*$-algebra and $B$ contains with each element its adjoint, both are equal, by the first step in [[ana.banach-algebras.calculus.proof]].
@@ -27,3 +29,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/BanachAlgebras/FalseSubalgebra.lean
+  declaration: Arche.Lessons.BanachAlgebras.FalseSubalgebra.falseSubalgebra
+  scope: 'The general claim is refuted by ℓ¹(ℤ) with convolution, built in the file as a Banach algebra, and the
+    closed subalgebra without negative indices: 0 is in the small spectrum because an inverse would have to be δ₋₁.
+    Also proved: the two spectra are the circle and the closed disc, the inclusion of spectra for every subalgebra,
+    and equality for closed *-subalgebras of C*-algebras, by step 1 of the calculus. The circle is found as in the
+    text, by a geometric series and the characters with |λ| = 1.'

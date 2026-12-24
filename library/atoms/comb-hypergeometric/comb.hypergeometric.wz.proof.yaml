@@ -1,0 +1,71 @@
+id: comb.hypergeometric.wz.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Add up over a rectangle
+gist: The sum of the common difference over a rectangle is computed in two ways.
+body: |-
+  *The idea*
+
+  Both sides of the equation can be added over $0\le n<N$ and $0\le k<L$. On the left side the sum over $n$ collapses, on the right side the sum over $k$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\sum_{n<N}(F(n+1,k)-F(n,k))=F(N,k)-F(0,k)$ and $\sum_{k<L}(G(n,k+1)-G(n,k))=G(n,L)-G(n,0)$. Add the first over $k<L$ and the second over $n<N$.
+
+  *Step 2.* Part (b) holds. In (a) let $L\to\infty$ with $N$ fixed. The right side tends to $0$. So $\sum_kF(N,k)$ converges to $\sum_kF(0,k)$.
+
+  *Step 3.* Part (c) holds. In (a) let $N\to\infty$ with $L$ fixed. The left side is a finite sum and tends to $\sum_{k<L}(f_k-F(0,k))$. So the partial sums of $\sum_nG(n,L)$ converge to this number. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.wz
+requires:
+- atom: ana.series.telescoping
+  capability: apply
+  reason: Collapse a sum of differences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A rectangle
+- id: s2
+  output: Part (b) holds.
+  title: Sums over k
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Sums over n
+  after:
+  - s1
+hypotheses:
+- hypothesis: the two differences are equal
+  used_in:
+  - s1
+- hypothesis: G(n,0) is 0
+  used_in:
+  - s2
+  - s3
+- hypothesis: G(n,k) tends to 0 for large k, and the sum of F(0,k) converges, in part (b)
+  used_in:
+  - s2
+- hypothesis: the limits of F(n,k) for large n exist, in part (c)
+  used_in:
+  - s3
+techniques:
+- atom: tech.count-two-ways
+  citation: The same double sum is computed by rows and by columns.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/WZ.lean
+  declaration: Arche.Lessons.Hypergeometric.WZ.certificate
+  scope: 'Parts (a), (b) and (c) for functions with values in the real or complex numbers, by the three steps of
+    the text: the double sum over a rectangle, then the two limits. Convergence of a series means convergence of
+    its partial sums. The closing remark on how to look for G is not formalised.'

@@ -1,0 +1,79 @@
+id: ring.differentials.smooth-lifting.proof
+kind: proof
+cluster: ring-differentials
+status: draft
+title: Correct a first guess
+gist: Choose any images for the variables; the errors are small, and they are removed by a derivation or by solving
+  linear equations.
+body: |-
+  *The idea*
+
+  This is Newton's method with one step. The error of the first guess lies in $N$, and its square is $0$. So a linear correction is exact.
+
+  *The argument*
+
+  *Step 1.* If $B$ is formally smooth over $R$, then $\delta$ has a $B$-linear left inverse, and $\Omega_{B/R}$ is projective. Take $C=P/I^2$ and $N=I/I^2$, so $C/N=B$. The identity of $B$ has a lifting $B\to P/I^2$. This is a section, and by part (c) of [[ring.differentials.sequences]] $\delta$ has a left inverse. Here $B\otimes_P\Omega_{P/R}=\bigoplus_iB\,dx_i$. So the sequence $0\to I/I^2\to\bigoplus_iB\,dx_i\to\Omega_{B/R}\to0$ is exact and splits, and $\Omega_{B/R}$ is isomorphic to a direct summand of a free module.
+
+  *Step 2.* If $\delta$ has a $B$-linear left inverse $r$, then $B$ is formally smooth over $R$. Let $\varphi:B\to C/N$ be given with $N^2=0$. Choose $c_i\in C$ whose class is $\varphi(x_i)$, and let $\chi:P\to C$ be the homomorphism of $R$-algebras with $\chi(x_i)=c_i$. It is a lifting of $P\to B\to C/N$. So $\chi(I)\subseteq N$ and $\chi(I^2)=0$. This gives a map $\bar\chi:I/I^2\to N$, and it is $B$-linear. Let $D(g)=\bar\chi\bigl(r(\sum_i\partial_ig\,dx_i)\bigr)$ for $g\in P$. This is an $R$-derivation from $P$ to $N$. For $f\in I$ it has the value $\bar\chi(r(\delta(f)))=\chi(f)$. By [[ring.differentials.square-zero]] $\chi-D$ is a homomorphism of $R$-algebras. It is $0$ on $I$ and gives a lifting $B\to C$ of $\varphi$.
+
+  *Step 3.* If $I=(f_1,\ldots,f_c)$ and the $c$ by $c$ minors of $(\partial_if_j)$ generate $B$, then $B$ is formally smooth over $R$. Let $J$ be the matrix with $c$ rows and the entries $J_{ji}=\partial_if_j$ in $B$. For a set $T$ of $c$ columns let $J_T$ be the square matrix of these columns. The adjugate matrix of $J_T$, filled up with rows $0$ for the other columns, is a matrix $Q_T$ with $JQ_T=\det(J_T)\,\mathbf 1$. By assumption $\sum_Th_T\det(J_T)=1$ with $h_T\in B$. So $Q=\sum_Th_TQ_T$ satisfies $JQ=\mathbf 1$. Now let $\varphi$, $c_i$ and $\chi$ be as in the second step, and let $e$ be the column of the $e_j=f_j(c_1,\ldots,c_n)\in N$. Let $\tilde Q$ be a matrix over $C$ whose class modulo $N$ is $\varphi(Q)$, and let $m=-\tilde Qe$. Its entries $m_i$ lie in $N$. As $N^2=0$,
+  $$f_j(c_1+m_1,\ldots,c_n+m_n)=f_j(c)+\sum_i\partial_if_j(c)\,m_i.$$
+  The matrix of the $\partial_if_j(c)$ times $\tilde Q$ is $\mathbf 1$ modulo $N$. So the right side is $e_j-e_j=0$. So $x_i\mapsto c_i+m_i$ defines a homomorphism $B\to C$ that lifts $\varphi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.differentials.smooth-lifting
+requires:
+- atom: ring.differentials.sequences
+  capability: apply
+  reason: A left inverse of δ is the same as a section of P/I² → B.
+- atom: ring.differentials.square-zero
+  capability: apply
+  reason: A lifting minus a derivation is a lifting.
+- atom: ring.differentials.kaehler
+  capability: apply
+  reason: The differentials of the polynomial ring are free with the basis of the dx.
+- atom: mod.exact.projective
+  capability: apply
+  reason: A direct summand of a free module is projective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $B$ is formally smooth over $R$, then $\delta$ has a $B$-linear left inverse, and $\Omega_{B/R}$ is
+    projective.
+  title: A lifting gives a left inverse
+- id: s2
+  output: If $\delta$ has a $B$-linear left inverse $r$, then $B$ is formally smooth over $R$.
+  title: A left inverse gives liftings
+- id: s3
+  output: If $I=(f_1,\ldots,f_c)$ and the $c$ by $c$ minors of $(\partial_if_j)$ generate $B$, then $B$ is formally
+    smooth over $R$.
+  title: Minors
+  after:
+  - s2
+hypotheses:
+- hypothesis: $N^2=0$
+  used_in:
+  - s2
+  - s3
+- hypothesis: The minors generate $B$
+  used_in:
+  - s3
+  note: So the matrix has a right inverse over $B$.
+- hypothesis: The number of equations is $c$, the size of the minors
+  used_in:
+  - s3
+  note: With more equations than independent ones the errors need not be removable.
+lean:
+  path: lean/Arche/Lessons/Differentials/SmoothLifting.lean
+  declaration: Arche.Lessons.Differentials.SmoothLifting.certificate
+  scope: 'Parts (a) and (b), for B = R[x_1,...,x_n]/I. That formal smoothness gives a left inverse and projective
+    differentials is proved with test algebras in the universe of R; the converse and part (b) give liftings for
+    test algebras in every universe. The steps are those of the text: a section of P/I^2, a derivation that corrects
+    a lifting of P, and one Newton step with a right inverse of the Jacobian matrix made from adjugates. The minors
+    belong to the increasing choices of c columns, and finite presentation in (b) is proved too.'

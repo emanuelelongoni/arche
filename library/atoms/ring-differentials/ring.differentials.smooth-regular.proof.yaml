@@ -1,0 +1,70 @@
+id: ring.differentials.smooth-regular.proof
+kind: proof
+cluster: ring-differentials
+status: draft
+title: The equations are part of a system of parameters
+gist: In the polynomial ring every maximal ideal has n generators, and independent equations can be chosen among
+  them.
+body: |-
+  *The idea*
+
+  In the polynomial ring the point is regular. Equations that are independent to first order cut it down one dimension at a time.
+
+  *The argument*
+
+  Let $P=K[x_1,\ldots,x_n]$, and let $Q$ be the maximal ideal of $P$ that belongs to $M$. So $P/Q=L$, and $f_j\in Q$.
+
+  *Step 1.* The local ring $P_Q$ is regular of dimension $n$. By [[ring.comm.zariski]] $L$ is finite over $K$. By [[ring.dimension.transcendence]] $\operatorname{ht}Q=\dim P-\dim P/Q=n$, so $\dim P_Q=n$. Let $\alpha_i$ be the class of $x_i$ in $L$ and $L_i=K[\alpha_1,\ldots,\alpha_i]$. As $L$ is finite over $K$, these rings are fields. Let $p_i\in K[x_1,\ldots,x_i]$ be a polynomial that is monic in $x_i$ and becomes the minimal polynomial of $\alpha_i$ over $L_{i-1}$ if $\alpha_1,\ldots,\alpha_{i-1}$ are inserted. We show by induction that $K[x_1,\ldots,x_i]/(p_1,\ldots,p_i)\to L_i$ is an isomorphism. For $i=0$ this is clear. By induction the ring on the left is $L_{i-1}[x_i]$ modulo the minimal polynomial of $\alpha_i$, and this is $L_i$. For $i=n$ we get $Q=(p_1,\ldots,p_n)$. So the maximal ideal of $P_Q$ has $n$ generators.
+
+  *Step 2.* If the rank is $c$, then $A_M$ is regular of dimension $n-c$. By part (b) of [[ring.differentials.sequences]] $f\mapsto(\partial_1f,\ldots,\partial_nf)$ gives an $L$-linear map from $Q/Q^2$ to $L^n$. The images of $f_1,\ldots,f_c$ are the rows of the matrix, and they are linearly independent. So the classes of $f_1,\ldots,f_c$ in $Q/Q^2$ are linearly independent. Elements of $P\setminus Q$ act on $Q/Q^2$ as elements different from $0$ of the field $L$, so by invertible maps. So this space is the cotangent space of $P_Q$, and by [[ring.differentials.regular]] and the first step it has the dimension $n$. Complete the classes to a basis. By part (a) of [[ring.differentials.regular]] representatives of the basis generate the maximal ideal of $P_Q$. So $f_1,\ldots,f_c$ are the first ones of $n$ generators. By part (b) of [[ring.dimension.regular]] the ring $P_Q/(f_1,\ldots,f_c)$ is regular of dimension $n-c$. It is $A_M$, since one can form the quotient before or after the fractions. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.differentials.smooth-regular
+requires:
+- atom: ring.comm.zariski
+  capability: apply
+  reason: Residue fields of a polynomial ring are finite over the field.
+- atom: ring.dimension.transcendence
+  capability: apply
+  reason: Every maximal ideal of a polynomial ring in n variables has the height n.
+- atom: ring.differentials.sequences
+  capability: apply
+  reason: The differential is a well defined linear map on the ideal modulo its square.
+- atom: ring.differentials.regular
+  capability: apply
+  reason: Elements with independent classes can be completed to a smallest system of generators.
+- atom: ring.dimension.regular
+  capability: apply
+  reason: Dividing by a part of such a system gives a regular ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The local ring $P_Q$ is regular of dimension $n$.
+  title: The polynomial ring
+- id: s2
+  output: If the rank is $c$, then $A_M$ is regular of dimension $n-c$.
+  title: The equations
+  after:
+  - s1
+hypotheses:
+- hypothesis: The rank is the number of the equations
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Differentials/SmoothRegular.lean
+  declaration: Arche.Lessons.Differentials.SmoothRegular.certificate
+  scope: 'For every field K, polynomials f_1, ..., f_c in n variables and a maximal ideal M of the quotient A at
+    which the matrix has rank c, the ring A_M is regular, c <= n, and its dimension is n - c. Step 1 shows by induction
+    over the variables that Q has n generators (lifted minimal polynomials) and height n. Step 2 sends f to its
+    gradient on Q/Q^2, completes the independent classes of the f_j to a basis of the cotangent space of P_Q, and
+    divides by the first c of n generators; the auxiliary facts are in Cotangent.lean. There `quotient_regular`
+    replaces the citation of part (b) of ring.dimension.regular: the dimension of the quotient is at most the number
+    n - c of the remaining generators, and at least n - c by Mathlib''s bound for a quotient by c elements. The
+    height comes from the same induction by the height formula for one variable, in place of the general formula
+    for ht P + dim A/P; the gradient map is written down directly.'

@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* If $\mu$ is a finite measure on the Borel sets of $[c,d]$ with $\mu(\{t\})=0$ for all $t$, then $F(t)=\mu([c,t])$ is a continuous nondecreasing function from $F(c)=0$ to $F(d)=\mu([c,d])$. For $s<t$ we have $F(t)-F(s)=\mu((s,t])$. If $t_k$ decreases to $s$, the sets $(s,t_k]$ decrease to the empty set. If $s_k$ increases to $t$ with $s_k<t$, the sets $(s_k,t]$ decrease to $\{t\}$, which has the measure $0$. In both cases the measures tend to $0$.
 
-  *Step 2.* Let $c\le d$, and let $\mu_1,\ldots,\mu_n$ be finite measures on $[c,d]$ that are $0$ on single points; then $[c,d]$ can be divided into $n$ intervals, one for each person, such that person $i$ receives at least $\frac1n\mu_i([c,d])$. We use induction on $n$. For $n=1$ the person receives everything. Let $n\ge2$ and $m_i=\mu_i([c,d])$. By the first step there is for each $i$ a least $t_i\in[c,d]$ with $\mu_i([c,t_i])=\frac{m_i}n$. Let $k$ be a person for whom $t_k$ is smallest. This person receives $[c,t_k]$. For all other persons $j$ we have $t_k\le t_j$, so $\mu_j([c,t_k])\le\frac{m_j}n$, and the rest $[t_k,d]$ is worth at least $\frac{n-1}nm_j$ to $j$. By induction $[t_k,d]$ can be divided among these $n-1$ persons so that $j$ receives at least $\frac1{n-1}\cdot\frac{n-1}nm_j=\frac{m_j}n$. The common end point of two neighbouring intervals is given to one of them. This changes no measure.
+  *Step 2.* Let $c\le d$, and let $\mu_1,\ldots,\mu_n$ be finite measures on $[c,d]$ that are $0$ on single points; then $[c,d]$ can be divided into $n$ intervals, some of which may be empty, one for each person, such that person $i$ receives at least $\frac1n\mu_i([c,d])$. Empty intervals are needed, for example, if $c=d$ and $n\ge2$. We use induction on $n$. For $n=1$ the person receives everything. Let $n\ge2$ and $m_i=\mu_i([c,d])$. By the first step there is for each $i$ a least $t_i\in[c,d]$ with $\mu_i([c,t_i])=\frac{m_i}n$. Let $k$ be a person for whom $t_k$ is smallest. This person receives $[c,t_k]$. For all other persons $j$ we have $t_k\le t_j$, so $\mu_j([c,t_k])\le\frac{m_j}n$, and the rest $[t_k,d]$ is worth at least $\frac{n-1}nm_j$ to $j$. By induction $[t_k,d]$ can be divided among these $n-1$ persons so that $j$ receives at least $\frac1{n-1}\cdot\frac{n-1}nm_j=\frac{m_j}n$. The common end point of two neighbouring intervals is given to one of them. This changes no measure.
 
-  For $[c,d]=[0,1]$ and $m_i=1$ this is the theorem. $\blacksquare$
+  For $[c,d]=[0,1]$ and $m_i=1$ this is the theorem. Here no interval is empty, because each one is worth at least $\frac1n>0$ to its owner. $\blacksquare$
 
   *Remarks*
 
@@ -40,8 +40,8 @@ steps:
   title: The worth of a piece is continuous
 - id: s2
   output: Let $c\le d$, and let $\mu_1,\ldots,\mu_n$ be finite measures on $[c,d]$ that are $0$ on single points;
-    then $[c,d]$ can be divided into $n$ intervals, one for each person, such that person $i$ receives at least
-    $\frac1n\mu_i([c,d])$.
+    then $[c,d]$ can be divided into $n$ intervals, some of which may be empty, one for each person, such that person
+    $i$ receives at least $\frac1n\mu_i([c,d])$.
   title: One person after the other
   after:
   - s1
@@ -58,4 +58,5 @@ lean:
   scope: 'The full statement, for measures on the Borel sets of the type [0,1]: n nonempty disjoint intervals with
     the union [0,1], person i receiving at least 1/n. As in the prose: continuity of the worth of [c,t] (CakeShared.lean),
     the least t_i for each person, the smallest of them stops the knife, and induction on [t_k,d]; the common end
-    point is given to the left piece. The statement of step 2 for finite measures on [c,d] is the lemma divide.'
+    point is given to the left piece. The statement of step 2 for finite measures on [c,d] is the lemma divide, in which
+    pieces may be empty; that the n final intervals are not empty follows from their positive worth.'

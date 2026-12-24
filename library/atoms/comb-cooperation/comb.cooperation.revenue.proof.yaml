@@ -19,7 +19,7 @@ body: |-
   $$h\sum_{k=1}^mQ(s_{k-1})\le U(t)-U(a)\le h\sum_{k=1}^mQ(s_k).$$
   As $Q$ is nondecreasing, the integral $\int_a^tQ$ exists and lies between the same two sums. Their difference is $h\,(Q(t)-Q(a))\le\frac{t-a}m$. Let $m\to\infty$. Insert $M(t)=tQ(t)-U(t)$.
 
-  *Step 3.* Part (b) holds. The functions $Q_i$ are determined by the $q_i$ and the laws of the $T_j$. So by the second step the two mechanisms have the same functions $M_i$. As $T_i$ is independent of the other $T_j$, Fubini's theorem gives $E\,p_i(T_1,\ldots,T_n)=E\,M_i(T_i)$. So the expected payments agree, and so do their sums over $i$. $\blacksquare$
+  *Step 3.* Part (b) holds. The functions $Q_i$ are determined by the $q_i$ and the laws of the $T_j$. So by the second step the two mechanisms have the same functions $M_i$. As $T_i$ is independent of the other $T_j$, the joint law is the product of the law of $T_i$ and the law of the others. The function $p_i$ is bounded, so it is integrable, and part (c) of [[ana.measure.fubini]] gives $E\,p_i(T_1,\ldots,T_n)=E\,M_i(T_i)$. So the expected payments agree, and so do their sums over $i$. $\blacksquare$
 
   *Remarks*
 
@@ -29,6 +29,10 @@ source:
   original: true
 references: []
 proves: comb.cooperation.revenue
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate the payment first over the numbers of the others and then over the own number.
 parts:
 - id: idea
   title: The idea

@@ -1,0 +1,59 @@
+id: x.logic.complexity.np-in-bpp.solution
+kind: solution
+cluster: logic-complexity
+status: draft
+title: Search, then check
+gist: The algorithm finds truth values with questions whose answers are almost surely right, and says yes only after
+  it has checked them.
+body: |-
+  *The answer*
+
+  Choose the truth values one after the other with the help of the algorithm for SAT, repeated so often that its error is small. At the end insert the values into the clauses. Write them down if all clauses are true, and say no otherwise.
+
+  *The argument*
+
+  *Step 1.* The algorithm runs in polynomial time and never writes down wrong truth values. Let the input have length $n$ and the variables $v_1,\ldots,v_s$. Each variable is written in the input, so $s\le n$. For $i=1,\ldots,s$ insert the values already chosen and the value true for $v_i$, ask whether the resulting clauses can be made true, let $v_i$ be true if the answer is yes, and false otherwise. Each question is a set of clauses that is not longer than the input. Answer it by the majority of $t=18(n+2)$ independent runs of the algorithm for SAT. All this takes polynomial time. The last test takes polynomial time and uses no random bits. So truth values are written down only if they make all clauses true. If the clauses cannot be made true, the algorithm always says no.
+
+  *Step 2.* If the clauses can be made true, the algorithm writes down such truth values with probability at least $\frac23$. By part (a) of [[logic.complexity.bpp-amplify]] the answer to a question is wrong with probability at most $e^{-(n+2)}$. The questions depend on the earlier answers. But for each $i$, whatever the earlier coins have given, the $i$-th answer is wrong with probability at most $e^{-(n+2)}$, because new coins are used. So the probability that at least one of the $s$ answers is wrong is at most $n\,e^{-(n+2)}\le e^{-2}<\frac13$, since $n\le e^n$. If all answers are right, the clauses can still be made true after each choice, and at the end they are true. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+solves: x.logic.complexity.np-in-bpp
+requires:
+- atom: logic.complexity.bpp-amplify
+  capability: apply
+  reason: Make the error of every question so small that all answers are right together.
+- atom: logic.complexity.false-search.witness
+  capability: apply
+  reason: Find the truth values one after the other by questions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The algorithm runs in polynomial time and never writes down wrong truth values.
+  title: The algorithm
+- id: s2
+  output: If the clauses can be made true, the algorithm writes down such truth values with probability at least
+    $\frac23$.
+  title: The errors
+  after:
+  - s1
+hypotheses:
+- hypothesis: SAT is in $\mathbf{BPP}$
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/RandomBits/Search.lean
+  declaration: Arche.Lessons.RandomBits.Search.solution
+  scope: 'The full statement for finite sets of clauses written as binary words: from SAT in BPP one gets a function
+    of the clauses and the random bits that is computed in polynomial time (by Mathlib''s machine with several stacks,
+    which decides the same class P as the Turing machines), with an explicit polynomial number of random bits. Its
+    output is always empty (no) if the clauses cannot be made true, it never contains wrong truth values, and with
+    probability at least 2/3 it gives truth values that make all clauses true if there are any. The algorithm is
+    that of the prose: one question for each variable, answered by the majority of 18(n+2) runs with new random
+    bits, and a final check.'

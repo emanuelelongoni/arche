@@ -1,0 +1,112 @@
+title: Elimination
+question: What does elimination decide?
+answer: >-
+  Whether a system of linear equations over a field has a solution, and what all solutions are. Row operations do not
+  change the solutions. Used to clear one column after another, they end in reduced row echelon form, and that form is
+  the same whichever way one goes. It shows the rank. The rank with and without the right side decides whether there
+  is a solution, and the rank says how many there are if there is one.
+belongs: >-
+  A reading belongs if it changes a matrix over a field by row operations and concludes something about equations or
+  about the matrix. What rank says about maps, without a matrix, belongs with rank.
+readings:
+  - id: how-many-solutions
+    question: How many solutions does a system of linear equations have?
+    role: spine
+    exists: dev.lin.systems.how-many-solutions
+    answer: >-
+      None, or as many as the system with right side zero. Over a field with $q$ elements that is $q^{n-r}$, with $n$
+      unknowns and rank $r$. If a system over any field has two solutions, it has the whole line through them.
+    opening: >-
+      Take three equations in five unknowns over the field with two elements. Averaged over the eight possible right
+      sides there are four solutions, whatever the coefficients are.
+    able:
+      - bring a matrix into reduced row echelon form, and say why the solutions stay the same
+      - describe all solutions from the free columns of the reduced form
+      - count solutions over a finite field from the rank
+      - find the average number of solutions without solving anything
+    helps:
+      fibres/equal-cosets: The solution sets are cosets of the solutions for zero.
+    atoms: [lin.systems.average-solutions, ring.sets.elimination, lin.systems.same-solutions, lin.systems.read-off, lin.systems.pivots-count-rank,
+      lin.systems.line, lin.systems.count]
+    shows:
+      proofs: [lin.systems.average-solutions.proof-each-column-solves-one-system, lin.systems.count.proof, ring.sets.elimination.proof,
+        lin.systems.same-solutions.proof]
+      examples: [lin.systems.eg-three-planes]
+
+  - id: no-solution
+    question: What prevents a system from being solvable?
+    role: spine
+    answer: >-
+      One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution.
+      Elimination finds one or the other. In terms of rank, the right side, added as a last column, brings one more
+      pivot exactly when the reduced system contains such a row.
+    opening: >-
+      The equations $x + y = 1$ and $x + y = 2$ contradict each other, and subtracting shows it. In a system of a
+      hundred equations nobody sees the contradiction. Must there be one that can be shown?
+    able:
+      - prove that a system has no solution by exhibiting one combination
+      - decide solvability by comparing the rank of the matrix with that of the matrix and right side together
+      - show that the rank of the matrix alone does not decide it
+    needs:
+      elimination/how-many-solutions: The reduced form, and that it has the same solutions.
+    atoms: [lin.systems.obstruction]
+    shows:
+      proofs: [lin.systems.obstruction.proof-by-elimination, lin.systems.obstruction.proof-by-a-functional]
+      compares: [lin.systems.obstruction.comparison]
+
+  - id: same-form
+    question: Why does every road lead to the same reduced matrix?
+    role: spine
+    answer: >-
+      Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the
+      space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices
+      classify all matrices up to row operations.
+    opening: >-
+      Two people reduce, over the rationals, the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has
+      the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
+    able:
+      - prove uniqueness from the row space
+      - decide whether two matrices can be turned into one another by row operations
+      - replace a sequence of operations by one invertible matrix
+    needs:
+      elimination/how-many-solutions: Reduction to that form.
+    atoms: [ring.sets.elementary, lin.pivot.first, lin.pivot.unique, ring.sets.row-equivalence, ring.sets.row-representatives]
+    shows:
+      proofs: [lin.pivot.unique.proof]
+      examples: [ring.sets.row-example]
+    leaves:
+      lin.pivot.free: A step in the proof of uniqueness.
+
+  - id: factorisation
+    question: When is elimination a factorisation?
+    role: spine
+    answer: >-
+      When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ with ones on the
+      diagonal, and $A = LU$. For an invertible matrix this happens exactly when all its leading principal minors are
+      nonzero. Taking the pivots out of $U$ gives $LDU$, with ones on the diagonals of $L$ and $U$, and these factors
+      are unique. If rows must be exchanged, a permutation $P$ collects the exchanges and $PA = LU$, but there may be
+      several such $P$.
+    opening: >-
+      To solve $Av = b$ for a thousand different $b$ one need not eliminate a thousand times. The steps can be written
+      down once, as a matrix.
+    able:
+      - find the $LU$ factorisation of an invertible matrix, or say from a minor why there is none
+      - collect row exchanges in a permutation matrix, moving the earlier multipliers along
+      - tell when the factors are unique
+      - compute a determinant from the pivots and the number of exchanges
+    needs:
+      elimination/how-many-solutions: The steps that are collected.
+    helps:
+      elimination/same-form: A sequence of operations is one invertible matrix.
+    atoms: [lin.pivot.unit-triangular, lin.pivot.blocked, lin.pivot.ldu-unique, lin.pivot.ldu-unique-iff, lin.pivot.compare, lin.pivot.triangle,
+      grp.linear.row-reduction-in-gl, lin.pivot.adjust, lin.pivot.exchange]
+    shows:
+      proofs: [lin.pivot.ldu-unique.proof, grp.linear.row-reduction-in-gl.proof-divide-by-the-determinant-matrix]
+      terms: [lin.pivot.lu]
+    missing:
+      - kind: statement
+        what: An invertible square matrix over a field has a factorisation $A = LU$, with ones on the diagonal of $L$, exactly when all its leading principal minors are nonzero
+        why: The library defines the factorisation, shows one matrix without it, and proves uniqueness. It has no test for existence.
+      - kind: statement
+        what: For every invertible square matrix $A$ over a field there is a permutation matrix $P$ with $PA = LU$. The permutation need not be unique
+        why: It says what elimination with exchanges gives. The rows $(1,0)$ and $(1,1)$ in either order show that $P$ is not unique.

@@ -1,0 +1,30 @@
+id: x.comb.approx.one-two
+kind: problem
+cluster: comb-approximation
+status: draft
+title: Distances one and two
+gist: If all distances are one or two, every tour is a good approximation, and the best one is still hard to find.
+body: |-
+  Consider only distances $d(x,y)\in\{1,2\}$ between $n\ge3$ cities.
+
+  (a) Show that the triangle inequality holds and that every tour has at most twice the length of a shortest one.
+
+  (b) Show that it is NP-complete to decide whether there is a tour of length at most $L$, for a given number $L$.
+
+  (c) Why does the proof of [[comb.approx.tour-hardness]] not show that a factor of $2$ is impossible here?
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.tour
+  capability: read
+  reason: Know tours and the triangle inequality.
+exercises:
+- atom: logic.complexity.hamilton-cycle
+  capability: apply
+- atom: comb.approx.tour-hardness
+  capability: explain
+cue: unnamed
+difficulty:
+- idea

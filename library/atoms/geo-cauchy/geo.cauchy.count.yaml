@@ -1,0 +1,18 @@
+id: geo.cauchy.count
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: A map of the sphere cannot carry so many changes
+gist: Marks plus and minus on the edges of a map on the sphere cannot change four times around every vertex.
+body: |-
+  Let $M$ be a map of genus $0$ that belongs to a graph and has at least one edge. Let each edge be marked with $+$ or $-$. Then there is a vertex around which the mark changes at most twice, if one goes once around the vertex and compares each edge with the next one.
+
+  More generally, let only some edges of $M$ be marked, and at least one. Then there is a vertex with a marked edge around which the mark changes at most twice, where edges without a mark are skipped.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.genus
+  capability: read
+  reason: Know maps and their genus.

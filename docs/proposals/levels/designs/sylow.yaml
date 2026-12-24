@@ -1,0 +1,187 @@
+title: Sylow subgroups
+question: How much of a finite group can be read off at one prime?
+answer: >-
+  A subgroup $S$ whose order is the full power of $p$, and with it every $p$-subgroup up to conjugation. All such $S$ are
+  conjugate, and their number is $1$ modulo $p$. What is invisible at one prime is how the parts at different primes
+  act on each other.
+belongs: >-
+  A reading belongs if it proves or uses the existence, conjugacy or number of the subgroups of full $p$-power order,
+  or finds them in a known group. Using them to list groups, or to show that a group is not simple, has its own
+  inquiries.
+readings:
+  - id: existence
+    question: Why is there a subgroup of the full power of $p$?
+    role: spine
+    exists: dev.grp.sylow.existence.full-power-subgroup
+    answer: >-
+      Because the number of subsets of size $p^n$ is prime to $p$. The group moves them about by multiplication, so
+      some orbit has size prime to $p$. The stabiliser of a subset in it has order $p^n$.
+    opening: >-
+      In a group of order $24$ there need be no element of order $8$. Must there be a subgroup of order $8$?
+      Lagrange's theorem permits it. But it also permits a subgroup of order $6$ in $A_4$, and the classes of $A_4$
+      have shown that there is none.
+    able:
+      - prove existence by choosing the set on which to act, and compare this with the proof by induction on the order
+      - bound the stabiliser of a subset
+      - show, once one subgroup of the full order is known, that a $p$-subgroup which lies in no larger one has the full order
+    needs:
+      fixed-points/congruence: An orbit of size prime to $p$ exists when the set has size prime to $p$.
+      fixed-points/beads: The number of subsets of size $p^n$ is prime to $p$.
+      coset-actions/every-transitive-action: The stabiliser of a coset is a conjugate. It is used to show that a maximal $p$-subgroup has the full order.
+      fixed-points/cauchy: The case of one factor $p$, and the first step of the proof by induction.
+      fixed-points/conjugating-itself: The class equation, for the proof by induction.
+      homs/subgroups-of-a-quotient: The proof by induction brings a subgroup back from a quotient.
+    atoms: [grp.sylow.existence, grp.sylow.stabiliser-of-a-subset, grp.sylow.maximal-has-full-order, grp.sylow.first-facts,
+      grp.actions.p-subgroup-fixes-a-coset]
+    shows:
+      proofs: [grp.sylow.existence.proof-wielandt-subsets, grp.sylow.existence.proof-class-equation-induction]
+      examples: [grp.sylow.eg-subsets-of-s4, grp.sylow.eg-s3-and-a4]
+      refutes: [grp.sylow.false-element-of-full-p-power-order, grp.sylow.false-maximal-p-subgroups-in-infinite-groups]
+
+  - id: conjugacy
+    question: Why are they all conjugate?
+    role: spine
+    exists: dev.grp.sylow.conjugacy.conjugate-and-counted
+    answer: >-
+      Let a $p$-subgroup $T$ act on the cosets of $S$. Their number is prime to $p$, so $T$ fixes a coset $gS$, which
+      says that $T \le gSg^{-1}$. If $S$ acts on the Sylow subgroups themselves, it fixes only itself, and their number
+      is $1$ modulo $p$.
+    opening: >-
+      A group of order $24$ has one or three subgroups of order $8$, and one or four of order $3$. No other number can
+      occur.
+    able:
+      - place any $p$-subgroup inside a conjugate of $S$
+      - list the possible numbers of Sylow subgroups from the order
+      - use that a Sylow subgroup is normal exactly when it is the only one
+    needs:
+      sylow/existence: There is an $S$ to act on.
+      fixed-points/congruence: A fixed coset is found by counting modulo $p$.
+    atoms: [grp.sylow.conjugacy, grp.sylow.containment, grp.sylow.counting, grp.sylow.p-subgroup-normalising-a-sylow-lies-inside,
+      grp.sylow.normal-iff-unique]
+    shows:
+      proofs: [grp.sylow.containment.proof-fixed-coset, grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]
+      examples: [grp.sylow.eg-sylow-subgroups-of-s4, grp.sylow.eg-a5]
+      refutes: [grp.sylow.false-same-order-means-conjugate]
+    leaves:
+      grp.sylow.number-is-one-modulo-p: Part of the count.
+      grp.sylow.sylow-theorems: The three theorems in one statement, for reference.
+    leads:
+      no-simple-order/what-a-number-forbids: The possible numbers alone settle many orders.
+      cocycle/why-coprime-orders-always-split: A normal Sylow subgroup always has a complement.
+
+  - id: normaliser
+    question: What does the normaliser of a Sylow subgroup contain?
+    role: spine
+    answer: >-
+      Of the $p$-elements only those of $S$, and it is its own normaliser. It also reaches past normal subgroups: if $P$
+      is Sylow in a normal subgroup $N$, then $G = N\,N_G(P)$. So $G/N$ is already seen in the normaliser of $P$.
+    opening: >-
+      In $A_4$ take a subgroup of order three. In $S_4$ it is normalised by six elements. These six and
+      $A_4$ together make all of $S_4$.
+    able:
+      - apply the Frattini argument to move a question into a normaliser
+      - prove that a subgroup containing $N_G(S)$ is its own normaliser
+      - find the order of a normaliser from the number of conjugates
+      - sharpen the congruence for the number of Sylow subgroups when any two of them meet in little
+      - find the normaliser of a Sylow $2$-subgroup of $A_5$ by conjugating it with an element that moves the omitted letter
+    needs:
+      sylow/conjugacy: Two conjugates of $P$ in $G$ are already conjugate in $N$.
+      quotient-group/centralisers-and-normalisers: What a normaliser is.
+    atoms: [grp.sylow.frattini-argument, grp.sylow.normaliser-p-elements, grp.sylow.normaliser-self-normalising, grp.sylow.normaliser-inside-normaliser,
+      grp.sylow.self-normalising-sylow, grp.sylow.counting-mod-higher-power]
+    shows:
+      proofs: [grp.sylow.frattini-argument.proof-conjugate-back-inside, grp.sylow.normaliser-self-normalising.proof-unique-sylow-of-its-normaliser,
+        grp.sylow.counting-mod-higher-power.proof-orbits-of-one-sylow]
+      examples: [grp.sylow.eg-a5]
+      refutes: [grp.sylow.false-converse-of-higher-power-congruence]
+    leaves:
+      grp.sylow.frattini-finite-normal-subgroup: The argument inside an infinite group.
+    leads:
+      nilpotent/how-many-ways-can-finite: All Sylow subgroups normal is the same as every proper subgroup having a larger normaliser.
+
+  - id: subgroups-and-quotients
+    question: What happens to Sylow subgroups in subgroups and quotients?
+    role: spine
+    answer: >-
+      In a quotient the image of $S$ is a Sylow subgroup, and in a normal subgroup so is the intersection with $S$. In an
+      arbitrary subgroup the intersection may be too small, but some conjugate of $S$ meets it as it should.
+    opening: >-
+      In $S_4$ let $S$ have order eight. Cut it with $A_4$, and the four elements left are Sylow in $A_4$. Cut it with
+      the group generated by a transposition, and sometimes only the identity is left.
+    able:
+      - find Sylow subgroups of subgroups, quotients and products from those of the whole
+      - compute the largest normal $p$-subgroup as an intersection
+      - compare numbers of Sylow subgroups of a group with those of a normal subgroup and of a quotient
+      - find a Sylow subgroup of any finite group inside a group of matrices, a second proof that there is one
+    needs:
+      sylow/conjugacy: Every $p$-subgroup lies in a conjugate of $S$.
+      homs/diamond: The orders of $PN/N$ and $P \cap N$.
+    helps:
+      sylow/existence: The first proof, with which the one inside matrices is compared.
+    atoms: [grp.sylow.sylow-of-subgroup, grp.sylow.sylow-of-normal-subgroup, grp.sylow.sylow-of-quotient, grp.sylow.sylow-of-direct-product, grp.sylow.sylow-descends-to-subgroup,
+      grp.sylow.p-core, grp.sylow.sylow-intersection-normaliser]
+    shows:
+      proofs: [grp.sylow.sylow-of-normal-subgroup.proof-index-count, grp.sylow.sylow-descends-to-subgroup.proof-orbits-on-cosets,
+        grp.sylow.existence.proof-embed-in-gl]
+      examples: [grp.sylow.eg-inheritance-in-s4, grp.sylow.eg-gl2-f3]
+      refutes: [grp.sylow.false-intersection-with-subgroup-is-sylow, grp.sylow.false-sylow-count-divides]
+    leaves:
+      grp.sylow.normal-core-of-a-sylow: A bound on the core, used against simplicity.
+
+  - id: all-normal
+    question: Which group is the direct product of its Sylow subgroups?
+    role: spine
+    exists: dev.grp.sylow.all-normal.product-of-its-sylows
+    answer: >-
+      One in which each of them is normal. Then subgroups for different primes commute and the group is their direct
+      product, seen from inside. Without normality the Sylow subgroups still generate the group, and that is all.
+    opening: >-
+      Choose one Sylow subgroup for each prime that divides $|G|$. Their orders multiply to $|G|$. In $S_3$ even the
+      sets multiply to the whole group, $C_3 C_2 = S_3$, and yet $S_3$ is not $C_3 \times C_2$. What is missing?
+    able:
+      - prove that every group of certain orders is a direct product
+      - reduce a question on such a group to one prime at a time
+    needs:
+      sylow/conjugacy: Normal means unique.
+      direct/from-inside: Normal subgroups with trivial intersection multiply directly.
+    atoms: [grp.sylow.all-sylow-normal, grp.sylow.generated-by-sylow, grp.sylow.normal-sylow-index]
+    shows:
+      proofs: [grp.sylow.all-sylow-normal.proof-grow-the-product, grp.sylow.generated-by-sylow.proof-orders]
+      examples: [tech.recognise-a-product-from-inside.eg-all-sylows-normal]
+    leaves:
+      grp.nilpotent.direct-product-of-sylows: The same theorem, from the inquiry on nilpotent groups.
+      grp.sylow.generated-by-all-sylows: The weaker form of generation.
+    leads:
+      nilpotent/how-many-ways-can-finite: These groups have many other descriptions.
+
+  - id: flags
+    question: What do the Sylow subgroups of matrices and of permutations belong to?
+    role: bridge
+    exists: dev.grp.sylow.flags.what-each-one-belongs-to
+    joins: [wreath]
+    answer: >-
+      Each belongs to something one can see. In $GL_n(\mathbb{F}_q)$, at the prime dividing $q$, it belongs to a flag,
+      a point on a line on a plane and so on. In $S_p$ it belongs to a circle on which the $p$ points are placed, with
+      a direction to go round it. The subgroup holds $p - 1$ such circles, one for each size of the step, so for $p >
+      2$ the circles outnumber the subgroups. In $S_{p^k}$ it belongs to circles of circles.
+    opening: >-
+      In $GL_3(\mathbb{F}_2)$, of order $168$, there are $21$ subgroups of order eight. In the plane with seven points
+      there are $21$ pairs of a point and a line through it.
+    able:
+      - find Sylow subgroups of $GL_n(\mathbb{F}_q)$ at the prime dividing $q$, and of $S_n$
+      - triangularise a $p$-group of matrices in characteristic $p$
+      - prove Wilson's theorem by counting Sylow subgroups
+      - count those of $GL_n(\mathbb{F}_q)$ by flags, and those of $S_p$ by dividing the number of $p$-cycles by $p - 1$
+    needs:
+      sylow/conjugacy: One found is all found.
+      fixed-points/congruence: A fixed vector exists.
+    helps:
+      complements/twist: Circles of circles are repeated semidirect products.
+    atoms: [grp.sylow.sylow-of-gl, grp.linear.finite-field-p-subgroups-triangularise, grp.sylow.sylow-of-sp, grp.sylow.sylow-of-sn, grp.products.iterated-wreath-of-cp, grp.sylow.sylow-of-dihedral]
+    shows:
+      proofs: [grp.sylow.sylow-of-gl.proof-flag-stabiliser, grp.sylow.sylow-of-sp.proof-count-p-cycles, grp.sylow.sylow-of-sn.proof-legendre-and-wreath]
+      examples: [grp.sylow.eg-gl3-f2, grp.products.eg-iterated-wreath-products-of-cp]
+    leaves:
+      grp.linear.sylow-subgroups-of-sl2: The other primes, where the answer changes.
+    leads:
+      flags/how-many-double-cosets-triangular: Compare two flags.

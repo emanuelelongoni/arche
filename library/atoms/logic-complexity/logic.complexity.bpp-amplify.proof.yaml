@@ -1,0 +1,62 @@
+id: logic.complexity.bpp-amplify.proof
+kind: proof
+cluster: logic-complexity
+status: draft
+title: The majority is rarely far from its mean
+gist: A wrong majority means that the number of wrong answers exceeds its mean by a sixth of all repetitions.
+body: |-
+  *The idea*
+
+  On average at most one third of the runs are wrong. The majority is wrong only if at least half of them are. The gap between a third and a half stays a fixed share of the number of runs, and such a deviation of a sum of independent variables is very unlikely.
+
+  *The argument*
+
+  *Step 1.* The majority of $t$ independent runs is wrong with probability at most $e^{-t/18}$. Fix $x$. Let $X_i=1$ if the run with $w_i$ gives a wrong answer, and $X_i=0$ otherwise. The variables $X_1,\ldots,X_t$ are independent with values in $[0,1]$, and $S=X_1+\cdots+X_t$ has $E(S)\le\frac t3$. If the final answer is wrong, then $S\ge\frac t2$: for $x\in L$ at most $\frac t2$ runs accept, so at least $\frac t2$ are wrong, and for $x\notin L$ more than $\frac t2$ runs accept, and these are wrong. In both cases $S-E(S)\ge\frac t6$. By part (b) of [[prob.finite.hoeffding]] with $c=t$ this has probability at most $e^{-2(t/6)^2/t}=e^{-t/18}$.
+
+  *Step 2.* Part (b) holds. Take $t=18p(n)$ runs. The word $w$ of length $18p(n)m(n)$ is cut into $t$ pieces of length $m(n)$. For a uniform $w$ the pieces are independent and uniform. Let $R'$ be the set of the pairs $(x,w)$ with $|w|=m'(|x|)$ for which more than half of the pieces $w_i$ satisfy $(x,w_i)\in R$. To decide it one computes $p(n)$ and $m(n)$, carries out polynomially many tests of polynomial length and counts. So $R'\in\mathbf P$. The error is at most $e^{-p(n)}\le2^{-p(n)}$. $\blacksquare$
+
+  *Remarks*
+
+  The number $\frac23$ in the definition plays no special part. With the bounds $\frac12+\delta$ and $\frac12-\delta$ for a fixed $\delta$ with $0<\delta\le\frac12$ the gap is $\delta t$, and the error is at most $e^{-2\delta^2t}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.complexity.bpp-amplify
+requires:
+- atom: prob.finite.hoeffding
+  capability: apply
+  reason: Bound the chance that the number of wrong answers lies far above its expectation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The majority of $t$ independent runs is wrong with probability at most $e^{-t/18}$.
+  title: One input, many runs
+- id: s2
+  output: Part (b) holds.
+  title: Enough runs
+  after:
+  - s1
+hypotheses:
+- hypothesis: For each input one run is wrong with probability at most $\frac13$
+  used_in:
+  - s1
+- hypothesis: The $t$ runs use independent coins
+  used_in:
+  - s1
+- hypothesis: $R$ can be decided in polynomial time
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/RandomBits/Amplify.lean
+  declaration: Arche.Lessons.RandomBits.Amplify.certificate
+  scope: Both parts, for words and uniform words of random bits, with m(n) = C(n+1)^k and p(n) = D(n+1)^l; R' is
+    explicit, the majority of 18p(n) tests of R on pieces of length m(n), and it is proved to be in P, where P is
+    defined with deterministic multi-tape Turing machines in polynomial time. The inequality of Hoeffding is applied
+    to the number of wrong runs as in the prose; the remark on other bounds than 2/3 is not formalised.

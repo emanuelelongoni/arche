@@ -1,0 +1,24 @@
+id: geo.coordinates.finite
+kind: statement
+cluster: geo-coordinates
+status: draft
+title: 'Finite planes: Desargues implies Pappus'
+gist: In a finite plane the figure of Desargues forces the figure of Pappus, and the usual proof uses a theorem
+  on finite division rings.
+body: |-
+  Let $\mathcal A$ be an affine plane in which the theorem of Desargues holds, and let $K$ be its division ring. We say that the theorem of Pappus holds in $\mathcal A$ if the following is true for any two different lines $\ell,m$ through a point $O$, all points $A,B,C$ on $\ell$ and $A',B',C'$ on $m$ that are different from $O$: if $AB'\parallel BA'$ and $BC'\parallel CB'$, then $AC'\parallel CA'$.
+
+  (a) The theorem of Pappus holds in $\mathcal A$ if and only if $K$ is a field.
+
+  (b) If $\mathcal A$ has only finitely many points, the theorem of Pappus holds in $\mathcal A$. The number of points is then $q^2$ for a power $q$ of a prime number.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.coordinates.theorem
+  capability: read
+  reason: Know that a plane with the theorem of Desargues has coordinates.
+- atom: geo.plane.pappus
+  capability: read
+  reason: Know the figure of Pappus and what it says about the multiplication.

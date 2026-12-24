@@ -1,0 +1,48 @@
+id: logic.interactive.zero-knowledge
+kind: definition
+cluster: logic-interactive
+status: draft
+title: Being convinced without learning anything
+gist: A conversation has zero knowledge if the verifier could have produced by himself everything that he sees in it.
+body: |-
+  Let a verifier $V$ be given, and for the words in $L$ a prover $P$, who may make random choices of his own and may know something that $V$ does not know. One asks what somebody can learn from $P$. He need not follow the rules. So let $V^*$ be any algorithm that takes part in the conversation in place of $V$ and makes at most polynomially many steps. He may also know a word $z$ from the beginning, for instance what he has learned earlier.
+
+  The *view* of $V^*$ in a conversation with $P$ about $x$ consists of $x$, $z$, his random choices and all messages that he receives. All that he knows at the end can be computed from this.
+
+  The conversation has *perfect zero knowledge* if for each $V^*$ there is an algorithm $S$ with random choices, the *simulator*, such that for all $x\in L$ and all $z$
+
+  (a) $S$ computes from $x$ and $z$, without the prover, a random word with the same distribution as the view of $V^*$ in the conversation with $P$,
+
+  (b) the expected number of steps of $S$ is bounded by a polynomial in $|x|$ and $|z|$.
+
+  The distribution of the view comes from the random choices of $V^*$ and of $P$. The condition says nothing about $x\notin L$, and so it does not say that the conversation convinces anybody. If $V$ also satisfies the two conditions of [[logic.interactive.proof]], the first one with the prover $P$, one speaks of an *interactive proof with perfect zero knowledge*.
+
+  *Why this is the right condition*
+
+  Suppose that $V^*$ can compute something after the conversation. Then he could have computed it before, in a similar time and with the same probability: let him run $S$ and use the result in place of the view. So the conversation has given him nothing but the conviction that $x\in L$.
+
+  *How can a view convince if one can produce it oneself?*
+
+  The simulator may write down the messages in a different order from that in which they are sent, and it may begin again if it is unlucky. The prover in the conversation cannot do this. He has to answer questions that he does not know in advance. What convinces is not the text of the conversation, but the fact that it has taken place in this order.
+
+  *What is not required*
+
+  For $x\notin L$ nothing is said about $S$. There the prover has nothing to hide. For a weaker notion one only requires that no algorithm with polynomially many steps can distinguish the output of $S$ from the view with a noticeable probability. This is *computational* zero knowledge.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.proof
+  capability: read
+  reason: Know verifiers, provers and the conversation.
+- atom: prob.finite.space
+  capability: read
+  reason: Know when two random variables have the same distribution.
+parts:
+- id: why-this-is-the-right-condition
+  title: Why this is the right condition
+- id: how-can-a-view-convince-if-one-can-produce-it-oneself
+  title: How can a view convince if one can produce it oneself?
+- id: what-is-not-required
+  title: What is not required

@@ -1,0 +1,28 @@
+id: ana.fredholm.trace-norm
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The trace norm
+gist: The trace class operators have a norm made from Hilbert–Schmidt norms, and compressions to the first vectors
+  of an orthonormal basis converge in this norm.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset. For a trace class operator $T$ on $H$ let $\|T\|_1$ be the greatest lower bound of the numbers
+  $$\sum_{r=1}^m\|A_r\|_2\,\|B_r\|_2$$
+  for all ways to write $T=\sum_{r=1}^mA_rB_r$ with Hilbert–Schmidt operators $A_r,B_r$.
+
+  (a) $\|\cdot\|_1$ is a norm on the vector space of the trace class operators, and
+  $$|\operatorname{tr}T|\le\|T\|_1,\qquad\|T\|\le\|T\|_2\le\|T\|_1.$$
+  If $C$ and $D$ are operators, $\|CTD\|_1\le\|C\|\,\|T\|_1\,\|D\|$. If $A$ and $B$ are Hilbert–Schmidt operators, $\|AB\|_1\le\|A\|_2\|B\|_2$.
+
+  (b) Let $e_1,e_2,\ldots$ be a finite or infinite orthonormal basis of $H$, and let $P_n$ be the perpendicular projection to the span of all $e_i$ with $i\le n$. Then $\|P_nA-A\|_2\to0$ for every Hilbert–Schmidt operator $A$, and $\|P_nTP_n-T\|_1\to0$ for every trace class operator $T$.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.trace
+  capability: read
+  reason: Know trace class operators and the trace.
+- atom: ana.fredholm.hilbert-schmidt
+  capability: read
+  reason: Know the norm of a Hilbert–Schmidt operator.

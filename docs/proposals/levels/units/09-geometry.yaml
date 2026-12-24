@@ -1,0 +1,765 @@
+id: geometry
+title: Geometry
+shape: A wheel whose hub is the geometries governed by a group. The spokes are the plane, curves, curvature, convexity and
+  equations.
+treatises:
+  - id: plane
+    title: The plane
+    about: What can be proved with little, and what it already contains.
+    inquiries:
+      - id: plane-motions
+        question: What can be done to the plane without changing any distance?
+        readings:
+          - id: which-maps-keep-distances
+            question: Which maps keep distances?
+            role: spine
+            atoms:
+              - geo.plane.isometry
+              - geo.plane.finite-group
+              - grp.linear.isometry-determined-by-three-points
+              - grp.linear.translations-normal-in-euclidean-group
+          - id: what-right-angle-prove
+            question: What does the right angle prove?
+            role: spine
+            atoms:
+              - geo.plane.pythagoras
+              - geo.plane.lattice-triangle
+              - geo.plane.varignon
+              - geo.plane.ptolemy
+          - id: which-regular-solids-there-why
+            question: Which regular solids are there, and why no others?
+            role: bridge
+            joins:
+              - rotations
+              - inside-surface
+              - euler
+            atoms:
+              - grp.reflections.platonic
+              - grp.reflections.rotations
+              - geo.surfaces.polyhedra
+              - comb.graphs.genus
+      - id: triangle
+        question: What does a triangle know?
+        readings:
+          - id: when-three-lines-meet-point
+            question: When do three lines meet in a point?
+            role: spine
+            atoms:
+              - geo.plane.ceva
+              - geo.plane.menelaus
+              - geo.plane.desargues
+              - geo.triangles.routh
+          - id: which-points-belong-triangle
+            question: Which points belong to a triangle?
+            role: spine
+            atoms:
+              - geo.plane.euler-line
+              - geo.plane.fermat
+              - geo.plane.heron
+              - geo.triangles.pedal
+              - geo.triangles.simson
+              - geo.triangles.square-roots
+          - id: how-circles-placed
+            question: How are its circles placed?
+            role: spine
+            atoms:
+              - geo.triangles.euler-distance
+              - geo.triangles.feuerbach
+              - geo.triangles.erdos-mordell
+          - id: why-strange-triangles-come-out
+            question: Why do strange triangles come out equilateral?
+            role: tangent
+            atoms:
+              - geo.plane.morley
+              - geo.plane.napoleon
+              - geo.triangles.steiner-lehmus
+      - id: circles
+        question: What survives when circles may become lines?
+        readings:
+          - id: what-inversion-keep
+            question: What does inversion keep?
+            role: spine
+            atoms:
+              - geo.inversion.circles
+              - geo.inversion.ptolemy
+              - geo.inversion.stereographic
+              - geo.inversion.touching
+          - id: how-circles-fit-together
+            question: How do circles fit together?
+            role: spine
+            atoms:
+              - geo.inversion.apollonius
+              - geo.inversion.coaxal
+              - geo.inversion.descartes
+              - geo.inversion.miquel
+              - geo.inversion.steiner
+          - id: which-maps-sphere-these
+            question: Which maps of the sphere are these?
+            role: spine
+            atoms:
+              - geo.inversion.moebius
+              - geo.projective.mobius-circles
+              - grp.linear.fixed-points-of-mobius-maps
+              - grp.linear.mobius-fixed-points-from-eigenlines
+      - id: incidence
+        question: What does a set of points force on its lines?
+        readings:
+          - id: there-line-through-exactly-two
+            question: Is there a line through exactly two points?
+            role: spine
+            atoms:
+              - geo.plane.sylvester-gallai
+              - comb.algebraic.lines
+              - comb.incidence.lines
+          - id: how-often-can-points-lines
+            question: How often can points and lines meet?
+            role: spine
+            atoms:
+              - comb.probabilistic.crossing
+              - comb.probabilistic.incidences
+              - comb.incidence.unit-distances
+              - comb.incidence.joints
+          - id: how-much-area-lattice-polygon
+            question: How much area does a lattice polygon have?
+            role: tangent
+            atoms:
+              - geo.plane.pick
+              - geo.lattice-polytopes.pick
+              - geo.lattice-polytopes.unimodular
+  - id: projective-t
+    title: Lines only
+    about: Projective geometry and conics.
+    inquiries:
+      - id: projective
+        question: What survives when only straight lines are kept?
+        readings:
+          - id: what-point-at-infinity
+            question: What is a point at infinity?
+            role: spine
+            atoms:
+              - geo.projective.completion
+              - geo.projective.duality
+              - geo.projective.order
+              - geo.projective.plane-over-field
+              - grp.linear.points-and-hyperplanes
+          - id: what-pappus-desargues-know-about
+            question: What do Pappus and Desargues know about numbers?
+            role: spine
+            atoms:
+              - geo.plane.pappus
+              - geo.plane.desargues
+              - geo.projective.moulton
+              - geo.projective.quadrilateral
+          - id: when-plane-made-only-points
+            question: When does a plane made only of points and lines have coordinates?
+            role: spine
+            atoms:
+              - geo.projective.bruck-ryser
+              - geo.projective.moulton
+              - comb.designs.latin
+            missing:
+              - kind: construction
+                what: 'Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues''s
+                  theorem holds is the plane over a division ring'
+                why: geo.plane.pappus starts from coordinates; the question asks where they come from.
+      - id: conics
+        question: What is a conic?
+        readings:
+          - id: why-distances-cones-equations-give
+            question: Why do distances, cones and equations give the same curves?
+            role: spine
+            atoms:
+              - geo.conics.dandelin
+              - geo.conics.dandelin-ellipse
+              - geo.conics.dandelin-hyperbola
+              - geo.conics.dandelin-parabola
+              - geo.conics.focal
+              - geo.conics.quadrics
+            nearby:
+              - geo.conics.ruled
+          - id: where-rays-light-go
+            question: Where do rays of light go?
+            role: spine
+            atoms:
+              - geo.conics.reflection
+              - geo.conics.reflection-parabola
+              - geo.conics.graves
+              - geo.conics.confocal
+          - id: how-many-points-fix-conic
+            question: How many points fix a conic?
+            role: spine
+            atoms:
+              - geo.projective.five-points
+              - geo.projective.pascal
+              - geo.projective.conic-parametrised
+              - geo.conics.brianchon
+              - geo.conics.normal-form
+              - geo.plane.pascal
+          - id: when-chain-tangents-close
+            question: When does a chain of tangents close?
+            role: spine
+            atoms:
+              - geo.conics.euler-triangle
+              - geo.conics.poncelet
+              - geo.conics.tangent-map
+  - id: curves-surfaces
+    title: Curves and surfaces
+    about: Curvature, seen from outside and from inside.
+    inquiries:
+      - id: curves
+        question: What does bending say about a curve?
+        readings:
+          - id: curvature-determine-curve
+            question: Does curvature determine a curve?
+            role: spine
+            atoms:
+              - geo.curves.curvature
+              - geo.curves.frenet
+              - geo.curves.nested
+          - id: what-must-every-closed-curve
+            question: What must every closed curve do?
+            role: spine
+            atoms:
+              - geo.curves.rotation-index
+              - geo.curves.fenchel
+              - geo.curves.four-vertex
+              - geo.curves.convex
+              - top.intersections.self-intersection
+              - top.intersections.whitney-graustein
+          - id: which-curves-roll-swing-keep
+            question: Which curves roll, swing and keep their width?
+            role: tangent
+            atoms:
+              - geo.curves.barbier
+              - geo.curves.cycloid
+              - ana.variations.brachistochrone
+              - ana.variations.chain
+            nearby:
+              - geo.curves.crofton
+      - id: inside-surface
+        question: How can someone inside a surface know that it is curved?
+        readings:
+          - id: how-bending-measured
+            question: How is bending measured?
+            role: spine
+            atoms:
+              - geo.surfaces.curvature
+              - geo.surfaces.compact
+              - geo.surfaces.minimal
+          - id: what-not-change-when-surface
+            question: What does not change when a surface is bent?
+            role: spine
+            atoms:
+              - geo.surfaces.egregium
+              - geo.surfaces.girard
+          - id: what-straight-path-when-shortest
+            question: What is a straight path, and when is it shortest?
+            role: spine
+            atoms:
+              - geo.surfaces.geodesics
+              - geo.surfaces.clairaut
+              - geo.riemannian.exponential
+              - geo.riemannian.geodesics
+          - id: what-total-curvature-know
+            question: What does the total curvature know?
+            role: spine
+            atoms:
+              - geo.surfaces.gauss-bonnet
+              - geo.surfaces.polyhedra
+              - geo.surfaces.girard
+              - top.intersections.gauss-map
+      - id: riemannian
+        question: What does a bound on curvature forbid?
+        readings:
+          - id: what-carrying-direction-round-loop
+            question: What does carrying a direction round a loop do to it?
+            role: spine
+            atoms:
+              - geo.riemannian.connection
+              - geo.riemannian.parallel
+              - geo.riemannian.curvature
+              - geo.riemannian.sectional
+          - id: when-can-every-two-points
+            question: When can every two points be joined?
+            role: spine
+            atoms:
+              - geo.riemannian.hopf-rinow
+              - geo.riemannian.distance
+              - geo.riemannian.exponential
+          - id: what-neighbouring-geodesics
+            question: What do neighbouring geodesics do?
+            role: spine
+            atoms:
+              - geo.riemannian.jacobi
+              - geo.riemannian.second-variation
+              - geo.riemannian.constant
+          - id: what-curvature-say-about-whole
+            question: What does curvature say about the whole space?
+            role: spine
+            atoms:
+              - geo.riemannian.bonnet-myers
+              - geo.riemannian.cartan-hadamard
+              - geo.riemannian.local-isometry
+              - geo.riemannian.shortest-loop
+              - geo.riemannian.synge
+          - id: what-can-heard-shape
+            question: What can be heard of a shape?
+            role: tangent
+            atoms:
+              - ana.pde.eigenvalues
+            missing:
+              - kind: statement
+                what: Weyl's law for the number of eigenvalues of the Laplacian of a plane domain
+                why: The tangent has a rectangle only.
+              - kind: refuted-claim
+                what: Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation)
+                why: comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held.
+      - id: hyperbolic
+        question: What if there is more than one parallel?
+        readings:
+          - id: what-hyperbolic-plane-look-like
+            question: What does the hyperbolic plane look like from inside?
+            role: spine
+            atoms:
+              - geo.hyperbolic.half-plane
+              - geo.hyperbolic.geodesics
+              - geo.hyperbolic.parallels
+              - geo.hyperbolic.circles
+          - id: what-angles-determine
+            question: What do angles determine?
+            role: spine
+            atoms:
+              - geo.hyperbolic.angles
+              - geo.hyperbolic.area
+              - geo.hyperbolic.laws
+              - geo.hyperbolic.modular
+          - id: what-motions
+            question: What are its motions?
+            role: spine
+            atoms:
+              - geo.hyperbolic.classification
+              - geo.lattice.half-plane
+              - geo.lattice.half-plane-unique
+              - geo.inversion.moebius
+          - id: which-triangles-tile-which-surface
+            question: Which triangles tile which surface?
+            role: tangent
+            atoms:
+              - grp.free.triangle-presentation-symmetry
+              - grp.free.polyhedral-presentations
+              - top.surfaces.symmetries
+            missing:
+              - kind: statement
+                what: 'Poincaré''s polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q,
+                  \pi/r$ tile the plane, sphere or hyperbolic plane'
+                why: The tangent's theorem; the library has the groups and not the tilings.
+  - id: convex-t
+    title: Convexity
+    about: Flat walls and what they force.
+    inquiries:
+      - id: helly
+        question: When must many convex sets share a point?
+        readings:
+          - id: what-few-points-decide
+            question: What do few points decide?
+            role: spine
+            atoms:
+              - geo.convex.caratheodory
+              - geo.convex.radon
+              - geo.convex.helly
+              - geo.discrete.colourful-caratheodory
+              - geo.discrete.helly-variants
+              - geo.discrete.tverberg
+          - id: when-can-wall-put-between
+            question: When can a wall be put between?
+            role: spine
+            atoms:
+              - geo.convex.nearest-point
+              - geo.convex.separation
+              - geo.convex.extreme
+              - geo.convex.cone-closed
+      - id: lattice-points
+        question: When must a convex body contain a lattice point?
+        readings:
+          - id: what-volume-force
+            question: What does volume force?
+            role: spine
+            atoms:
+              - geo.lattice.basis-change
+              - geo.lattice.blichfeldt
+              - geo.lattice.linear-forms
+              - geo.lattice.minkowski-compact
+              - geo.lattice.discrete
+              - nt.squares.minkowski
+          - id: what-good-basis-lattice
+            question: What is a good basis of a lattice?
+            role: spine
+            atoms:
+              - geo.lattice.reduced-basis
+              - geo.lattice.half-plane
+              - geo.lattice.half-plane-unique
+          - id: how-many-lattice-points-there
+            question: How many lattice points are there?
+            role: spine
+            atoms:
+              - geo.lattice.gauss-circle
+              - geo.lattice.visible
+              - geo.lattice.farey
+              - geo.lattice-polytopes.ehrhart
+              - geo.lattice-polytopes.reciprocity
+              - geo.lattice-polytopes.leading
+              - geo.lattice-polytopes.dedekind
+          - id: can-set-without-lattice-points
+            question: Can a set without lattice points be thick?
+            role: tangent
+            atoms:
+              - geo.lattice-polytopes.flatness
+              - geo.lattice-polytopes.reeve
+              - geo.lattice-polytopes.half-open
+              - geo.lattice-polytopes.magic
+            missing:
+              - kind: construction
+                what: The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time
+                why: Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it.
+              - kind: statement
+                what: Minkowski's second theorem on successive minima
+                why: Part of ticket 1004.
+              - kind: statement
+                what: Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction
+                why: Part of ticket 1004.
+          - id: why-convex-body-bound-class
+            question: Why does a convex body bound a class number?
+            role: bridge
+            joins:
+              - ideals
+            atoms:
+              - geo.lattice.blichfeldt
+              - geo.lattice.linear-forms
+              - nt.units.integers
+              - nt.units.minkowski
+              - nt.units.dirichlet
+              - nt.ideals.small-elements
+              - nt.ideals.class-finite
+      - id: polytopes
+        question: How many faces can a polytope have?
+        readings:
+          - id: what-face
+            question: What is a face?
+            role: spine
+            atoms:
+              - geo.polytopes.faces
+              - geo.polytopes.two-descriptions
+              - geo.polytopes.euler
+          - id: which-counts-possible
+            question: Which counts are possible?
+            role: spine
+            atoms:
+              - geo.polytopes.cyclic
+              - geo.polytopes.dehn-sommerville
+              - geo.polytopes.balinski
+          - id: what-edges-alone-determine
+            question: What do the edges alone determine?
+            role: tangent
+            atoms:
+              - geo.polytopes.kalai
+      - id: cut-and-paste
+        question: When can one solid be cut up and made into another?
+        readings:
+          - id: equal-area-enough
+            question: Is equal area enough?
+            role: spine
+            atoms:
+              - geo.rigidity.bolyai-gerwien
+              - geo.polytopes.dehn
+          - id: when-frame-stand-still
+            question: When does a frame stand still?
+            role: spine
+            atoms:
+              - geo.rigidity.henneberg
+              - geo.rigidity.laman
+              - geo.rigidity.maxwell
+              - geo.rigidity.arm
+          - id: can-closed-surface-move
+            question: Can a closed surface move?
+            role: spine
+            atoms:
+              - geo.rigidity.convex
+              - geo.rigidity.bricard
+            missing:
+              - kind: statement
+                what: Cauchy's rigidity theorem for convex polyhedra
+                why: The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron,
+                  but not the theorem between them.
+      - id: isoperimetric
+        question: Which shape encloses the most?
+        readings:
+          - id: why-circle
+            question: Why the circle?
+            role: spine
+            atoms:
+              - ana.fourier.isoperimetric
+              - ana.fourier.wirtinger
+              - geo.integral.isoperimetric
+          - id: why-ball
+            question: Why the ball?
+            role: spine
+            atoms:
+              - ana.lebesgue.brunn-minkowski
+              - ana.lebesgue.isoperimetric
+              - geo.discrete.prekopa
+              - geo.discrete.steiner
+              - ana.sobolev.loomis-whitney
+          - id: what-needles-know-about-length
+            question: What do needles know about length?
+            role: tangent
+            atoms:
+              - geo.integral.buffon
+              - geo.integral.crofton
+              - geo.integral.line-measure
+              - geo.integral.perimeter
+              - geo.integral.cauchy-surface
+              - geo.integral.hadwiger
+              - geo.integral.kinematic
+              - geo.integral.santalo
+            nearby:
+              - geo.integral.steiner
+              - geo.integral.sylvester
+      - id: high-dim
+        question: What is strange about convex bodies in many dimensions?
+        readings:
+          - id: how-far-norm-from-euclidean
+            question: How far is a norm from a Euclidean one?
+            role: spine
+            atoms:
+              - geo.convex-bodies.distance
+              - geo.convex-bodies.john-bound
+              - geo.convex-bodies.cube-distance
+              - geo.convex-bodies.selection
+              - geo.discrete.john
+          - id: what-slices-sections-look-like
+            question: What do slices and sections look like?
+            role: spine
+            atoms:
+              - geo.convex-bodies.slices
+              - geo.convex-bodies.difference
+              - geo.convex-bodies.polar
+              - geo.convex-bodies.khinchin
+      - id: packing
+        question: How tightly can balls be packed?
+        readings:
+          - id: how-packing-bounded-from-above
+            question: How is a packing bounded from above?
+            role: spine
+            atoms:
+              - geo.packing.hexagonal
+              - geo.packing.blichfeldt
+              - geo.packing.delsarte
+              - geo.packing.positive-polynomials
+          - id: which-lattices-best
+            question: Which lattices are best?
+            role: spine
+            atoms:
+              - geo.packing.gauss
+              - geo.packing.leech
+              - geo.packing.minkowski-hlawka
+              - geo.packing.greedy
+              - nt.modforms.e8
+  - id: equations
+    title: Equations
+    about: Shapes given by polynomials.
+    inquiries:
+      - id: varieties-dict
+        question: What do equations know about their solutions, and solutions about their equations?
+        readings:
+          - id: what-variety
+            question: What is a variety?
+            role: spine
+            atoms:
+              - geo.varieties.correspondence
+              - geo.varieties.projective-null
+              - geo.varieties.segre
+              - geo.varieties.veronese
+              - geo.vanish.galois
+              - geo.vanish.reversal
+          - id: what-fibres-projections
+            question: What do fibres and projections do?
+            role: spine
+            atoms:
+              - geo.varieties.complete
+              - geo.varieties.fibres
+          - id: what-space-all-lines-form
+            question: What space do all the lines form?
+            role: spine
+            atoms:
+              - geo.varieties.grassmannian
+              - geo.classical-varieties.four-lines
+          - id: why-there-twenty-seven-lines
+            question: Why are there twenty-seven lines?
+            role: spine
+            atoms:
+              - geo.classical-varieties.cubic-line
+              - geo.classical-varieties.plane-sections
+              - geo.classical-varieties.twenty-seven
+              - geo.varieties.lines
+          - id: which-classical-curves-surfaces-should
+            question: Which classical curves and surfaces should one know?
+            role: tangent
+            atoms:
+              - geo.classical-varieties.chow
+              - geo.classical-varieties.cubic-parametric
+              - geo.classical-varieties.quadric-surface
+              - geo.classical-varieties.secant
+      - id: bezout
+        question: In how many points do two curves meet?
+        readings:
+          - id: how-one-count-meeting-point
+            question: How does one count a meeting point?
+            role: spine
+            atoms:
+              - geo.plane-curves.local
+              - geo.plane-curves.bezout
+              - ring.roots.curves
+              - ring.roots.resultant
+              - geo.projective.line-and-curve
+          - id: what-many-common-points-force
+            question: What do many common points force?
+            role: spine
+            atoms:
+              - geo.plane-curves.nine-points
+              - geo.plane-curves.noether
+              - geo.plane-curves.inflection
+          - id: what-curve-look-like-at
+            question: What does a curve look like at a bad point?
+            role: spine
+            atoms:
+              - ring.completion.node
+              - ring.completion.puiseux
+              - nt.elliptic.singular
+            missing:
+              - kind: statement
+                what: Resolution of a plane curve singularity by finitely many blow-ups
+                why: The question's natural end.
+      - id: cubic-group
+        question: Why can the points of a cubic be added?
+        readings:
+          - id: why-addition-associative
+            question: Why is the addition associative?
+            role: spine
+            atoms:
+              - geo.plane-curves.group
+              - geo.plane-curves.nine-points
+              - nt.elliptic.group
+          - id: what-doubly-periodic-functions-have
+            question: What do doubly periodic functions have to do with it?
+            role: bridge
+            joins:
+              - elliptic-functions
+            atoms:
+              - ana.elliptic.curve
+              - ana.elliptic.equation
+              - ana.elliptic.addition
+              - ana.elliptic.liouville
+              - ana.elliptic.weierstrass
+          - id: which-curves-can-drawn-by
+            question: Which curves can be drawn by a formula?
+            role: tangent
+            atoms:
+              - geo.plane-curves.no-parametrisation
+              - geo.classical-varieties.cubic-parametric
+              - fld.transcendental.lueroth
+      - id: riemann-surfaces
+        question: How many functions have only the poles one allows?
+        readings:
+          - id: what-one-complex-coordinate-force
+            question: What does one complex coordinate force on a surface?
+            role: spine
+            atoms:
+              - geo.riemann-surfaces.degree
+              - geo.riemann-surfaces.sphere
+              - geo.riemann-surfaces.residues
+              - geo.riemann-surfaces.algebraic
+          - id: what-counting-branch-points-give
+            question: What does counting branch points give?
+            role: spine
+            atoms:
+              - geo.riemann-surfaces.riemann-hurwitz
+              - geo.riemann-surfaces.monodromy
+              - geo.riemann-surfaces.punctures
+              - geo.riemann-surfaces.torus
+              - geo.riemann-surfaces.canonical
+          - id: what-corrects-count
+            question: What corrects the first count of functions with given poles?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The theorem of Riemann and Roch for compact Riemann surfaces
+                why: The question itself. The library has degrees, residues and sheaves and not the theorem.
+              - kind: statement
+                what: Serre duality on a compact Riemann surface
+                why: Its other half.
+          - id: which-points-are-zeros-and-poles
+            question: Which points can be the zeros and poles of one function?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Abel's theorem and the Jacobian
+                why: What the cubic becomes in higher genus.
+      - id: schemes
+        question: What is gained by treating every ring as a space of functions?
+        readings:
+          - id: what-affine-scheme
+            question: What is an affine scheme?
+            role: spine
+            atoms:
+              - geo.schemes.structure-sheaf
+              - geo.schemes.functor
+              - geo.schemes.closed-immersions
+              - geo.schemes.product-affine
+              - geo.schemes.reduced
+              - top.sheaves.spec
+          - id: what-scheme-known-by
+            question: What is a scheme known by?
+            role: spine
+            atoms:
+              - geo.schemes.functor-of-points
+              - geo.schemes.nilpotent
+              - geo.schemes.fibre-product
+              - geo.schemes.projective-line
+          - id: what-replaces-hausdorff-compact
+            question: What replaces Hausdorff and compact?
+            role: spine
+            atoms:
+              - geo.schemes.separated
+              - geo.schemes.finite
+          - id: what-operatornamespecmathbbz-know-about-primes
+            question: What does $\operatorname{Spec} \mathbb{Z}$ know about primes and curves?
+            role: bridge
+            joins:
+              - dedekind
+              - integral
+              - riemann-surfaces
+            atoms:
+              - ring.valuations.dedekind
+              - ring.valuations.extension
+              - nt.ideals.split
+              - geo.riemann-surfaces.riemann-hurwitz
+      - id: tropical
+        question: What remains of a curve when only sizes are kept?
+        readings:
+          - id: what-tropical-curve
+            question: What is a tropical curve?
+            role: spine
+            atoms:
+              - geo.tropical.roots
+              - geo.tropical.balancing
+              - geo.tropical.newton
+              - geo.tropical.lines
+          - id: what-survives-classical-theorems
+            question: What survives of the classical theorems?
+            role: spine
+            atoms:
+              - geo.tropical.bezout
+              - geo.tropical.kapranov
+              - geo.tropical.valuations

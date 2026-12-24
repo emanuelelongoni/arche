@@ -1,0 +1,48 @@
+id: top.bundles.false-k-injective.witness
+kind: witness
+cluster: top-bundles
+status: draft
+title: A disc closes up to a sphere
+gist: Over a closed disc every bundle is trivial, but the disc with its boundary circle made into one point is a
+  sphere, which has bundles that are not trivial.
+body: |-
+  Let $X=\{z\in\mathbb C:|z|\le1\}$, $A=S^1$ and $x_0=1$. The homotopy $(z,t)\mapsto(1-t)z$ leads from the identity of $X$ to a constant map. So $K(X)=\mathbb Z[1]$ by [[top.bundles.k-maps]] (b), and $\widetilde K(X)=0$.
+
+  Let $f:X\to S^2\subseteq\mathbb C\times\mathbb R$ be the map with
+  $$f(z)=\Bigl(\frac{\sin\pi|z|}{|z|}z,\ \cos\pi|z|\Bigr)\quad(z\ne0),\qquad f(0)=(0,1).$$
+  It is continuous at $0$, because the first component has the absolute value $\sin\pi|z|$. It maps $A$ to the point $(0,-1)$. Let $(w,s)\in S^2$ with $s\ne-1$. There is exactly one $r\in[0,1)$ with $\cos\pi r=s$, and then $\sin\pi r=|w|$. So $(w,s)$ is $f(z)$ for exactly one $z\in X$, which satisfies $|z|=r$. So $f$ gives a bijective map $X/A\to S^2$. It is continuous, $X/A$ is compact and $S^2$ is a Hausdorff space. So it is a homeomorphism.
+
+  By [[top.bundles.k-sphere]] (c) $\widetilde K(X/A)\cong\widetilde K(S^2)\cong\mathbb Z$. So $q^*$ is a map from a group isomorphic to $\mathbb Z$ to the group $0$. It is not injective.
+
+  *What is true*
+
+  By [[top.bundles.k-exact]] the sequence $\widetilde K(X/A)\to\widetilde K(X)\to\widetilde K(A)$ is exact at $\widetilde K(X)$. The bundles on $X/A$ that become trivial on $X$ come from different frames over $A$. Here the frames over the circle differ by maps $S^1\to\mathrm{GL}_k(\mathbb C)$, and these are the gluing maps of the bundles over the sphere.
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+refutes: top.bundles.false-k-injective
+requires:
+- atom: top.bundles.false-k-injective
+  capability: read
+  reason: Test the claim on a disc.
+- atom: top.bundles.k-sphere
+  capability: apply
+  reason: Know that the reduced group of the sphere is not zero.
+- atom: top.bundles.k-maps
+  capability: apply
+  reason: Know that the reduced group of the disc is zero.
+- atom: top.bundles.k-exact
+  capability: read
+  reason: Know that the quotient is a Hausdorff space and that the sequence is exact.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/KTheory/FalseInjective.lean
+  declaration: Arche.Lessons.KTheory.FalseInjective.witness
+  scope: 'For the closed disc X and its boundary circle A: the map f of the text induces a homeomorphism from X/A
+    to S², K(X) = ℤ[1] and the reduced group of X is 0, that of X/A is isomorphic to ℤ, and q^* is not injective
+    for any base point in A, so the claim is false. The prose is followed: the contraction (1−t)z, continuity of
+    f at 0 from the absolute value sin π|z|, r from cos πr = s, and a continuous bijection from a compact to a Hausdorff
+    space. The closing remarks "What is true" are not formalised; the exactness they cite is top.bundles.k-exact.'

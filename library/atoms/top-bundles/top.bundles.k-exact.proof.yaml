@@ -1,0 +1,87 @@
+id: top.bundles.k-exact.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Extend the frame a little and collapse
+gist: A frame over the closed subset extends to an open neighbourhood, and there it identifies all fibres over the
+  subset with one space.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. $X/A$ is the image of a compact space under a continuous map, so it is compact. The set $X\setminus A$ is open, and $q$ maps it homeomorphically onto the complement of $a_0$, which is open. So two different points other than $a_0$ have disjoint neighbourhoods. Let $x\in X\setminus A$. A compact Hausdorff space is normal. So there are disjoint open sets $U$ and $V$ with $x\in U$ and $A\subseteq V$. Then $U$ contains no point of $A$, and $q^{-1}(q(U))=U$, $q^{-1}(q(V))=V$. So $q(U)$ and $q(V)$ are disjoint neighbourhoods of $q(x)$ and $a_0$.
+
+  *Step 2.* For every isomorphism $\psi:A\times\mathbb C^n\to E|_A$ there are an open set $W$ with $A\subseteq W\subseteq X$ and a frame $\psi':W\times\mathbb C^n\to E|_W$ with $\psi'=\psi$ over $A$. By [[top.bundles.complement]] we may assume that $E=E_p$ with a continuous family $p$ of projections in $M_N(\mathbb C)$. Then $\psi(x,v)=(x,s(x)v)$ with a continuous map $s$ from $A$ to the $N\times n$ matrices. By [[top.compact.tietze]] (b), applied to the real and the imaginary part of each entry, $s$ is the restriction of a continuous map $s$ on $X$. Let $t(x)=p(x)s(x)$. This is a linear map $\mathbb C^n\to E_x$, and $t(x)=s(x)$ for $x\in A$. Let $W$ be the set of all $x$ with $\dim E_x=n$ and $\det(t(x)^*t(x))\ne0$. It is open, because the rank is locally constant, and it contains $A$. For $x\in W$ the map $t(x)$ is injective, because $t(x)v=0$ gives $t(x)^*t(x)v=0$. So it is bijective from $\mathbb C^n$ to $E_x$. By [[top.bundles.cocycles]] (a) $\psi'(x,v)=(x,t(x)v)$ is an isomorphism.
+
+  *Step 3.* Part (b) holds. Let $\psi:A\times\mathbb C^n\to E|_A$ be an isomorphism, and let $W$ and $\psi'$ be as in the second step. For $x\in X\setminus A$ let the fibre of $E'$ at $q(x)$ be $E_x$, and let its fibre at $a_0$ be $\mathbb C^n$. We need frames. First, each frame $\varphi$ of $E$ over an open set $U\subseteq X\setminus A$ is used over $q(U)$. Second, over the open set $q(W)$ let $\psi''(q(x),v)=\psi'(x,v)$ for $x\in W\setminus A$ and $\psi''(a_0,v)=v$. Two frames of the first kind, or one of each kind, are compared over a subset of $X\setminus A$, and there by the same continuous matrices as for $E$. So as in the first step of [[top.bundles.tensor.proof]] there is a topology on $E'$ for which $E'$ is a vector bundle with these frames. Let $\kappa:E\to E'$ be the identity on $E_x$ for $x\in X\setminus A$, and let $\kappa(\psi(x,v))=v$ in the fibre at $a_0$ for $x\in A$. In the frames $\varphi$ and $\varphi$, or $\psi'$ and $\psi''$, it has the matrix $1$. So $e\mapsto(\pi(e),\kappa(e))$ is a bundle map $E\to q^*E'$ that is bijective on each fibre. By [[top.bundles.cocycles]] (a) it is an isomorphism.
+
+  *Step 4.* Part (c) holds. The map $q\circ i$ is constant with the value $a_0$. So for a vector bundle $E'$ over $X/A$ the bundle $(q\circ i)^*E'$ is trivial of the rank $\dim E'_{a_0}$, and $i^*q^*\eta=\dim_{a_0}(\eta)\,[1]$ for all $\eta\in K(X/A)$. This is $0$ for $\eta\in\widetilde K(X/A)$.
+
+  Conversely let $\xi\in\widetilde K(X)$ and $i^*\xi=0$. By [[top.bundles.k-maps]] (c) $\xi=[E]-[n]$ with $n=\dim E_{x_0}$. Then $[E|_A]=[n]$ in $K(A)$. By [[top.bundles.k-ring]] (b) there is $m$ with $E|_A\oplus m\cong n+m$. Replace $E$ by $E\oplus m$ and $n$ by $n+m$. This does not change $\xi$, and now $E|_A$ is trivial of the rank $n$. Let $E'$ be as in (b). The fibre of $E'$ at $a_0=q(x_0)$ has the dimension $\dim E_{x_0}=n$. So $\eta=[E']-[n]$ is in $\widetilde K(X/A)$, and $q^*\eta=[E]-[n]=\xi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+proves: top.bundles.k-exact
+requires:
+- atom: top.bundles.k-maps
+  capability: apply
+  reason: Use pullbacks and represent elements of the reduced group.
+- atom: top.bundles.k-ring
+  capability: apply
+  reason: Know when two bundles have the same class.
+- atom: top.bundles.complement
+  capability: apply
+  reason: Embed the bundle into a trivial one.
+- atom: top.bundles.cocycles
+  capability: apply
+  reason: Recognise isomorphisms on the fibres and compare frames by matrices.
+- atom: top.bundles.tensor.proof
+  capability: read
+  reason: Know how frames that differ by continuous matrices define the topology.
+- atom: top.compact.tietze
+  capability: apply
+  reason: Extend the frame from the closed subset.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The quotient space
+- id: s2
+  output: For every isomorphism $\psi:A\times\mathbb C^n\to E|_A$ there are an open set $W$ with $A\subseteq W\subseteq
+    X$ and a frame $\psi':W\times\mathbb C^n\to E|_W$ with $\psi'=\psi$ over $A$.
+  title: Extending the frame
+- id: s3
+  output: Part (b) holds.
+  title: Collapsing
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Exactness
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is a compact Hausdorff space
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ is closed
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $x_0\in A$
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/KTheory/Exact.lean
+  declaration: Arche.Lessons.KTheory.Exact.kExact
+  scope: 'The full statement, parts (a), (b) and (c); X/A is the quotient of X by the relation "equal or both in
+    A", and (c) says that the range of q^* on the reduced groups is the kernel of i^*. All four steps are followed:
+    disjoint saturated open sets, the extension t = ps of the frame by the certified theorem of Tietze for real
+    and imaginary parts with the open set where the rank is n and det(t^*t) ≠ 0, the charts of E'' that differ by
+    the matrices of E, and the replacement of E by E ⊕ m. One difference: the fibre of E'' at a₀ is E at a chosen
+    point of A, identified with ℂⁿ by the frame, in place of ℂⁿ itself. The fibres are in `Type`.'

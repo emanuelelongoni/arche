@@ -1,0 +1,77 @@
+id: geo.tilings.triangle.proof
+kind: proof
+cluster: geo-tilings
+status: draft
+title: The sum of the angles chooses the geometry
+gist: On the sphere the three sides are given by unit vectors with known products, and such vectors exist if a determinant
+  is positive.
+body: |-
+  *The idea*
+
+  The sum of the angles is $S\pi$. It is greater than $\pi$ on the sphere, equal to $\pi$ in the plane and less than $\pi$ in the hyperbolic plane.
+
+  *The argument*
+
+  *Step 1.* A triangle with these angles can exist only in the geometry named in (a). The area is positive, so by [[geo.surfaces.girard]] the sum of the angles on the sphere is greater than $\pi$, and by [[geo.hyperbolic.area]] it is less than $\pi$ in the hyperbolic plane. In the Euclidean plane it is $\pi$.
+
+  *Step 2.* If $S>1$, there is a spherical triangle with these angles, and it is unique up to an orthogonal map. Let $\alpha,\beta,\gamma$ be the angles. They are at most $\frac\pi2$. A spherical triangle is the set of the points $x$ of the sphere with $\langle x,n_i\rangle\ge0$ for $i=1,2,3$, where $n_1,n_2,n_3$ are linearly independent unit vectors: the corners are, up to positive factors, the dual basis. The angle between the sides $i$ and $j$ is $\pi$ minus the angle between $n_i$ and $n_j$. So we need unit vectors with
+  $$\langle n_2,n_3\rangle=-\cos\alpha,\quad\langle n_3,n_1\rangle=-\cos\beta,\quad\langle n_1,n_2\rangle=-\cos\gamma.$$
+  Linearly independent vectors with given products exist exactly if the matrix $M$ of the products is positive definite, and they are then unique up to an orthogonal map. The upper left minors of $M$ are $1$, $\sin^2\gamma>0$ and
+  $$\det M=1-\cos^2\alpha-\cos^2\beta-\cos^2\gamma-2\cos\alpha\cos\beta\cos\gamma=-4\cos s\,\cos(s-\alpha)\cos(s-\beta)\cos(s-\gamma)$$
+  with $s=\frac{\alpha+\beta+\gamma}2$. To check the last equation, use $2\cos s\cos(s-\alpha)=\cos(\beta+\gamma)+\cos\alpha$ and $2\cos(s-\beta)\cos(s-\gamma)=\cos\alpha+\cos(\beta-\gamma)$ and multiply out. Now $\frac\pi2<s\le\frac{3\pi}4$, so $\cos s<0$. And $s-\alpha=\frac{\beta+\gamma-\alpha}2$ lies between $-\frac\pi4$ and $\frac\pi2$ and is less than $\frac\pi2$, since $\beta+\gamma\le\pi$ and $\alpha>0$. So $\cos(s-\alpha)>0$, and the same holds for $\beta$ and $\gamma$. So $\det M>0$, and $M$ is positive definite.
+
+  *Step 3.* If $S=1$ or $S<1$, there is a triangle in the plane or in the hyperbolic plane. The first is elementary, and two triangles with the same angles are similar. The second is [[geo.hyperbolic.angles]], and by [[geo.hyperbolic.laws]] two hyperbolic triangles with the same angles are congruent.
+
+  *Step 4.* Part (b) holds. If $r\ge3$, then $S\le1$ with equality only for $(3,3,3)$. Let $r=2$. Then $S>1$, $S=1$ or $S<1$ according to whether $\frac1p+\frac1q$ is greater than, equal to or less than $\frac12$, that is, whether $(p-2)(q-2)$ is less than, equal to or greater than $4$. For $q=2$ the product is $0$. For $q=3$ it is $p-2$, which gives $p=3,4,5$ for "less" and $p=6$ for "equal". For $q\ge4$ it is at least $4$, with equality only for $p=q=4$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.tilings.triangle
+requires:
+- atom: geo.surfaces.girard
+  capability: apply
+  reason: See that the sum of the angles on a sphere is greater than a straight angle.
+- atom: geo.hyperbolic.angles
+  capability: apply
+  reason: Obtain a hyperbolic triangle from its angles.
+- atom: geo.hyperbolic.area
+  capability: apply
+  reason: See that the sum of the angles in the hyperbolic plane is less than a straight angle.
+- atom: geo.hyperbolic.laws
+  capability: apply
+  reason: Conclude that the angles determine a hyperbolic triangle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A triangle with these angles can exist only in the geometry named in (a).
+  title: Exclusion
+- id: s2
+  output: If $S>1$, there is a spherical triangle with these angles, and it is unique up to an orthogonal map.
+  title: Existence on the sphere
+- id: s3
+  output: If $S=1$ or $S<1$, there is a triangle in the plane or in the hyperbolic plane.
+  title: The other two geometries
+- id: s4
+  output: Part (b) holds.
+  title: The list
+hypotheses:
+- hypothesis: $p,q,r$ are integers and at least $2$
+  used_in:
+  - s2
+  - s4
+- hypothesis: $p\ge q\ge r$
+  used_in:
+  - s4
+  note: This only fixes the order in which the numbers are listed.
+lean:
+  path: lean/Arche/Lessons/GeoPlane/TriangleAngles.lean
+  declaration: Arche.Lessons.GeoPlane.TriangleAngles.triangle
+  scope: Existence of a triangle with the angles π/p, π/q, π/r in each geometry exactly under the condition on 1/p
+    + 1/q + 1/r, and the two finite lists; uniqueness up to isometry is TriangleAngles.determined. That the other
+    geometries are excluded is derived from the second cosine laws and not from the area formulas; the spherical
+    triangle is built from the normals of its sides as in the prose.

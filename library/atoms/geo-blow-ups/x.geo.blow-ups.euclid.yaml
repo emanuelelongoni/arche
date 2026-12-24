@@ -1,0 +1,31 @@
+id: x.geo.blow-ups.euclid
+kind: problem
+cluster: geo-blow-ups
+status: draft
+title: Blowing up and cutting off squares
+gist: Follow the orders of a curve given by two powers and compare them with a rectangle.
+body: |-
+  Let $a,b\ge1$ be integers without a common divisor greater than $1$, and let $F=y^a-x^b$.
+
+  (a) Show that for $a<b$ the strict transform has exactly one point on the exceptional curve, and that near it the strict transform is $t^a-x^{b-a}$.
+
+  (b) Let $m_1,m_2,\ldots$ be the orders of the strict transforms at the successive points over $0$, starting with $m_1=\min(a,b)$ and continued until an equation $t-x$ or $t-1$ is reached. Compare them with the squares that one gets if one cuts from a rectangle with the sides $a$ and $b$ again and again a square that is as large as possible. Conclude that $\sum m_i^2=ab$, if all squares are counted.
+
+  (c) Find the numbers $m_i$ for $y^5=x^{13}$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.blow-ups.blow-up
+  capability: apply
+  reason: Compute strict transforms.
+exercises:
+- atom: geo.blow-ups.blow-up
+  capability: apply
+- atom: geo.blow-ups.resolution
+  capability: recognise
+cue: named
+difficulty:
+- idea
+- coordination

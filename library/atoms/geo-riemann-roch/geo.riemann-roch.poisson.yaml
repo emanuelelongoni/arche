@@ -1,0 +1,22 @@
+id: geo.riemann-roch.poisson
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: Poisson's equation on a compact surface
+gist: On a closed surface a distribution of sources belongs to an equilibrium exactly if the sources add up to zero.
+body: |-
+  Let $X$ be a compact Riemann surface and $\rho$ a smooth form of degree two on $X$. There is a smooth function $u:X\to\mathbb C$ with
+  $$d{*}du=\rho$$
+  if and only if $\int_X\rho=0$. Two solutions differ by a constant.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.forms
+  capability: read
+  reason: Know smooth forms, the star and the integral.
+relations:
+- relation: same-idea-as
+  target: ana.sobolev.dirichlet
+  reason: There the solution with zero boundary values is found as a minimum; a closed surface has no border.

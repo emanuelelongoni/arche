@@ -1,15 +1,29 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import garden from "./data/garden.json";
+import { hasPlan, readPlan } from "./lib/plan";
 import { SEARCH_ENGINES_MAY_LIST } from "./lib/site";
+
+const root = process.env.ARCHE_ROOT ?? path.join(import.meta.dirname, "..");
+/** Addresses that lead on: those from before the plan, and those of planned readings that are now written. */
+const moved = () => [
+  ...Object.entries(garden.moved),
+  ...(hasPlan(root) ? readPlan(root) : { trees: [] }).trees.flatMap((t) =>
+    t.treatises.flatMap((s) => s.inquiries.flatMap((q) => q.readings.flatMap((r) => (r.exists ? [[`/read/${q.id}.${r.id}`, `/read/${r.exists}`]] : [])))),
+  ),
+];
 
 const config: NextConfig = {
   // The design system and the library live beside this folder, not in it.
   turbopack: { root: path.join(import.meta.dirname, "..") },
   outputFileTracingRoot: path.join(import.meta.dirname, ".."),
   // What the server reads at run time, for a deployment that has only the files it is given.
-  // The atoms come from the pack that `npm run build` writes.
+  // The atoms and the plan come from the pack that `npm run build` writes.
   outputFileTracingIncludes: {
-    "/**": [".pack/*", "../library/developments/*.md", "../library/index/**/*.json", "../docs/vision/level-2-map.md", "../docs/vision/maps/*.md"],
+    "/**": [".pack/*", "../library/developments/*.md", "../library/index/**/*.json"],
+  },
+  async redirects() {
+    return moved().map(([source, destination]) => ({ source, destination, permanent: false }));
   },
   async headers() {
     return [

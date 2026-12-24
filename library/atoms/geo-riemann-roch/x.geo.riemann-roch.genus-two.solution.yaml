@@ -1,0 +1,56 @@
+id: x.geo.riemann-roch.genus-two.solution
+kind: solution
+cluster: geo-riemann-roch
+status: draft
+title: The quotient of two forms
+gist: Two independent holomorphic forms have a quotient with at most two poles.
+body: |-
+  *The answer*
+
+  (a) The quotient of two linearly independent holomorphic forms has the degree $2$. (b) Six. (c) No.
+
+  *The argument*
+
+  *Step 1.* The answer to (c) is no: if $\dim\Omega(X)\ge1$, no meromorphic function on $X$ has the degree $1$. Such a function is an isomorphism to the sphere. A nonzero form on the sphere has the degree $-2$, so it has poles, and there are no holomorphic forms except $0$.
+
+  *Step 2.* Part (a) holds. Let $\omega_1,\omega_2$ be a basis of $\Omega(X)$ and $f=\frac{\omega_2}{\omega_1}$. It is not constant. The form $\omega_1$ has $2g-2=2$ zeros, counted with orders, so $f$ has at most $2$ poles. So its degree is $1$ or $2$, and $1$ is excluded.
+
+  *Step 3.* Part (b) holds. By [[geo.riemann-surfaces.canonical]] (c) $2=2\cdot(-2)+\sum(e_p-1)$. So $\sum(e_p-1)=6$. As $e_p\le2$, there are six points with $e_p=2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.geo.riemann-roch.genus-two
+requires:
+- atom: geo.riemann-roch.theorem
+  capability: apply
+  reason: Know the degree of a canonical divisor and exclude degree one.
+- atom: geo.riemann-surfaces.canonical
+  capability: apply
+  reason: Count the ramification points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'The answer to (c) is no: if $\dim\Omega(X)\ge1$, no meromorphic function on $X$ has the degree $1$.'
+  title: Degree one
+- id: s2
+  output: Part (a) holds.
+  title: A function of degree two
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Ramification
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/GeoRiemannRoch/GenusTwo.lean
+  declaration: Arche.Lessons.GeoRiemannRoch.GenusTwo.genus_two
+  scope: 'Answers (a), (b) and (c). The degree of a function is its number of poles with orders, and degree_value
+    shows that every value is taken as often. Two differences from the prose: a function of degree 1 is excluded
+    because its differential would have the degree −2 on X itself, without the isomorphism to the sphere; and the
+    ramification formula is not cited but derived from the degree 2g − 2 of df.'

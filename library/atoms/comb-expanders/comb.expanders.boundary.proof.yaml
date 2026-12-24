@@ -1,0 +1,49 @@
+id: comb.expanders.boundary.proof
+kind: proof
+cluster: comb-expanders
+status: draft
+title: Test the operator with sets and points
+gist: The operator is close to the projection onto the constants, and one reads off what this means for the function
+  of a set.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\mathbf 1_S$ be $1$ on $S$ and $0$ elsewhere, $c=\frac{|S|}N$ and $f=\mathbf 1_S-c\mathbf 1$. Then $f\perp\mathbf 1$ and $|f|^2=|S|(1-c)$. The number of the pairs in question is
+  $$D\langle\mathbf 1_S,\mathbf 1_S\rangle-D\langle M\mathbf 1_S,\mathbf 1_S\rangle=D\langle f-Mf,f\rangle\ge D(1-\lambda)|f|^2=D(1-\lambda)(1-c)|S|,$$
+  because $\mathbf 1-M\mathbf 1=0$ and $M$ is symmetric. And $1-c\ge\frac12$.
+
+  *Step 2.* Part (b) holds. For a vertex $v$ let $\delta_v$ be the function that is $1$ at $v$ and $0$ elsewhere. Then $D^k\langle M^k\delta_v,\delta_w\rangle$ is the number of the walks with $k$ steps from $w$ to $v$. Write $\delta_v=\frac1N\mathbf 1+f_v$ with $f_v\perp\mathbf 1$ and $|f_v|\le1$. So
+  $$\langle M^k\delta_v,\delta_w\rangle=\frac1N+\langle M^kf_v,f_w\rangle\ge\frac1N-\lambda^k>0.$$
+  So there is such a walk. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: comb.expanders.boundary
+requires:
+- atom: comb.expanders.graph
+  capability: apply
+  reason: Estimate the operator on functions with the sum zero.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Edges that leave a set
+- id: s2
+  output: Part (b) holds.
+  title: Walks of a fixed length
+hypotheses:
+- hypothesis: $0<|S|\le\frac N2$
+  used_in:
+  - s1
+- hypothesis: $\lambda^k<\frac1N$
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CombExpanders/Boundary.lean
+  declaration: Arche.Lessons.CombExpanders.Boundary.boundary
+  scope: Both parts, for labelled graphs as in the definition (loops and multiple edges allowed), with λ the largest
+    norm of Mf (the maximum is shown to exist). (a) counts the pairs as D⟨f-Mf,f⟩ for f = 1_S - c, and (b) counts
+    walks as D^k⟨M^k δ_v,δ_w⟩ and splits δ_v = 1/N + f_v, as in the prose.

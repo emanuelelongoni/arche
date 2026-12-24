@@ -76,7 +76,7 @@ const ATOMS = path.join(ROOT, "library", "atoms");
  * after another, and an index with the place of each and what the scan of the links finds.
  * On Vercel a function would otherwise have to carry and read some 30,000 files.
  */
-const PACK = path.join(/*turbopackIgnore: true*/ process.cwd(), ".pack");
+export const PACK = path.join(/*turbopackIgnore: true*/ process.cwd(), ".pack");
 interface Pack {
   file: number;
   places: Map<string, [from: number, length: number]>;

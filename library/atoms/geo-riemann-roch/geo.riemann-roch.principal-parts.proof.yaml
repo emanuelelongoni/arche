@@ -1,0 +1,85 @@
+id: geo.riemann-roch.principal-parts.proof
+kind: proof
+cluster: geo-riemann-roch
+status: draft
+title: Glue smoothly, then correct
+gist: A smooth function with the right poles is easy to write down, and its failure to be holomorphic can be removed
+  exactly under the condition on the residues.
+body: |-
+  *The argument*
+
+  Choose disjoint discs in charts around the points $x\in S$ in which $r_x$ and $s_x$ are defined, and smooth functions $\chi_x$ that are $1$ near $x$ and $0$ outside a compact subset of the disc of $x$, where $\chi_x$ depends only on $|z|$ for a chart $z$ at $x$.
+
+  *Step 1.* If $s=a\,dz$ is a meromorphic form near $x$ with no pole except at $x$, then $\int_X\bar\partial\chi_x\wedge s=-2\pi i\operatorname{Res}_xs$. The form $\bar\partial\chi_x$ is $0$ near $x$, so the integrand is smooth. With $\chi_x=\theta(|z|)$ and $z=re^{i\varphi}$ we have $(\chi_x)_{\bar z}=\frac12\theta'(r)e^{i\varphi}$ and $d\bar z\wedge dz=2i\,dx\wedge dy$. So the integral is
+  $$2i\int_0^\infty\frac{\theta'(r)}2\int_0^{2\pi}a\,re^{i\varphi}d\varphi\,dr=2i\int_0^\infty\frac{\theta'(r)}2\,2\pi\operatorname{Res}_xs\,dr=-2\pi i\operatorname{Res}_xs,$$
+  because the inner integral is $\frac1i\int a\,dz$ over a circle around $x$, and $\int_0^\infty\theta'(r)\,dr=-1$.
+
+  *Step 2.* Part (a) holds. If $f$ exists, then $f\omega$ is a meromorphic form with the residues $\operatorname{Res}_x(r_x\omega)$, and their sum is $0$ by [[geo.riemann-surfaces.residues]]. Conversely, let $f_0=\sum_x\chi_xr_x$, a smooth function outside $S$. The form $\eta=\bar\partial f_0=\sum_xr_x\bar\partial\chi_x$ is $0$ near the points of $S$. So it is a smooth form of type $(0,1)$ on $X$. By Step 1
+  $$\int_X\eta\wedge\omega=\sum_x\int_X\bar\partial\chi_x\wedge r_x\omega=-2\pi i\sum_x\operatorname{Res}_x(r_x\omega)=0$$
+  for all $\omega\in\Omega(X)$. By [[geo.riemann-roch.dbar]] (b) $\eta=\bar\partial h$ with a smooth function $h$ on $X$. Then $f=f_0-h$ is holomorphic outside $S$. Near $x$ the function $f-r_x=-h$ is bounded and holomorphic except perhaps at $x$. So it is holomorphic at $x$.
+
+  *Step 3.* Part (b) holds. The condition is necessary by [[geo.riemann-surfaces.residues]]. Conversely, let $s_0=\sum_x\chi_xs_x$, a smooth form of type $(1,0)$ outside $S$. Then $ds_0=\sum_x\bar\partial\chi_x\wedge s_x$ is $0$ near $S$, so it is a smooth form of degree two on $X$. By Step 1 its integral is $-2\pi i\sum_x\operatorname{Res}_xs_x=0$. By [[geo.riemann-roch.poisson]] there is a smooth $u$ with $d{*}du=-2i\,ds_0$. As $d(\partial u)=\bar\partial\partial u=-\partial\bar\partial u=-\frac1{2i}d{*}du=ds_0$, the form $s=s_0-\partial u$ is closed and of type $(1,0)$ outside $S$. So it is holomorphic there. Near $x$ the form $s-s_x=-\partial u$ is bounded and holomorphic except perhaps at $x$, and so it is holomorphic at $x$.
+
+  *Step 4.* The last claims hold. Let $g=\dim\Omega(X)$ and $x\in X$, with a chart $z$ at $x$. The combinations $r=c_1z^{-1}+\cdots+c_{g+1}z^{-g-1}$ form a space of dimension $g+1$. The conditions in (a), for a basis of $\Omega(X)$, are $g$ linear equations. So there is a solution $r\ne0$, and the function $f$ has a pole at $x$. The form is given by (b) with $s_x=\frac{dz}z$ and $s_y=-\frac{dw}w$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.riemann-roch.principal-parts
+requires:
+- atom: geo.riemann-roch.dbar
+  capability: apply
+  reason: Remove the part that is not holomorphic from a function.
+- atom: geo.riemann-roch.poisson
+  capability: apply
+  reason: Remove the part that is not holomorphic from a form.
+- atom: geo.riemann-surfaces.residues
+  capability: apply
+  reason: See that the conditions are necessary.
+- atom: ana.complex.residue
+  capability: apply
+  reason: Compute an integral over a small circle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $s=a\,dz$ is a meromorphic form near $x$ with no pole except at $x$, then $\int_X\bar\partial\chi_x\wedge
+    s=-2\pi i\operatorname{Res}_xs$.
+  title: An integral with a cutoff function
+- id: s2
+  output: Part (a) holds.
+  title: Functions
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Forms
+  after:
+  - s1
+- id: s4
+  output: The last claims hold.
+  title: The last claims
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $X$ is compact
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: The sums of residues are $0$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/GeoRiemannRoch/Poles.lean
+  declaration: Arche.Lessons.GeoRiemannRoch.Poles.principal_parts
+  scope: 'Parts (a) and (b), a function whose only pole is at a given point, and a form with the parts dz/z and
+    -dw/w at two points. The local functions and forms are given in the chart at x, and the residue is the integral
+    over small circles divided by 2πi. Step 1 is the integral in polar coordinates (Residues.lean); Steps 2 to 4
+    follow the prose with cutoffs, the ∂̄-equation, Poisson''s equation, and g+1 coefficients against g conditions.
+    The theorem on the sum of the residues is proved in PrincipalParts.lean by Stokes'' theorem. Two small differences:
+    each disc only has to avoid the other points of S, and h is holomorphic near x because its ∂̄-derivative is
+    0 there, so no removable singularity is needed.'

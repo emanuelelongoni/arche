@@ -1,0 +1,50 @@
+id: x.comb.approx.few-sets.solution
+kind: solution
+cluster: comb-approximation
+status: draft
+title: The rest shrinks by a fixed factor
+gist: Among the sets of the best choice one covers at least the share one over k of what is missing.
+body: |-
+  *The answer*
+
+  In each step the distance to $N$ is multiplied by at most $1-\frac1k$. After $k$ steps it is less than $\frac Ne$.
+
+  *The argument*
+
+  Let $c_i$ be the number of elements that are covered after $i$ steps, with $c_0=0$.
+
+  *Step 1.* For $0\le i<k$ we have $N-c_{i+1}\le\bigl(1-\frac1k\bigr)(N-c_i)$. Let $T_1,\ldots,T_k$ be $k$ of the sets whose union has $N$ elements. At least $N-c_i$ elements of this union are not covered after $i$ steps. So some $T_j$ contains at least $\frac{N-c_i}k$ elements that are not covered. The rule chooses a set with at least as many. So $c_{i+1}-c_i\ge\frac{N-c_i}k$.
+
+  *Step 2.* The chosen sets cover more than $(1-\frac1e)N$ elements. By Step 1, applied $k$ times, $N-c_k\le(1-\frac1k)^kN$. For $k=1$ the right side is $0$. For $k\ge2$ we have $\ln(1-\frac1k)<-\frac1k$, so $(1-\frac1k)^k<\frac1e$. As some set is not empty, $N>0$. So $N-c_k<\frac Ne$ in all cases. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+solves: x.comb.approx.few-sets
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le i<k$ we have $N-c_{i+1}\le\bigl(1-\frac1k\bigr)(N-c_i)$.
+  title: One step
+- id: s2
+  output: The chosen sets cover more than $(1-\frac1e)N$ elements.
+  title: All steps
+  after:
+  - s1
+hypotheses:
+- hypothesis: The rule takes a set with the most new elements
+  used_in:
+  - s1
+- hypothesis: At least one set is not empty
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Approximate/FewSets.lean
+  declaration: Arche.Lessons.Approximate.FewSets.few
+  scope: 'The full statement for any k choices that obey the greedy rule, where any set may be chosen if nothing
+    new can be covered. Both steps are those of the solution: the distance to N shrinks by the factor 1-1/k in each
+    step, and (1-1/k)^k < 1/e.'

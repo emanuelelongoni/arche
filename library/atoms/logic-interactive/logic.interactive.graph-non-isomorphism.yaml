@@ -1,0 +1,33 @@
+id: logic.interactive.graph-non-isomorphism
+kind: statement
+cluster: logic-interactive
+status: draft
+title: Telling two graphs apart in a blind test
+gist: Someone who can always say which of two graphs has been shuffled shows that the graphs are really different.
+body: |-
+  Let $n\ge1$. For a graph $G$ with the vertices $1,\ldots,n$ and a permutation $\sigma$ of these numbers let $\sigma(G)$ be the graph with the edges $\{\sigma(x),\sigma(y)\}$ for all edges $\{x,y\}$ of $G$. Two graphs $G,G'$ with these vertices are *isomorphic* if $\sigma(G)=G'$ for some $\sigma$.
+
+  *The protocol* for two graphs $G_0,G_1$ with the vertices $1,\ldots,n$:
+
+  (i) The verifier chooses $b\in\{0,1\}$ and a permutation $\sigma$ independently and uniformly, and sends $H=\sigma(G_b)$. He does not tell $b$ and $\sigma$.
+
+  (ii) The prover answers with $b'\in\{0,1\}$. The verifier accepts if $b'=b$.
+
+  (a) If $G_0$ and $G_1$ are not isomorphic, there is a prover with whom the verifier accepts with probability $1$.
+
+  (b) If they are isomorphic, then he accepts with probability exactly $\frac12$, whatever the prover does.
+
+  So with two repetitions one sees that the problem whether two graphs are *not* isomorphic is in $\mathbf{IP}$, and with $t$ repetitions the error is at most $2^{-t}$.
+
+  No short certificate for this problem is known. For isomorphic graphs the permutation is one.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.proof
+  capability: read
+  reason: Know completeness and soundness.
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs.

@@ -1,0 +1,29 @@
+id: comb.approx.metric-tour
+kind: statement
+cluster: comb-approximation
+status: draft
+title: With the triangle inequality one is never far off
+gist: From a shortest tree one gets a tour that is at most twice as long as the best one, and with a matching at
+  most one and a half times as long.
+body: |-
+  Let $X$ be a set of $n\ge3$ cities with distances that satisfy the triangle inequality. For a set $F$ of pairs of cities let $d(F)$ be the sum of their distances. Let $T$ be a tree with all cities as vertices for which $d(T)$ is as small as possible.
+
+  (a) There is a tour of length at most $2\,d(T)$, and $2\,d(T)\le2\operatorname{opt}$.
+
+  (b) (Christofides, Serdyukov) Let $O$ be the set of the cities that have odd degree in $T$. It has an even number of elements. Let $M$ be a perfect matching of $O$, that is, a division of $O$ into pairs, for which $d(M)$ is as small as possible. There is a tour of length at most $d(T)+d(M)$, and $d(T)+d(M)\le\frac32\operatorname{opt}$.
+
+  The proof gives algorithms. A tree $T$ is found by always adding a shortest pair among those that close no cycle with the pairs already chosen. To see this, suppose that the pairs chosen so far belong to a shortest tree $T'$, and let $e$ be the next pair. If $e$ is not in $T'$, then $T'$ with $e$ contains a cycle. The pair $e$ leads out of one of the connected parts formed by the pairs chosen so far, so the cycle contains another pair $f$ that leads out of this part. The pair $f$ closes no cycle with the pairs chosen so far, so it is not shorter than $e$. Replace $f$ by $e$ in $T'$. This is again a tree, and it is not longer. So the pairs chosen so far, together with $e$, belong to a shortest tree too. That a matching $M$ can be found in polynomial time (Edmonds) is quoted here without proof. So there is a $\frac32$-approximation for distances with the triangle inequality.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.tour
+  capability: read
+  reason: Know tours and the triangle inequality.
+- atom: comb.graphs.tree
+  capability: read
+  reason: Know spanning trees.
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know perfect matchings.

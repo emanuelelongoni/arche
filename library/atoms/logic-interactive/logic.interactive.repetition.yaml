@@ -1,0 +1,20 @@
+id: logic.interactive.repetition
+kind: statement
+cluster: logic-interactive
+status: draft
+title: Asking again and again
+gist: If a verifier never doubts a true claim, repetitions multiply the chances of a liar.
+body: |-
+  Let a verifier $V$ and a word $x$ be given, and let $t\ge1$. Carry out the conversation with $V$ about $x$ $t$ times one after the other, with new independent random choices each time, and accept exactly if $V$ accepts every time.
+
+  (a) If there is a prover with whom $V$ accepts $x$ with probability $1$, then there is one for the $t$ conversations with whom all of them are accepted with probability $1$.
+
+  (b) If $V$ accepts $x$ with probability at most $\varepsilon$ for every prover, then every prover for the $t$ conversations achieves acceptance with probability at most $\varepsilon^t$. The prover may use in each conversation all messages of the earlier ones.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.proof
+  capability: read
+  reason: Know what a verifier and a prover do.

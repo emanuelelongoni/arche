@@ -15,7 +15,8 @@ everything that belongs to it. `<kind>:<id>` names it: `reading:dev.grp.cosets.p
 Nothing keeps a list by hand. Each review leaves a record on issue LEDGER with a fingerprint of the exact
 text that was read. A unit is in the queue unless a record holds the fingerprint of its present text, so a
 review that failed, was cut short or was never asked for leaves its unit there, and so does a later change.
-Atoms are the exception: there are over 30,000, so the queue holds only those that a pull request asked for.
+The text is that of main, except where branch AHEAD has changed it: finished work waits there for the next
+merge, and main still has the older wording. Atoms are an exception: there are over 30,000, so the queue holds only those that a pull request asked for.
 
 Text under review is only read from git objects, never checked out or run: this runs beside a secret.
 """
@@ -36,6 +37,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPO = os.environ.get("GITHUB_REPOSITORY", "emanuelelongoni/arche")
 LEDGER = 1242
+AHEAD = "origin/claude/inquiry-uniform-fibres"
 MODEL = "gpt-6.3-astra"
 NAME = "GPT-6.3 Astra"
 PRICE = {"input": 8.0, "output": 40.0}  # USD per million tokens, Standard, up to 272,000 input tokens
@@ -50,6 +52,7 @@ WANTED = re.compile(r"<!-- astra-wanted (\[.*?\]) -->")
 TOGETHER = 6  # atoms in one review
 KINDS = {"reading": "library/developments", "page": "library/pages", "drills": "library/drills",
          "family": "library/drills/families"}
+ORDER = ["reading", "page", "drills", "family", "atom"]
 UNIT = re.compile(r"(reading|page|drills|family|atom):([A-Za-z0-9_][\w.-]*)")
 
 
@@ -143,9 +146,9 @@ def blob(sha):
 blobs = []
 
 
-def git(*args):
+def git(*args, fails=False):
     run = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True)
-    if run.returncode:
+    if run.returncode and not fails:
         sys.exit(f"astra: git {args[0]}: {run.stderr.strip()}")
     return run.stdout
 
@@ -184,13 +187,26 @@ def records():
     return read, wanted
 
 
-def queue(tree, read, wanted):
-    """(unit, last record or None) for each unit whose present text Astra has not read; new ones first."""
+def present(ref, ahead=None):
+    """{unit: the tree that holds its present text}, and the trees in the order in which to look for an atom."""
+    main = Tree(ref)
+    found = dict.fromkeys(main.units(), main)
+    if not ahead or not git("rev-parse", "--verify", "--quiet", ahead, fails=True).strip():
+        return found, [main]
+    branch = Tree(ahead)
+    fork = Tree(git("merge-base", main.sha, branch.sha).strip())
+    old = {u: fork.fingerprint(u) for u in fork.units()}
+    found.update({u: branch for u in branch.units() if branch.fingerprint(u) != old.get(u)})
+    return found, [branch, main]
+
+
+def queue(found, trees, read, wanted):
+    """(unit, its tree, last record or None) for each unit whose present text Astra has not read; new ones first."""
     done = {(r["unit"], r["text"]) for r in read}
     last = {r["unit"]: r for r in read}
-    units = tree.units() + sorted(u for u in wanted if tree.has(u))
-    todo = [(u, last.get(u)) for u in units if (u, tree.fingerprint(u)) not in done]
-    return sorted(todo, key=lambda x: (x[1] is not None, x[0].startswith("atom:"), x[0]))
+    atoms = {u: next(t for t in trees if t.has(u)) for u in wanted if any(t.has(u) for t in trees)}
+    todo = [(u, t, last.get(u)) for u, t in {**found, **atoms}.items() if (u, t.fingerprint(u)) not in done]
+    return sorted(todo, key=lambda x: (x[2] is not None, ORDER.index(x[0].split(":")[0]), x[0]))
 
 
 def record(unit, tree, **more):
@@ -452,16 +468,15 @@ def main(argv=None):
         print(comment(LEDGER, quiet(text) + "\n", record(args.units[0], tree, by=NAME, way="codex")))
         return 0
 
-    tree = Tree(args.ref)
-    todo = queue(tree, *records())
+    todo = queue(*present(args.ref, AHEAD if args.ref == "origin/main" else None), *records())
     if args.command == "queue":
-        for unit, last in todo:
+        for unit, _, last in todo:
             print(f"{unit}" + (f"  (changed since it was read at {last['sha'][:9]})" if last else "  (never read)"))
-        print(f"{len(todo)} units wait for {NAME} at {tree.sha[:9]}")
+        print(f"{len(todo)} units wait for {NAME}")
         return 0
-    print(f"commit {tree.sha}\n{min(args.size, len(todo))} of {len(todo)} waiting units")
-    for unit, last in todo[:args.size]:
-        print(f"\n{unit}")
+    print(f"{min(args.size, len(todo))} of {len(todo)} waiting units")
+    for unit, tree, last in todo[:args.size]:
+        print(f"\n{unit}\n  commit {tree.sha}")
         if last:
             print(f"  read before at {last['sha']}; see {last['url']}")
         for path in tree.parts(unit):

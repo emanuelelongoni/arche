@@ -64,7 +64,7 @@ def github(monkeypatch):
 
 
 def waiting(ref="HEAD"):
-    return [u for u, _ in astra.queue(astra.Tree(ref), *astra.records())]
+    return [u for u, _, _ in astra.queue(*astra.present(ref), *astra.records())]
 
 
 def test_units_and_what_they_rest_on(repo):
@@ -82,6 +82,16 @@ def test_a_change_puts_a_read_unit_back(repo, github, capsys):
     assert "reading:dev.a" not in waiting() and "reading:dev.a.b" in waiting()
     commit(repo, {"library/developments/dev.a/checks/check-01.yaml": "about: grp.x\n"})
     assert waiting()[-1] == "reading:dev.a"  # after those never read
+
+
+def test_the_branch_ahead_gives_the_text_it_changed(repo, github):
+    old = astra.git("rev-parse", "HEAD").strip()
+    new = commit(repo, {"library/developments/dev.a.b.md": "Newer.\n"})
+    subprocess.run(["git", "-C", repo, "checkout", "-qb", "main2", old], check=True)
+    commit(repo, {"library/pages/grp.x.md": "Newer on main.\n"})
+    found, _ = astra.present("main2", new)
+    assert found["reading:dev.a.b"].sha == new and found["page:grp.x"].sha != new
+    assert astra.present("main2", "origin/no-such-branch")[1][0].sha == found["page:grp.x"].sha
 
 
 def test_records_of_strangers_do_not_count(repo, github):

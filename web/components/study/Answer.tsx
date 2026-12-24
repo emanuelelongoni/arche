@@ -2,8 +2,11 @@
 
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { checkedText, inWords, isRead } from "../../lib/handwriting/lines";
+import { readHand } from "../../lib/study/handwriting";
 import { askReview, lastReview, type Refusal, type Review as Told } from "../../lib/study/review";
-import { reader, usePaper, type Ask } from "../../lib/study/store";
+import { reader, usePaper, type Ask, type Hand } from "../../lib/study/store";
+import { InkRead } from "./InkRead";
 import { MathField, type Size } from "./MathField";
 import { Review } from "./Review";
 
@@ -37,13 +40,30 @@ export function Answer({ id, title, size = "proof", signs, question, name = "sol
   const look = () => {
     if (reader && !open) void lastReview(id).then((r) => (setOpen(r.open), setReview((now) => now ?? r.review)), () => {});
   };
-  const send = async () => {
-    const kept = `Your ${name} is kept.`;
-    if (!answer.source.trim()) return setTold(`Only typed answers can be reviewed yet. ${kept}`);
+  const words = inWords(answer);
+  const kept = `Your ${name} is kept.`;
+  // What is typed can be reviewed without it, so handwriting never stands in the way.
+  const unread = !!answer.hand?.strokes.length && !isRead(answer.hand);
+  const unchecked = !!answer.hand?.strokes.length && !checkedText(answer.hand);
+  const read = async (hand: Hand) => {
     setAsked(true);
-    setTold("The review is being written. It can take a minute or two.");
+    setTold("Your handwriting is being read. It can take half a minute.");
     try {
-      const r = await askReview(id, answer.source);
+      const r = await readHand(hand);
+      // Written on in the meantime: what was read keeps its strokes, and the paper keeps the rest.
+      if ("read" in r) change((p) => (p.answer?.hand ? { ...p, answer: { ...p.answer, hand: { ...p.answer.hand, read: r.read } } } : p));
+      setTold("read" in r ? "" : `${r.why === "limit" ? "Your handwriting has been read as often as one day allows. Try again tomorrow, or type." : r.why === "failed" ? "It could not be read this time. Try again later, or type." : r.why === "too-long" ? "This is too much to read at once." : WHY[r.why]} ${kept}`);
+    } catch {
+      setTold(`It could not be read this time. ${kept}`);
+    }
+    setAsked(false);
+  };
+  const send = async () => {
+    if (!words.trim()) return setTold(`First have your handwriting read, and say whether it was read rightly. ${kept}`);
+    setAsked(true);
+    setTold(`${unchecked ? "Only what you typed is being reviewed, since your handwriting has not been checked." : "The review is being written."} It can take a minute or two.`);
+    try {
+      const r = await askReview(id, words);
       if ("review" in r) setReview(r.review);
       setTold("review" in r ? "" : `${WHY[r.why]} ${kept}`);
     } catch {
@@ -57,14 +77,20 @@ export function Answer({ id, title, size = "proof", signs, question, name = "sol
       {paper && (
         <div data-study="">
           <MathField value={answer} size={size} signs={signs} onChange={(a) => (asked || setTold(""), change((p) => ({ ...p, title, answer: a, ask })))} />
+          {answer.hand && <InkRead hand={answer.hand} onChange={(hand) => change((p) => (p.answer ? { ...p, answer: { ...p.answer, hand } } : p))} />}
           <p className="answer__acts">
+            {unread && (
+              <button type="button" className="btn" disabled={asked} onClick={() => void read(answer.hand!)}>
+                Read my handwriting
+              </button>
+            )}
             <button type="button" className="btn" disabled={!some || asked} onClick={() => void send()}>
               Ask for a review
             </button>
             <span role="status">{told || (some ? "Kept as you write." : "")}</span>
           </p>
-          {open && <p className="answer__note">What you typed is sent to Anthropic, whose model reads it, without your name. Handwriting is not sent.</p>}
-          {review && <Review key={review.id} review={review} now={answer.source} />}
+          {open && <p className="answer__note">For a review, your words are sent to Anthropic, whose model reads them. To have your handwriting read, a picture of it is sent there too. Your name is not sent.</p>}
+          {review && <Review key={review.id} review={review} now={words} hand={answer.hand} />}
         </div>
       )}
     </details>

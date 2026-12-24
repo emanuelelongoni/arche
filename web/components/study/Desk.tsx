@@ -9,7 +9,7 @@ import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../l
 import { wordsToHtml } from "../../lib/study/words";
 import { hrefOf, placesOf } from "./Board";
 import { Thumb } from "./Card";
-import { HandView } from "./MathField";
+import { HandView } from "./Pad";
 
 const when = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
 

@@ -1,0 +1,60 @@
+id: geo.motions.isometry.proof-by-inner-products
+kind: proof
+cluster: geo-motions
+status: draft
+title: Compute the length of the error
+gist: If a map keeps lengths and inner products, one can show that a sum is kept by computing the length of the
+  difference.
+body: |-
+  *The idea*
+
+  Whether two vectors are equal can be seen from the length of their difference, and this length can be computed from inner products.
+
+  *The argument*
+
+  Choose a point $O$ of $X$ and put $g(v)=f(O+v)-f(O)$.
+
+  *Step 1.* We have $g(v)\cdot g(w)=v\cdot w$ for all $v,w\in V$. The vector $g(v)$ goes from $f(O)$ to $f(O+v)$, so $|g(v)|=|v|$. The vector $g(v)-g(w)$ goes from $f(O+w)$ to $f(O+v)$, so $|g(v)-g(w)|=|v-w|$. Now use $2\,v\cdot w=|v|^2+|w|^2-|v-w|^2$ for $v,w$ and for $g(v),g(w)$.
+
+  *Step 2.* The map $g$ is linear. Let $x=g(v+w)-g(v)-g(w)$. If one multiplies out $x\cdot x$, one gets a sum of inner products of $g(v+w)$, $g(v)$ and $g(w)$. By Step 1 they are equal to the inner products of $v+w$, $v$ and $w$. So $x\cdot x$ is the square of the length of $(v+w)-v-w=0$. Hence $x=0$. In the same way $g(\lambda v)-\lambda g(v)$ has the length of $\lambda v-\lambda v=0$. So $f(O+v)=f(O)+g(v)$ with a linear map $g$. By [[geo.affine.map]] $f$ is affine with the linear part $L=g$, and by Step 1 $L$ keeps inner products.
+
+  *Step 3.* If $f(P)=f(Q)$, then $|PQ|=0$ and $P=Q$. If $X=Y$ has finite dimension, the injective linear map $L:V\to V$ is bijective, and so is $f$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.motions.isometry
+requires:
+- atom: geo.motions.space
+  capability: apply
+  reason: Express inner products by lengths.
+- atom: geo.affine.map
+  capability: apply
+  reason: Recognise an affine map from its values at O + v.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $g(v)\cdot g(w)=v\cdot w$ for all $v,w\in V$.
+  title: Inner products are kept
+- id: s2
+  output: The map $g$ is linear.
+  title: Sums and multiples are kept
+  after:
+  - s1
+- id: s3
+  output: If $f(P)=f(Q)$, then $|PQ|=0$ and $P=Q$.
+  title: Injective and bijective
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ keeps the distance of any two points.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The dimension is finite, in the last sentence.
+  used_in:
+  - s3

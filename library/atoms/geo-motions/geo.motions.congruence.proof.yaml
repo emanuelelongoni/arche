@@ -1,0 +1,74 @@
+id: geo.motions.congruence.proof
+kind: proof
+cluster: geo-motions
+status: draft
+title: Put one point after another in its place
+gist: The mirror between a point and its goal does not move the points that are already in place, because they are
+  equally far from both.
+body: |-
+  *The idea*
+
+  A reflection can move $P$ to $Q$ and leave alone all points that have the same distance from $P$ and from $Q$.
+
+  *The argument*
+
+  *Step 1.* Suppose that $g$ is an isometry with $g(P_i)=Q_i$ for all $i<k$. Then $g$, or $s\circ g$ with a reflection $s$, sends $P_i$ to $Q_i$ for all $i\le k$. If $g(P_k)=Q_k$, take $g$. Otherwise let $s$ be the reflection in the perpendicular bisector of $g(P_k)$ and $Q_k$. By [[geo.motions.bisector]] it sends $g(P_k)$ to $Q_k$. For $i<k$
+  $$|Q_i\,g(P_k)|=|g(P_i)g(P_k)|=|P_iP_k|=|Q_iQ_k|.$$
+  So $Q_i$ lies in the perpendicular bisector, and $s(g(P_i))=s(Q_i)=Q_i$.
+
+  *Step 2.* Part (a) holds. Start with the identity and use Step 1 for $k=1,\ldots,m$. For each $k$ at most one reflection is added.
+
+  *Step 3.* Part (b) holds. By [[geo.motions.isometry]] isometries are affine. By [[geo.affine.determined]] two affine maps that agree at the points of a frame are equal.
+
+  *Step 4.* Part (c) holds. Let $f$ be an isometry and $P_0,\ldots,P_n$ a frame. The points $f(P_i)$ have the same distances as the $P_i$. By Step 2 a composite of at most $n+1$ reflections sends each $P_i$ to $f(P_i)$. By Step 3 it is $f$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=2$ and $m=3$ this is the theorem that two triangles with equal sides are congruent. It is not said that one triangle can be moved to the other inside the plane without being turned over.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.motions.congruence
+requires:
+- atom: geo.motions.bisector
+  capability: apply
+  reason: The reflection exchanges two points and fixes all points that are equally far from both.
+- atom: geo.motions.isometry
+  capability: apply
+  reason: An isometry is an affine map.
+- atom: geo.affine.determined
+  capability: apply
+  reason: An affine map is determined by its values at the points of a frame.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Suppose that $g$ is an isometry with $g(P_i)=Q_i$ for all $i<k$.
+  title: One more point
+- id: s2
+  output: Part (a) holds.
+  title: The isometry exists
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: There is only one
+- id: s4
+  output: Part (c) holds.
+  title: Every isometry
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: All distances agree.
+  used_in:
+  - s1
+- hypothesis: The $P_i$ contain a frame, in part (b).
+  used_in:
+  - s3

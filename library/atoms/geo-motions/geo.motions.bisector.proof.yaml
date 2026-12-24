@@ -1,0 +1,57 @@
+id: geo.motions.bisector.proof
+kind: proof
+cluster: geo-motions
+status: draft
+title: Measure from the midpoint
+gist: Seen from the midpoint the two points are opposite vectors, and the squares of the distances differ only in
+  one term.
+body: |-
+  *The idea*
+
+  Take $M$ as origin. Then $A=M-\frac12n$ and $B=M+\frac12n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $p=P-M$. Then $|PA|^2=|p+\frac12n|^2=|p|^2+n\cdot p+\frac14|n|^2$ and $|PB|^2=|p-\frac12n|^2=|p|^2-n\cdot p+\frac14|n|^2$. The difference is $2\,n\cdot p$. The function $P\mapsto n\cdot(P-M)$ is affine, and it is not constant, since it is $0$ at $M$ and $|n|^2\ne0$ at $M+n$. So $H$ is a hyperplane. The point $P$ is closer to $A$ than to $B$ exactly if $n\cdot(P-M)<0$.
+
+  *Step 2.* Part (b) holds. The map $s$ is affine with the linear part $L(v)=v-2\frac{n\cdot v}{n\cdot n}n$. We have
+  $$|L(v)|^2=|v|^2-4\frac{(n\cdot v)^2}{n\cdot n}+4\frac{(n\cdot v)^2}{(n\cdot n)^2}\,n\cdot n=|v|^2.$$
+  So $s$ is an isometry. We have $s(P)=P$ exactly if $n\cdot(P-M)=0$. For $s(P)$ in place of $P$ the number $n\cdot(P-M)$ becomes $n\cdot(P-M)-2n\cdot(P-M)=-n\cdot(P-M)$. So $s(s(P))=s(P)+2\frac{n\cdot(P-M)}{n\cdot n}n=P$. For $P=A$ we have $n\cdot(A-M)=-\frac12n\cdot n$, so $s(A)=A+n=B$.
+
+  *Step 3.* The midpoint of $M-\frac12n$ and $M+\frac12n$ is $M$, and their difference is $n$. So the hyperplane $\{P:n\cdot(P-M)=0\}$ is their perpendicular bisector. Let $X$ have finite dimension and let $H$ be a hyperplane with the direction $U$. As $\dim U<\dim V$, there is a vector $n\ne0$ that is perpendicular to all vectors of $U$: subtract from a vector outside $U$ its perpendicular projection to $U$. The vectors that are perpendicular to $n$ form a subspace of dimension $\dim V-1$ that contains $U$, so it is $U$. With $M\in H$ we get $H=\{P:n\cdot(P-M)=0\}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.motions.bisector
+requires:
+- atom: geo.motions.space
+  capability: apply
+  reason: Multiply out the square of a length.
+- atom: geo.between.sides
+  capability: apply
+  reason: Recognise a hyperplane and its sides from an affine function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two distances
+- id: s2
+  output: Part (b) holds.
+  title: The reflection
+- id: s3
+  output: The midpoint of $M-\frac12n$ and $M+\frac12n$ is $M$, and their difference is $n$.
+  title: Every hyperplane has this form
+hypotheses:
+- hypothesis: $A\ne B$.
+  used_in:
+  - s1
+  - s2
+  note: Otherwise every point is equally far from both.
+- hypothesis: The dimension is finite, in the last sentence.
+  used_in:
+  - s3

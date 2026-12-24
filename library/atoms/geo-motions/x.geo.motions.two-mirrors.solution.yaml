@@ -1,0 +1,58 @@
+id: x.geo.motions.two-mirrors.solution
+kind: solution
+cluster: geo-motions
+status: draft
+title: Follow the normal vectors
+gist: A reflection changes a point only in the direction of its normal vector, so all questions become questions
+  about two vectors.
+body: |-
+  *The answer*
+
+  (b) Exactly the points of $G\cap H$. (c) Exactly if the normal vectors of $G$ and $H$ are perpendicular.
+
+  *The argument*
+
+  Let $m$ and $n$ be vectors of length $1$ that are perpendicular to $G$ and to $H$. For $P\in G$ and $Q\in H$ we have $s(R)=R-2\bigl(m\cdot(R-P)\bigr)m$ and $t(R)=R-2\bigl(n\cdot(R-Q)\bigr)n$.
+
+  *Step 1.* Part (a) holds. In this case we can take $m=n$, and $Q-P=cn$ for a number $c$. For a point $R$ let $r=n\cdot(R-P)$. Then $s(R)=R-2rn$. We have $n\cdot(s(R)-Q)=r-2r-c=-r-c$. So $t(s(R))=R-2rn+2(r+c)n=R+2cn$.
+
+  *Step 2.* Part (b) holds. Points of $G\cap H$ are fixed by both reflections. Suppose $t(s(R))=R$. Then $s(R)=t(R)$, since $t\circ t=\mathrm{id}$. So $\bigl(m\cdot(R-P)\bigr)m=\bigl(n\cdot(R-Q)\bigr)n$. The vectors $m$ and $n$ are linearly independent, because $G$ and $H$ are not parallel. So both coefficients are $0$, and $R$ lies in $G$ and in $H$.
+
+  *Step 3.* Part (c) holds. If $G$ and $H$ are parallel and different, then $t\circ s$ is the translation by a vector $2cn\ne0$ and $s\circ t$ is the translation by $-2cn$. So they do not commute, and $m\cdot n=\pm1$. Let $G$ and $H$ be not parallel. Then they have a common point $O$, by [[geo.affine.meet]]. Computed from $O$,
+  $$t(s(O+v))=O+v-2(m\cdot v)m-2(n\cdot v)n+4(m\cdot v)(n\cdot m)n,$$
+  and $s(t(O+v))$ is the same with $m$ and $n$ exchanged. The two are equal for all $v$ exactly if $(m\cdot n)\bigl((m\cdot v)n-(n\cdot v)m\bigr)=0$ for all $v$. For $v=m$ the vector in the bracket is $n-(n\cdot m)m\ne0$. So this holds exactly if $m\cdot n=0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.motions.two-mirrors
+requires:
+- atom: geo.motions.bisector
+  capability: apply
+  reason: Compute with the formula for a reflection.
+- atom: geo.affine.meet
+  capability: apply
+  reason: Two hyperplanes that are not parallel have a common point.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Parallel mirrors
+- id: s2
+  output: Part (b) holds.
+  title: Fixed points
+- id: s3
+  output: Part (c) holds.
+  title: Mirrors that commute
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The hyperplanes are different.
+  used_in:
+  - s2
+  - s3

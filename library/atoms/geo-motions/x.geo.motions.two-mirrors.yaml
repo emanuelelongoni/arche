@@ -1,0 +1,29 @@
+id: x.geo.motions.two-mirrors
+kind: problem
+cluster: geo-motions
+status: draft
+title: Two mirrors
+gist: Two reflections one after the other never give a reflection, and the kind of the result can be read from how
+  the mirrors lie.
+body: |-
+  Let $s$ and $t$ be the reflections in two different hyperplanes $G$ and $H$ of a Euclidean space of finite dimension $n\ge1$.
+
+  (a) Suppose that $G$ and $H$ are parallel. Show that $t\circ s$ is the translation by $2(Q-P)$, where $P$ is any point of $G$ and $Q$ the point of $H$ for which $Q-P$ is perpendicular to $H$.
+
+  (b) Suppose that $G$ and $H$ are not parallel. Which points does $t\circ s$ fix?
+
+  (c) When is $t\circ s=s\circ t$?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.motions.bisector
+  capability: read
+  reason: Know the formula for a reflection.
+exercises:
+- atom: geo.motions.bisector
+  capability: apply
+cue: named
+difficulty:
+- coordination

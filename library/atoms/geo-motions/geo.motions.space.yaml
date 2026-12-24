@@ -1,0 +1,42 @@
+id: geo.motions.space
+kind: definition
+cluster: geo-motions
+status: draft
+title: Euclidean spaces
+gist: A Euclidean space is an affine space in which one can also compare lengths in different directions and recognise
+  right angles.
+body: |-
+  *Inner products*
+
+  Let $V$ be a vector space over $\mathbb R$. An *inner product* on $V$ assigns to any two vectors $v,w$ a real number $v\cdot w$ such that $v\cdot w=w\cdot v$, such that $v\mapsto v\cdot w$ is linear for every $w$, and such that $v\cdot v>0$ for $v\ne0$. The *length* of $v$ is $|v|=\sqrt{v\cdot v}$. On $\mathbb R^n$ one takes $v\cdot w=v_1w_1+\cdots+v_nw_n$. Two vectors are *perpendicular* if $v\cdot w=0$.
+
+  *Euclidean spaces*
+
+  A *Euclidean space* is an affine space $X$ over $\mathbb R$ together with an inner product on its direction. The *distance* of two points is $|PQ|=|Q-P|$. We allow any dimension.
+
+  *Two rules*
+
+  For vectors $v,w$ one has
+  $$|v+w|^2=|v|^2+2\,v\cdot w+|w|^2,\qquad 2\,v\cdot w=|v|^2+|w|^2-|v-w|^2.$$
+  The first rule contains the theorem of Pythagoras and its converse: $|v+w|^2=|v|^2+|w|^2$ exactly if $v$ and $w$ are perpendicular. The second rule says that lengths determine the inner product. Further $|v\cdot w|\le|v||w|$ (the Cauchy-Schwarz inequality), and therefore $|v+w|\le|v|+|w|$ and $|PR|\le|PQ|+|QR|$.
+
+  For the first inequality let $w\ne0$ and $t=\frac{v\cdot w}{|w|^2}$. Then $0\le|v-tw|^2=|v|^2-\frac{(v\cdot w)^2}{|w|^2}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.space
+  capability: read
+  reason: Lengths are added to an affine space.
+relations:
+- relation: specialises
+  target: geo.affine.space
+  reason: The field is $\mathbb R$, and the direction has an inner product.
+parts:
+- id: inner-products
+  title: Inner products
+- id: euclidean-spaces
+  title: Euclidean spaces
+- id: two-rules
+  title: Two rules

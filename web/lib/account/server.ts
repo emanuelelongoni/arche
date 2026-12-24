@@ -23,6 +23,9 @@ let made: ReturnType<typeof createNeonAuth> | null = null;
 /** Made at the first use and not when the site is built, which must also work without the settings. */
 export const auth = () => (made ??= createNeonAuth({ baseUrl: process.env.NEON_AUTH_BASE_URL!, cookies: { secret: secret() } }));
 
+/** A page elsewhere cannot write into an account by way of the reader's browser. */
+export const foreign = (r: Request) => !["same-origin", null].includes(r.headers.get("sec-fetch-site"));
+
 export async function reader(): Promise<{ id: string; email: string } | null> {
   if (missing().length) return null;
   const { data, error } = await auth().getSession();
@@ -48,6 +51,11 @@ export const ready = () =>
         version bigint not null, body json, size int not null, stored timestamptz not null default now(),
         primary key (reader, id))`,
       sql()`create index if not exists study_papers_news on study_papers (reader, version)`,
+      // `outcome` is null while the model reads and when it gave no review; the row still counts for the daily limit.
+      sql()`create table if not exists study_reviews (
+        id uuid primary key default gen_random_uuid(), reader text not null, asked timestamptz not null default now(),
+        exercise text, source text, remarks json, outcome text, disputed boolean not null default false, used json)`,
+      sql()`create index if not exists study_reviews_last on study_reviews (reader, asked)`,
     ])
     .catch((e: unknown) => {
       tables = null;

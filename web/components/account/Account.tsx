@@ -145,7 +145,7 @@ function SignedIn() {
         </p>
         {ask === "delete" ? (
           <>
-            <p>This deletes every page, whiteboard, answer, exercise and kept place in your account, here and on your other devices. It cannot be undone.</p>
+            <p>This deletes every page, whiteboard, answer, review, exercise and kept place in your account, here and on your other devices. It cannot be undone.</p>
             <p className="acts">
               <button
                 type="button"

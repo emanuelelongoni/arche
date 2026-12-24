@@ -1,4 +1,4 @@
-// Stands in for Neon while testing: its database over HTTP, on a real Postgres that runs in this
+// Stands in for Neon and for Claude while testing. Of Neon: its database over HTTP, on a real Postgres that runs in this
 // process, and as much of its accounts as signing in with a code takes. Every code is 123456.
 import { createServer } from "node:http";
 import { PGlite, types } from "@electric-sql/pglite";
@@ -17,7 +17,30 @@ const now = () => new Date().toISOString();
 const cookie = (value, age) => ({ "set-cookie": `${TOKEN}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}` });
 const tokenOf = (q) => q.headers.cookie?.match(/session_token=([^;]+)/)?.[1];
 
+/** A reply of Claude's as it is streamed: one text, which is the review in the form asked for. */
+const claude = (body) => {
+  const ask = body.messages[0].content;
+  const all = JSON.stringify(body);
+  // Nothing about the reader may be sent, and the exercise must have come from the library.
+  const fit = !/@example|user-/.test(all) && ask.includes("fewer than six elements") && ask.includes("What any correct answer must establish");
+  if (!fit) return [400, { type: "error", error: { type: "invalid_request_error", message: "not the request that was expected" } }];
+  const remarks = ask.includes("4 elements every element") ? [
+    { kind: "error", quote: "every element  has order $2$", text: 'What of $\\mathbb{Z}/4$? <img src=x onerror="window.broken=1"> $\\kern-9999em x$ [a](javascript:window.broken=1)' },
+    { kind: "gap", quote: "words that are not in the answer", text: "This is not shown." },
+  ] : [];
+  const events = [
+    { type: "message_start", message: { id: "m", type: "message", role: "assistant", model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } },
+    { type: "content_block_start", index: 0, content_block: { type: "text", text: "", citations: null } },
+    { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: ask.includes("break the form") ? "{" : JSON.stringify({ remarks, judged: true }) } },
+    { type: "content_block_stop", index: 0 },
+    { type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 20 } },
+    { type: "message_stop" },
+  ];
+  return [200, events.map((e) => `event: ${e.type}\ndata: ${JSON.stringify(e)}\n\n`).join(""), { "content-type": "text/event-stream" }];
+};
+
 const answers = {
+  "/v1/messages": claude,
   "/sql": async (body) => [200, body.queries ? { results: await db.transaction(async (t) => { const out = []; for (const q of body.queries) out.push(await query(t, q)); return out; }) } : await query(db, body)],
   "/auth/email-otp/send-verification-otp": (body) => (/^\S+@\S+$/.test(body.email) ? (asked.add(body.email), [200, { success: true }]) : [400, { code: "INVALID_EMAIL" }]),
   "/auth/sign-in/email-otp": ({ email, otp }) => {
@@ -37,7 +60,7 @@ createServer(async (q, r) => {
   const path = new URL(q.url, "http://x").pathname;
   try {
     const [status, body, headers] = path === "/" ? [200, "ready"] : answers[path] ? await answers[path](text ? JSON.parse(text) : {}, q) : [404, {}];
-    r.writeHead(status, { "content-type": "application/json", ...headers }).end(JSON.stringify(body));
+    r.writeHead(status, { "content-type": "application/json", ...headers }).end(typeof body === "string" && path.startsWith("/v1") ? body : JSON.stringify(body));
   } catch (e) {
     console.error(path, e.message);
     r.writeHead(400, { "content-type": "application/json" }).end(JSON.stringify({ message: e.message, code: e.code }));

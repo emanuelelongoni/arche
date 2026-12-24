@@ -63,7 +63,19 @@ npm run check:pages -- http://localhost:3100
 
 ## Not here
 
-Accounts, progress, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
+Progress, comments, analytics, dark mode. What the owner sets up for accounts and for reviews is in [SETUP.md](SETUP.md).
+
+## Reviews
+
+A reader may ask for a review of a typed answer. A model looks for faults in it. It never says that an answer is correct. Only the readers named in `REVIEW_READERS` have reviews, until the reviewer has been measured, and nobody has them without `ANTHROPIC_API_KEY`.
+
+- `lib/review/exercise.ts` finds the question, a good answer and the rubric ([library/rubrics](../library/rubrics/README.md)) by the exercise's id. The browser sends only the id and what was typed.
+- `lib/review/judge.ts` holds the instructions, the request to Claude and the checks on its reply. A remark must quote the answer; one that quotes something else is dropped. The outcome is worked out from the remarks that are left. A refusal, a reply cut short or one out of form is no review.
+- `app/api/review/route.ts` lets in who may ask, 20 times in 24 hours, and keeps each review with the answer it was about in the table `study_reviews`. Nothing that says who the reader is goes to Anthropic. Deleting everything in the account deletes the reviews too.
+- `components/study/Review.tsx` shows it with the renderer for readers' words, never with the one for the library, which lets HTML through.
+- `node scripts/eval-review.mjs` runs the same code on answers whose faults are known, and says first what that would cost. See [docs/proposals/ai-review](../docs/proposals/ai-review/README.md). Run it whenever the model or the instructions change.
+
+The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they say nothing about how good the reviews are.
 
 ## Accounts
 

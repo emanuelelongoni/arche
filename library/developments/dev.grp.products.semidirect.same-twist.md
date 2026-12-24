@@ -64,7 +64,7 @@ Let $\varphi$ and $\psi$ be two actions of $H$ on $N$. An element $h$ of $H$ act
 The product $(n, h)(n', h') = (n\,\varphi_h(n'),\ hh')$ contains the action in one place only. To act first and rename afterwards must be [the same as to rename first and act afterwards][^renaming].
 
 [^renaming]: ![renaming]
-  Both ways from the upper left to the lower right must give the same element of $N$.
+  Above $h$ acts, by $\varphi_h$. Below $\beta(h)$ acts, by $\psi_{\beta(h)}$. Both ways from the upper left to the lower right must give the same element of $N$.
 
 $$\alpha(\varphi_h(n)) = \psi_{\beta(h)}(\alpha(n)) \qquad \text{for all } n \text{ and } h .$$
 
@@ -99,7 +99,7 @@ If the actions are equivalent, then $\psi(H) = \alpha\varphi(H)\alpha^{-1}$.
 
 Conversely, let $\psi(H) = \alpha\varphi(H)\alpha^{-1}$. Then $\alpha\varphi_u\alpha^{-1}$ is a generator of $\psi(H)$, and so is $\psi_u$. So $\alpha\varphi_u\alpha^{-1} = \psi_u^k$, where $k$ is prime to the number $d$ of elements of $\psi(H)$.
 
-We want to take $\beta(u) = u^k$. This is an automorphism of $H$ only if $k$ is prime to $m = |H|$, and we only know that it is prime to the divisor $d$ of $m$. But $k$ may be changed by multiples of $d$. Let $s$ be the product of all primes that divide $m$, but neither $d$ nor $k$. Then $k + ds$ is prime to $m$. For a prime that divides $m$ divides exactly one of the two numbers $k$ and $ds$.
+We want to take $\beta(u) = u^k$. This is an automorphism of $H$ only if $k$ is prime to $m = |H|$, and we only know that it is prime to the divisor $d$ of $m$. But $k$ may be changed by multiples of $d$. Let $s$ be the product of all primes that divide $m$, but neither $d$ nor $k$. Now let $r$ be a prime that divides $m$. If $r$ divides $k$, it divides neither $d$ nor $s$. If it does not divide $k$, it divides $d$ or $s$. So $r$ divides exactly one of the numbers $k$ and $ds$, and not their sum. Therefore $k + ds$ is prime to $m$.
 
 With this number in place of $k$ we have $\psi_{\beta(u)} = \alpha\varphi_u\alpha^{-1}$. What holds for the generator $u$ holds for all its powers. So the actions are equivalent.
 :::
@@ -110,7 +110,7 @@ The group $C_4$ can act on $C_5$ by letting its generator multiply by $1$, $2$, 
 Three. The powers of $2$ and the powers of $3$ are the same, namely all four numbers. The powers of $4$ are $1$ and $4$. The group $\operatorname{Aut}(C_5)$ is abelian, so conjugate subgroups are equal. There are three images, and so at most three groups. We shall soon see that there are exactly three.
 :::
 
-Where was it used that $H$ is finite and cyclic? In both cases something goes wrong without it.
+Where was it used that $H$ is finite and cyclic? Drop either word, and the statement fails.
 
 :::atom grp.products.false-same-image-same-product | Is the image always enough?
 *"Two actions of $H$ on $N$ with the same image give isomorphic products."*
@@ -118,12 +118,12 @@ Where was it used that $H$ is finite and cyclic? In both cases something goes wr
 Let $H = C_4 \times C_2$ act on $C_3$. In the first action the generator of $C_4$ inverts $C_3$, and the generator of $C_2$ does nothing. In the second it is the other way round. Both images are all of $\operatorname{Aut}(C_3)$. But the first group has $3$ elements of order two, and the second has $7$.
 :::
 
-Here the kernels are different: $C_2 \times C_2$ in the first action and $C_4$ in the second. For cyclic $H$ this cannot happen, for the size of the kernel determines it.
+Here the kernels are different: $C_2 \times C_2$ in the first action and $C_4$ in the second. For a finite cyclic $H$ this cannot happen. The size of the image determines the size of the kernel, and $H$ has only one subgroup of each size.
 
 :::atom grp.products.false-conjugate-images-infinite-cyclic | Is it enough that $H$ is cyclic?
 *"If $H$ is cyclic and two actions have the same image, the products are isomorphic."*
 
-Let $\mathbb{Z}$ act on $C_{11}$, with $1$ acting as multiplication by $4$ or by $5$. Since $5 = 4^2$ and $4 = 5^3$ modulo $11$, the images are the same. But the generator $1$ of $\mathbb{Z}$ can only be renamed to $-1$, and $5$ is neither $4$ nor the inverse of $4$, which is $3$. The two groups are not isomorphic.
+Let $\mathbb{Z}$ act on $C_{11}$, with $1$ acting as multiplication by $4$ or by $5$. Since $5 = 4^2$ and $4 = 5^3$ modulo $11$, the images are the same. But the groups are not isomorphic. The elements of finite order form the subgroup $C_{11}$, so an isomorphism carries $C_{11}$ to $C_{11}$. The quotient is $\mathbb{Z}$, and its generator $1$ is carried to $1$ or to $-1$. Since $C_{11}$ is abelian, the quotient acts on it by conjugation, and automorphisms of $C_{11}$ commute with one another. So $5$ would have to be $4$ or the inverse of $4$, which is $3$.
 :::
 
 ## A group of prime order acts
@@ -138,12 +138,12 @@ Let $p$ and $q$ be primes. There is a non-abelian semidirect product of $C_q$ by
 Any two non-abelian semidirect products of $C_q$ by $C_p$ are isomorphic.
 :::
 
-The reason for both is the same. The automorphisms of $C_q$ are the multiplications by $1, \ldots, q - 1$, and they form a cyclic group with $q - 1$ elements. Such a group has a subgroup with $p$ elements exactly when $p$ divides $q - 1$, and then it has only one.
+The reason for both is the same. The automorphisms of $C_q$ are the multiplications by $1, \ldots, q - 1$, and it is known that they form a cyclic group, with $q - 1$ elements. Such a group has a subgroup with $p$ elements exactly when $p$ divides $q - 1$, and then it has only one.
 
 If $\operatorname{Aut}(N)$ is larger, there can be several classes.
 
 :::atom grp.products.eg-c3-squared-by-c2 | Three groups
-Let $C_2$ act on the plane $N = C_3 \times C_3$ over the field with three elements. The generator acts by a matrix $A$ with $A^2 = I$. Such a matrix is conjugate to $I$, to $-I$, or to the diagonal matrix with the entries $1$ and $-1$. This gives three groups. In the second, all nine elements outside of $N$ have order two. In the third, only three of them have.
+Let $C_2$ act on the plane $N = C_3 \times C_3$ over the field with three elements. The generator acts by a matrix $A$ with $A^2 = I$. Every $v$ is the sum of $-(v + Av)$, which $A$ fixes, and $-(v - Av)$, which $A$ sends to its negative. So $A$ is conjugate to $I$, to $-I$, or to the diagonal matrix with the entries $1$ and $-1$. This gives three groups. In the first, only one element outside of $N$ has order two. In the second, all nine elements outside of $N$ have order two. In the third, only three of them have.
 :::
 
 ## Does the group remember its twist?
@@ -161,18 +161,18 @@ The isomorphism does not carry $H$ to $H$. It can also happen that $N$ is not ca
 :::atom grp.products.semidirect-isomorphism-converse | When the twist can be recovered
 Let $\theta$ be an isomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$ that carries $N$ to $N$, and $H$ to a conjugate of $H$. Then $\varphi$ and $\psi$ are equivalent.
 
-If $N$ and $H$ are finite, their orders have no common divisor, and $|H|$ is a power of a prime, then every isomorphism has these properties. So in this case the products are isomorphic exactly when the actions are equivalent.
+If $N$ and $H$ are finite, their orders have no common divisor except $1$, and $|H|$ is a power of a prime, then every isomorphism has these properties. So in this case the products are isomorphic exactly when the actions are equivalent.
 :::
 
 :::atom grp.products.semidirect-isomorphism-converse.proof-move-the-complement-back | Move $H$ back
 Follow $\theta$ by the conjugation that brings the image of $H$ back to $H$. Since $N$ is normal, it stays where it is. Now we have an isomorphism that carries $N$ to $N$ and $H$ to $H$, and it is a pair of renamings.
 
-Suppose that the orders are finite and have no common divisor. Then $N$ consists of all elements $g$ with $g^{|N|} = e$. For if $g$ is such an element, its image in the quotient $H$ has an order that divides $|N|$ and $|H|$, so this image is $e$. An isomorphism keeps this property, so it carries $N$ to $N$.
+Suppose that the orders are finite and have no common divisor except $1$. Then $N$ consists of all elements $g$ with $g^{|N|} = e$. For if $g$ is such an element, its image in the quotient $H$ has an order that divides $|N|$ and $|H|$, so this image is $e$. An isomorphism keeps this property, so it carries $N$ to $N$.
 
 If $|H|$ is a power of a prime, then $H$ and its image are Sylow subgroups of the second group, and any two of these are conjugate.
 :::
 
-This also settles the products of $C_5$ and $C_4$. The orders $5$ and $4$ have no common divisor, and $4$ is a power of a prime. The three images are different, so there are exactly three groups.
+This also settles the products of $C_5$ and $C_4$. The orders $5$ and $4$ have no common divisor except $1$, and $4$ is a power of a prime. The three images are different, so there are exactly three groups.
 
 :::pause
 In $S_3$ take $N = C_3$ and $H = \lbrace e, (1\,2) \rbrace$. Conjugation by a three-cycle is an isomorphism from $S_3$ to itself. Is it a pair of renamings?
@@ -180,7 +180,7 @@ In $S_3$ take $N = C_3$ and $H = \lbrace e, (1\,2) \rbrace$. Conjugation by a th
 No. It carries $N$ to $N$, but $H$ to $\lbrace e, (2\,3) \rbrace$ or $\lbrace e, (1\,3) \rbrace$. Only after the conjugation back does it become a pair, here the pair of identities. So the theorem says that the *actions* are equivalent. It does not say that every isomorphism is a pair.
 :::
 
-For $C_8$ and $C_2$ the theorem says nothing, since $8$ and $2$ have a common divisor. There we had to count.
+For $C_8$ and $C_2$ the theorem says nothing, since $2$ divides both orders. There we had to count.
 
 ## What to take with you
 
@@ -191,7 +191,7 @@ For $C_8$ and $C_2$ the theorem says nothing, since $8$ and $2$ have a common di
 
 ## Problems
 
-Here $C_n \rtimes_t C_m$ is the group of pairs with the rule $(x, j)(y, k) = (x + t^jy,\ j + k)$.
+Here $C_n \rtimes_t C_m$ is the group of pairs with the rule $(x, j)(y, k) = (x + t^jy,\ j + k)$, and $\widehat{N}$ is the set of all pairs $(n, e)$ in $N \rtimes H$. Besides the elements of order two, one can also compare the centres, that is, the sets of those elements that commute with everything.
 
 ::problem x.grp.products.semidirect-isomorphism-criterion.03
 

@@ -3,13 +3,11 @@ kind: solution
 cluster: products
 status: draft
 body: |-
-  One line of development.
-
   (a) *Claim: a normal subgroup $K$ is a normal complement of the point stabiliser exactly when $K$ carries $x_0$ to every point and only the identity of $K$ fixes $x_0$.* (Then $K$ acts regularly on $X$, in the sense of [[grp.actions.regular-action]], and $|K| = |X|$.)
 
   Suppose $K$ has the two properties. Then $K \cap G_{x_0} = \lbrace e \rbrace$. For $g \in G$ choose $k \in K$ with $k(x_0) = g(x_0)$; then $k^{-1} g$ fixes $x_0$, so $g \in K G_{x_0}$. Hence $G = K \rtimes G_{x_0}$. Conversely, suppose $G = K \rtimes G_{x_0}$. The elements of $K$ fixing $x_0$ form $K \cap G_{x_0} = \lbrace e \rbrace$. And any point is $g(x_0)$ for some $g = k h$ with $k \in K$, $h \in G_{x_0}$, so it is $k(x_0)$.
 
-  (b) For $D_n$: $K = \langle r \rangle$. It is normal, the rotations carry the corner $0$ to every corner, and only the identity rotation fixes it. For $\operatorname{Aff}(\mathbb{F}_q)$: $K = T$, since $t_b(0) = b$. For $A_4$: $K = V$, by part 3 of [[grp.products.sn-as-semidirect]]; for any two points exactly one element of $V$ carries the first to the second.
+  (b) For $D_n$: $K = \langle r \rangle$. It is normal, the rotations carry the corner $0$ to every corner, and only the identity rotation fixes it. For $\operatorname{Aff}(\mathbb{F}_q)$: $K = T$, since $t_b(0) = b$. For $A_4$: $K = V$ ([[grp.products.sn-as-semidirect]]); for any two points exactly one element of $V$ carries the first to the second.
 
   (c) For $n = 3$: $A_3$ has order $3$ and its point stabiliser is trivial, so $K = A_3$. For $n = 4$: $K = V$. For $n \ge 5$ there is none: $A_n$ is simple ([[grp.permutations.an-simple]]), so its only normal subgroups are $\lbrace e \rbrace$ and $A_n$, of orders $1$ and $n!/2$, and by (a) $K$ would have order $n$. So the answer is $n \le 4$, the same as for $S_n$.
 

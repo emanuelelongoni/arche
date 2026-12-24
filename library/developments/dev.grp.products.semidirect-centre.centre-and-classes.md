@@ -17,10 +17,7 @@ Let $C_4$ act on $C_5$. The generator can invert every element, or it can double
 
 $$(x, j)(y, k) = (x + t^jy,\ j + k)$$
 
-with $t = -1$ in the first group and $t = 2$ in the second. In which of them does [something besides the identity][^twenty] commute with everything?
-
-[^twenty]: ![twenty]
-  The two groups, with $x$ to the right and $j$ upwards. On the left for $t = -1$, on the right for $t = 2$. The dark elements commute with everything.
+with $t = -1$ in the first group and $t = 2$ in the second. In which of them does something besides the identity commute with everything?
 
 Look at $(0, 2)$. In the first group it acts by $(-1)^2 = 1$, that is, not at all. In the second it acts by $2^2 = 4$, and this is not $1$ modulo $5$. The answer seems to lie in the action. Let us find out how much of the group can be read from it.
 
@@ -39,35 +36,38 @@ With $(e, k)$ we get $(n,\ hk)$ and $(\varphi_k(n),\ kh)$. They are equal exactl
 :::atom grp.products.semidirect-centre | Three conditions
 The element $(n, h)$ of $N \rtimes_\varphi H$ commutes with every element exactly when
 
-- $h$ commutes with every element of $H$,
-- $n$ is fixed by the action of every element of $H$, and
-- $h$ acts on $N$ as conjugation by $n^{-1}$.
+1. $h$ commutes with every element of $H$,
+2. $n$ is fixed by the action of every element of $H$, and
+3. $h$ acts on $N$ as conjugation by $n^{-1}$.
 
 If $N$ is abelian, the last condition says that $h$ acts trivially.
 :::
 
-For the first group with $20$ elements this means that $-x = x$ modulo $5$, so $x = 0$, and that $(-1)^j = 1$, so $j$ is $0$ or $2$. The centre has two elements. In the second group $2x = x$ gives $x = 0$, and $2^j = 1$ gives $j = 0$. The centre is trivial.
+For the first group with $20$ elements this means that $-x = x$ modulo $5$, so $x = 0$, and that $(-1)^j = 1$, so $j$ is $0$ or $2$. The centre has two elements. In the second group $2x = x$ gives $x = 0$, and $2^j = 1$ gives $j = 0$. [The centre is trivial][^twenty].
 
-:::atom grp.products.eg-c5-by-c4-actions | Three groups, three centres
-Let $C_4$ act on $C_5$, with the generator acting as multiplication by $t$. For $t = 1$ the group is abelian, and its centre has $20$ elements. For $t = 4$ the centre has $2$ elements. For $t = 2$ and for $t = 3$ it has one, and these two groups are isomorphic.
+[^twenty]: ![twenty]
+  The two groups, with $x$ to the right and $j$ upwards. On the left for $t = -1$, on the right for $t = 2$. The dark elements commute with everything.
+
+:::atom grp.products.eg-c5-by-c4-actions | The other two actions
+The generator of $C_4$ can act on $C_5$ as multiplication by $t = 1, 2, 3$ or $4$. We have seen $t = 2$, and $t = 4$, which is $-1$. For $t = 1$ the group is abelian, and its centre has $20$ elements. For $t = 3$ the group is isomorphic to the one for $t = 2$, and its centre is trivial too. So the size of the centre tells the three groups apart.
 :::
 
 :::pause
-If $N$ is not abelian, a central element may have an $h$ that does act. Let $C_2 = \lbrace e, u \rbrace$, and let $u$ act on $S_3$ as conjugation by $(1\,2)$. Find the element of the centre.
+If $N$ is not abelian, a central element may have an $h$ that does act. Let $C_2 = \lbrace e, u \rbrace$, and let $u$ act on $S_3$ as conjugation by $(1\,2)$. Find the element of the centre that is not the identity.
 +++
 The element $(n, u)$ is central when $u$ acts as conjugation by $n^{-1}$. So take $n = (1\,2)$, which is its own inverse. It is also fixed by the action. So $((1\,2), u)$ commutes with everything. The action of $u$ and the conjugation by $(1\,2)$ cancel each other.
 :::
 
 ## Powers
 
-What is the order of an element? Multiply $(n, h)$ by itself. Each new factor $n$ stands behind one more $h$, so it is changed by one more step of the action.
+What is the order of an element? Multiply $(n, h)$ by itself: $(n, h)^2 = (n\,\varphi_h(n),\ h^2)$. Each new factor $n$ stands behind one more $h$, so it is changed by one more step of the action.
 
 :::atom grp.products.semidirect-inverse-and-powers | The power of a pair
-For $k \ge 1$,
+For $m \ge 1$,
 
-$$(n, h)^k = \bigl(n \cdot \varphi_h(n) \cdot \varphi_{h^2}(n) \cdots \varphi_{h^{k-1}}(n),\ h^k\bigr) .$$
+$$(n, h)^m = \bigl(n \cdot \varphi_h(n) \cdot \varphi_{h^2}(n) \cdots \varphi_{h^{m-1}}(n),\ h^m\bigr) .$$
 
-In general this is not $(n^k, h^k)$.
+In general this is not $(n^m, h^m)$.
 :::
 
 :::atom grp.products.eg-order-21 | In a group with 21 elements
@@ -84,9 +84,9 @@ Here $1 + 4 + 16 = 21 = 3$ modulo $9$, so $(1, 1)^3 = (3, 0)$. This has order $3
 
 Let $q$ be a prime. The maps $x \mapsto cx + k$ of the remainders modulo $q$, with $c \neq 0$, form a group under composition. If we allow only the numbers $c$ of a subgroup $U$ of the multiplicative group, we get a smaller group $G_U$. It is a semidirect product: the *translations* $x \mapsto x + k$ form the normal factor, and $U$ acts on them by multiplication. If $U$ has $d$ elements, $G_U$ has $qd$.
 
-Which maps are conjugate? To conjugate means to look at the same map after a change of the coordinate $x$. There are two kinds of change.
+Which maps are conjugate? To conjugate means to look at the same map after a change of the coordinate $x$. Every element of $G_U$ is a multiplication followed by a shift. So there are two kinds of change.
 
-*Multiply the coordinate by $c$.* The translation by $s$ becomes the translation by $cs$.
+*Multiply the coordinate by $u$, with $u$ in $U$.* The translation by $s$ becomes the translation by $us$.
 
 *Shift the coordinate by $s$.* The map $x \mapsto cx + k$ becomes $x \mapsto c(x - s) + k + s$, and this is $x \mapsto cx + k + (1 - c)s$.
 
@@ -100,12 +100,12 @@ All of them, and each once. Since $1 - c \neq 0$ and $q$ is prime, one can divid
 Let $q$ be a prime and let $U$ be a subgroup with $d$ elements of the multiplicative group modulo $q$. The conjugacy classes of $G_U$ are
 
 - the identity,
-- $\frac{q-1}{d}$ classes with $d$ translations each: the translations by $s$ and by $s'$ are conjugate exactly when $s' = cs$ for some $c$ in $U$,
+- $\frac{q-1}{d}$ classes with $d$ translations each: for $s$ and $s'$ different from $0$, the translations by $s$ and by $s'$ are conjugate exactly when $s' = us$ for some $u$ in $U$,
 - $d - 1$ classes with $q$ elements each: for every $c \neq 1$ in $U$, all maps $x \mapsto cx + k$.
 :::
 
 :::atom grp.products.affine-subgroup-conjugacy-classes.proof-conjugate-by-multipliers-and-by-translations | Two changes of the coordinate
-A translation is not changed by a shift. So its conjugates are the translations by $cs$, with $c$ in $U$. For $s \neq 0$ these are $d$ different ones, a coset of $U$. There are $\frac{q-1}{d}$ cosets.
+A translation is not changed by a shift. So the conjugates of the translation by $s$ are the translations by $us$, with $u$ in $U$. For $s \neq 0$ these are $d$ different ones, a coset of $U$. There are $\frac{q-1}{d}$ cosets.
 
 The number $c$ of a map does not change under conjugation, because $x \mapsto cx + k$ is sent to $c$ by a homomorphism into an abelian group. And for $c \neq 1$ the shifts already reach every $k$.
 :::
@@ -113,7 +113,7 @@ The number $c$ of a map does not change under conjugation, because $x \mapsto cx
 For $q = 7$ and $U = \lbrace 1, 2, 4 \rbrace$ [there are five classes][^classes], and $21 = 1 + 3 + 3 + 7 + 7$.
 
 [^classes]: ![classes]
-  The $21$ maps $x \mapsto cx + k$ modulo $7$, with $k$ to the right. In the lowest row $c = 1$: the identity is hollow, and the translations fall into two classes, one dark and one light. The two upper rows, $c = 2$ and $c = 4$, are one class each.
+  The $21$ maps $x \mapsto cx + k$ modulo $7$, with $k$ to the right. In the lowest row $c = 1$: beside the identity $e$ there are two classes of translations, one dark and one hollow. The two framed rows, $c = 2$ and $c = 4$, are one class each.
 
 ## Every group of order $pq$
 
@@ -135,7 +135,7 @@ Its size divides $21$, so it is $1$, $3$, $7$ or $21$. For $3$ we would have to 
 
 ## Subgroups that contain $N$
 
-What else can be read from the parts? A subgroup $K$ that contains all of $N$ is easy to describe. If $nh$ is in $K$, then $h$ is in $K$ too, because $n$ is. So $K$ consists of all $nh$ with $n$ in $N$ and $h$ in $K \cap H$.
+What else can be read from the parts? A subgroup $K$ that contains all of $N$ is easy to describe. If $nh$ is in $K$, then $h$ is in $K$ too, because $n$ is. So $K$ consists of all $nh$ with $n$ in $N$ and $h$ in $K \cap H$. In the quotient $G/N$, which is a copy of $H$, the subgroup $K/N$ corresponds to $K \cap H$. And a subgroup that contains $N$ is normal in $G$ exactly when its image is normal in $G/N$.
 
 :::atom grp.products.semidirect-intermediate-subgroups | Between $N$ and $G$
 Let $H$ be a complement of the normal subgroup $N$ of $G$. The subgroups $K$ of $G$ that contain $N$ correspond to the subgroups $L$ of $H$, by $L = K \cap H$ and $K = NL$. In $K$ the subgroup $L$ is a complement of $N$. And $K$ is normal in $G$ exactly when $L$ is normal in $H$.

@@ -31,7 +31,7 @@ Let $P$ be the *stabiliser* of $n$, the subgroup of all permutations that leave 
 :::pause
 Show that $K$ has what we want exactly when $K$ is a normal complement of $P$. That is, $K$ is normal, $K \cap P = \lbrace e \rbrace$ and $KP = S_n$.
 +++
-Two permutations send $n$ to the same place exactly when they lie in the same coset $gP$. So $K$ should have exactly one element in each coset of $P$. For a subgroup this means that $K \cap P = \lbrace e \rbrace$ and $KP = S_n$.
+Two permutations send $n$ to the same place exactly when they lie in the same coset $gP$. So $K$ should have exactly one element in each coset of $P$. Two elements $k$ and $k'$ of a subgroup $K$ lie in the same coset exactly when $k^{-1}k'$ is in $P$. So there is at most one in each coset exactly when $K \cap P = \lbrace e \rbrace$. And $KP = S_n$ says that every coset is met.
 :::
 
 If we do not ask that $K$ is normal, there is always an answer. The powers of the cycle $(1\,2\,\cdots\,n)$ send $n$ to each place exactly once. So the word *normal* carries the question.
@@ -61,7 +61,7 @@ $$(\sigma k \sigma^{-1})(n) = \sigma(k(n)) = \sigma(i) .$$
 So [conjugation by $\sigma$ moves the elements of $K$ as $\sigma$ moves their names][^names]. The identity has the name $n$ and stays. The other elements have the names $1, \ldots, n - 1$, and $\sigma$ may be any permutation of these.
 
 [^names]: ![names]
-  Above the elements of $K$, below the places to which they send $n$. A permutation of the places below can be carried out above, by conjugation.
+  The case $n = 4$. Above are the elements of $K$, below the places to which they send $4$. Here $\sigma = (1\,2)$ exchanges two places, and conjugation by $\sigma$ exchanges the two elements above them.
 
 Now remember that conjugation by $\sigma$ is an automorphism of $K$. So *every* permutation of the elements of $K$ other than $e$ is an automorphism. A group must be very small to allow this.
 
@@ -87,6 +87,8 @@ Why does the same argument not exclude $V$ and $A_3$?
 In $V$ the elements $e$, $a$, $b$ and $ab$ are already all. There is no $d$. In $A_3$ one cannot even choose $b$, since $e$, $a$ and $a^{-1}$ are all. And indeed every permutation of the elements other than $e$ is an automorphism of $V$ and of $A_3$.
 :::
 
+This settles $n \ge 5$. For $n \le 3$ there is only one normal complement, because it has $n$ elements, and $S_n$ has only one subgroup with $n$ elements.
+
 :::pause
 For $n = 4$, why is $V$ the only normal complement? Which kinds of permutations could another one contain?
 +++
@@ -97,7 +99,7 @@ We have found more than we asked for. Let $K$ be a finite group in which every p
 
 ## Other ways to split $S_n$
 
-The subgroup $P$ has no normal complement from $n = 5$ on. But $S_n$ can always be split in another way, with $A_n$ as the normal factor.
+The subgroup $P$ has no normal complement from $n = 5$ on. But for $n \ge 2$ one can split $S_n$ in another way, with $A_n$ as the normal factor: $S_n = A_n \rtimes \lbrace e, t \rbrace$ for every odd permutation $t$ with $t^2 = e$. For $n \ge 3$ this product is never direct.
 
 :::atom grp.products.sn-as-semidirect.proof-sign-and-centre | Split off a sign
 Let $n \ge 2$ and let $t$ be an odd permutation with $t^2 = e$, for instance a transposition. The subgroup $\lbrace e, t \rbrace$ meets $A_n$ only in $e$, because $t$ is odd. And $A_n$ contains half of all permutations. So $\lbrace e, t \rbrace$ is a complement of $A_n$.
@@ -108,7 +110,7 @@ For $n \ge 3$ it is never normal. Otherwise every conjugate of $t$ would be $t$,
 :::atom grp.products.eg-complements-of-an-in-sn | How many complements has $A_n$?
 The complements of $A_n$ are the subgroups $\lbrace e, t \rbrace$, one for each odd permutation $t$ of order two. Such a $t$ is a product of an odd number of disjoint transpositions. Two complements are conjugate exactly when these numbers are the same.
 
-For $n = 3, 4, 5$ there are $3$, $6$ and $10$ complements, all conjugate. From $n = 6$ on there is a second class, given by the products of three disjoint transpositions.
+For $n = 3, 4, 5$ there are $3$, $6$ and $10$ complements, all conjugate. From $n = 6$ on there is a second class, given by the products of three disjoint transpositions, and from $n = 10$ on a third.
 :::
 
 ## What to take with you
@@ -120,7 +122,7 @@ For $n = 3, 4, 5$ there are $3$, $6$ and $10$ complements, all conjugate. From $
 
 ## Problems
 
-The first problem asks the same question for other groups of permutations. The second is about $V$ inside $S_4$. There $V_4$ is the group called $V$ here.
+The first problem asks the same question for other groups of permutations. There $\mathbb{F}_q$ is a field with $q$ elements, $\operatorname{Aff}(\mathbb{F}_q)$ is the group of the maps $x \mapsto ax + b$ with $a \neq 0$, and $T$ is the subgroup of the translations $t_b \colon x \mapsto x + b$. The second is about $V$ inside $S_4$. There $V_4$ is the group called $V$ here.
 
 ::problem x.grp.products.semidirect-families.20
 

@@ -7,7 +7,8 @@ checks: dev.grp.cosets.product-formula.without-finiteness/checks/
 proof_structure: dev.grp.cosets.product-formula.without-finiteness/proof-structure.yaml
 purpose: >-
   For a reader who has cut HK into cosets of K: the matching of cosets in an arbitrary group, what it says about
-  indices, and the one step, from equal sizes to a map that misses nothing, that is lost in infinite groups.
+  indices, and the two steps that are lost in infinite groups: to divide sizes, and to conclude from equal sizes that a
+  map misses nothing.
 assumes:
   - {atom: grp.cosets.index, capability: state}
   - {atom: grp.cosets.index-multiplicative, capability: apply}
@@ -21,7 +22,7 @@ $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} .$$
 
 Now try it in the integers, with $H = 6\mathbb{Z}$ and $K = 10\mathbb{Z}$. Every number in the formula becomes infinite, and to divide by an infinite number means nothing.
 
-And yet there is something to see. The sums $h + k$ make up $2\mathbb{Z}$, and the intersection is $30\mathbb{Z}$. Elements cannot be counted here. But cosets can.
+And yet there is something to see. The sums $h + k$ make up $2\mathbb{Z}$, and the intersection is $30\mathbb{Z}$. The sizes of these groups tell us nothing, for they are all equal. But we can count cosets.
 
 ::check check-01
 
@@ -29,15 +30,17 @@ In each row the first two numbers agree. This cannot be an accident, and it cann
 
 ## The part that needs no counting
 
-Recall how the formula was proved. The set $HK$ is a union of cosets $hK$, one for each $h$ in $H$, and we asked when two elements $h$ and $h'$ name the same one. This was the case exactly when $h^{-1}h'$ lies in $H \cap K$. Only then did we count.
+Recall how the formula was proved. The set $HK$ is a union of cosets $hK$, one for each $h$ in $H$, and we asked when two elements $h$ and $h'$ name the same one. This was the case exactly when $h^{-1}h'$ lies in $H \cap K$. So $HK$ consists of as many cosets of $K$ as $H \cap K$ has in $H$. Only then did we bring in the sizes of the groups.
 
 :::pause
 Go through these steps for two subgroups of any group. Where is it used that something is finite?
 +++
-Nowhere. That $hK = h'K$ exactly when $h^{-1}h'$ lies in $K$ is true in every group, and $h^{-1}h'$ lies in $H$ in any case. Finiteness was used in the last line alone, when the number of cosets was multiplied by the size of each.
+Nowhere up to that point. That $hK = h'K$ exactly when $h^{-1}h'$ lies in $K$ is true in every group, and $h^{-1}h'$ lies in $H$ in any case.
+
+Finiteness is used afterwards, when the number of cosets is written as $|H| / |H \cap K|$. Infinite sizes cannot be divided: $2\mathbb{Z}$ and $3\mathbb{Z}$ are as large as $\mathbb{Z}$, but one has index $2$ and the other index $3$.
 :::
 
-So let us leave out the last line and keep the rest.
+So let us count cosets and leave the division out.
 
 :::atom grp.cosets.index-of-intersection | The matching of cosets
 Let $H$ and $K$ be subgroups of a group $G$. The rule
@@ -48,6 +51,8 @@ sends different cosets of $H \cap K$ in $H$ to different cosets of $K$ in $G$. T
 :::
 
 This explains the table: $6\mathbb{Z}$ is made of five cosets of $30\mathbb{Z}$, and so $2\mathbb{Z}$ is made of five cosets of $10\mathbb{Z}$. It is still worth trying where $HK$ is not a subgroup.
+
+What was said about a single product survives too. If $g = hk$, then every way to write $g$ is $(hx)(x^{-1}k)$ for [exactly one $x$](/atom/grp.cosets.product-fibre-inverse) in $H \cap K$, in any group.
 
 ::check check-03
 
@@ -70,15 +75,15 @@ If $[G : K]$ is finite, this is an inequality between whole numbers. Suppose tha
 The last statement sounds like the others, but it is of another kind. The others speak about one map. The last begins with two sets of the same size, and wants to conclude something about that map.
 
 :::atom grp.cosets.false-relative-index-equality-without-finiteness.witness | As many, and still not all
-In $\mathbb{Z}$ let $H = 2\mathbb{Z}$ and $K = \lbrace 0 \rbrace$. A coset of $K$ is a single number. There are [as many even numbers as there are integers][^double]. But the rule sends each even number to itself, and [the odd numbers are missed][^missed].
+In $\mathbb{Z}$ let $H = 2\mathbb{Z}$ and $K = \lbrace 0 \rbrace$. Each coset of $K$ holds a single number, and we write the number for the coset. There are [as many even numbers as there are integers][^double]. But the rule sends each even number to itself, and [the odd numbers are missed][^missed].
 :::
 
 [^double]: Pair each integer $n$ with $2n$.
 
 [^missed]: ![missed]
-  Above, all the integers. Below, the even ones. The slanted lines pair $n$ with $2n$, and nothing is left over. The upright lines are our rule, and it leaves gaps.
+  Above, all the integers. Below, the even ones. Both rows go on without end. Read downwards, the broken lines take $n$ to $2n$, and in the full rows nothing is left over. At $0$ the two kinds of line fall together. Read upwards, the solid lines are our rule, and it misses the hollow points.
 
-For finite sets one may pass from "as many" to "all". For infinite sets one may not. The matching itself has lost nothing.
+Take a map that sends different things to different things. Between two finite sets of the same size it reaches everything. Between infinite sets it need not. The matching itself has lost nothing.
 
 And the infinite group around $H$ and $K$ does no harm if $H$ and $K$ themselves are finite. Then the old formula still counts $HK$.
 
@@ -155,7 +160,7 @@ In $\mathbb{Z}$ let $H = K = \lbrace 0 \rbrace$. The table has a row and a colum
 ## What to take with you
 
 - In a proof about sizes, find the part that matches things. It often holds where nothing can be counted.
-- "As many" gives "all" only for finite sets. In an infinite group look at the map itself, and ask what it misses.
+- If a map keeps different things different, "as many" gives "all", but only for finite sets. In an infinite group look at the map itself, and ask what it misses.
 - In an infinite group measure subgroups from above. If two have finite index, so has what they share.
 
 ## Problems

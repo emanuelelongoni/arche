@@ -145,7 +145,7 @@ A subgroup of order two and the subgroup of order three meet only in $e$ too. Th
 In every other pair one subgroup contains the other, and the product is the larger one.
 :::
 
-In a finite group $G$ the set $HK$ has at most $|G|$ elements. So if $H$ and $K$ are large, they must have something in common.
+In a finite group $G$ the set $HK$ has at most $|G|$ elements. So if $|H| \cdot |K|$ is greater than $|G|$, then $H \cap K$ contains more than $e$.
 
 ::check check-07
 
@@ -174,7 +174,7 @@ The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is 
 ## What to take with you
 
 - $HK$ is made of whole cosets of $K$. To find its size, count them, and ask which elements of $H$ name the same one.
-- What two subgroups have in common is what makes names coincide. For subgroups of given sizes, the less they share, the more they produce.
+- What two subgroups have in common is what makes names coincide. For finite subgroups of given sizes, the less they share, the more they produce.
 - The size can show that a set is not a subgroup, or that it is everything. In between, compare $HK$ with $KH$.
 
 The formula suggests more than we have proved. There are $|H| \cdot |K|$ pairs and $|H| \cdot |K| / |H \cap K|$ products, so on average each element of $HK$ is written in $|H \cap K|$ ways. Is it the same number for each? We counted names of slabs, and never compared two products.

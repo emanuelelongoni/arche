@@ -1,6 +1,6 @@
 ---
 id: dev.grp.actions.torsors.fibre-of-multiplication
-title: What is left of a group when its identity is forgotten?
+title: What is left of a group if we keep only how it moves itself?
 status: draft
 commission: origin in docs/proposals/levels/designs/fibres.yaml
 checks: dev.grp.actions.torsors.fibre-of-multiplication/checks/
@@ -22,7 +22,7 @@ But who chose the first way?
 
 Each of the three calls itself $e$, and gives other labels to the others. None is the first by right. And yet the three together are more than three loose things. From wherever one looks, one sees a copy of $H \cap K$.
 
-Let $F_g$ be the set of all ways $(h, k)$ to write $g$. It lies in the group of pairs $H \times K$, where one multiplies in each coordinate. We know sets that look like a subgroup and are not one: the cosets. So perhaps $F_g$ is a coset.
+Let $F_g$ be the set of all ways $(h, k)$ to write $g$. It lies in the group of pairs $H \times K$, where one multiplies in each coordinate. We know sets that look like a subgroup and are not one: the cosets that do not contain $e$. So perhaps $F_g$ is a coset.
 
 :::pause
 Begin with $g = e$. The ways to write $e$ are the pairs $(x, x^{-1})$ with $x$ in $H \cap K$, and $(e, e)$ is one of them. Do they form a subgroup of $H \times K$?
@@ -32,7 +32,7 @@ The product of $(x, x^{-1})$ and $(y, y^{-1})$ is $(xy, x^{-1}y^{-1})$. This is 
 
 It is the same [over every other $g$][^over].
 
-[^over]: Fix one way $(h, k)$. All others are $(h, k)$ times a pair $(x, k^{-1}x^{-1}k)$. If $F_g$ is a coset, these pairs form a subgroup. The product of the pairs for $x$ and for $y$ is $(xy, k^{-1}x^{-1}y^{-1}k)$, and it is such a pair exactly when $xy = yx$.
+[^over]: Fix one way $(h, k)$. Then $F_g$ is $(h, k)S$, where $S$ consists of the pairs $u_x = (x, k^{-1}x^{-1}k)$ with $x$ in $H \cap K$. It contains $u_e$, the identity. So if $F_g$ is a coset, then $S$ is a coset that contains the identity, and hence a subgroup. The product $u_x u_y$ is $(xy, k^{-1}x^{-1}y^{-1}k)$, which lies in $S$ exactly when $xy = yx$. And if all $x$ and $y$ commute, $S$ is a subgroup, for the inverse of $u_x$ is $u_{x^{-1}}$.
 
 :::atom grp.actions.product-fibre-is-a-coset-iff-abelian-overlap | When the fibre is a coset
 The set $F_g$ is a coset of some subgroup of $H \times K$ exactly when $H \cap K$ is abelian.
@@ -70,7 +70,7 @@ The simplest torsor is a group $G$ itself. Forget how its elements are multiplie
 
 ## Differences without positions
 
-Two points of a torsor cannot be multiplied. But they have a *difference*. Write $\delta(y, x)$ for the one element of $G$ that carries $x$ to $y$. It is not a point of $X$. It is an element of the group.
+The action does not tell us how to multiply two points of a torsor. But it gives them a *difference*. Write $\delta(y, x)$ for the one element of $G$ that carries $x$ to $y$. We count it as an element of the group that moves, not as one of the points that are moved.
 
 You know this from time. Two moments cannot be added. What would three o'clock plus five o'clock be? But from one moment to another there passes a certain time, forwards or backwards, and such times can be added. They form a group, and the moments are a torsor for it.
 
@@ -100,7 +100,7 @@ So with an origin a torsor is the group again. Two people with different origins
 
 Could a torsor have a point that is better than the others, if one looked closely enough? The action does not show one. After an origin is chosen, take any $b$ in $G$ and send the point with the coordinate $g$ to the point with the coordinate $gb$. This map [respects all the moves][^respects], since $(g'g)b = g'(gb)$. And with a suitable $b$ it carries the origin wherever we like. What the action says of one point, it says of all.
 
-[^respects]: One may first move a point by $g'$ and then apply the map, or the other way round. These maps form [a group too](/atom/grp.actions.equivariant-automorphisms-act-regularly), and it acts on $X$ from the other side.
+[^respects]: One may first move a point by $g'$ and then apply the map, or the other way round. The maps that respect the moves in this way form [a group too](/atom/grp.actions.equivariant-automorphisms-act-regularly), if one does them one after another. It acts on $X$, and exactly one of its maps carries any given point to any other. So $X$ is a torsor in a second way.
 
 ## Where you have met them
 
@@ -122,7 +122,7 @@ For $x + y = 1$ in the real plane, both $(0, 1)$ and $(1, 0)$ can be taken as or
 To find a particular solution is to choose an origin. No solution is more particular than another.
 
 :::atom grp.linear.ordered-bases-are-a-torsor | The ordered bases of a space
-Let $F$ be a field. The invertible matrices move the ordered bases of $F^n$ by
+Let $F$ be a field and $n \ge 1$. The invertible matrices move the ordered bases of $F^n$ by
 
 $$g \cdot (v_1, \dots, v_n) = (gv_1, \dots, gv_n) .$$
 
@@ -148,7 +148,7 @@ It is tempting to say more, that $E$ is the set of pairs $B \times D$. But to tu
 :::atom grp.actions.eg-free-not-transitive | Whole part and remainder
 Let the integers move the real numbers by $n \cdot t = t + n$. Two real numbers lie in one fibre if they differ by an integer. Each fibre $t + \mathbb{Z}$ is a torsor for $\mathbb{Z}$.
 
-Choose in each fibre the number that lies in $[0, 1)$. Now every real number is given by two things: its fibre, and the whole number that leads to it from the chosen point.
+Choose in each fibre the number that lies in $[0, 1)$. Now every real number is given by two things: its fibre, and the integer that leads to it from the chosen point. For $-0.3$ the chosen point is $0.7$, and the integer is $-1$.
 :::
 
 One could as well have chosen the numbers from $-\frac12$ up to, but not including, $\frac12$. Then $0.7$ would be written as $1 - 0.3$.
@@ -166,11 +166,11 @@ The second statement is the change of origin, made in each fibre separately. For
 
 ::check check-09
 
-The sections are themselves alike in the way we began with. Two sections have a difference, and it is a function from $B$ to $D$. Such functions can be multiplied value by value, so they form a group. The sections, as soon as there is one, are a torsor for it. We wanted to choose an origin in every fibre, and among the ways to do this there is again no first one.
+The sections are themselves alike in the way we began with. Two sections have a difference, and it is a function from $B$ to $D$. Such functions can be multiplied value by value, so they form a group. The sections, as soon as there is one, are a torsor for it. We wanted to choose an origin in every fibre, and if there is more than one way to do this, the action again does not single one out.
 
 ## What to take with you
 
-- A group without its identity is a set of points and a group that moves them, with exactly one move from any point to any other. When no point is the first, ask what moves them.
+- Keep of a group only how it moves its own elements, and you have a torsor: points, and exactly one move from any point to any other. When no point is the first, ask what moves them.
 - In a torsor, differences come first. A position is a difference from an origin, and somebody has chosen the origin.
 - When someone says "choose a representative" or "take a particular solution", ask what changes if the choice does.
 

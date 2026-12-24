@@ -3,7 +3,8 @@ kind: definition
 cluster: prob-ising
 status: draft
 title: Spins on a finite set
-gist: Each configuration of signs gets a weight that rewards agreement, and all averages are taken with these weights.
+gist: Each configuration of signs gets a weight that depends on the interactions, and all averages are taken with
+  these weights. Pair couplings that are not negative favour agreement.
 body: |-
   Let $V$ be a finite set. A *configuration* is a function $\sigma:V\to\{1,-1\}$. Its value $\sigma_x$ is the *spin* at $x$. For $A\subseteq V$ let $\sigma^A$ be the product of the spins $\sigma_x$ with $x\in A$, so $\sigma^\varnothing=1$.
 

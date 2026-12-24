@@ -3,8 +3,8 @@ kind: proof
 cluster: prob-ising
 status: draft
 title: The product of the two roots
-gist: On the diagonal one gets a quadratic polynomial, and the product of its roots has absolute value at least
-  one.
+gist: If the coefficient of the product is not zero, one gets a quadratic polynomial on the diagonal, and the product
+  of its roots has absolute value at least one.
 body: |-
   *The idea*
 
@@ -36,7 +36,7 @@ parts:
 steps:
 - id: s1
   output: If $A+Bz+Cw+Dzw$ has no zero with $|z|,|w|<1$, then $|A|\ge|D|$ and $A\ne0$, and so $A+Dz\ne0$ for $|z|<1$.
-  title: Drop the mixed terms
+  title: Drop the terms with a single variable
 - id: s2
   output: For $-1\le a\le1$ we have $1+az+aw+zw\ne0$ if $|z|<1$ and $|w|<1$.
   title: A special polynomial

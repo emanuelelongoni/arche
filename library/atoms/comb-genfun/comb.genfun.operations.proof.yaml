@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The objects of size $n$ in the union are the $a_n$ objects from $\mathcal A$ and the $b_n$ objects from $\mathcal B$, and none is counted twice.
+  *Step 1.* Part (a) holds. Let $a_n$ and $b_n$ be the numbers of objects of size $n$ in $\mathcal A$ and in $\mathcal B$. The objects of size $n$ in the union are these $a_n$ and these $b_n$ objects, and none is counted twice.
 
-  *Step 2.* Part (b) holds. The pairs of size $n$ fall into $n+1$ sorts according to the size $i$ of $a$. There are $a_ib_{n-i}$ pairs of the $i$-th sort. So their number is $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$, the coefficient of $X^n$ in $AB$.
+  *Step 2.* Part (b) holds. The pairs of size $n$ fall into $n+1$ sorts according to the size $i$ of the first part. There are $a_ib_{n-i}$ pairs of the $i$-th sort. So their number is $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$, the coefficient of $X^n$ in $AB$.
 
   *Step 3.* Part (c) holds. By the second step, used again and again, the sequences of length $k$ have the generating function $A^k$; for $k=0$ there is only the empty sequence, of size $0$. A sequence of length $k$ has at least the size $k$. So a sequence of size $n$ has at most the length $n$, and there are finitely many. Sorted by their length, by the first step, they are counted by the coefficient of $X^n$ in $1+A+\cdots+A^n$. By [[comb.genfun.invertible]] this is the coefficient in $\frac1{1-A}$. $\blacksquare$
 source:

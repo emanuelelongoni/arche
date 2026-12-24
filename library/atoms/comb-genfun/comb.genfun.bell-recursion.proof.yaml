@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The series $B=\sum B_n\frac{X^n}{n!}$ satisfies $B'=\exp(X)\,B$. By [[comb.genfun.labelled]] the left side is the exponential generating function of $B_1,B_2,\ldots$, and the right side is that of $\sum_k\binom nkB_k\cdot1$. By the first step these are equal.
 
-  *Step 3.* The series $E=\exp(\exp(X)-1)$ satisfies $E'=\exp(X)\,E$, and its constant coefficient is $1$. For a series $A$ with the constant coefficient $0$ we have $(A^n)'=nA^{n-1}A'$. Add these equations, divided by $n!$, for all $n\ge1$. This gives $\exp(A)'=A'\exp(A)$. For $A=\exp(X)-1$ we have $A'=\exp(X)$.
+  *Step 3.* The series $E=\exp(\exp(X)-1)$ satisfies $E'=\exp(X)\,E$, and its constant coefficient is $1$. For a series $A$ with the constant coefficient $0$ we have $(A^n)'=nA^{n-1}A'$, because the product rule $(FG)'=F'G+FG'$ holds for power series, as one sees for $F=X^i$ and $G=X^j$. Add these equations, divided by $n!$, for all $n\ge1$. This gives $\exp(A)'=A'\exp(A)$. For $A=\exp(X)-1$ we have $A'=\exp(X)$.
 
   *Step 4.* We have $B=E$. If a series $F$ satisfies $F'=\exp(X)\,F$, then for each $n$ the coefficient of $X^n$ says that $(n+1)\,[X^{n+1}]F$ is a combination of $[X^0]F,\ldots,[X^n]F$. So all coefficients are determined by the first one. Both series have the constant coefficient $1$. $\blacksquare$
 source:

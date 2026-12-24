@@ -1,0 +1,69 @@
+id: fld.extensions.finite-domain.proof-by-relation
+kind: proof
+cluster: fld-extensions
+status: draft
+title: The inverse is read off from an equation
+gist: The powers of an element are dependent, and a shortest relation between them has a constant term by which
+  one can divide.
+body: |-
+  *The idea*
+
+  If $a^2=3a-5$, then $5=a(3-a)$, and $a^{-1}=\frac15(3-a)$. Every equation with a constant term gives an inverse in this way.
+
+  *The argument*
+
+  Let $a\in A$ and $a\ne0$.
+
+  *Step 1.* There is a polynomial $f\ne0$ with coefficients in $K$ and $f(a)=0$. Let $n$ be the dimension of $A$. The $n+1$ powers $1,a,\ldots,a^n$ are linearly dependent. Otherwise one could extend them to a basis with more than $n$ elements [[lin.coords.between]], and all bases have $n$ elements [[grp.series.finite-bases-have-the-same-cardinality]]. So $c_0+c_1a+\cdots+c_na^n=0$ with $c_i\in K$ that are not all $0$.
+
+  *Step 2.* If $f=c_0+c_1X+\cdots+c_dX^d$ is such a polynomial of the least degree $d$, then $c_0\ne0$ and $d\ge1$. If $c_0=0$, then $f=Xg$ with $g\ne0$, and $a\,g(a)=0$. Since $a\ne0$ and there are no zero divisors, $g(a)=0$. But $g$ has a smaller degree than $f$, a contradiction. If $d=0$, then $c_0=f(a)=0$, which we have just excluded.
+
+  *Step 3.* The element $b=-c_0^{-1}(c_1+c_2a+\cdots+c_da^{d-1})$ satisfies $ab=1$. We have $ab=-c_0^{-1}(c_1a+\cdots+c_da^d)=-c_0^{-1}(f(a)-c_0)=1$. As $1\ne0$ in $K$ and so in $A$, the ring $A$ is a field. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.finite-domain
+requires:
+- atom: grp.series.finite-bases-have-the-same-cardinality
+  capability: apply
+  reason: A space of dimension $n$ has no basis with more than $n$ elements, so $n+1$ powers are dependent.
+- atom: lin.coords.between
+  capability: apply
+  reason: Extend an independent family to a basis, to see that it is not longer than a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $f\ne0$ with coefficients in $K$ and $f(a)=0$.
+  title: A nonzero polynomial vanishes at the element
+- id: s2
+  output: If $f=c_0+c_1X+\cdots+c_dX^d$ is such a polynomial of the least degree $d$, then $c_0\ne0$ and $d\ge1$.
+  title: A shortest one has a constant term
+  after:
+  - s1
+- id: s3
+  output: The element $b=-c_0^{-1}(c_1+c_2a+\cdots+c_da^{d-1})$ satisfies $ab=1$.
+  title: The equation contains the inverse
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A$ has no zero divisors.
+  used_in:
+  - s2
+- hypothesis: $A$ has finite dimension over $K$.
+  used_in:
+  - s1
+- hypothesis: $A$ is commutative and contains the field $K$ with the same $1$.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/FiniteDomain.lean
+  declaration: Arche.Lessons.First.W7Extensions.FiniteDomain.proof_by_relation
+  scope: 'The same statement by the second route: the powers 1, a, …, a^n are dependent because they would extend
+    to a basis that is too long, a nonzero relation of least degree has a nonzero constant term and degree at least
+    1, and the inverse is the explicit expression of step 3. The numerical illustration a² = 3a − 5 is not formalised.'

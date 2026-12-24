@@ -1,0 +1,25 @@
+id: fld.extensions.algebraic-elements
+kind: statement
+cluster: fld-extensions
+status: draft
+title: The algebraic elements form a field
+gist: Sums, products and quotients of algebraic elements are algebraic, with a bound for the degree.
+body: |-
+  Let $L/K$ be an extension of fields.
+
+  (a) Let $a,b\in L$ be roots of polynomials over $K$ of the degrees $m\ge1$ and $n\ge1$. Then each of $a+b$, $a-b$, $ab$ and, if $b\ne0$, $\frac ab$ is a root of a nonzero polynomial over $K$ whose degree is at most $mn$.
+
+  (b) So the elements of $L$ that are algebraic over $K$ form a field that contains $K$.
+
+  For $K=\mathbb Q$ and $L=\mathbb C$ this is the field of the *algebraic numbers*. For example, $\sqrt2+\sqrt[3]3$ is a root of a polynomial of degree at most $6$ with rational coefficients. One knows this before one has found the polynomial.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: The statement is about the set of all algebraic elements of an extension.
+- atom: fld.tower.extension
+  capability: read
+  reason: The algebraic elements are shown to be a field between $K$ and $L$.

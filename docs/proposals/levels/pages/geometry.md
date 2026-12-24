@@ -337,7 +337,7 @@ Shapes given by polynomials.
    - *Needs, traced:* [What does a circle know about its inside?](analysis.md#holomorphic)
    - Joins: [Which functions repeat in two directions?](analysis.md#elliptic-functions)
 3. **Which curves can be drawn by a formula?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [How do degrees multiply?](fields.md#adjoin) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
+   - *Needs, traced:* [What does a small field see in a larger one?](fields.md#seen-from-below) · [Is every field between $k$ and $k(t)$ again a field of rational functions?](fields.md#transcendence)
 
 <a id="riemann-surfaces"></a>
 

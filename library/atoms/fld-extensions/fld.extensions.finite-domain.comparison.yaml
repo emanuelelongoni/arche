@@ -1,0 +1,20 @@
+id: fld.extensions.finite-domain.comparison
+kind: comparison
+cluster: fld-extensions
+status: draft
+title: Solving a system or reading an equation
+gist: One proof uses the whole space at once, the other only the powers of one element, and this decides how far
+  each reaches.
+body: |-
+  The proof by multiplication [[fld.extensions.finite-domain.proof-by-multiplication]] uses that the whole ring has finite dimension. It has a twin without any field $K$: a finite commutative ring without zero divisors in which $1\ne0$ is a field, because an injective map from a finite set to itself is surjective.
+
+  The proof by a relation [[fld.extensions.finite-domain.proof-by-relation]] looks at one element at a time. It needs only that each element satisfies some equation over $K$. So it also works in rings of infinite dimension, as long as all their elements are algebraic over $K$. It says more about the inverse too: the inverse of $a$ is a polynomial in $a$.
+
+  For a calculation with numbers both lead to a system of linear equations. The first asks for the coordinates of the inverse, the second for the coefficients of the relation.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+compares:
+- fld.extensions.finite-domain.proof-by-multiplication
+- fld.extensions.finite-domain.proof-by-relation

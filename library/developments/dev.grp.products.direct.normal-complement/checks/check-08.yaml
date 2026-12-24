@@ -17,9 +17,9 @@ choice:
   - "$N$ is a complement of the normal subgroup $K$"
   answer: [0, 1, 2, 5]
 explanation: |-
-  The first three statements are what Steps 2 and 3 of the kernel proof give for any subgroup with a retraction: the kernel $K$ is normal, an element of $N \cap K$ is $r$ of itself and so is $e$, and every $g$ is $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$. Together they say that $N$ is a complement of the normal subgroup $K$, which is the last statement.
+  The first three statements hold for any subgroup with such a map: the kernel $K$ is normal, an element of $N \cap K$ is $r$ of itself and so is $e$, and every $g$ is $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$. Together they say that $N$ is a complement of the normal subgroup $K$, which is the last statement.
 
-  $N$ is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. An internal direct product needs both subgroups normal, so $G$ is not the internal direct product of $N$ and $K$. This is where Step 4 of the proof stops when $N$ is not normal.
+  $N$ is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. An internal direct product needs both subgroups normal, so $G$ is not the internal direct product of $N$ and $K$.
 lean:
   path: lean/Arche/Developments/ProductsDirectNormalComplement/Check08.lean
   declaration: Arche.Developments.ProductsDirectNormalComplement.Check08.certificate

@@ -20,7 +20,7 @@ body: |-
   $$\sum_k|c_{j,k}|\le2^{j/2}\int_0^\eta\sum_k\bigl|f(2^{-j}k+t)-f(2^{-j}k+t+\eta)\bigr|\,dt.$$
   For fixed $t$ the points under the sum increase, so the sum is at most $V$. The integral is at most $\eta V$.
 
-  *Step 3.* For $J\ge0$ there is a set $\Lambda$ with at most $5\cdot2^J$ elements and $\|f-f_\Lambda\|\le V2^{-J}$. Let $\Lambda$ contain $1$ and all $\psi_{j,k}$ with $j<J$. These are $2^J$ functions. For $j\ge J$ let $n_j$ be the integer part of $2^{J-(j-J)/2}$, and let $\Lambda$ contain the $\psi_{j,k}$ with the $n_j$ greatest numbers $|c_{j,k}|$ of this level. As $\sum_{i\ge0}2^{-i/2}=\frac1{1-2^{-1/2}}<4$, there are at most $5\cdot2^J$ functions in $\Lambda$. Let $S_j=\frac V2\,2^{-j/2}$. A coefficient of the level $j$ that is left out is at most $\frac{S_j}{n_j+1}$, since it and $n_j$ others are at least as large and their sum is at most $S_j$. So the sum of the squares that are left out on this level is at most $\frac{S_j}{n_j+1}\cdot S_j\le\frac{V^2}4\,2^{-j}\,2^{-J+(j-J)/2}=\frac{V^2}4\,2^{-2J}\,2^{-(j-J)/2}$. By [[ana.wavelets.haar]] $\|f-f_\Lambda\|^2$ is the sum of these numbers for $j\ge J$, and this is at most $V^22^{-2J}$. $\blacksquare$
+  *Step 3.* For $J\ge0$ there is a set $\Lambda$ with at most $5\cdot2^J$ elements and $\|f-f_\Lambda\|\le V2^{-J}$. Let $\Lambda$ contain $1$ and all $\psi_{j,k}$ with $j<J$. These are $2^J$ functions. For $j\ge J$ let $n_j$ be the integer part of $2^{J-(j-J)/2}$, and let $\Lambda$ contain the $\psi_{j,k}$ with the $n_j$ greatest numbers $|c_{j,k}|$ of this level. As $\sum_{i\ge0}2^{-i/2}=\frac1{1-2^{-1/2}}<4$, there are at most $5\cdot2^J$ functions in $\Lambda$. Let $S_j=\frac V2\,2^{-j/2}$. A coefficient of the level $j$ that is left out is at most $\frac{S_j}{n_j+1}$, since it and $n_j$ others are at least as large and their sum is at most $S_j$. So the sum of the squares that are left out on this level is at most $\frac{S_j}{n_j+1}\cdot S_j\le\frac{V^2}4\,2^{-j}\,2^{-J+(j-J)/2}=\frac{V^2}4\,2^{-2J}\,2^{-(j-J)/2}$. By [[ana.wavelets.haar]] $\|f-f_\Lambda\|^2$ is the sum of the squares of all coefficients that are left out. So it is at most the sum of these bounds for $j\ge J$, and this is at most $V^22^{-2J}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -52,7 +52,8 @@ hypotheses:
   used_in:
   - s2
   - s3
-  note: For arbitrary square integrable functions the coefficients can decay as slowly as one likes.
+  note: For an arbitrary square integrable function there can be coefficients on infinitely many levels that are
+    greater than the terms of a given sequence with the limit $0$.
 lean:
   path: lean/Arche/Lessons/Wavelets/Compression.lean
   declaration: Arche.Lessons.Wavelets.Compression.certificate
@@ -60,4 +61,4 @@ lean:
     [0,1]; the variation is Mathlib''s eVariationOn on [0,1], assumed finite and equal to V. The steps are those
     of the text: the formula with the two halves of an interval (Coefficients.lean), the sum over increasing points,
     and for (c) the greatest coefficients of each level, counted by a geometric series below 4, with the bound S²/(n+1)
-    for the squares left out.'
+    for the squares left out. The note on functions without bounded variation is not formalised.'

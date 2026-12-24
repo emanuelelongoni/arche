@@ -7,7 +7,7 @@ gist: Attaching cells of dimension n changes the homology only in the dimensions
 body: |-
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $Y\subseteq X^n$ be $X^n$ without the centres of all cells of dimension $n$. It can be deformed to $X^{n-1}$ along the rays from the centres. So $H_k(X^n,X^{n-1})\cong H_k(X^n,Y)$. Cut out the closed set $X^{n-1}$, which lies in the open set $Y$. What remains is the disjoint union of the open balls, and the union of the open balls without their centres. So $H_k(X^n,Y)$ is the direct sum over the cells of the modules $H_k(\mathbb R^n,\mathbb R^n\setminus\{0\})$. The same steps for $(D^n,S^{n-1})$ show that $\Phi_\alpha$ gives an isomorphism from $H_k(D^n,S^{n-1})$ onto the summand of $e_\alpha$.
+  *Step 1.* Part (a) holds. Let $Y\subseteq X^n$ be $X^n$ without the centres of all cells of dimension $n$. It can be deformed to $X^{n-1}$ along the rays from the centres. The deformation is continuous, since it is continuous on $X^{n-1}\times[0,1]$ and on each ball without its centre, times $[0,1]$, and these fit together to $Y\times[0,1]$. So by the long exact sequences and [[mod.exact.five]] $H_k(X^n,X^{n-1})\cong H_k(X^n,Y)$. Cut out the closed set $X^{n-1}$, which lies in the open set $Y$. What remains is the disjoint union of the open balls, and the union of the open balls without their centres. So $H_k(X^n,Y)$ is the direct sum over the cells of the modules $H_k(\mathbb R^n,\mathbb R^n\setminus\{0\})$. The same steps for $(D^n,S^{n-1})$ show that $\Phi_\alpha$ gives an isomorphism from $H_k(D^n,S^{n-1})$ onto the summand of $e_\alpha$.
 
   *Step 2.* We have $H_k(X^n)=0$ for $k>n$, and the inclusion gives $H_k(X^n)\cong H_k(X)$ for $k<n$. By (a) and the sequence of the pair $(X^n,X^{n-1})$ the map $H_k(X^{n-1})\to H_k(X^n)$ is an isomorphism for $k\notin\{n-1,n\}$. So $H_k(X^n)\cong H_k(X^{n-1})\cong\cdots\cong H_k(X^{-1})=0$ for $k>n$, and $H_k(X^n)\cong H_k(X^{n+1})\cong\cdots$ for $k<n$. A cycle in $X$, and a chain with a given boundary, uses finitely many simplices, whose images are compact. So by [[top.cells.extension]] (a) they lie in some $X^N$. So $H_k(X)$ is also equal to these groups.
 
@@ -31,6 +31,9 @@ requires:
 - atom: top.cells.extension
   capability: apply
   reason: A cycle lies in a compact set, so in a skeleton.
+- atom: mod.exact.five
+  capability: apply
+  reason: It replaces a skeleton by a neighbourhood that can be deformed to it.
 - atom: mod.exact.euler
   capability: apply
   reason: It counts dimensions in the cellular complex.
@@ -48,3 +51,12 @@ steps:
   output: Part (c) holds.
 - id: s5
   output: The parts (d) and (e) hold.
+lean:
+  path: lean/Arche/Lessons/Singular/Cellular.lean
+  declaration: Arche.Lessons.Singular.Cellular.certificate
+  scope: 'Parts (a) to (e) in full, by Steps 1 to 5, spread over Sums, CellPairs, CellChains, CellDegree, CellProjective
+    and Cellular in the same folder, for the CW complexes of Arche.Lessons.Cells.Complex and the singular homology
+    of this folder; the sign in (c) is chosen before the complex, and CP^n is Mathlib''s space of lines with the
+    quotient topology, whose cells are constructed. Differences: Step 1 deforms the outer halves of the cells instead
+    of the complement of the centres, and Step 5 proves the alternating sum from the ranks of the cellular boundaries.
+    Spaces, sets of cells and rings are taken in the lowest universe Type.'

@@ -19,7 +19,7 @@ body: |-
   $$S\lambda=b_\lambda\cdot S\partial\lambda,\qquad T\lambda=b_\lambda\cdot(\lambda-S\lambda-T\partial\lambda).$$
   For $n\ge1$ we get $\partial S\lambda=S\partial\lambda-b_\lambda\cdot\partial S\partial\lambda=S\partial\lambda$; for $n=1$ note that $\varepsilon(S\partial\lambda)=0$. The chain $c=\lambda-S\lambda-T\partial\lambda$ has the boundary $\partial\lambda-S\partial\lambda-(\partial\lambda-S\partial\lambda-T\partial\partial\lambda)=0$. So $\partial T\lambda=c$, which is the second equation. The formulas are preserved by affine maps. For a singular simplex $\sigma:\Delta^n\to X$ let $S\sigma=\sigma_\#S\iota$ and $T\sigma=\sigma_\#T\iota$ with the identity $\iota=[e_0,\ldots,e_n]$ of $\Delta^n$. As $\sigma\delta_i$ is the image of an affine simplex under $\sigma_\#$, the equations hold in $X$, and $S$ and $T$ commute with all $f_\#$.
 
-  *Step 3.* The simplices in $S\lambda$ have a diameter of at most $\frac n{n+1}$ times that of $\lambda$. The diameter of an affine simplex is the largest distance of two of its corners. Consider a simplex in $S\lambda$. If two of its corners lie in a face of $\lambda$, they are corners of a simplex in the subdivision of this face, and the claim follows by induction, since $\frac{n-1}n\le\frac n{n+1}$. Otherwise one of the corners is $b_\lambda$, and its distance to any point of $\lambda$ is at most the largest $|b_\lambda-w_i|=\bigl|\frac1{n+1}\sum_j(w_j-w_i)\bigr|$, which is at most $\frac n{n+1}$ times the diameter.
+  *Step 3.* The simplices in $S\lambda$ have a diameter of at most $\frac n{n+1}$ times that of $\lambda$. The diameter of an affine simplex is the largest distance of two of its corners. Consider a simplex in $S\lambda$. Its first corner is $b_\lambda$, and the others are the corners of a simplex in the subdivision of a face of $\lambda$ of dimension $n-1$. For two corners of the second kind the claim follows by induction, since $\frac{n-1}n\le\frac n{n+1}$. The distance of $b_\lambda$ to any point of $\lambda$ is at most the largest $|b_\lambda-w_i|=\bigl|\frac1{n+1}\sum_j(w_j-w_i)\bigr|$, which is at most $\frac n{n+1}$ times the diameter.
 
   *Step 4.* Part (b) holds. For $m\ge1$ let $T_m=T(\mathrm{id}+S+\cdots+S^{m-1})$. Then $\partial T_m+T_m\partial=\mathrm{id}-S^m$. For a singular simplex $\sigma$ the interiors of the sets $\sigma^{-1}(U)$ with $U\in\mathcal U$ cover the compact space $\Delta^n$. So there is a number $\eta>0$ such that each subset of diameter less than $\eta$ lies in one of them. By the third step $S^m\sigma\in C^{\mathcal U}(X)$ for large $m$. If $c\in C^{\mathcal U}(X)$, then also $Sc,Tc\in C^{\mathcal U}(X)$, since $S\sigma$ and $T\sigma$ lie in the image of $\sigma$. Let $z$ be a cycle in $C(X)$. For large $m$ we have $S^mz\in C^{\mathcal U}(X)$ and $z-S^mz=\partial T_mz$. So the map on homology is surjective. Let $z\in C^{\mathcal U}(X)$ be a cycle with $z=\partial c$ for $c\in C(X)$. For large $m$ we have $S^mc\in C^{\mathcal U}(X)$ and $z=\partial T_mz+\partial S^mc$, where $T_mz\in C^{\mathcal U}(X)$. So the map is injective.
 
@@ -69,3 +69,13 @@ hypotheses:
 - hypothesis: the closure of $Z$ lies in the interior of $A$
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Singular/Excision.lean
+  declaration: Arche.Lessons.Singular.Excision.certificate
+  scope: 'Parts (a) to (e) in full, by Steps 1 to 6, spread over Pairs, Chains, Subdivision, Sequences, Small and
+    Excision in the same folder: the sequence of a pair (ordinary and reduced) and of a triple with the rule for
+    the connecting map, the operators S and T, the diameter bound n/(n+1), small simplices with Lebesgue''s number,
+    excision by the second isomorphism theorem and the five lemma, Mayer and Vietoris with the maps (x,-x) and x+y.
+    Diameters are measured in the maximum norm. The reduced sequences are also proved when A or U∩V is empty, with
+    homology R of the empty set in degree -1, so the induction for spheres starts at the empty sphere S^{-1} instead
+    of S^0.'

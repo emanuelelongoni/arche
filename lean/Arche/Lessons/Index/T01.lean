@@ -12,6 +12,11 @@ import Arche.Lessons.Morita.Decomposition
 import Arche.Lessons.Morita.Kronecker
 import Arche.Lessons.Morita.Matrices
 import Arche.Lessons.Morita.Theorem
+import Arche.Lessons.Singular.Cellular
+import Arche.Lessons.Singular.Duality
+import Arche.Lessons.Singular.Excision
+import Arche.Lessons.Singular.Homotopy
+import Arche.Lessons.Singular.Simplicial
 import Arche.Lessons.Spectral.Acyclic
 import Arche.Lessons.Spectral.Balance
 import Arche.Lessons.Spectral.Chasing

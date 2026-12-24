@@ -3,11 +3,12 @@ kind: proof
 cluster: ana-complex-dynamics
 status: draft
 title: Iterate and divide by the power of the multiplier
-gist: The functions obtained by applying the map n times and dividing by the n-th power of the multiplier converge.
+gist: At an attracting point the functions obtained by applying the map n times and dividing by the n-th power of
+  the multiplier converge, and a repelling point is treated with the inverse map.
 body: |-
   *The idea*
 
-  If $\varphi$ exists, then $\varphi(z)=\lambda^{-n}\varphi(f^n(z))$, and for large $n$ the point $f^n(z)$ is close to $0$, where $\varphi(w)$ is almost $w$. So $\varphi$ should be the limit of $\lambda^{-n}f^n$.
+  Let first $|\lambda|<1$. If $\varphi$ exists, then $\varphi(z)=\lambda^{-n}\varphi(f^n(z))$, and for large $n$ the point $f^n(z)$ is close to $0$, where $\varphi(w)$ is almost $w$. So $\varphi$ should be the limit of $\lambda^{-n}f^n$. For $|\lambda|>1$ the orbits leave the disc, and the inverse of $f$ takes the place of $f$.
 
   *The argument*
 
@@ -17,7 +18,7 @@ body: |-
 
   *Step 2.* For $|\lambda|>1$ there is such a function too. As $f'(0)\ne0$, $f$ is injective on a disc around $0$, and by [[ana.conformal.injective]] it has a holomorphic inverse $g$ near $0$ with $g(0)=0$ and $g'(0)=\lambda^{-1}$. By the first step there is $\varphi$ with $\varphi(g(w))=\lambda^{-1}\varphi(w)$ near $0$. For $w=f(z)$ this says $\varphi(z)=\lambda^{-1}\varphi(f(z))$.
 
-  *Step 3.* Two such functions $\varphi$ and $\psi$ agree near $0$. As $\varphi'(0)=1$, $\varphi$ has a holomorphic inverse near $0$. Let $h=\psi\circ\varphi^{-1}$. Near $0$ we have $h(\lambda w)=\psi(f(\varphi^{-1}(w)))=\lambda h(w)$. Let $h(w)=\sum_{k\ge1}h_kw^k$. Comparing coefficients we get $\lambda^kh_k=\lambda h_k$. For $k\ge2$ we have $|\lambda^k|\ne|\lambda|$, so $h_k=0$. As $h'(0)=1$, we have $h(w)=w$ and $\psi=\varphi$. $\blacksquare$
+  *Step 3.* Two such functions $\varphi$ and $\psi$ agree near $0$. As $\varphi'(0)=1$, $\varphi$ has a holomorphic inverse near $0$. Let $h=\psi\circ\varphi^{-1}$. Near $0$ we have $h(\lambda w)=\psi(f(\varphi^{-1}(w)))=\lambda h(w)$. By [[ana.complex.analytic]] $h(w)=\sum_{k\ge1}h_kw^k$ near $0$. Comparing coefficients we get $\lambda^kh_k=\lambda h_k$. For $k\ge2$ we have $|\lambda^k|\ne|\lambda|$, so $h_k=0$. As $h'(0)=1$, we have $h(w)=w$ and $\psi=\varphi$. $\blacksquare$
 
   *Remarks*
 
@@ -31,6 +32,9 @@ requires:
 - atom: ana.complex.morera
   capability: apply
   reason: See that a uniform limit of holomorphic functions is holomorphic.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Expand a holomorphic function in a power series and compare coefficients.
 - atom: ana.conformal.injective
   capability: apply
   reason: Invert a map with a derivative different from 0.

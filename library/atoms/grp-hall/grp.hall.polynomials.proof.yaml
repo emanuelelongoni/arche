@@ -20,7 +20,7 @@ body: |-
 
   *Step 2.* The elements $e_\kappa$, where $\kappa$ runs through all partitions, form a basis of $H(p)$. List the finitely many partitions of $n$ such that $\lambda$ comes before $\mu$ if $\lambda'\trianglelefteq\mu'$ and $\lambda\ne\mu$. By the first step the matrix that expresses the $e_{\lambda'}$ by the $u_\mu$ is triangular with ones on the diagonal, so it has an inverse with integer entries. Since $H(p)$ is commutative, the $e_\kappa$ are exactly the monomials in $e_1,e_2,\ldots$, each written once. So these variables generate $H(p)$, and there is no polynomial relation between them. This proves (a).
 
-  *Step 3.* For all partitions $\lambda,\mu$ and all $r$ there is a polynomial $f(t)$ with integer coefficients such that $G^\lambda_{(1^r)\,\mu}(p)=f(p)$ for all $p$. Let $M=M_\lambda$ and $S_i=M[p]\cap p^{i-1}M$. This is a vector space over $\mathbb F_p$ of dimension $s_i=\lambda'_i$, since each summand $\mathbb Z/p^{\lambda_j}$ with $\lambda_j\ge i$ contributes one dimension. We have $M[p]=S_1\ge S_2\ge\cdots$. An elementary abelian subgroup $N$ is a subspace of $S_1$. Let $d_i=\dim(N\cap S_i)$. For $i\ge1$
+  *Step 3.* For all partitions $\lambda,\mu$ and all $r$ there is a polynomial $f(t)$ with integer coefficients such that $G^\lambda_{(1^r)\,\mu}(p)=f(p)$ for all $p$. If $|\lambda|\ne|\mu|+r$, there is no such subgroup, and $f=0$. Now let $|\lambda|=|\mu|+r$. Let $M=M_\lambda$ and $S_i=M[p]\cap p^{i-1}M$. This is a vector space over $\mathbb F_p$ of dimension $s_i=\lambda'_i$, since each summand $\mathbb Z/p^{\lambda_j}$ with $\lambda_j\ge i$ contributes one dimension. We have $M[p]=S_1\ge S_2\ge\cdots$. An elementary abelian subgroup $N$ is a subspace of $S_1$. Let $d_i=\dim(N\cap S_i)$. For $i\ge1$
   $$|p^{i}(M/N)|=\frac{|p^iM+N|}{|N|}=\frac{|p^iM|}{|N\cap p^iM|}=\frac{|p^iM|}{p^{d_{i+1}}}.$$
   The orders of the groups $p^i(M/N)$ determine the type of $M/N$ and are determined by it. So $M/N$ has the type $\mu$ and $N$ has the order $p^r$ exactly if $(d_1,d_2,\ldots)$ is one particular sequence, which depends on $\lambda,\mu,r$ and not on $p$. If the numbers obtained from $\lambda,\mu,r$ do not satisfy $0\le d_i-d_{i+1}\le s_i-s_{i+1}$ for all $i$, there is no such $N$, and $f=0$.
 
@@ -74,3 +74,12 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/HallAlgebra/Polynomials.lean
+  declaration: Arche.Lessons.HallAlgebra.Polynomials.hallPolynomials
+  scope: '(a) The homomorphism from the polynomial ring over Z to H(p) that sends the variables to e_1, e_2, ...
+    is bijective; (b) for all partitions there is one integer polynomial whose value at every prime p is the Hall
+    number. The four steps of the prose are followed: the leading term by the subgroups killed by p^i, the triangular
+    matrix, the subspaces of M[p] counted by their intersections with a flag, and the induction with polynomial
+    coefficients in all H(p) at once. Step 3 treats separately the case that the orders do not fit, which the prose
+    omits; the remark on symmetric functions is not formalised.'

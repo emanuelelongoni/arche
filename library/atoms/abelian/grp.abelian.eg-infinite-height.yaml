@@ -23,3 +23,11 @@ requires:
 - atom: grp.abelian.ulm-invariants
   capability: apply
   reason: The invariants are calculated for one group.
+lean:
+  path: lean/Arche/Lessons/Ulm/InfiniteHeight.lean
+  declaration: Arche.Lessons.Ulm.InfiniteHeight.infiniteHeight
+  scope: 'For the group with the generators c, a_1, a_2, ... and the relations pc = 0, p^n a_n = c: the quotient
+    by <c> is the direct sum of the groups Z/p^n, a character is not trivial on c, the normal form is unique, A_omega
+    = <c> has order p and A_(omega+1) = 0, the elements killed by p are described, and f_k = 1 for all finite k
+    and f_omega = 1, whereas the direct sum has the same finite invariants and f_omega = 0. The Lean index n of
+    a_n starts at 0. The value f_k = 1 is found with an explicit generator of the quotient of dimension one.'

@@ -39,18 +39,20 @@ Down: a subgroup $H$ of $G$ goes to the set of all cosets $hN$ with $h$ in $H$. 
 Every homomorphism allows this, not only $\pi$.
 
 :::atom grp.homs.preimage-of-subgroup | Coming up
-Let $f \colon G \to H$ be a homomorphism and $L$ a subgroup of $H$. The elements that $f$ sends into $L$ form a subgroup $f^{-1}(L)$ of $G$, and it contains the kernel of $f$. If $L$ is normal in $H$, then $f^{-1}(L)$ is normal in $G$.
+Let $f \colon G \to Q$ be a homomorphism and $B$ a subgroup of $Q$. The elements that $f$ sends into $B$ form a subgroup $f^{-1}(B)$ of $G$, and it contains the kernel of $f$. If $B$ is normal in $Q$, then $f^{-1}(B)$ is normal in $G$.
 :::
 
-So what comes up always contains the kernel. This already tells us that we cannot get every subgroup of $G$ in this way. What happens if a subgroup $A$ goes down and comes up again?
+The last statement takes one line. If $f(x)$ lies in $B$ and $B$ is normal, then $f(gxg^{-1}) = f(g)f(x)f(g)^{-1}$ lies in $B$ too.
+
+So what comes up always contains the kernel. A subgroup of $G$ that does not contain the kernel cannot be reached. What happens if a subgroup $A$ goes down and comes up again?
 
 An element $x$ comes back if it has the same value as some $a$ in $A$. This means that $x$ lies in the coset $aK$, where $K$ is the kernel. So we get $AK$, that is, $A$ with everything that the map confuses with it.
 
 :::atom grp.homs.image-preimage-formulas | There and back
 Let $f$ be a homomorphism with kernel $K$.
 
-- For a subgroup $A$ of $G$, down and up gives $f^{-1}(f(A)) = AK$. This is $A$ itself exactly when $A$ contains $K$.
-- For a subgroup $B$ of $H$, up and down gives $f(f^{-1}(B)) = B \cap \operatorname{im} f$. This is $B$ itself if $f$ reaches everything.
+- For a subgroup $A$ of $G$, or any other subset, down and up gives $f^{-1}(f(A)) = AK$. If $A$ is a subgroup, this is $A$ itself exactly when $A$ contains $K$.
+- For a subgroup $B$ of $Q$, up and down gives $f(f^{-1}(B)) = B \cap \operatorname{im} f$. This is $B$ itself if $f$ reaches everything.
 :::
 
 ::check check-02
@@ -64,15 +66,21 @@ The map $\pi$ reaches everything, and its kernel is $N$. So up and down changes 
 ::check check-05
 
 :::atom grp.homs.correspondence | The correspondence theorem
-Let $N$ be a normal subgroup of $G$. Send each subgroup $H$ of $G$ that contains $N$ to $H/N$, the set of cosets $hN$ with $h$ in $H$. This is a bijection from the subgroups of $G$ that contain $N$ to all subgroups of $G/N$. If $H$ and $K$ contain $N$:
+Let $N$ be a normal subgroup of $G$. Send each subgroup $H$ of $G$ that contains $N$ to $H/N$, the set of cosets $hN$ with $h$ in $H$. This is a bijection from the subgroups of $G$ that contain $N$ to all subgroups of $G/N$. If $H$ and $L$ contain $N$:
 
-- $H \le K$ exactly when $H/N \le K/N$, and then $[K : H] = [K/N : H/N]$;
-- if $H \le K$, then $H$ is normal in $K$ exactly when $H/N$ is normal in $K/N$.
+- $H \le L$ exactly when $H/N \le L/N$, and then $[L : H] = [L/N : H/N]$;
+- if $H \le L$, then $H$ is normal in $L$ exactly when $H/N$ is normal in $L/N$.
 :::
 
-Why do the indices agree? The elements $x$ and $y$ of $K$ lie in the same coset of $H$ exactly when $x^{-1}y$ lies in $H$. Below, $xN$ and $yN$ lie in the same coset of $H/N$ exactly when $x^{-1}yN$ lies in $H/N$. Since $H$ contains $N$, this is the same condition.
+Why do the indices agree? The elements $x$ and $y$ of $L$ lie in the same coset of $H$ exactly when $x^{-1}y$ lies in $H$. In the quotient, $xN$ and $yN$ lie in the same coset of $H/N$ exactly when $x^{-1}yN$ lies in $H/N$. Since $H$ contains $N$, this is the same condition.
 
-So orders shrink on the way down, all by the same factor $|N|$, and indices do not change.
+:::pause
+Show in the same way that normality is the same above and below.
++++
+Let $x$ lie in $L$ and $h$ in $H$. The conjugate of $hN$ by $xN$ is $xhx^{-1}N$. It lies in $H/N$ exactly when $xhx^{-1}$ lies in $H$, again because $H$ contains $N$.
+:::
+
+In a finite group orders shrink on the way down, all by the same factor $|N|$. Indices do not change.
 
 ::check check-10
 
@@ -83,21 +91,21 @@ Of the ten subgroups of $D_4$, [five contain $N$][^square]. The quotient $D_4/N$
 :::
 
 [^square]: ![square]
-  The ten subgroups of $D_4$, by order: $8$, $4$, $2$ and $1$. The dark ones contain the half turn.
+  The ten subgroups of $D_4$, by order: $8$, $4$, $2$ and $1$. The dark ones contain the half turn. The one in the middle consists of the rotations, and under it stands $N$.
 
 ::check check-06
 
-What use is this? A question about subgroups that contain $N$ can be asked in $G/N$, which is smaller. Is there a subgroup between $H$ and $G$, for instance? If $H$ contains $N$, look between $H/N$ and $G/N$.
+What use is this? A question about subgroups that contain $N$ can be asked in $G/N$, where fewer things are left. Is there a subgroup between $12\mathbb{Z}$ and $4\mathbb{Z}$, for instance? Modulo $12\mathbb{Z}$ we are asked for a subgroup strictly between $\lbrace 0 \rbrace$ and a group with three elements. There is none, since $3$ is prime.
 
 :::atom grp.homs.eg-chain-in-s4 | Normal subgroups of $S_4$
-Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. The quotient $S_4/V$ is a copy of $S_3$, and $S_3$ has three normal subgroups, of orders $1$, $3$ and $6$. So exactly three normal subgroups of $S_4$ contain $V$. Their orders are $4$, $12$ and $24$, and they are $V$, $A_4$ and $S_4$.
+Let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$. This is a normal subgroup, the kernel of a homomorphism from $S_4$ onto $S_3$: let a permutation act on the three splittings $12|34$, $13|24$ and $14|23$. So $S_4/V$ is a copy of $S_3$, and $S_3$ has three normal subgroups, of orders $1$, $3$ and $6$. So exactly three normal subgroups of $S_4$ contain $V$. Their orders are $4$, $12$ and $24$, and they are $V$, $A_4$ and $S_4$.
 :::
 
 We did not have to look through the subgroups of $S_4$.
 
 ## What the quotient does not show
 
-And the subgroups that do not contain $N$? They have a picture in the quotient too. But it is not theirs alone.
+And the subgroups that do not contain $N$? They have an image in the quotient too. But several of them may share it.
 
 :::atom grp.homs.false-correspondence-all-subgroups | Too many subgroups
 *"Different subgroups of $G$ go to different subgroups of $G/N$."*
@@ -111,7 +119,7 @@ Of a subgroup $H$ the quotient shows only $HN$. This is the smallest subgroup th
 
 ## Other maps
 
-Often a quotient is known by another name, as the image of a homomorphism. Then one can read the correspondence off the homomorphism.
+A homomorphism $f$ from $G$ onto a group $Q$ makes $Q$ a copy of $G/\ker f$. So the correspondence can be read off from $f$, and one need not speak of cosets.
 
 :::atom grp.homs.correspondence-for-surjections | For any map onto a group
 Let $f$ be a homomorphism from $G$ onto $Q$. The subgroups of $Q$ correspond to the subgroups of $G$ that contain the kernel of $f$: go down by taking images, and up by taking preimages. Inclusions, indices and normality are the same above and below.
@@ -134,7 +142,7 @@ The remedy is easy. Forget what the map does not reach, and put $\operatorname{i
 ## What to take with you
 
 - To find the subgroups of a quotient, look above $N$.
-- When a map is given, send things there and back, and ask what has changed. What is added or lost on the way tells you what the map can see.
+- When a map is given, send a subgroup there and back, and ask what has changed. Down and up adds the kernel. Up and down cuts away what lies outside the image.
 - If everything in a question contains $N$, divide by $N$ first and ask it again in the smaller group.
 
 ## Problems

@@ -24,7 +24,7 @@ From $2\mathbb{Z}$ down to $6\mathbb{Z}$ is a step of three, since $6\mathbb{Z}$
 
 Is there a reason, and does it only concern numbers? On each side we have not only an index but a quotient group.
 
-## Half of the projection
+## The projection, used on a subgroup
 
 Let $N$ be a normal subgroup of any group $G$, and let $H$ be any subgroup. In the example, $N$ is $6\mathbb{Z}$ and $H$ is $4\mathbb{Z}$.
 
@@ -35,16 +35,21 @@ This is a homomorphism from $H$ to $G/N$. What is its kernel, and what is its im
 +++
 The coset $hN$ is the identity when $h$ lies in $N$. So the kernel is $H \cap N$.
 
-The image consists of the cosets $hN$ with $h$ in $H$. Together they fill the set $HN$, which is a subgroup of $G$. So the image is $HN/N$.
+The image consists of the cosets $hN$ with $h$ in $H$. Together they fill the set $HN$. This is a subgroup, since it consists of all elements that the projection sends into the image, and the image is a subgroup of $G/N$. So the image is $HN/N$.
 :::
 
-Now we only have to recall what remains of a homomorphism when its kernel is divided out.
+By the first isomorphism theorem, dividing out the kernel leaves the image.
 
 :::atom grp.homs.second-isomorphism | The second isomorphism theorem
 Let $H$ be a subgroup of $G$ and $N$ a normal subgroup. Then $HN$ is a subgroup, $H \cap N$ is normal in $H$, and
 
 $$H/(H \cap N) \;\cong\; HN/N, \qquad h(H \cap N) \mapsto hN .$$
 :::
+
+In the [diamond of $H$ and $N$][^general] these are two opposite sides.
+
+[^general]: ![general]
+  The two strong sides are isomorphic.
 
 ::check check-02
 
@@ -53,7 +58,7 @@ $$H/(H \cap N) \;\cong\; HN/N, \qquad h(H \cap N) \mapsto hN .$$
 In the integers we can get something from the theorem that does not mention groups at all.
 
 :::atom grp.homs.eg-gcd-and-lcm | The greatest common divisor and the least common multiple
-Let $a$ and $b$ be positive integers, with greatest common divisor $d$ and least common multiple $m$. Then $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = m\mathbb{Z}$. The diamond says that $d\mathbb{Z}/b\mathbb{Z}$ and $a\mathbb{Z}/m\mathbb{Z}$ are isomorphic. The first has $b/d$ elements and the second has $m/a$. So
+Let $a$ and $b$ be positive integers, with greatest common divisor $d$ and least common multiple $m$. Then $a\mathbb{Z} + b\mathbb{Z} = d\mathbb{Z}$ and $a\mathbb{Z} \cap b\mathbb{Z} = m\mathbb{Z}$. With $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$ the theorem says that $a\mathbb{Z}/m\mathbb{Z}$ and $d\mathbb{Z}/b\mathbb{Z}$ are isomorphic. The first has $m/a$ elements and the second has $b/d$. So
 
 $$d \cdot m = a \cdot b .$$
 :::
@@ -74,12 +79,12 @@ Let $N$ be normal in $G$ and let $H$ be a subgroup with $H \cap N = \lbrace e \r
 
 ::check check-03
 
-:::atom grp.homs.eg-s4-modulo-v4 | Four subgroups, seen modulo $V$
-In $S_4$ let $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+:::atom grp.homs.eg-s4-modulo-v4 | Three subgroups, seen modulo $V$
+In $S_4$ the four permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ form a normal subgroup $V$.
 
-- The six permutations that leave $4$ in its place meet $V$ only in $e$. Their picture in $S_4/V$ has six elements, and so it is the whole quotient.
-- The four powers of $(1\,2\,3\,4)$ share two elements with $V$, for the square is $(1\,3)(2\,4)$. Their picture has only two elements.
-- $A_4$ contains $V$. Its picture is $A_4/V$, with three elements.
+- The six permutations that leave $4$ in its place meet $V$ only in $e$. Their image in $S_4/V$ has six elements, and so it is the whole quotient.
+- The four powers of $(1\,2\,3\,4)$ share two elements with $V$, for the square is $(1\,3)(2\,4)$. Their image has only two elements.
+- $A_4$ contains $V$. Its image is $A_4/V$, with three elements.
 :::
 
 ## The other two sides
@@ -94,19 +99,19 @@ In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and let $N$ be the subgroup of orde
 
 ::check check-05
 
-So the numbers still agree, even where there is no group on one of the sides. This is an older fact. To match cosets one needs no normal subgroup at all.
+So the numbers still agree, even where there is no group on one of the sides. In fact, to match cosets one needs no normal subgroup at all. Two elements $h$ and $h'$ of $H$ give the same coset of $K$ exactly when $h^{-1}h'$ lies in $K$, and so in $H \cap K$.
 
 :::atom grp.homs.diamond-indices | What holds for any two subgroups
 Let $H$ and $K$ be any subgroups of a group. The rule
 
 $$h(H \cap K) \mapsto hK$$
 
-is a bijection from the cosets of $H \cap K$ in $H$ to the cosets of $K$ that meet $H$, and these fill the set $HK$. If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$.
+is a bijection from the left cosets of $H \cap K$ in $H$ to the left cosets of $K$ that meet $H$, and these fill the set $HK$. If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$.
 :::
 
 ::check check-04
 
-This matching is the diamond with everything taken away that it does not need. If $K$ is normal, both sides are groups, and then the matching respects their multiplication.
+So the equal numbers in the diamond come from this matching, and they need no normal subgroup. If $K$ is normal, both sides are groups, and the matching respects their multiplication. That is what the theorem adds.
 
 ## Dividing twice
 
@@ -120,6 +125,8 @@ Send $aN$ to $aM$. This makes sense, because $N$ lies in $M$: if $n$ is in $N$, 
 The coset $aN$ goes to the identity when $a$ lies in $M$. So the kernel is $M/N$.
 :::
 
+Again the first isomorphism theorem does the rest.
+
 :::atom grp.homs.third-isomorphism | The third isomorphism theorem
 Let $N \le M$ be normal subgroups of $G$. Then $M/N$ is normal in $G/N$, and
 
@@ -131,12 +138,18 @@ $$(G/N)\big/(M/N) \;\cong\; G/M, \qquad (aN)(M/N) \mapsto aM .$$
 Here one may cancel, as with fractions. But only because $N$ is contained in $M$.
 
 :::atom grp.homs.false-third-without-containment | Cancelling once too often
-*"If $N$ and $M$ are normal in $G$, then $(G/N)/(MN/N) \cong G/M$."*
+*"For normal subgroups $N$ and $M$ of $G$ always $(G/N)/(MN/N) \cong G/M$."*
 
 In a cyclic group of order six let $N$ have order two and $M$ order three. Then $MN$ is the whole group, so the left side is trivial. But $G/M$ has two elements.
 :::
 
-To divide by $N$ and then by the picture of $M$ is to divide by both. What is left is $G/MN$.
+:::pause
+What is $(G/N)/(MN/N)$ really? The theorem tells you, if you use it for the right two subgroups. Try it in $\mathbb{Z}$, with $N = 4\mathbb{Z}$ and $M = 6\mathbb{Z}$.
++++
+The subgroup $MN$ is normal and contains $N$. So the quotient is $G/MN$: one has divided by both.
+
+In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z}$.
+:::
 
 ::check check-08
 
@@ -151,13 +164,14 @@ Let $\pi \colon G \to G/N$ be the projection.
 - Follow $\pi$ by the projection of $G/N$ onto $(G/N)/(M/N)$. The kernel is $M$, and the image is everything. This gives the third theorem.
 :::
 
-In the first case the kernel is clear at once, and one has to find a name for the image. In the second it is the other way round.
+The second map is not the one that we used before. That one went from $G/N$ to $G/M$ and had the kernel $M/N$. This one starts from $G$ itself, and so nothing at all has to be defined on cosets.
 
 ::check check-09
 
 ## What to take with you
 
-- Do not learn these theorems as formulas. Learn the two maps, and ask each for its kernel and its image.
+- If $N$ is normal, the sides $H/(H \cap N)$ and $HN/N$ of the diamond are the same group, because both are what remains of $H$ in $G/N$.
+- Do not learn such theorems as formulas. Learn the map, and ask for its kernel and its image.
 - Before you cancel in a quotient, ask what the two groups share, or whether one contains the other.
 - When a theorem about groups has a part that only counts, see whether that part holds without the groups.
 

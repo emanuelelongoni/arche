@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type MouseEvent, type KeyboardEvent } from "react";
 import { asTex, isRight, type CheckView } from "../lib/check";
-import type { Result } from "../lib/study/drilled";
+import { keep, type Result } from "../lib/study/drilled";
 import { Html } from "./Html";
 
 /**
@@ -25,6 +25,8 @@ export function Check({ check, plain, onDone }: { check: CheckView; plain?: bool
         ? [...box.querySelectorAll<HTMLElement>('[data-step][aria-pressed="true"]')].map((e) => e.dataset.step ?? "")
         : [...box.querySelectorAll<HTMLInputElement>("input:checked")].map((e) => e.value);
     const v = isRight(key, value, picked) ? "right" : "wrong";
+    // Only the first try says something about the reader.
+    if (!verdict && !plain) keep((k) => k.log.push({ drill: check.id, result: v, given: null, at: Date.now() }));
     setVerdict(v);
     onDone?.(v);
   };
@@ -33,8 +35,8 @@ export function Check({ check, plain, onDone }: { check: CheckView; plain?: bool
     const input = form.current?.querySelector<HTMLInputElement>(".expr");
     const out = form.current?.querySelector(".preview");
     if (!input || !out) return;
-    const { default: katex } = await import("katex");
-    out.innerHTML = input.value.trim() ? katex.renderToString(asTex(input.value), { throwOnError: false, strict: "ignore" }) : "";
+    const { set } = await import("../lib/study/words");
+    out.innerHTML = input.value.trim() ? set(asTex(input.value)) : "";
   };
 
   const press = (e: MouseEvent | KeyboardEvent) => {

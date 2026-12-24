@@ -12,6 +12,7 @@ What `web/` looks like and why. Written before the code, and corrected where bui
 | `/inquiry/<name>` | One inquiry: its question, the answer it teaches, its spine and its side branches, what it takes from other inquiries. |
 | `/plan`, `/plan/<tree>` | The whole plan: every subject with its treatises and inquiries, designed or only outlined, the ideas that run through several subjects, and the seven questions. |
 | `/library/<subject>` | What the library has of a subject, in the order of chapters; a page for each chapter. Only ring theory has one. |
+| `/next` | What to read next, what to come back to, and where one is. At first, at most 16 questions that find it. |
 | `/find` | The whole library by name. The garden holds three subjects so far, and the library many more; this and the next are the ways to the rest. An atom without a title is not found here. |
 | `/library` | All subjects, each with its families, which are the clusters of the catalogue. |
 | `/family/<cluster>` | One family: its definitions and statements, each after what it needs, then its examples, false claims and exercises, folded. |
@@ -118,6 +119,13 @@ A question of yes or no has a bubble with *Yes*, *No* and *Not sure* instead (`A
 
 The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
 
+## What next
+
+- **One proposal, large, with its reason in words**, then two others. The reason names what the choice was made by: what the reading needs and whether the reader seems to have it, what stands on it, the aim if there is one. No percentage, no score, no time, no streak.
+- **A question of the placement says nothing about the answer**: no verdict, no colour. All answers and explanations are at the end, folded. *Not sure* stands beside *Answer*, as large.
+- **The plant** (`study/Grown.tsx`) is the plan of the readings, the needed below. A full leaf is had, a pale one uncertain, a bright one proposed, an outline later. Every leaf is a link: nothing is locked, and nothing is greyed so that it looks locked.
+- **The reader may contradict it** everywhere: *I know this*, *I do not*, *Not this week*.
+
 ## A theorem
 
 The name of a statement in a reading opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ; its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the readings that tell it.
@@ -135,7 +143,7 @@ One may write anywhere: on a reading, a statement, an inquiry and the tree.
 - **Whiteboards have no edge.** One is put beside a passage, or on another whiteboard, and opens from there. Two fingers zoom, one finger moves.
 - **The desk** (`/desk`) holds all whiteboards, the pages kept, the pages written on, and solutions.
 - **Mathematics is entered in one field** (`components/study/MathField.tsx`), typed or by hand. Typed text may mix words, LaTeX and Unicode. Every formula is set where it stands, and opens as text while the caret is in it. The keyboard has first the signs that the question uses, and the rest under "More". By hand, the strokes are kept as strokes. It is the only field for an answer: a problem has it under it, a note on a whiteboard is one, and whatever else asks for words uses `components/study/Answer.tsx`. An answer is kept as `answer:<id>`, with the typed text, the strokes, the page and the size asked for; the id is the atom's or reading's, and `/` with a short name where one of them asks several things. The three exercises marked by computing with a typed expression (`components/Check.tsx`) still have their own line.
-- **Review by a model is prepared and not connected.** `lib/study/review.ts` says what is sent and what comes back; `app/api/review` answers that nothing is connected.
+- **A review by a model** stands under the answer it is about (`components/study/Review.tsx`): one line with the outcome, then each remark under the passage it quotes. It never says "correct", it says that a machine wrote it, and the reader can disagree. How it works is in [README.md](README.md), "Reviews".
 - **Everything is kept in this browser** (IndexedDB) until there are accounts. Clearing the browser's data loses it, and Safari may clear it for a site not visited for a week of use. So the foot of the desk offers **a copy as a file** (`lib/study/backup.ts`). Bringing one back only adds: strokes and things from both sides stay, of one thing the later form stays, and of two different solutions to one problem the earlier goes on a whiteboard.
 - **Every record carries the version of its form.** Whoever changes the form raises `VERSION` in `backup.ts`, adds the step to `upgrade`, and adds a test with a record of the old form.
 

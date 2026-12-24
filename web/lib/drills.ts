@@ -20,6 +20,7 @@ interface RawDrill {
   rows?: string[];
   make?: string;
   answer?: unknown;
+  marks?: { needs?: string[] };
   lean?: LeanRecord;
 }
 interface RawPile {
@@ -92,6 +93,22 @@ function view(d: RawDrill): DrillView {
 }
 
 const certificate = (l?: LeanRecord) => (l?.status === "certified" ? [{ declaration: l.declaration ?? "", scope: l.scope ?? "" }] : []);
+
+/** One fixed drill, set. */
+export const drillOf = (id: string): DrillView | null => {
+  const d = read().drills.get(id);
+  return d ? view(d) : null;
+};
+/** For each family of drills, the readings and statements that ask it. */
+export function askers(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [at, p] of read().piles) for (const i of p.items) if ("family" in i) out[i.family] ??= at.slice(0, at.indexOf("#"));
+  return out;
+}
+/** What a drill may ask for beyond what its owner assumes, by name. */
+export const background = () => parse(readFileSync(path.join(DIR, "background.yaml"), "utf8")) as Record<string, { title: string }>;
+/** What a drill asks for of that. */
+export const drillNeeds = (id: string) => read().drills.get(id)?.marks?.needs ?? [];
 
 /** A pile with its fixed drills set. `older` finds an exercise of the older kind; one drill or family that is missing is an error. */
 export function pileOf(owner: string, name: string, older: (id: string) => { item: PileItem; lean?: LeanRecord } | null): PileView | null {

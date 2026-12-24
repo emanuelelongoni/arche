@@ -343,7 +343,7 @@ def check_files():
         owner = d.get("owner")
         if owner and owner != path.stem:
             fail(path.name, "owner is not the name of the file")
-        if owner and owner != "practise" and owner not in atoms | readings:
+        if owner and owner not in ("practise", "placement") and owner not in atoms | readings:
             fail(path.name, "owner is no atom and no reading")
         for pile in d["piles"]:
             if not pile["items"] or not pile.get("name"):

@@ -1,0 +1,232 @@
+owner: grp.actions.torsor
+piles:
+- name: origin
+  title: Does it need an origin?
+  show: 4
+  note: '*Move the zero and look.* What changes was a statement about your choice. What stays is a statement about
+    the torsor.'
+  items:
+  - id: grp.actions.torsor/difference-or-name
+    marks:
+      purpose: independent-of-origin
+      capability: recognise
+      about:
+      - grp.actions.torsor
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: In a $G$-torsor $X$ you choose a point $x_0$ and call $g \cdot x_0$ by the name $g$. Someone else starts
+      from another point. Can the two of you give different names to one and the same point?
+    answer: true
+    explanation: The point $x_0$ is called $e$ by you. The other person calls their own starting point $e$, and gives
+      $x_0$ another name. Names depend on the choice.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.difference_or_name
+      scope: For two different origins in any G-torsor, each point has exactly one name from each origin, and the
+        two names of a point are never equal. The origin x₀ is called e by the first person and not by the second.
+        S_3 acting on itself is given as a torsor with two different points.
+  - id: grp.actions.torsor/the-mover
+    marks:
+      purpose: independent-of-origin
+      capability: explain
+      about:
+      - grp.actions.torsor
+      needs: []
+      world: any
+      load: 1
+      belief: Everything about a torsor depends on the origin.
+    form: yesno
+    question: You and someone else have chosen different origins in a $G$-torsor. You both look for the element of
+      $G$ that carries $x$ to $y$. Can your answers differ?
+    answer: false
+    explanation: The definition of a torsor says that exactly one $g$ has $g \cdot x = y$. No origin occurs in it.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.the_mover
+      scope: In every G-torsor exactly one g carries x to y. If one computes it from the names of x and y, every origin
+        gives this same element.
+  - id: grp.actions.torsor/combinations
+    marks:
+      purpose: independent-of-origin
+      capability: apply
+      about:
+      - grp.actions.torsor
+      needs:
+      - real-numbers
+      world: R
+      load: 2
+    form: choice
+    question: 'Points of a line are given by real numbers, and the zero may be moved: every point $x$ becomes $x +
+      c$. Which of these change in the same way, and so are points themselves?'
+    options:
+    - $x + y$
+    - $2x - y$
+    - $\tfrac13(x + y + z)$
+    - $x - y$
+    many: true
+    answer:
+    - 1
+    - 2
+    explanation: 'Add $c$ to $x$, $y$ and $z$. The second and third change by $c$. The first changes by $2c$, and
+      the last does not change: it is a difference. What counts is the sum of the coefficients: $1$ for a point, $0$
+      for a difference.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.combinations
+      scope: For all real numbers, 2x - y and (x + y + z)/3 change by c, x + y changes by 2c and x - y does not change;
+        that the first and the last change by c is refuted. A combination of n points changes by c for all points
+        and all c exactly when its coefficients have the sum 1, and never changes exactly when they have the sum 0.
+- name: which
+  title: Torsor or not?
+  show: 4
+  note: '*At least one, at most one.* Two questions decide it, and a third is easily forgotten.'
+  items:
+  - id: grp.actions.torsor/five-points
+    marks:
+      purpose: torsor-or-not
+      capability: recognise
+      about:
+      - grp.actions.torsor
+      needs: []
+      world: any
+      load: 2
+    form: yesno
+    question: A group with $5$ elements acts on a set with $5$ points, and there is only one orbit. Must the set be
+      a torsor?
+    answer: true
+    explanation: Fix $x$. The map $g \mapsto g \cdot x$ from $5$ elements to $5$ points reaches every point, so it
+      reaches each exactly once.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.five_points
+      scope: For every action of a group with 5 elements on a set with 5 points that has exactly one orbit, g ↦ g·x
+        is a bijection for each x, and the set is a torsor.
+  - id: grp.actions.torsor/integers-on-a-clock
+    marks:
+      purpose: torsor-or-not
+      capability: recognise
+      about:
+      - grp.actions.torsor
+      needs:
+      - remainders
+      world: Z/n
+      load: 1
+    form: yesno
+    question: '$\mathbb{Z}$ acts on $\mathbb{Z}/12$: the number $n$ moves $x$ to $x + n$. Is $\mathbb{Z}/12$ a torsor
+      for $\mathbb{Z}$?'
+    answer: false
+    explanation: 'From every point one can reach every other, but in many ways: $1$ and $13$ do the same. It is a
+      torsor for $\mathbb{Z}/12$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.integers_on_a_clock
+      scope: Z/12 with the action x ↦ x + n of Z is no torsor. Every point is carried to every other, each time by
+        infinitely many numbers, and 1 and 13 do the same. Z/12 is a torsor for Z/12.
+  - id: grp.actions.torsor/no-solution
+    marks:
+      purpose: torsor-or-not
+      capability: recognise
+      about:
+      - grp.actions.torsor
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: An equation has no solution. Does the empty set of its solutions count as a torsor?
+    answer: false
+    explanation: A torsor is not empty, by definition. So “the solutions form a torsor” includes that there is one.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.no_solution
+      scope: For every condition on the elements of a set and every group acting on its solutions, the solutions are
+        no torsor if there is none, although the condition on pairs of points then holds. If the solutions form a
+        torsor, there is one.
+  - id: grp.actions.torsor/triples-of-points
+    marks:
+      purpose: torsor-or-not
+      capability: recognise
+      about:
+      - grp.actions.torsor
+      needs:
+      - permutations
+      world: S3
+      load: 1
+    form: yesno
+    question: $S_3$ acts on the six orderings of three different things, by permuting the things. Is the set of orderings
+      a torsor for $S_3$?
+    answer: true
+    explanation: 'One ordering is carried to another by exactly one permutation: the one that sends the first thing
+      to the first, the second to the second, and the third to the third.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.triples_of_points
+      scope: For every set of three things, there are six orderings and six permutations, and the orderings are a
+        torsor for the permutations of the things. A permutation carries one ordering to another exactly when it sends
+        first to first, second to second and third to third.
+- name: differences
+  title: Which product?
+  show: 4
+  note: '*Recognise it by what it does.* You need no formula, only to follow one point.'
+  items:
+  - id: grp.actions.torsor/two-steps
+    marks:
+      purpose: calculate-with-differences
+      capability: apply
+      about:
+      - grp.actions.torsor
+      needs: []
+      world: any
+      load: 1
+      belief: Steps are written in the order in which they are made.
+    form: choice
+    question: In a $G$-torsor $a$ carries $x$ to $y$, and $b$ carries $y$ to $z$. Which element always carries $x$
+      to $z$?
+    options:
+    - $ab$
+    - $ba$
+    - $ba^{-1}$
+    - $a^{-1}b$
+    answer: 1
+    explanation: $(ba) \cdot x = b \cdot (a \cdot x) = b \cdot y = z$. The first step stands on the right.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.two_steps
+      scope: In every G-torsor ba carries x to z, and no other element does. Each of ab, ba⁻¹ and a⁻¹b is refuted
+        by an example in S_3 acting on itself.
+  - id: grp.actions.torsor/moved-together
+    marks:
+      purpose: calculate-with-differences
+      capability: apply
+      about:
+      - grp.actions.torsor
+      needs: []
+      world: any
+      load: 2
+      belief: Moving two points together does not change their difference.
+    form: choice
+    question: In a $G$-torsor $a$ carries $x$ to $y$. Now both points are moved by $g$. Which element always carries
+      $g \cdot x$ to $g \cdot y$?
+    options:
+    - $a$
+    - $ga$
+    - $gag^{-1}$
+    - $g^{-1}ag$
+    answer: 2
+    explanation: Go back by $g^{-1}$, then from $x$ to $y$ by $a$, then on by $g$. Only when $a$ and $g$ commute is
+      this $a$ again.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/Torsor.lean
+      declaration: Arche.Drills.Items.Torsor.moved_together
+      scope: In every G-torsor gag⁻¹ carries g·x to g·y, and no other element does; it equals a exactly when a and
+        g commute. Each of a, ga and g⁻¹ag is refuted by an example in S_3 acting on itself.

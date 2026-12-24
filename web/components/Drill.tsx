@@ -10,9 +10,9 @@ const VERDICT: Record<Result, string> = { right: "Right.", wrong: "Not yet.", he
 const YESNO = ["Yes", "No", "Not sure"];
 
 /** Yes, no, or not sure. One press answers; then the right one is ringed. */
-export function Bubble({ answer, onAnswer }: { answer: number; onAnswer: (given: number) => void }) {
-  const [given, set] = useState<number | null>(null);
-  const over = given !== null;
+export function Bubble({ answer, onAnswer, silent, was }: { answer: number; onAnswer: (given: number) => void; silent?: boolean; was?: number }) {
+  const [given, set] = useState<number | null>(was ?? null);
+  const over = given !== null && !silent;
   return (
     <div className="bubble" role="group" aria-label="Your answer">
       {YESNO.map((t, i) => (
@@ -38,20 +38,31 @@ export function Bubble({ answer, onAnswer }: { answer: number; onAnswer: (given:
 /** What the reader typed as a whole number, with any sign for minus. */
 const whole = (s: string) => (/^[-−–]?\d+$/.test(s.trim()) ? Number(s.trim().replace(/[−–]/, "-")) : NaN);
 
+interface Props {
+  drill: DrillView;
+  onDone: (r: Result, given: unknown) => void;
+  /** In a placement: the answer is taken and nothing is said about it. */
+  silent?: boolean;
+  /** Shown again as it was answered. */
+  was?: { result: Result; given: unknown };
+}
 /** One drill. `onDone` is told once how it went, and what was answered. */
-export function Drill({ drill: d, onDone }: { drill: DrillView; onDone: (r: Result, given: unknown) => void }) {
-  const [picked, pick] = useState<number[]>([]);
-  const [typed, type] = useState<string[]>(() => d.rows?.map(() => "") ?? []);
+export function Drill({ drill: d, onDone, silent, was }: Props) {
+  const before = Array.isArray(was?.given) ? (was.given as number[]) : typeof was?.given === "number" ? [was.given] : [];
+  const [picked, pick] = useState<number[]>(d.form === "numbers" ? [] : before);
+  const [typed, type] = useState<string[]>(() => d.rows?.map((_, i) => (before[i] === undefined ? "" : String(before[i]))) ?? []);
   const [tried, setTried] = useState<{ t: Tried | null; given: unknown }>({ t: null, given: null });
-  const [result, setResult] = useState<Result | null>(null);
+  const [result, setResult] = useState<Result | null>(was?.result ?? null);
   const [remark, setRemark] = useState("");
   const after = useRef<HTMLDivElement>(null);
   const over = result !== null;
 
   const finish = (r: Result, given: unknown, more = "") => {
     if (over) return;
-    setResult(r);
-    setRemark(more);
+    if (!silent) {
+      setResult(r);
+      setRemark(more);
+    }
     onDone(r, given);
   };
   const ready = d.form === "numbers" ? typed.every((t) => !Number.isNaN(whole(t))) : d.form === "make" ? !!tried.t : picked.length > 0;
@@ -75,8 +86,8 @@ export function Drill({ drill: d, onDone }: { drill: DrillView; onDone: (r: Resu
 
   // On a small screen the answer may open below the edge.
   useEffect(() => {
-    if (result) after.current?.scrollIntoView({ block: "nearest" });
-  }, [result]);
+    if (result && !was) after.current?.scrollIntoView({ block: "nearest" });
+  }, [result, was]);
 
   const Options = d.form === "fault" ? "ol" : "div";
   const Option = d.form === "fault" ? "li" : "div";
@@ -84,7 +95,7 @@ export function Drill({ drill: d, onDone }: { drill: DrillView; onDone: (r: Resu
     <div className="drill">
       <Html className="drill__ask" html={d.question} />
       {d.many && !/Select all|Mark every/.test(d.question) && <p className="drill__tip">Mark all that apply.</p>}
-      {d.form === "yesno" && <Bubble answer={d.answer[0]} onAnswer={(i) => finish(i === 2 ? "helped" : i === d.answer[0] ? "right" : "wrong", i, i === 2 ? `${YESNO[d.answer[0]]}.` : "")} />}
+      {d.form === "yesno" && <Bubble answer={d.answer[0]} silent={silent} was={before[0]} onAnswer={(i) => finish(i === 2 ? "helped" : i === d.answer[0] ? "right" : "wrong", i, i === 2 ? `${YESNO[d.answer[0]]}.` : "")} />}
       {d.options && (
         <Options className="drill__opts" data-brief={d.brief || undefined} data-many={(d.brief && d.many && d.options.length > 5) || undefined}>
           {d.options.map((o, i) => (
@@ -117,10 +128,10 @@ export function Drill({ drill: d, onDone }: { drill: DrillView; onDone: (r: Resu
       {!over && d.form !== "yesno" && (
         <p className="drill__acts">
           <button type="button" className="btn btn--primary" disabled={!ready} onClick={() => void check()}>
-            Check
+            {silent ? "Answer" : "Check"}
           </button>
           <button type="button" className="drill__link" onClick={() => finish("helped", null)}>
-            Show me
+            {silent ? "Not sure" : "Show me"}
           </button>
         </p>
       )}

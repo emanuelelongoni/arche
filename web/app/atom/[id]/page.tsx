@@ -216,7 +216,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
             </div>
             {comparisons.length > 0 && (
               <details className="apart">
-                <summary>How they differ</summary>
+                <summary>{proofs.length > 1 ? "How they differ" : "Compared with other proofs"}</summary>
                 {comparisons.map((c) => (
                   <Html key={c} className="atom__body" html={atomBody(loadAtom(c)?.body ?? "")} />
                 ))}

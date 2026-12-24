@@ -1,0 +1,26 @@
+id: x.geo.convex-bodies.switches
+kind: problem
+cluster: geo-convex-bodies
+status: draft
+title: A board of lamps with switches for rows and columns
+gist: With one switch for each row and one for each column one can make clearly more lamps shine than not.
+body: |-
+  A board has $n\ge1$ rows and $n$ columns with a lamp at each place. The state is a matrix with entries $a_{ij}=1$ (on) or $a_{ij}=-1$ (off). Each row and each column has a switch that changes all its lamps. After some switches the state is $a_{ij}x_iy_j$ with $x_i,y_j\in\{1,-1\}$. The *surplus* is $\sum_{i,j}a_{ij}x_iy_j$, the number of lamps that are on minus the number of those that are off.
+
+  (a) Show that for every state one can reach a surplus of at least $\frac{n^{3/2}}{\sqrt3}$.
+
+  (b) Let the rows of $(a_{ij})$ be perpendicular to each other. Show that no switches give a surplus larger than $n^{3/2}$. Give such a matrix for $n=4$, and switches that reach $8$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex-bodies.khinchin
+  capability: state
+  reason: Know the size of a sum with random signs.
+exercises:
+- atom: geo.convex-bodies.khinchin
+  capability: apply
+cue: hinted
+difficulty:
+- idea

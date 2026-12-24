@@ -1,0 +1,24 @@
+id: ana.sparse.restricted-isometry
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Almost keeping the length of sparse vectors
+gist: If a matrix changes the length of sparse vectors only a little, the smallest sum of absolute values finds
+  them.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix and $k\ge0$ an integer. The *restricted isometry constant* $\delta_k(A)$ is the least number $\delta\ge0$ with
+  $$(1-\delta)|x|^2\le|Ax|^2\le(1+\delta)|x|^2\qquad\text{for all $k$-sparse }x\in\mathbb R^n.$$
+
+  (Candès) Let $s\ge1$ and $\delta_{2s}(A)<\sqrt2-1$. Then every $s$-sparse $x\in\mathbb R^n$ is recovered: if $z\ne x$ and $Az=Ax$, then $\|z\|_1>\|x\|_1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.setting
+  capability: read
+  reason: Know sparse vectors and recovery.
+relations:
+- relation: contrasts-with
+  target: ana.sparse.coherence-recovery
+  reason: That condition compares columns in pairs, and this one looks at many columns together.

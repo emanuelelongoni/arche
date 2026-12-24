@@ -1,0 +1,63 @@
+id: nt.adeles.completions.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: Finitely many remainders for each power
+gist: The integers of the field come close to every element of the ball, and modulo a power of the prime ideal there
+  are only finitely many of them.
+body: |-
+  *The argument*
+
+  Let $q=N(P)$.
+
+  *Step 1.* For $y\in K$ with $|y|_v\le1$ and $k\ge0$ there is $z\in\mathcal O$ with $|y-z|_v\le q^{-k}$. Let $J=\{b\in\mathcal O:by\in\mathcal O\}$. For $y=0$ take $z=0$. For $y\ne0$ the ideal $J$ is the product of the prime ideals $Q$ with $v_Q(y)<0$, each to the power $-v_Q(y)$. As $v_P(y)\ge0$, $J$ is not contained in $P$. Choose $b\in J$ with $b\notin P$, and let $a=by\in\mathcal O$. No prime ideal contains both $b$ and $P^k$. So $b\mathcal O+P^k=\mathcal O$, and there is $c\in\mathcal O$ with $1-bc\in P^k$. Let $z=ac$. Then $y-z=y(1-bc)$, and $|y-z|_v\le|1-bc|_v\le q^{-k}$.
+
+  *Step 2.* For every $x\in\mathcal O_v$ and $k\ge0$ there is $z\in\mathcal O$ with $|x-z|_v\le q^{-k}$. As $K$ is dense in $K_v$, there is $y\in K$ with $|x-y|_v\le q^{-k}$. Then $|y|_v\le\max(|x|_v,|x-y|_v)\le1$. Take $z$ for this $y$ from the first step.
+
+  *Step 3.* $\mathcal O_v$ is compact and open in $K_v$, and $K_v$ is locally compact. For $k\ge0$ let $z_1,\ldots,z_m$ represent the finitely many classes of $\mathcal O/P^k$. By the second step $\mathcal O_v$ is contained in the union of the balls $\{x:|x-z_i|_v\le q^{-k}\}$. So $\mathcal O_v$ is totally bounded. It is closed in the complete space $K_v$, so it is complete. By [[top.compact.three-forms]] it is compact. The values of $|\cdot|_v$ on $K_v$ are $0$ and powers of $q$. So $\mathcal O_v=\{x:|x|_v<q\}$ is open. The sets $x+\mathcal O_v$ are compact neighbourhoods. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.completions
+requires:
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: Compute with the exponents of prime ideals.
+- atom: nt.units.integers
+  capability: apply
+  reason: Know that the quotient by an ideal is finite.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Use that complete and totally bounded sets are compact.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $y\in K$ with $|y|_v\le1$ and $k\ge0$ there is $z\in\mathcal O$ with $|y-z|_v\le q^{-k}$.
+  title: Elements of the field
+- id: s2
+  output: For every $x\in\mathcal O_v$ and $k\ge0$ there is $z\in\mathcal O$ with $|x-z|_v\le q^{-k}$.
+  title: Elements of the completion
+  after:
+  - s1
+- id: s3
+  output: $\mathcal O_v$ is compact and open in $K_v$, and $K_v$ is locally compact.
+  title: Compact and open
+  after:
+  - s2
+hypotheses:
+- hypothesis: $v$ is a finite place
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Adeles/Completions.lean
+  declaration: Arche.Lessons.Adeles.Completions.completions
+  scope: 'Parts (a) and (b) for every finite place of a number field, with Mathlib''s completion and ring of integers
+    and the normalised absolute value N(P)^(-v_P). The three steps are followed: the ideal of denominators is the
+    product of the powers of the primes where y is not integral, an element b of it outside P is inverted modulo
+    P^k, density passes to the completion, and finitely many remainders give a totally bounded, complete, hence
+    compact ring. Openness is read off from the values of the absolute value.'

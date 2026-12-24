@@ -11,18 +11,25 @@ body: |-
 
   *The argument*
 
-  A set $I$ is a certificate, so the problem is in $\mathbf{NP}$. Let clauses $c_1,\ldots,c_m$ with at most three different literals in the variables $v_1,\ldots,v_n$ be given, where no clause contains both $v$ and $\overline v$. Let $n\ge1$. For $n=0$ add a variable that occurs in no clause.
+  A set $I$ is a certificate, so the problem is in $\mathbf{NP}$. Let clauses $c_1,\ldots,c_m$ with at most three different literals in the variables $v_1,\ldots,v_n$ be given. By [[logic.complexity.three-sat]] and [[logic.complexity.np-facts]] it is enough to reduce this problem to SUBSET-SUM. If there is a clause without literals, take the instance with no numbers and $s=1$, whose answer is no. Let $n\ge1$. For $n=0$ add a variable that occurs in no clause.
 
-  *Step 1.* Define numbers with $n+m$ decimal digits, one for each variable and one for each clause. For each literal $l\in\{v_i,\overline{v_i}\}$ let $a_l$ have the digit $1$ at the place of $v_i$ and at the places of the clauses that contain $l$, and $0$ elsewhere. For each clause $c_j$ take two numbers $b_j=b_j'$ with a single digit $1$ at the place of $c_j$. Let $s$ have the digit $1$ at the places of the variables and $3$ at the places of the clauses. In each place the sum of all digits of all these numbers is at most $5$. So no carries occur.
+  *Step 1.* Define numbers with $n+m$ decimal digits, one for each variable and one for each clause. For each literal $l\in\{v_i,\overline{v_i}\}$ let $a_l$ have the digit $1$ at the place of $v_i$ and at the places of the clauses that contain $l$, and $0$ elsewhere. For each clause $c_j$ take two numbers $b_j=b_j'$ with a single digit $1$ at the place of $c_j$. Let $s$ have the digit $1$ at the places of the variables and $3$ at the places of the clauses. In each place the sum of all digits of all these numbers is at most $5$. So no carries occur. There are $2n+2m$ numbers besides $s$, so all of them can be written down in polynomial time.
 
   *Step 2.* Some of the numbers have the sum $s$ if and only if all clauses can be made true. The digit of $v_i$ says that exactly one of $a_{v_i}$ and $a_{\overline{v_i}}$ is chosen. This means a choice of truth values. The digit of $c_j$ is the number of true literals in $c_j$ plus $0$, $1$ or $2$. It can be made $3$ exactly if at least one literal is true.
 
-  *Step 3.* The second claim holds. For $i=0,\ldots,r$ find the set $S_i$ of all sums $\le s$ that can be formed from $a_1,\ldots,a_i$: $S_i=S_{i-1}\cup\{x+a_i:x\in S_{i-1},\ x+a_i\le s\}$. $\blacksquare$
+  *Step 3.* The second claim holds. For $i=0,\ldots,r$ find the set $S_i$ of all sums $\le s$ that can be formed from $a_1,\ldots,a_i$. It is $S_0=\{0\}$ and $S_i=S_{i-1}\cup\{x+a_i:x\in S_{i-1},\ x+a_i\le s\}$. Keep $S_i$ as a table with one entry for each of $0,1,\ldots,s$. For each $i\ge1$ one runs over the table once, with a fixed number of additions and comparisons for each entry. As $s+1\le2s$, there are at most $C\,r\,s$ of them. The answer is yes exactly if $s\in S_r$. For $r=1$, $a_1=1$ and $s=2^d$ the input has a length of at most $C'(d+1)$, but $r\,s=2^d$. So the bound is no polynomial in this length. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
 proves: logic.complexity.subset-sum
+requires:
+- atom: logic.complexity.three-sat
+  capability: apply
+  reason: Start from a problem that is known to be NP-complete.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: Pass NP-completeness on by a reduction.
 parts:
 - id: idea
   title: The idea
@@ -40,3 +47,18 @@ steps:
 - id: s3
   output: The second claim holds.
   title: A table
+lean:
+  path: lean/Arche/Lessons/Complexity/SubsetSum.lean
+  declaration: Arche.Lessons.Complexity.SubsetSum.subset_sum
+  scope: 'All claims. SUBSET-SUM is NP-complete for Mathlib''s finite stack machines (FinTM2) with TauCeti''s classes;
+    the input is one word with s and then the list of the positive numbers, all in binary form and delimited. The
+    numbers are those of step 1, with one decimal digit for each variable and each clause, and the equivalence is
+    proved digit by digit as in step 2; that no carries occur is used in the form that every sum of digits is below
+    10, not with the bound 5. A machine writes the numbers in binary form in polynomial time. Formulas with an empty
+    clause and words that are no 3-SAT formulas go to the fixed instance with no numbers and s = 1. The second claim
+    is proved for an explicit procedure with tables of truth values for S_0 = {0}, S_1, ..., S_r, in which every
+    addition and comparison is counted, those of the loop counter included: at most 12 r s; reading and writing
+    table entries is not counted, and this is a count of operations, not of machine steps. For no C > 0 is C r s
+    bounded by a polynomial in the length of the input, and neither is the number of operations that are made; this
+    is shown with the single number 1 and s = 2^d. If s has l digits, then 2^(l-1) <= s < 2^l. The class P for these
+    machines is the same as for the tape machines of the atom logic.complexity.machine (Models.inP_iff in Models.lean).'

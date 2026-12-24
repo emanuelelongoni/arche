@@ -1,0 +1,28 @@
+id: grp.permutation-groups.product-action
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: When the product action is primitive
+gist: The action of a wreath product on choices of one point in each copy is primitive exactly if the first group
+  is primitive with a stabiliser that moves something and the second group is transitive.
+body: |-
+  Let $K$ act on a set $Y$ with at least two points, and let $H$ act on a finite set $I$ with at least two points. The product action of $K^I\rtimes H$ on $Y^I$ is primitive if and only if the following three conditions hold.
+
+  1. $K$ acts primitively on $Y$.
+  2. For $y\in Y$ the stabiliser $K_y$ does not fix every point of $Y$.
+  3. $H$ acts transitively on $I$.
+
+  If $K$ is a group of permutations of $Y$ and acts primitively, then condition 2 says that $K$ is not regular. It excludes only the cyclic groups of prime order.
+
+  For example, let $n\ge3$ and $r\ge2$. The wreath product of $S_n$ and $S_r$ acts primitively on the $n^r$ lists of length $r$ with entries in $\{1,\ldots,n\}$. For $n=2$ it does not: the list and its complement form an invariant partition of the $2^r$ lists.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.wreath-actions
+  capability: read
+  reason: Know the product action.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know primitive actions.

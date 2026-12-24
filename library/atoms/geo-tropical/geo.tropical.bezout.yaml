@@ -1,0 +1,27 @@
+id: geo.tropical.bezout
+kind: statement
+cluster: geo-tropical
+status: draft
+title: Bézout's theorem for tropical curves
+gist: Two plane tropical curves that cross only inside their edges meet in as many points as the product of the
+  degrees says, if each point is counted with a determinant.
+body: |-
+  Let $f$ and $g$ be tropical polynomials in two variables with the degrees $d\ge1$ and $e\ge1$. For $w\in\mathbb R^2$ let $\Delta_w(f)$ and $\Delta_w(g)$ be the convex hulls of the exponents at which the minima are attained at $w$. Suppose that the curves meet *transversally*: for every $w\in C_f\cap C_g$ the sets $\Delta_w(f)$ and $\Delta_w(g)$ are segments that are not parallel. If $s$ and $t$ are the differences of the ends of these segments, let
+  $$m(w)=|\det(s,t)|=|s_1t_2-s_2t_1|.$$
+
+  Then $C_f\cap C_g$ is finite, and
+  $$\sum_{w\in C_f\cap C_g}m(w)=de.$$
+
+  If $C_f$ and $C_g$ have the weights $\omega$ and $\omega'$ at $w$ and the primitive directions $\delta$ and $\delta'$ there, then $m(w)=\omega\omega'|\det(\delta,\delta')|$. So a point can count more than once although the curves cross there.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.tropical.curve
+  capability: read
+  reason: Know degrees, edges and weights of tropical curves.
+relations:
+- relation: same-idea-as
+  target: geo.plane-curves.bezout
+  reason: There the multiplicities come from the local rings of two algebraic curves.

@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.zoo.dn
+  capability: read
+  reason: Its number of classes and its centre depend on the parity of n.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The second way uses the order of the centre.

@@ -1,0 +1,25 @@
+id: grp.hyperbolic.thin
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Thin triangles
+gist: In a space with geodesics the inequality for four points says the same as that each side of a triangle runs
+  near the other two.
+body: |-
+  A *triangle* in a metric space consists of three points and three geodesics, one between each two of the points. Let $\eta\ge0$. The triangle is *$\eta$-thin* if each point of each side has a distance of at most $\eta$ from some point of one of the other two sides.
+
+  (a) In a $\delta$-hyperbolic space all triangles are $(4\delta+1)$-thin.
+
+  (b) If a metric space $X$ has geodesics and all triangles in $X$ are $\eta$-thin, then $X$ is $(3\eta+2)$-hyperbolic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know hyperbolic spaces and geodesics.
+relations:
+- relation: illuminates
+  target: x.geo.hyperbolic.thin
+  reason: There the triangles of the hyperbolic plane are shown to contain no large discs.

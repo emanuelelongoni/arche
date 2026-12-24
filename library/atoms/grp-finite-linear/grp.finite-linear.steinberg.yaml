@@ -1,0 +1,27 @@
+id: grp.finite-linear.steinberg
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: The Steinberg representation
+gist: The functions on the projective line with sum zero form an irreducible representation, and it can be twisted
+  by the determinant.
+body: |-
+  Let $F$ be a finite field with $q$ elements and $G=GL_2(F)$. Let $\operatorname{St}$ be the representation of $G$ on the functions $f$ on the set of the $q+1$ lines through $0$ in $F^2$ with $\sum_Lf(L)=0$, with $(gf)(L)=f(g^{-1}L)$. For a character $\alpha$ of $F\setminus\{0\}$ let $\operatorname{St}_\alpha$ be the same space on which $g$ acts as $\alpha(\det g)\,g$.
+
+  (a) $I(\alpha,\alpha)\cong(\alpha\circ\det)\oplus\operatorname{St}_\alpha$.
+
+  (b) $\operatorname{St}_\alpha$ is irreducible of the degree $q$. Its character has the values
+  $$\begin{array}{c|c|c|c}a\cdot1&u_a&d_{a,b}\ (a\ne b)&m_z\ (z\notin F)\\\hline q\,\alpha(a^2)&0&\alpha(ab)&-\alpha(z^{q+1})\end{array}$$
+
+  (c) The $q-1$ representations $\alpha\circ\det$ of the degree $1$ are pairwise not isomorphic, and so are the $q-1$ representations $\operatorname{St}_\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.setting
+  capability: read
+  reason: Know the representations of the principal series.
+- atom: grp.finite-linear.classes
+  capability: read
+  reason: Know representatives of the conjugacy classes.

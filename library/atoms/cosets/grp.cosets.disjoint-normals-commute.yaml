@@ -10,6 +10,12 @@ body: |-
   3. In particular, if $N$ and $M$ are finite of coprime orders, they commute elementwise.
 
   Both subgroups must be normal: [[grp.cosets.false-disjoint-subgroups-commute]] has one normal and one not. No finiteness is assumed in parts 1 and 2.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/DisjointNormalsCommute.lean
+  declaration: Arche.Lessons.Cosets.Statements.DisjointNormalsCommute.disjointNormalsCommute
+  scope: For two normal subgroups of an arbitrary group, the theorem puts each explicit commutator in the subgroup
+    meet and gives elementwise commutation when that meet is bottom, the identity subgroup. The coprime-orders conclusion
+    alone assumes finiteness of both subgroups and uses their natural-number cardinalities.
 source:
   path: lessons/groups/cosets/09-normal-calculus.md
   first: 224
@@ -21,3 +27,7 @@ relations:
   target: grp.series.minimal-normal-subgroups-commute
   reason: Two different minimal normal subgroups meet only in the identity, so they commute elementwise
     by this theorem; this is part (b) of x.grp.cosets.normal-calculus.19.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis is that both subgroups are normal.

@@ -1,0 +1,31 @@
+id: nt.analytic.prime-number-theorem.comparison
+kind: comparison
+cluster: nt-elementary-primes
+status: draft
+title: Two proofs of the prime number theorem
+gist: One proof looks at the zeta function on a line in the complex plane, and the other never leaves the real numbers.
+body: |-
+  Both proofs show that the relative error in a weighted count of the primes tends to $0$. Both use that $\psi$ is increasing. So if $\psi(x)/x$ is large at one point, it stays large for a while to the right. If it is small at one point, it was small for a while to the left. Upwards $\psi$ can jump, so this alone does not bound the growth of the error. The elementary proof has such a bound as well, and it comes from Selberg's formula.
+
+  *The source of the information.* In [[nt.analytic.prime-number-theorem.proof]] it is the zeta function. This function has no zeros on the line with real part $1$. A theorem about holomorphic functions turns this into a convergent integral. In [[nt.analytic.prime-number-theorem.proof-elementary]] it is the formula of Selberg [[nt.elementary-primes.selberg]]. It is proved with finite sums only.
+
+  *What remains to be excluded.* Selberg's formula alone would allow the relative error to swing between two values such as $1$ and $-1$. That this does not happen follows from the bounded integrals of the error and from its slow change. In the first proof the convergence of the integral already excludes it.
+
+  *Length and reach.* The first proof is shorter once the facts on the zeta function are known, and those facts lead further, to primes in progressions and to better error terms. The second one is called elementary because it uses no complex numbers. It is not simpler. It gives no good error term in this form.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- nt.analytic.prime-number-theorem.proof-elementary
+requires:
+- atom: nt.analytic.prime-number-theorem
+  capability: read
+  reason: Know the theorem.
+- atom: nt.elementary-primes.selberg
+  capability: read
+  reason: Know the formula on which the second proof rests.
+relations:
+- relation: illuminates
+  target: nt.analytic.prime-number-theorem.proof
+  reason: It names what that proof takes from the zeta function.

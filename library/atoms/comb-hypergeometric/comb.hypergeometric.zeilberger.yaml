@@ -1,0 +1,32 @@
+id: comb.hypergeometric.zeilberger
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: Sums satisfy recurrences
+gist: For a large class of terms with two variables the sum over one of them satisfies a linear recurrence with
+  polynomial coefficients, and a second function proves it.
+body: |-
+  (Zeilberger) Let $K$ be a field of characteristic $0$. Let $P\in K[n,k]$ be a polynomial, $P\ne0$, and $x\in K$, $x\ne0$. For integers $n,k\ge0$ let
+  $$F(n,k)=P(n,k)\,x^k\,\frac{\prod_{i=1}^p(a_in+b_ik+c_i)!}{\prod_{j=1}^q(u_jn+v_jk+w_j)!},$$
+  and let $F(n,k)=0$ for $n\ge0$ and integers $k<0$. Here all $a_i,b_i,c_i,u_j,v_j,w_j$ are integers with $a_i\ge1$, $b_i\ge0$ and $c_i\ge0$. One of the factors in the denominator is $k!$, and at least one other factor has $v_j<0$. So for each $n$ only finitely many $F(n,k)$ are not $0$. Let
+  $$S(n)=\sum_kF(n,k),\qquad I=\sum_{i=1}^pb_i+\sum_{j=1}^q|v_j|.$$
+
+  (a) There are polynomials $A_0,\ldots,A_I\in K[n]$, not all $0$, and a function $G(n,k)$ such that for all large $n$ and all integers $k$
+  $$\sum_{i=0}^IA_i(n)F(n+i,k)=G(n,k+1)-G(n,k),$$
+  where $G(n,k)$ is a sum of finitely many terms $\beta(n)F(n+i,k+j)$ with $0\le i\le I$, $j\ge0$ and $\beta\in K[n]$.
+
+  (b) For all large $n$ we have $\displaystyle\sum_{i=0}^IA_i(n)S(n+i)=0$.
+
+  For example $\binom nk^2\binom{n+k}k^2=\frac{(n+k)!^2}{k!^4\,(n-k)!^2}$ is such a term. The theorem gives a recurrence of length at most $I=8$. There is one of the length $2$, see [[comb.hypergeometric.apery]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know factorials of negative numbers and hypergeometric terms.
+relations:
+- relation: illuminates
+  target: comb.hypergeometric.apery
+  reason: There the recurrence of one such sum is written down.

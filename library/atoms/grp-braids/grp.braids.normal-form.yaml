@@ -1,0 +1,29 @@
+id: grp.braids.normal-form
+kind: statement
+cluster: grp-braids
+status: draft
+title: Normal form and word problem
+gist: Every braid with at least two strands is, in exactly one way, a power of the half twist followed by permutation braids that are as large
+  as possible.
+body: |-
+  Let $n\ge1$. A sequence $(w_1,\ldots,w_m)$ in $S_n$ is *left-weighted* if for all $k<m$ every $s_i$ that is a prefix of $w_{k+1}$ satisfies $\ell(w_ks_i)<\ell(w_k)$.
+
+  (a) If $n\ge2$, then for every $b\in B_n$ there are exactly one integer $k$ and exactly one left-weighted sequence $(w_1,\ldots,w_m)$ with $m\ge0$ and $w_1,\ldots,w_m\in S_n\setminus\{1,w_0\}$ such that
+  $$b=\Delta^k\,r(w_1)\cdots r(w_m).$$
+
+  (b) Two positive words are equal in $B_n$ if and only if one becomes the other by finitely many applications of Artin's relations, without the use of inverse letters.
+
+  (c) There is an algorithm that decides for two words in the $\sigma_i^{\pm1}$ whether they are equal in $B_n$.
+
+  For $n=1$ the group is trivial and $\Delta=1$, so the exponent $k$ is not determined.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.garside
+  capability: read
+  reason: Know the half twist and divisibility of positive braids.
+- atom: grp.free.word-problem
+  capability: read
+  reason: Know what a solution of the word problem is.

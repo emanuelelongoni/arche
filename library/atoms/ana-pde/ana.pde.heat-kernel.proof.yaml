@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* We have $\int K_t=1$ and $\partial_tK_t=\Delta K_t$. The integral is a product of $n$ integrals of the form $\frac1{\sqrt{4\pi t}}\int e^{-s^2/(4t)}ds=1$. And $\partial_tK_t=\bigl(\frac{|x|^2}{4t^2}-\frac n{2t}\bigr)K_t$. From $\partial_iK_t=-\frac{x_i}{2t}K_t$ we get $\partial_i^2K_t=\bigl(\frac{x_i^2}{4t^2}-\frac1{2t}\bigr)K_t$. Add over $i$.
 
-  *Step 2.* The function $u$ has continuous partial derivatives of all orders and solves the equation. Every partial derivative of $K_t(x)$ is a polynomial in $x$ and $\frac1t$ times powers of $t^{-1/2}$ and $K_t(x)$. For $(x,t)$ in a small closed ball with $t>0$ these derivatives of $K_t(x-y)$ are bounded by an integrable function of $y$. So one may differentiate under the integral. The bound $|u|\le\sup|f|$ follows from $K_t>0$ and $\int K_t=1$. If $f\ge0$ and $f\ne0$, then $f>0$ on some ball, and the integral is positive.
+  *Step 2.* The function $u$ has continuous partial derivatives of all orders and solves the equation. Every partial derivative of $K_t(x)$ is a polynomial in $x$ and $\frac1t$ times powers of $t^{-1/2}$ and $K_t(x)$. Let $|x|\le R$ and $a\le t\le b$ with $0<a<b$. Then $|x-y|^2\ge\frac{|y|^2}2-R^2$, so $e^{-|x-y|^2/(4t)}\le e^{R^2/(4a)}e^{-|y|^2/(8b)}$, and each derivative of $K_t(x-y)$ in $x$ and $t$ is at most $C(1+|y|)^me^{-|y|^2/(8b)}$ in absolute value, with numbers $C$ and $m$ that do not depend on $x$, $t$ and $y$. This function of $y$ is integrable, also after multiplication by $\sup|f|$. By [[ana.measure.dominated]] one may differentiate under the integral as often as one likes, and the derivatives are continuous. By the first step $\frac{\partial u}{\partial t}=\Delta u$. The bound $|u|\le\sup|f|$ follows from $K_t>0$ and $\int K_t=1$. If $f\ge0$ and $f\ne0$, then $f>0$ on some ball because $f$ is continuous. The integrand is at least $0$ everywhere and positive on this ball, so the integral is positive.
 
   *Step 3.* The convergence holds. With $y=x-\sqrt tz$ we get
   $$u(x,t)-f(x)=\int K_1(z)\bigl(f(x-\sqrt tz)-f(x)\bigr)dz.$$
@@ -49,3 +49,14 @@ steps:
   title: The beginning
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Pde/HeatSolution.lean
+  declaration: Arche.Lessons.Pde.HeatSolution.heatKernel
+  scope: 'The full statement for every n and every bounded continuous f on R^n (coordinates Fin n → R, |x|² the
+    sum of squares): u is smooth of all orders jointly in (x,t) for t > 0, its time derivative is the sum of its
+    own second partial derivatives, |u| ≤ sup |f|, u(·,t) → f uniformly on every bounded set as t → 0+, and u >
+    0 if f ≥ 0 and f ≠ 0. As in the prose: product formula and direct differentiation for the kernel (HeatKernel.lean);
+    every derivative is a polynomial in x and 1/t times the kernel, is dominated by a Gaussian for |x| ≤ R and a
+    ≤ t ≤ b, and one differentiates under the integral by induction on the order (HeatSmooth.lean, where the power
+    (1+|y|)^m is absorbed in the Gaussian and R bounds the maximum norm); then y = x - √t z and uniform continuity
+    on a ball.'

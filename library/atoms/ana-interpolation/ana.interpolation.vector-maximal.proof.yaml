@@ -1,0 +1,63 @@
+id: ana.interpolation.vector-maximal.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Test with one function and use it as a weight
+gist: The norm of the sum is computed with a test function, which becomes a weight in the inequality for each single
+  function.
+body: |-
+  *The idea*
+
+  Let $s$ be dual to $\frac pr$. The norm of $\sum(Mf_j)^r$ in $L^{p/r}$ is the supremum of its integrals against functions $w\ge0$ with $\|w\|_s\le1$. For each $w$ the weighted inequality moves $M$ from $f_j$ to $w$. There is only one $w$ for all $j$.
+
+  *The argument*
+
+  *Step 1.* The inequality holds for $p=r$. By (b) of [[ana.interpolation.weighted-maximal]] with $w=1$ we have $\int(Mf_j)^r\le C\int|f_j|^r$ for all $j$. We add these inequalities.
+
+  *Step 2.* The inequality holds for $p>r$. Let $g=\sum_j|f_j|^r$ and $h=\sum_j(Mf_j)^r$. Let $\frac1s+\frac rp=1$, so $1<s<\infty$. Let $w\ge0$ be measurable with finite values and $\|w\|_s\le1$. By [[ana.measure.monotone]], (b) of [[ana.interpolation.weighted-maximal]] and Hölder's inequality
+  $$\int hw=\sum_j\int(Mf_j)^rw\le C_1\sum_j\int|f_j|^r\,Mw=C_1\int g\,Mw\le C_1\|g\|_{p/r}\,\|Mw\|_s\le C_1C_2\,\|g\|_{p/r},$$
+  where $C_2$ is the constant of (b) of [[ana.sobolev.marcinkiewicz]] for the exponent $s$. The supremum over all these $w$ is at least $\|h\|_{p/r}$, also if this is $\infty$. To see this, let $q=\frac pr$, and let $v_j=\min(h,j)$ on the ball $B(0,j)$ and $v_j=0$ elsewhere. If $\|v_j\|_q>0$, take $w=v_j^{q-1}/\|v_j\|_q^{q-1}$. Then $\|w\|_s=1$, because $(q-1)s=q$, and $\int hw\ge\int v_jw=\|v_j\|_q$. By [[ana.measure.monotone]] $\|v_j\|_q$ increases to $\|h\|_q$. So $\|h\|_{p/r}\le C_1C_2\|g\|_{p/r}$. The $r$-th root is the claim, with $C=(C_1C_2)^{1/r}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.vector-maximal
+requires:
+- atom: ana.interpolation.weighted-maximal
+  capability: apply
+  reason: Bound each function with a common weight.
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Bound the maximal function of the test function.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Exchange sums and integrals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The inequality holds for $p=r$.
+  title: Equal exponents
+- id: s2
+  output: The inequality holds for $p>r$.
+  title: A larger outer exponent
+hypotheses:
+- hypothesis: r is greater than 1
+  used_in:
+  - s1
+  - s2
+- hypothesis: r is at most p, and p is finite
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/VectorMaximal.lean
+  declaration: Arche.Lessons.Interpolation.VectorMaximal.certificate
+  scope: The inequality for every sequence of measurable complex functions on real n-space and 1 < r <= p < infinity,
+    with a constant chosen before the sequence; both sides are the norms as numbers in [0,infinity]. For p = r the
+    certified weighted inequality with w = 1 is summed. For p > r one test function w with norm at most 1 in the
+    dual space is the weight for all j, followed by Hölder and the unweighted bound of Mw. That the supremum over
+    the test functions with finite values is the norm, also if it is infinite, is proved here by cutting off on
+    a sigma-finite space.

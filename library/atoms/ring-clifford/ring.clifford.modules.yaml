@@ -1,0 +1,25 @@
+id: ring.clifford.modules
+kind: statement
+cluster: ring-clifford
+status: draft
+title: The smallest modules
+gist: Real spaces with a given number of anticommuting square roots of minus one have dimensions that are multiples
+  of a power of two.
+body: |-
+  For $n\ge0$ define $d_n$ by
+  $$d_0=1,\quad d_1=2,\quad d_2=d_3=4,\quad d_4=d_5=d_6=d_7=8,\quad d_{n+8}=16\,d_n.$$
+  Let $m\ge1$ and $n\ge0$. The following are equivalent.
+
+  (1) $d_n$ divides $m$.
+
+  (2) There is a module over $C_n$ whose real dimension is $m$.
+
+  (3) There are real $m\times m$ matrices $J_1,\ldots,J_n$ with $J_i^2=-1$ and $J_iJ_l=-J_lJ_i$ for $i\ne l$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.small
+  capability: read
+  reason: Know the algebras up to eight generators.

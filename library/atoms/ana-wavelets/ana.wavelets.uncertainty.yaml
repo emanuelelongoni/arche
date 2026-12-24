@@ -1,0 +1,22 @@
+id: ana.wavelets.uncertainty
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: Heisenberg's inequality for a function and its transform
+gist: A function and its transform cannot both be concentrated near a point.
+body: |-
+  Let $f\in L^2(\mathbb R)$ with the transform $\hat f$, and let $a,b\in\mathbb R$. If the two integrals on the right side are finite, then
+  $$\int|f(x)|^2dx\le4\pi\Bigl(\int(x-a)^2|f(x)|^2dx\Bigr)^{1/2}\Bigl(\int(\xi-b)^2|\hat f(\xi)|^2d\xi\Bigr)^{1/2}.$$
+  For $f(x)=e^{-\pi x^2}$ and $a=b=0$ there is equality.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know Plancherel's theorem.
+relations:
+- relation: generalises
+  target: ana.hilbert.uncertainty
+  reason: There the function is continuously differentiable and the derivative takes the place of the transform.

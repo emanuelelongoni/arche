@@ -1,0 +1,30 @@
+id: geo.tropical.kapranov
+kind: statement
+cluster: geo-tropical
+status: draft
+title: Kapranov's theorem
+gist: The points where a tropical polynomial in several variables has two smallest terms are the valuations of the
+  zeros of the polynomial.
+body: |-
+  Let $K$ be an algebraically closed field with a valuation $v:K\to\mathbb R\cup\{\infty\}$ whose value group $\Gamma=v(K\setminus\{0\})$ is not $\{0\}$. Let $n\ge1$, and let $F=\sum_{u\in A}c_uX^u$ be a polynomial in $n$ variables, with a finite nonempty set $A\subset\mathbb Z_{\ge0}^n$, $X^u=X_1^{u_1}\cdots X_n^{u_n}$ and all $c_u\ne0$. The *tropical hypersurface* $T(F)$ is the set of all $w\in\mathbb R^n$ for which
+  $$\min_{u\in A}\bigl(v(c_u)+u_1w_1+\cdots+u_nw_n\bigr)$$
+  is attained for at least two $u\in A$.
+
+  (a) A point $w\in\Gamma^n$ lies in $T(F)$ if and only if there is $z\in K^n$ with $F(z)=0$ and $v(z_i)=w_i$ for $i=1,\ldots,n$.
+
+  (b) $T(F)$ is the closure of $\{(v(z_1),\ldots,v(z_n)):z\in(K\setminus\{0\})^n,\ F(z)=0\}$ in $\mathbb R^n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.valuation
+  capability: read
+  reason: Know valuations and the value group.
+- atom: geo.tropical.semiring
+  capability: read
+  reason: Know tropical polynomials.
+relations:
+- relation: generalises
+  target: geo.tropical.valuations
+  reason: In one variable this is the description of the valuations of the roots.

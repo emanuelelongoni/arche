@@ -34,6 +34,15 @@ requires:
 - atom: grp.classification.order-up-to-7
   capability: read
   reason: Every group on the list of order less than 6 is abelian, so none of them is a smaller witness.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Square (1 3) and (1 2 3) to get products in different cosets.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: 'Minimality: in an abelian group every subgroup is normal.'
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: 'Minimality: for a normal subgroup the rule is well defined.'
 relations:
 - relation: uses
   target: grp.cosets.pair-residues-quaternions-and-s3

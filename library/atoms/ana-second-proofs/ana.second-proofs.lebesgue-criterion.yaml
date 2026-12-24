@@ -1,0 +1,25 @@
+id: ana.second-proofs.lebesgue-criterion
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: Which functions are Riemann integrable?
+gist: Only the size of the set of discontinuities matters, and it has to be a null set.
+body: |-
+  A set $N\subseteq\mathbb R$ is a *null set* if for every $\eta>0$ there are finitely or countably many open intervals whose union contains $N$ and whose lengths have a sum of at most $\eta$.
+
+  (Lebesgue) Let $a<b$ and let $f:[a,b]\to\mathbb R$ be bounded. Then $f$ is Riemann integrable if and only if the set of the points of $[a,b]$ at which $f$ is not continuous is a null set.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know upper and lower sums.
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know continuity at a point.
+relations:
+- relation: illuminates
+  target: ana.integral.eg-popcorn
+  reason: That function is discontinuous at every rational number, and the rational numbers form a null set.

@@ -72,3 +72,14 @@ steps:
 - id: s6
   output: The statement on partitions follows.
   title: Partitions
+lean:
+  path: lean/Arche/Lessons/QSeries/RogersRamanujan.lean
+  declaration: Arche.Lessons.QSeries.RogersRamanujan.rogersRamanujan
+  scope: Both identities between power series over an arbitrary field, with convergence of every coefficient of
+    sum and product, and both statements on partitions as equalities of numbers of Mathlib's partitions. The steps
+    are those of the prose, in RogersRamanujanFinite.lean (largest rectangle, lowering of a, the sums for a = 1/2,
+    the finite identities), RogersRamanujanLimit.lean (limit and triple product) and RogersRamanujan.lean (subtraction
+    of 1, 3, 5, … or 2, 4, 6, …). S_N(a,x) is defined only for x = -q^(j/2) and is used for odd 2a and odd j, so
+    that all exponents of q are integers; the rectangle step is first proved for a bounded number of rows; the triple
+    product and the Gaussian polynomials are imported from their Archē certificates, and the generating function
+    of partitions with restricted parts from Mathlib.

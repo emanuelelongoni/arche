@@ -1,0 +1,28 @@
+id: ana.wavelets.daubechies-function
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: A continuous solution of a scaling equation
+gist: A function with values on three unit intervals is built from one function on a single interval that repeats
+  itself at half the size.
+body: |-
+  Let $c_0=\frac{1+\sqrt3}4$, $c_1=\frac{3+\sqrt3}4$, $c_2=\frac{3-\sqrt3}4$ and $c_3=\frac{1-\sqrt3}4$.
+
+  (a) There is exactly one continuous function $u:[0,1]\to\mathbb R$ with
+  $$u\Bigl(\frac y2\Bigr)=c_0\,u(y),\qquad u\Bigl(\frac{1+y}2\Bigr)=c_3\,u(y)+c_0\,(y+2c_0)\qquad\text{for }0\le y\le1.$$
+  It satisfies $u(0)=0$ and $u(1)=2c_0$.
+
+  (b) For $0\le y\le1$ let
+  $$\varphi(y)=u(y),\qquad\varphi(1+y)=2c_0+y-2u(y),\qquad\varphi(2+y)=2c_3-y+u(y),$$
+  and let $\varphi(x)=0$ for $x\notin[0,3]$. Then $\varphi:\mathbb R\to\mathbb R$ is well defined and continuous, and for all $x\in\mathbb R$
+  $$\varphi(x)=\sum_{n=0}^3c_n\,\varphi(2x-n),\qquad\sum_{k\in\mathbb Z}\varphi(x-k)=1,\qquad\sum_{k\in\mathbb Z}k\,\varphi(x-k)=x-\frac{3-\sqrt3}2.$$
+
+  (Daubechies)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.contraction
+  capability: read
+  reason: Know contractions.

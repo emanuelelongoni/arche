@@ -1,0 +1,22 @@
+id: ana.wavelets.derivative
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: A derivative from the size of the frequencies
+gist: If the transform of a function decays well enough, the function is an integral of a square integrable function.
+body: |-
+  Let $f\in L^2(\mathbb R)$ with the transform $\hat f$, and suppose $\int\xi^2|\hat f(\xi)|^2\,d\xi<\infty$. Then there are a continuous function $f_0$ that is equal to $f$ almost everywhere and a function $k\in L^2(\mathbb R)$ with
+  $$f_0(y)-f_0(x)=\int_x^yk(t)\,dt\quad\text{for all }x\le y,\qquad\int|k|^2=4\pi^2\int\xi^2|\hat f(\xi)|^2\,d\xi.$$
+  Moreover $f_0(x)\to0$ for $|x|\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know that the transform is defined on all square integrable functions.
+relations:
+- relation: generalises
+  target: ana.transform.rules
+  reason: There the function is assumed to be smooth and to decay fast.

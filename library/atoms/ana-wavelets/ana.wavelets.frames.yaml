@@ -1,0 +1,33 @@
+id: ana.wavelets.frames
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: Frames and dual frames
+gist: A family with more vectors than necessary still gives stable coordinates, and there is a best choice among
+  them.
+body: |-
+  Let $H$ be a Hilbert space and $0<A\le B$. A family $(e_i)_{i\in I}$ in $H$ is called a *frame* with the bounds $A$ and $B$ if
+  $$A\|x\|^2\le\sum_{i\in I}|\langle x,e_i\rangle|^2\le B\|x\|^2\qquad\text{for all }x\in H.$$
+  Let $(e_i)$ be such a frame.
+
+  (a) For each $x\in H$ the series $Sx=\sum_i\langle x,e_i\rangle e_i$ converges in every order. The map $S:H\to H$ is linear, continuous, self-adjoint and bijective, and $A\|x\|^2\le\langle Sx,x\rangle\le B\|x\|^2$. It is called the *frame operator*.
+
+  (b) The vectors $\tilde e_i=S^{-1}e_i$ are a frame with the bounds $\frac1B$ and $\frac1A$, the *dual frame*, and for all $x\in H$
+  $$x=\sum_i\langle x,\tilde e_i\rangle\,e_i=\sum_i\langle x,e_i\rangle\,\tilde e_i.$$
+
+  (c) If $x=\sum_ia_ie_i$ with $\sum|a_i|^2<\infty$, then
+  $$\sum_i|a_i|^2=\sum_i|\langle x,\tilde e_i\rangle|^2+\sum_i|a_i-\langle x,\tilde e_i\rangle|^2.$$
+
+  (d) If $A=B=1$ and $\|e_i\|=1$ for all $i$, then $(e_i)$ is an orthonormal basis.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know Hilbert spaces and orthonormal bases.
+relations:
+- relation: generalises
+  target: ana.hilbert.orthonormal
+  reason: An orthonormal basis is a frame with both bounds one.

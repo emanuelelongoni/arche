@@ -1,0 +1,33 @@
+id: ana.fourier-pointwise.gibbs
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: The Gibbs phenomenon
+gist: Near a jump all long partial sums overshoot by more than eight percent of the jump, and the overshoot does
+  not tend to zero.
+body: |-
+  Let $w$ be the periodic function with $w(0)=0$ and $w(x)=\frac12-x$ for $0<x<1$. At $0$ it jumps from $-\frac12$ to $\frac12$. Let
+  $$G=\frac1\pi\int_0^\pi\frac{\sin u}u\,du.$$
+
+  (a) $\displaystyle S_Nw(x)=\sum_{k=1}^N\frac{\sin2\pi kx}{\pi k}$, and $S_Nw(x)\to w(x)$ for every $x$.
+
+  (b) $S_Nw\bigl(\frac1{2N+1}\bigr)\to G$, and $\max_xS_Nw(x)\to G$ for $N\to\infty$.
+
+  (c) $G>0.58$.
+
+  So for all large $N$ the graph of $S_Nw$ rises above $0.58$, although $w<\frac12$ everywhere. For these $N$ every point of $[0,1)$ where $S_Nw$ is largest lies in $(0,\frac1{2N+1}]$. So it moves towards the jump.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.kernel
+  capability: read
+  reason: Know partial sums and their kernel.
+- atom: ana.fourier-pointwise.dini
+  capability: read
+  reason: Know the limit at each single point.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.fejer
+  reason: The averages of the partial sums of a continuous function converge uniformly.

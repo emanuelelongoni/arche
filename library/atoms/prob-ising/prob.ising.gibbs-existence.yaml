@@ -1,0 +1,18 @@
+id: prob.ising.gibbs-existence
+kind: statement
+cluster: prob-ising
+status: draft
+title: The plus measure and the minus measure
+gist: The limits for growing boxes with plus boundary conditions define a Gibbs measure on the infinite grid.
+body: |-
+  Let $d\ge1$, $\beta\ge0$ and $\Lambda_n=\{-n,\ldots,n\}^d$. There is a Gibbs measure $\mu^+$ for $\beta$ with
+  $$\mu^+(f)=\lim_{n\to\infty}\langle f\rangle^+_{\Lambda_n,\beta}\qquad\text{for all local }f,$$
+  and it is the only probability measure with this property. In the same way there is a Gibbs measure $\mu^-$ with $\mu^-(f)=\lim\langle f\rangle^-_{\Lambda_n,\beta}$. For local $f$ and $\hat f(\sigma)=f(-\sigma)$ we have $\mu^-(f)=\mu^+(\hat f)$. Both measures do not change under translations of the grid.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.gibbs-measures
+  capability: read
+  reason: Know local functions and the condition for Gibbs measures.

@@ -1,0 +1,18 @@
+id: geo.triangles.erdos-mordell
+kind: statement
+cluster: geo-triangles
+status: draft
+title: The inequality of Erdős and Mordell
+gist: The distances to the vertices are together at least twice the distances to the sides.
+body: |-
+  Let $P$ be a point inside a triangle $ABC$ or on its boundary. Let $x,y,z$ be the distances of $P$ from the lines $BC$, $CA$, $AB$. Then
+  $$|PA|+|PB|+|PC|\ge2(x+y+z).$$
+  Equality holds exactly if the triangle is equilateral and $P$ is its centre.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the side lines and the incentre.

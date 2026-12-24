@@ -1,0 +1,24 @@
+id: nt.continued-fractions.closest
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: The convergent wins below the next denominator
+gist: No denominator smaller than the next one brings a multiple of the number closer to an integer than the convergent
+  does.
+body: |-
+  Let $\alpha$ be irrational with the convergents $\frac{p_k}{q_k}$, and let $k\ge0$. Let $p$ and $q$ be integers with $1\le q<q_{k+1}$. Then
+  $$|q\alpha-p|\ge|q_k\alpha-p_k|.$$
+
+  The integer $p$ is arbitrary, and $p$ and $q$ may have common divisors. The denominator $q$ may be smaller than $q_k$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the convergents and their denominators.
+relations:
+- relation: same-idea-as
+  target: nt.units.half-square.proof
+  reason: There this inequality is the first step.

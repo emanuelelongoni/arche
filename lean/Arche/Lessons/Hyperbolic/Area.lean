@@ -164,8 +164,12 @@ lemma cap_volume {a b : ℝ} (w : ℍ) (hab : a ≤ b)
     rw [add_sub_cancel_left,mul_pow,mul_pow,← mul_add,le_mul_iff_one_le_right (by positivity)]
     have := norm_nonneg (p : ℂ)
     constructor <;> rintro ⟨⟨h,k⟩,j⟩ <;> refine ⟨⟨by linarith,by linarith⟩,by nlinarith⟩
+  have ms : MeasurableSet (strip l u) := by
+    unfold strip
+    exact (measurableSet_Icc.preimage (by fun_prop : Measurable UpperHalfPlane.re)).inter
+      (measurableSet_le measurable_const (by fun_prop : Measurable (fun z : ℍ => ‖(z : ℂ)‖)))
   have m : volume (w.toSL2R • strip l u) = volume (strip l u) :=
-    measure_smul volume (Matrix.SpecialLinearGroup.mapGL ℝ w.toSL2R) _
+    invariant (Matrix.SpecialLinearGroup.mapGL ℝ w.toSL2R) _ ms
   rw [eq,m,strip_volume ((le_div_iff₀ hw).2 (by nlinarith))
     ((div_le_iff₀ hw).2 (by nlinarith)) (div_le_div_of_nonneg_right (by linarith) hw.le)]
   unfold θ arccos
@@ -196,14 +200,17 @@ structure Arcs (a b : ℝ) (w v : ℍ) : Prop where
   meet : w.im^2-(b-w.re)^2 = v.im^2-(b-v.re)^2
   third : (b-w.re)^2 < w.im^2
 
+lemma Arcs.order {a b : ℝ} {w v : ℍ} (h : Arcs a b w v) : v.re < w.re := by
+  by_contra! e
+  nlinarith [h.high,h.meet,mul_nonneg (sub_nonneg.mpr h.width.le) (sub_nonneg.mpr e)]
+
+lemma Arcs.subset {a b : ℝ} {w v : ℍ} (h : Arcs a b w v) : cap a b v ⊆ cap a b w := by
+  rintro z ⟨xz,yz⟩
+  exact ⟨xz,by nlinarith [h.meet,mul_nonneg (sub_nonneg.mpr xz.2) (sub_nonneg.mpr h.order.le)]⟩
+
 lemma subtract {a b : ℝ} {w v : ℍ} (h : Arcs a b w v) :
     volume (finiteRegion a b w v) = volume (cap a b w) - volume (cap a b v) := by
-  have sub : cap a b v ⊆ cap a b w := by
-    have order : v.re < w.re := by
-      by_contra! e
-      nlinarith [h.high,h.meet,mul_nonneg (sub_nonneg.mpr h.width.le) (sub_nonneg.mpr e)]
-    rintro z ⟨xz,yz⟩
-    exact ⟨xz,by nlinarith [h.meet,mul_nonneg (sub_nonneg.mpr xz.2) (sub_nonneg.mpr order.le)]⟩
+  have sub := h.subset
   have m : MeasurableSet (cap a b v) := by
     unfold cap
     exact (measurableSet_Icc.preimage (by fun_prop : Measurable UpperHalfPlane.re)).inter
@@ -239,7 +246,7 @@ inductive Triangle : Set ℍ → ℝ → ℝ → ℝ → Prop
   | finite (g : GL (Fin 2) ℝ) {a b : ℝ} {w v : ℍ} (h : Arcs a b w v) :
     Triangle (g • finiteRegion a b w v) (π - θ w a) (θ v a) (θ w b - θ v b)
 
-/-- geo.hyperbolic.area.proof. Angle defect for both coordinate presentations. -/
+/-- Angle defect for both coordinate presentations. Arbitrary corners: `AreaTriangle.area`. -/
 theorem defect {T : Set ℍ} {α β γ : ℝ} (h : Triangle T α β γ) :
     volume T = ENNReal.ofReal (π-α-β-γ) := by
   cases h with

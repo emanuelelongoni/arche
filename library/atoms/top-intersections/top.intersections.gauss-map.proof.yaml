@@ -1,0 +1,60 @@
+id: top.intersections.gauss-map.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by the area of the image of the normal
+gist: The Gauss curvature is the factor by which the normal changes the area.
+body: |-
+  *The idea*
+
+  The integral of $K$ is the area of the image of the normal, counted with signs.
+
+  *The argument*
+
+  *Step 1.* For a patch $X$ with the normal $N$ we have $\det(N,N_s,N_t)=K\,|X_s\times X_t|$. By [[geo.surfaces.curvature]] $N_s=-A(X_s)$ and $N_t=-A(X_t)$ with the shape operator $A$, a linear map of the tangent plane. So $N_s\times N_t=(\det A)\,X_s\times X_t=K\,|X_s\times X_t|\,N$. Take the inner product with $N$.
+
+  *Step 2.* Part (a) holds. A patch has three continuous derivatives, so $N_i$ has two. The $N_i$ are compatible maps to $S^2$. By the first step the regular points in the sense of [[top.intersections.squares]] are the vectors $e$ of the statement, and the sign of the determinant is that of $K_i$. The element of area is $dA_i=|\partial_sX_i\times\partial_tX_i|\,ds\,dt$. So the claims are (a) and (b) of [[top.intersections.sphere-count]].
+
+  *Step 3.* Part (b) holds. The normals $N_i^u$ and their first derivatives are continuous functions of the first two derivatives of $X_i^u$. So (c) of [[top.intersections.sphere-count]] applies. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.gauss-map
+requires:
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Express the derivatives of the normal by the shape operator.
+- atom: top.intersections.sphere-count
+  capability: apply
+  reason: Count the points with a given normal.
+- atom: top.intersections.squares
+  capability: read
+  reason: Know which points of the sphere are regular.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a patch $X$ with the normal $N$ we have $\det(N,N_s,N_t)=K\,|X_s\times X_t|$.
+  title: The determinant
+- id: s2
+  output: Part (a) holds.
+  title: The first part
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The second part
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/VectorFields/GaussMap.lean
+  declaration: Arche.Lessons.VectorFields.GaussMap.gaussMap
+  scope: Parts (a), (b) for finitely many patches (three continuous derivatives, independent tangent vectors) on
+    neighbourhoods of the squares with compatible points and normals. The Gauss curvature is the determinant of
+    the shape operator, which is proved to exist uniquely, and the element of area is √(EG - F²). As in the prose,
+    det(N, N_s, N_t) = K |X_s × X_t| and the theorem on maps to the sphere. That the determinant is the product
+    of the principal curvatures, and the remark on the Euler characteristic, are not formalised.

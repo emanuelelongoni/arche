@@ -1,0 +1,30 @@
+id: x.ring.completion.ten
+kind: problem
+cluster: ring-completion
+status: draft
+title: Numbers that end in themselves
+gist: Integers with infinitely many digits to the left form a ring, and it is not a domain.
+body: |-
+  The square of $25$ ends in $25$, and the square of $76$ ends in $76$. Let $\widehat{\mathbb Z}_{10}$ be the completion of $\mathbb Z$ with respect to the ideal $(10)$. Its elements can be written as decimal numbers with infinitely many digits to the left.
+
+  (a) How many elements $e$ of $\widehat{\mathbb Z}_{10}$ satisfy $e^2=e$, and what are their last four digits?
+
+  (b) Is $\widehat{\mathbb Z}_{10}$ an integral domain?
+
+  (c) Show that $\widehat{\mathbb Z}_{10}$ is isomorphic to the product of the completions of $\mathbb Z$ with respect to $(2)$ and to $(5)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know the completion with respect to an ideal.
+exercises:
+- atom: ring.completion.adic
+  capability: apply
+- atom: ring.crt.product
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

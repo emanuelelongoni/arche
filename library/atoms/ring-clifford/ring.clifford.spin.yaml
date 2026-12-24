@@ -1,0 +1,30 @@
+id: ring.clifford.spin
+kind: statement
+cluster: ring-clifford
+status: draft
+title: The spin groups are double covers of the rotation groups
+gist: Products of an even number of unit vectors act on space as rotations, and two of them give the same rotation
+  exactly if they differ by a sign.
+body: |-
+  Let $n\ge1$. In the algebra $C_n$ let $\operatorname{Spin}(n)$ be the set of all products $v_1v_2\cdots v_{2k}$ with $k\ge0$ and vectors $v_i\in\mathbb R^n$ of length $1$, where the empty product is $1$. Give $C_n\cong\mathbb R^{2^n}$ its usual topology.
+
+  (a) $\operatorname{Spin}(n)$ is a group. For $x\in\operatorname{Spin}(n)$ and $v\in\mathbb R^n$ the element $\pi(x)v=xvx^{-1}$ belongs to $\mathbb R^n$, and $\pi(x)$ is a rotation, that is, an element of $SO(n)$.
+
+  (b) $\pi:\operatorname{Spin}(n)\to SO(n)$ is a surjective homomorphism with the kernel $\{1,-1\}$.
+
+  (c) $\operatorname{Spin}(n)$ is compact, and $\pi$ is a covering with two sheets.
+
+  (d) If $n\ge2$, then $\operatorname{Spin}(n)$ is path connected.
+
+  For $n=1$ the group is $\{1,-1\}$ and $SO(1)$ is trivial. For $n\ge2$ part (d) shows that the covering is not just two copies of $SO(n)$. For $n\ge3$ the group $\operatorname{Spin}(n)$ is also simply connected. This is not proved here, and for $n=2$ it is false, because $\operatorname{Spin}(2)$ is a circle.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.clifford.algebra
+  capability: read
+  reason: Know the algebra $C_n$ with $v^2=-|v|^2$.
+- atom: top.coverings.covering
+  capability: read
+  reason: Know what a covering is.

@@ -1,0 +1,26 @@
+id: logic.modal.frames
+kind: definition
+cluster: logic-modal
+status: draft
+title: Modal formulas and frames
+gist: A box in front of a formula says that it is true in all states that can be seen from the present one.
+body: |-
+  *Modal formulas* are built from variables $p_1,p_2,\ldots$ and $\bot$ (the false) with $\to$ and $\Box$. We use the abbreviations $\neg A=A\to\bot$, $\top=\neg\bot$, $A\lor B=\neg A\to B$, $A\land B=\neg(A\to\neg B)$, $A\leftrightarrow B=(A\to B)\land(B\to A)$ and $\Diamond A=\neg\Box\neg A$. We also write $p,q$ for variables.
+
+  A *frame* $(W,R)$ is a nonempty set $W$ of *states* with any relation $R\subseteq W\times W$. We read $wRv$ as "$w$ sees $v$". A *model* is a frame with a set $V(p)\subseteq W$ for each variable $p$. *Truth at a state*, $w\Vdash A$, is defined by: $w\Vdash p$ if $w\in V(p)$; never $w\Vdash\bot$; $w\Vdash A\to B$ if $w\Vdash A$ does not hold or $w\Vdash B$ holds; and
+  $$w\Vdash\Box A\quad\text{if }v\Vdash A\text{ for all }v\text{ with }wRv.$$
+  So $w\Vdash\Diamond A$ holds exactly if $v\Vdash A$ for some $v$ with $wRv$. If $w$ sees no state, every formula $\Box A$ is true at $w$.
+
+  A formula is *true in a model* if it is true at all its states. It is *valid in a frame* if it is true in all models on this frame. A frame is called finite, transitive and so on if $W$ is finite, $R$ is transitive and so on.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.models.propositional
+  capability: read
+  reason: Know propositional formulas and valuations.
+relations:
+- relation: contrasts-with
+  target: logic.lambda.kripke
+  reason: There truth is kept along the order and the implication looks ahead, here only the box does.

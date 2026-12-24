@@ -1,0 +1,57 @@
+id: cat.monoidal.false-unique.witness
+kind: witness
+cluster: cat-monoidal
+status: draft
+title: Product and disjoint union
+gist: Sets can be multiplied and added, and both operations are monoidal.
+body: |-
+  *The witness*
+
+  The category of finite sets with the product $X\times Y$ and the unit $\{*\}$, and with the disjoint union $X\sqcup Y$ and the unit $\varnothing$.
+
+  *The argument*
+
+  *Step 1.* Both are monoidal structures. For the product $\alpha((x,y),z)=(x,(y,z))$, $\lambda(*,x)=x$ and $\rho(x,*)=x$. Both sides of the pentagon equation send $(((w,x),y),z)$ to $(w,(x,(y,z)))$, and both sides of the triangle equation send $((x,*),y)$ to $(x,y)$. For the disjoint union $\alpha$ sends each element of $X$, $Y$ or $Z$ to the same element in the other bracketing, and $\lambda$ and $\rho$ are identities on $X$. In both equations each side sends every element to itself.
+
+  *Step 2.* The two products are different. For $X=Y=\{*\}$ the set $X\times Y$ has one element and $X\sqcup Y$ has two. So they are not isomorphic. $\blacksquare$
+
+  *Remarks*
+
+  Even with the same product on objects and arrows there can be different structures. For a group $G$ take the category whose objects are the elements of $G$, in which the arrows from an object to itself are the nonzero complex numbers, and in which there are no other arrows. The composition is the multiplication of numbers. The product of objects is the multiplication of $G$, and the product of arrows is again the multiplication of numbers. Let $\lambda$ and $\rho$ be identities. The isomorphisms $\alpha$ are then given by numbers $\omega(x,y,z)$. The pentagon equation says
+  $$\omega(x,y,zt)\,\omega(xy,z,t)=\omega(y,z,t)\,\omega(x,yz,t)\,\omega(x,y,z),$$
+  that is, $\omega$ is a $3$-cocycle in the sense of group cohomology. The triangle equation says $\omega(x,e,y)=1$ for the unit $e$ of $G$. For $G=\mathbb Z/2$, written as $\{0,1\}$ with addition and $e=0$, there are the two solutions $\omega=1$ and $\omega(x,y,z)=(-1)^{xyz}$. For the second one compare the exponents modulo $2$: both $xy(z+t)+(x+y)zt$ and $yzt+x(y+z)t+xyz$ are $xyz+xyt+xzt+yzt$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: cat.monoidal.false-unique
+requires:
+- atom: cat.monoidal.false-unique
+  capability: read
+  reason: Know the claim.
+- atom: cat.monoidal.category
+  capability: apply
+  reason: Check the two equations for the disjoint union.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both are monoidal structures.
+  title: Two structures
+- id: s2
+  output: The two products are different.
+  title: Different results
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Monoidal/FalseUnique.lean
+  declaration: Arche.Lessons.Monoidal.FalseUnique.witness
+  scope: The negation of the claim for all categories, by the category of finite sets with the product and with
+    the disjoint union. Both monoidal structures are written down with the maps of the prose and all equations are
+    checked on elements; for two sets with one element the products have one and two elements. The remark on groups
+    and cocycles is not formalised.

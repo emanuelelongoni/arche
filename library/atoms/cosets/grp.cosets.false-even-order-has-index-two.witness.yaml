@@ -16,3 +16,19 @@ references:
 - grp.cosets.false-converse-of-lagrange
 - grp.cosets.index-two-contains-squares
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: An index-two subgroup of the group of order 12 would have six elements.
+- atom: grp.classification.order-up-to-15
+  capability: apply
+  reason: The list makes the check of groups of smaller even order exhaustive.
+- atom: grp.zoo.a4
+  capability: read
+  reason: Its eight 3-cycles are too many squares for a subgroup of order 6.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Write a 3-cycle as the square of its inverse.
+- atom: grp.cosets.index-two-contains-squares
+  capability: apply
+  reason: A subgroup of index 2 would contain every square.

@@ -1,0 +1,57 @@
+id: comb.hypergeometric.vandermonde.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Translate into binomial coefficients
+gist: After division by a factorial the products become binomial coefficients with arbitrary upper numbers.
+body: |-
+  *The idea*
+
+  The number $\frac{(b)_k}{k!}$ is up to its sign the binomial coefficient $\binom{-b}k$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\frac{(-1)^k(b)_k}{k!}=\binom{-b}k$ and $\frac{(c+k)_{m-k}}{(m-k)!}=\binom{c+m-1}{m-k}$, since $(c+k)_{m-k}$ is the product of $c+m-1,c+m-2,\ldots,c+k$. So the left side of (a), divided by $m!$, is $\sum_{k=0}^m\binom{-b}k\binom{c+m-1}{m-k}$. By (c) of [[comb.count.vandermonde]] this is $\binom{c-b+m-1}m=\frac{(c-b)_m}{m!}$.
+
+  *Step 2.* Part (b) holds. By the assumption $(c)_m\ne0$. We have $(c)_m=(c)_k(c+k)_{m-k}$ and $\frac{(-m)_k}{k!}=(-1)^k\binom mk$. So (b) is (a) divided by $(c)_m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.vandermonde
+requires:
+- atom: comb.count.vandermonde
+  capability: apply
+  reason: Add up products of two binomial coefficients with arbitrary upper numbers.
+- atom: comb.hypergeometric.term
+  capability: apply
+  reason: Rewrite rising products with negative numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The polynomial form
+- id: s2
+  output: Part (b) holds.
+  title: The quotient form
+  after:
+  - s1
+hypotheses:
+- hypothesis: K has characteristic 0
+  used_in:
+  - s1
+  - s2
+- hypothesis: c is none of the excluded numbers, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Vandermonde.lean
+  declaration: Arche.Lessons.Hypergeometric.Vandermonde.vandermonde
+  scope: Parts (a) and (b) over every field of characteristic 0, with rising products written as finite products.
+    As in the text the terms are divided by factorials and become binomial coefficients with arbitrary upper numbers;
+    the cited general identity of Vandermonde is taken from Mathlib (Ring.add_choose_eq). Part (b) is (a) divided
+    by (c)_m; it is also proved that no denominator is 0.

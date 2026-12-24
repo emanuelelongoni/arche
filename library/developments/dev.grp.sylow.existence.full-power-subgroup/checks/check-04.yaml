@@ -1,37 +1,27 @@
 id: dev.grp.sylow.existence.full-power-subgroup.check-04
 development: dev.grp.sylow.existence.full-power-subgroup
 about:
-  atom: grp.actions.stabiliser-of-subset-under-translation
-capability: apply
-form: choice
+  atom: grp.sylow.existence.proof-wielandt-subsets
+capability: reconstruct
+form: order
 question: |-
-  Select every number that is the order of the stabiliser, under left translation, of some subset with six elements of some group.
-choice:
-  multiple: true
-  options:
-  - "$1$"
-  - "$2$"
-  - "$3$"
-  - "$4$"
-  - "$5$"
-  - "$6$"
-  - "$12$"
-  answer: [0, 1, 2, 5]
+  Let $G$ be a finite group of order $p^n m$, with $p$ prime and $p \nmid m$. The five sentences below, in the right order, prove that $G$ has a subgroup of order $p^n$. Give each its position.
+order:
+  items:
+  - "On the other side, $H$ is the stabiliser of a finite non-empty subset under left translation, so $|H|$ divides $|S| = p^n$."
+  - "That number is congruent to $m$ modulo $p$, so $p$ does not divide it."
+  - "The two divisibilities together give $|H| = p^n$, and $H$ is a subgroup because it is a stabiliser."
+  - "Let $G$ act by left translation on the set $\\Omega$ of its subsets with exactly $p^n$ elements; the number of members of $\\Omega$ is $\\binom{p^n m}{p^n}$."
+  - "Hence some member $S$ of $\\Omega$ lies in an orbit whose size $p$ does not divide. Let $H$ be the stabiliser of $S$; since $|G| = |G \\cdot S| \\cdot |H|$, the power $p^n$ divides $|H|$."
+  answer: [3, 1, 4, 0, 2]
 explanation: |-
-  By assertion 3 the order of the stabiliser divides $6$. That rules out $4$, $5$ and $12$, in every group.
+  The set $\Omega$ must be named first, and "that number" is the number of its members. "Hence" draws the orbit from the fact that $p$ does not divide that number, and the same sentence introduces $S$ and $H$. "On the other side" needs $H$ and $S$ to have been introduced. Only then are there two divisibilities to put together.
 
-  Each divisor of $6$ does occur, and one group shows all four: the integers modulo $12$ under addition, where the translate of $S$ by $g$ is $g + S$. If $g + S = S$ and $0 \in S$, then $g = g + 0$ is in $S$, so only the elements of $S$ need be tried.
-
-  - $S = \lbrace 0, 2, 4, 6, 8, 10 \rbrace$. Every even $g$ gives $g + S = S$. The stabiliser has order $6$.
-  - $S = \lbrace 0, 4, 8, 1, 5, 9 \rbrace$. Adding $4$ permutes $0, 4, 8$ and permutes $1, 5, 9$, so $0$, $4$, $8$ are in the stabiliser. The others are not: $1 + 1 = 2$, $5 + 1 = 6$ and $9 + 1 = 10$ are not in $S$. Order $3$.
-  - $S = \lbrace 0, 1, 2, 6, 7, 8 \rbrace$. Adding $6$ exchanges $0, 1, 2$ with $6, 7, 8$. The others fail: $1 + 2 = 3$, $2 + 1 = 3$, $7 + 8 = 15 = 3$ and $8 + 7 = 3$ are not in $S$. Order $2$.
-  - $S = \lbrace 0, 1, 2, 3, 4, 5 \rbrace$. For $g$ from $1$ to $5$, $g + 5$ lies between $6$ and $10$ and is not in $S$. Order $1$.
-
-  In the four cases $S$ is a union of $1$, $2$, $3$ and $6$ cosets of its stabiliser, in that order.
+  The divisibility of $|H|$ by $p^n$ and the divisibility of $p^n$ by $|H|$ do not depend on each other, and a proof could state the bound for every member of $\Omega$ before choosing $S$. These sentences cannot be read in that order, because the bound is stated for the $H$ and $S$ of the sentence that chooses them.
 lean:
   path: lean/Arche/Developments/SylowExistenceFullPowerSubgroup/Check04.lean
   declaration: Arche.Developments.SylowExistenceFullPowerSubgroup.Check04.certificate
-  scope: "For every group and every six-element subset, proves that the order of the stabilizer divides six, by free translation orbits, which excludes 4, 5 and 12. Checks the four six-element subsets of ZMod 12 in the explanation and their exact stabilizer orders."
+  scope: "For every group and prime in the question, states and proves the five steps in the keyed order, with what each takes from the ones before: the translation action on all subsets of p^n elements and their number as a binomial coefficient; its congruence to m, so that p does not divide it; a member in an orbit of size prime to p, and p^n dividing the order of the stabiliser of every such member; the order of the stabiliser of any member dividing p^n; and the two divisibilities giving order p^n. The conclusion, a subgroup of order p^n, is the last line. It is not proved that this is the only possible order of the sentences."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
-  written_by: "GPT-6.3 Astra"
+  written_by: "GPT-6.3 Astra; statement enlarged and proof rearranged by an Opus 5.6 subagent in the writer's session"

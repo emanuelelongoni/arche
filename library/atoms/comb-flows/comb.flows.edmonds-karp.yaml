@@ -1,0 +1,19 @@
+id: comb.flows.edmonds-karp
+kind: statement
+cluster: comb-flows
+status: draft
+title: Shortest augmenting paths end soon
+gist: If each augmenting path is as short as possible, the number of steps is bounded by the size of the network,
+  whatever the capacities are.
+body: |-
+  (Edmonds, Karp) Let $V$ be a set with $n\ge2$ points and a real capacity $c$, let $m$ be the number of pairs $(x,y)$ with $c(x,y)>0$, and let $s\ne t$. Begin with any flow from $s$ to $t$. As long as there is an augmenting path, choose one with the smallest number of steps, and send along it the largest possible amount.
+
+  This process ends after at most $nm$ rounds, and it ends with a flow of the largest value.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.flows.max-flow
+  capability: read
+  reason: A flow without an augmenting path is a largest one.

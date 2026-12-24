@@ -1,0 +1,28 @@
+id: nt.adeles.strong-approximation
+kind: statement
+cluster: nt-adeles
+status: draft
+title: Strong approximation
+gist: If one place is left out, the field is dense in the adeles, and the same holds for matrices of determinant
+  one.
+body: |-
+  Let $K$ be a number field, let $v_0$ be any place of $K$, and let $\mathbb A^{v_0}$ be the ring of the adeles without the component at $v_0$, with the restricted product topology.
+
+  (a) $K$ is dense in $\mathbb A^{v_0}$.
+
+  (b) $\mathrm{SL}_2(K)$ is dense in $\mathrm{SL}_2(\mathbb A^{v_0})$, where the topology is that of a subset of the space $(\mathbb A^{v_0})^4$ of matrices.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know the ring of adeles without one place.
+relations:
+- relation: contrasts-with
+  target: nt.adeles.adeles
+  reason: With all places the field is discrete.
+- relation: generalises
+  target: ring.crt.family
+  reason: The theorem on remainders is about finitely many places and integers.

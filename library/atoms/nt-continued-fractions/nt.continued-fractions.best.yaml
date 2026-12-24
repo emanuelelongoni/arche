@@ -1,0 +1,35 @@
+id: nt.continued-fractions.best
+kind: statement
+cluster: nt-continued-fractions
+status: draft
+title: Best approximations
+gist: With one measure of quality the best fractions are the convergents, and with another a few more fractions
+  between them can occur.
+body: |-
+  Let $\alpha$ be irrational with the convergents $\frac{p_k}{q_k}$ and the partial quotients $a_k$. Let $p$ and $q\ge1$ be integers without a common divisor greater than $1$. We say that $\frac pq$ is
+
+  (i) a *best approximation of the first kind* if $\bigl|\alpha-\frac{p'}{q'}\bigr|>\bigl|\alpha-\frac pq\bigr|$ for every fraction $\frac{p'}{q'}\ne\frac pq$ with $1\le q'\le q$,
+
+  (ii) a *best approximation of the second kind* if $|q'\alpha-p'|>|q\alpha-p|$ for every fraction $\frac{p'}{q'}\ne\frac pq$ with $1\le q'\le q$.
+
+  Then the following hold.
+
+  (a) Every best approximation of the second kind is also one of the first kind.
+
+  (b) Every best approximation of the second kind is a convergent. Every convergent $\frac{p_k}{q_k}$ with $k\ge1$ is a best approximation of the second kind.
+
+  (c) Every best approximation of the first kind is $\frac{p_0}{q_0}$ or one of the fractions
+  $$\frac{p_{k-1}+tp_k}{q_{k-1}+tq_k}\qquad(k\ge0,\ 1\le t\le a_{k+1}).$$
+  For $t=a_{k+1}$ this is the convergent $\frac{p_{k+1}}{q_{k+1}}$. For smaller $t$ it is called an *intermediate fraction*. Not every intermediate fraction is a best approximation of the first kind.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.continued-fraction
+  capability: read
+  reason: Know the convergents.
+relations:
+- relation: generalises
+  target: nt.units.half-square
+  reason: There the condition is a bound for the error, here a comparison with other fractions.

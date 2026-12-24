@@ -1,0 +1,22 @@
+id: top.dimension.shrinking
+kind: statement
+cluster: top-dimension
+status: draft
+title: Making coverings smaller and larger
+gist: In a metric space the sets of a covering can be made a little smaller or larger without new overlaps.
+body: |-
+  Let $X$ be a metric space, $k\ge1$ and $m\ge0$.
+
+  (a) Every open covering $U_1,\ldots,U_k$ has a shrinking $V_1,\ldots,V_k$ with $\overline{V_i}\subseteq U_i$ for all $i$.
+
+  (b) Let $F_1,\ldots,F_k$ be closed, $U_1,\ldots,U_k$ open and $F_i\subseteq U_i$, and let the list of the $F_i$ have order at most $m$. Then there are open sets $W_i$ with $F_i\subseteq W_i\subseteq U_i$ such that the list of the $W_i$ has order at most $m$.
+
+  (c) Let $Y\subseteq X$, and let $V_1,\ldots,V_k$ be subsets of $Y$ that are open in $Y$ and have order at most $m$. Then there are open subsets $W_i$ of $X$ with $W_i\cap Y=V_i$ such that the list of the $W_i$ has order at most $m$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know shrinkings and the order of a list of sets.

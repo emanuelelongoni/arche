@@ -39,3 +39,13 @@ lean:
     the finite step (even permutations with x⁴ = 1) decided by computation; and existence of both situations
     (cyclic group of order 36, a Sylow 2-subgroup of S₄). Parts (a) and (b) cite exercise12Order36 and
     exercise12Order24 in SubgroupProducts.lean.
+requires:
+- atom: grp.cosets.intersection-lower-bound
+  capability: apply
+  reason: '|H ∩ K| is at least |H||K|/|G|.'
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides both orders.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: '|HK| = |H||K|/|H ∩ K|.'

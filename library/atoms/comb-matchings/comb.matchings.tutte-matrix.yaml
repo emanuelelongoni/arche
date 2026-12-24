@@ -1,0 +1,22 @@
+id: comb.matchings.tutte-matrix
+kind: statement
+cluster: comb-matchings
+status: draft
+title: Matchings and the rank of a matrix
+gist: The size of a maximum matching is half the rank of a matrix of variables, and random numbers find it with
+  a small error.
+body: |-
+  Let $G$ be a graph with the vertices $1,\ldots,n$, and let $K$ be a field. For each edge $ij$ with $i<j$ let $x_{ij}$ be a variable. The *Tutte matrix* $T$ of $G$ is the $n$ by $n$ matrix over the field $K(x)$ of rational functions in these variables with the entries
+  $$t_{ij}=x_{ij},\quad t_{ji}=-x_{ij}\quad\text{if }ij\text{ is an edge and }i<j,\qquad t_{ij}=0\quad\text{otherwise}.$$
+
+  (a) The rank of $T$ is $2\nu(G)$. So $G$ has a perfect matching if and only if $\det T\ne0$.
+
+  (b) Let $F\subseteq K$ be a finite set with $q\ge1$ elements. Put elements of $F$ for the variables, chosen independently and uniformly. The matrix over $K$ that arises always has a rank of at most $2\nu(G)$. The probability that its rank is smaller than $2\nu(G)$ is at most $\frac{2\nu(G)}q$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.matching
+  capability: read
+  reason: Know the number of edges of a maximum matching.

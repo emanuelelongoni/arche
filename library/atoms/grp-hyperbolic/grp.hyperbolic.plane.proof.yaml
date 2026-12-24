@@ -1,0 +1,72 @@
+id: grp.hyperbolic.plane.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: The product at the centre of the disc
+gist: Seen from the centre, the exponential of the negative Gromov product is, up to factors, the greater one of
+  the ordinary distance in the disc and a term for the distances from the edge.
+body: |-
+  *The idea*
+
+  The numbers $|u-v|$ satisfy the triangle inequality. Up to factors $e^{-(z|w)}$ is the greater one of $|u-v|$ and $\sqrt{(1-|u|)(1-|v|)}$. The second number is needed, since $e^{-(z|z)}$ is not $0$. A sum of two terms is at most twice the greater one, and this leads to the inequality for four points.
+
+  *The argument*
+
+  *Step 1.* The two statements of (a) hold, and $\kappa$ is a bijection onto the disc. By [[geo.hyperbolic.geodesics]] $2\sinh^2\frac{d(z,w)}2=\cosh d(z,w)-1=\frac{|z-w|^2}{2\operatorname{Im}z\operatorname{Im}w}$. We have
+  $$1-|u|^2=\frac{|z+i|^2-|z-i|^2}{|z+i|^2}=\frac{4\operatorname{Im}z}{|z+i|^2},\qquad|u-v|=\frac{2|z-w|}{|z+i||w+i|}.$$
+  So $\frac{|u-v|^2}{(1-|u|^2)(1-|v|^2)}=\frac{|z-w|^2}{4\operatorname{Im}z\operatorname{Im}w}$, and this is the first formula. The equation for $1-|u|^2$ shows $|u|<1$. Conversely if $|u|<1$, then $z=i\frac{1+u}{1-u}$ has the imaginary part $\frac{1-|u|^2}{|1-u|^2}>0$, and it is the only solution of $\kappa(z)=u$. For $w=i$ it gives $\sinh^2\frac{d(z,i)}2=\frac{|u|^2}{1-|u|^2}$, and so $e^{d(z,i)}=\frac{1+|u|}{1-|u|}$. From $4\sinh^2\frac d2=e^d-2+e^{-d}$ we get $4\sinh^2\frac d2\le e^d\le4\sinh^2\frac d2+2$ for $d\ge0$. Now $e^{-2(z|w)_i}=e^{d(z,w)}\frac{(1-|u|)(1-|v|)}{(1+|u|)(1+|v|)}$. So
+  $$\frac{4|u-v|^2}{(1+|u|)^2(1+|v|)^2}\le e^{-2(z|w)_i}\le\frac{4|u-v|^2}{(1+|u|)^2(1+|v|)^2}+\frac{2(1-|u|)(1-|v|)}{(1+|u|)(1+|v|)}.$$
+  As $1\le1+|u|\le2$ and the same holds for $v$, this gives the second statement.
+
+  *Step 2.* $\mathbb H$ is a hyperbolic space. For points $u,v$ of the disc let $a=1-|u|$, $b=1-|v|$ and $\mu(u,v)=\max(|u-v|,\sqrt{ab})$. By the first step and the formula there, $\frac12\mu(u,v)\le e^{-(z|w)_i}\le3\mu(u,v)$: for the lower bound use also $e^{-2(z|w)_i}\ge\frac{(1-|u|)(1-|v|)}{(1+|u|)(1+|v|)}\ge\frac{ab}4$, since $e^{d(z,w)}\ge1$. For a third point $x$ of the disc let $c=1-|x|$ and $\nu=\max(\mu(u,x),\mu(x,v))$. Then $|u-v|\le|u-x|+|x-v|\le2\nu$. We show $\sqrt{ab}\le2\nu$. If $c\ge\frac a2$, then $\sqrt{ab}\le\sqrt{2cb}\le2\nu$, and the case $c\ge\frac b2$ is the same. Otherwise $|u-x|\ge a-c\ge\frac a2$ and $|x-v|\ge\frac b2$, so $\sqrt{ab}\le\max(a,b)\le2\nu$. So $\mu(u,v)\le2\nu$. For the points $z,w,y$ of $\mathbb H$ that belong to $u,v,x$ this gives $e^{-(z|w)_i}\le12\max(e^{-(z|y)_i},e^{-(y|w)_i})$. So the inequality for four points holds with $\delta=\log12$ for the base point $i$. By [[geo.hyperbolic.half-plane]] each point of $\mathbb H$ is the image of $i$ under an isometry of $\mathbb H$ onto itself. So it holds for all base points.
+
+  *Step 3.* A sequence $(z_j)$ converges to infinity exactly if $u_j=\kappa(z_j)$ converges to a point of the circle, and two such sequences are equivalent exactly if these points are equal. If $(z_j)$ converges to infinity, then $|u_j-u_k|\le2e^{-(z_j|z_k)_i}\to0$, so $u_j$ has a limit $\zeta$. As $(z_j|z_j)_i=d(z_j,i)\to\infty$, we have $|u_j|\to1$ and $|\zeta|=1$. Conversely if $u_j\to\zeta$ and $|\zeta|=1$, then the upper bound of (a) shows $e^{-2(z_j|z_k)_i}\to0$. For two sequences with the limits $\zeta$ and $\zeta'$ the same bounds show that $(z_j|w_j)_i\to\infty$ holds exactly if $|\zeta-\zeta'|=0$. Each point $\zeta$ of the circle is the limit of points of the disc, for example of $(1-\frac1j)\zeta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.plane
+requires:
+- atom: geo.hyperbolic.geodesics
+  capability: apply
+  reason: It gives the formula for the distance.
+- atom: geo.hyperbolic.half-plane
+  capability: apply
+  reason: Isometries send each point to each other point.
+- atom: grp.hyperbolic.boundary
+  capability: apply
+  reason: Use the definition with the base point i.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two statements of (a) hold, and $\kappa$ is a bijection onto the disc.
+  title: The formula in the disc
+- id: s2
+  output: $\mathbb H$ is a hyperbolic space.
+  title: The inequality for four points
+  after:
+  - s1
+- id: s3
+  output: A sequence $(z_j)$ converges to infinity exactly if $u_j=\kappa(z_j)$ converges to a point of the circle,
+    and two such sequences are equivalent exactly if these points are equal.
+  title: The circle
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base point is $i$, the centre of the disc
+  used_in:
+  - s1
+  - s2
+  note: By isometries the inequality for one base point gives the one for all.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/Plane.lean
+  declaration: Arche.Lessons.HyperbolicGroups.Plane.plane
+  scope: 'All parts, for the upper half-plane with the metric of Mathlib, which the lemma `metric` identifies with
+    the infimum of the lengths of paths of geo.hyperbolic.half-plane: κ is a bijection onto the open disc, the formula
+    and both bounds of (a), the inequality for four points with δ = log 12, and convergence to infinity (for every
+    base point) as convergence of κ(z_j) to a point of the circle, which gives a bijection from the boundary to
+    the circle. The three steps are those of the prose, with the same μ and the constants 1/2, 3, 2 and 12.'

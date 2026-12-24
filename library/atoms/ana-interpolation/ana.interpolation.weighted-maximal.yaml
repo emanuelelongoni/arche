@@ -1,0 +1,26 @@
+id: ana.interpolation.weighted-maximal
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: The maximal function between two weights
+gist: Every weight can be used in the inequality for the maximal function if the maximal function of the weight
+  stands on the other side.
+body: |-
+  (C. Fefferman and Stein) Let $M$ be the maximal function on $\mathbb R^n$, defined with averages over balls around the point as in [[ana.lebesgue.maximal]] for all measurable functions, with values in $[0,\infty]$. Let $w:\mathbb R^n\to[0,\infty)$ be measurable. For all measurable $f:\mathbb R^n\to\mathbb C$
+
+  (a) $\displaystyle\int_{\{Mf>t\}}w\,dx\le\frac{4^n}t\int|f|\,Mw\,dx$ for all $t>0$,
+
+  (b) $\displaystyle\int(Mf)^r\,w\,dx\le C\int|f|^r\,Mw\,dx$ for $1<r<\infty$, where $C=\dfrac{4^n\,2^r\,r}{r-1}$.
+
+  Here $0\cdot\infty=0$. For $w=1$ these are inequalities without weights, since $M1=1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.maximal
+  capability: read
+  reason: Know the maximal function.
+- atom: ana.sobolev.marcinkiewicz
+  capability: read
+  reason: Know the inequality without weights.

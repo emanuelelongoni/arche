@@ -1,0 +1,24 @@
+id: ana.fourier-pointwise.riesz-products
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Finite Riesz products
+gist: A product of nonnegative factors with fast growing frequencies has integral one and prescribed coefficients
+  at these frequencies.
+body: |-
+  Let $1\le\lambda_1<\lambda_2<\cdots<\lambda_m$ be integers, and let $M\ge3$ be a real number with $\lambda_{k+1}\ge M\lambda_k$ for $1\le k<m$. Let $u_1,\ldots,u_m$ be complex numbers with $|u_k|\le1$, and
+  $$R(x)=\prod_{k=1}^m\bigl(1+\operatorname{Re}(u_ke^{2\pi i\lambda_kx})\bigr).$$
+
+  (a) $R(x)\ge0$ for all $x$, and $\int_0^1R(x)\,dx=1$.
+
+  (b) $\hat R(\lambda_k)=\frac{u_k}2$ for $1\le k\le m$.
+
+  (c) If $n\ge1$ and $\hat R(n)\ne0$, there is a $k$ with $|n-\lambda_k|\le\frac{\lambda_k}{M-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients of a trigonometric polynomial.

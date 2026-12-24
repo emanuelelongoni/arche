@@ -1,0 +1,20 @@
+id: ana.univalent.approximation
+kind: statement
+cluster: ana-univalent
+status: draft
+title: Two coefficients as Loewner integrals
+gist: The first two free coefficients of every normalised injective function are, up to small errors, given by integrals
+  over a function with values on the unit circle.
+body: |-
+  Let $f\in S$, $f(z)=z+a_2z^2+a_3z^3+\cdots$, and let $\varepsilon>0$. There are $\varrho_0$ with $0<\varrho_0<1$ and a function $\kappa:[\varrho_0,1]\to\mathbb C$ with finitely many steps and $|\kappa|=1$ such that
+  $$\Bigl|a_2+2\int_{\varrho_0}^1\kappa(\varrho)\,d\varrho\Bigr|\le\varepsilon,\qquad\Bigl|a_3-a_2^2+2\int_{\varrho_0}^1\kappa(\varrho)^2\varrho\,d\varrho\Bigr|\le\varepsilon.$$
+
+  With $\varrho=e^{-s}$ these are the integrals in part (c) of [[ana.univalent.equation]]. The statement approximates two expressions in the coefficients and nothing more. The function $\kappa$ has steps and need not be continuous. It is not claimed that $f$ is a limit of solutions of Loewner's equation or of maps onto discs with a slit.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.equation
+  capability: read
+  reason: Know the formulas for the coefficients.

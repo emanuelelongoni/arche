@@ -1,0 +1,69 @@
+id: grp.braids.simple.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Count the pairs that are exchanged
+gist: The set of exchanged pairs changes by a symmetric difference under multiplication, and this turns the order
+  into inclusion of sets.
+body: |-
+  *The argument*
+
+  Regard the elements of $\operatorname{Inv}(w)$ as sets $\{a,b\}$ with two elements.
+
+  *Step 1.* Part (a) holds. The pair $\{a,b\}$ belongs to $\operatorname{Inv}(uv)$ if exactly one of the following is true: $\{a,b\}\in\operatorname{Inv}(u)$, or $u^{-1}\{a,b\}\in\operatorname{Inv}(v)$. Hence
+  $$\operatorname{Inv}(uv)=\operatorname{Inv}(u)\mathbin\triangle u\bigl(\operatorname{Inv}(v)\bigr)$$
+  with the symmetric difference $\triangle$. So $\ell(uv)=\ell(u)+\ell(v)$ holds exactly if the two sets on the right are disjoint, and this is the case exactly if $\operatorname{Inv}(u)\subseteq\operatorname{Inv}(uv)$. A permutation is determined by $\operatorname{Inv}(w)$, since $w^{-1}(a)$ is one more than the number of $b$ with $w^{-1}(b)<w^{-1}(a)$. So $\preceq$ is a partial order. The set $\operatorname{Inv}(w_0)$ contains all pairs.
+
+  *Step 2.* Part (b) holds. We have $\operatorname{Inv}(s_i)=\{\{i,i+1\}\}$. If $|i-j|\ge2$, then $\operatorname{Inv}(\Delta_{ij})=\{\{i,i+1\},\{j,j+1\}\}$. If $j=i+1$, then $\operatorname{Inv}(\Delta_{ij})$ consists of the three pairs in $\{i,i+1,i+2\}$. If $w^{-1}(i)>w^{-1}(i+1)>w^{-1}(i+2)$, then also $w^{-1}(i)>w^{-1}(i+2)$. This proves the first claim. For the second one, $u\preceq us_i$ means $u(i)<u(i+1)$, because $u\{i,i+1\}\notin\operatorname{Inv}(u)$. If this holds for $i$ and $j$, then no pair of $u(\operatorname{Inv}(\Delta_{ij}))$ belongs to $\operatorname{Inv}(u)$.
+
+  *Step 3.* Any two elements $v,v'$ have a least upper bound. Let $A$ be the set of all $u$ that are prefixes of every common upper bound of $v$ and $v'$. It contains $1$, $v$ and $v'$, and with an element it contains all its prefixes. If $u\prec z$, then $u^{-1}z\ne1$ has some prefix $s_i$, because the inverse of a permutation without such a prefix is increasing. So $u\prec us_i\preceq z$. Hence the elements of $A$ that cover $u$ have the form $us_i$ with $u\preceq us_i$. Let $us_i,us_j\in A$ be two of them, and let $z$ be a common upper bound of $v,v'$. Then $z=uy$ with $s_i,s_j\preceq y$. By the second step $\Delta_{ij}\preceq y$, and so $u\Delta_{ij}\preceq z$. Thus $u\Delta_{ij}\in A$. By [[grp.braids.greatest]] $A$ has a greatest element. It is the least upper bound.
+
+  *Step 4.* Part (c) holds. If $s_i\not\preceq v$, then $\operatorname{Inv}(s_iv)=\{\{i,i+1\}\}\cup s_i(\operatorname{Inv}(v))$. So $v\mapsto s_iv$ is a bijection from $\{v:s_i\not\preceq v\}$ to $\{w:s_i\preceq w\}$ that respects $\preceq$ in both directions. Let $v,v'$ be in the first set. Then $s_iv\vee s_iv'$ has the prefix $s_i$, so it is $s_iy$ with $s_i\not\preceq y$. Here $y$ is an upper bound of $v$ and $v'$, so $v\vee v'\preceq y$ and $s_i\not\preceq v\vee v'$. Then $s_i(v\vee v')$ is an upper bound of $s_iv$ and $s_iv'$. It follows that $s_iy\preceq s_i(v\vee v')$, and hence $y=v\vee v'$.
+
+  *Step 5.* Part (d) holds. By the third step every $w$ is a product of $\ell(w)$ generators $s_i$. Such a word is called reduced. The group $S_n$ is the reflection group whose simple reflections are the $s_i$. So by [[grp.reflections.matsumoto]] two reduced words for $w$ are connected by the moves $s_is_{i+1}s_i\leftrightarrow s_{i+1}s_is_{i+1}$ and $s_is_j\leftrightarrow s_js_i$ for $|i-j|\ge2$. The same moves are allowed in $B_n^+$. So all reduced words for $w$ give the same element $r(w)$. If $\ell(uv)=\ell(u)+\ell(v)$, a reduced word for $u$ followed by one for $v$ is reduced. The remaining claims are clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.simple
+requires:
+- atom: grp.reflections.matsumoto
+  capability: apply
+  reason: Know that reduced words are connected by braid moves.
+- atom: grp.braids.greatest
+  capability: apply
+  reason: Find a least upper bound as a greatest element.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The order is inclusion
+- id: s2
+  output: Part (b) holds.
+  title: Two generators
+  after:
+  - s1
+- id: s3
+  output: Any two elements $v,v'$ have a least upper bound.
+  title: Least upper bounds
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Multiplication by a generator
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: The braid of a permutation
+lean:
+  path: lean/Arche/Lessons/Braids/Simple.lean
+  declaration: Arche.Lessons.Braids.Simple.simple
+  scope: 'Parts (a) to (d) for all n, with the strands numbered from 0: the order is inclusion of inversion sets,
+    it is a partial order with least element 1 and greatest element w_0; both claims on Δ_ij; unique least upper
+    bounds and the rule for s_i; existence and uniqueness of r, and p(r(w)) = w. The steps are those of the prose.
+    Matsumoto''s theorem is not imported but proved directly for the symmetric group from part (b), by induction
+    on the length.'

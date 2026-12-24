@@ -1,0 +1,18 @@
+id: ring.differentials.false-perfect
+kind: refuted-claim
+cluster: ring-differentials
+status: draft
+title: Does the rank decide about regularity over every field?
+gist: Over the complex numbers the rank of the Jacobian matrix tells which points are regular, and nothing in the
+  formula mentions the field.
+body: Let $K$ be any field, $A=K[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$, and $M$ a maximal ideal of $A$. Then the local
+  ring $A_M$ is regular if and only if the matrix of the classes of $\partial_if_j$ in $A/M$ has the rank $n-\dim
+  A_M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.jacobian
+  capability: read
+  reason: Know the criterion for separable residue fields.

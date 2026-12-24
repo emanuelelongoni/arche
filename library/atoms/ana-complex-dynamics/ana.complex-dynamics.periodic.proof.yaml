@@ -1,0 +1,73 @@
+id: ana.complex-dynamics.periodic.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Compare the iterates with two inverse branches
+gist: Without periodic points the iterates avoid two inverse branches of the polynomial, and a moving version of
+  Montel's theorem applies.
+body: |-
+  *The idea*
+
+  Suppose that an open set $V$ contains no periodic point. Let $\varphi$ be an inverse branch of $P$ on $V$. If $P^n(z)=\varphi(z)$, then $P^{n+1}(z)=z$. So the iterates avoid $\varphi$. With two branches one has two avoided functions in place of two avoided values.
+
+  *The argument*
+
+  Let $U$ be an open set that contains a point of $J(P)$. We assume that $U$ contains no $z$ with $P^n(z)=z$ and $n\ge1$, and derive a contradiction.
+
+  *Step 1.* There are $z_1\in U\cap J(P)$, an open disc $V\subseteq U$ with the centre $z_1$, and holomorphic functions $\varphi_1,\varphi_2$ on $V$ with $P(\varphi_i(z))=z$ and $\varphi_1(z)\ne\varphi_2(z)$ for all $z\in V$. The derivative $P'$ has at most $d-1$ zeros. By [[ana.complex-dynamics.perfect]] there is $z_1\in U\cap J(P)$ that is not $P(q)$ for a zero $q$ of $P'$. So $P(w)-z_1$ has only simple zeros, and it has $d\ge2$ of them. Let $w_1\ne w_2$ be two. As $P'(w_i)\ne0$, there are disjoint small discs $W_1,W_2$ around $w_1,w_2$ on which $P$ is injective. By [[ana.conformal.injective]] $P(W_i)$ is open and the inverse map $P(W_i)\to W_i$ is holomorphic. Take $V\subseteq P(W_1)\cap P(W_2)$.
+
+  *Step 2.* The functions $G_n=\frac{P^n-\varphi_1}{\varphi_2-\varphi_1}$ for $n\ge1$ are holomorphic on $V$ and do not take the values $0$ and $1$. If $G_n(z)=0$, then $P^n(z)=\varphi_1(z)$ and $P^{n+1}(z)=z$. If $G_n(z)=1$, then $P^n(z)=\varphi_2(z)$ and $P^{n+1}(z)=z$ again. Both contradict the assumption on $U$.
+
+  *Step 3.* The assumption is false. By [[ana.complex-dynamics.montel-two]] the sequence $G_n$ is normal at $z_1$. We have $P^n=\varphi_1+(\varphi_2-\varphi_1)G_n$. On a small closed disc around $z_1$ the functions $\varphi_1$ and $\varphi_2-\varphi_1$ are bounded, and $|\varphi_2-\varphi_1|$ has a positive minimum. So if a subsequence of the $G_n$ converges uniformly to a function or to $\infty$, the same holds for the $P^n$. So the sequence $P^n$ is normal at $z_1\in J(P)$, which contradicts [[ana.complex-dynamics.fatou-julia]] (b). $\blacksquare$
+
+  *Remarks*
+
+  A periodic point $z$ with $P^n(z)=z$ is called repelling if $|(P^n)'(z)|>1$. All repelling periodic points are in $J(P)$, and all periodic points except finitely many are repelling. So the repelling periodic points alone are already dense in $J(P)$. The finiteness is a theorem of Fatou, which is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.periodic
+requires:
+- atom: ana.complex-dynamics.montel-two
+  capability: apply
+  reason: Use it for quotients that avoid the values 0 and 1.
+- atom: ana.complex-dynamics.perfect
+  capability: apply
+  reason: Avoid finitely many critical values.
+- atom: ana.complex-dynamics.fatou-julia
+  capability: apply
+  reason: Use that the iterates are not normal on the Julia set.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Invert the polynomial near a point where the derivative is not 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are $z_1\in U\cap J(P)$, an open disc $V\subseteq U$ with the centre $z_1$, and holomorphic functions
+    $\varphi_1,\varphi_2$ on $V$ with $P(\varphi_i(z))=z$ and $\varphi_1(z)\ne\varphi_2(z)$ for all $z\in V$.
+  title: Two inverse branches
+- id: s2
+  output: The functions $G_n=\frac{P^n-\varphi_1}{\varphi_2-\varphi_1}$ for $n\ge1$ are holomorphic on $V$ and do
+    not take the values $0$ and $1$.
+  title: The iterates avoid the branches
+  after:
+  - s1
+- id: s3
+  output: The assumption is false.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Periodic.lean
+  declaration: Arche.Lessons.ComplexDynamics.Periodic.periodic
+  scope: Every point of the Julia set lies in the closure of the set of points z with P^n(z)=z for some n>=1. The
+    proof builds the two inverse branches and applies the theorem on two missing values to the quotients G_n, as
+    in the text. The remarks on repelling periodic points are not formalised.

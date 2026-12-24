@@ -1,0 +1,21 @@
+id: nt.sumsets.graph-lemma
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: A part in which all pairs are joined by many paths
+gist: In a graph with many edges there is a large set of vertices of which any two are joined by many paths of length
+  four.
+body: |-
+  Let $X$ be a finite set with $n\ge1$ elements, let $\delta>0$, and let $E\subseteq X\times X$ be a set of pairs with $|E|\ge\delta n^2$. Then there are a set $X'\subseteq X$ and a number $m\ge\frac{\delta n}{\sqrt2}$ with $|X'|\ge\frac m2$ such that for all $a,a'\in X'$ at least
+  $$\frac m2\Bigl(\frac{\delta^2n}{16}\Bigr)^2$$
+  triples $(b_1,z,b_2)\in X^3$ satisfy $(a,b_1),(z,b_1),(z,b_2),(a',b_2)\in E$.
+
+  One can read $(a,b)\in E$ as an edge between $a$ in one copy of $X$ and $b$ in another copy. Then the triples are the paths of length $4$ from $a$ to $a'$. The cases $a=a'$ and $b_1=b_2$ are allowed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: nt.sumsets.balog-szemeredi-gowers
+  reason: Applied to the graph of popular differences, the lemma gives the set with few differences.

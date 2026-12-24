@@ -1,0 +1,28 @@
+id: geo.lattice-polytopes.reeve
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Reeve's tetrahedra
+gist: A tetrahedron can have a huge volume although its four corners are its only lattice points.
+body: |-
+  For an integer $h\ge1$ let $T_h\subseteq\mathbb R^3$ be the tetrahedron with the vertices
+  $$(0,0,0),\quad(1,0,0),\quad(0,1,0),\quad(1,1,h).$$
+
+  (a) The four vertices are the only lattice points in $T_h$.
+
+  (b) The volume of $T_h$ is $\frac h6$.
+
+  (c) The Ehrhart polynomial of $T_h$ is $\frac h6t^3+t^2+\bigl(2-\frac h6\bigr)t+1$.
+
+  So for $h\ge13$ an Ehrhart polynomial can have a negative coefficient. In the plane nothing like this happens: a triangle without lattice points other than its corners has the area $\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.ehrhart
+  capability: read
+  reason: Know the Ehrhart polynomial.
+- atom: geo.lattice-polytopes.polytope
+  capability: read
+  reason: Know lattice polytopes.

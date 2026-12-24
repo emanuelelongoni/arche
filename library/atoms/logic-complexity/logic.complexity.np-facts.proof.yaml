@@ -38,3 +38,15 @@ steps:
   title: Complete problems
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Complexity/NpFacts.lean
+  declaration: Arche.Lessons.Complexity.NpFacts.facts
+  scope: 'All claims of (a), (b) and (c) for actual machines: Mathlib''s finite machines with several stacks (FinTM2),
+    not machines with tapes; a problem is a set of binary words, it is decided if the output is the word 1, P, NP,
+    reductions and NP-completeness are TauCeti''s classes for these machines (the forms with the bounds C(n+1)^k
+    are proved in inP_iff_decidedIn and inNP_iff_pow), pairs are coded as one binary word, and EXP is defined with
+    the same machines and the bound 2^(C(n+1)^k) for their steps. As in the prose, P in NP uses R = {(x,w) : x in
+    L}, NP in EXP is proved by a machine that tries all words w up to the bound one after the other, with a count
+    of its steps, and (c) follows from (b); in (b) the composition is TauCeti''s theorem for these machines, where
+    a step writes a bounded number of symbols and not at most one. The class P for these machines is the same as
+    for the tape machines of the atom logic.complexity.machine (Models.inP_iff in Models.lean).'

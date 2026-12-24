@@ -1,0 +1,24 @@
+id: ana.univalent.area
+kind: statement
+cluster: ana-univalent
+status: draft
+title: The area theorem
+gist: If an injective function on the disc has a simple pole with residue one at the centre, its coefficients of positive
+  degree cannot be large.
+body: |-
+  Let $g$ be an injective holomorphic function on $D\setminus\{0\}$ of the form
+  $$g(z)=\frac1z+b_0+b_1z+b_2z^2+\cdots,$$
+  where the power series converges in $D$. Then
+  $$\sum_{n\ge1}n\,|b_n|^2\le1.$$
+  In particular $|b_1|\le1$. If $|b_1|=1$, then $g(z)=\frac1z+b_0+b_1z$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.schlicht
+  capability: read
+  reason: Know the disc $D$.
+- atom: ana.complex.analytic
+  capability: read
+  reason: Know power series of holomorphic functions.

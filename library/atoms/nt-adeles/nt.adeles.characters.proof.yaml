@@ -1,0 +1,94 @@
+id: nt.adeles.characters.proof
+kind: proof
+cluster: nt-adeles
+status: draft
+title: One place after the other
+gist: A character is trivial on the integral adeles at almost all primes, so it is a product of characters at the
+  single places.
+body: |-
+  *The argument*
+
+  As in [[nt.adeles.local-characters.proof]] we use that a subgroup of $S^1$ that is contained in $\{z:|z-1|<1\}$ is trivial.
+
+  *Step 1.* $\psi$ is a character of $\mathbb A$ with $\psi(q)=1$ for all $q\in\mathbb Q$. As $\psi_p$ is trivial on $\mathbb Z_p$, almost all factors are $1$, and $\psi$ is a homomorphism. On the open subgroup $\mathbb R\times\prod_p\mathbb Z_p$ it is $x\mapsto e^{-2\pi ix_\infty}$. So it is continuous. Let $q\in\mathbb Q$. For each prime $p$ choose a rational number $r_p$ whose denominator is a power of $p$ and with $q-r_p\in\mathbb Z_p$, and choose $r_p=0$ if $q\in\mathbb Z_p$. For primes $\ell\ne p$ we have $r_\ell\in\mathbb Z_p$. So $q-\sum_\ell r_\ell$ is in $\mathbb Z_p$ for all $p$. So it is an integer, and
+  $$\psi(q)=e^{-2\pi iq}\prod_pe^{2\pi ir_p}=1.$$
+
+  *Step 2.* For every character $\chi$ of $\mathbb R$ there is exactly one $y\in\mathbb R$ with $\chi(x)=e^{-2\pi ixy}$ for all $x$. As $\chi$ is continuous and $\chi(0)=1$, there is $\delta>0$ with $c=\int_0^\delta\chi(t)\,dt\ne0$. Then $c\,\chi(x)=\int_x^{x+\delta}\chi(t)\,dt$. So $\chi$ is differentiable. From $\chi(x+t)=\chi(x)\chi(t)$ we get $\chi'(x)=\chi'(0)\chi(x)$, and so $\chi(x)=e^{\chi'(0)x}$. As $|\chi(x)|=1$ for all $x$, the number $\chi'(0)$ is purely imaginary. It determines $y$.
+
+  *Step 3.* For every character $\chi$ of $\mathbb A$ there is exactly one $y\in\mathbb A$ with $\chi(x)=\psi(xy)$ for all $x$. For a finite set $T$ of primes let $G_T$ be the group of all $x\in\mathbb A$ with $x_\infty=0$, $x_p=0$ for $p\in T$ and $x_p\in\mathbb Z_p$ for $p\notin T$. Every neighbourhood of $0$ in $\mathbb A$ contains $G_T$ for some $T$. So there is $T$ with $|\chi(x)-1|<1$ for all $x\in G_T$, and $\chi$ is trivial on $G_T$. For each place $v$ let $\chi_v$ be the character of $\mathbb Q_v$ that is given by $\chi$ on the adeles with zeros outside of $v$. By the second step and [[nt.adeles.local-characters]] there are unique $y_v\in\mathbb Q_v$ with $\chi_\infty(x)=e^{-2\pi ixy_\infty}$ and $\chi_p(x)=\psi_p(xy_p)$. For $p\notin T$ the character $\chi_p$ is trivial on $\mathbb Z_p$. So $\psi_p(xy_p)=1$ for all $x\in\mathbb Z_p$, and $y_p\in\mathbb Z_p$. So $y=(y_v)$ is an adele. Let $x\in\mathbb A$, and let $T'\supseteq T$ be a finite set of primes with $x_p\in\mathbb Z_p$ for $p\notin T'$. Then $x$ is the sum of an element of $G_{T'}$ and its components at $\infty$ and at the primes in $T'$. So $\chi(x)=\chi_\infty(x_\infty)\prod_{p\in T'}\chi_p(x_p)$. This is $\psi(xy)$, because $x_py_p\in\mathbb Z_p$ for $p\notin T'$. If $\psi(xy)=\psi(xy')$ for all $x$, take $x$ with only one component different from $0$. The uniqueness at each place gives $y=y'$.
+
+  *Step 4.* The map $y\mapsto\psi(\cdot\,y)$ is a homeomorphism from $\mathbb A$ to the dual group. It is an isomorphism of groups. So we compare neighbourhoods of $0$ and of the trivial character. For $R>0$ and integers $n_p\ge0$, almost all equal to $0$, let
+  $$C=[-R,R]\times\prod_pp^{-n_p}\mathbb Z_p.$$
+  It is a product of compact sets, almost all equal to $\mathbb Z_p$, so it is compact. Every compact subset of $\mathbb A$ is contained in a set of this form: it is covered by the open sets of all $x$ with $x_p\in\mathbb Z_p$ for $p\notin T$, where $T$ is a finite set of primes. These sets increase with $T$, so one of them contains it, and its components at $\infty$ and at the primes in $T$ are bounded. Let $\varepsilon>0$. If $y_p\in p^{n_p}\mathbb Z_p$ for all $p$ and $|y_\infty|$ is small enough, then $|\psi(xy)-1|=|e^{-2\pi ix_\infty y_\infty}-1|<\varepsilon$ for all $x\in C$. So the map is continuous. Conversely, let $|\psi(xy)-1|<1$ for all $x\in C$. For each $p$ the character $x\mapsto\psi_p(xy_p)$ maps the group $p^{-n_p}\mathbb Z_p$ to a subgroup of $\{z:|z-1|<1\}$. So it is trivial there, and $y_p\in p^{n_p}\mathbb Z_p$. If $|y_\infty|\ge\frac1{6R}$, there is $x_\infty\in[-R,R]$ with $x_\infty y_\infty=\frac16$, and $|e^{-2\pi i/6}-1|=1$, a contradiction. So $|y_\infty|<\frac1{6R}$. These $y$ form an arbitrarily small neighbourhood of $0$. So the inverse map is continuous.
+
+  *Step 5.* The character $x\mapsto\psi(xy)$ is trivial on $\mathbb Q$ if and only if $y\in\mathbb Q$. If $y\in\mathbb Q$, this follows from the first step. Conversely, let $\psi(qy)=1$ for all $q\in\mathbb Q$. By [[nt.adeles.rationals]] $y=s+w$ with $s\in\mathbb Q$, $w_\infty\in[0,1)$ and $w_p\in\mathbb Z_p$ for all $p$. Then $\psi(qw)=1$ for all $q\in\mathbb Q$ too. For $q=1$ this says $e^{-2\pi iw_\infty}=1$, and so $w_\infty=0$. Let $p$ be a prime, $k\ge1$ and $q=p^{-k}$. For primes $\ell\ne p$ we have $p^{-k}w_\ell\in\mathbb Z_\ell$. So $1=\psi(p^{-k}w)=\psi_p(p^{-k}w_p)$, and $w_p\in p^k\mathbb Z_p$. This holds for all $k$, so $w_p=0$. So $w=0$ and $y=s$. $\blacksquare$
+
+  *Remarks*
+
+  By (c) the group of the characters of the compact group $\mathbb A/\mathbb Q$ is $\mathbb Q$. In the same way the characters of $\mathbb R/\mathbb Z$ correspond to the integers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.adeles.characters
+requires:
+- atom: nt.adeles.local-characters
+  capability: apply
+  reason: Describe the characters at each prime.
+- atom: nt.adeles.rationals
+  capability: apply
+  reason: Write an adele as a rational number and a standard part.
+- atom: nt.adeles.local-characters.proof
+  capability: read
+  reason: Know that the circle has no small subgroups.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\psi$ is a character of $\mathbb A$ with $\psi(q)=1$ for all $q\in\mathbb Q$.
+  title: The character of the adeles
+- id: s2
+  output: For every character $\chi$ of $\mathbb R$ there is exactly one $y\in\mathbb R$ with $\chi(x)=e^{-2\pi
+    ixy}$ for all $x$.
+  title: Characters of the real line
+- id: s3
+  output: For every character $\chi$ of $\mathbb A$ there is exactly one $y\in\mathbb A$ with $\chi(x)=\psi(xy)$
+    for all $x$.
+  title: Existence and uniqueness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The map $y\mapsto\psi(\cdot\,y)$ is a homeomorphism from $\mathbb A$ to the dual group.
+  title: The topology
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The character $x\mapsto\psi(xy)$ is trivial on $\mathbb Q$ if and only if $y\in\mathbb Q$.
+  title: Characters that are trivial on the rational numbers
+  after:
+  - s1
+hypotheses:
+- hypothesis: The characters are continuous
+  used_in:
+  - s2
+  - s3
+- hypothesis: The base field is $\mathbb Q$
+  used_in:
+  - s1
+  - s5
+lean:
+  path: lean/Arche/Lessons/Adeles/Characters.lean
+  declaration: Arche.Lessons.Adeles.Characters.characters
+  scope: 'All three parts for the adele ring of ℚ of RationalAdeles.lean (ℝ times the restricted product of the
+    ℚ_[p]); the dual group is Mathlib''s PontryaginDual of the additive group with the compact-open topology, and
+    (b) gives an isomorphism of topological groups. The five steps are followed: ψ on the open subgroup ℝ × ∏ ℤ_p
+    and the sum of principal parts for ψ(q) = 1; the characters of ℝ by the integral over [0,δ] and the differential
+    equation (RealCharacters.lean); triviality on a group G_T, the characters at the single places through the certificate
+    of nt.adeles.local-characters.proof, and the finite product; the compact sets C = [-R,R] × ∏ p^(-n_p) ℤ_p, shown
+    to contain every compact set, for both directions of the topology; and for (c) the splitting y = s + w of the
+    certificate of nt.adeles.rationals.proof with q = 1 and q = p^(-k).'

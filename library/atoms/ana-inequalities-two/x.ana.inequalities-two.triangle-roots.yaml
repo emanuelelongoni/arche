@@ -1,0 +1,26 @@
+id: x.ana.inequalities-two.triangle-roots
+kind: problem
+cluster: ana-inequalities-two
+status: draft
+title: Square roots from the sides of a triangle
+gist: Two lists of three numbers have the same sum, and one is more spread out than the other.
+body: |-
+  Let $a,b,c$ be the lengths of the sides of a triangle. Prove that
+  $$\sqrt{a+b-c}+\sqrt{b+c-a}+\sqrt{c+a-b}\le\sqrt a+\sqrt b+\sqrt c,$$
+  and find all triangles with equality.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.inequalities.majorisation
+  capability: read
+  reason: Compare how far two lists with the same sum are spread out.
+exercises:
+- atom: lin.inequalities.majorisation
+  capability: apply
+- atom: ana.ineq.jensen
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

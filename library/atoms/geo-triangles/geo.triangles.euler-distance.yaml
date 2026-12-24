@@ -1,0 +1,22 @@
+id: geo.triangles.euler-distance
+kind: statement
+cluster: geo-triangles
+status: draft
+title: How far the incentre is from the circumcentre
+gist: The distance of these two centres depends only on the two radii.
+body: |-
+  Let a triangle have the circumcentre $O$, the circumradius $R$, the incentre $I$ and the inradius $r$. Let $I_A$ be the excentre opposite the vertex $A$ and $r_A$ its exradius. Then the following hold.
+
+  (a) $|OI|^2=R^2-2Rr$.
+
+  (b) $|OI_A|^2=R^2+2Rr_A$.
+
+  (c) $R\ge2r$, and $R=2r$ holds exactly for the equilateral triangles.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the centres and the radii.

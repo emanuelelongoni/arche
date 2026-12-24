@@ -1,0 +1,34 @@
+id: grp.permutations.false-transitive-with-a-3-cycle-contains-an
+kind: refuted-claim
+cluster: permutations
+status: draft
+title: 'False: a transitive group with a 3-cycle contains the alternating group'
+gist: Without primitivity it fails, first in degree 6 and then in every larger composite degree.
+body: |-
+  *The false claim*
+
+  A transitive subgroup of $S_n$ that contains a $3$-cycle contains $A_n$.
+
+  *Why it is tempting*
+
+  It is true when the group is primitive ([[grp.permutations.primitive-with-a-transposition]]), and so in every prime degree. It is also true for $n \le 5$. The corresponding claim for transpositions already fails in degree $4$ ([[grp.permutations.false-transitive-with-a-transposition-is-sn]]), but for $3$-cycles the first failure is in degree $6$.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.permutations.permutation-group
+  capability: read
+  reason: The claim is about transitive subgroups of S_n.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The claim is about a 3-cycle.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The claimed conclusion is that the group contains A_n.
+references:
+- grp.permutations.primitive-with-a-transposition
+- grp.permutations.false-transitive-with-a-transposition-is-sn
+source:
+  path: library/migration/source/blueprint/grp.permutations.yaml

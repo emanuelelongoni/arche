@@ -1,0 +1,61 @@
+id: x.ana.fourier-pointwise.jump.solution
+kind: solution
+cluster: ana-fourier-pointwise
+status: draft
+title: Remove the jump
+gist: After subtracting a multiple of the sawtooth function the rest has a uniformly convergent series and does
+  not overshoot.
+body: |-
+  *The answer*
+
+  The sums $S_Nf\bigl(c+\frac1{2N+1}\bigr)$ tend to $g(c)+(G-\frac12)J$, and $G-\frac12>0.08$. So for $J>0$ and all large $N$ they are greater than $g(c)+0.08\,J$.
+
+  *The argument*
+
+  *Step 1.* There is a periodic function $h$ with $h(x)=f(x)-Jw(x-c)$ for $x\notin c+\mathbb Z$ that satisfies $|h(x)-h(y)|\le(L+|J|)|x-y|$ for all $x,y$. Here $w$ is the function in [[ana.fourier-pointwise.gibbs]]. On $(c,c+1)$ the right side is $g(x)-J\bigl(\frac12-x+c\bigr)$. This formula also makes sense at the ends of the interval. It gives $g(c)-\frac J2$ at $c$ and $g(c+1)+\frac J2$ at $c+1$, and these two numbers are equal. So $h$ is well defined, and the inequality holds on each interval between neighbouring points of $c+\mathbb Z$. For other $x<y$ add the inequalities over the parts of $[x,y]$.
+
+  *Step 2.* The limit is as claimed. Changing a function at the points of $c+\mathbb Z$ does not change its coefficients. So $S_Nf(x)=S_Nh(x)+J\,S_Nw(x-c)$. By [[ana.fourier-pointwise.absolutely]] with the exponent $1$ we have $S_Nh\to h$ uniformly, and $h$ is continuous. At $x=c+\frac1{2N+1}$ the first term tends to $h(c)=g(c)-\frac J2$. The second one tends to $JG$ by [[ana.fourier-pointwise.gibbs]] (b).
+
+  *Step 3.* The conclusion holds. By [[ana.fourier-pointwise.gibbs]] (c) we have $G-\frac12>0.08$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.fourier-pointwise.jump
+requires:
+- atom: ana.fourier-pointwise.gibbs
+  capability: apply
+  reason: Know the limit for the sawtooth function.
+- atom: ana.fourier-pointwise.absolutely
+  capability: apply
+  reason: Get uniform convergence for the rest.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'There is a periodic function $h$ with $h(x)=f(x)-Jw(x-c)$ for $x\notin c+\mathbb Z$ that satisfies
+    $|h(x)-h(y)|\le(L+|J|)|x-y|$ for all $x,y$.'
+  title: The rest is continuous
+- id: s2
+  output: The limit is as claimed.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: The conclusion holds.
+  title: The size of the overshoot
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/Jump.lean
+  declaration: Arche.Lessons.FourierPointwise.Jump.jump
+  scope: 'For real c and L, g real with |g(x)-g(y)| ≤ L|x-y| on [c,c+1], f of period 1 with f = g on (c,c+1) and
+    any complex values on c+ℤ, J = g(c)-g(c+1): the partial sums at c+1/(2N+1) tend to g(c)+(G-1/2)J, g(c) is the
+    limit of f from the right, and for J > 0 their real part exceeds g(c)+0.08J for all large N. As in the solution:
+    the continuous periodic rest h with the Lipschitz constant L+|J| (added over the intervals between points of
+    c+ℤ), equality outside a countable set, the certified theorem on absolute convergence with exponent 1 for h,
+    and the certified Gibbs theorem for the sawtooth function. The translation of the partial sums by c is obtained
+    from the integral formula of the kernel theorem.'

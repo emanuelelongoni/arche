@@ -358,20 +358,20 @@ def familySetProduct (H : ι → Subgroup G) : List ι → Set G
   | [] => 1
   | i :: l => (H i : Set G) * familySetProduct H l
 
-private theorem familyProductAppend (H : ι → Subgroup G) (l m : List ι) :
+theorem familyProductAppend (H : ι → Subgroup G) (l m : List ι) :
     familySetProduct H (l ++ m) = familySetProduct H l * familySetProduct H m := by
   induction l with
   | nil => simp [familySetProduct]
   | cons i l ih => simp only [List.cons_append, familySetProduct, ih, mul_assoc]
 
-private theorem familyProductOne (H : ι → Subgroup G) (l : List ι) :
+theorem familyProductOne (H : ι → Subgroup G) (l : List ι) :
     (1 : G) ∈ familySetProduct H l := by
   induction l with
   | nil => simp [familySetProduct]
   | cons i l ih =>
     exact Set.mem_mul.mpr ⟨1, (H i).one_mem, 1, ih, mul_one _⟩
 
-private theorem familyProductContains (H : ι → Subgroup G) (l : List ι)
+theorem familyProductContains (H : ι → Subgroup G) (l : List ι)
     {i : ι} (hi : i ∈ l) : (H i : Set G) ⊆ familySetProduct H l := by
   induction l with
   | nil => simp at hi
@@ -381,7 +381,7 @@ private theorem familyProductContains (H : ι → Subgroup G) (l : List ι)
     · exact Set.mem_mul.mpr ⟨x, hx, 1, familyProductOne H l, mul_one _⟩
     · exact Set.mem_mul.mpr ⟨1, (H j).one_mem, x, ih hi hx, one_mul _⟩
 
-private theorem familyProductInside (H : ι → Subgroup G) (l : List ι) (X : Subgroup G)
+theorem familyProductInside (H : ι → Subgroup G) (l : List ι) (X : Subgroup G)
     (bounds : ∀ i ∈ l, H i ≤ X) : familySetProduct H l ⊆ X := by
   induction l with
   | nil => simp [familySetProduct]
@@ -402,7 +402,7 @@ theorem familyProductByAdjacentSwaps (H : ι → Subgroup G)
     simp only [familySetProduct, ← mul_assoc, swap j i]
   | trans p q hp hq => exact hp.trans hq
 
-private theorem familyProductOfSublist (H : ι → Subgroup G) {l m : List ι}
+theorem familyProductOfSublist (H : ι → Subgroup G) {l m : List ι}
     (h : l.Sublist m) : familySetProduct H l ⊆ familySetProduct H m := by
   induction h with
   | slnil => exact Set.Subset.rfl
@@ -412,7 +412,7 @@ private theorem familyProductOfSublist (H : ι → Subgroup G) {l m : List ι}
   | cons_cons i h ih =>
     exact Set.mul_subset_mul (Set.Subset.rfl) ih
 
-private theorem familyProductBySupport (H : ι → Subgroup G)
+theorem familyProductBySupport (H : ι → Subgroup G)
     (swap : ∀ i j, (H i : Set G) * H j = (H j : Set G) * H i)
     {l m : List ι} (hl : l.Nodup) (hm : m.Nodup) (sub : ∀ i ∈ l, i ∈ m) :
     familySetProduct H l ⊆ familySetProduct H m := by
@@ -1184,12 +1184,12 @@ theorem cyclicThreeSubsetProductWitness :
     (S * S).card * (S ∩ S).card = 6 ∧ S.card * S.card = 4 ∧
     (fibre 1).card = 1 ∧ (fibre a).card = 2 ∧ (fibre (a ^ 2)).card = 1 := by decide
 
-private abbrev SubgroupProductsS4 := Equiv.Perm (Fin 4)
+abbrev SubgroupProductsS4 := Equiv.Perm (Fin 4)
 
-private def productSquareRotation : SubgroupProductsS4 :=
+def productSquareRotation : SubgroupProductsS4 :=
   Equiv.swap 0 1 * Equiv.swap 1 2 * Equiv.swap 2 3
 
-private def productSquareReflection : SubgroupProductsS4 := Equiv.swap 0 2
+def productSquareReflection : SubgroupProductsS4 := Equiv.swap 0 2
 
 -- grp.cosets.eg-factorisations-of-s4 and grp.cosets.false-factorisation-needs-normal-factor
 set_option maxHeartbeats 1800000 in

@@ -21,11 +21,19 @@ gist: Different intersections allow different subgroup orders to fill the same g
 requires:
 - atom: grp.cosets.factorisation
   capability: read
-  reason: Each of the three displayed equalities is a factorisation of S_4 in this sense, exact when the intersection
-    is trivial.
+  reason: Each of the three displayed equalities is a factorisation of S_4 in this sense, exact when the intersection is trivial.
 - atom: grp.cosets.factorisation-iff-count
   capability: apply
   reason: Each of the three factorisations is found by checking this equation of orders.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: S_4 is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The permutations are written and multiplied in cycle notation.
+- atom: grp.zoo.a4
+  capability: read
+  reason: 'Uses A_4 as the twelve even permutations of four points: the identity, three double transpositions and eight 3-cycles.'
 parts:
 - id: factors
   title: The factors

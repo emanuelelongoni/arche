@@ -1,0 +1,32 @@
+id: x.top.hyperbolic-dynamics.cat
+kind: problem
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Periodic points of a map of the torus
+body: |-
+  Let $A=\begin{pmatrix}2&1\\1&1\end{pmatrix}$, let $f$ be the map $x\mapsto Ax$ of $\mathbb R^2/\mathbb Z^2$, and let $N_k$ be the number of points $x$ with $f^k(x)=x$.
+
+  (a) Show that $N_k=\mu^k+\mu^{-k}-2$ with $\mu=\frac{3+\sqrt5}2$, and compute $N_1,N_2,N_3$.
+
+  (b) Show that $\exp\bigl(\sum_{k\ge1}\frac{N_k}kz^k\bigr)$ is a rational function of $z$, and find it.
+
+  (c) Is there a shift of finite type on two-sided sequences that is conjugate to $f$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.toral
+  capability: read
+  reason: Know the number of periodic points.
+- atom: top.hyperbolic-dynamics.zeta
+  capability: read
+  reason: Know the zeta function.
+exercises:
+- atom: top.hyperbolic-dynamics.toral
+  capability: apply
+- atom: top.hyperbolic-dynamics.zeta
+  capability: apply
+cue: named
+difficulty:
+- length

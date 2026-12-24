@@ -1,0 +1,20 @@
+id: fld.infinite-galois.duality
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Homomorphisms to a cyclic group see everything
+gist: A finite abelian group of exponent n is determined by its homomorphisms to a cyclic group of order n.
+body: |-
+  Let $n\ge1$, let $\mu$ be a cyclic group of order $n$, and let $A$ be a finite abelian group with $x^n=1$ for all $x\in A$. Let $\operatorname{Hom}(A,\mu)$ be the group of all homomorphisms $A\to\mu$ under multiplication of values.
+
+  (a) $|\operatorname{Hom}(A,\mu)|=|A|$, and for every $x\ne1$ in $A$ there is $\chi\in\operatorname{Hom}(A,\mu)$ with $\chi(x)\ne1$.
+
+  (b) Let $B$ be a subgroup of $\operatorname{Hom}(A,\mu)$. If only $x=1$ satisfies $\chi(x)=1$ for all $\chi\in B$, then $B=\operatorname{Hom}(A,\mu)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.dual-group
+  capability: recognise
+  reason: See the same statement for homomorphisms to the complex numbers.

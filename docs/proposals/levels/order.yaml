@@ -1240,14 +1240,7 @@ extensions-modules/what-pair-extensions-add-up:
 extensions-modules/what-tor-ext-continue:
   exact/what-chasing-diagram-really-prove: mod.exact.long uses mod.exact.snake, and 2 more
 extensions-modules/what-common-extensions-modules-groups:
-  cocycle/what-section-fail-by: grp.extensions.split-iff-class-zero uses grp.extensions.factor-set
-  cocycle/why-coprime-orders-always-split: grp.extensions.split-iff-class-zero uses grp.extensions.normalised-cochains-compute-second-cohomology
-  extensions-modules/what-pair-extensions-add-up: mod.homological.baer-sum uses mod.exact.extensions
-  fixed-points/congruence: grp.extensions.finite-derived-finitely-generated uses grp.actions.orbit-stabiliser-index
-  homs/isomorphism: grp.extensions.equivalence-is-isomorphism uses grp.homs.inverse-of-isomorphism
-  homs/kernels: grp.extensions.equivalence-is-isomorphism uses grp.homs.injective-iff-trivial-kernel
-  index/multiply-and-meet: grp.extensions.finite-derived-finitely-generated uses grp.cosets.poincare
-  quotient-group/centralisers-and-normalisers: grp.extensions.finite-derived-finitely-generated uses grp.cosets.centraliser-is-subgroup
+  cocycle/what-section-fail-by: grp.cohomology.baer-sum uses grp.extensions.factor-set, and 1 more
 resolutions/why-may-one-choose-any:
   k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
   modules-first/what-maps-quotients-modules: mod.resolution.start uses mod.kernel.quotient
@@ -1260,6 +1253,11 @@ complexes/how-total-complex-read-by:
   homs/dividing-out-the-kernel: mod.columns.match uses grp.homs.first-isomorphism, and 2 more
   homs/kernels: mod.columns.match uses grp.homs.kernel-image-subgroups, and 2 more
   quotient-group/cosets-form-a-group: mod.columns.match uses grp.cosets.quotient-group, and 3 more
+complexes/what-remains-when-only-homology-counts:
+  extensions-modules/what-tor-ext-continue: mod.homological.acyclic uses mod.exact.long
+  factorise/there-enough-objects-catch-every: mod.homological.acyclic uses cat.abelian.injectives
+  factorise/what-needed-linear-algebra-without: cat.derived.triangles uses cat.abelian.elements, and 1 more
+  local/which-properties-can-checked-at: mod.homological.acyclic uses mod.exact.flat
 spectral-sequences/what-filtered-complex-converge:
   homs/dividing-out-the-kernel: mod.columns.pages uses grp.homs.first-isomorphism, and 1 more
   homs/kernels: mod.columns.pages uses grp.homs.kernel-image-subgroups, and 1 more
@@ -1271,9 +1269,6 @@ gabriel/what-cloud-points-look-like:
   homology/why-has-boundary-no-boundary: ring.quivers.barcode uses top.simplicial.boundary
 krull-schmidt/why-local-endomorphism-rings-enough:
   factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
-morita/why-matrices-have-modules-their:
-  kill/units: ring.ideals.simple-matrices uses ring.ideals.unit
-  kill/what-else-becomes-zero: ring.ideals.matrix-quotient uses ring.quotient.ring
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
   several/what-commuting-operators-share: grp.lie.polar uses lin.spectral.normal-commuting, and 1 more
@@ -1281,20 +1276,33 @@ lie-solvable/how-semisimplicity-tested:
   canonical/how-factors-polynomial-split-space: ring.lie.cartan uses lin.operator.jordan-chevalley
   lie-solvable/what-nilpotent-operators-share: ring.lie.cartan uses ring.lie.engel
 sl2/where-appear-without-being-invited:
+  annihilate/what-powers-nilpotent-matrix-show: ring.lie-structure.jacobson-morozov uses lin.charpoly.nilpotent-traces
   complete-reducibility/what-averaging-prove-over-what: top.haar.su-two uses top.haar.mean
   fourier-series/why-coefficients-determine-function: top.haar.su-two uses ana.fourier.unique
-  lie-solvable/how-semisimplicity-tested: ring.lie-representations.casimir uses ring.lie.cartan
+  lie-solvable/how-semisimplicity-tested: ring.lie-representations.casimir uses ring.lie.cartan, and 1 more
   measure/what-determinant-volume: top.haar.su-two uses ana.lebesgue.linear
+  sl2/what-representations: comb.order.lefschetz uses ring.lie.sl2
   spectral/why-has-symmetric-matrix-orthonormal: top.haar.su-two uses lin.channels.spectral
 lie-classification/which-diagrams-possible:
   lie-classification/what-root-system-record: grp.root-systems.classification uses grp.root-systems.simple, and 1 more
 lie-classification/what-solids-have-with:
   characters/which-numbers-can-degrees: grp.root-systems.mckay uses grp.chars.degree-divides
   lie-classification/which-diagrams-possible: grp.root-systems.mckay uses grp.root-systems.extended
+lie-classification/how-algebra-becomes-roots:
+  canonical/how-factors-polynomial-split-space: ring.lie-structure.jordan uses lin.operator.jordan-chevalley
+  lie-classification/what-root-system-record: ring.lie-structure.serre uses grp.root-systems.cartan-matrix
+  lie-solvable/how-semisimplicity-tested: ring.lie-structure.jordan uses ring.lie.semisimple, and 1 more
+  lie-solvable/what-nilpotent-operators-share: ring.lie-structure.roots uses ring.lie.engel
+  sl2/what-representations: ring.lie-structure.roots uses ring.lie.sl2-reducible, and 1 more
 weights/what-happens-for-three-by:
+  bracket/bracket-determine-product: ring.lie-structure.highest-weight uses ring.lie-representations.enveloping, and 1 more
+  lie-classification/how-algebra-becomes-roots: ring.lie-structure.highest-weight uses ring.lie-structure.serre
   lie-solvable/how-semisimplicity-tested: ring.lie-representations.highest uses ring.lie-representations.weyl
   lie-solvable/what-nilpotent-operators-share: ring.lie-representations.highest uses ring.lie.engel
-  sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2, and 1 more
+  reflections/which-mirrors-can-meet: ring.lie-structure.highest-weight uses grp.root-systems.weyl-group, and 1 more
+  sl2/what-representations: ring.lie-representations.highest uses ring.lie.sl2, and 2 more
+  sl2/where-appear-without-being-invited: ring.lie-structure.weyl-character uses ring.lie-representations.casimir
+  tableaux/how-many-tableaux-there: ring.lie-structure.weyl-character uses comb.tableaux.jacobi-trudi
 clifford/how-sign-rule-make-rotations:
   coverings/where-coverings-come-from: ring.clifford.spin uses top.coverings.free-quotient
   form-symmetries/how-many-mirrors-symmetry-need: ring.clifford.spin uses lin.second.reflections
@@ -1317,9 +1325,6 @@ yang-baxter/what-braiding:
 yang-baxter/how-knot-get-polynomial:
   monoidal/what-mean-for-object-have: cat.monoidal.traces uses cat.monoidal.duals
   yang-baxter/what-braiding: cat.monoidal.traces uses cat.monoidal.braided, and 1 more
-varieties/why-isomorphism-theorems-hold-everywhere:
-  homs/kernels: cat.forks.image-scheme uses grp.homs.kernel-image-subgroups, and 1 more
-  quotient-group/cosets-form-a-group: grp.order.congruence-on-group uses grp.cosets.quotient-group, and 1 more
 lattices/which-pictures-forbidden:
   order-laws/what-parts-quotients-order: grp.order.m3-n5-criterion uses grp.order.sublattice-and-homomorphism, and 2 more
   subgroups/generate: grp.order.modular-lattice uses grp.order.join-of-subgroups, and 1 more
@@ -2857,6 +2862,10 @@ lower/what-almost-all-functions-need:
   lower/why-can-few-layers-not: logic.lower-bounds.sensitivity uses logic.lower-bounds.cube
 coins-help/how-can-one-test-with:
   cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
+  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
+  order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
+  polynomials/which-values-determine-polynomial: nt.computation.aks-counting uses ring.poly.root-bound
+  remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler
 coins-help/what-function-with-yes-no:
   entropy/how-entropy-count: comb.boolean.influence uses prob.entropy.cube
   independence/why-may-expectations-always-added: comb.boolean.noise uses prob.finite.expectation
@@ -2868,7 +2877,15 @@ coins-help/which-coordinates-matter:
 nearly-best/when-simple-rule-come-close:
   independence/why-may-expectations-always-added: comb.probabilistic.alteration uses prob.finite.expectation, and 1 more
 share-secret/why-decryption-give-message-back:
+  direct/cyclic: nt.computation.rsa uses grp.products.crt
+  elimination/how-many-solutions: nt.computation.secret uses lin.systems.count
   group-laws/brackets: grp.foundations.diffie-hellman-keys-agree uses grp.foundations.laws-of-exponents
+  polynomials/which-values-determine-polynomial: nt.computation.secret uses ring.interpolation.lagrange
+  remainders/what-powers-modulo-n: nt.computation.rsa uses grp.cosets.fermat-euler
+share-secret/how-large-prime-found-certified:
+  cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
+  first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
+  remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
 convince/what-interactive-proof-add:
   polynomials/which-values-determine-polynomial: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand

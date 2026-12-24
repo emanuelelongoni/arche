@@ -284,9 +284,8 @@ open scoped Matrix.Module in
 1. `I ≠ J`; multiplication from the right by `swap` exchanges the columns, is a linear bijection
    of `R`, maps `I` onto `J` and induces `R/I ≅ R/J`; both quotients are isomorphic to `K²`.
 2. "Where the argument breaks": `I` kills the class of the identity, and no nonzero `r ∈ I` kills
-   the class of `swap`. The classes killed by `I` are those with lower left entry `0`. The class
-   of `0` is one of them and is not the class of the identity, so the words "but not the other
-   classes" of the atom are too strong.
+   the class of `swap`. The classes killed by `I` are those with lower left entry `0`. So `I` kills
+   the class of the identity and of every scalar matrix, but not every class.
 3. "What is true": for every ring and module, `R/I ≅ M` holds exactly for the annihilators of
    the single generators of `M`; the basis columns generate `K²`, with annihilators `I` and `J`. -/
 theorem certificate_witness (K : Type u) [Field K] :

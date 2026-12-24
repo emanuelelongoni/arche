@@ -1,6 +1,6 @@
 import Mathlib.GroupTheory.SpecificGroups.Dihedral
 
-namespace Arche.Developments.ProductsComplementsNoCopyInside.Check09
+namespace Arche.Developments.ProductsComplementsCountAndConjugacy.Check10
 
 set_option maxHeartbeats 4000000
 
@@ -26,4 +26,4 @@ theorem certificate :
   decide +kernel
 
 #print axioms certificate
-end Arche.Developments.ProductsComplementsNoCopyInside.Check09
+end Arche.Developments.ProductsComplementsCountAndConjugacy.Check10

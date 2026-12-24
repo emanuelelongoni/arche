@@ -72,7 +72,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
 
 *What belongs here.* A reading belongs if it starts from the orders of elements, and uses no more than powers, products and counting. What all powers of one element together look like as a group belongs to the inquiry on one generator.
 
-1. **When do the powers of an element come back?** 7 atoms.
+1. **When do the powers of an element come back?** **Exists:** `dev.grp.foundations.order-of-power.come-back`. 7 atoms.
    - *Answer:* Either never, and then all powers are different and the order is infinite, or for the first time after $n$ steps. Then $n$ is the order, $g^i = g^j$ exactly when $n$ divides $i - j$, and the order of $g^k$ is $n/\gcd(n,k)$. In a finite group every element comes back.
    - *Opening:* Walk round the face of a clock in steps of five hours, and then in steps of eight. How many hours do you visit before you are back at the start? Can you tell for steps of any length, without walking?
    - *Afterwards the reader can* find the order of an element from one positive power that is $e$, by testing the divisors of the exponent
@@ -80,7 +80,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Afterwards the reader can* count the solutions of $x^m = e$ among the powers of $g$
    - *Needs* [Why may brackets be forgotten?](#group-laws): Powers and the laws of exponents.
    - *Leads to* [What are the subgroups of the integers?](#cyclic): The integers $k$ with $g^k = e$ are the multiples of one number. That is a fact about the integers.
-2. **Why does the order of an element divide the order of a finite group?** 1 atoms.
+2. **Why does the order of an element divide the order of a finite group?** **Exists:** `dev.grp.foundations.order-divides-group-order.circles`. 1 atoms.
    - *Answer:* Multiplying by $g$ moves the elements of a finite group round in circles. Every circle has $|g|$ elements, because $g^k x = x$ happens only when $g^k = e$, wherever one starts. So the circles cut the group into parts of equal size.
    - *Opening:* Take the eight residues $1, 2, 4, 7, 8, 11, 13, 14$ modulo fifteen. Draw an arrow from each to its double, and follow the arrows. Start again, and multiply by $14$ instead. What do the circles of one picture have in common?
    - *Afterwards the reader can* draw the circles of multiplication by an element, and read its order from them
@@ -90,7 +90,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Needs* [Why does each element stand once in every row of a group table?](#group-laws): Multiplying by $g$ is a bijection, and one may cancel.
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](#fibres): The circles are the cosets of the powers of $g$. Any subgroup cuts the group in this way.
    - *Leads to* [What do powers do modulo $n$?](numbers.md#remainders): For the units modulo $n$ this is the theorem of Fermat and Euler.
-3. **What is the order of a product of commuting elements?** 7 atoms.
+3. **What is the order of a product of commuting elements?** **Exists:** `dev.grp.foundations.order-of-commuting-product.two-orders`. 7 atoms.
    - *Answer:* If the orders are finite, $m$ and $n$, it divides $\operatorname{lcm}(m,n)$ and is a multiple of $\operatorname{lcm}(m,n)/\gcd(m,n)$. If $m$ and $n$ have no common factor, it is $mn$. In general it can be smaller than the least common multiple, but some product of a power of one and a power of the other has exactly that order.
    - *Opening:* Among the residues modulo twelve under addition, $4$ has order three and $6$ has order two. What order has their sum? Now take $3$ and $9$, both of order four.
    - *Afterwards the reader can* bound the order of a product of commuting elements, and compute it when the orders are coprime
@@ -98,7 +98,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Afterwards the reader can* show with two transpositions that the upper bound fails when the elements do not commute, and with a transposition and a three-cycle that the lower bound fails
    - *Needs* [When do the powers of an element come back?](#order-of-element): Orders are compared by divisibility.
    - *Leads to* [When is a product of cyclic groups cyclic?](#direct): Two commuting elements of coprime orders give one element that generates both.
-4. **How is an element made from pieces of prime power order?** 2 atoms.
+4. **How is an element made from pieces of prime power order?** **Exists:** `dev.grp.foundations.primary-factorisation-of-element.one-prime-each`. 2 atoms.
    - *Answer:* In one way only. If the order of $g$ is a product of factors that are coprime in pairs, then $g$ is a product of commuting elements with these orders, and there is no second choice. The pieces are powers of $g$. So most questions about one element can be asked for one prime at a time.
    - *Opening:* Let $g$ be a sixth of a turn. Find two powers of $g$, one of order two and one of order three, whose product is $g$. Now suppose that $g$ lies in some large group. Could there be another such pair, not made of powers of $g$, if the two must commute?
    - *Afterwards the reader can* find the pieces of an element as powers of it
@@ -106,7 +106,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Afterwards the reader can* give an example with two splittings when the pieces need not commute
    - *Needs* [What is the order of a product of commuting elements?](#order-of-element): The order of a product of commuting elements.
    - *Leads to* [Which group is the direct product of its Sylow subgroups?](#sylow): When can a whole finite group be split like this, one prime at a time?
-5. **Why do elements of order two decide a parity?** 6 atoms.
+5. **Why do elements of order two decide a parity?** **Exists:** `dev.grp.foundations.even-order-has-involution.left-alone`. 6 atoms.
    - *Answer:* In a finite group put every element together with its inverse. Only the elements with $x^2 = e$ stay alone. So their number is even or odd as $|G|$ is, and since $e$ is one of them, a group of even order has an element of order two. In a finite abelian group the same pairs give the product of all elements. If there is exactly one element of order two, the product is that element, and otherwise it is $e$. Modulo a prime this is Wilson's theorem.
    - *Opening:* Compute $1 \cdot 2 \cdot 3 \cdot 4 \cdot 5 \cdot 6$ modulo seven, but first look for factors that undo each other. Which factors are left over?
    - *Afterwards the reader can* prove that a finite group of even order has an odd number of elements of order two
@@ -115,7 +115,7 @@ Which powers of the element agree. If all are different, the order is infinite. 
    - *Needs* [How does one recognise a subgroup?](#subgroups): Orders are known there. In an abelian group the elements with $x^2 = e$ form a subgroup, and one pairs its elements in a second way.
    - *Helped by* [Why does the order of an element divide the order of a finite group?](#order-of-element): The converse: an element of order two makes the order of the group even.
    - *Leads to* [How does turning a word round prove Cauchy's theorem?](#fixed-points): For a prime $p$ in place of two, pairs become rings of $p$ elements that are turned.
-6. **Which rules for powers make a group abelian?** *(tangent)* 6 atoms.
+6. **Which rules for powers make a group abelian?** *(tangent)* **Exists:** `dev.grp.foundations.exponent-two-abelian.which-rules`. 6 atoms.
    - *Answer:* If every element is its own inverse, or if $(ab)^2 = a^2b^2$ always holds, the group is abelian. The third power is weaker: there are groups in which $x^3 = e$ for all $x$ and which are not abelian. If $(ab)^n = a^nb^n$ holds for all $a$ and $b$ and three consecutive exponents, it is enough. Two consecutive exponents are in general not enough, $3$ and $4$ for example, though a pair that contains $2$ is. A finite group in which every element is its own inverse has $2^k$ elements.
    - *Opening:* Suppose every element of a group is its own inverse. Must $ab$ be equal to $ba$? And if instead $xxx = e$ for every $x$?
    - *Afterwards the reader can* turn a rule for powers into a rule for products by cancelling

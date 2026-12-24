@@ -33,9 +33,6 @@ requires:
 - atom: grp.series.arithmetic-from-jordan-holder
   capability: apply
   reason: An integer from 1 on is a product of primes.
-- atom: nt.division.euclid
-  capability: apply
-  reason: A common divisor divides the greatest common divisor.
 parts:
 - id: idea
   title: The idea
@@ -73,3 +70,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/W8Division/Exponents.lean
+  declaration: Arche.Lessons.First.W8Division.Exponents.exponents
+  scope: Rules (a) to (d) for nonzero integers, with v_p(n) defined as the greatest e with p^e dividing n (v_isGreatest).
+    The proof follows the four steps; rule (b) is proved for every integer p > 1 (v_add), and gcd_spec and lcm_spec
+    also show that the numbers with the minimal and maximal exponents are the greatest common divisor and the least
+    positive common multiple. Euclid's lemma is taken from Mathlib, the existence of prime factorisations from the
+    file Factorisation.

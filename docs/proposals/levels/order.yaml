@@ -56,9 +56,7 @@ cocycle/which-groups-cover-given-group:
 jordan-holder/how-two-series-refined-until:
   fibres/product-size: grp.series.butterfly-grid uses grp.cosets.product-is-subgroup, and 1 more
 jordan-holder/what-pieces-count:
-  cyclic/every-divisor: grp.series.arithmetic-from-jordan-holder uses grp.foundations.subgroups-of-cyclic, and 1 more
-  fibres/equal-cosets: grp.series.arithmetic-from-jordan-holder uses grp.cosets.lagrange, and 2 more
-  jordan-holder/two-complete-dismantlings-give-same: grp.series.arithmetic-from-jordan-holder uses grp.series.composition-series-exists, and 1 more
+  fibres/equal-cosets: grp.series.composition-series-of-cyclic-groups uses grp.cosets.lagrange, and 1 more
   quotient-group/cosets-form-a-group: grp.series.composition-series-of-cyclic-groups uses grp.cosets.quotient-of-cyclic, and 1 more
 jordan-holder/what-can-stop-dismantling-from:
   minimal-normal/how-subnormal-subgroups-behave: grp.series.chain-conditions-preserved-by-quotients-and-extensions uses grp.series.subnormal-closure-properties, and 1 more
@@ -895,6 +893,8 @@ first-rings/what-one-sided-inverse-allow:
   group-laws/doing-and-undoing: ring.units.commutative uses grp.foundations.units-of-a-monoid, and 2 more
 first-rings/what-can-said-from-one:
   first-rings/what-finite-ring-know-by: ring.divisors.mixed uses ring.residues.classes, and 1 more
+unique-factorisation/there-principal-ideal-domain-without:
+  division/reached-from-two: ring.euclid.nineteen-principal uses ring.divisibility.combinations, and 1 more
 unique-factorisation/what-greatest-common-divisors-ideals:
   unique-factorisation/when-greatest-common-divisor-exist: ring.gcd.classes uses ring.gcd.bounds, and 3 more
 unique-factorisation/which-domains-have-elements-never:
@@ -989,8 +989,6 @@ dimension-ring/what-kahler-s-differential-measure:
 completion/what-completion:
   local/when-generators-at-one-point: ring.comm.krull-intersection uses ring.comm.determinant-trick, and 1 more
   noetherian/what-finite-generation-give: ring.comm.artin-rees uses ring.comm.noetherian-modules, and 3 more
-completion/when-factorisation-lift:
-  hasse/what-p-adic-number: nt.padic.hensel uses nt.padic.ultrametric, and 1 more
 completion/what-power-series-look-like:
   completion/what-completion: ring.completion.factorial uses ring.completion.noetherian
   first-rings/what-rings-sequences-form: ring.completion.division uses ring.seq.series.unit, and 1 more
@@ -1116,7 +1114,7 @@ constructible/which-lengths-out-reach:
 constructible/which-polygons-can-drawn:
   constructible/what-each-stroke-pencil-solve: geo.constructions.seventeen uses geo.constructions.carlyle
   constructible/which-lengths-out-reach: fld.galois.polygons uses fld.draw.criterion
-  cyclic/units-general: geo.constructions.gauss-wantzel uses grp.foundations.totient-multiplicative
+  division/what-powers-do: geo.constructions.gauss-wantzel uses grp.foundations.totient-multiplicative
   galois/why-nothing-lost-either-direction: fld.galois.polygons uses fld.galois.correspondence
   kummer/which-fields-made-roots-unity: fld.galois.polygons uses fld.galois.cyclotomic
   p-groups/how-many-subgroups-each-order: fld.galois.polygons uses grp.pgroups.subgroups-of-every-order
@@ -2301,6 +2299,19 @@ orthogonal-polys/what-moments-determine:
   riemann-integral/why-area-slope-inverse-each: ana.integral.moments uses ana.integral.rules
 orthogonal-polys/where-should-one-sample-function:
   polynomials/which-values-determine-polynomial: ana.approx.chebyshev uses ring.interpolation.lagrange, and 1 more
+whole-numbers/which-numbers-are-whole:
+  integral/what-integral-element: nt.ideals.integers uses ring.comm.integral-closure
+whole-numbers/what-norm-and-trace-tell:
+  integral/which-primes-lie-over-given: nt.units.integers uses ring.valuations.extension
+  lattice-points/what-volume-force: nt.units.integers uses geo.lattice.basis-change
+whole-numbers/what-becomes-of-a-prime:
+  gaussian/which-primes-stay-prime: ring.gauss.alternative uses ring.quadratic.gaussian-unique
+  ideals/what-integers-field: nt.ideals.split uses nt.ideals.norm
+  polynomials/what-content-polynomial-carry: ring.gauss.alternative uses ring.content.ufd
+  unique-factorisation/what-prime-what-only-irreducible: ring.gauss.alternative uses ring.divisibility.positive-factors
+approximations/name-for-every-number:
+  approximations/what-euclid-writes-down: nt.continued-fractions.closest uses nt.approx.convergents
+  continued/what-continued-fraction-give: nt.continued-fractions.every-sequence uses nt.continued-fractions.error
 remainders/what-powers-modulo-n:
   polynomials/which-values-determine-polynomial: nt.modular.linear-factors uses ring.poly.too-many, and 1 more
 remainders/how-many-solutions-must-there:
@@ -2319,6 +2330,7 @@ reciprocity/how-one-see-law-quadratic:
   reciprocity/which-numbers-squares: nt.reciprocity.circle-count uses nt.reciprocity.half, and 4 more
 reciprocity/how-far-least-nonsquare:
   arithmetic-functions/what-mobius-undo: nt.functions.liouville-square uses nt.functions.multiplicative
+  division/what-remainders-keep: nt.reciprocity.local-global-square uses grp.products.crt-congruences
   progressions/why-there-no-zero-at: nt.sieves.linnik uses nt.analytic.mertens
   reciprocity/how-one-see-law-quadratic: nt.reciprocity.local-global-square uses nt.reciprocity.jacobi
   reciprocity/which-numbers-squares: nt.reciprocity.least-nonresidue uses nt.reciprocity.half, and 1 more
@@ -2335,6 +2347,7 @@ diophantine/which-chains-solutions-grow-from:
 hasse/when-approximate-root-become-root:
   hasse/what-p-adic-number: nt.padic.equations-modulo-powers uses nt.padic.inverse-limit, and 2 more
 hasse/local-solutions-fit-together:
+  division/what-remainders-keep: nt.quadratic.hasse-minkowski uses grp.products.crt-congruences, and 1 more
   hasse/what-all-places-together-know: nt.quadratic.hasse-minkowski uses nt.quadratic.formulas, and 3 more
   quadratic/how-form-made-diagonal: nt.quadratic.hasse-minkowski uses lin.forms.diagonal, and 1 more
   witt/when-may-part-cancelled: nt.quadratic.hasse-minkowski uses lin.forms.cancellation, and 1 more
@@ -2343,6 +2356,7 @@ hasse/what-all-places-together-know:
   reciprocity/how-one-see-law-quadratic: nt.quadratic.product uses nt.reciprocity.reciprocity
   reciprocity/which-numbers-squares: nt.quadratic.formulas uses nt.reciprocity.minus-one, and 1 more
 hasse/where-principle-fail:
+  division/what-remainders-keep: nt.padic.local-global-fails uses grp.products.crt-congruences
   galois/what-group-automorphisms-fix: fld.galois.theorem-90 uses fld.galois.independence
   hasse/what-p-adic-number: nt.padic.local-global-fails uses nt.padic.inverse-limit
   hasse/when-approximate-root-become-root: nt.padic.local-global-fails uses nt.padic.squares
@@ -2367,6 +2381,7 @@ binary-forms/how-forms-ideals-correspond:
   dedekind/how-primes-split-larger-ring: nt.genus.classes uses nt.ideals.split, and 1 more
   ideals/what-integers-field: nt.genus.classes uses nt.ideals.norm, and 2 more
 continued/which-numbers-resist:
+  approximations/name-for-every-number: nt.continued-fractions.bounded uses nt.continued-fractions.closest
   continued/what-continued-fraction-give: nt.continued-fractions.bounded uses nt.continued-fractions.error, and 2 more
   ergodic/which-digits-typical: nt.continued-fractions.bounded uses ana.ergodic.digits
 continued/when-repeat:
@@ -2375,7 +2390,7 @@ continued/when-repeat:
 continued/what-continued-fraction-e:
   continued/what-continued-fraction-give: nt.continued-fractions.e uses nt.continued-fractions.every-sequence
 irrational/why-root-integer-or-irrational:
-  primes-first/why-they-never-end: nt.approx.rational-root uses nt.primes.prime-divisor
+  division/why-one-factorisation: nt.approx.rational-root uses nt.primes.prime-divisor
 irrational/what-did-lindemann-weierstrass-prove:
   galois/why-nothing-lost-either-direction: nt.transc.lindemann-weierstrass uses fld.galois.correspondence
   integral/what-integral-element: nt.transc.lindemann-weierstrass uses ring.comm.integral-closure
@@ -2454,13 +2469,14 @@ ideals/how-many-classes-ideals-there:
   ideals/what-integers-field: nt.ideals.small-elements uses nt.ideals.norm, and 1 more
   lattice-points/what-volume-force: nt.ideals.small-elements uses geo.lattice.basis-change, and 1 more
 ideals/how-many-units:
-  continued/what-continued-fraction-give: nt.units.pell-fraction uses nt.approx.convergents
+  approximations/what-euclid-writes-down: nt.units.pell-fraction uses nt.approx.convergents
+  continued/what-continued-fraction-give: nt.units.pell-fraction uses nt.units.half-square
   continued/when-repeat: nt.units.pell-fraction uses nt.units.periodic
   ideals/what-integers-field: nt.units.dirichlet uses nt.units.integers
   lattice-points/what-volume-force: nt.units.dirichlet uses geo.lattice.discrete
 cyclotomic/what-integers-cyclotomic-field:
-  ideals/what-integers-field: nt.units.cyclotomic-integers uses nt.units.integers, and 1 more
   kummer/which-fields-made-roots-unity: nt.frobenius.cyclotomic uses fld.galois.cyclotomic, and 2 more
+  whole-numbers/what-norm-and-trace-tell: nt.units.cyclotomic-integers uses nt.units.integers, and 1 more
 cyclotomic/how-did-kummer-attack-fermat:
   cyclotomic/what-integers-cyclotomic-field: nt.units.kummer uses nt.units.cyclotomic-integers
   dedekind/which-rings-have-this-property: nt.units.kummer uses ring.valuations.dedekind
@@ -2473,18 +2489,18 @@ frobenius/what-frobenius-element-prime:
 frobenius/how-field-known-from-primes:
   ideals/how-many-classes-ideals-there: nt.frobenius.hermite uses nt.units.minkowski
   ideals/what-becomes-prime-number: nt.dedekind-zeta.split uses nt.frobenius.discriminant
-  ideals/what-integers-field: nt.frobenius.hermite uses nt.units.integers
   integral/which-primes-lie-over-given: nt.dedekind-zeta.split uses ring.valuations.extension
   lattice-points/what-volume-force: nt.frobenius.hermite uses nt.squares.minkowski
+  whole-numbers/what-norm-and-trace-tell: nt.frobenius.hermite uses nt.units.integers
   zeta-fields/how-many-ideals-have-given: nt.dedekind-zeta.primes uses nt.dedekind-zeta.class-number-formula
 zeta-fields/how-many-ideals-have-given:
   dedekind/which-rings-have-this-property: nt.dedekind-zeta.euler uses ring.valuations.dedekind
   holomorphic/what-circle-know-about-inside: nt.dedekind-zeta.euler uses ana.complex.morera
   ideals/how-many-units: nt.dedekind-zeta.count uses nt.units.dirichlet
-  ideals/what-integers-field: nt.dedekind-zeta.count uses nt.units.integers, and 1 more
   integral/which-primes-lie-over-given: nt.dedekind-zeta.euler uses ring.valuations.extension
   limit-integral/what-three-theorems: nt.dedekind-zeta.lattice-points uses ana.measure.dominated
   measure/what-determinant-volume: nt.dedekind-zeta.count uses ana.lebesgue.change-of-variables, and 1 more
+  whole-numbers/what-norm-and-trace-tell: nt.dedekind-zeta.count uses nt.units.integers, and 1 more
 zeta-fields/what-give-for-quadratic-cyclotomic:
   cyclotomic/what-integers-cyclotomic-field: nt.dedekind-zeta.cyclotomic uses nt.frobenius.cyclotomic, and 1 more
   dedekind/how-primes-split-larger-ring: nt.dedekind-zeta.quadratic uses nt.ideals.split, and 1 more
@@ -2492,25 +2508,24 @@ zeta-fields/what-give-for-quadratic-cyclotomic:
   zeta-fields/how-many-ideals-have-given: nt.dedekind-zeta.cyclotomic uses nt.dedekind-zeta.class-number-formula, and 1 more
 adeles/what-adele:
   dedekind/which-rings-have-this-property: nt.adeles.completions uses ring.valuations.dedekind, and 2 more
-  ideals/what-integers-field: nt.adeles.completions uses nt.units.integers, and 2 more
+  whole-numbers/what-norm-and-trace-tell: nt.adeles.completions uses nt.units.integers, and 2 more
 adeles/why-finiteness-theorems-become-compactness:
   adeles/what-adele: nt.adeles.adeles uses nt.adeles.completions, and 1 more
   compact/why-products-compact-spaces-compact: nt.adeles.adeles uses top.compact.tychonoff
   cyclic/units-prime: nt.adeles.finiteness uses grp.abelian.finite-subgroup-of-field-cyclic
-  ideals/what-integers-field: nt.adeles.adeles uses nt.units.integers
   lattice-points/what-volume-force: nt.adeles.finiteness uses geo.lattice.discrete
   split-ring/many-ideals: nt.adeles.adeles uses ring.crt.family
-padic-analysis/what-take-for-series-p:
-  hasse/what-p-adic-number: nt.padic-analysis.mahler uses nt.padic.inverse-limit, and 1 more
+  whole-numbers/what-norm-and-trace-tell: nt.adeles.adeles uses nt.units.integers
 padic-analysis/where-zeros:
+  approximations/digits-to-the-left: nt.padic-analysis.not-complete uses nt.padic.inverse-limit
   baire/what-exists-because-most-things: nt.padic-analysis.not-complete uses ana.fourier.baire
-  hasse/what-p-adic-number: nt.padic-analysis.not-complete uses nt.padic.inverse-limit
   integral/which-primes-lie-over-given: nt.padic-analysis.extension uses ring.valuations.extension
   pid-modules/what-modules-over-principal-ideal: nt.padic-analysis.extension uses mod.pid.torsion-free
   split-ring/many-ideals: nt.padic-analysis.extension uses ring.crt.family-product
 padic-analysis/what-bernoulli-numbers-know:
+  approximations/digits-to-the-left: nt.padic-analysis.gamma uses nt.padic.inverse-limit
   cyclic/units-prime: nt.padic-analysis.von-staudt uses grp.foundations.units-mod-prime-cyclic
-  hasse/what-p-adic-number: nt.padic-analysis.gamma uses nt.padic.inverse-limit, and 1 more
+  hasse/what-p-adic-number: nt.padic.harmonic uses nt.padic.ultrametric
 local-global/what-all-local-fields:
   cyclic/units-prime: nt.local-fields.hensel uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
   first-rings/what-characteristic: nt.local-fields.hensel uses ring.characteristic.additive-power, and 1 more
@@ -2828,8 +2843,8 @@ return/what-furstenberg-s-idea-say:
   return/why-almost-every-point-return: top.dynamics.multiple-recurrence uses top.dynamics.minimal
   turan/what-every-large-graph-look: nt.additive.roth uses comb.extremal.corners
 ergodic/which-digits-typical:
+  approximations/what-euclid-writes-down: ana.ergodic.gauss-map uses nt.approx.convergents
   averages-settle/why-average-coins-converge: prob.limits.normal-numbers uses ana.measure.strong-law
-  continued/what-continued-fraction-give: ana.ergodic.gauss-map uses nt.approx.convergents
   ergodic/which-averages-along-orbit-converge: ana.ergodic.digits uses ana.ergodic.birkhoff
   measure/what-length-for-complicated-set: ana.ergodic.gauss-map uses ana.measure.regular
 ergodic/what-stronger-than-ergodic:
@@ -2891,10 +2906,10 @@ lower/what-almost-all-functions-need:
   lower/why-can-few-layers-not: logic.lower-bounds.sensitivity uses logic.lower-bounds.cube
 coins-help/how-can-one-test-with:
   cyclic/units-general: logic.complexity.miller-rabin uses grp.homs.units-mod-odd-prime-power
+  division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler
   first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power
   order-of-element/come-back: nt.computation.aks-counting uses grp.foundations.distinct-powers
   polynomials/which-values-determine-polynomial: nt.computation.aks-counting uses ring.poly.root-bound
-  remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler
 coins-help/what-function-with-yes-no:
   entropy/how-entropy-count: comb.boolean.influence uses prob.entropy.cube
   independence/why-may-expectations-always-added: comb.boolean.noise uses prob.finite.expectation
@@ -2907,14 +2922,14 @@ nearly-best/when-simple-rule-come-close:
   independence/why-may-expectations-always-added: comb.probabilistic.alteration uses prob.finite.expectation, and 1 more
 share-secret/why-decryption-give-message-back:
   direct/cyclic: nt.computation.rsa uses grp.products.crt
+  division/what-powers-do: nt.computation.rsa uses grp.cosets.fermat-euler
   elimination/how-many-solutions: nt.computation.secret uses lin.systems.count
   group-laws/brackets: grp.foundations.diffie-hellman-keys-agree uses grp.foundations.laws-of-exponents
   polynomials/which-values-determine-polynomial: nt.computation.secret uses ring.interpolation.lagrange
-  remainders/what-powers-modulo-n: nt.computation.rsa uses grp.cosets.fermat-euler
 share-secret/how-large-prime-found-certified:
   cyclic/units-prime: nt.computation.aks uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
+  division/what-powers-do: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
   first-rings/what-characteristic: nt.computation.aks-exponents uses ring.characteristic.additive-power, and 1 more
-  remainders/what-powers-modulo-n: nt.computation.aks-exponents uses grp.cosets.fermat-euler, and 1 more
 convince/what-interactive-proof-add:
   polynomials/which-values-determine-polynomial: logic.lower-bounds.equality uses ring.poly.root-bound
   primes-first/what-binomial-coefficient-know-about: logic.lower-bounds.equality uses nt.primes.bertrand

@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  If $a$ and $m$ are coprime and $i\equiv j\pmod{\varphi(m)}$, then $a^i\equiv a^j\pmod m$. For $i\ge j$ we have $a^i=a^j\,(a^{\varphi(m)})^k$ with an integer $k\ge0$, and the bracket is congruent to $1$ by [[grp.cosets.fermat-euler]]. For $m=3$ exponents may be reduced modulo $\varphi(3)=2$. So there are two moduli at work: $m$ for the bases and $\varphi(m)$ for the exponents.
+  If $a$ and $m$ are coprime and $i\equiv j\pmod{\varphi(m)}$, then $a^i\equiv a^j\pmod m$. For $i\ge j$ we have $a^i=a^j\,(a^{\varphi(m)})^k$ with an integer $k\ge0$, and the bracket is congruent to $1$ by [[grp.cosets.fermat-euler]]. For $m=3$ and a base that is not divisible by $3$, exponents may be reduced modulo $\varphi(3)=2$. So there are two moduli at work: $m$ for the bases and $\varphi(m)$ for the exponents.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,3 +28,9 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W8Division/CongruenceExamples.lean
+  declaration: Arche.Lessons.First.W8Division.CongruenceExamples.false_exponents
+  scope: The counterexample modulo 3, the negation of the general claim, and the true rule for a base coprime to
+    m with exponents modulo φ(m), proved as in the prose from Euler's theorem. The case m = 3 is stated for bases
+    coprime to 3. The remark on where the argument breaks is not formalised.

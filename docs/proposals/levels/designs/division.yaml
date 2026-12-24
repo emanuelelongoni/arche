@@ -1,0 +1,145 @@
+title: Division with remainder
+question: What does division with remainder decide?
+answer: >-
+  Far more than one expects of it. Repeated division finds the greatest common divisor and writes it as a combination of the two numbers. That equation decides which linear equations have integer
+  solutions, shows that a prime dividing a product divides a factor, and so makes the factorisation into primes unique. If one keeps only the remainders, one can still add and multiply, and one knows
+  exactly when one can divide. Raising to a power then returns to 1 after a number of steps that can be calculated.
+belongs: >-
+  A reading belongs if its statements are about the integers and its proofs come down to division with remainder, order and induction. The same theorems for other rings stand with the rings, and what
+  remainders say about equations of higher degree has inquiries of its own.
+readings:
+  - id: reached-from-two
+    question: Which numbers can be reached from two?
+    role: spine
+    answer: >-
+      With steps of $a$ and $b$ in both directions, exactly the multiples of $\gcd(a,b)$. Euclid's algorithm finds this number without factorising anything, and going back through it one finds the steps.
+      All ways to reach a number differ by the ways to return to 0. If one may only step forwards, some small numbers are missing, and for coprime $a$ and $b$ exactly half of those below a bound.
+    opening: >-
+      You have many coins of value 3 and 5, and nobody gives change. You cannot pay 1, 2, 4 or 7. Which other amounts can you not pay? None. And if the values are 97 and 101?
+    able:
+      - find a greatest common divisor by division, and write it as a combination of the two numbers
+      - decide whether $ax + by = c$ has integer solutions, and list all of them from one
+      - explain why one solution can serve as origin and none is preferred
+      - find the largest amount that two kinds of coins cannot pay
+    atoms: [ring.euclid.integer-division, nt.division.euclid, nt.division.coprime-divisor, nt.division.linear-equation, nt.division.coins]
+    shows:
+      terms: [nt.division.divides, grp.actions.torsor]
+      proofs: [nt.division.euclid.proof, nt.division.coprime-divisor.proof, nt.division.linear-equation.proof, nt.division.coins.proof]
+      examples: [nt.division.eg-euclid]
+    leaves:
+      ring.divisibility.combinations: The same for a list of integers, by repeating the case of two.
+      ring.divisibility.coefficients: The case of the linear equation whose right side is the greatest common divisor.
+      ring.euclid.algorithm: The same algorithm in other rings, which belongs with the rings.
+      comb.algorithms.euclid: How many divisions are needed. A good continuation, but another question.
+    leads:
+      cyclic/integers: The numbers reached form a subgroup, and the same division shows that there are no other subgroups of the integers.
+      affine/averages-need-no-origin: Solutions form a torsor there too. In both places a group of shifts carries any solution to any other, and the same theorem on torsors applies.
+      approximations/what-euclid-writes-down: The quotients, which are thrown away here, are the subject there.
+    note: >-
+      The torsor is met here for the first time by a reader who begins with numbers. Say in one paragraph what the group is (the solutions with right side 0), what it does (it shifts solutions) and what
+      "exactly one" means. The picture is the grid of integer points with the parallel lines $3x + 5y = c$: each line meets the grid in equally spaced points, and the coins are the part in the first quadrant.
+      A second picture is the rectangle of 1071 by 462 cut into squares. Problem: x.nt.division.hundred. The proof on coins is the hardest of the page and may stand behind the picture, in which the symmetry is a half turn.
+
+  - id: why-one-factorisation
+    question: Why can a number not be factored in two ways?
+    role: spine
+    answer: >-
+      Because a prime that divides a product divides one of the factors. This is not contained in the definition of a prime, and there are systems of numbers in which it fails. For the integers it follows from
+      the equation $dx + ay = 1$. It can also be avoided: the least number with two factorisations would yield a smaller one by subtraction. Once the primes of a number are fixed, divisibility
+      becomes a comparison of exponents.
+    opening: >-
+      Suppose that only the numbers 1, 5, 9, 13, 17, ... existed, which leave the remainder 1 on division by 4. You can still multiply. Now 9, 21 and 49 cannot be split any further, and $9 \cdot 49 = 21 \cdot 21$.
+      What protects the ordinary numbers from this?
+    able:
+      - prove unique factorisation in two ways, and name the property of the integers that each proof uses
+      - find the step of a proof that fails in a given system of numbers
+      - calculate with exponents of primes, for products, sums, greatest common divisors and least common multiples
+      - decide questions on powers and roots by comparing exponents
+    needs:
+      division/reached-from-two: The equation $dx + ay = 1$ for coprime numbers, and what follows for a divisor of a product.
+    atoms: [nt.primes.prime-divisor, grp.series.arithmetic-from-jordan-holder, nt.division.exponents]
+    shows:
+      terms: [nt.division.exponent]
+      proofs: [nt.primes.prime-divisor.proof, grp.series.arithmetic-from-jordan-holder.proof-by-euclids-lemma, grp.series.arithmetic-from-jordan-holder.proof-by-the-least-counterexample, nt.division.exponents.proof]
+      refutes: [nt.division.false-factorisation]
+      examples: [nt.division.false-factorisation.witness]
+      compares: [grp.series.arithmetic-from-jordan-holder.comparison]
+    leaves:
+      ring.factors.pid-unique: The general theorem in ring theory. The page names it and says what replaces division with remainder.
+      ring.divisibility.positive-factors: One direction is in Euclid's lemma, the other is clear for integers.
+    leads:
+      primes-first/why-they-never-end: Every number has prime factors. How many primes does that require?
+      approximations/digits-to-the-left: The exponent of one prime becomes a measure of size.
+      whole-numbers/what-becomes-of-a-prime: The primes themselves may split when more numbers are admitted, and unique factorisation must be asked for again.
+    note: >-
+      The comparison mentions a third proof, from the theorem of Jordan and Hölder. One sentence is enough here: a number read as a group of that order has the primes as its pieces. Rings are not needed; say only
+      that the first proof is the one that survives in other systems of numbers. The picture: the divisors of $360 = 2^3 \cdot 3^2 \cdot 5$ as the points of a box with $4 \cdot 3 \cdot 2$ points, where
+      dividing means going down along the edges, and gcd and lcm are the opposite corners of the box that two points span. Problem: x.nt.division.square-cube.
+
+  - id: what-remainders-keep
+    question: What can one still do when only remainders are kept?
+    role: spine
+    answer: >-
+      Add, subtract and multiply, because the remainder of a result depends only on the remainders of what went in. One can divide by $c$ exactly when $c$ and the modulus are coprime. Otherwise a
+      factor can be cancelled only at the price of a smaller modulus. Two remainders for coprime moduli can be prescribed at will. An exponent is not a member of this arithmetic: it counts factors.
+    opening: >-
+      Is $4271 \cdot 386 = 1648660$? You can see that it is not without multiplying: the alternating sums of the digits do not fit. Why does this work, and why does the sum of the digits not find the mistake?
+    able:
+      - replace numbers by congruent ones in sums and products, and say why this fails for exponents
+      - solve $cx \equiv b$ modulo $m$, and count the classes of solutions before finding them
+      - put remainders for coprime moduli together
+      - show that an equation has no integer solution by choosing a modulus
+    needs:
+      division/reached-from-two: Linear equations in integers, and Euclid's lemma.
+    helps:
+      fibres/equal-cosets: Multiplication by $c$ sends equally many classes to every class that it reaches. That is the reason for the number of solutions.
+    atoms: [ring.residues.classes, nt.division.cancel, nt.division.linear-congruence, grp.products.crt-congruences]
+    shows:
+      terms: [nt.division.congruence]
+      proofs: [ring.residues.classes.proof, nt.division.cancel.proof, nt.division.linear-congruence.proof, grp.products.crt-congruences.proof-induction-on-moduli]
+      refutes: [nt.division.false-cancel, nt.division.false-exponents]
+      examples: [nt.division.eg-nines, nt.division.false-cancel.witness, nt.division.false-exponents.witness]
+    leaves:
+      ring.crt.integer-congruence: The same relation said with ideals.
+      ring.crt.image: Moduli with a common divisor. Two remainders then fit exactly if they agree modulo the greatest common divisor.
+      ring.residues.prime-field: That every class but zero has an inverse exactly for prime moduli. A line in the text, from the count of solutions.
+    leads:
+      division/what-powers-do: The right modulus for exponents.
+      split-ring/which-remainders-occur: The same theorem for ideals of any ring, which contains this one.
+      quotient-group/blocks-that-multiply: Classes can be multiplied here because of one line of algebra. For groups one asks which classes allow it.
+      remainders/what-powers-modulo-n: Equations of higher degree, looked at modulo $n$.
+    note: >-
+      The quotient is met here for a beginner in numbers: say that a class is a new object, and that a rule given by representatives must be checked once. The picture is the clock with $m$ points and the map $x \mapsto cx$ drawn as
+      arrows: for $m = 15$ and $c = 6$ three arrows end at each point that is reached. The chosen proof of the Chinese remainder theorem calls the case of two moduli Theorem 1 and a fact on coprime numbers (E1): write both out, by Euclid's lemma. Problem: x.nt.division.endings, which prepares the ten-adic numbers.
+
+  - id: what-powers-do
+    question: When does a power return to 1?
+    role: spine
+    answer: >-
+      If the base is coprime to the modulus $m$, at the latest after $\varphi(m)$ steps, where $\varphi(m)$ is the number of classes that have an inverse. For a prime modulus this number is $p - 1$, and the
+      product of all those classes is $-1$. The number $\varphi(m)$ follows from the prime factors of $m$. If the base shares a prime with the modulus, no power returns to 1.
+    opening: >-
+      What are the last two digits of $7^{2027}$? The number has 1714 digits, and the answer takes one line: 43.
+    able:
+      - calculate $\varphi(m)$ and explain why it is multiplicative for coprime factors
+      - find a large power modulo $m$, also when the base and the modulus share a prime
+      - prove the theorems of Euler and Wilson by permuting and by pairing classes
+      - explain why the converse of Fermat's theorem fails, and what it can still be used for
+    needs:
+      division/what-remainders-keep: Which classes have an inverse, and how remainders for coprime moduli are put together.
+      division/why-one-factorisation: The value of $\varphi$ is calculated from the prime factors.
+    atoms: [grp.foundations.units-mod-n-form-a-group, grp.foundations.totient-multiplicative, grp.cosets.fermat-euler, grp.foundations.wilson-theorem]
+    shows:
+      terms: [grp.foundations.totient]
+      proofs: [grp.foundations.units-mod-n-form-a-group.proof-bezout, grp.foundations.totient-multiplicative.proof-residue-pairs, grp.cosets.fermat-euler.proof-multiply-all-units, grp.foundations.wilson-theorem.proof-pair-residues-with-inverses]
+      refutes: [grp.cosets.false-converse-of-fermat, grp.foundations.false-wilson-for-composite]
+      examples: [nt.division.eg-last-digits]
+    leaves:
+      grp.foundations.totient-sum: Its natural place is the count of elements by their order in a cyclic group.
+      nt.modular.korselt: Which composite numbers pass Fermat's test for every base. The unit on remainders treats it.
+    leads:
+      order-of-element/divides: The least exponent that works divides every other one. For groups this is the theorem of Lagrange, and it contains Euler's theorem.
+      cyclic/units-prime: For a prime modulus one class has all others as its powers.
+      reciprocity/which-numbers-squares: Halfway to $p - 1$ the power is 1 or $-1$, and this tells squares from nonsquares.
+    note: >-
+      The word group may be used but nothing about groups is needed: the first proof only permutes the invertible classes. The proof of Wilson's theorem quotes a fact on finite abelian groups. On the page the pairs of a class and its inverse say the same in one line. The picture is the clock modulo 7 with the arrows $x \mapsto 3x$: one cycle through all six classes, and three cycles of length two for $x \mapsto 6x$.

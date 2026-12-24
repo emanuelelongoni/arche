@@ -29,7 +29,7 @@ Degrees, roots and what a drawing can reach.
 2. **Which lengths are out of reach?** 7 atoms.
    - *Needs, traced:* [How do degrees multiply?](#adjoin)
 3. **Which polygons can be drawn?** 3 atoms.
-   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
+   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [When does a power return to 1?](numbers.md#division) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
 4. **What can one tool do alone?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible)
 

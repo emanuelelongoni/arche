@@ -53,5 +53,7 @@ lean:
   declaration: Arche.Lessons.Wavelets.GaussWindow.gaussWindow
   scope: 'All claims: dense span, no frame for any bounds, and the zero at (1/2,1/2) of the sum of the series, which
     is continuous and represents Zg. As in the text the terms for k and -1-k cancel, and Zg(x,ξ) = e^{-πx²} ϑ(x+iξ)
-    with an entire function ϑ, whose zeros are countable by the certified identity theorem. The neighbourhood argument
+    with an entire function ϑ, which is holomorphic by
+    Mathlib''s theorem on series with a summable bound, used on discs in place of the cited theorem on uniform limits,
+    and whose zeros are countable by the certified identity theorem. The neighbourhood argument
     for the missing lower bound is the lemma no_frame of ZakZero.lean.'

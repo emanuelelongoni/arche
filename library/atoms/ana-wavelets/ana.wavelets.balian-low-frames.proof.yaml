@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* If $\int x^2|g|^2<\infty$, then $\int x^2|\tilde g|^2<\infty$. For almost all $x\in[0,1]$ we have $\sum_kk^2|g(x+k)|^2<\infty$, since $k^2\le2(x+k)^2+2$. For such $x$ also $\sum_k|g(x+k)|<\infty$, by the inequality of Cauchy and Schwarz. So $G_x(\xi)=\sum_kg(x+k)e^{-2\pi ik\xi}$ is a continuous function with the period $1$, and it is the integral of the function
   $$D_x(\xi)=-2\pi i\sum_kk\,g(x+k)e^{-2\pi ik\xi}$$
-  in $L^2([0,1])$; to see this, integrate the series term by term over an interval. For almost all $x$ we have $|G_x(\xi)|\ge\sqrt A$ for almost all $\xi$, and so for all $\xi$ by continuity. So $1/\overline{G_x}$ is absolutely continuous with the derivative $-\overline{D_x}/\overline{G_x}^2$, whose absolute value is at most $\frac1A|D_x|$. For almost all $x$ the numbers $\tilde g(x+k)$ are the coefficients $\int_0^1\frac{e^{2\pi ik\xi}}{\overline{G_x(\xi)}}d\xi$ of $Z\tilde g$. Integration by parts shows that the derivative has the coefficients $-2\pi ik\,\tilde g(x+k)$. So
+  in $L^2([0,1])$; to see this, integrate the series term by term over an interval. For almost all $x$ we have $|G_x(\xi)|\ge\sqrt A$ for almost all $\xi$, and so for all $\xi$ by continuity. For complex numbers with $|u|,|v|\ge\sqrt A$ we have $|\frac1u-\frac1v|\le\frac1A|u-v|$. So $1/\overline{G_x}$ is absolutely continuous, that is, its real and imaginary parts are so, with the derivative $-\overline{D_x}/\overline{G_x}^2$, whose absolute value is at most $\frac1A|D_x|$. For almost all $x$ the numbers $\tilde g(x+k)$ are the coefficients $\int_0^1\frac{e^{2\pi ik\xi}}{\overline{G_x(\xi)}}d\xi$ of $Z\tilde g$. Integration by parts shows that the derivative has the coefficients $-2\pi ik\,\tilde g(x+k)$. So
   $$4\pi^2\sum_kk^2|\tilde g(x+k)|^2\le\frac1{A^2}\int_0^1|D_x|^2d\xi=\frac{4\pi^2}{A^2}\sum_kk^2|g(x+k)|^2.$$
   Integrate over $x\in[0,1]$. As $k^2\le2(x+k)^2+2$ and $(x+k)^2\le2k^2+2$, the claim follows.
 
@@ -59,7 +59,7 @@ requires:
   reason: The transform exchanges shifts and multiplications by waves.
 - atom: ana.lebesgue.absolutely-continuous
   capability: apply
-  reason: Integrals of integrable functions can be integrated by parts.
+  reason: Apply it to real and imaginary parts and to products, to integrate by parts.
 relations:
 - relation: generalises
   target: ana.wavelets.balian-low.proof

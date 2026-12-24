@@ -1,0 +1,26 @@
+id: logic.typed.univalence
+kind: statement
+cluster: logic-typed
+status: draft
+title: What univalence gives and what it forbids
+gist: In a univalent universe everything can be carried along an equivalence, and the type with two elements is
+  equal to itself in two ways.
+body: |-
+  Let $\mathsf U$ be a univalent universe.
+
+  (a) For every equivalence between $A,B:\mathsf U$, with the function $f:A\to B$, there is $p:A=_{\mathsf U}B$ with $p_*a=f\,a$ for all $a:A$.
+
+  (b) Let $m:A\times A\to A$ be an operation, and let $f$ and $p$ be as in (a). Transport along $p$ for the family $X\times X\to X$ carries $m$ to an operation $m'$ on $B$ with
+  $$m'(f\,a,f\,a')=f(m(a,a'))\quad\text{for all }a,a':A.$$
+
+  (c) Let $\mathbf 2$ be in $\mathsf U$. Then there is $p:\mathbf 2=_{\mathsf U}\mathbf 2$ with $(p=\operatorname{refl}_{\mathbf 2})\to\bot$. So with a univalent universe not every two proofs of an equation are equal.
+
+  *Example.* Let $A$ be the natural numbers written with strokes and $B$ the natural numbers written in the binary system. They are equivalent. By (b) every law of addition that has been proved for strokes, where the proof is easy, holds for the addition of binary numbers that is carried over.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.equivalence
+  capability: read
+  reason: Equivalences and the axiom are defined there.

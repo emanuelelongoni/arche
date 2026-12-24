@@ -1,0 +1,35 @@
+id: logic.typed.false-one-proof.witness
+kind: witness
+cluster: logic-typed
+status: draft
+title: A loop that is not trivial
+gist: In the groupoid with one object and the arrows 1 and -1 the rule holds and the equation has two different
+  proofs.
+body: |-
+  *The example*
+
+  Take the groupoid with one object $*$ and $\operatorname{Hom}(*,*)=\{1,-1\}$, with multiplication as composition. By [[logic.typed.groupoids]] the rule J holds there. The type $*=*$ has the two elements $1$ and $-1$, and $\operatorname{refl}_*=1$.
+
+  *Where the argument breaks*
+
+  To use the rule one has to name a type $C(x,y,q)$ for all $x$, $y$ and $q:x=_Ay$. The claim $q=\operatorname{refl}_x$ is such a type only if $x$ and $y$ are the same, since $\operatorname{refl}_x$ has the type $x=_Ax$ and $q$ the type $x=_Ay$. With both ends fixed at $a$ there is nothing to which the rule could be applied.
+
+  *A picture*
+
+  A string with one loose end can always be pulled together to a point. A string whose two ends are fixed at the same nail may be wound around a post, and then it cannot.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.typed.false-one-proof
+requires:
+- atom: logic.typed.groupoids
+  capability: apply
+  reason: The rule J holds in groupoids.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: a-picture
+  title: A picture

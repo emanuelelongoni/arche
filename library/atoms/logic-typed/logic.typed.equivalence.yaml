@@ -1,0 +1,35 @@
+id: logic.typed.equivalence
+kind: definition
+cluster: logic-typed
+status: draft
+title: Equivalent types and the axiom of univalence
+gist: Two types are equivalent if functions lead there and back, and univalence says that this is what an equality
+  between types is.
+body: |-
+  Let $A$ and $B$ be types. A function $f:A\to B$ is an *equivalence* if there are functions $g,h:B\to A$ with proofs of
+  $$g(f\,a)=a\ \text{ for all }a:A\qquad\text{and}\qquad f(h\,b)=b\ \text{ for all }b:B.$$
+  We write $A\simeq B$ for the type of all equivalences with these data, and call $A$ and $B$ *equivalent* if it has an element. The identity is an equivalence.
+
+  *From equality to equivalence.* Let $\mathsf U$ be a universe, and let $A,B:\mathsf U$. Each proof $p:A=_{\mathsf U}B$ gives an equivalence $\operatorname{eqv}(p):A\simeq B$. By the rule J it is enough to say what belongs to $\operatorname{refl}_A$, and this is the identity. As a function, $\operatorname{eqv}(p)$ is the transport $p_*$ for the family of all types in $\mathsf U$.
+
+  *Univalence.* The universe $\mathsf U$ is *univalent* if for all $A,B:\mathsf U$ this function
+  $$\operatorname{eqv}\ :\ (A=_{\mathsf U}B)\ \to\ (A\simeq B)$$
+  is itself an equivalence. The *axiom of univalence* (Voevodsky) says that the universes are univalent.
+
+  *What it would mean.* In ordinary mathematics one shows that two groups are isomorphic and then treats them as the same. Strictly speaking one would have to check each time that what is said of one also holds for the other. With univalence isomorphic things are equal, and whatever is proved of one is carried over to the other by transport. The price is that there may be many proofs of an equality, one for each equivalence. So one has to say along which of them one moves.
+
+  *What is only quoted.* The axiom does not follow from the rules, and it does not contradict them, if the usual axioms of set theory with a few large cardinals are free of contradiction (Voevodsky's model).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.universes
+  capability: read
+  reason: The axiom speaks of the elements of a universe.
+- atom: logic.typed.paths
+  capability: read
+  reason: An equality between types gives a function by transport.
+- atom: set.maps.there-and-back
+  capability: recognise
+  reason: For sets such a function is a bijection.

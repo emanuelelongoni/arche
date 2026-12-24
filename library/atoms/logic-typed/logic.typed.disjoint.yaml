@@ -1,0 +1,29 @@
+id: logic.typed.disjoint
+kind: statement
+cluster: logic-typed
+status: draft
+title: Zero is not a successor
+gist: With a universe one can define a type by cases, and this separates the constructors.
+body: |-
+  Let $\mathsf U$ be a universe that contains $\bot$ and $\mathbf 1$, that is, a type whose elements are types. Then the following types have elements.
+
+  (a) $(\mathsf{tt}=\mathsf{ff})\to\bot$.
+
+  (b) $(0=s\,n)\to\bot$ for every $n:\mathsf N$.
+
+  (c) $(\operatorname{inl}a=\operatorname{inr}b)\to\bot$ for all $a:A$ and $b:B$.
+
+  (d) $(s\,m=s\,n)\to(m=n)$ for all $m,n:\mathsf N$.
+
+  *Compare.* In the postulates for the natural numbers ([[cat.numbers.postulates]]) it is demanded that $0$ is not a successor and that $s$ is injective. Here both are theorems. The rule for $\mathsf N$ alone gives them, together with a universe.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.inductive
+  capability: read
+  reason: The types and their constructors are defined there.
+- atom: logic.typed.paths
+  capability: recognise
+  reason: A proof of equality carries elements from one type to another.

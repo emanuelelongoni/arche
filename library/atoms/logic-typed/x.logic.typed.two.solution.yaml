@@ -1,0 +1,48 @@
+id: x.logic.typed.two.solution
+kind: solution
+cluster: logic-typed
+status: draft
+title: Look at the two values of f
+gist: The two values of f can be compared with the constructors, and only four cases remain.
+body: |-
+  *The answer*
+
+  (a) By cases: for $\mathsf{tt}$ take $\operatorname{inl}(\operatorname{refl}_{\mathsf{tt}})$, and for $\mathsf{ff}$ take $\operatorname{inr}(\operatorname{refl}_{\mathsf{ff}})$.
+
+  (b) This follows from (a), applied to $f(\mathsf{tt})$ and to $f(\mathsf{ff})$.
+
+  (c) No. Let $f$ send the first constructor to the second, the second to the third and the third to the first.
+
+  *The argument*
+
+  *Step 1.* The element in (a) has the right type. By the rule for $\mathbf 2$ it is enough to give an element for $b=\mathsf{tt}$ and one for $b=\mathsf{ff}$. The types are then $(\mathsf{tt}=\mathsf{tt})+(\mathsf{tt}=\mathsf{ff})$ and $(\mathsf{ff}=\mathsf{tt})+(\mathsf{ff}=\mathsf{ff})$.
+
+  *Step 2.* In each of the four cases for $f(\mathsf{tt})$ and $f(\mathsf{ff})$ the claim (b) holds. If both values are equal, $f$ is constant, and both sides are this value. If $f(\mathsf{tt})=\mathsf{tt}$ and $f(\mathsf{ff})=\mathsf{ff}$, both sides are $b$. If $f(\mathsf{tt})=\mathsf{ff}$ and $f(\mathsf{ff})=\mathsf{tt}$, then $f(f\,b)=b$, and so $f(f(f\,b))=f\,b$. In each case the claim is checked for $b=\mathsf{tt}$ and for $b=\mathsf{ff}$, by replacing equals by equals.
+
+  *Step 3.* For the function in (c) the claim is false. Applied three times it sends each element to itself, but applied once it does not. The constructors are different, by the argument of [[logic.typed.disjoint]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.logic.typed.two
+requires:
+- atom: logic.typed.inductive
+  capability: apply
+  reason: Cases on an element of the type with two elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element in (a) has the right type.
+  title: Each element is one of the two
+- id: s2
+  output: In each of the four cases for $f(\mathsf{tt})$ and $f(\mathsf{ff})$ the claim (b) holds.
+  title: Four functions
+  after:
+  - s1
+- id: s3
+  output: For the function in (c) the claim is false.
+  title: Three elements

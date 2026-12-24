@@ -1,0 +1,34 @@
+id: logic.typed.false-sets-univalent.witness
+kind: witness
+cluster: logic-typed
+status: draft
+title: One equality and two bijections
+gist: A set with two elements has two bijections with itself, but the equation with itself has only one proof there.
+body: |-
+  *The example*
+
+  Let $A$ be a set in $\mathsf U$ with exactly two elements, for example the set for $\sum_{n:\mathsf N}\sum_{m:\mathsf N}(n+m=s\,0)$. It consists of the pairs with $n=0$ and with $n=1$. In the reading by sets $A=_{\mathsf U}A$ is a set with one element. There are two bijections from $A$ to $A$, the identity and the exchange. So $A\simeq A$ has at least two elements, and no function from $A=_{\mathsf U}A$ to $A\simeq A$ is a bijection.
+
+  *Where the argument breaks*
+
+  Not to distinguish between two things is a decision of the reader. In set theory the sets $\{0\}$ and $\{1\}$ are in bijection and still different, since they have different elements. The set reading has room for "equal or not", and none for "equal in this way".
+
+  *A reading in which it is true*
+
+  Read the universe as the groupoid whose objects are the subsets of $\mathbb N$ and whose arrows are the bijections between them. As in [[logic.typed.groupoids]] an equation $A=B$ is read as the set of arrows. So a proof of $A=B$ is a bijection from $A$ to $B$, and the transport along it for the family of the sets themselves is this bijection. For this universe of sets the equalities are exactly the equivalences.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: logic.typed.false-sets-univalent
+requires:
+- atom: logic.lambda.set-model
+  capability: apply
+  reason: In this reading an equation has at most one proof.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: a-reading-in-which-it-is-true
+  title: A reading in which it is true

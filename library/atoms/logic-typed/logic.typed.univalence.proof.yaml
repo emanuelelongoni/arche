@@ -1,0 +1,38 @@
+id: logic.typed.univalence.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: Turn the equivalence into an equality
+gist: The inverse of eqv gives the equality, and then the rule J reduces everything to the identity.
+body: |-
+  *Step 1.* Statement (a) holds. Let $e:A\simeq B$ be an equivalence with the function $f$. Since $\operatorname{eqv}$ is an equivalence, there is $p:A=_{\mathsf U}B$ with $\operatorname{eqv}(p)=e$. Equal equivalences have equal functions, with equal values. The function of $\operatorname{eqv}(p)$ is $p_*$, and so $p_*a=f\,a$ for all $a:A$.
+
+  *Step 2.* Statement (b) holds. We show for every $p:A=_{\mathsf U}B$ that the operation $m'$ obtained by transport satisfies $m'(p_*a,p_*a')=p_*(m(a,a'))$. By the rule J it is enough to treat $\operatorname{refl}_A$. Then every transport computes to the identity, and both sides are $m(a,a')$. With $p_*a=f\,a$ the claim follows.
+
+  *Step 3.* Statement (c) holds. Let $f:\mathbf 2\to\mathbf 2$ be the function that exchanges $\mathsf{tt}$ and $\mathsf{ff}$. It is an equivalence, because $f(f\,b)=b$ for both elements $b$. By (a) there is $p:\mathbf 2=_{\mathsf U}\mathbf 2$ with $p_*\mathsf{tt}=\mathsf{ff}$. If there were an element of $p=\operatorname{refl}_{\mathbf 2}$, then $p_*\mathsf{tt}=(\operatorname{refl}_{\mathbf 2})_*\mathsf{tt}$, and the right side computes to $\mathsf{tt}$. So $\mathsf{ff}=\mathsf{tt}$, and by [[logic.typed.disjoint]] this gives an element of $\bot$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.univalence
+requires:
+- atom: logic.typed.paths
+  capability: apply
+  reason: Transport, and the rule that equal proofs carry in the same way.
+- atom: logic.typed.disjoint
+  capability: apply
+  reason: The two truth values are different.
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: An equality for each equivalence
+- id: s2
+  output: Statement (b) holds.
+  title: Operations are carried over
+  after:
+  - s1
+- id: s3
+  output: Statement (c) holds.
+  title: The exchange of the two truth values
+  after:
+  - s1

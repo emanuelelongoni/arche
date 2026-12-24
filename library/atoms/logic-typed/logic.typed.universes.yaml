@@ -1,0 +1,29 @@
+id: logic.typed.universes
+kind: definition
+cluster: logic-typed
+status: draft
+title: Universes
+gist: A universe is a type whose elements are types, and since it cannot contain itself there is a sequence of them.
+body: |-
+  A *universe* is a type $\mathsf U$ whose elements stand for types: to each $a:\mathsf U$ belongs a type $\operatorname{El}(a)$. One asks that it is closed under the ways to form types. If $a:\mathsf U$ and $b(x):\mathsf U$ for $x:\operatorname{El}(a)$, there are elements of $\mathsf U$ that stand for
+  $$\prod_{x:\operatorname{El}(a)}\operatorname{El}(b(x)),\qquad\sum_{x:\operatorname{El}(a)}\operatorname{El}(b(x)),\qquad x=y\ \text{ for }x,y:\operatorname{El}(a),$$
+  and there are elements for $\bot$, $\mathbf 1$, $\mathbf 2$ and $\mathsf N$. One usually writes $a$ also for the type $\operatorname{El}(a)$.
+
+  *What it is for.* A family of types over $A$ is now a function $A\to\mathsf U$, and such a function can be defined by recursion. One can also speak of all types in $\mathsf U$ at once. For example
+  $$\sum_{A:\mathsf U}\bigl(A\times A\to A\bigr)$$
+  is the type of all types in $\mathsf U$ together with an operation on them.
+
+  *A sequence.* No universe contains itself ([[logic.typed.no-type-of-types]]). One therefore assumes a sequence $\mathsf U_0,\mathsf U_1,\mathsf U_2,\ldots$ in which each $\mathsf U_i$ is an element of $\mathsf U_{i+1}$ and each type in $\mathsf U_i$ is also in $\mathsf U_{i+1}$. The type above, formed with $\mathsf U_0$, is an element of $\mathsf U_1$.
+
+  *Compare.* In set theory there is no set of all sets for a similar reason. The theory of categories speaks of small and large collections, and universes make this distinction precise.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.lambda.dependent-types
+  capability: read
+  reason: The type of small types is the first example.
+- atom: logic.typed.disjoint
+  capability: recognise
+  reason: It shows what can be proved only with a universe.

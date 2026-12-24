@@ -1,0 +1,37 @@
+id: logic.typed.paths.proof
+kind: proof
+cluster: logic-typed
+status: draft
+title: It is enough to look at refl
+gist: In each case the rule J reduces the claim to the proof refl, where both sides compute to the same.
+body: |-
+  *Step 1.* The elements $p^{-1}$ and $p\cdot q$ exist and compute as claimed. For $p^{-1}$ apply the rule J with $C(x,y,p)=(y=_Ax)$ and $d(x)=\operatorname{refl}_x$. For the second let $C(x,y,p)=\prod_{z:A}(y=_Az\to x=_Az)$ and $d(x)=\lambda z.\lambda q.q$. Then $p\cdot q=J(d,p)\,c\,q$. For $p=\operatorname{refl}_a$ this computes to $q$.
+
+  *Step 2.* The types in (b) have elements. In each of the four cases we apply the rule J to $p$, with the type in question as $C(x,y,p)$. So we have to give an element for $x=y$ and $p=\operatorname{refl}_x$ only. By Step 1 the four equations then compute to
+  $$\operatorname{refl}_x=\operatorname{refl}_x,\qquad\operatorname{refl}_x=\operatorname{refl}_x,\qquad\operatorname{refl}_x=\operatorname{refl}_x,\qquad q\cdot r=q\cdot r.$$
+  Each of them has the element $\operatorname{refl}$. In the last case $C(x,y,p)$ begins with $\prod$ over $c$, $d$, $q$ and $r$, since the type of $q$ contains $y$.
+
+  *Step 3.* The transport exists and has the properties in (c). Apply the rule J with $C(x,y,p)=(B(x)\to B(y))$ and $d(x)=\lambda u.u$. For the equation apply it to $p$ once more. For $p=\operatorname{refl}_x$ both sides compute to $q_*u$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: logic.typed.paths
+requires:
+- atom: logic.lambda.dependent-types
+  capability: apply
+  reason: The rule J is applied once for each claim.
+steps:
+- id: s1
+  output: The elements $p^{-1}$ and $p\cdot q$ exist and compute as claimed.
+  title: Reversing and joining
+- id: s2
+  output: The types in (b) have elements.
+  title: The laws
+  after:
+  - s1
+- id: s3
+  output: The transport exists and has the properties in (c).
+  title: Transport
+  after:
+  - s1

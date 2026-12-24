@@ -1,0 +1,47 @@
+id: x.logic.typed.which.solution
+kind: solution
+cluster: logic-typed
+status: draft
+title: Three terms and two algebras
+gist: A proof that ends with a denial can often be saved, and a proof that has to choose a side or to produce something
+  positive cannot.
+body: |-
+  *The answer*
+
+  (a), (c) and (e) can be deduced. The terms are
+  $$\lambda f.\lambda g.\lambda x.g(f\,x),\qquad\lambda n.\lambda x.n(\lambda k.k\,x),\qquad\lambda k.k\bigl(\operatorname{inr}(\lambda x.k(\operatorname{inl}x))\bigr).$$
+  (b) and (d) cannot be deduced.
+
+  *The argument*
+
+  *Step 1.* The three terms have the types of (a), (c) and (e). In the first, $f:P\to Q$, $g:Q\to\mathbf 0$ and $x:P$, so $g(f\,x):\mathbf 0$. In the second, $n:\neg\neg\neg P$ and $x:P$. For $k:\neg P$ we have $k\,x:\mathbf 0$, so $\lambda k.k\,x:\neg\neg P$, and $n$ can be applied to it. In the third, $k:\neg(P+\neg P)$. For $x:P$ we have $k(\operatorname{inl}x):\mathbf 0$, so $\lambda x.k(\operatorname{inl}x):\neg P$. With $\operatorname{inr}$ this is an element of $P+\neg P$, and $k$ can be applied once more.
+
+  *Step 2.* The formula (b) has the value $\frac12$ in $\{0,\frac12,1\}$ if $p$ has the value $1$ and $q$ the value $\frac12$. Then $\neg q$ and $\neg p$ have the value $0$, so $\neg q\to\neg p$ has the value $1$. But $p\to q$ has the value $\frac12$. By [[logic.typed.heyting-complete]] there is no deduction.
+
+  *Step 3.* The formula (d) does not have the value $1$ in the algebra of open sets of $\mathbb R$ if $p$ has the value $\{x:x<0\}$ and $q$ the value $\{x:x>0\}$. The intersection is empty, so $\neg(p\land q)$ has the value $\mathbb R$. The value of $\neg p$ is $\{x:x>0\}$ and that of $\neg q$ is $\{x:x<0\}$. Their union does not contain $0$, so the value of the formula, which is this union, is not $\mathbb R$. By [[logic.typed.heyting-complete]] there is no deduction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.logic.typed.which
+requires:
+- atom: logic.typed.heyting-complete
+  capability: apply
+  reason: What does not have the value one in some algebra has no proof.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The three terms have the types of (a), (c) and (e).
+  title: The three terms have the right types
+- id: s2
+  output: The formula (b) has the value $\frac12$ in $\{0,\frac12,1\}$ if $p$ has the value $1$ and $q$ the value
+    $\frac12$.
+  title: The formula (b) has no proof
+- id: s3
+  output: The formula (d) does not have the value $1$ in the algebra of open sets of $\mathbb R$ if $p$ has the
+    value $\{x:x<0\}$ and $q$ the value $\{x:x>0\}$.
+  title: The formula (d) has no proof

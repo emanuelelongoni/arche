@@ -1,0 +1,31 @@
+id: logic.typed.heyting-complete
+kind: statement
+cluster: logic-typed
+status: draft
+title: What has a proof has the value one everywhere
+gist: The formulas provable by the intuitionistic rules are exactly those that have the greatest value in every
+  Heyting algebra.
+body: |-
+  Let $H$ be a Heyting algebra. Give every variable a value in $H$. Then every propositional formula has a value $v(A)\in H$, computed with the operations of $H$ and $v(\bot)=0$.
+
+  (a) If $B$ can be deduced from $A_1,\ldots,A_n$ by the intuitionistic rules, then $v(A_1)\land\cdots\land v(A_n)\le v(B)$. For $n=0$ this says $v(B)=1$.
+
+  (b) If $v(B)=1$ for all values of the variables in all Heyting algebras, then $B$ can be deduced without assumptions.
+
+  (c) The formulas $p\lor\neg p$ and $\neg\neg p\to p$ and $\neg p\lor\neg\neg p$ cannot be deduced by the intuitionistic rules without assumptions.
+
+  *What this says about types.* There is no term of the type $P+\neg P$ for a basic type $P$, without assumptions. A term of this type would decide $P$, whatever $P$ is.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.heyting
+  capability: read
+  reason: The values lie in such an algebra.
+- atom: logic.lambda.kripke
+  capability: read
+  reason: The rules for formulas are listed there.
+- atom: logic.typed.proofs
+  capability: recognise
+  reason: A formula without a proof is a type without an element.

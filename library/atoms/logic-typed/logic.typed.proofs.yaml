@@ -1,0 +1,34 @@
+id: logic.typed.proofs
+kind: statement
+cluster: logic-typed
+status: draft
+title: A proof is an element
+gist: Read and as pairs, or as a choice of side, if as a function, and false as the empty type, and then the proofs
+  of a formula are the elements of a type.
+body: |-
+  Read each type as a formula: a basic type as a variable, $\mathbf 0$ as $\bot$, $\mathbf 1$ as $\bot\to\bot$, and $\times,+,\to$ as $\land,\lor,\to$. Let $|A|$ be the formula of the type $A$. Then for all types $A_1,\ldots,A_n$ and $B$ these are equivalent.
+
+  (a) There is a term $t$ with $x_1:A_1,\ldots,x_n:A_n\vdash t:B$.
+
+  (b) The formula $|B|$ can be deduced from $|A_1|,\ldots,|A_n|$ by the intuitionistic rules, that is, by the rules for assumptions, $\land$, $\lor$ and $\to$ and the rule that everything follows from $\bot$ ([[logic.lambda.kripke]]).
+
+  *How to read it.* A proof of "$A$ and $B$" is a pair of proofs. A proof of "$A$ or $B$" is a proof of one of them, with the information which one it is. A proof of "if $A$ then $B$" is a function that makes a proof of $B$ from a proof of $A$. There is no proof of $\bot$, and $\neg A$ is $A\to\mathbf 0$: a function that would turn a proof of $A$ into something impossible.
+
+  *Example.* "If $A$ or $B$ is refuted, then both are": the term
+  $$\lambda f.\bigl(\lambda x.f(\operatorname{inl}x),\ \lambda y.f(\operatorname{inr}y)\bigr)\ :\ \neg(A+B)\to\neg A\times\neg B$$
+  is the proof.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: logic.typed.types
+  capability: read
+  reason: The rules for terms are defined there.
+- atom: logic.lambda.kripke
+  capability: read
+  reason: The intuitionistic rules for formulas are listed there.
+relations:
+- relation: generalizes
+  target: logic.lambda.curry-howard
+  reason: There the only sign is the one for implication.

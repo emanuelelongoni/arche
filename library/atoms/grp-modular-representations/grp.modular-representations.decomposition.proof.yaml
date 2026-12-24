@@ -13,7 +13,7 @@ body: |-
 
   For functions $\alpha,\beta$ on the $p$-regular elements with values in $F$ let $\langle\alpha,\beta\rangle=\frac1{|G|}\sum_g\alpha(g^{-1})\beta(g)$, with the sum over the $p$-regular $g$. Let $\Phi_j$ be the character of $\hat P_j$. By [[grp.modular-representations.projective-characters]] it is $\varphi_{P_j}$ on the $p$-regular elements and $0$ elsewhere, and $\langle\varphi_{P_j},\varphi_l\rangle$ is $1$ for $j=l$ and $0$ otherwise.
 
-  *Step 1.* We have $\Phi_j=\sum_id_{ij}\chi_i$ and $d_{ij}=\langle\varphi_{P_j},\chi_i\rangle$. The first equation is the definition of $D$. The second one is the orthogonality of the irreducible characters over the algebraically closed field $F$ of characteristic $0$, as in [[grp.extensions.character-orthogonality]]. The sum over all of $G$ is here a sum over the $p$-regular elements.
+  *Step 1.* We have $\Phi_j=\sum_id_{ij}\chi_i$ and $d_{ij}=\langle\varphi_{P_j},\chi_i\rangle$. The first equation is the definition of $D$. The second one is the orthogonality of the irreducible characters, $\frac1{|G|}\sum_{g\in G}\chi_i(g^{-1})\chi_l(g)=1$ for $i=l$ and $0$ otherwise. This is [[grp.extensions.character-orthogonality]] for the field $\mathbb C$. Over $F$ it follows in this way. Let $G$ act on $\operatorname{Hom}_F(V_i,V_l)$ by $\theta\mapsto g\theta g^{-1}$. The trace of $g$ is $\chi_i(g^{-1})\chi_l(g)$. As $F$ has characteristic $0$, the mean of these maps over $G$ exists. It is a projection onto the space of the $F[G]$-linear maps, so its trace is the dimension of this space. By Schur's lemma for the algebraically closed field $F$ the dimension is $1$ for $i=l$ and $0$ otherwise. The sum over all of $G$ is here a sum over the $p$-regular elements.
 
   *Step 2.* Part (a) holds. By [[grp.modular-representations.brauer-characters]] (b) there are $x_1,\ldots,x_k\in F$ with $\chi_i=\sum_lx_l\varphi_l$ on the $p$-regular elements, and they are unique. Pair both sides with $\varphi_{P_j}$. By the first step $d_{ij}=x_j$.
 
@@ -39,7 +39,7 @@ requires:
   reason: Use the simple Brauer characters as a basis.
 - atom: grp.extensions.character-orthogonality
   capability: apply
-  reason: Compute multiplicities with the character of a representation.
+  reason: Compute multiplicities with the character of a representation, by the same argument over F.
 parts:
 - id: idea
   title: The idea

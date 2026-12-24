@@ -1,0 +1,25 @@
+id: logic.interactive.false-same-colours.witness
+kind: witness
+cluster: logic-interactive
+status: draft
+title: A path with two edges
+gist: Two edges with a common vertex show the same colour there each time, and round by round the whole colouring
+  appears.
+body: |-
+  Let $G$ be the path with the vertices $x,y,z$ and the edges $xy$ and $yz$, and let there be two rounds. A verifier names $xy$ in the first round and $yz$ in the second one.
+
+  If $\pi$ is the same in both rounds, the colour of $y$ is $\pi(\kappa(y))$ each time. So the two colours that he sees at $y$ are always equal. For two independent uniform pairs of different colours the two entries at $y$ would be independent and uniform in $\{1,2,3\}$, and they would be equal only with probability $\frac13$. So the distributions are different.
+
+  The damage is real. The verifier also learns whether $x$ and $z$ have the same colour in $\kappa$. In a graph in which every vertex belongs to an edge he can name edges until he has seen the colour of every vertex. This takes at most as many rounds as there are vertices. Then he knows the colouring $\pi\circ\kappa$, which is as good as $\kappa$.
+
+  *What is true*
+
+  With a new permutation in each round the pairs in different rounds are independent. What is seen at a vertex in one round says nothing about what is seen there in another one. That one round reveals nothing does not imply this for several rounds with common random choices.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+refutes: logic.interactive.false-same-colours
+parts:
+- id: what-is-true
+  title: What is true

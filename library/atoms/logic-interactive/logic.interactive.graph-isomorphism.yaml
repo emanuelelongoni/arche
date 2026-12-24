@@ -1,0 +1,39 @@
+id: logic.interactive.graph-isomorphism
+kind: statement
+cluster: logic-interactive
+status: draft
+title: Showing that two graphs are equal without showing how
+gist: The prover shows a third graph and can lead it to either of the two given ones, but he is asked for only one
+  of the ways.
+body: |-
+  Let $G_0$ and $G_1$ be graphs with the vertices $1,\ldots,n$. The prover claims that they are isomorphic. If this is true, he knows a permutation $\varphi$ with $\varphi(G_0)=G_1$.
+
+  *One round:*
+
+  (i) The prover chooses a permutation $\sigma$ uniformly and sends $H=\sigma(G_0)$.
+
+  (ii) The verifier chooses $b\in\{0,1\}$ uniformly and sends it.
+
+  (iii) The prover sends $\tau=\sigma$ if $b=0$, and $\tau=\sigma\varphi^{-1}$ if $b=1$. The verifier accepts the round if $\tau$ is a permutation with $\tau(G_b)=H$.
+
+  There are $t\ge1$ rounds, with new random choices in each, and the verifier accepts if he accepts every round. A message other than $0$ and $1$ in (ii) is treated by the prover like $0$.
+
+  (a) If the graphs are isomorphic, the verifier accepts with certainty.
+
+  (b) If they are not isomorphic, he accepts with probability at most $2^{-t}$, whatever the prover does.
+
+  (c) The proof has perfect zero knowledge. In particular a verifier learns nothing about $\varphi$, even if he does not follow the rules.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.zero-knowledge
+  capability: read
+  reason: Know the view of a verifier and the simulator.
+- atom: logic.interactive.graph-non-isomorphism
+  capability: read
+  reason: Know shuffled graphs and when two graphs are isomorphic.
+parts:
+- id: one-round
+  title: 'One round:'

@@ -1,0 +1,59 @@
+id: logic.interactive.graph-non-isomorphism.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: The shuffled graph says nothing about the coin
+gist: Copies of isomorphic graphs are distributed in the same way, so the prover can only guess.
+body: |-
+  *The idea*
+
+  If the graphs are different, then a shuffled copy still shows from which one it comes. If they are isomorphic, then a shuffled copy of the one looks exactly like a shuffled copy of the other.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The graph $H$ is isomorphic to $G_b$. If it were also isomorphic to $G_{1-b}$, then $G_0$ and $G_1$ would be isomorphic. So $b$ is determined by $H$. The prover may compute without limits. He tries all permutations and answers with the right $b$.
+
+  *Step 2.* Part (b) holds. Let $G_1=\varphi(G_0)$. For a graph $H$ let $N_0$ and $N_1$ be the numbers of the permutations $\sigma$ with $\sigma(G_0)=H$ and with $\sigma(G_1)=H$. We have $\sigma(G_1)=(\sigma\varphi)(G_0)$, and $\sigma\mapsto\sigma\varphi$ is a bijection of the set of all permutations. So $N_0=N_1$. This means that for each $H$ the events "$b=0$ and $H$ is sent" and "$b=1$ and $H$ is sent" have the same probability $\frac{N_0}{2\,n!}$. The answer $b'$ is a function of $H$. For each $H$ it is right in exactly one of the two events. So the probability of the right answer is half of the probability that $H$ is sent. Add this over all $H$. If the prover makes random choices, this holds for each of their values.
+
+  *Step 3.* After $t$ repetitions the verifier accepts isomorphic graphs with probability at most $2^{-t}$ and the others, with a suitable prover, with certainty. This is [[logic.interactive.repetition]] with $\varepsilon=\frac12$. For $t=2$ the error is $\frac14\le\frac13$. The verifier needs polynomial time. $\blacksquare$
+
+  *Remarks*
+
+  It is essential that the random choices are secret. A prover who sees $\sigma$ or $b$ gives the right answer also for isomorphic graphs.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.graph-non-isomorphism
+requires:
+- atom: logic.interactive.repetition
+  capability: apply
+  reason: Multiply the probabilities in independent rounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Different graphs
+- id: s2
+  output: Part (b) holds.
+  title: Isomorphic graphs
+- id: s3
+  output: After $t$ repetitions the verifier accepts isomorphic graphs with probability at most $2^{-t}$ and the
+    others, with a suitable prover, with certainty.
+  title: Repetition
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The verifier keeps $b$ and $\sigma$ secret
+  used_in:
+  - s2
+- hypothesis: $b$ and $\sigma$ are uniform and independent
+  used_in:
+  - s2

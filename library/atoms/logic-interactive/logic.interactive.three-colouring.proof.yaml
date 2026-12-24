@@ -1,0 +1,61 @@
+id: logic.interactive.three-colouring.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: Two random different colours
+gist: A wrong colouring has a wrong edge that is found sooner or later, and an open pair of boxes of a right one
+  contains only a random pair.
+body: |-
+  *The idea*
+
+  If there is no colouring, then whatever is in the boxes is wrong for at least one edge. If there is one, then the verifier sees two different colours, and because of the permutation each pair of different colours is equally likely. He knew before that he would see such a pair.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $xy$ is an edge, then $\kappa(x)\ne\kappa(y)$, so $\pi(\kappa(x))\ne\pi(\kappa(y))$.
+
+  *Step 2.* Part (b) holds. In one round the contents of all boxes are fixed before the verifier chooses. If every edge were accepted, then the contents would be a colouring as claimed, at least for all vertices that belong to an edge. The other vertices could get any colour. So at least one of the $m$ edges is not accepted, and the verifier chooses it with probability $\frac1m$. Hence each round is accepted with probability at most $1-\frac1m$. The argument of [[logic.interactive.repetition]] holds also with boxes, and it gives $(1-\frac1m)^t$. From $1-\frac1m\le e^{-1/m}$ we get $(1-\frac1m)^t\le e^{-t/m}\le e^{-s}$ for $t\ge ms$.
+
+  *Step 3.* Part (c) holds. Let $V^*$ be any verifier, and fix his random choices and what he has seen in earlier rounds. In the next round he gets closed boxes, which reveal nothing, so his question does not depend on $\pi$. If he names an edge $xy$, he sees the pair $(\pi(\kappa(x)),\pi(\kappa(y)))$. As $\kappa(x)\ne\kappa(y)$ and $\pi$ is uniform, this is each of the six ordered pairs of different colours with probability $\frac16$. So the simulator chooses the random choices of $V^*$, carries out his algorithm, and for each edge that he names it writes down a pair of different colours that is chosen uniformly from the six. If he names no edge, it writes down that nothing is opened. This has the same distribution as the view, and it needs polynomially many steps. $\blacksquare$
+
+  *Remarks*
+
+  The simulator does not know a colouring and does not try to find one. It is enough for it to know the question before it decides about the contents of the boxes.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.three-colouring
+requires:
+- atom: logic.interactive.repetition
+  capability: apply
+  reason: Multiply the probabilities of the rounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: True claims
+- id: s2
+  output: Part (b) holds.
+  title: False claims
+- id: s3
+  output: Part (c) holds.
+  title: What is seen
+  after:
+  - s1
+hypotheses:
+- hypothesis: The content of a box cannot be changed after it is handed over
+  used_in:
+  - s2
+- hypothesis: A closed box reveals nothing
+  used_in:
+  - s3
+- hypothesis: $\pi$ is uniform and new in each round
+  used_in:
+  - s3

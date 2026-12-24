@@ -1,0 +1,45 @@
+id: logic.interactive.three-colouring
+kind: statement
+cluster: logic-interactive
+status: draft
+title: Showing that a colouring exists
+gist: The colours are locked in boxes, the verifier may open the two boxes of one edge, and then everything is recoloured
+  and locked again.
+body: |-
+  Let $G$ be a graph with $m\ge1$ edges. The prover claims that the vertices can be coloured with $1,2,3$ such that joined vertices have different colours. If this is true, he knows such a colouring $\kappa$. We assume that there are *locked boxes*: the prover can put a word into a box and hand it over. Then he cannot change it any more, and the verifier learns nothing of the content until the prover opens the box.
+
+  *One round:*
+
+  (i) The prover chooses a permutation $\pi$ of the three colours uniformly. For each vertex $x$ he hands over a locked box that contains $\pi(\kappa(x))$.
+
+  (ii) The verifier chooses an edge $xy$ uniformly and names it.
+
+  (iii) The prover opens the boxes of $x$ and $y$. The verifier accepts the round if they contain two different elements of $\{1,2,3\}$.
+
+  There are $t\ge1$ rounds, with new boxes and new random choices in each, and the verifier accepts if he accepts every round. If in (ii) something is named that is not an edge, the prover opens no box.
+
+  (a) If $\kappa$ is a colouring as claimed, the verifier accepts with certainty.
+
+  (b) If $G$ has no such colouring, then every prover is accepted with probability at most $\bigl(1-\frac1m\bigr)^t$. For $t\ge ms$ this is at most $e^{-s}$.
+
+  (c) The proof has perfect zero knowledge.
+
+  *Without boxes*
+
+  For messages the boxes have to be replaced by a *commitment*: a word that fixes the content but does not reveal it to someone who can only compute for polynomially many steps. From functions that are easy to compute and hard to invert one can construct commitments, and then one obtains a proof with computational zero knowledge for this problem. As it is NP-complete, one obtains one for every problem in $\mathbf{NP}$ (Goldreich, Micali and Wigderson). This is quoted here without proof. Whether such functions exist is not known.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.zero-knowledge
+  capability: read
+  reason: Know what has to be shown about the view of a verifier.
+- atom: logic.complexity.graphs
+  capability: read
+  reason: Know that the problem of three colours is NP-complete.
+parts:
+- id: one-round
+  title: 'One round:'
+- id: without-boxes
+  title: Without boxes

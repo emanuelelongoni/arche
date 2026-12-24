@@ -1,0 +1,61 @@
+id: logic.interactive.no-solutions.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: Zero is a number of solutions too
+gist: Reduce the problem to clauses with three literals, and test the claim that the number of solutions is zero.
+body: |-
+  *The idea*
+
+  That no choice of truth values makes the clauses true means that their number is $0$. The protocol for this number needs a large prime. The prover may look for it, and the verifier tests it.
+
+  *The argument*
+
+  *Step 1.* There is a verifier for the complement of $L$ who works as follows. Given $x$, he computes by [[logic.complexity.three-sat]] a set of clauses with at most three literals that can be made true exactly if $x\in L$. He deletes clauses that contain a variable and its negation, and repeated literals in a clause. If no clause is left, he rejects. If there is a clause without literals, he accepts. Otherwise let $C_1,\ldots,C_m$ be the clauses and $n\ge1$ the number of the variables that occur in them, and let $K=n+m+3$. The prover sends a number $p$. The verifier rejects unless $p$ is odd and $2^K<p<2^{K+1}$. He chooses two numbers independently and uniformly from $1,\ldots,p-1$, and rejects if one of them is a witness against $p$ in the sense of [[logic.complexity.miller-rabin]]. Then he carries out the protocol of [[logic.interactive.counting]] with this $p$ for the claim that the number of solutions is $c=0$. All numbers have at most $K+1$ digits, and the number of operations is bounded by a polynomial in $n$ and $m$. So the number of steps is bounded by a polynomial in $|x|$.
+
+  *Step 2.* If $x\notin L$, there is a prover with whom the verifier accepts with probability $1$. In the two special cases he accepts, because the clauses cannot be made true, and so some clause is left. Otherwise the prover sends a prime $p$ with $2^K<p<2^{K+1}$. By [[nt.primes.bertrand]] there is a prime $p$ with $2^K<p\le2^{K+1}$, and $2^{K+1}$ is not a prime. There is no witness against a prime. Then the prover follows the protocol honestly. As the number of solutions is $0$ and $p>2^n$, the verifier accepts with certainty.
+
+  *Step 3.* If $x\in L$, the verifier accepts with probability at most $\frac18$, whatever the prover does. The clauses can be made true, so there is no clause without literals. If no clause is left, he rejects. Let the prover send an odd $p$ with $2^K<p<2^{K+1}$. If $p$ is not a prime, then by [[logic.complexity.miller-rabin]] the test finds no witness with probability at most $4^{-2}=\frac1{16}$. If $p$ is a prime, then the claim $c=0$ is false, and by [[logic.interactive.counting]] it is accepted with probability at most
+  $$\frac{nm}p\le\frac{2^n2^m}{2^{n+m+3}}=\frac18.$$
+  Since $\frac18\le\frac13$, the complement of $L$ is in $\mathbf{IP}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.no-solutions
+requires:
+- atom: logic.interactive.counting
+  capability: apply
+  reason: Test the claim that the number of solutions is zero.
+- atom: logic.complexity.three-sat
+  capability: apply
+  reason: Reduce the problem to clauses with at most three literals.
+- atom: logic.complexity.miller-rabin
+  capability: apply
+  reason: Test whether the number sent by the prover is a prime.
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Find a prime of the right size.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a verifier for the complement of $L$ who works as follows.
+  title: The verifier
+- id: s2
+  output: If $x\notin L$, there is a prover with whom the verifier accepts with probability $1$.
+  title: True claims
+  after:
+  - s1
+- id: s3
+  output: If $x\in L$, the verifier accepts with probability at most $\frac18$, whatever the prover does.
+  title: False claims
+  after:
+  - s1
+hypotheses:
+- hypothesis: $L\in\mathbf{NP}$
+  used_in:
+  - s1

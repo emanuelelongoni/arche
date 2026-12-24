@@ -1,0 +1,67 @@
+id: logic.interactive.graph-isomorphism.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: Guess the question first
+gist: Someone who knows the question in advance can answer it without knowing the secret, and a wrong guess is simply
+  deleted.
+body: |-
+  *The idea*
+
+  A prover who can answer both questions about the same $H$ knows an isomorphism. The verifier hears only one answer, and this is a random permutation. The simulator chooses the question first and then a graph $H$ that fits. If the verifier asks the other question, it forgets this attempt and begins the round again.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $b=0$ we have $\tau(G_0)=\sigma(G_0)=H$. For $b=1$ we have $\tau(G_1)=\sigma\varphi^{-1}(G_1)=\sigma(G_0)=H$.
+
+  *Step 2.* Part (b) holds. In one round let $H$ be the graph that the prover has sent. If $G_0$ and $G_1$ are not isomorphic, then $H$ is isomorphic to at most one of them. So for at least one of the two values of $b$ there is no answer that is accepted. As $b$ is chosen after $H$ and uniformly, a round is accepted with probability at most $\frac12$. By [[logic.interactive.repetition]] all $t$ rounds are accepted with probability at most $2^{-t}$.
+
+  *Step 3.* Let $G_1=\varphi(G_0)$, and let $V^*$ be any verifier. Fix his random choices and what he has received in earlier rounds. In the next round $H$ has the distribution of $\sigma(G_0)$ for a uniform $\sigma$, and for a given $H$ the answer $\tau$ is uniform in the set of all permutations with $\tau(G_b)=H$, where $b$ is the question of $V^*$ after $H$. For fixed choices $b$ is a function of $H$. Under the condition that $H$ is sent, $\sigma$ is uniform in the set of the permutations with $\sigma(G_0)=H$. For $b=0$ this is the claim. For $b=1$ the map $\sigma\mapsto\sigma\varphi^{-1}$ is a bijection of this set onto the set of the $\tau$ with $\tau(G_1)=H$.
+
+  *Step 4.* The simulator does the following for one round. It chooses $b'\in\{0,1\}$ and a permutation $\tau$ independently and uniformly, computes $H=\tau(G_{b'})$ and lets $V^*$ compute his question $b$ after $H$. If $b=b'$, it writes down $H$ and $\tau$. Otherwise it forgets this attempt and tries again with new choices. Then each attempt succeeds with probability $\frac12$, and the pair that is written down has the distribution of Step 3. As $\tau(G_1)=\tau\varphi(G_0)$, and $\tau\varphi$ is uniform if $\tau$ is, the graph $H$ has for $b'=0$ and for $b'=1$ the same distribution as in Step 3. So $H$ and $b'$ are independent, and $b'$ is equal to the function $b$ of $H$ with probability $\frac12$ for each $H$. Hence the condition of success does not change the distribution of $H$. For a given $H$ and under the condition of success, $\tau$ is uniform among the permutations with $\tau(G_b)=H$.
+
+  *Step 5.* Part (c) holds. The simulator chooses the random choices of $V^*$ and then produces the $t$ rounds one after the other as in Step 4. By Steps 3 and 4 the result has the same distribution as the view of $V^*$. In each round it needs $2$ attempts on average, so $2t$ in all, and in each attempt it carries out a part of the algorithm of $V^*$ and polynomially many further steps. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.graph-isomorphism
+requires:
+- atom: logic.interactive.repetition
+  capability: apply
+  reason: Multiply the probabilities of the rounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: True claims
+- id: s2
+  output: Part (b) holds.
+  title: False claims
+- id: s3
+  output: Let $G_1=\varphi(G_0)$, and let $V^*$ be any verifier.
+  title: What is seen in one round
+  after:
+  - s1
+- id: s4
+  output: The simulator does the following for one round.
+  title: The simulator for one round
+- id: s5
+  output: Part (c) holds.
+  title: All rounds
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $\sigma$ is uniform and new in each round
+  used_in:
+  - s3
+  - s5
+- hypothesis: The verifier sends $b$ after he has received $H$
+  used_in:
+  - s2
+  - s3

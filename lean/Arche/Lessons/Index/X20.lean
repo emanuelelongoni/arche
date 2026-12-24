@@ -3,6 +3,7 @@ import Arche.Lessons.Statistics.Bayes
 import Arche.Lessons.Statistics.BayesConsistent
 import Arche.Lessons.Statistics.Bootstrap
 import Arche.Lessons.Statistics.CramerRao
+import Arche.Lessons.Statistics.CramerRaoCoin
 import Arche.Lessons.Statistics.DeFinetti
 import Arche.Lessons.Statistics.DeFinettiFrequencies
 import Arche.Lessons.Statistics.FalseAllSets

@@ -10,7 +10,7 @@ body: |-
 
   A *statistical model* is a family of probability measures $P_\theta$ on the measurable sets of one set $\mathcal X$, where $\theta$ runs through a nonempty set $\Theta$ of *parameters*. One observes $X$ with values in $\mathcal X$ and the law $P_\theta$, but $\theta$ is not known. Write $E_\theta$ and $\operatorname{Var}_\theta$ for the expectation and the variance if $\theta$ is the parameter.
 
-  The model *has densities* $p_\theta\ge0$ for a $\sigma$-finite measure $\mu$ on $\mathcal X$ if $P_\theta(A)=\int_Ap_\theta\,d\mu$ for all measurable $A$ and all $\theta$. If $\mathcal X$ is countable, all subsets are measurable, and $\mu$ counts elements, then $p_\theta(x)=P_\theta(X=x)$. For $n$ independent observations with the density $p_\theta$, the list $(X_1,\ldots,X_n)$ has the density $p_\theta(x_1)\cdots p_\theta(x_n)$ for the product measure, by [[ana.measure.fubini]].
+  The model *has densities* $p_\theta$ for a $\sigma$-finite measure $\mu$ on $\mathcal X$ if the functions $p_\theta:\mathcal X\to[0,\infty)$ are measurable and $P_\theta(A)=\int_Ap_\theta\,d\mu$ for all measurable $A$ and all $\theta$. If $\mathcal X$ is countable, all subsets are measurable, and $\mu$ counts elements, then $p_\theta(x)=P_\theta(X=x)$. For $n$ independent observations with the density $p_\theta$, the list $(X_1,\ldots,X_n)$ has the density $p_\theta(x_1)\cdots p_\theta(x_n)$ for the product measure, by [[ana.measure.fubini]].
 
   *Estimators*
 

@@ -12,7 +12,7 @@ body: |-
 
   *What is true*
 
-  The mean changes little if one observation is left out, and [[prob.statistics.bootstrap]] holds for it. The largest value depends on a single observation. The true law of $n(\theta-M_n)$ has no jump, but the bootstrap gives a jump at $0$.
+  The mean of $n\ge2$ observations from $[0,\theta]$ changes by at most $\frac\theta n$ if one of them is left out, and [[prob.statistics.bootstrap]] holds for it. The largest value depends on a single observation. The true law of $n(\theta-M_n)$ has no jump, but the bootstrap gives a jump at $0$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -34,4 +34,5 @@ lean:
   scope: Counts the index lists that miss an index of the largest value to get the jump of at least 1-1/e at zero,
     while the event that the largest observation reaches the end of the range is null, so the supremum is more than
     0.6 for every positive n and every outcome. A uniform sequence exists by Mathlib, and the remark that the true
-    law of n(θ-Mₙ) has no jump is included.
+    law of n(θ-Mₙ) has no jump is included. The remark that the mean changes by at most θ/n if one observation is
+    left out is not formalised.

@@ -17,7 +17,7 @@ body: |-
 
   *The eigenvectors.* Let $Tf=\lambda f$ with $f\ne0$. Then $\lambda>0$, since $\lambda\|f\|^2=\|V^*f\|^2>0$. From $\lambda f=V(V^*f)$ we see that $f$ may be taken continuous with $f(0)=0$. Then $V^*f$ has the continuous derivative $-f$ and is $0$ at $1$. So $f$ has two derivatives,
   $$\lambda f''=-f,\qquad f(0)=0,\qquad f'(1)=0.$$
-  So $f(s)=c\sin\frac s{\sqrt\lambda}$ with $\cos\frac1{\sqrt\lambda}=0$. This means $\frac1{\sqrt\lambda}=(j-\frac12)\pi$ with an integer $j\ge1$. Conversely let $\omega=(j-\frac12)\pi$ and $f(s)=\sin\omega s$. Then $(V^*f)(u)=\frac{\cos\omega u}\omega$, because $\cos\omega=0$, and $Tf=VV^*f=\frac1{\omega^2}f$. So the eigenvalues are
+  Let $\omega=\frac1{\sqrt\lambda}$. The functions $f\cos\omega s-\frac{f'}\omega\sin\omega s$ and $f\sin\omega s+\frac{f'}\omega\cos\omega s$ of $s$ have the derivative $0$, because $f''=-\omega^2f$. The first is $0$ at $s=0$. Let $c$ be the value of the second. Then $f(s)=c\sin\omega s$, and $f'(1)=0$ with $c\ne0$ gives $\cos\omega=0$. This means $\omega=(j-\frac12)\pi$ with an integer $j\ge1$. Conversely let $\omega=(j-\frac12)\pi$ and $f(s)=\sin\omega s$. Then $(V^*f)(u)=\frac{\cos\omega u}\omega$, because $\cos\omega=0$, and $Tf=VV^*f=\frac1{\omega^2}f$. So the eigenvalues are
   $$\lambda_j=\frac1{(j-\frac12)^2\pi^2}\qquad(j=1,2,\ldots),$$
   each with an eigenspace of dimension $1$. By [[ana.hilbert.spectral]], and as the kernel is $0$, the normed eigenvectors $\sqrt2\sin((j-\frac12)\pi s)$ form an orthonormal basis.
 
@@ -39,6 +39,9 @@ requires:
 - atom: ana.hilbert.spectral
   capability: apply
   reason: Find an orthonormal basis of eigenvectors.
+- atom: ana.fredholm.trace
+  capability: read
+  reason: Know trace class operators.
 - atom: ana.fredholm.hilbert-schmidt
   capability: apply
   reason: Know that an operator with a square-integrable kernel is a Hilbert–Schmidt operator.
@@ -51,3 +54,13 @@ requires:
 - atom: ana.complex.identity
   capability: apply
   reason: Extend an equation from an interval to the plane.
+lean:
+  path: lean/Arche/Lessons/FredholmDeterminant/String.lean
+  declaration: Arche.Lessons.FredholmDeterminant.String.string
+  scope: 'All statements of the example, with functions in L²([0,1]) up to null sets and j ≥ 1 written as j+1 with
+    j ≥ 0: T = VV* is self-adjoint and of trace class, its kernel is zero, the eigenvalues are 1/((j−½)²π²) with
+    eigenspaces of dimension 1, the functions √2 sin((j−½)πs) are an orthonormal basis, det(1+zT) is the product
+    and the series Σ z^k/(2k)! for all complex z and cosh √z for z > 0, and the trace is ½. The prose is followed:
+    Fubini for T = VV*, Lebesgue differentiation for the kernel, the differential equation, the spectral theorem,
+    cos w = sin 2w/(2 sin w) with the sine product, and the identity theorem. The equation λf″ = −f is solved as
+    in the prose with the two constant combinations of f and f′ with sin and cos.'

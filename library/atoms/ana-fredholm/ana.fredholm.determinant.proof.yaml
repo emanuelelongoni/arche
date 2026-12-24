@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* Part (a) holds. If $w\in W$, then $w+Fw\in W$. Let $W\subseteq W'$, where $W'$ has finite dimension too. Choose a basis of $W$ and complete it to a basis of $W'$. For a new basis vector $w'$ we have $(1+F)w'=w'+Fw'$ with $Fw'\in W$. So the matrix of $1+F$ on $W'$ is $\begin{pmatrix}M&C\\0&1\end{pmatrix}$, where $M$ is its matrix on $W$ and $1$ an identity matrix. By [[lin.exterior.block-triangular]] both determinants are equal. For two arbitrary subspaces compare both with their sum.
 
-  *Step 2.* If $F$ has finite rank, then $|\det(1+F)|\le e^{(1+\|F\|_1)^2/2}$. Let $W=FH$ and $m=\dim W$. If $m=0$, then $\det(1+F)=1$. Let $m\ge1$, let $M$ be the matrix of $F:W\to W$ in an orthonormal basis $w_1,\ldots,w_m$ of $W$, and let $C=1+M$. The matrix $C^*C$ is self-adjoint. Its eigenvalues $\mu_1,\ldots,\mu_m$ are real, and they are $\ge0$, because $C^*Cx=\mu x$ gives $|Cx|^2=\mu|x|^2$. By [[lin.spectral.schur]] the determinant is the product of the eigenvalues and the trace is their sum. By [[ana.ineq.amgm]]
+  *Step 2.* If $F$ has finite rank, then $|\det(1+F)|\le e^{(1+\|F\|_1)^2/2}$. Let $W=FH$ and $m=\dim W$. If $m=0$, then $\det(1+F)=1$. Let $m\ge1$, let $M$ be the matrix of $F:W\to W$ in an orthonormal basis $w_1,\ldots,w_m$ of $W$, and let $C=1+M$. The matrix $C^*C$ is self-adjoint. By [[lin.spectral.self-adjoint-real]] its eigenvalues $\mu_1,\ldots,\mu_m$ are real, and they are $\ge0$, because $C^*Cx=\mu x$ gives $|Cx|^2=\mu|x|^2$. By [[lin.spectral.schur]] the determinant is the product of the eigenvalues and the trace is their sum. By [[ana.ineq.amgm]]
   $$|\det C|^2=\det(C^*C)=\mu_1\cdots\mu_m\le\Bigl(\frac{\operatorname{tr}C^*C}m\Bigr)^m.$$
   We have $\operatorname{tr}C^*C=m+2\operatorname{Re}\operatorname{tr}M+\operatorname{tr}M^*M$. By [[ana.fredholm.trace]] (b) $\operatorname{tr}M=\operatorname{tr}F$, and $\operatorname{tr}M^*M=\sum_i\|Fw_i\|^2\le\|F\|_2^2$, because the $w_i$ belong to an orthonormal basis of $H$. With $f=\|F\|_1$ we get $\operatorname{tr}C^*C\le m+2f+f^2$ by [[ana.fredholm.trace-norm]] (a). As $1+\frac xm\le e^{x/m}$, it follows that $|\det C|^2\le e^{2f+f^2}\le e^{(1+f)^2}$.
 
@@ -92,3 +92,14 @@ hypotheses:
 - hypothesis: The $e_i$ are an orthonormal basis
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/FredholmDeterminant/Determinant.lean
+  declaration: Arche.Lessons.FredholmDeterminant.Determinant.determinant
+  scope: 'The full statement, parts (a) to (e); `det T` stands for det(1+T), defined as the limit along operators
+    of finite rank that converge in ‖·‖₁, and (b) says that it is the only number that is the limit for every such
+    sequence, that such sequences exist, and that it is the number of (a) for finite rank. All five steps are followed:
+    the block triangular form for a larger space (through the quotient by W), the mean of the eigenvalues of C*C,
+    the polynomial h(z), the Cauchy condition, and products of maps on SH + TH. Cauchy''s estimate for h′ and the
+    mean value inequality are taken from Mathlib in place of the integrals over the circle and over the segment,
+    and the joined sequence F₁, F₁′, F₂, … is replaced by the Cauchy condition for all operators of finite rank
+    near T.'

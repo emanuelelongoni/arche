@@ -147,7 +147,7 @@ How many, how far apart, and in which classes.
 3. **How many are there up to $x$?** 6 atoms.
    - *Needs, traced:* [How large is a typical value?](#arithmetic-functions) · [What does a binomial coefficient know about primes?](#primes-first) · [What is $e$?](analysis.md#series)
 4. **Which classes contain infinitely many?** 4 atoms.
-   - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of the group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [What does the derivative detect?](fields.md#separable)
+   - *Needs, traced:* [What do adding, shuffling and turning have in common?](groups.md#group-laws) · [What do the pieces count?](groups.md#jordan-holder) · [When do the powers of an element come back?](groups.md#order-of-element) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element) · [Why do they never end?](#primes-first) · [What does the derivative detect?](fields.md#separable)
 5. **How large can a gap be?** *(tangent)* 3 atoms.
    - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [Why do they never end?](#primes-first)
 

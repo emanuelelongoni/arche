@@ -1,10 +1,10 @@
 # Levels 1 to 6, drawn from the atoms
 
-**Status: 24 December 2026. The one frame for everything above the atoms. The owner ruled on 24 December that all our readings, inquiries and maps come under it, and that its order and its entries be repaired first. Opus 5.6 drew it and Opus 5.6, in another session, repaired it. GPT-6.3 Astra reviewed the fifteen designs on 24 December, and Opus 5.6 corrected them after its 44 findings. The corrections, and everything outside the fifteen designs, have not been reviewed by another agent. Nothing here is a ticket.** It extends [the atlas](../mathematics/README.md), which was drawn when the library had no analysis, to the atoms written since, and it follows [the course of our work](../course-of-work.md) for sizes and order.
+**Status: 24 December 2026. The one frame for everything above the atoms. The owner ruled on 24 December that all our readings, inquiries and maps come under it, and that its order and its entries be repaired first. Opus 5.6 drew it and Opus 5.6, in another session, repaired it. GPT-6.3 Astra reviewed the fifteen designs on 24 December, and Opus 5.6 corrected them after its 44 findings. Later that day it reviewed those corrections and the four designs of *First words*, and Opus 5.6 corrected them after its 33 findings. The last corrections, and everything outside the nineteen designs, have not been reviewed by another agent. Nothing here is a ticket.** It extends [the atlas](../mathematics/README.md), which was drawn when the library had no analysis, to the atoms written since, and it follows [the course of our work](../course-of-work.md) for sizes and order.
 
 | Level | Unit | Here |
 |---|---|---:|
-| 0 | Atom | 5,351 statements used, 188 atoms [still to be written](pages/atoms-to-write.md) |
+| 0 | Atom | 5,354 statements used, 188 atoms [still to be written](pages/atoms-to-write.md) |
 | 1 | Reading: one question, answered on a page | 1,214, of which 40 are written |
 | 2 | Inquiry: a few readings round one question | 365 |
 | 3 | Treatise: inquiries that belong together | 86 |
@@ -19,7 +19,7 @@ Of the 1,214 readings, 1,088 have every atom written, on this branch or on an op
 An inquiry stands here in one of two states.
 
 - **An outline** is a question with readings under it, and a reading is a question with a list of statements. It lives in `units/`. It says that a place is wanted. It is not enough to write from.
-- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6. GPT-6.3 Astra has reviewed them, and they were corrected after it. The four inquiries of [First words](pages/groups.md#first-words) are designed too, because the first page on cosets builds on them. Those four wait for a review.
+- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6. GPT-6.3 Astra has reviewed them, and they were corrected after it. The four inquiries of [First words](pages/groups.md#first-words) are designed too, because the first page on cosets builds on them. They have been reviewed and corrected in the same way.
 
 A designed inquiry has a `title` of a few words, an `answer`, and says what `belongs` to it. Each of its readings has:
 
@@ -35,7 +35,7 @@ A designed inquiry has a `title` of a few words, an `answer`, and says what `bel
 | `leaves` | Statements that belong here and that the page passes over, each with the reason |
 | `leads` | Where it leads, and what the reader sees differently from there |
 
-`exists` names the finished reading, `joins` the inquiries that a bridge connects, and `missing` the atoms still to be written.
+`exists` names the finished reading, `joins` the inquiries that a bridge connects, `missing` the atoms still to be written, and `note` what the writer of the page must watch: a step the chosen proof takes for granted, a part to leave out, a witness simpler than the one in the atom.
 
 ## The order
 

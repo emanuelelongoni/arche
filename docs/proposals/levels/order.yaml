@@ -384,9 +384,9 @@ primitive/which-primitive-groups-affine:
   wreath/what-largest-group-which-group: grp.linear.affine-line-proper-in-holomorph-of-extension-field uses grp.products.holomorph-as-normaliser, and 1 more
 primitive/how-small-must-primitive-group:
   cycles/what-generates-symmetric-group: grp.permutation-groups.jordan uses grp.permutations.transposition-graph, and 3 more
-  cycles/what-sign: grp.permutation-groups.jordan uses grp.permutations.standard-transpositions-generate-sn, and 2 more
+  cycles/what-sign: grp.permutations.primitive-with-a-transposition uses grp.permutations.alternating-group, and 1 more
   cycles/when-two-permutations-conjugate: grp.permutation-groups.jordan uses grp.permutations.conjugation-relabels, and 2 more
-  subgroups/generate: grp.permutations.primitive-with-a-transposition uses grp.foundations.generated-subgroup, and 1 more
+  subgroups/generate: grp.permutation-groups.jordan uses grp.permutations.standard-transpositions-generate-sn, and 2 more
 primitive/what-orbits-on-pairs-draw:
   fixed-points/cauchy: grp.permutation-groups.rank-three uses grp.actions.cauchy
   orbit-counting/average: grp.actions.orbits-on-pairs uses grp.actions.orbit-counting
@@ -436,6 +436,7 @@ gl/how-group-act-on-lines:
   gl/what-transvections-generate: grp.linear.fano-plane uses grp.linear.centre-of-gl, and 2 more
 gl/how-elements-mathrmgl-2-over:
   gl/how-many-invertible-matrices-there: grp.linear.centraliser-orders-in-gl2 uses grp.linear.order-of-gl, and 2 more
+  no-simple-order/two-models: grp.linear.centraliser-orders-in-gl2 uses grp.zoo.two-by-two-normal-form, and 4 more
 gl/what-smallest-groups-matrices:
   alternating/which-normal-subgroups-has-symmetric: grp.linear.pgl2-f5-acts-on-five-sylow-subgroups uses grp.permutations.unique-subgroup-of-index-two, and 1 more
   cyclic/units-prime: grp.linear.normal-subgroups-of-sl-and-gl uses grp.abelian.finite-subgroup-of-field-cyclic, and 1 more
@@ -566,7 +567,7 @@ presentations/how-familiar-group-recognised-from:
   presentations/what-largest-group-obeys-given: grp.free.dicyclic-presentation uses grp.free.presentation-recognition, and 9 more
 presentations/when-table-cosets-come-end:
   presentations/what-largest-group-obeys-given: grp.free.sound-closed-coset-table uses grp.free.von-dyck, and 1 more
-  subgroups/generate: grp.free.coset-count-bound uses grp.foundations.generated-subgroup, and 2 more
+  subgroups/generate: grp.free.coset-count-bound uses grp.foundations.generated-subgroup, and 3 more
 presentations/can-innocent-relations-kill-group:
   group-laws/doing-and-undoing: grp.free.higman-relations-no-finite-quotients uses grp.foundations.units-mod-n-form-a-group
   order-of-element/come-back: grp.free.higman-relations-no-finite-quotients uses grp.foundations.exponent-divisibility-criterion
@@ -734,6 +735,7 @@ larger-specimens/what-icosahedron-show:
   fixed-points/congruence: grp.zoo.a5-classes uses grp.actions.orbit-stabiliser-finite-count, and 2 more
   small-groups/data-sheets: grp.actions.dodecahedron-is-a5 uses grp.zoo.s5-classes, and 2 more
 larger-specimens/which-groups-hide-between-s:
+  fibres/equal-cosets: grp.zoo.gl2-f3-data-sheet uses grp.permutations.a4-no-subgroup-of-order-6, and 2 more
   larger-specimens/what-cube-show: grp.zoo.gl2-f3-acts-on-four-lines uses grp.zoo.s4-normal-series, and 2 more
 larger-specimens/what-plane-with-seven-points:
   fibres/equal-cosets: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.lagrange
@@ -743,6 +745,7 @@ larger-specimens/what-plane-with-seven-points:
   gl/how-many-invertible-matrices-there: grp.linear.fano-plane uses grp.linear.order-of-gl
   gl/what-transvections-generate: grp.linear.fano-plane uses grp.linear.centre-of-gl, and 1 more
   larger-specimens/which-groups-hide-between-s: grp.zoo.psl2-f7-classes-and-simplicity uses grp.zoo.sl2-trace-count
+  no-simple-order/two-models: grp.zoo.psl2-f7-classes-and-simplicity uses grp.zoo.two-by-two-normal-form
   presentations/what-largest-group-obeys-given: grp.zoo.psl2-f7-fano-model uses grp.free.von-dyck, and 1 more
   quotient-group/testing-normality: grp.zoo.psl2-f7-classes-and-simplicity uses grp.cosets.normal-union-of-classes
 dimension/what-equal-dimension-buy:
@@ -1103,8 +1106,8 @@ galois/what-common-all-such-reversals:
   adjoint-order/what-any-relation-between-two: cat.polarity.adjunction uses cat.polarity.dual, and 3 more
   order-laws/what-every-closed-family-sets: cat.adjunction.posets uses grp.order.galois-adjoints-preserve-bounds, and 3 more
 group-of-equation/how-can-group-found-without:
-  alternating/how-small-can-index-subgroup: fld.inverse-galois.resolvent uses grp.permutations.a4-no-subgroup-of-order-6
   cycles/what-generates-symmetric-group: fld.inverse-galois.resolvent uses grp.permutations.an-generated-by-3-cycles
+  fibres/equal-cosets: fld.inverse-galois.resolvent uses grp.permutations.a4-no-subgroup-of-order-6
   frobenius/what-frobenius-element-prime: nt.frobenius.cycle-type uses nt.frobenius.element
   galois/what-group-automorphisms-fix: fld.inverse-galois.discriminant uses fld.galois.equivalent
   galois/why-nothing-lost-either-direction: fld.inverse-galois.resolvent uses fld.galois.correspondence
@@ -1700,9 +1703,9 @@ fibrations/what-maps-between-spheres-count:
 knots/how-many-crossings-must-changed:
   knots/what-colouring-diagram-prove: top.knots.unknotting uses top.knots.colouring
 knots/why-have-two-presentations-trefoil:
-  cycles/what-sign: grp.free.trefoil-quotients-and-abelianisation uses grp.permutations.standard-transpositions-generate-sn
   presentations/what-largest-group-obeys-given: grp.free.trefoil-presentation-isomorphism uses grp.free.consequence-of-relations, and 1 more
   presentations/when-two-presentations-same-group: grp.free.trefoil-presentation-isomorphism uses grp.free.finite-generator-elimination-by-tietze-moves, and 1 more
+  subgroups/generate: grp.free.trefoil-quotients-and-abelianisation uses grp.permutations.standard-transpositions-generate-sn
 plane-motions/which-maps-keep-distances:
   complements/twist: grp.linear.translations-normal-in-euclidean-group uses grp.products.internal-semidirect-product
   homs/dividing-out-the-kernel: grp.linear.translations-normal-in-euclidean-group uses grp.homs.first-isomorphism

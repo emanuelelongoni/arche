@@ -2,9 +2,10 @@ title: Orders of simple groups
 question: How does an order betray that a group is not simple?
 answer: >-
   By leaving too little room. The possible numbers of Sylow subgroups, the elements they need and the permutations
-  they allow contradict each other for almost every order that is not prime. Up to two hundred the non-abelian simple
-  groups have only the orders $60$ and $168$, and each of these belongs to one such group. Some tests rule out
-  infinitely many orders at once. Characters rule out every order with only two different prime factors.
+  they allow contradict each other for many orders. Up to two hundred such tests leave only eight orders that are not
+  prime. Closer study leaves two of these, $60$ and $168$, and each belongs to one non-abelian simple group. Some
+  tests rule out infinitely many orders at once. Characters rule out every order with only two different prime
+  factors.
 belongs: >-
   A reading belongs if it starts from the order of a finite group and concludes that the group has a normal subgroup
   besides the two obvious ones, or that a non-abelian simple group of that order is a known one. Proofs that a known
@@ -15,12 +16,12 @@ readings:
     role: spine
     exists: dev.grp.sylow.simple-orders.what-a-number-forbids
     answer: >-
-      Too many Sylow subgroups, for they would need more elements than there are. Too few as well: a non-abelian
-      simple group acts faithfully on its Sylow $p$-subgroups, so if there are $k$ of them, its order divides $k!/2$.
-      An order that is twice an odd number is excluded by parity alone.
+      Too many Sylow subgroups, for they would need more elements than there are. Too few as well: a finite
+      non-abelian simple group whose order $p$ divides acts faithfully on its Sylow $p$-subgroups. If there are $k$ of
+      them, its order divides $k!/2$. An order that is twice an odd number is excluded by parity alone.
     opening: >-
-      Suppose a group of order $56$ has eight subgroups of order seven. They use up $48$ elements, and eight are left.
-      What can still be built from eight elements?
+      Suppose a group of order $56$ has eight subgroups of order seven. Then it has $48$ elements of order seven, and
+      eight elements are left, the identity among them. What can still be built from these eight?
     able:
       - rule out non-abelian simple groups of a given order by the tests of number, room and factorial
       - prove that no non-abelian simple group has fewer than sixty elements
@@ -44,16 +45,21 @@ readings:
       grp.sylow.normal-core-of-a-sylow: A sharper form of the test by factorials.
       grp.actions.simple-group-index-bound: The test for infinite groups.
       grp.classification.order-30: The smallest order that is a product of three different primes, for the exercises.
+    note: >-
+      At $30$ assume that the group is simple and count: $6 \cdot 4 + 10 \cdot 2$ is more than $29$. The stronger
+      statement on order $30$ is not needed. At $4095$ say why the subgroup of order $13$ in the normaliser of a Sylow
+      $7$-subgroup is normal there, so that one normaliser lies in the other.
 
   - id: order-sixty
     question: Why is there only one simple group of order sixty?
     role: spine
     exists: dev.grp.sylow.order-sixty.only-one-simple-group
     answer: >-
-      It must act on five things. The order alone leaves five or fifteen Sylow $2$-subgroups. If there are five, the
-      normaliser of one has index five. If there are fifteen, two of them share an involution, and the normaliser of
-      what they share has index five. The action on the five cosets is an isomorphism to $A_5$, and only then does one
-      see that fifteen never occurs.
+      It must act on five things. The order alone allows $1$, $3$, $5$ or $15$ Sylow $2$-subgroups. Simplicity
+      excludes one, and since the group acts faithfully on them, also three. If there are five, the normaliser of one
+      has index five. If there are fifteen, two of them share an involution, and the normaliser of what they share has
+      index five. The action on the five cosets is an isomorphism to $A_5$, and only then does one see that fifteen
+      never occurs.
     opening: >-
       A simple group of order sixty permutes its six subgroups of order five. The group $A_5$ permutes five letters. Where
       do five things hide in a group that shows us six?
@@ -68,7 +74,7 @@ readings:
     atoms: [grp.sylow.simple-of-order-60, grp.sylow.order-60-several-sylow-5, grp.sylow.order-60-sylow-numbers, grp.zoo.a5-normal-subgroups]
     shows:
       proofs: [grp.sylow.simple-of-order-60.proof-index-five-subgroup, grp.zoo.a5-normal-subgroups.proof-class-sizes-and-lagrange]
-      examples: [grp.sylow.eg-a5]
+      examples: [grp.sylow.eg-a5, grp.sylow.eg-self-normalising-or-not]
     leads:
       solvable/which-orders-make-every-group: No non-abelian simple group has fewer than sixty elements, so all smaller groups are solvable.
 
@@ -77,25 +83,34 @@ readings:
     role: spine
     answer: >-
       Because three matrices on one side obey the relations that define the group on the other. This gives a
-      homomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_2)$. The first group is simple, so the map is
-      injective, and since both have $168$ elements it is onto.
+      homomorphism from $PSL_2(\mathbb{F}_7)$ to $GL_3(\mathbb{F}_2)$, and it is not trivial. The first group is
+      simple, so the map is injective, and since both have $168$ elements it is onto.
     opening: >-
       Take the two by two matrices over seven elements with determinant one, and do not distinguish $A$ from $-A$. Or
       take all invertible three by three matrices over two elements. Both groups have $168$ elements. The first moves
-      the eight points of a line, the second the seven points of a plane.
+      the eight points of a line, the second the seven points of a plane. Can they still be the same group, and how
+      would one find out?
     able:
-      - find the classes of $PSL_2(\mathbb{F}_7)$ from traces, and conclude that it is simple
+      - find the classes of $PSL_2(\mathbb{F}_7)$ from trace counts, centralisers and representatives, and conclude that it is simple
       - define a homomorphism out of a group by checking relations on generators
       - compare the two groups by the numbers of elements of each order
     needs:
       fixed-points/conjugating-itself: Sums of class sizes rule out normal subgroups.
       presentations/what-largest-group-obeys-given: A homomorphism is a choice of elements that obey the relations.
     helps:
-      sylow/flags: The $21$ pairs of a point and a line through it are the Sylow $2$-subgroups.
-    atoms: [grp.zoo.psl2-f7-classes-and-simplicity, grp.zoo.psl2-f7-fano-model, grp.zoo.psl2-f7-presentation]
+      sylow/flags: The $21$ pairs of a point and a line through it correspond to their stabilisers, the Sylow $2$-subgroups.
+    atoms: [grp.zoo.psl2-f7-classes-and-simplicity, grp.zoo.psl2-f7-fano-model, grp.zoo.psl2-f7-presentation, grp.linear.transvections-generate,
+      grp.zoo.sl2-trace-count, grp.zoo.two-by-two-normal-form]
     shows:
-      proofs: [grp.zoo.psl2-f7-classes-and-simplicity.proof-class-sizes-and-lagrange, grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators]
+      proofs: [grp.zoo.psl2-f7-classes-and-simplicity.proof-class-sizes-and-lagrange, grp.zoo.psl2-f7-fano-model.proof-check-relations-on-generators,
+        grp.zoo.psl2-f7-presentation.proof-normal-form-and-count]
       examples: [grp.linear.eg-element-orders-in-the-groups-of-order-168]
+    note: >-
+      Define both actions, on the line and on the plane. The three matrices obey the relations, but this alone does
+      not make them a presentation. Show that they generate, by transvections, and that the group with these relations
+      has at most $21 + 7 \cdot 21 = 168$ elements. Only then map out. The map is not trivial because the image of the
+      first generator moves a vector. The trace is known only up to sign, and trace $2$ holds for the identity and for
+      two classes more, because $-1$ is not a square modulo seven.
 
   - id: order-168
     question: How is a simple group of order $168$ pinned down?
@@ -116,6 +131,7 @@ readings:
       no-simple-order/two-models: The group that is found in the end.
       sylow/normaliser: The normaliser of a Sylow $7$-subgroup has order $21$ and fixes one point.
       fusion/when-normal-complement-at-prime: By Burnside's theorem no involution commutes with a whole Sylow $3$-subgroup.
+      sylow/flags: The $21$ flags finish the count of the Sylow $2$-subgroups.
     helps:
       no-simple-order/order-sixty: The same plan in an easier case.
     atoms: [grp.sylow.simple-168-first-facts, grp.small-simple.one-six-eight]

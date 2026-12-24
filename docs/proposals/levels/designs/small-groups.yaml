@@ -54,6 +54,8 @@ readings:
     needs:
       small-groups/order-pq: The same plan with one factor fewer.
       complements/same-twist: Actions that give the same group.
+      fixed-points/conjugating-itself: Groups of order $p^2$ are abelian.
+      direct/from-inside: Two subgroups of order $p$ that meet trivially make such a group a product.
     helps:
       sylow/all-normal: The case in which both are normal.
     atoms: [grp.sylow.order-p2q, grp.classification.order-p-squared-q-scheme, grp.pgroups.order-p-squared-classification, grp.sylow.order-p2q-normal-sylow]
@@ -68,23 +70,30 @@ readings:
     question: What are the groups of order $4\ell$, and of order $18$?
     role: spine
     answer: >-
-      For a prime $\ell \ge 5$ there are five groups of order $4\ell$ if $\ell - 1$ is divisible by four, and four
-      groups otherwise. The fifth is the one in which an element of order four acts on $C_\ell$ without a part that
-      does nothing. Of order $18$ there are five: two abelian ones, and three in which an involution inverts all or
-      part of a group of order nine.
+      For a prime $\ell \ge 5$ the groups of order $4\ell$ are $C_{4\ell}$, $C_{2\ell} \times C_2$, the dihedral group
+      $D_{2\ell}$, the dicyclic group and, exactly when four divides $\ell - 1$, a fifth. In it an element of order
+      four acts on $C_\ell$ and no power of it but the identity does nothing. Of order $18$ there are always five:
+      $C_{18}$, $C_6 \times C_3$, $D_9$, $S_3 \times C_3$ and the group in which an involution inverts all of $C_3
+      \times C_3$.
     opening: >-
-      There are five groups of order $20$ and only four of order $28$. What can happen modulo five that cannot happen
-      modulo seven?
+      There is a group of order $20$ in which an element of order four turns a subgroup $C_5$ by $x \mapsto x^2$, and
+      neither that element nor its square leaves $C_5$ in peace. Can one build such a group of order $28$, with $C_7$
+      in place of $C_5$?
     able:
       - carry out the scheme for orders $4\ell$ and $18$
       - tell the resulting groups apart
     needs:
       small-groups/p2q: The scheme that is carried out.
-    atoms: [grp.classification.order-4p, grp.classification.order-4p-by-twist, grp.classification.order-4p-distinct, grp.classification.order-18]
+      cyclic/units-prime: The automorphisms of $C_\ell$ form a cyclic group, and four divides its order or not.
+      direct/cyclic: When a product of cyclic groups is cyclic.
+    atoms: [grp.classification.order-4p, grp.classification.order-4p-by-twist, grp.classification.order-4p-distinct, grp.classification.order-18,
+      grp.homs.aut-of-cyclic, grp.classification.order-18-model-invariants]
     shows:
-      proofs: [grp.classification.order-4p.proof-semidirect-cases]
+      proofs: [grp.classification.order-4p.proof-semidirect-cases, grp.classification.order-18.proof-fixed-and-inverted-parts]
       examples: [grp.classification.eg-order-20, grp.classification.eg-models-of-order-4p]
       refutes: [grp.classification.false-4p-count-constant]
+    note: >-
+      Two of the groups of order $18$ have nine involutions. Only $D_9$ has an element of order nine.
 
   - id: up-to-fifteen
     question: What are the groups of order up to fifteen?
@@ -116,6 +125,9 @@ readings:
       grp.classification.order-4: Settled by a table.
       grp.classification.order-6: A case of order $2p$.
       grp.classification.normal-sylow-subgroups-of-order-twelve-by-counting: The count of the reading before.
+    note: >-
+      Show that the groups in the list are different from their own data, such as orders of elements and centres. That
+      such numbers always suffice up to order fifteen is proved only in the reading on telling groups apart.
 
   - id: only-one
     question: Which orders allow only one group?

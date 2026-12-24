@@ -67,7 +67,7 @@ Reversal: small group, large field.
 
 1. **What does the cubic show?** 9 atoms.
 2. **How can the group be found without finding the roots?** 3 atoms.
-   - *Needs, traced:* [How small can the index of a subgroup be?](groups.md#alternating) · [What generates the symmetric group?](groups.md#cycles) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow)
+   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What is the Frobenius element of a prime?](numbers.md#frobenius) · [What does a group of automorphisms fix?](#galois) · [Why is nothing lost in either direction?](#galois) · [Why are they all conjugate?](groups.md#sylow)
 3. **Which expressions survive when the roots are permuted?** 3 atoms.
    - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What does the action on cosets forget?](groups.md#coset-actions) · [What does a group of automorphisms fix?](#galois) · [Which polynomials survive every permutation?](rings.md#invariants) · [When do two polynomials share a root?](rings.md#polynomials) · [What is algebraic independence?](#transcendence)
 
@@ -117,7 +117,7 @@ Where one automorphism generates everything, and what continuity adds.
 ### Which finite fields are there, and how do they sit inside one another?
 
 1. **Why is there one field for every prime power?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What is the characteristic?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of the group?](groups.md#order-of-element)
+   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What is the characteristic?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of a finite group?](groups.md#order-of-element)
 2. **Which contains which?** 5 atoms.
    - *Needs, traced:* [Why is there one field for every prime power?](#finite-fields)
 3. **What do the orbits of Frobenius count?** 3 atoms.

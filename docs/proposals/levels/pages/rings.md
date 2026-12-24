@@ -62,7 +62,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Afterwards the reader can* build a field in which a given polynomial of positive degree has a root
    - *Afterwards the reader can* show that two roots of the same irreducible polynomial generate isomorphic fields, by an isomorphism that fixes $F$
    - *Needs* [What is a polynomial ring for?](#kill): The new element is chosen freely first.
-   - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): Evaluation at a root $a$ passes through the quotient, and maps it isomorphically onto $F(a)$.
+   - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): If $f$ is irreducible and $a$ is a root of $f$, evaluation at $a$ passes through the quotient and maps it isomorphically onto $F(a)$.
 5. **What can a ring map do to units and identities?** *(tangent)* 4 atoms.
    - *Answer:* It sends units to units and $1$ to $1$, so a map out of a field is injective unless it goes to the zero ring. It may fail to be onto and still leave no freedom: a ring map out of $\mathbb{Q}$ is determined by what it does to $\mathbb{Z}$.
    - *Opening:* The integers are a small part of the rationals. Yet two ring maps from $\mathbb{Q}$ that agree on the integers agree everywhere.
@@ -110,7 +110,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): One step of the splitting.
    - *Helped by* [What do many coprime ideals give?](#split-ring): The pieces found from the maximal ideals.
 5. **How many theorems is the theorem on remainders?** *(bridge)* 3 atoms.
-   - *Answer:* At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the polynomials in one operator $T$ on a space of finite dimension it splits the space into the kernels of $p(T)^e$, one for each power $p^e$ of an irreducible polynomial in a factorisation of a polynomial that kills $T$. If the factors are linear, these are the generalised eigenspaces.
+   - *Answer:* At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the polynomials in one operator $T$ on a space of finite dimension, take a polynomial $c\,p_1^{e_1} \cdots p_r^{e_r}$ that kills $T$, with $c \ne 0$ and different monic irreducible $p_i$. The space splits into the kernels of $p_i(T)^{e_i}$. If the factors are linear, these are the generalised eigenspaces.
    - *Opening:* Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and $3$ at another. The two solutions are the same line of algebra.
    - *Afterwards the reader can* recognise the theorem in a problem that mentions no ring
    - *Afterwards the reader can* derive interpolation from it
@@ -119,8 +119,8 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): The projections onto the kernels are idempotents.
    - *Needs* [What is a polynomial ring for?](#kill): Evaluation at a point, and at an operator, is a ring map.
    - *Needs* [When do two polynomials share a root?](#polynomials): Two polynomials without a common factor have a combination equal to one.
-   - *Helped by* [What does an eigenvalue depend on?](linear.md#invariant): Operators and their eigenvalues.
-   - *Leads to* [What is an adele?](numbers.md#adeles): For the places of a number field there is an analogue, strong approximation: one place is left out, finitely many local conditions are met, and the number is integral at the other places. It needs an argument of its own.
+   - *Needs* [What does an eigenvalue depend on?](linear.md#invariant): Operators and their eigenvalues.
+   - *Leads to* [What is an adele?](numbers.md#adeles): For the places of a number field there is an analogue, strong approximation: one place is left out, finitely many local conditions are met, and the number is integral at the other finite places. It needs an argument of its own.
    - Joins: [How does one tell whether a polynomial factors?](#polynomials) · [When are two operators the same up to a change of basis?](linear.md#canonical)
 
 <a id="unique-factorisation"></a>

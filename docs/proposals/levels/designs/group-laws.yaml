@@ -33,7 +33,7 @@ readings:
         grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways,
         grp.foundations.units-of-a-monoid.proof-invertibles-are-closed, grp.foundations.units-mod-n-form-a-group.proof-bezout]
       examples: [grp.foundations.eg-residues-under-addition, grp.foundations.eg-bijections-of-a-set, grp.foundations.eg-invertible-matrices,
-        grp.foundations.eg-integers-under-multiplication]
+        grp.foundations.eg-integers-under-multiplication, grp.foundations.eg-maps-of-a-set-under-composition]
       refutes: [grp.foundations.false-every-monoid-is-a-group, grp.foundations.false-inverse-of-product-keeps-the-order]
     leaves:
       grp.foundations.identity-and-inverse-unique-left-identity: A special case of the comparison of a left and a right neutral element.
@@ -42,6 +42,13 @@ readings:
       grp.foundations.identity-and-inverse-unique-right-inverse: The same on the other side.
     leads:
       homs/isomorphism: Three groups with different elements can be the same group under other names.
+    note: >-
+      Begin with a page on maps: what $f \circ g$ means and in which order it acts, which maps can be undone, and that
+      renaming the elements of a set renames its maps. Show that a product of residues does not depend on the numbers
+      chosen, and prove that $ax + ny = 1$ can be solved when $a$ and $n$ have no common factor, before the units
+      modulo $n$ are used. The proof that invertible elements are closed cites the law for many factors. Three are
+      enough here: $(ab)(b'a') = a(b(b'a')) = a((bb')a') = aa'$. Of the example on matrices use only that a product of
+      invertible matrices is invertible. How an inverse is computed comes later.
 
   - id: table
     question: Why does each element stand once in every row of a group table?
@@ -52,8 +59,9 @@ readings:
       the group is abelian, and two groups are the same up to names exactly when they can be written with one table.
       But a square in which each symbol stands once in every row and column need not be the table of a group.
     opening: >-
-      Four symbols $e, a, b, c$. The row and the column of $e$ repeat the labels, and every symbol must stand once in
-      each row and each column. Complete the table in every possible way. Do all your tables belong to groups?
+      Four symbols $e, a, b, c$ are the elements of a group, and $e$ is the identity. Can the same symbol stand twice
+      in one row of the table? Settle this first. Then complete the table in every possible way. Do all your tables
+      belong to groups? And if there are five symbols?
     able:
       - solve $ax = b$ and $ya = b$ in a group, and keep the two sides apart
       - complete small tables, and read from a table whether the group is abelian
@@ -76,15 +84,18 @@ readings:
     leads:
       fibres/equal-cosets: The same translations carry a subgroup onto each of its cosets.
       homs/isomorphism: Which facts can be read from the table whatever the names are?
+    note: >-
+      The table with five symbols comes from the refutation, with the three elements for which the brackets matter.
 
   - id: brackets
     question: Why may brackets be forgotten?
     role: spine
     answer: >-
       Because the law for three factors, used again and again, turns every bracketing of a product into any other. So
-      $a_1 a_2 \cdots a_n$ has a meaning, and so has $a^n$, for every integer $n$ once inverses are there. The laws
-      $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$ follow. The order of the factors is another matter: $(ab)^n = a^n
-      b^n$ is safe only when $a$ and $b$ commute.
+      $a_1 a_2 \cdots a_n$ has a meaning for every $n \ge 1$, and so has $a^n$. With the identity there is $a^0$, and
+      with inverses there are negative powers. The laws $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$ hold for all
+      integers. The order of the factors is another matter: $(ab)^n = a^n b^n$ holds for every $n$ only if $a$ and $b$
+      commute, and $n = 2$ already decides it.
     opening: >-
       A product of five factors can be bracketed in fourteen ways. The law of a group speaks of three factors only.
       Why should all fourteen give the same element?
@@ -99,19 +110,23 @@ readings:
       terms: [grp.foundations.associativity, grp.foundations.integer-powers]
       proofs: [grp.foundations.generalised-associativity.proof-induction-on-the-last-product,
         grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]
-      examples: [grp.foundations.eg-subtraction, grp.foundations.eg-power-laws-in-s3]
+      examples: [grp.foundations.eg-subtraction]
       refutes: [grp.foundations.false-commutative-implies-associative, grp.foundations.false-square-of-product]
     leads:
       order-of-element/come-back: All powers of one element are now defined. When do two of them agree?
+    note: >-
+      For the failure of $(ab)^2 = a^2b^2$ two exchanges of neighbours among three things are enough. A single
+      exponent can satisfy the law without commuting, as $6$ does in $S_3$. That example uses orders of elements and
+      stands in the reading on small exponents.
 
   - id: less
     question: How little must one assume to have a group?
     role: tangent
     answer: >-
       Of the identity and the inverses one side is enough, if it is the same side for both: an associative operation
-      with a left identity and left inverses is a group. One can also ask that all equations $ax = b$ and $ya = b$
-      have solutions. In a finite set that is not empty, associativity and cancellation on both sides suffice, and the
-      identity need not be mentioned.
+      with a left identity and left inverses is a group. For an associative operation on a set that is not empty one
+      can instead ask that all equations $ax = b$ and $ya = b$ have solutions. If the set is also finite, cancellation
+      on both sides suffices, and the identity need not be mentioned.
     opening: >-
       On a set with two elements let $xy = y$ for all $x$ and $y$. The operation is associative, and every element is
       a left identity. With respect to any of them every element has a right inverse. Why is this not a group, when it
@@ -132,19 +147,23 @@ readings:
         grp.foundations.false-one-sided-cancellation-suffices, grp.foundations.false-one-sided-division]
     leaves:
       grp.foundations.idempotent-in-finite-semigroup: Another way to find the identity of a finite semigroup, among the powers of an element.
-      grp.order.one-sided-inverses: The same question for maps, where one side means injective and the other surjective.
+      grp.order.one-sided-inverses: The same question for maps. An injective map has a left inverse if its domain is not empty. That every surjective map has a right inverse is the axiom of choice.
     leads:
-      subgroups/test: For the same reason a finite subset closed under products is already a subgroup.
+      subgroups/test: For the same reason a finite subset that is not empty and is closed under products is already a subgroup.
+    note: >-
+      Subtraction of integers shows that solvable equations do not replace the law of brackets.
 
   - id: every-set
     question: Can every set be made into a group?
     role: tangent
     answer: >-
-      Every set that is not empty can be made into a monoid, by a simple rule. To make it into a group one needs the
-      axiom of choice, and if every set that is not empty is a group for some operation, the axiom of choice follows.
+      Every set that is not empty can be made into a monoid, by a simple rule. With the axiom of choice it can also be
+      made into a group. Conversely, if without this axiom one assumes that every set that is not empty carries some
+      group operation, the axiom follows. This concerns all sets at once. A single infinite set, like the integers,
+      may be a group without any choice.
     opening: >-
-      A set with $n$ elements becomes a group if one numbers its elements and adds modulo $n$. What can one do with a
-      set whose elements nobody can put in a list?
+      A set with $n > 0$ elements becomes a group if one numbers its elements and adds modulo $n$. What can one do
+      with a set whose elements nobody can put in a list?
     able:
       - write down an operation that makes a given set a monoid
       - carry a group structure over to a set along a bijection
@@ -152,7 +171,9 @@ readings:
     needs:
       group-laws/doing-and-undoing: What a monoid and a group are.
       choice/how-many-forms-choice-appear: The axiom of choice, and that it lets every set be well ordered.
-    atoms: [grp.foundations.every-nonempty-set-a-monoid, grp.order.every-set-a-group]
+      sizes/how-two-injections-turned-into: An infinite set has as many finite subsets as elements, and two injections give a bijection.
+      sizes/what-always-larger: For every set there is a well-ordered one that does not fit into it.
+    atoms: [grp.foundations.every-nonempty-set-a-monoid, grp.foundations.transport-of-structure, grp.order.every-set-a-group]
     shows:
       proofs: [grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts,
         grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference,
@@ -160,3 +181,8 @@ readings:
     leaves:
       grp.order.choice-implies-group-structures: One half of the theorem.
       grp.order.group-structures-imply-choice: The other half.
+    note: >-
+      Both proofs of the theorem call themselves outlines, because the library had no sizes of sets when they were
+      written. It has them now: `set.size.square`, part (c), and `set.size.schroeder-bernstein` complete the first
+      proof, `set.size.hartogs`, part (a), the second. The second may not use choice, so it may use no other part of
+      that theorem.

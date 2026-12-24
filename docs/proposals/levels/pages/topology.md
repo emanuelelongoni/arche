@@ -295,4 +295,4 @@ Surfaces, manifolds, knots and bundles.
    - *Missing, definition:* The Alexander polynomial, from colourings or from the infinite cyclic covering. What does the space around a knot know?
    - *Missing, statement:* Seifert surfaces exist, and genus is additive. Gives unique factorisation of knots.
 4. **Why have the two presentations of the trefoil the same group?** *(bridge)* 3 atoms.
-   - *Needs, traced:* [What is the sign?](groups.md#cycles) · [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two presentations the same group?](groups.md#presentations)
+   - *Needs, traced:* [What is the largest group that obeys given relations?](groups.md#presentations) · [When are two presentations the same group?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)

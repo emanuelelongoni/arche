@@ -75,12 +75,13 @@ readings:
     question: What changes when there are infinitely many factors?
     role: tangent
     answer: >-
-      The product still receives families of maps, but it no longer sends them. That is done by the sum, the elements
-      with only finitely many coordinates different from the identity. A homomorphism out of the sum is one from each
-      factor, with images that commute in pairs.
+      The product still receives families of maps, but what a homomorphism does on the single factors no longer
+      determines it on the whole product. For that one takes the sum, the elements with only finitely many coordinates
+      different from the identity. Every family of homomorphisms from the factors whose images commute in pairs
+      extends to the sum, in exactly one way.
     opening: >-
-      Take infinitely many switches in a row, all of them off. After finitely many flips only finitely many are on.
-      Which states of the row are never reached?
+      Take infinitely many switches in a row, all of them off. You may flip as many as you like, one after the other,
+      but you must stop at some time. Which states of the row can you reach?
     able:
       - tell the sum from the product, and say which one a universal property describes
       - find a homomorphism out of an infinite product that is trivial on every factor but not on the product
@@ -89,7 +90,10 @@ readings:
     atoms: [grp.products.product-universal-property-family, grp.products.homs-from-sum-commuting-images]
     shows:
       proofs: [grp.products.homs-from-sum-commuting-images.proof-multiply-over-the-support]
-      refutes: [grp.products.false-sum-is-coproduct-of-groups]
+      refutes: [grp.products.false-sum-is-coproduct-of-groups, grp.products.false-map-out-of-product-determined-by-factors]
+    note: >-
+      The two refutations say different things. One has images that do not commute. The other divides the product of
+      infinitely many $C_2$ by the sum: every factor dies, and the state with all switches on does not.
 
   - id: cyclic
     question: When is a product of cyclic groups cyclic?
@@ -123,10 +127,10 @@ readings:
     question: Which subgroups does a product have besides the obvious ones?
     role: spine
     answer: >-
-      Those that match a quotient of one with a quotient of the other. A subgroup of $G \times H$ is given by $A_0
-      \trianglelefteq A \le G$, by $B_0 \trianglelefteq B \le H$ and by an isomorphism from $A/A_0$ to $B/B_0$. It
-      consists of the pairs in $A \times B$ whose cosets correspond. If $G$ and $H$ have no isomorphic sections except
-      trivial ones, every subgroup is a product $A \times B$.
+      Those that match a quotient of a subgroup of one factor with a quotient of a subgroup of the other. A subgroup
+      of $G \times H$ is given by $A_0 \trianglelefteq A \le G$, by $B_0 \trianglelefteq B \le H$ and by an
+      isomorphism from $A/A_0$ to $B/B_0$. It consists of the pairs in $A \times B$ whose cosets correspond. If $G$
+      and $H$ have no isomorphic sections except trivial ones, every subgroup is a product $A \times B$.
     opening: >-
       The group $C_2 \times C_2$ has five subgroups. Four are products of subgroups of the factors. The fifth is
       $\{(0,0),(1,1)\}$, the graph of an isomorphism.

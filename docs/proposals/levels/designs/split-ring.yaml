@@ -120,9 +120,9 @@ readings:
     joins: [polynomials, canonical]
     answer: >-
       At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the
-      polynomials in one operator $T$ on a space of finite dimension it splits the space into the kernels of $p(T)^e$,
-      one for each power $p^e$ of an irreducible polynomial in a factorisation of a polynomial that kills $T$. If the
-      factors are linear, these are the generalised eigenspaces.
+      polynomials in one operator $T$ on a space of finite dimension, take a polynomial $c\,p_1^{e_1} \cdots
+      p_r^{e_r}$ that kills $T$, with $c \ne 0$ and different monic irreducible $p_i$. The space splits into the
+      kernels of $p_i(T)^{e_i}$. If the factors are linear, these are the generalised eigenspaces.
     opening: >-
       Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and
       $3$ at another. The two solutions are the same line of algebra.
@@ -135,11 +135,10 @@ readings:
       split-ring/idempotent: The projections onto the kernels are idempotents.
       kill/polynomial-ring: Evaluation at a point, and at an operator, is a ring map.
       polynomials/when-two-polynomials-share-root: Two polynomials without a common factor have a combination equal to one.
-    helps:
       invariant/what-eigenvalue-depend-on: Operators and their eigenvalues.
     atoms: [ring.interpolation.crt, ring.interpolation.unique, lin.operator.primary]
     shows:
       proofs: [ring.interpolation.crt.proof, lin.operator.primary.proof]
       examples: [ring.interpolation.three-values]
     leads:
-      adeles/what-adele: 'For the places of a number field there is an analogue, strong approximation: one place is left out, finitely many local conditions are met, and the number is integral at the other places. It needs an argument of its own.'
+      adeles/what-adele: 'For the places of a number field there is an analogue, strong approximation: one place is left out, finitely many local conditions are met, and the number is integral at the other finite places. It needs an argument of its own.'

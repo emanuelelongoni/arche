@@ -203,14 +203,18 @@ theorem approx_error (F : Equiv.Perm E) (hF0 : F 0 = 0) (q : E) (N : ℕ) {τ : 
 
 /-! ## Steps 3 to 5 -/
 
-/-- Step 5: the coding. The assumption `hy` is the result of Step 4. -/
+/-- Step 5: the coding. The assumption `hy` is the result of Step 4. The set `O` contains all points
+at a distance of at most `ρ` from an approximate orbit, so it contains the orbits of all points of
+`Λ`. -/
 theorem coding [FiniteDimensional ℝ E] (F : Equiv.Perm E) (hFc : Continuous F)
     (hFc' : Continuous F.symm) (hF0 : F 0 = 0) (q : E) (N : ℕ) {ρ B : ℝ} (hρ : 0 < ρ)
-    (hρq : 2 * ρ < ‖q‖) (hB : ∀ k, ‖orb F q k‖ ≤ B)
+    (hρq : 2 * ρ < ‖q‖) (hB : ∀ k, ‖orb F q k‖ ≤ B) (O : Set E)
+    (hO : ∀ s k z, ‖z - approx (orb F q) N s k‖ ≤ ρ → z ∈ O)
     (hy : ∀ s, ∃ y : ℤ → E, ((∀ k, y (k + 1) = F (y k)) ∧
       ∀ k, ‖y k - approx (orb F q) N s k‖ ≤ ρ) ∧ ∀ y' : ℤ → E, (∀ k, y' (k + 1) = F (y' k)) →
       (∀ k, ‖y' k - approx (orb F q) N s k‖ ≤ ρ) → y' = y) :
-    ∃ Λ : Set E, IsCompact Λ ∧ 0 ∈ Λ ∧ F^[2 * N + 1] '' Λ = Λ ∧ ∃ π : (ℤ → Bool) ≃ₜ Λ,
+    ∃ Λ : Set E, IsCompact Λ ∧ 0 ∈ Λ ∧ F^[2 * N + 1] '' Λ = Λ ∧
+      (∀ p ∈ Λ, ∀ k : ℕ, F^[k] p ∈ O ∧ F.symm^[k] p ∈ O) ∧ ∃ π : (ℤ → Bool) ≃ₜ Λ,
       (∀ s, (π (fun k => s (k + 1)) : E) = F^[2 * N + 1] (π s)) ∧
       ∀ k : ℕ, 1 ≤ k → 2 ^ k ≤ {p : E | F^[(2 * N + 1) * k] p = p}.encard := by
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hB 0)
@@ -283,7 +287,7 @@ theorem coding [FiniteDimensional ℝ E] (F : Equiv.Perm E) (hFc : Continuous F)
         ((continuous_apply (blk N k)).comp continuous_fst)
     exact continuous_subtypeVal.comp (continuous_of_isClosed_graph hcl)
   have hemb : IsClosedEmbedding p := hcont.isClosedEmbedding hinj
-  refine ⟨Set.range p, isCompact_range hcont, ⟨fun _ => false, ?_⟩, ?_,
+  refine ⟨Set.range p, isCompact_range hcont, ⟨fun _ => false, ?_⟩, ?_, ?_,
     hemb.isEmbedding.toHomeomorph, hsh, fun k hk => ?_⟩
   · -- the sequence of zeros belongs to the fixed point
     have := hYu (fun _ => false) (fun _ => 0) (fun _ => hF0.symm)
@@ -295,6 +299,10 @@ theorem coding [FiniteDimensional ℝ E] (F : Equiv.Perm E) (hFc : Continuous F)
     · rintro ⟨s, rfl⟩
       refine ⟨_, ⟨fun k => s (k - 1), rfl⟩, ?_⟩
       rw [← hsh]; simp
+  · -- the orbit of `p s` is `Y s`, which stays near the approximate orbit
+    rintro _ ⟨s, rfl⟩ k
+    have h (j : ℤ) : orb F (p s) j ∈ O := hO s j _ (by rw [← hYo]; exact (hY s).2 j)
+    exact ⟨orb_nat F (p s) k ▸ h k, orb_neg F (p s) k ▸ h (-k)⟩
   · -- periodic sequences
     have hk0 : (0 : ℤ) < k := by exact_mod_cast hk
     let w (c : Fin k → Bool) (j : ℤ) : Bool :=
@@ -325,15 +333,20 @@ theorem coding [FiniteDimensional ℝ E] (F : Equiv.Perm E) (hFc : Continuous F)
 
 /-- `top.hyperbolic-dynamics.homoclinic.proof`. `F` is a bijection of `E = ℝⁿ` that is continuously
 differentiable together with its inverse, `A` is its derivative at the fixed point `0`, and `q` is
-a transverse homoclinic point. The space of sequences carries the product topology. -/
+a transverse homoclinic point. The space of sequences carries the product topology. `O` is an open
+set that contains `0` and the whole orbit of `q`; then `M` and `Λ` can be chosen such that the whole
+orbit of every point of `Λ` lies in `O`. For `O = univ` this is no restriction. -/
 theorem homoclinic [FiniteDimensional ℝ E] (F : E ≃ E) (hF : ContDiff ℝ 1 F)
     (hF' : ContDiff ℝ 1 F.symm) (hF0 : F 0 = 0) (A : E ≃L[ℝ] E)
     (hA : HasFDerivAt F (A : E →L[ℝ] E) 0) (hyp : Hyperbolic A) (q : E) (hq : q ≠ 0)
     (hq1 : Tendsto (fun k : ℕ => F^[k] q) atTop (𝓝 0))
     (hq2 : Tendsto (fun k : ℕ => F.symm^[k] q) atTop (𝓝 0))
     (trans : ∀ v, Tendsto (fun k : ℕ => fderiv ℝ F^[k] q v) atTop (𝓝 0) →
-      Tendsto (fun k : ℕ => fderiv ℝ F.symm^[k] q v) atTop (𝓝 0) → v = 0) :
+      Tendsto (fun k : ℕ => fderiv ℝ F.symm^[k] q v) atTop (𝓝 0) → v = 0)
+    (O : Set E) (hO : IsOpen O) (hO0 : (0 : E) ∈ O)
+    (hOq : ∀ k : ℕ, F^[k] q ∈ O ∧ F.symm^[k] q ∈ O) :
     ∃ M : ℕ, 1 ≤ M ∧ ∃ Λ : Set E, IsCompact Λ ∧ 0 ∈ Λ ∧ F^[M] '' Λ = Λ ∧
+      (∀ p ∈ Λ, ∀ k : ℕ, F^[k] p ∈ O ∧ F.symm^[k] p ∈ O) ∧
       ∃ π : (ℤ → Bool) ≃ₜ Λ, (∀ s, (π (fun k => s (k + 1)) : E) = F^[M] (π s)) ∧
         ∀ k : ℕ, 1 ≤ k → 2 ^ k ≤ {p : E | F^[M * k] p = p}.encard := by
   have := FiniteDimensional.completeSpace ℝ E
@@ -361,14 +374,25 @@ theorem homoclinic [FiniteDimensional ℝ E] (F : E ≃ E) (hF : ContDiff ℝ 1 
   let C₀ := max C₁ C₂
   have hC₀ : 1 ≤ C₀ := hC₁.trans (le_max_left _ _)
   have hC₀' : 0 < C₀ := by linarith
+  -- the points at a distance of at most `ρ'` from the closed orbit of `q` lie in `O`
+  have hKO : insert 0 (Set.range Q) ⊆ O := by
+    refine Set.insert_subset hO0 (Set.range_subset_iff.2 fun k => ?_)
+    obtain ⟨n, rfl | rfl⟩ := k.eq_nat_or_neg
+    · exact (congrArg (· ∈ O) (orb_nat F q n)).mpr (hOq n).1
+    · exact (congrArg (· ∈ O) (orb_neg F q n)).mpr (hOq n).2
+  obtain ⟨ρ', hρ', hρO⟩ :=
+    hQt.isCompact_insert_range_of_cofinite.exists_cthickening_subset_open hO hKO
   -- the radius `ρ`
   obtain ⟨δ, hδ, hδF⟩ := Hartman.uniform_approx (f := F) (f' := fderiv ℝ F) (R' := B) (R := B + 1)
     (by linarith) hdc.continuousOn (fun y _ => (hF.differentiable one_ne_zero y).hasFDerivAt)
     (η := 1 / (2 * (8 * C₀))) (by positivity)
   have hq0 : 0 < ‖q‖ := norm_pos_iff.2 hq
-  let ρ := min δ (‖q‖ / 4)
-  have hρ : 0 < ρ := lt_min hδ (by positivity)
-  have hρq : 2 * ρ < ‖q‖ := by linarith [min_le_right δ (‖q‖ / 4)]
+  let ρ := min δ (min (‖q‖ / 4) ρ')
+  have hρ : 0 < ρ := lt_min hδ (lt_min (by positivity) hρ')
+  have hρδ : ρ ≤ δ := min_le_left _ _
+  have hρ4 : ρ ≤ ‖q‖ / 4 := (min_le_right _ _).trans (min_le_left _ _)
+  have hρρ' : ρ ≤ ρ' := (min_le_right _ _).trans (min_le_right _ _)
+  have hρq : 2 * ρ < ‖q‖ := by linarith
   -- the length of the blocks
   let η := 1 / (16 * C₀)
   have hη : 0 < η := by positivity
@@ -448,11 +472,18 @@ theorem homoclinic [FiniteDimensional ℝ E] (F : E ≃ E) (hF : ContDiff ℝ 1 
   have hy (s : ℤ → Bool) := exists_orbit F (approx Q N s) (der (approx Q N s) (hxB s))
     (C := 8 * C₀) (by positivity) hρ (hgood s)
     (fun k v v' hv hv' => (hδF _ (mem_closedBall_zero_iff.2 (hxB s k))).2 v v'
-      (hv.trans (min_le_left _ _)) (hv'.trans (min_le_left _ _)))
+      (hv.trans hρδ) (hv'.trans hρδ))
     (approx_error F hF0 q N hτ.le
       (mem_closedBall_zero_iff.1 (hN₂ _ (by rw [abs_of_nonneg (by positivity)]; omega)))
       (mem_closedBall_zero_iff.1 (hN₂ _ (by rw [abs_neg, Nat.abs_cast]; omega))) s)
   -- Step 5
-  exact ⟨2 * N + 1, by omega, coding F hF.continuous hF'.continuous hF0 q N hρ hρq hB hy⟩
+  have hnear (s : ℤ → Bool) (k : ℤ) (z : E) (hz : ‖z - approx Q N s k‖ ≤ ρ) : z ∈ O := by
+    have hK : approx Q N s k ∈ insert 0 (Set.range Q) := by
+      rw [approx]; split_ifs
+      · exact .inr ⟨_, rfl⟩
+      · exact .inl rfl
+    exact hρO (mem_cthickening_of_dist_le _ _ _ _ hK (by rw [dist_eq_norm]; exact hz.trans hρρ'))
+  exact ⟨2 * N + 1, by omega,
+    coding F hF.continuous hF'.continuous hF0 q N hρ hρq hB O hnear hy⟩
 
 end Arche.Lessons.HyperbolicDynamics.Homoclinic

@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* Part (a) holds. If all coordinates of $x$ have the common denominator $N$, the same is true for all $f_A^k(x)$. There are only $N^n$ such points, and $f_A$ is injective. So $x$ is periodic. If $f_A^k(x)=x$ and $x$ is represented by $z\in\mathbb R^n$, then $Bz=m\in\mathbb Z^n$, and $z=B^{-1}m$ has rational coordinates.
 
-  *Step 2.* Part (b) holds. We show for every invertible integral matrix $B$ that the map $f_B(x)=Bx$ of the torus is surjective and that every point has exactly $|\det B|$ preimages. It is surjective because $B$ is surjective on $\mathbb R^n$. As it is a homomorphism of groups, every point has the same number $N$ of preimages, namely the number of elements of the kernel, which is finite: it consists of the points of $B^{-1}\mathbb Z^n$ modulo $\mathbb Z^n$, and these have the common denominator $\det B$. The set $B([0,1)^n)$ has the volume $|\det B|$. It contains exactly one representative of $f_B(x)$ for each $x\in\mathbb T^n$. So it covers every point of the torus exactly $N$ times. Cut it into pieces by the cubes $m+[0,1)^n$ with $m\in\mathbb Z^n$ and move these to $[0,1)^n$. This shows that its volume is $N$. So $N=|\det B|$.
+  *Step 2.* Part (b) holds. We show for every invertible integral matrix $B$ that the map $f_B(x)=Bx$ of the torus is surjective and that every point has exactly $|\det B|$ preimages. It is surjective because $B$ is surjective on $\mathbb R^n$. As it is a homomorphism of groups, every point has the same number $N$ of preimages, namely the number of elements of the kernel, which is finite: it consists of the points of $B^{-1}\mathbb Z^n$ modulo $\mathbb Z^n$, and these have the common denominator $\det B$. The set $B([0,1)^n)$ has the volume $|\det B|$. It contains exactly $N$ representatives of each point $y$ of the torus: each $x$ with $f_B(x)=y$ has exactly one representative $w\in[0,1)^n$, and $Bw\in B([0,1)^n)$ represents $y$. Different $x$ give different points $Bw$, because $B$ is invertible. And every representative of $y$ in $B([0,1)^n)$ is $Bw$ with some $w\in[0,1)^n$, which represents a point $x$ with $f_B(x)=y$. Cut it into pieces by the cubes $m+[0,1)^n$ with $m\in\mathbb Z^n$ and move these to $[0,1)^n$. This shows that its volume is $N$. So $N=|\det B|$.
 
   *Step 3.* Part (c) holds. For $m\in\mathbb Z^n$ let $e_m(x)=e^{2\pi i\langle m,x\rangle}$. Then $e_m\circ f_A=e_{A^{\mathsf T}m}$. For $m\ne0$ the vectors $(A^{\mathsf T})^km$ with $k\ge0$ are all different, because no power $(A^{\mathsf T})^j$ with $j\ge1$ has the eigenvalue $1$. So for $m,l\in\mathbb Z^n$, not both $0$, the integral $\int e_m(f_A^k(x))\overline{e_l(x)}\,dx$ is $0$ for all large $k$. The rest is as in the second step of [[ana.ergodic.torus.proof]]. If $U,V$ are open and not empty, their measures are positive. As the measure of $f_A^{-k}(V)\cap U$ tends to their product, this set is not empty for large $k$, and $f_A^k$ maps it to $f_A^k(U)\cap V$. $\blacksquare$
 source:
@@ -46,6 +46,21 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Mixing
+hypotheses:
+- hypothesis: $A$ has integer entries.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The determinant is $1$ or $-1$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $A$ is hyperbolic.
+  used_in:
+  - s1
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Toral.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Toral.toral

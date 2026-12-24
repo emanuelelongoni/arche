@@ -50,6 +50,25 @@ steps:
   title: The torus
   after:
   - s2
+hypotheses:
+- hypothesis: $A$ is hyperbolic.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ has integer entries and the determinant $1$ or $-1$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\varphi$ is periodic.
+  used_in:
+  - s2
+- hypothesis: $|\varphi|\le\varepsilon$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\|D\varphi\|\le\varepsilon$.
+  used_in:
+  - s1
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Structural.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Structural.structural

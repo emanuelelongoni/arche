@@ -50,6 +50,23 @@ steps:
   title: The inverse map
   after:
   - s2
+hypotheses:
+- hypothesis: $A$ is hyperbolic, and the norm is adapted to it.
+  used_in:
+  - s2
+- hypothesis: $\varphi$ and $\psi$ change distances at most by the factor $\varepsilon$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\varphi$ and $\psi$ are bounded.
+  used_in:
+  - s2
+- hypothesis: $\lambda+\varepsilon<1$.
+  used_in:
+  - s2
+- hypothesis: $\varepsilon\,\|A^{-1}\|<1$.
+  used_in:
+  - s1
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Global.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Global.global

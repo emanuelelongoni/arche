@@ -52,6 +52,14 @@ steps:
   after:
   - s1
   - s2
+hypotheses:
+- hypothesis: $A$ has no eigenvalue of absolute value $1$.
+  used_in:
+  - s1
+- hypothesis: $A$ is invertible.
+  used_in:
+  - s1
+  - s3
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Splitting.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Splitting.splitting_matrix

@@ -57,6 +57,13 @@ steps:
   title: No shift
   after:
   - s2
+hypotheses:
+- hypothesis: $A$ has the trace $3$ and the determinant $1$.
+  used_in:
+  - s1
+- hypothesis: For (c), the shift would be of finite type.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Cat.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Cat.solution

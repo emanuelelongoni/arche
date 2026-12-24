@@ -61,6 +61,18 @@ steps:
   after:
   - s2
   - s4
+hypotheses:
+- hypothesis: $\varphi$ is irrational, and $\varphi^2=\varphi+1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: A sequence in $X$ has no two neighbouring ones.
+  used_in:
+  - s3
+- hypothesis: For the last claim in (c), no point of the orbit of $z$ lies on the boundary of a rectangle.
+  used_in:
+  - s5
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Markov.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Markov.markov

@@ -46,10 +46,22 @@ steps:
   title: The homeomorphism
   after:
   - s1
+hypotheses:
+- hypothesis: $F$ is continuously differentiable.
+  used_in:
+  - s1
+- hypothesis: $F(0)=0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A=DF(0)$ is hyperbolic.
+  used_in:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Hartman.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Hartman.hartman
   scope: 'The full statement for a finite-dimensional real normed space, with F of class C^1 on the open set U and
     the homeomorphism given between open sets, its source being V. It follows the two steps: cut-off by the radial
     retraction with Lipschitz constant 2, then the global theorem with psi = 0 in an adapted norm. The remark that
-    h cannot be chosen differentiable belongs to another atom and is not formalised here.'
+    h cannot be chosen continuously differentiable belongs to another atom and is not formalised here.'

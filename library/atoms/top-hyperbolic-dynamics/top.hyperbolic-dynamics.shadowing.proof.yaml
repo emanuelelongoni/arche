@@ -42,6 +42,20 @@ steps:
   title: The torus
   after:
   - s1
+hypotheses:
+- hypothesis: The norm is adapted to the hyperbolic matrix $A$.
+  used_in:
+  - s1
+- hypothesis: $\varphi$ changes distances at most by the factor $\varepsilon$, and $\lambda+\varepsilon<1$.
+  used_in:
+  - s1
+- hypothesis: The error in each step is at most $\delta$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: For (b), $A$ has integer entries and the determinant $1$ or $-1$.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Shadowing.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Shadowing.shadowing

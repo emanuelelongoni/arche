@@ -20,7 +20,7 @@ body: |-
 
   *Step 2.* Parts (a) and (b) hold. Let $g(\xi)=x_0^u$ for the sequence of the first step. If $|\xi|<r$, all $x_k$ lie in $B_r$, where $f=F$. So $\xi+g(\xi)\in W$. If on the other side $x\in W$, its orbit under $F$ is a bounded orbit of $f$, so $x=x^s+g(x^s)$. For $x_0\in W$ and $k\ge0$ the sequence that begins with $x_k$ is also a bounded orbit. So $|x_k|\le|x_k^s|$ by the first step, and $|x_{k+1}|\le|x_{k+1}^s|=|Ax_k^s+\varphi^s(x_k)|\le(\lambda+\varepsilon)|x_k|$.
 
-  *Step 3.* Part (c) holds. Let $Z$ be the space of all sequences $x=(x_k)$ in $\mathbb R^n$ that tend to $0$, with the norm $\sup_k|x_k|$. It is complete. Let $Z_r$ be the open set of all $x\in Z$ with $\sup_k|x_k|<r$. By (b) the orbits of points of $W$ are in $Z_r$. On $Z_r$ the map $x\mapsto(\varphi(x_k))_k$ is continuously differentiable, with the derivative $v\mapsto(D\varphi(x_k)v_k)_k$: for $\sup_k|x_k|<r'<r$ the derivative $D\varphi$ is uniformly continuous on the ball with the radius $r'$, and the mean value inequality for $\varphi(x_k+v_k)-\varphi(x_k)-D\varphi(x_k)v_k$ holds with one bound for all $k$. So $G(\xi,x)=x-T_\xi x$ is continuously differentiable on $E^s\times Z_r$. Its derivative in the direction of $Z$ is $\mathrm{id}$ minus a linear map with a norm of at most $\mu$, because $T_\xi$ is a contraction. So it is invertible, with the inverse given by the geometric series. The implicit function theorem [[ana.contract.implicit-function]] holds with the same proof for complete normed spaces instead of $\mathbb R^m$ and $\mathbb R^n$. As the solution $x(\xi)$ of $G(\xi,x)=0$ is unique and continuous by the contraction, it depends on $\xi$ in a continuously differentiable way, and so does $g(\xi)=x_0^u$. We have $x(0)=0$, so $g(0)=0$. As $D\varphi(0)=0$, the derivative $v$ of $x(\xi)$ at $\xi=0$ in a direction $\eta$ satisfies $v_k^u=A^{-1}v_{k+1}^u$ for all $k$. So $|v_0^u|\le\lambda^k|v_k^u|\to0$. This says $Dg(0)\eta=0$. $\blacksquare$
+  *Step 3.* Part (c) holds. Let $Z$ be the space of all sequences $x=(x_k)$ in $\mathbb R^n$ that tend to $0$, with the norm $\sup_k|x_k|$. It is complete. Let $Z_r$ be the open set of all $x\in Z$ with $\sup_k|x_k|<r$. By (b) the orbits of points of $W$ are in $Z_r$. On $Z_r$ the map $x\mapsto(\varphi(x_k))_k$ is continuously differentiable, with the derivative $v\mapsto(D\varphi(x_k)v_k)_k$: for $\sup_k|x_k|<r'<r$ the derivative $D\varphi$ is uniformly continuous on the ball with the radius $r'$, and the mean value inequality for $\varphi(x_k+v_k)-\varphi(x_k)-D\varphi(x_k)v_k$ holds with one bound for all $k$. So $G(\xi,x)=x-T_\xi x$ is continuously differentiable on $E^s\times Z_r$. Its derivative in the direction of $Z$ is $\mathrm{id}$ minus a linear map with a norm of at most $\mu$, because $T_\xi$ is a contraction. So it is invertible, with the inverse given by the geometric series. The implicit function theorem [[ana.contract.implicit-function]] also holds for complete normed spaces instead of $\mathbb R^m$ and $\mathbb R^n$. Only one point of its proof uses the finite dimension: the derivative $(\eta,v)\mapsto(\eta,D_\xi G\,\eta+D_xG\,v)$ of $(\xi,x)\mapsto(\xi,G(\xi,x))$ must be invertible. Here $D_xG$ has a bounded inverse, so $(\eta,w)\mapsto\bigl(\eta,(D_xG)^{-1}(w-D_\xi G\,\eta)\bigr)$ is a bounded inverse. As the solution $x(\xi)$ of $G(\xi,x)=0$ is unique and continuous by the contraction, it depends on $\xi$ in a continuously differentiable way, and so does $g(\xi)=x_0^u$. We have $x(0)=0$, so $g(0)=0$. As $D\varphi(0)=0$, the derivative $v$ of $x(\xi)$ at $\xi=0$ in a direction $\eta$ satisfies $v_k^u=A^{-1}v_{k+1}^u$ for all $k$. So $|v_0^u|\le\lambda^k|v_k^u|\to0$. This says $Dg(0)\eta=0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -60,6 +60,24 @@ steps:
   after:
   - s1
   - s2
+hypotheses:
+- hypothesis: $F$ is continuously differentiable.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F(0)=0$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $A=DF(0)$ is hyperbolic, and the norm is adapted to it.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $\lambda<\mu<1$.
+  used_in:
+  - s1
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/StableManifold.lean
   declaration: Arche.Lessons.HyperbolicDynamics.StableManifold.stable_manifold

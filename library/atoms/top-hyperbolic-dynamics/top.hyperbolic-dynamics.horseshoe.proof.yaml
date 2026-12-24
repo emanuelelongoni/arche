@@ -48,6 +48,14 @@ steps:
   title: Periodic points and a dense orbit
   after:
   - s2
+hypotheses:
+- hypothesis: $F$ multiplies the widths by $\frac13$ and the heights by $3$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two strips are disjoint, and so are their images.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/HyperbolicDynamics/Horseshoe.lean
   declaration: Arche.Lessons.HyperbolicDynamics.Horseshoe.horseshoe

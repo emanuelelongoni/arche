@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $\mathcal E$ be the category whose objects are pairs $(F,\gamma)$ of a functor $F:\mathcal C\to\mathcal C$ and natural isomorphisms $\gamma_{X,Y}:F(X)\otimes Y\to F(X\otimes Y)$ with
-  $$\gamma_{X,Y\otimes Z}\circ\alpha_{FX,Y,Z}=F(\alpha_{X,Y,Z})\circ\gamma_{X\otimes Y,Z}\circ(\gamma_{X,Y}\otimes1_Z),$$
-  and whose arrows $(F,\gamma)\to(F',\gamma')$ are the natural transformations $\theta$ with $\theta_{X\otimes Y}\circ\gamma_{X,Y}=\gamma'_{X,Y}\circ(\theta_X\otimes1_Y)$; this is a strict monoidal category with the product $(F,\gamma)\otimes(F',\gamma')=(FF',\,F(\gamma'_{X,Y})\circ\gamma_{F'X,Y})$. The product of $\theta:F\to G$ and $\theta':F'\to G'$ is $\theta_{G'X}\circ F(\theta'_X)$. The unit is the identity functor with $\gamma=1$. The conditions for the product follow by inserting those for the factors. The composition of functors is strictly associative, and for three factors both ways to bracket give $FF'(\gamma''_{X,Y})\circ F(\gamma'_{F''X,Y})\circ\gamma_{F'F''X,Y}$.
+  *Step 1.* The functors $F:\mathcal C\to\mathcal C$ together with compatible natural isomorphisms $\gamma_{X,Y}:F(X)\otimes Y\to F(X\otimes Y)$ are the objects of a strict monoidal category $\mathcal E$, whose product is the composition of functors. The objects of $\mathcal E$ are the pairs $(F,\gamma)$ of a functor $F:\mathcal C\to\mathcal C$ and natural isomorphisms $\gamma_{X,Y}:F(X)\otimes Y\to F(X\otimes Y)$ with
+  $$\gamma_{X,Y\otimes Z}\circ\alpha_{FX,Y,Z}=F(\alpha_{X,Y,Z})\circ\gamma_{X\otimes Y,Z}\circ(\gamma_{X,Y}\otimes1_Z).$$
+  The arrows $(F,\gamma)\to(F',\gamma')$ are the natural transformations $\theta$ with $\theta_{X\otimes Y}\circ\gamma_{X,Y}=\gamma'_{X,Y}\circ(\theta_X\otimes1_Y)$. The product is $(F,\gamma)\otimes(F',\gamma')=(FF',\,F(\gamma'_{X,Y})\circ\gamma_{F'X,Y})$. The product of $\theta:F\to G$ and $\theta':F'\to G'$ is $\theta_{G'X}\circ F(\theta'_X)$. The unit is the identity functor with $\gamma=1$. The conditions for the product follow by inserting those for the factors. The composition of functors is strictly associative, and for three factors both ways to bracket give $FF'(\gamma''_{X,Y})\circ F(\gamma'_{F''X,Y})\circ\gamma_{F'F''X,Y}$.
 
   *Step 2.* In $\mathcal C$ we have $\lambda_{X\otimes Y}\circ\alpha_{1,X,Y}=\lambda_X\otimes1_Y$. For any object $A$ the pentagon, the triangle and the naturality of $\alpha$ give
   $$\begin{aligned}(1_A\otimes\lambda_{X\otimes Y}\alpha_{1,X,Y})\,\alpha_{A,1\otimes X,Y}\,(\alpha_{A,1,X}\otimes1_Y)&=(1_A\otimes\lambda_{X\otimes Y})\,\alpha_{A,1,X\otimes Y}\,\alpha_{A\otimes1,X,Y}\\&=(\rho_A\otimes1_{X\otimes Y})\,\alpha_{A\otimes1,X,Y}=\alpha_{A,X,Y}\,((\rho_A\otimes1_X)\otimes1_Y)\\&=\alpha_{A,X,Y}\,((1_A\otimes\lambda_X)\otimes1_Y)\,(\alpha_{A,1,X}\otimes1_Y)\\&=(1_A\otimes(\lambda_X\otimes1_Y))\,\alpha_{A,1\otimes X,Y}\,(\alpha_{A,1,X}\otimes1_Y).\end{aligned}$$
@@ -27,7 +27,7 @@ body: |-
 
   *Step 5.* Part (a) holds. Let $\mathcal D$ be the full subcategory of $\mathcal E$ of all objects that are isomorphic to some $L(A)$. It contains the unit, because $J_0$ is an isomorphism, and with two objects also their product, because the $J_{A,B}$ are isomorphisms. So it is a strict monoidal category. The functor $L:\mathcal C\to\mathcal D$ is full and faithful by the fourth step, and every object of $\mathcal D$ is isomorphic to some $L(A)$. So it is an equivalence [[cat.adjunction.equivalence]].
 
-  *Step 6.* Part (b) holds. Let $F:\mathcal C\to\mathcal D$ be as in (a). For every bracketing $P$ define an isomorphism $J_P:F(X_1)\otimes\cdots\otimes F(X_n)\to F(P)$ in $\mathcal D$: the identity for $P=X_1$, $J_0$ for $P=1$, and $J_{P\otimes P'}=J_{P,P'}\circ(J_P\otimes J_{P'})$. We claim that every formal arrow $f:P\to Q$ satisfies $F(f)\circ J_P=J_Q$. For $\alpha,\lambda,\rho$ these are the three equations for a monoidal functor, since $\alpha,\lambda,\rho$ are identities in $\mathcal D$. The claim remains true for inverses and compositions. For $f\otimes g$ it follows from the naturality of $J_{P,P'}$. So $F(f)=J_QJ_P^{-1}$ is the same for all formal arrows from $P$ to $Q$. As $F$ is faithful, they are equal. There is at least one such arrow, because each bracketing can be brought to the form $X_1\otimes(X_2\otimes(\cdots))$ without additional units. $\blacksquare$
+  *Step 6.* Part (b) holds. Let $F:\mathcal C\to\mathcal D$ be as in (a). For every bracketing $P$ define an isomorphism $J_P:F(X_1)\otimes\cdots\otimes F(X_n)\to F(P)$ in $\mathcal D$, where the product is $1$ for $n=0$: the identity for $P=X_1$, $J_0$ for $P=1$, and $J_{P\otimes P'}=J_{P,P'}\circ(J_P\otimes J_{P'})$. We claim that every formal arrow $f:P\to Q$ satisfies $F(f)\circ J_P=J_Q$. For $\alpha,\lambda,\rho$ these are the three equations for a monoidal functor, since $\alpha,\lambda,\rho$ are identities in $\mathcal D$. The claim remains true for inverses and compositions. For $f\otimes g$ it follows from the naturality of $J_{P,P'}$. So $F(f)=J_QJ_P^{-1}$ is the same for all formal arrows from $P$ to $Q$. As $F$ is faithful, they are equal. There is at least one such arrow, because each bracketing can be brought to the form $X_1\otimes(X_2\otimes(\cdots))$ without additional units, and to the form $1$ for $n=0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -50,9 +50,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $\mathcal E$ be the category whose objects are pairs $(F,\gamma)$ of a functor $F:\mathcal C\to\mathcal
-    C$ and natural isomorphisms $\gamma_{X,Y}:F(X)\otimes Y\to F(X\otimes Y)$ with $\gamma_{X,Y\otimes Z}\circ\alpha_{FX,Y,Z}=F(\alpha_{X,Y,Z})\circ\gamma_{X\otimes
-    Y,Z}\circ(\gamma_{X,Y}\otimes1_Z)$.
+  output: The functors $F:\mathcal C\to\mathcal C$ together with compatible natural isomorphisms $\gamma_{X,Y}:F(X)\otimes
+    Y\to F(X\otimes Y)$ are the objects of a strict monoidal category $\mathcal E$, whose product is the composition
+    of functors.
   title: A strict category
 - id: s2
   output: In $\mathcal C$ we have $\lambda_{X\otimes Y}\circ\alpha_{1,X,Y}=\lambda_X\otimes1_Y$.
@@ -80,6 +80,21 @@ steps:
   title: All formal arrows
   after:
   - s5
+hypotheses:
+- hypothesis: The pentagon equation holds.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The triangle equation holds.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $\alpha,\lambda,\rho$ are natural isomorphisms.
+  used_in:
+  - s2
+  - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/Monoidal/Coherence.lean
   declaration: Arche.Lessons.Monoidal.Coherence.coherence

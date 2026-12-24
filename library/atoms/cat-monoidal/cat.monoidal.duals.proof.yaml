@@ -59,6 +59,16 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Vector spaces
+hypotheses:
+- hypothesis: The two triangle identities hold for each left dual.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: For one direction of (c), the dimension of $V$ is finite.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Monoidal/Duals.lean
   declaration: Arche.Lessons.Monoidal.Duals.duals

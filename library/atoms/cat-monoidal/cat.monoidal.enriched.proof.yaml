@@ -50,6 +50,19 @@ steps:
   title: Yoneda's lemma
   after:
   - s3
+hypotheses:
+- hypothesis: There is at most one arrow between two objects of $[0,\infty]$.
+  used_in:
+  - s1
+- hypothesis: $d(x,x)=0$.
+  used_in:
+  - s4
+- hypothesis: $d(x,z)\le d(x,y)+d(y,z)$.
+  used_in:
+  - s3
+- hypothesis: $\varphi\in\widehat X$.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Monoidal/Enriched.lean
   declaration: Arche.Lessons.Monoidal.Enriched.enriched

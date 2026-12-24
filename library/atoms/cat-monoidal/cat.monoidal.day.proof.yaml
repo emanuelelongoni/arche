@@ -72,6 +72,19 @@ steps:
   after:
   - s4
   - s5
+hypotheses:
+- hypothesis: $\alpha$ is a natural isomorphism that satisfies the pentagon equation.
+  used_in:
+  - s4
+- hypothesis: $\lambda$ and $\rho$ are natural isomorphisms.
+  used_in:
+  - s5
+- hypothesis: The triangle equation holds in $\mathcal C$.
+  used_in:
+  - s6
+- hypothesis: $\mathcal C$ is small.
+  used_in: []
+  note: This is needed only so that the tuples form a set.
 lean:
   path: lean/Arche/Lessons/Monoidal/Day.lean
   declaration: Arche.Lessons.Monoidal.Day.convolution

@@ -47,6 +47,11 @@ steps:
 - id: s3
   output: The two orders are connected by moves.
   title: Moving a whole diagram
+hypotheses:
+- hypothesis: $\mathcal C$ is a strict monoidal category, so the interchange law holds.
+  used_in:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Monoidal/Strings.lean
   declaration: Arche.Lessons.Monoidal.Strings.strings

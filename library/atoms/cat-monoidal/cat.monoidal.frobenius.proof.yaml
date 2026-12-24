@@ -68,6 +68,26 @@ steps:
 - id: s5
   output: The statements about vector spaces hold.
   title: Vector spaces
+hypotheses:
+- hypothesis: $\mu$ is associative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\eta$ is a unit for $\mu$.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: In (1), $\gamma$ satisfies the two equations.
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+- hypothesis: In (2), $\delta$ satisfies its equations.
+  used_in:
+  - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/Monoidal/Frobenius.lean
   declaration: Arche.Lessons.Monoidal.Frobenius.frobenius

@@ -63,6 +63,22 @@ steps:
   title: Matrices
   after:
   - s3
+hypotheses:
+- hypothesis: $X$ and $Y$ have left duals.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The exchange $c$ is natural.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $c_{Y,X}\circ c_{X,Y}=1$.
+  used_in: []
+  note: The proof uses only that the exchange is natural.
+- hypothesis: For (c), the dimension of the vector space is finite.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Monoidal/Traces.lean
   declaration: Arche.Lessons.Monoidal.Traces.traces

@@ -44,6 +44,16 @@ steps:
   title: One object
   after:
   - s1
+hypotheses:
+- hypothesis: The interchange law holds.
+  used_in:
+  - s1
+- hypothesis: The unit $1$ is a unit for $\otimes$.
+  used_in:
+  - s1
+- hypothesis: For the last claim, the monoid is not commutative.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Monoidal/UnitEndomorphisms.lean
   declaration: Arche.Lessons.Monoidal.UnitEndomorphisms.unit_endomorphisms

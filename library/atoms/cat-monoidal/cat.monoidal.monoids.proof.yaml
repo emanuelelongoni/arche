@@ -64,6 +64,17 @@ steps:
   after:
   - s2
   - s3
+hypotheses:
+- hypothesis: The maps in $\Delta_+$ preserve the order.
+  used_in:
+  - s2
+- hypothesis: $(A,\mu,\eta)$ is a monoid.
+  used_in:
+  - s3
+  - s5
+- hypothesis: $F$ is a strict monoidal functor.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Monoidal/UniversalMonoid.lean
   declaration: Arche.Lessons.Monoidal.UniversalMonoid.universal_monoid

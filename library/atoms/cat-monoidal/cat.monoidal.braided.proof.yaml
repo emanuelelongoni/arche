@@ -42,6 +42,17 @@ steps:
   title: Many factors
   after:
   - s1
+hypotheses:
+- hypothesis: $c_{X,Y}$ is natural in $X$.
+  used_in:
+  - s1
+- hypothesis: The first hexagon equation holds.
+  used_in:
+  - s1
+- hypothesis: The second hexagon equation holds.
+  used_in: []
+  note: The proof uses only the first one. With the second one and the naturality in the other variable one can
+    argue in the same way.
 lean:
   path: lean/Arche/Lessons/Monoidal/Braided.lean
   declaration: Arche.Lessons.Monoidal.Braided.braided

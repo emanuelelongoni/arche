@@ -1,0 +1,58 @@
+id: fld.embeddings.normal-between.proof
+kind: proof
+cluster: fld-embeddings
+status: draft
+title: Read the same polynomial over the middle field
+gist: The polynomial that makes the extension a splitting field works for every middle field, and roots are exchanged
+  by automorphisms.
+body: |-
+  *The argument*
+
+  By [[fld.embeddings.normal]] $L$ is a splitting field over $K$ of a polynomial $f\in K[X]$.
+
+  *Step 1.* $L/M$ is normal. The roots of $f$ generate $L$ over $K$, so they generate it over $M$. So $L$ is a splitting field of $f$ over $M$.
+
+  *Step 2.* Every embedding $\rho:M\to L$ that fixes $K$ extends to an automorphism of $L$. The polynomial $f$ is a product of factors of degree $1$ over $L$, and its roots generate $L$. By [[fld.embeddings.extend]] with $\Omega=L$ the embedding $\rho$ extends to an embedding $\sigma:L\to L$. It fixes $K$, so it is linear over $K$. It is an injective linear map of a space of finite dimension to itself, so it is surjective.
+
+  *Step 3.* If $M/K$ is normal, then $\sigma(M)=M$ for all $\sigma\in\operatorname{Aut}(L/K)$. The restriction of $\sigma$ and the inclusion are two embeddings $M\to L$ that agree on $K$. By part (c) of [[fld.embeddings.normal]] they have the same image.
+
+  *Step 4.* If $\sigma(M)=M$ for all $\sigma\in\operatorname{Aut}(L/K)$, then $M/K$ is normal. Let $g\in K[X]$ be irreducible with a root $a\in M$. As $L/K$ is normal, $g$ is a product of factors of degree $1$ over $L$. Let $b\in L$ be a root of $g$. By [[fld.embeddings.one-root]] there is an embedding $K(a)\to L$ that fixes $K$ and sends $a$ to $b$. By the second step it is the restriction of some $\sigma\in\operatorname{Aut}(L/K)$. So $b=\sigma(a)\in\sigma(M)=M$. Hence all roots of $g$ lie in $M$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.embeddings.normal-between
+requires:
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: $L$ is a splitting field of one polynomial, and all embeddings of a normal extension have the same image.
+- atom: fld.embeddings.extend
+  capability: apply
+  reason: Extend an embedding of $M$ to $L$.
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: Send one root of an irreducible polynomial to another.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $L/M$ is normal.
+  title: The upper step is normal
+- id: s2
+  output: Every embedding $\rho:M\to L$ that fixes $K$ extends to an automorphism of $L$.
+  title: Embeddings of middle fields come from automorphisms
+- id: s3
+  output: If $M/K$ is normal, then $\sigma(M)=M$ for all $\sigma\in\operatorname{Aut}(L/K)$.
+  title: A normal middle field is preserved
+- id: s4
+  output: If $\sigma(M)=M$ for all $\sigma\in\operatorname{Aut}(L/K)$, then $M/K$ is normal.
+  title: A preserved middle field is normal
+  after:
+  - s2
+hypotheses:
+- hypothesis: $L/K$ is finite and normal.
+  used_in:
+  - s1
+  - s2
+  - s4

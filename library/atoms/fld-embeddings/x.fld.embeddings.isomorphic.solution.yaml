@@ -1,0 +1,52 @@
+id: x.fld.embeddings.isomorphic.solution
+kind: solution
+cluster: fld-embeddings
+status: draft
+title: Equal degrees make an embedding onto
+gist: An embedding is linear and injective, so equal finite degrees make it an isomorphism.
+body: |-
+  *Answer*
+
+  (a) An embedding that fixes $K$ exists exactly if there is such a root, and it is onto because the degrees are equal.
+
+  (b) A ring map fixes every rational number, and $2$ is not a square in $\mathbb Q(\sqrt3)$.
+
+  *The argument*
+
+  *Step 1.* There is an isomorphism $K(a)\to K(b)$ over $K$ if and only if the minimal polynomial $m$ of $a$ has a root in $K(b)$. By [[fld.embeddings.one-root]] the embeddings $K(a)\to K(b)$ that fix $K$ correspond to the roots of $m$ in $K(b)$. An isomorphism is such an embedding. Conversely, such an embedding is an injective linear map between spaces over $K$ of the same finite dimension, so it is surjective.
+
+  *Step 2.* There is no isomorphism $\mathbb Q(\sqrt2)\to\mathbb Q(\sqrt3)$ of fields. An isomorphism sends $1$ to $1$, so it sends every whole number to itself, and every quotient of whole numbers. So it fixes $\mathbb Q$. By the first step $\mathbb Q(\sqrt3)$ would contain a root $s$ of $X^2-2$. Then $\mathbb Q(s)\subseteq\mathbb Q(\sqrt3)$, both of degree $2$ over $\mathbb Q$, so they are equal. By [[fld.extensions.quadratic]] $\frac23$ would be the square of a rational number, which is false. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.embeddings.isomorphic
+requires:
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: Embeddings correspond to roots.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: An injective linear map between spaces of the same finite dimension is surjective.
+- atom: fld.extensions.quadratic
+  capability: apply
+  reason: $\mathbb Q(\sqrt2)=\mathbb Q(\sqrt3)$ would need $\frac23$ to be a square.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an isomorphism $K(a)\to K(b)$ over $K$ if and only if the minimal polynomial $m$ of $a$ has a
+    root in $K(b)$.
+  title: The criterion
+- id: s2
+  output: There is no isomorphism $\mathbb Q(\sqrt2)\to\mathbb Q(\sqrt3)$ of fields.
+  title: The two quadratic fields
+  after:
+  - s1
+hypotheses:
+- hypothesis: $[K(a):K]=[K(b):K]$, a finite number.
+  used_in:
+  - s1

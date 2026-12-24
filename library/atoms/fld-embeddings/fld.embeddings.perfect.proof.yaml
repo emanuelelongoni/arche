@@ -1,0 +1,67 @@
+id: fld.embeddings.perfect.proof
+kind: proof
+cluster: fld-embeddings
+status: draft
+title: The derivative of an irreducible polynomial
+gist: An irreducible polynomial with a multiple root has derivative zero, so it is a polynomial in the p-th power
+  of the variable, and p-th roots of the coefficients make it a p-th power.
+body: |-
+  *The argument*
+
+  A field $K$ is perfect exactly if every irreducible polynomial over $K$ has only simple roots, because the monic irreducible polynomials are the minimal polynomials of their roots.
+
+  *Step 1.* If $K$ has characteristic $0$, then $K$ is perfect. An irreducible polynomial $f$ has degree $n\ge1$. The leading coefficient of $f'$ is $n$ times that of $f$, so $f'\ne0$. By [[ring.multiple.irreducible]] $f$ has only simple roots.
+
+  *Step 2.* If $K$ has characteristic $p>0$ and every element of $K$ is a $p$th power, then $K$ is perfect. Suppose that $f\in K[X]$ is irreducible and $f'=0$. By [[ring.multiple.support]] $f=c_0+c_1X^p+\cdots+c_kX^{pk}$. Choose $d_i\in K$ with $d_i^p=c_i$. As $(x+y)^p=x^p+y^p$ holds in characteristic $p$, we get
+  $$f=(d_0+d_1X+\cdots+d_kX^k)^p.$$
+  So $f$ is not irreducible, a contradiction. So $f'\ne0$ for every irreducible $f$, and $f$ has only simple roots.
+
+  *Step 3.* If $K$ has characteristic $p>0$ and is perfect, then every $c\in K$ is a $p$th power in $K$. Let $b$ be a root of $X^p-c$ in an extension of $K$. Then $X^p-c=X^p-b^p=(X-b)^p$. The minimal polynomial of $b$ over $K$ divides this, so it is $(X-b)^k$ for some $k\ge1$. It has only simple roots, so $k=1$. Hence $b\in K$ and $c=b^p$.
+
+  *Step 4.* If $K$ is finite, then $K$ is perfect. The characteristic of $K$ is a prime number $p$, since otherwise $1,1+1,\ldots$ would all be different. The map $x\mapsto x^p$ from $K$ to $K$ is injective, because $x^p=y^p$ gives $(x-y)^p=x^p-y^p=0$. An injective map from a finite set to itself is surjective. Now use the second step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.embeddings.perfect
+requires:
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: An irreducible polynomial has only simple roots exactly if its derivative is not $0$.
+- atom: ring.multiple.support
+  capability: apply
+  reason: If the derivative is $0$ in characteristic $p$, only exponents divisible by $p$ occur.
+- atom: ring.splitting.root
+  capability: apply
+  reason: There is an extension in which $X^p-c$ has a root.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: The minimal polynomial divides $X^p-c$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $K$ has characteristic $0$, then $K$ is perfect.
+  title: Characteristic zero
+- id: s2
+  output: If $K$ has characteristic $p>0$ and every element of $K$ is a $p$th power, then $K$ is perfect.
+  title: All elements are p-th powers
+- id: s3
+  output: If $K$ has characteristic $p>0$ and is perfect, then every $c\in K$ is a $p$th power in $K$.
+  title: One element is not a p-th power
+- id: s4
+  output: If $K$ is finite, then $K$ is perfect.
+  title: Finite fields
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every element of $K$ is a $p$th power, for one direction of (b).
+  used_in:
+  - s2
+- hypothesis: $K$ is perfect, for the other direction of (b).
+  used_in:
+  - s3
+- hypothesis: $K$ is finite in part (c).
+  used_in:
+  - s4

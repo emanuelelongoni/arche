@@ -1,0 +1,34 @@
+id: fld.embeddings.splitting-unique
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: The splitting field is unique, the isomorphism is not
+gist: Two splitting fields of one polynomial are isomorphic, and the isomorphisms between them form a torsor under
+  the automorphisms.
+body: |-
+  Let $\varphi:K\to K'$ be an isomorphism of fields and $f\in K[X]$ a nonconstant polynomial. Let $L$ be a splitting field of $f$ over $K$: over $L$ the polynomial $f$ is a product of factors of degree $1$, and $L$ is generated over $K$ by the roots of $f$. Let $L'$ be a splitting field of $f^\varphi$ over $K'$.
+
+  (a) There is an isomorphism $L\to L'$ that extends $\varphi$.
+
+  (b) Every embedding $L\to L'$ that extends $\varphi$ is an isomorphism.
+
+  (c) Let $I$ be the set of the isomorphisms $L\to L'$ that extend $\varphi$. The group $\operatorname{Aut}(L/K)$ acts on $I$ by $\sigma\cdot\tau=\tau\circ\sigma^{-1}$, and $I$ is a torsor under this group: for any two $\tau,\tau'\in I$ there is exactly one $\sigma$ with $\tau'=\sigma\cdot\tau$.
+
+  So one may speak of "the" splitting field of a polynomial. But an identification of two copies is a choice, and there are as many choices as $\operatorname{Aut}(L/K)$ has elements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: The statement compares two splitting fields of one polynomial.
+- atom: fld.embeddings.one-root
+  capability: read
+  reason: $f^\varphi$ is the polynomial with the coefficients carried by $\varphi$.
+- atom: grp.actions.torsor
+  capability: read
+  reason: Part (c) says that the isomorphisms are a torsor.
+- atom: fld.galois.group
+  capability: read
+  reason: $\operatorname{Aut}(L/K)$ is the group that acts.

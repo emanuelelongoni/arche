@@ -1,0 +1,54 @@
+id: fld.embeddings.one-root.proof
+kind: proof
+cluster: fld-embeddings
+status: draft
+title: The value at the generator decides everything
+gist: The image of the generator must be a root, it determines the map, and every root occurs because the polynomials
+  that vanish at the generator vanish at the root too.
+body: |-
+  *The argument*
+
+  *Step 1.* If $\tau$ extends $\sigma$, then $\tau(a)$ is a root of $m^\sigma$. For every $f\in K[X]$ we have $\tau(f(a))=f^\sigma(\tau(a))$, because $\tau$ respects sums and products and is $\sigma$ on the coefficients. For $f=m$ this gives $0=m^\sigma(\tau(a))$.
+
+  *Step 2.* Two embeddings $\tau,\tau'$ that extend $\sigma$ and satisfy $\tau(a)=\tau'(a)$ are equal. Every element of $K(a)$ is $f(a)$ for some $f\in K[X]$ [[fld.extensions.one-element]]. By the formula of the first step $\tau(f(a))=f^\sigma(\tau(a))=f^\sigma(\tau'(a))=\tau'(f(a))$.
+
+  *Step 3.* For every root $b$ of $m^\sigma$ in $\Omega$ there is an embedding $\tau$ that extends $\sigma$ with $\tau(a)=b$. We want to put $\tau(f(a))=f^\sigma(b)$. This makes sense: if $f(a)=g(a)$, then $f-g=mh$ for some $h\in K[X]$, so $f^\sigma(b)-g^\sigma(b)=m^\sigma(b)h^\sigma(b)=0$. The map $\tau$ respects sums and products, because $f\mapsto f^\sigma$ and the substitution of $b$ do. It sends $a$ to $b$ and $c\in K$ to $\sigma(c)$. It is injective, because it is a ring map from a field to a field with $\tau(1)=1$ [[fld.choices.field-map]].
+
+  The first step shows that $\tau\mapsto\tau(a)$ has its values among the roots. By the second it is injective, and by the third it is surjective. A polynomial of degree $n$ has at most $n$ roots in a field, and $\deg m=[K(a):K]$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.embeddings.one-root
+requires:
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: Every element of $K(a)$ is $f(a)$ with $f\in K[X]$, and $f(a)=0$ exactly for the multiples $f$ of $m$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitution respects sums and products.
+- atom: fld.choices.field-map
+  capability: apply
+  reason: A ring map between fields is injective.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\tau$ extends $\sigma$, then $\tau(a)$ is a root of $m^\sigma$.
+  title: The image of the generator is a root
+- id: s2
+  output: Two embeddings $\tau,\tau'$ that extend $\sigma$ and satisfy $\tau(a)=\tau'(a)$ are equal.
+  title: The image of the generator determines the embedding
+- id: s3
+  output: For every root $b$ of $m^\sigma$ in $\Omega$ there is an embedding $\tau$ that extends $\sigma$ with $\tau(a)=b$.
+  title: Every root occurs
+hypotheses:
+- hypothesis: $a$ is algebraic over $K$ with the minimal polynomial $m$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\sigma:K\to\Omega$ is an embedding of fields.
+  used_in:
+  - s1
+  - s3

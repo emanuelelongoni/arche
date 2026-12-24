@@ -1,0 +1,33 @@
+id: fld.embeddings.normal
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: Three ways to say normal
+gist: 'An irreducible polynomial has all of its roots in the field or none, the field is a splitting field, and
+  the field has only one possible position in any larger field: for finite extensions this is the same.'
+body: |-
+  Let $L/K$ be a finite extension of fields. The following are equivalent.
+
+  (a) $L/K$ is normal: every irreducible polynomial over $K$ that has a root in $L$ is a product of factors of degree $1$ over $L$.
+
+  (b) $L$ is a splitting field over $K$ of some nonconstant polynomial $f\in K[X]$.
+
+  (c) For every field $\Omega$ and all embeddings $\sigma,\tau:L\to\Omega$ that agree on $K$, the images $\sigma(L)$ and $\tau(L)$ are the same subfield of $\Omega$.
+
+  Condition (b) is a property of one polynomial, and by (a) it then holds for all irreducible polynomials that have a root in $L$. This is why it is useful.
+
+  For example, every extension of degree $2$ is normal: a quadratic polynomial with one root in $L$ has the other one there too, because their sum is a coefficient. The extension $\mathbb Q(\sqrt[3]2)/\mathbb Q$ is not normal. In $\mathbb C$ it has three positions, $\mathbb Q(\sqrt[3]2)$, $\mathbb Q(\omega\sqrt[3]2)$ and $\mathbb Q(\omega^2\sqrt[3]2)$ with $\omega=e^{2\pi i/3}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.normal
+  capability: read
+  reason: Condition (a) is the definition.
+- atom: ring.splitting.field
+  capability: read
+  reason: Condition (b) says that $L$ is a splitting field.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Condition (c) compares two embeddings.

@@ -1,0 +1,26 @@
+id: fld.embeddings.perfect
+kind: statement
+cluster: fld-embeddings
+status: draft
+title: Which fields are perfect
+gist: A field is perfect exactly if its characteristic is 0, or it is p and every element is a p-th power, so finite
+  fields are perfect.
+body: |-
+  (a) Every field of characteristic $0$ is perfect.
+
+  (b) A field $K$ of characteristic $p>0$ is perfect if and only if every element of $K$ is a $p$th power, that is, for every $c\in K$ there is $d\in K$ with $d^p=c$.
+
+  (c) Every finite field is perfect.
+
+  For example, the field $\mathbb F_p(t)$ of rational functions over the field with $p$ elements is not perfect, because $t$ is not a $p$th power in it.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.embeddings.separable
+  capability: read
+  reason: Perfect means that every algebraic extension is separable.
+- atom: ring.characteristic
+  capability: read
+  reason: The criterion distinguishes the characteristics.

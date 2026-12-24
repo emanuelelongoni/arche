@@ -1,0 +1,53 @@
+id: fld.embeddings.factorial.proof
+kind: proof
+cluster: fld-embeddings
+status: draft
+title: Take out one root, or split the polynomial
+gist: An irreducible polynomial loses one root and gives the factor n, and a reducible one is treated factor by
+  factor.
+body: |-
+  *The argument*
+
+  We use induction on $n$, for all fields $K$ at once.
+
+  *Step 1.* For $n=1$ the root of $f$ lies in $K$, so $L=K$ and $[L:K]=1$. Let now $n\ge2$, and suppose that the claim holds for all smaller degrees over all fields.
+
+  *Step 2.* If $f$ is irreducible over $K$, then $[L:K]$ divides $n!$. Let $a\in L$ be a root. Then $[K(a):K]=n$ by [[fld.extensions.one-element]], since $f$ is a constant times the minimal polynomial of $a$. Write $f=(X-a)h$ with $h$ over $K(a)$ of degree $n-1$. The other factors of $f$ are those of $h$, so $L$ is a splitting field of $h$ over $K(a)$. By induction $[L:K(a)]$ divides $(n-1)!$. So $[L:K]=[L:K(a)]\cdot n$ divides $n!$ [[fld.extensions.product-basis]].
+
+  *Step 3.* If $f=gh$ with $g,h\in K[X]$ of positive degrees $p$ and $q$, then $[L:K]$ divides $n!$. Let $M\subseteq L$ be the field generated over $K$ by the roots of $g$. It is a splitting field of $g$ over $K$, and $L$ is a splitting field of $h$ over $M$. By induction $[M:K]$ divides $p!$ and $[L:M]$ divides $q!$. So $[L:K]$ divides $p!\,q!$. And $p!\,q!$ divides $(p+q)!=n!$, because the quotient is the binomial coefficient $\binom np$, a whole number. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.embeddings.factorial
+requires:
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: A root of an irreducible polynomial of degree $n$ generates a field of degree $n$.
+- atom: fld.extensions.product-basis
+  capability: apply
+  reason: Multiply the degrees in the tower.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=1$ the root of $f$ lies in $K$, so $L=K$ and $[L:K]=1$.
+  title: Degree one
+- id: s2
+  output: If $f$ is irreducible over $K$, then $[L:K]$ divides $n!$.
+  title: An irreducible polynomial
+  after:
+  - s1
+- id: s3
+  output: If $f=gh$ with $g,h\in K[X]$ of positive degrees $p$ and $q$, then $[L:K]$ divides $n!$.
+  title: A product of two polynomials
+  after:
+  - s1
+hypotheses:
+- hypothesis: $L$ is generated over $K$ by the roots of $f$, and $f$ is a product of factors of degree $1$ over
+    $L$.
+  used_in:
+  - s1
+  - s2
+  - s3

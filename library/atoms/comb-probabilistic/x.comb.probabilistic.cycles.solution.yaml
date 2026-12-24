@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For an edge $uv$ let $A_{uv}$ be the event that $u$ and $v$ are both chosen, where from each set one vertex is chosen uniformly and independently. If $u$ and $v$ are in different sets, $P(A_{uv})=\frac1{121}$. If they are in the same set, it is $0$. The event depends only on the choices in the sets of $u$ and $v$. So it is independent of all events formed from edges that have no end in these two sets.
+  *Step 1.* If from each set one vertex is chosen uniformly and independently, the event $A_{uv}$ that both ends of an edge $uv$ are chosen has at most the probability $\frac1{121}$, and it is independent of all events formed from the $A_e$ for the edges $e$ without an end in the sets of $u$ and $v$. If $u$ and $v$ are in different sets, $P(A_{uv})=\frac1{121}$. If they are in the same set, it is $0$. The event depends only on the choices in the sets of $u$ and $v$, and this gives the independence.
 
   *Step 2.* The condition of [[prob.finite.local-lemma]] holds. The two sets have at most $22$ vertices, and each lies on two edges. So at most $44$ edges have an end in them, $uv$ included, which counts twice among the $44$. So $d\le42$, and $e\cdot\frac1{121}\cdot43<0.97$. $\blacksquare$
 source:
@@ -31,8 +31,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For an edge $uv$ let $A_{uv}$ be the event that $u$ and $v$ are both chosen, where from each set one vertex
-    is chosen uniformly and independently.
+  output: If from each set one vertex is chosen uniformly and independently, the event $A_{uv}$ that both ends of an edge
+    $uv$ are chosen has at most the probability $\frac1{121}$, and it is independent of all events formed from the
+    $A_e$ for the edges $e$ without an end in the sets of $u$ and $v$.
   title: The events
 - id: s2
   output: The condition of [[prob.finite.local-lemma]] holds.

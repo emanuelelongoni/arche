@@ -16,7 +16,7 @@ body: |-
   $$\chi(f)=\sum_t\Bigl(g(t)-\lim_{s\downarrow t}g(s)\Bigr).$$
   For $f=1_K$ the function $g$ is $1$ on a closed interval $[a,b]$ and $0$ elsewhere, by induction. So the only member different from $0$ is $1$, at $t=b$. So for all sums $f$ the function $g$ is a finite combination of such functions, the limits exist, only finitely many members are not $0$, and $\chi$ is linear in $f$.
 
-  *Step 2.* Let $F$ be a polytope of dimension $k$ with the inner part $F^\circ$. Then $\chi(1_{F^\circ})=(-1)^k$. By [[geo.polytopes.faces]] $1_{F^\circ}$ is $1_F$ minus the sum over the smaller faces, so by induction it is a permitted function. The construction may be made in the space spanned by $F$, because the values on compact convex sets are the same. So let $n=k$. For $k=0$ the claim is clear. For $k\ge1$ the section of $F^\circ$ by $x_k=t$ is empty or the inner part of a polytope of dimension $k-1$. It is nonempty exactly for $a<t<b$. So $g(t)=(-1)^{k-1}$ there, and $0$ elsewhere. The only $t$ with a contribution is $t=a$, and it is $-(-1)^{k-1}$.
+  *Step 2.* For a polytope $F$ of dimension $k$ with the inner part $F^\circ$ we have $\chi(1_{F^\circ})=(-1)^k$. By [[geo.polytopes.faces]] $1_{F^\circ}$ is $1_F$ minus the sum over the smaller faces, so by induction it is a permitted function. The construction may be made in the space spanned by $F$, because the values on compact convex sets are the same. So let $n=k$. For $k=0$ the claim is clear. For $k\ge1$ the section of $F^\circ$ by $x_k=t$ is empty or the inner part of a polytope of dimension $k-1$. It is nonempty exactly for $a<t<b$. So $g(t)=(-1)^{k-1}$ there, and $0$ elsewhere. The only $t$ with a contribution is $t=a$, and it is $-(-1)^{k-1}$.
 
   *Step 3.* The formula holds. We have $1_P=\sum_F1_{F^\circ}$ over all faces, by [[geo.polytopes.faces]]. Apply $\chi$. $\blacksquare$
 source:
@@ -40,7 +40,7 @@ steps:
   output: (Hadwiger) There is such a linear $\chi$.
   title: The measure
 - id: s2
-  output: Let $F$ be a polytope of dimension $k$ with the inner part $F^\circ$.
+  output: For a polytope $F$ of dimension $k$ with the inner part $F^\circ$ we have $\chi(1_{F^\circ})=(-1)^k$.
   title: Inner parts
   after:
   - s1

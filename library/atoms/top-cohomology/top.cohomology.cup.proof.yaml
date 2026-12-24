@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The map $\Delta$ is a chain map $C_*(K)\to D$. This is the first formula in (a) for all $f$ and $g$ at once.
 
-  *Step 3.* For $\sigma\in K$ let $D_\sigma=C_*(\langle\sigma\rangle)\otimes C_*(\langle\sigma\rangle)$, where $\langle\sigma\rangle$ is the complex of the faces of $\sigma$, and $\varepsilon([u]\otimes[v])=1$. These pieces are exact as [[top.cohomology.carriers]] requires. Choose a vertex $a\in\sigma$ and let $s(c)=[a]*c$ be the map that puts $a$ in front. Then $\partial s+s\partial=1-\eta$ on $C=C_*(\langle\sigma\rangle)$, where $\eta(c)=\varepsilon(c)[a]$ in degree $0$ and $\eta=0$ in higher degrees. On $D_\sigma$ let $H=s\otimes1+\eta\otimes s$, where $\eta\otimes s$ has no sign, as $\eta$ is $0$ in positive degrees. Then $\partial H+H\partial=1-\eta\otimes\eta$. So each cycle of positive degree is a boundary, and so is each element of degree $0$ with $\varepsilon=0$.
+  *Step 3.* For $\sigma\in K$ each cycle of positive degree in $D_\sigma=C_*(\langle\sigma\rangle)\otimes C_*(\langle\sigma\rangle)$ is a boundary, and so is each element of degree $0$ with $\varepsilon=0$, where $\langle\sigma\rangle$ is the complex of the faces of $\sigma$ and $\varepsilon([u]\otimes[v])=1$. This is what [[top.cohomology.carriers]] requires of these pieces. Choose a vertex $a\in\sigma$ and let $s(c)=[a]*c$ be the map that puts $a$ in front. Then $\partial s+s\partial=1-\eta$ on $C=C_*(\langle\sigma\rangle)$, where $\eta(c)=\varepsilon(c)[a]$ in degree $0$ and $\eta=0$ in higher degrees. On $D_\sigma$ let $H=s\otimes1+\eta\otimes s$, where $\eta\otimes s$ has no sign, as $\eta$ is $0$ in positive degrees. Then $\partial H+H\partial=1-\eta\otimes\eta$. So each cycle of positive degree is a boundary, and so is each element of degree $0$ with $\varepsilon=0$.
 
   *Step 4.* Parts (b) and (c) hold. Maps $\Delta$ and $\Delta'$ for two choices of directions send simplices on $\sigma$ to $D_\sigma$. So they are homotopic by [[top.cohomology.carriers]], and the products of classes agree. The map $\tau(a\otimes b)=(-1)^{\deg a\deg b}b\otimes a$ commutes with $\partial$. So $\tau\Delta$ is homotopic to $\Delta$, and this gives the rule for $y\cup x$. Finally $\Delta\varphi_*$ and $(\varphi_*\otimes\varphi_*)\Delta$ send a simplex on $\sigma\in L$ to the piece $D_{\varphi(\sigma)}$. So they are homotopic, and this is (c). $\blacksquare$
 source:
@@ -43,8 +43,9 @@ steps:
   after:
   - s1
 - id: s3
-  output: For $\sigma\in K$ let $D_\sigma=C_*(\langle\sigma\rangle)\otimes C_*(\langle\sigma\rangle)$, where $\langle\sigma\rangle$
-    is the complex of the faces of $\sigma$, and $\varepsilon([u]\otimes[v])=1$.
+  output: For $\sigma\in K$ each cycle of positive degree in $D_\sigma=C_*(\langle\sigma\rangle)\otimes
+    C_*(\langle\sigma\rangle)$ is a boundary, and so is each element of degree $0$ with $\varepsilon=0$, where
+    $\langle\sigma\rangle$ is the complex of the faces of $\sigma$ and $\varepsilon([u]\otimes[v])=1$.
   title: Pairs of faces are acyclic
 - id: s4
   output: Parts (b) and (c) hold.

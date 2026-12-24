@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For infinite $n=\nu$ there is a function $u$ on the points $t_k$ with $0\le k\le\nu$, with values in ${}^*B$ and an infinitesimal step $\delta$, for which the two formulas remain true. This is the transfer principle, [[logic.nonstandard.hyperreals]] (a). The sequence of the $u^n$ gives $u=[u^n]$ for $\nu=\omega$, and the formulas hold in each coordinate. The sum is meant coordinate by coordinate.
 
-  *Step 2.* For real $t\in[t_0,t_0+h]$ let $x(t)=\operatorname{st}(u(t_k))$ with $t_k\approx t$. This is well defined, $x(t)\in B$, and $|x(t)-x(s)|\le M|t-s|$. As $B$ is compact, [[logic.nonstandard.calculus]] (c) shows that the standard part exists and is in $B$. By the first formula it does not depend on the choice of $t_k$, and the inequality follows by taking standard parts.
+  *Step 2.* For real $t\in[t_0,t_0+h]$ the value $x(t)=\operatorname{st}(u(t_k))$ with $t_k\approx t$ is well defined and lies in $B$, and $|x(t)-x(s)|\le M|t-s|$. As $B$ is compact, [[logic.nonstandard.calculus]] (c) shows that the standard part exists and is in $B$. By the first formula it does not depend on the choice of $t_k$, and the inequality follows by taking standard parts.
 
   *Step 3.* We have $x(t)-x(s)=\int_s^tF(\tau,x(\tau))\,d\tau$ for $s<t$. So $x'(t)=F(t,x(t))$ by [[ana.integral.antiderivative]]. For each $k$ let $\tau=\operatorname{st}(t_k)$. Then $u(t_k)\approx x(\tau)$ and, as $x$ is continuous, $x(\tau)\approx x(t_k)$. As $F$ is continuous on a compact set and so uniformly continuous, $F(t_k,u(t_k))\approx F(t_k,x(t_k))$. The largest of these internally finitely many differences is infinitesimal, since it is one of them. So $u(t_k)-u(t_j)$ differs from the Riemann sum $\sum\delta F(t_i,x(t_i))$ by at most $h$ times an infinitesimal. The Riemann sums of a continuous function for the step $\delta$ have the integral as their standard part, by [[logic.nonstandard.calculus]] (a). Take $t_j\approx s$ and $t_k\approx t$. $\blacksquare$
 
@@ -50,7 +50,8 @@ steps:
   output: For infinite $n=\nu$ there is a function $u$ on the points $t_k$ with $0\le k\le\nu$, with values in ${}^*B$ and an infinitesimal step $\delta$, for which the two formulas remain true.
   title: The polygon
 - id: s2
-  output: For real $t\in[t_0,t_0+h]$ let $x(t)=\operatorname{st}(u(t_k))$ with $t_k\approx t$.
+  output: For real $t\in[t_0,t_0+h]$ the value $x(t)=\operatorname{st}(u(t_k))$ with $t_k\approx t$ is well defined and
+    lies in $B$, and $|x(t)-x(s)|\le M|t-s|$.
   title: A continuous function
   after:
   - s1

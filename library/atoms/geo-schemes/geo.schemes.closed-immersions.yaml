@@ -1,0 +1,26 @@
+id: geo.schemes.closed-immersions
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Closed subschemes of an affine scheme
+gist: The closed subschemes of the spectrum of a ring are the spectra of its quotient rings, one for each ideal.
+body: |-
+  A morphism $F:Z\to X$ of schemes is a *closed immersion* if it is a homeomorphism from $Z$ to a closed subset of $X$ and all maps of stalks $\mathcal O_{X,F(z)}\to\mathcal O_{Z,z}$ are surjective.
+
+  Let $A$ be a ring.
+
+  (a) For every ideal $I$ of $A$ the morphism $\operatorname{Spec}A/I\to\operatorname{Spec}A$ is a closed immersion with the image $V(I)$.
+
+  (b) Let $F:Z\to\operatorname{Spec}A$ be a closed immersion, and let $I$ be the kernel of $F^\sharp:A\to\Gamma(Z)$. There is exactly one isomorphism $Z\to\operatorname{Spec}A/I$ that commutes with the morphisms to $\operatorname{Spec}A$. In particular $Z$ is affine, and $F^\sharp$ is surjective.
+
+  (c) If $\operatorname{Spec}A/I$ and $\operatorname{Spec}A/J$ are isomorphic over $\operatorname{Spec}A$, then $I=J$.
+
+  So the closed subschemes of $\operatorname{Spec}A$, up to isomorphism over $\operatorname{Spec}A$, correspond to the ideals of $A$. Different ideals can have the same closed set. For instance $(x)$ and $(x^2)$ in $K[x]$, for a field $K$, have the same closed set but different closed subschemes.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.scheme
+  capability: read
+  reason: Know morphisms and affine schemes.

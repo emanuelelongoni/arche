@@ -1,0 +1,47 @@
+id: geo.schemes.false-separated.witness
+kind: witness
+cluster: geo-schemes
+status: draft
+title: The line with two origins
+gist: Two lines glued everywhere except at the origin have two origins that no function can tell apart.
+body: |-
+  Let $U=\operatorname{Spec}K[x]$ and $V=\operatorname{Spec}K[y]$, and glue $D(x)$ and $D(y)$ by the isomorphism that belongs to the ring map $y\mapsto x$. By [[geo.schemes.gluing]] this gives a scheme $X$ over $K$ with $U\cap V=\operatorname{Spec}K[x,x^{-1}]$, which is affine. The points $(x)\in U$ and $(y)\in V$ are two different points of $X$.
+
+  The map $K[x]\otimes_KK[y]\to K[x,x^{-1}]$ sends $x\otimes1$ and $1\otimes y$ to $x$. Its image is $K[x]$, which does not contain $x^{-1}$. So it is not surjective, and $X$ is not separated over $K$ by (a) of [[geo.schemes.separated]].
+
+  *The two origins*
+
+  A global section of $X$ is a pair $s\in K[x]$, $t\in K[y]$ with $s(x)=t(x)$ in $K[x,x^{-1}]$. So $s$ and $t$ are the same polynomial, and every global function has the same value at both origins.
+
+  *What is true*
+
+  In the projective line the gluing map is $y\mapsto x^{-1}$, and then the image contains $x^{-1}$. The way in which the pieces are glued decides, not the pieces.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.schemes.false-separated
+requires:
+- atom: geo.schemes.false-separated
+  capability: read
+  reason: Test the claim on two lines.
+- atom: geo.schemes.gluing
+  capability: apply
+  reason: Glue two lines along the complement of a point.
+- atom: geo.schemes.separated
+  capability: apply
+  reason: Decide with the criterion.
+parts:
+- id: the-two-origins
+  title: The two origins
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Schemes/FalseSeparated.lean
+  declaration: Arche.Lessons.Schemes.FalseSeparated.main
+  scope: 'Over every field K the line with two origins, glued from two copies of Spec K[x] by y ↦ x, is a union
+    of two affine open sets with intersection Spec K[x,1/x], and it is not separated: the image of K[x] ⊗ K[y] is
+    K[x], which does not contain 1/x, and part (a) of the certificate of geo.schemes.separated applies. The two
+    origins are different points, and the global sections correspond to single polynomials s = t; that the values
+    at the two origins agree is contained in this and not stated separately with residue fields. The remark on the
+    projective line is part of the certificate of geo.schemes.separated.'

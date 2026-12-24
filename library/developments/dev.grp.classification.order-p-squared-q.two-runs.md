@@ -18,7 +18,7 @@ assumes:
 A group with twelve elements has a subgroup of order $3$ and a subgroup of order $4$, by Sylow's theorem. Suppose that it has four subgroups of order $3$. [Two of them][^twelve] have only $e$ in common, and each contains two elements of order $3$. So there are eight elements of order $3$.
 
 [^twelve]: ![twelve]
-  Twelve elements, as dots. Each of the four ovals is a subgroup of order $3$ without $e$. The green dots are the elements that are left over.
+  Twelve elements, as dots. Each of the four ovals is a subgroup of order $3$ without $e$. The four light dots are the elements that are left over.
 
 :::pause
 Four elements are left. What do they form?
@@ -74,7 +74,7 @@ In $C_p \times C_p$ no element has order $p^2$. So the two groups are not isomor
 
 ## Putting the parts together
 
-Let $N$ be a normal Sylow subgroup of $G$, and let $H$ be a Sylow subgroup for the other prime. The order of an element of $N \cap H$ divides $|N|$ and $|H|$. So $N \cap H = \lbrace e \rbrace$, and the products $nh$ with $n$ in $N$ and $h$ in $H$ are all different. There are $|N| \cdot |H| = |G|$ of them. So each element of $G$ is such a product in exactly one way.
+Let $N$ be a normal Sylow subgroup of $G$, and let $H$ be a Sylow subgroup for the other prime. The order of an element of $N \cap H$ divides $|N|$ and $|H|$. So $N \cap H = \lbrace e \rbrace$. Then the products $nh$ with $n$ in $N$ and $h$ in $H$ are all different. For from $nh = n'h'$ it follows that $n'^{-1}n = h'h^{-1}$ lies in $N \cap H$. There are $|N| \cdot |H| = |G|$ of them. So each element of $G$ is such a product in exactly one way.
 
 To multiply, one must bring $h$ past $n'$:
 $$nh \cdot n'h' = n\,(hn'h^{-1}) \cdot hh'.$$
@@ -94,18 +94,18 @@ Let $p$ and $q$ be different primes.
 3. So one finds all groups in two runs. In the first run $N$ is $C_{p^2}$ or $C_p \times C_p$, and $H = C_q$. In the second run $N = C_q$, and $H$ is $C_{p^2}$ or $C_p \times C_p$. Take one homomorphism from each class of equivalent ones. The trivial homomorphisms give the two abelian groups, in both runs. Every other group appears once.
 :::
 
-The first part we have just seen. If two homomorphisms are equivalent, $nh \mapsto \alpha(n)\beta(h)$ is an isomorphism. The rest needs an idea.
+The first part we have just seen. If two homomorphisms are equivalent, $nh \mapsto \alpha(n)\beta(h)$ is an isomorphism. For the condition says that it carries $hnh^{-1}$ to $\beta(h)\alpha(n)\beta(h)^{-1}$, and all products are calculated from this. The rest needs an idea.
 
 :::atom grp.classification.order-p-squared-q-scheme.proof-conjugate-the-complement | Move the second factor into place
 Let $f$ be an isomorphism from $N \rtimes_\varphi H$ to $N \rtimes_\psi H$.
 
-In the second group $N$ is the only subgroup of its order. So $f(N) = N$.
+In the second group $N$ is a normal Sylow subgroup, so it is the only subgroup of its order. So $f(N) = N$.
 
 The subgroup $f(H)$ need not be $H$. But it is a Sylow subgroup for the same prime. So it is conjugate to $H$, and $gf(H)g^{-1} = H$ for some $g$. Replace $f$ by $x \mapsto gf(x)g^{-1}$. This is again an isomorphism, it still carries $N$ to $N$, and now it carries $H$ to $H$.
 
 So $f$ gives an automorphism $\alpha$ of $N$ and an automorphism $\beta$ of $H$. Apply $f$ to $hnh^{-1} = \varphi(h)(n)$. This gives $\psi(\beta(h))(\alpha(n)) = \alpha(\varphi(h)(n))$ for all $n$ and $h$. So $\varphi$ and $\psi$ are equivalent.
 
-A group that appears in both runs has a normal subgroup of order $p^2$ and one of order $q$. Then the two commute with each other, since a product $nhn^{-1}h^{-1}$ lies in both. So the homomorphism is trivial. Conversely, a trivial homomorphism gives the direct product, and this one is found in both runs.
+*The two runs.* Within one run, different choices of $N$ or $H$ give groups with different Sylow subgroups. A group that appears in both runs has a normal subgroup of order $p^2$ and one of order $q$. Take $n$ in the first and $h$ in the second. The product $nhn^{-1}h^{-1}$ lies in both, as one sees from the brackets $(nhn^{-1})h^{-1}$ and $n(hn^{-1}h^{-1})$. So it is $e$, and $n$ and $h$ commute. So the homomorphism is trivial. Conversely, a trivial homomorphism gives the direct product, and this one is found in both runs.
 :::
 
 ## The plan at work
@@ -113,11 +113,11 @@ A group that appears in both runs has a normal subgroup of order $p^2$ and one o
 Let us find the groups of order $12$, with $p = 2$ and $q = 3$. The group $C_2 \times C_2$ with its three elements of order $2$ is also called $V_4$.
 
 :::pause
-First run: $N$ is $C_4$ or $V_4$, and $H = C_3$. An automorphism of $C_4$ sends a generator $c$ to $c$ or to $c^{-1}$. An automorphism of $V_4$ permutes the three elements of order $2$, and every permutation is allowed. Which homomorphisms are there from $C_3$?
+First run: $N$ is $C_4$ or $V_4$, and $H = C_3$. An automorphism of $C_4$ sends a generator $c$ to $c$ or to $c^{-1}$. An automorphism of $V_4$ permutes the three elements of order $2$, and every permutation is allowed, since the product of two of them is always the third. Which homomorphisms are there from $C_3$?
 +++
 $\operatorname{Aut}(C_4)$ has two elements. An element of order $3$ can only go to the identity. This gives $C_4 \times C_3$, which is $C_{12}$.
 
-For $V_4$ there is the trivial homomorphism, with the group $V_4 \times C_3$. And a generator of $C_3$ can turn the three elements of order $2$ round, in one direction or in the other. The two are equivalent, by the automorphism $h \mapsto h^{-1}$ of $C_3$. So there is one more group. It is $A_4$.
+For $V_4$ there is the trivial homomorphism, with the group $V_4 \times C_3$. This is also $C_6 \times C_2$. And a generator of $C_3$ can turn the three elements of order $2$ round, in one direction or in the other. The two are equivalent, by the automorphism $h \mapsto h^{-1}$ of $C_3$. So there is one more group. It must be $A_4$, which is not abelian and has a normal $V_4$.
 :::
 
 :::pause
@@ -128,14 +128,14 @@ For $H = C_4$ the generator does nothing to $N$, or it inverts the elements of $
 So there are four groups in this run. Two of them are the abelian ones.
 :::
 
-In all there are [five groups][^runs] of order $12$. In $D_6$, the group of the symmetries of a regular hexagon, the turns by a third of a circle form $N$. The other new group has an element of order $4$ that inverts the elements of $N$. It is called the *dicyclic group* $\mathrm{Dic}_3$.
+In all there are [five groups][^runs] of order $12$. In $D_6$, the group of the symmetries of a regular hexagon, the turns by a third of a circle form $N$, and no element has order $4$. The other new group has an element of order $4$ that inverts the elements of $N$. It is called the *dicyclic group* $\mathrm{Dic}_3$.
 
 [^runs]: ![runs]
   The groups of order $12$. In the left oval a subgroup of order $4$ is normal, in the right one a subgroup of order $3$.
 
 ## Where the plan needs Sylow
 
-In part 2 the orders of $N$ and $H$ were powers of different primes. Is this only a matter of convenience?
+When we compared two homomorphisms for the same $N$ and $H$, the orders of $N$ and $H$ were powers of different primes. Is this only a matter of convenience?
 
 :::atom grp.classification.false-inequivalent-actions-differ | Different actions, different groups
 *For any two finite groups $N$ and $H$, homomorphisms $\varphi$ and $\psi$ that are not equivalent give groups that are not isomorphic.*
@@ -152,12 +152,12 @@ Where does the proof fail here? The subgroups $H$ and $H'$ are not conjugate. Th
 ## What to take with you
 
 - Count the elements of one order. What is left over may be too small for two subgroups of another order.
-- To list the groups with a given normal subgroup $N$ and a given second factor $H$, find the homomorphisms $H \to \operatorname{Aut}(N)$, and put together those that differ only by a renaming of $N$ and of $H$.
+- To list the semidirect products of $N$ and $H$, find the homomorphisms $H \to \operatorname{Aut}(N)$. Count those as one that differ only by a renaming of $N$ and of $H$. If the orders of $N$ and $H$ are powers of different primes, no group then appears twice.
 - Show that a list is complete, and show that nothing appears in it twice. These are two different tasks.
 
 ## Problems
 
-$D_n$ is the group of the $2n$ symmetries of a regular polygon with $n$ corners, and $\mathrm{Dic}_n$ is the group with $4n$ elements that is generated by an element $x$ of order $2n$ and an element $y$ with $y^2 = x^n$ and $yxy^{-1} = x^{-1}$. In the last problem use that the automorphisms of $C_5 \times C_5$ are the invertible $2 \times 2$ matrices over the residues modulo $5$. They form the group $GL_2(\mathbb{F}_5)$, which has $480$ elements.
+A *witness* is an example that refutes a claim. $D_n$ is the group of the $2n$ symmetries of a regular polygon with $n$ corners, and $\mathrm{Dic}_n$ is the group with $4n$ elements that is generated by an element $x$ of order $2n$ and an element $y$ with $y^2 = x^n$ and $yxy^{-1} = x^{-1}$. In the last problem use that the automorphisms of $C_5 \times C_5$ are the invertible $2 \times 2$ matrices over the residues modulo $5$. They form the group $GL_2(\mathbb{F}_5)$, which has $480$ elements.
 
 ::problem x.grp.classification.orders-4p-and-p-squared-q.02
 

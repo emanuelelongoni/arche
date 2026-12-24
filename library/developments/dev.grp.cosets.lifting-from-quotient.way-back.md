@@ -169,7 +169,7 @@ $g^k$ lies in $N$. Let $d$ be its order. It divides $|N|$, so $d$ and $k$ have n
 In the example $g = 1$, $k = 4$, and $g^k$ is $4$, which has order $d = 3$. So $s$ must be a multiple of $3$ and leave the remainder $1$ on division by $4$. The least such $s$ is $9$. So we have [found the residue $9$ again][^lift].
 
 [^lift]: ![lift]
-  The residues modulo $12$. The black dots are $N = \lbrace 0, 4, 8 \rbrace$, and the green ones the coset $\lbrace 1, 5, 9 \rbrace$. In steps of $9$ one is back at $0$ after four steps.
+  The residues modulo $12$. The dark dots are $N = \lbrace 0, 4, 8 \rbrace$, and the light ones the coset $\lbrace 1, 5, 9 \rbrace$. In steps of $9$ one is back at $0$ after four steps.
 
 ## What to take with you
 

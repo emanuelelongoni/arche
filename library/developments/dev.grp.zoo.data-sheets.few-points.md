@@ -14,19 +14,19 @@ assumes:
   - {atom: grp.sylow.conjugacy, capability: apply}
 ---
 
-Take the maps $x \mapsto cx + k$ of the residues modulo $5$, where $c$ is not $0$. There are four choices for $c$ and five for $k$. So there are twenty maps. They form a group, which is called $F_{20}$.
+Take the maps $x \mapsto cx + k$ of the residues modulo $5$, where $c$ is not $0$. There are four choices for $c$ and five for $k$. So there are twenty maps. If one does two of them, one after the other, or undoes one, one gets such a map again. So they form a group, which is called $F_{20}$. We call $c$ the *factor* of the map.
 
 :::pause
 Which of these maps leave no point where it is? How many points do the others leave in their place?
 +++
 If $c = 1$ and $k \neq 0$, the map is $x \mapsto x + k$, and it moves every point.
 
-If $c \neq 1$, then $cx + k = x$ means $(c - 1)x = -k$. One can divide by $c - 1$, so there is exactly one solution.
+If $c \neq 1$, then $cx + k = x$ means $(c - 1)x = -k$. As $5$ is a prime, one can divide by $c - 1$. So there is exactly one solution.
 
 And the identity moves nothing.
 :::
 
-Write $t_k$ for the map $x \mapsto x + k$. So the four maps $t_1, t_2, t_3, t_4$ move every point, and fifteen leave exactly one point in its place. How much of the group can we read off from this?
+Write $t_k$ for the map $x \mapsto x + k$. So the four maps $t_1, t_2, t_3, t_4$ move every point, and fifteen leave exactly one point in its place. How much of the group can we read off from this? We want its *data sheet*: how many elements there are of each order, the conjugacy classes, the centre, the normal subgroups and the Sylow subgroups.
 
 ## A group with twenty elements
 
@@ -40,17 +40,17 @@ Let $f$ have the factor $c \neq 1$ and the fixed point $z$. What is the fixed po
 $gfg^{-1}$ sends $g(z)$ to $g(f(z)) = g(z)$. So its fixed point is $g(z)$. For $g$ we can take each of the $t_k$, so every point occurs. A map is determined by its factor and its fixed point. So all five maps with the factor $c$ are conjugate to each other.
 :::
 
-And the $t_k$ with $k \neq 0$ form one class. For let $g$ be the multiplication by $c$. Then $gt_kg^{-1}$ divides by $c$, adds $k$ and multiplies by $c$. This is $t_{ck}$.
+And the $t_k$ with $k \neq 0$ form one class. For let $g$ be the multiplication by $c$. Then $gt_kg^{-1}$ divides by $c$, adds $k$ and multiplies by $c$. This is $t_{ck}$. And for $c = 1, 2, 3, 4$ the products $ck$ run through all residues other than $0$.
 
 So we have [the classes][^twenty]. Their sizes must add up to the order of the group:
 $$20 = 1 + 4 + 5 + 5 + 5.$$
 
 [^twenty]: ![twenty]
-  The twenty maps $x \mapsto cx + k$, one row for each factor $c$. The frames are the classes.
+  The twenty maps $x \mapsto cx + k$, one row for each factor $c$. The frames are the classes, and the light dot is the identity.
 
 The maps $x \mapsto 2x$ and $x \mapsto 3x$ both have order $4$ and one fixed point. But they are not conjugate.
 
-*Normal subgroups.* A normal subgroup contains with an element its whole class. So it is a union of classes, $\lbrace e \rbrace$ is one of them, and the number of its elements divides $20$.
+*Normal subgroups.* If a normal subgroup contains an element, it contains its whole class. So it is a union of classes, $\lbrace e \rbrace$ is one of them, and the number of its elements divides $20$.
 
 :::pause
 Which sums of the numbers $1, 4, 5, 5, 5$ that contain the $1$ divide $20$? Which of the unions of classes are subgroups?
@@ -60,7 +60,7 @@ The sums are $1$, $5 = 1 + 4$, $10 = 1 + 4 + 5$ and $20$. The union for $5$ cons
 For $10$ there are three unions, one for each factor $c = 2, 3, 4$. A subgroup that contains a map with the factor $2$ contains its square, with the factor $4$. For $3$ it is the same, since $3 \cdot 3 = 4$. So only $c = 4$ is possible. The maps with the factors $1$ and $4$ do form a subgroup, since $4 \cdot 4 = 1$.
 :::
 
-*Sylow subgroups.* The four elements of order $5$ and $e$ form the only subgroup of order $5$. The subgroups of order $4$ are conjugate to each other. One of them consists of the four maps that leave $0$ in its place. So the others belong to the other points, and there are five.
+*Sylow subgroups.* The four elements of order $5$ and $e$ form the only subgroup of order $5$. The subgroups of order $4$ are conjugate to each other. One of them consists of the four maps that leave $0$ in its place. So the others belong to the other points. They are different, since a map other than $e$ leaves at most one point in its place. So there are five.
 
 :::atom grp.zoo.f20-data-sheet | The sheet of $F_{20}$
 | | |
@@ -72,16 +72,16 @@ For $10$ there are three unions, one for each factor $c = 2, 3, 4$. A subgroup t
 | subgroups of order $4$ | five, one for each point |
 :::
 
-:::atom grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps | Why there are no others
+:::atom grp.zoo.f20-data-sheet.proof-fixed-points-of-affine-maps | The last entry
 We have seen all entries but one. An element of the centre forms a class of its own, and only $e$ does so.
 :::
 
 ## A second sheet
 
-Now take the residues modulo $7$ and the maps $x \mapsto cx + k$ in which $c$ is $1$, $2$ or $4$. As $2 \cdot 4 = 1$ and $2 \cdot 2 = 4$ modulo $7$, they form a group. It has $21$ elements and is called $C_7 \rtimes C_3$.
+Now take the residues modulo $7$ and the maps $x \mapsto cx + k$ in which $c$ is $1$, $2$ or $4$. As $2 \cdot 2 = 4$, $2 \cdot 4 = 1$ and $4 \cdot 4 = 2$ modulo $7$, they form a group. It has $21$ elements, and its usual name is $C_7 \rtimes C_3$.
 
 :::pause
-Fill in its sheet: the orders, the classes and the normal subgroups. One thing is new. Which of the maps $t_k$ are conjugate?
+Fill in its sheet: the orders, the classes, the normal subgroups and the subgroups of order $3$. One thing is new. Which of the maps $t_k$ are conjugate?
 +++
 The six maps $t_k$ with $k \neq 0$ have order $7$. The other fourteen besides $e$ have a factor $2$ or $4$, one fixed point and order $3$.
 
@@ -90,11 +90,13 @@ The maps with the factor $2$ form a class with seven elements, and so do those w
 Conjugation with a map that has the factor $c$ turns $t_k$ into $t_{ck}$. As $c$ is $1$, $2$ or $4$, the class of $t_1$ consists of $t_1$, $t_2$ and $t_4$. The [other three][^split] form another class. So
 $$21 = 1 + 3 + 3 + 7 + 7.$$
 
-The order of a normal subgroup is $1$, $3$, $7$ or $21$. The only sums with the $1$ are $1$, $7 = 1 + 3 + 3$ and $21$.
+The order of a normal subgroup is $1$, $3$, $7$ or $21$. Among the sums that contain the $1$ only $1$, $7 = 1 + 3 + 3$ and $21$ are such numbers. The union for $7$ consists of all $t_k$, and it is a subgroup.
+
+There are $14$ elements of order $3$, and two in each subgroup of order $3$. So there are seven such subgroups. Each consists of the maps that leave one point in its place.
 :::
 
 [^split]: ![split]
-  The residues modulo $7$. Multiplication by $2$ moves the dark ones round, and the green ones too.
+  The dot $k$ stands for the map $t_k$, and the hollow one for $t_0 = e$. The arrows show conjugation by $x \mapsto 2x$. The dark dots form one class, and the light ones another.
 
 :::atom grp.zoo.c7-c3-data-sheet | The sheet of $C_7 \rtimes C_3$
 | | |
@@ -110,10 +112,10 @@ The maps $t_1$ and $t_6$ are the inverses of each other. Both have order $7$ and
 
 ## Five points, all permutations
 
-The group $S_5$ of all permutations of five things has $120$ elements. Here one sorts by cycles. In $S_5$ two permutations are conjugate exactly when they have cycles of the same lengths. For $gfg^{-1}$ has the cycles of $f$, with each number $i$ replaced by $g(i)$.
+The group $S_5$ of all permutations of five things has $120$ elements. Here one sorts by cycles. In $S_5$ two permutations are conjugate exactly when they have cycles of the same lengths. For $gfg^{-1}$ has the cycles of $f$, with each number $i$ replaced by $g(i)$. Conversely, write the cycles of one permutation below those of the other, equal lengths below each other. Then let $g$ send each number to the one below it.
 
 :::pause
-How many five-cycles are there in $S_5$? How many permutations are like $(1\,2)(3\,4)$?
+How many five-cycles are there in $S_5$? How many permutations consist of two cycles of length $2$, like $(1\,2)(3\,4)$?
 +++
 A five-cycle can be written with $1$ in front. Then there are $4 \cdot 3 \cdot 2 \cdot 1 = 24$ ways to go on.
 
@@ -132,10 +134,12 @@ For $(1\,2)(3\,4)$ choose the number that stays, in five ways. The other four ca
 | $(1\,2\,3\,4\,5)$ | $24$ | $5$ |
 :::
 
-The sum is $120$, as it must be. Which unions of classes can be normal subgroups? One finds $1 + 15 + 24 = 40$, and $40$ divides $120$. But this test is only necessary.
+The other numbers are found in the same way. For example, a four-cycle leaves one of five numbers in its place, and the four others can be arranged in six cycles. This gives $30$. The sum is $120$, as it must be.
+
+Which unions of classes can be normal subgroups? Among the sums that contain the $1$ and divide $120$ we find $60 = 1 + 15 + 20 + 24$, and here the even permutations are one possibility. But we also find $40 = 1 + 15 + 24$. This test is necessary, but it is not sufficient.
 
 :::pause
-Let $N$ consist of $e$, the permutations like $(1\,2)(3\,4)$ and the five-cycles. Find two elements of $N$ whose product is not in $N$.
+Let $N$ consist of $e$, the $15$ permutations like $(1\,2)(3\,4)$ and the $24$ five-cycles. Find two elements of $N$ whose product is not in $N$.
 +++
 For example $(1\,2)(3\,4)$ and $(1\,2)(3\,5)$. In their product the two factors $(1\,2)$ cancel, and $(3\,4)(3\,5)$ is a three-cycle.
 :::
@@ -146,9 +150,9 @@ So the sheet needs another argument. The even permutations form the group $A_5$ 
 The only normal subgroups of $A_5$ are $\lbrace e \rbrace$ and $A_5$.
 :::
 
-This too can be seen from the classes. In $A_5$ their sizes are $1$, $12$, $12$, $15$ and $20$, since the five-cycles split into two classes. No sum that contains the $1$ divides $60$, except $1$ and $60$ themselves.
+This too can be seen from the classes. A class of $S_5$ that lies in $A_5$ stays one class of $A_5$ or splits into two halves. The $15$ cannot be halved. The $24$ must split, since the size of a class of $A_5$ divides $60$. The $20$ stays whole, since $(1\,2\,3)$ commutes with the odd permutation $(4\,5)$. So the sizes are $1$, $12$, $12$, $15$ and $20$. No sum that contains the $1$ divides $60$, except $1$ and $60$ themselves.
 
-:::atom grp.zoo.s5-normal-subgroups-and-subgroups | Three normal subgroups
+:::atom grp.zoo.s5-normal-subgroups-and-subgroups | Normal subgroups and subgroups of order $20$
 The normal subgroups of $S_5$ are $\lbrace e \rbrace$, $A_5$ and $S_5$.
 
 And $S_5$ has exactly six subgroups of order $20$. Each of them consists of the $g$ with $gPg^{-1} = P$ for one of the six subgroups $P$ of order $5$.
@@ -161,9 +165,9 @@ In the first case $N$ contains $A_5$. The order of $N$ is a multiple of $60$ and
 
 In the second case $N$ contains no even permutation but $e$. The product of two odd permutations is even. So if $s$ and $t$ are in $N$ and not $e$, then $st = e$ and $ss = e$, and so $s = t$. So $N$ has at most two elements. If it had two, the one other than $e$ would form a class of its own. But there is no such class. So $N = \lbrace e \rbrace$.
 
-*The subgroups of order $20$.* Each subgroup $P$ of order $5$ contains four of the $24$ five-cycles. So there are six, and they are conjugate. So the $g$ with $gPg^{-1} = P$ form a subgroup with $120 : 6 = 20$ elements.
+*The subgroups of order $20$.* Each subgroup $P$ of order $5$ contains four of the $24$ five-cycles, and two of them share only $e$. So there are six, and they are conjugate. By the orbit-stabiliser theorem the $g$ with $gPg^{-1} = P$ form a subgroup with $\frac{120}{6} = 20$ elements.
 
-Conversely, let $H$ have $20$ elements. The number of its subgroups of order $5$ divides $4$ and leaves the remainder $1$ on division by $5$. So there is one, $P$, and it is normal in $H$. So $H$ consists of the $g$ with $gPg^{-1} = P$.
+Conversely, let $H$ have $20$ elements. The number of its subgroups of order $5$ divides $4$ and leaves the remainder $1$ on division by $5$. So there is one, $P$, and it is normal in $H$. So $H$ lies in the subgroup of the $g$ with $gPg^{-1} = P$. Both have $20$ elements, so they are equal. And as $H$ contains only one subgroup of order $5$, the six subgroups $P$ give six different subgroups $H$.
 :::
 
 We know one of these six subgroups. Call the five things $0, 1, 2, 3, 4$ and calculate modulo $5$. Then $F_{20}$ consists of permutations of these five things. It is the subgroup that belongs to $P = \lbrace t_0, t_1, t_2, t_3, t_4 \rbrace$.
@@ -180,7 +184,7 @@ In all three cases we did the same. Let the group act on few points. Sort the el
 
 ## Problems
 
-In the first two problems $\mathbb{F}_5$ stands for the residues modulo $5$. $D_5$ is the group of the symmetries of a regular pentagon, $C_{10}$ a cyclic group with ten elements, and $V_4$ the group with four elements in which $x^2 = e$ for all $x$. In the last one you may use that $A_5$ has no subgroup with $15$ or $30$ elements.
+In the second problem $\mathbb{F}_5$ stands for the residues modulo $5$. $D_5$ is the group of the symmetries of a regular pentagon, $C_{10}$ a cyclic group with ten elements, and $V_4$ the group with four elements in which $x^2 = e$ for all $x$.
 
 ::problem x.grp.zoo.small-nonabelian-semidirect-products.06
 

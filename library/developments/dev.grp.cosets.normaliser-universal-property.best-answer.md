@@ -73,7 +73,7 @@ As $c$ generates $H$, it is enough to look at $gcg^{-1}$. It is in $H$ exactly w
 :::
 
 [^nested]: ![nested]
-  The $24$ elements of $S_4$. The first row is the normaliser $N$ of $H$. The green dots are $H$, which is also its centraliser.
+  The $24$ elements of $S_4$. The first row is the normaliser $N$ of $H$. The light dots are $H$, which is also its centraliser.
 
 So here [the centraliser][^nested] is smaller than the normaliser, and the normaliser is smaller than $S_4$.
 

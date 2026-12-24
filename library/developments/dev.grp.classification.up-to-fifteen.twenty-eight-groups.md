@@ -17,7 +17,7 @@ assumes:
 
 How many groups are there with at most fifteen elements? Two groups count as one if they are isomorphic, that is, if one gets the second from the first by renaming the elements.
 
-Several orders are quickly done. A group with one element is trivial. If the order is a prime, any element other than $e$ generates the group, so the group is cyclic. This settles $2$, $3$, $5$, $7$, $11$ and $13$, with one group each. For the square of a prime $p$ there are two groups, $C_{p^2}$ and $C_p \times C_p$. This settles $4$ and $9$. (Here $C_n$ is a cyclic group with $n$ elements.) And a group with $15$ elements is cyclic.
+Several orders are quickly done. A group with one element is trivial. If the order is a prime, any element other than $e$ generates the group, so the group is cyclic. This settles $2$, $3$, $5$, $7$, $11$ and $13$, with one group each. It is known that for the square of a prime $p$ there are two groups, $C_{p^2}$ and $C_p \times C_p$. This settles $4$ and $9$. (Here $C_n$ is a cyclic group with $n$ elements.) It is also known that a group with $15$ elements is cyclic. The Sylow counts leave only one subgroup of order $3$ and one of order $5$.
 
 :::atom grp.classification.false-one-group-iff-prime | One group only for primes
 *If $n > 1$ and there is only one group with $n$ elements, then $n$ is a prime.*
@@ -38,7 +38,7 @@ Let $p$ be an odd prime. A group with $2p$ elements is isomorphic to $C_{2p}$ or
 :::atom grp.classification.order-2p.proof-count-involutions | Look at the other half
 By Cauchy's theorem there is an element $a$ of order $p$. Let $A = \langle a \rangle$. It is [one half of the group][^halves].
 
-A second subgroup $Q$ of order $p$ would have only $e$ in common with $A$. Then the products of an element of $A$ and one of $Q$ would be $p^2$ different elements, and $p^2 > 2p$. So $A$ contains all elements of order $p$.
+A second subgroup $Q$ of order $p$ would have only $e$ in common with $A$. Then the products of an element of $A$ and one of $Q$ would be $p^2$ different elements. For from $xy = x'y'$ it follows that $x'^{-1}x = y'y^{-1}$ lies in both. But $p^2 > 2p$. So $A$ contains all elements of order $p$.
 
 An element outside $A$ therefore has order $2$ or $2p$. If one of them has order $2p$, the group is cyclic.
 
@@ -48,7 +48,7 @@ In $D_p$ there are $p$ reflections, and in $C_{2p}$ there is only one element of
 :::
 
 [^halves]: ![halves]
-  The group $D_5$. The turns form one half, and all five elements in the other half have order $2$.
+  The group $D_5$. The turns form one half, and an arrow leads from $x$ to $ax$. All five elements in the other half have order $2$.
 
 So there are two groups for each of the orders $6$, $10$ and $14$.
 
@@ -63,13 +63,10 @@ Let $m = 2$. So $x^2 = e$ for all $x$. Why is $G$ commutative, and what is $G$?
 +++
 From $xyxy = e$ we get $xy = y^{-1}x^{-1} = yx$, since each element is its own inverse.
 
-Choose $x \neq e$, then $y$ outside $\lbrace e, x \rbrace$, then $z$ outside $\lbrace e, x, y, xy \rbrace$. The eight products $x^iy^jz^k$ with exponents $0$ and $1$ are different, and they multiply like triples of residues modulo $2$. So $G = C_2 \times C_2 \times C_2$.
+Choose $x \neq e$, then $y$ outside $\lbrace e, x \rbrace$, then $z$ outside $\lbrace e, x, y, xy \rbrace$, which is a subgroup. The eight products $x^iy^jz^k$ with exponents $0$ and $1$ are different, and they multiply like triples of residues modulo $2$. So $G = C_2 \times C_2 \times C_2$.
 :::
 
-Now let $m = 4$, and let $a$ have order $4$. The subgroup $A = \langle a \rangle$ has index $2$. So it is normal, and the square of every element lies in it. Choose $b$ outside $A$. Then the eight elements are the $a^i$ and the $a^ib$. To calculate with them [one needs only two facts][^fork]: what $bab^{-1}$ is, and what $b^2$ is.
-
-[^fork]: ![fork]
-  The groups with eight elements, first by the largest order $m$ of an element, then by $bab^{-1}$, then by $b^2$.
+Now let $m = 4$, and let $a$ have order $4$. The subgroup $A = \langle a \rangle$ has index $2$. So it is normal, and the square of every element lies in it. Choose $b$ outside $A$. Then the eight elements are the $a^i$ and the $a^ib$. To calculate with them one needs only two facts: what $bab^{-1}$ is, and what $b^2$ is.
 
 :::pause
 Which values are possible for $bab^{-1}$ and for $b^2$?
@@ -84,7 +81,10 @@ If $bab^{-1} = a$, the group is commutative. If moreover $b^2 = a^2$, replace $b
 If $bab^{-1} = a^{-1}$, such a replacement does not help. All elements outside $A$ have the same square:
 $$(a^ib)^2 = a^i \cdot ba^ib^{-1} \cdot b^2 = a^i a^{-i} b^2 = b^2 .$$
 
-So here the two values of $b^2$ belong to different groups.
+So the group has five elements of order $2$ if $b^2 = e$, and only one if $b^2 = a^2$. Here the two values belong to [different groups][^fork].
+
+[^fork]: ![fork]
+  The groups with eight elements, first by the largest order $m$ of an element, then by $bab^{-1}$, then by $b^2$. For $bab^{-1} = a$ both values of $b^2$ lead to the same group.
 
 :::atom grp.classification.nonabelian-order-8 | Two groups that are not commutative
 Let $G$ have $8$ elements and not be commutative. Then $G$ has an element $a$ of order $4$, and $bab^{-1} = a^{-1}$ for every $b$ outside $\langle a \rangle$.
@@ -102,6 +102,9 @@ In $D_4$ let $a$ be a quarter turn and $b$ a reflection. Then $bab^{-1} = a^{-1}
 The group $Q_8$ consists of $\pm 1$, $\pm i$, $\pm j$ and $\pm k$. Here $\pm 1$ commute with everything, $i^2 = j^2 = k^2 = -1$, and $ij = k = -ji$. Let $a = i$ and $b = j$. Then $jij^{-1} = -i = i^{-1}$, and $j^2 = -1 = i^2$.
 :::
 
+That such a multiplication exists one sees from matrices. Over the complex numbers take
+$$i = \begin{pmatrix} \sqrt{-1} & 0 \\ 0 & -\sqrt{-1} \end{pmatrix}, \qquad j = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad k = ij .$$
+
 :::atom grp.classification.order-8 | Five groups
 A group with $8$ elements is isomorphic to exactly one of $C_8$, $C_4 \times C_2$, $C_2 \times C_2 \times C_2$, $D_4$ and $Q_8$.
 :::
@@ -114,7 +117,7 @@ The numbers are $1$, $3$, $7$, $5$ and $1$. Only $C_8$ and $Q_8$ agree. One of t
 
 ## Twelve
 
-For the order $12 = 2^2 \cdot 3$ one can use the plan for the orders $p^2q$. Either the group has one subgroup of order $3$, or it has four, since their number divides $4$ and leaves the remainder $1$ on division by $3$.
+Let $G$ have $12 = 2^2 \cdot 3$ elements. Either the group has one subgroup of order $3$, or it has four, since their number divides $4$ and leaves the remainder $1$ on division by $3$.
 
 :::atom grp.classification.order-12-normal-sylow | One or four
 A group with $12$ elements has one subgroup of order $3$, or it has four and is isomorphic to $A_4$.
@@ -125,19 +128,23 @@ Here $A_4$ is the group of the even permutations of four things. Four things are
 :::atom grp.classification.order-12-normal-sylow.proof-act-on-sylow-3-subgroups | Permute the four subgroups
 Let $G$ have four subgroups of order $3$. For $g$ in $G$ the map $H \mapsto gHg^{-1}$ permutes them. This gives a homomorphism from $G$ to the group $S_4$ of all permutations of four things.
 
-By Sylow's theorem each of the four can be carried to each other one. So by the orbit-stabiliser theorem the elements $g$ with $gHg^{-1} = H$ form a subgroup with $12 : 4 = 3$ elements. It contains $H$, so it is $H$.
+By Sylow's theorem each of the four can be carried to each other one by such a map. So by the orbit-stabiliser theorem the elements $g$ with $gHg^{-1} = H$ form a subgroup with $12 : 4 = 3$ elements. It contains $H$, so it is $H$.
 
 If $g$ leaves all four subgroups where they are, it lies in all four. So $g = e$, and the homomorphism is injective.
 
-So $G$ is isomorphic to a subgroup of $S_4$ with $12$ elements. It has index $2$, and so it contains the squares of all permutations. Each three-cycle $c$ is a square, $c = (c^2)^2$. So the subgroup contains all three-cycles. They generate $A_4$, which has $12$ elements too.
+So $G$ is isomorphic to a subgroup of $S_4$ with $12$ elements. It has index $2$, and so it contains the squares of all permutations. Each three-cycle $c$ is a square, $c = (c^2)^2$. So the subgroup contains all eight three-cycles. So does $A_4$, which has $12$ elements too. Then the two have at least nine elements in common, and these lie in a common subgroup whose order divides $12$. So the two are equal.
 :::
 
-If there is one subgroup $\langle a \rangle$ of order $3$, it is normal. Each element of a subgroup $H$ of order $4$ commutes with $a$ or inverts it, and $H$ is $C_4$ or $V_4 = C_2 \times C_2$. This gives four groups.
+Now let there be only one subgroup $\langle c \rangle$ of order $3$. It is normal. Let $K$ be a subgroup of order $4$. Then $G$ consists of the products of a power of $c$ and an element of $K$. Each element of $K$ commutes with $c$ or inverts it. And $K$ is $C_4$ or $V_4 = C_2 \times C_2$.
+
+Let $K = C_4$. If its generator commutes with $c$, then $G = C_{12}$. If it inverts $c$, we get a group that is called the *dicyclic group* $\mathrm{Dic}_3$.
+
+Let $K = V_4$. If all its elements commute with $c$, then $G = C_6 \times C_2$. Otherwise one of the three elements of order $2$ commutes with $c$ and the two others invert it. It does not matter which one it is, since one can rename them. This group is $D_6$, the group of the symmetries of a regular hexagon.
 
 :::atom grp.classification.order-12 | Five groups
 A group with $12$ elements is isomorphic to exactly one of the following.
 
-| | subgroups of order $3$ | subgroups of order $4$ | commutative |
+| | number of subgroups of order $3$ | type of the subgroups of order $4$ | commutative |
 |---|---|---|---|
 | $A_4$ | four | $V_4$ | no |
 | $C_{12}$ | one | $C_4$ | yes |
@@ -146,15 +153,16 @@ A group with $12$ elements is isomorphic to exactly one of the following.
 | $D_6$ | one | $V_4$ | no |
 :::
 
-No two rows of the table agree, so no two of the groups are isomorphic. The *dicyclic group* $\mathrm{Dic}_3$ is the one that is easy to overlook. It is to $D_6$ what $Q_8$ is to $D_4$.
+No two rows of the table agree, so no two of the groups are isomorphic. The group $\mathrm{Dic}_3$ is easy to overlook. It is to $D_6$ what $Q_8$ is to $D_4$.
 
-:::atom grp.classification.pair-d6-and-dic3 | The hexagon and its shadow
-Both groups are generated by an element $a$ of order $6$ and an element $b$ with $bab^{-1} = a^{-1}$.
+:::atom grp.classification.pair-d6-and-dic3 | The hexagon and the dicyclic group
+Both groups are generated by an element $a$ of order $6$ and an element $b$ outside $\langle a \rangle$ with $bab^{-1} = a^{-1}$.
 
-In $D_6$, the group of the symmetries of a regular hexagon, $a$ is a turn by $60°$ and $b$ a reflection. So $b^2 = e$.
+In $D_6$ let $a$ be a turn by $60°$ and $b$ a reflection. Then $b^2 = e$.
 
 In $\mathrm{Dic}_3$ we have $b^2 = a^3$. One finds this group among the complex $2 \times 2$ matrices. Let $\omega$ be a complex number with $\omega^3 = -1$ and $\omega \neq -1$, and let
 $$a = \begin{pmatrix} \omega & 0 \\ 0 & \omega^{-1} \end{pmatrix}, \qquad b = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} .$$
+Then $a^3$ and $b^2$ are both the negative of the identity matrix.
 :::
 
 :::pause
@@ -188,7 +196,7 @@ Up to isomorphism these are all groups with at most $15$ elements.
 | $14$ | $C_{14}$, $D_7$ |
 :::
 
-[Twenty of them][^list] are commutative. Among the other eight, $Q_8$ is special. Each of its subgroups other than $\lbrace 1 \rbrace$ contains $-1$. So it has no two subgroups other than $\lbrace 1 \rbrace$ that meet only in $1$, and it cannot be put together from a normal subgroup and a second subgroup, as we did for the order $12$.
+[Twenty of them][^list] are commutative. The other eight are not.
 
 [^list]: ![list]
   One dot for each group, above its order. The hollow dots are the groups that are not commutative.
@@ -198,11 +206,11 @@ Up to isomorphism these are all groups with at most $15$ elements.
 - Find a large cyclic or normal subgroup first. Then ask what an element outside it does by conjugation, and what its powers are.
 - A subgroup of index $2$ contains all squares.
 - If a group has a few subgroups that are conjugate to each other, let the group permute them. In this way one recognises it as a group of permutations.
-- In a list of groups give for each two of them a property in which they differ.
+- To show that nothing appears twice in a list of groups, name for each two of them a property that tells them apart.
 
 ## Problems
 
-$\operatorname{Aut}(G)$ is the group of the automorphisms of $G$, and $\operatorname{Inn}(G)$ consists of the automorphisms $x \mapsto gxg^{-1}$ with $g$ in $G$. The centre $Z(G)$ consists of the elements that commute with all others, and a subgroup is *trivial* if it is $\lbrace e \rbrace$. Permutations are multiplied from right to left.
+*Abelian* means commutative, and an *involution* is an element of order $2$. In $D_n$ let $r$ be the turn by $\frac1n$ of a circle and $s$ a reflection. $\operatorname{Aut}(G)$ is the group of the automorphisms of $G$, and $\operatorname{Inn}(G)$ consists of the automorphisms $x \mapsto gxg^{-1}$ with $g$ in $G$. The centre $Z(G)$ consists of the elements that commute with all others, and a subgroup is *trivial* if it is $\lbrace e \rbrace$. Permutations are multiplied from right to left.
 
 ::problem x.grp.classification.list-up-to-15.01
 

@@ -28,12 +28,12 @@ Suppose now that somebody gives you the group alone: $24$ elements and the rule 
 :::pause
 Begin with what the cube tells you. How many of the $24$ rotations leave a given face in its place? How many a given corner, and how many a given diagonal?
 +++
-Any face can be carried to any other, so the faces form one orbit. The rotations are shared out equally among the six places to which a face can go. So $24 / 6 = 4$ of them leave it where it is. For a corner there are $24 / 8 = 3$.
+Any face can be carried to any other, so the faces form one orbit. The rotations are shared out equally among the six places to which a face can go. So $24 / 6 = 4$ of them leave it where it is. Any corner can be carried to any other as well, and any diagonal to any other. For a corner there are $24 / 8 = 3$.
 
 For a diagonal there are $24 / 4 = 6$: three leave both ends in place, and three exchange them.
 :::
 
-So each picture picks out a subgroup, the stabiliser of one of its points. And the points of the picture correspond to the cosets of this subgroup. The cosets are there without a cube. What is missing is the movement.
+So choose one point in each picture. It picks out a subgroup, its stabiliser. And the points of the picture correspond to the cosets of this subgroup. The cosets are there without a cube. What is missing is the movement.
 
 ## Cosets that move
 
@@ -94,7 +94,9 @@ $$f(g \cdot x) = g \cdot f(x) \qquad \text{for all } g \text{ in } G \text{ and 
 If $f$ is also a bijection, it is an *isomorphism* of actions. The two actions are then called isomorphic.
 :::
 
-Is this the right definition? It should make two actions the same in everything that can be said about how the points move. Try it on stabilisers. If $g \cdot x = x$, then $g \cdot f(x) = f(g \cdot x) = f(x)$. So whatever leaves $x$ in its place leaves $f(x)$ in its place. If $f$ is a bijection, one can go back as well, and $x$ and $f(x)$ have the same stabiliser.
+Is this the right definition? Two actions that are called the same should agree in everything that is said about how the points move. An isomorphism does this. It only gives each point $x$ the new name $f(x)$. If $g$ carries $x$ to $y$, then $g$ carries $f(x)$ to $f(y)$. And the way back, from $f(x)$ to $x$, respects the action too, since $g \cdot f(x)$ is $f(g \cdot x)$ and goes back to $g \cdot x$.
+
+In particular, whatever leaves $x$ in its place leaves $f(x)$ in its place. This is true for every equivariant map. If $f$ is an isomorphism, one can argue backwards as well, and $x$ and $f(x)$ have the same stabiliser.
 
 A map need not be a bijection to respect the action. Send each corner of the cube to the diagonal that ends there. If a rotation moves the corner, the diagonal goes along.
 
@@ -128,9 +130,9 @@ $$G/G_x \longrightarrow X, \qquad gG_x \longmapsto g \cdot x$$
 is an isomorphism of actions.
 :::
 
-So a transitive action is known, up to the names of its points, as soon as one stabiliser is known. This answers the question about the cube.
+So a transitive action is known, up to the names of its points, as soon as one stabiliser is known. If somebody gives you the group of the cube, and in it the right three subgroups, you have the three pictures.
 
-:::atom grp.actions.eg-cube-and-its-coset-spaces | The three pictures, without a cube
+:::atom grp.actions.eg-cube-and-its-coset-spaces | Three subgroups, three pictures
 Let $G$ be the group of the $24$ rotations.
 
 - The rotations about the line through the centre of a face form a cyclic subgroup $F$ of order $4$. The action on the faces is the action on $G/F$.
@@ -138,13 +140,13 @@ Let $G$ be the group of the $24$ rotations.
 - The rotations that carry this diagonal to itself form a subgroup $D$ of order $6$. The action on the diagonals is the action on $G/D$.
 :::
 
-Here $V$ is contained in $D$. That is the map from corners to diagonals again: whatever leaves the corner in its place leaves its diagonal in place.
+Here $V$ is contained in $D$. Whatever leaves the corner in its place leaves its diagonal in place. So there is the map from corners to diagonals again: it sends the coset $gV$ to the coset $gD$.
 
-We were free to choose the point $x$. In the next exercise it is the corner $2$ of a square, and not the corner $1$.
+We were free to choose the point $x$. In the next exercise a group moves the corners of a square, and $x$ is the corner $2$.
 
 ::check check-06
 
-With the corner $1$ we would have found the subgroup $\lbrace e, (2\,4) \rbrace$ and other cosets. So one action can come from several subgroups. Moving on from $x$ to $g \cdot x$ replaces the stabiliser $G_x$ by $gG_xg^{-1}$, as we saw for cosets.
+With the corner $1$ we would have found the subgroup $\lbrace e, (2\,4) \rbrace$ and other cosets. So one action can come from several subgroups. The coset $gG_x$ has the stabiliser $gG_xg^{-1}$, and the isomorphism carries this over to the point $g \cdot x$.
 
 ## Finding the subgroup
 
@@ -152,12 +154,14 @@ To use the theorem, choose a point and ask what leaves it where it is.
 
 ::check check-07
 
-Three subgroups of order four gave three actions on six points. The number of points alone does not decide which action one has.
+Each of the three subgroups of order four gives an action on six points, and only one of them is the action on the pairs. The number of points alone does not decide which action one has.
 
 :::atom grp.actions.eg-lines-in-the-plane | Lines in a finite plane
-Let $p$ be a prime. The invertible $2 \times 2$ matrices over the field $\mathbb{F}_p$ form a group $G$ with $(p^2 - 1)(p^2 - p)$ elements. They move the lines through $0$ in the plane $\mathbb{F}_p^2$, and any line can be carried to any other. Each line has $p - 1$ points besides $0$, so there are $(p^2 - 1)/(p - 1) = p + 1$ lines.
+Let $p$ be a prime. The invertible $2 \times 2$ matrices over the field $\mathbb{F}_p$ form a group $G$ with $(p^2 - 1)(p^2 - p)$ elements: the first column is any column but $0$, and the second is any column that is not a multiple of the first. Matrices are multiplied with columns, and so they move the lines through $0$ in the plane $\mathbb{F}_p^2$. Any line can be carried to any other, since any column but $0$ is the first column of some invertible matrix.
 
-The line through $(1, 0)$ is carried to itself by the matrices that have $0$ in the lower left corner. They form a subgroup $B$. So the action on the lines is the action on $G/B$.
+Each line has $p - 1$ points besides $0$, so there are $(p^2 - 1)/(p - 1) = p + 1$ lines.
+
+Let $e_1$ be the column with entries $1$ and $0$. The line $\langle e_1 \rangle$ of its multiples is carried to itself by the matrices that have $0$ in the lower left corner. They form a subgroup $B$. So the action on the lines is the action on $G/B$.
 :::
 
 ::check check-08
@@ -166,7 +170,7 @@ The line through $(1, 0)$ is carried to itself by the matrices that have $0$ in 
 
 We have used left cosets throughout. Would the right cosets $Ha$ do as well? It is natural to let $g$ carry $Ha$ to $Hga$.
 
-:::atom grp.actions.false-left-multiplication-on-right-cosets.witness | A rule that is not a rule
+:::atom grp.actions.false-left-multiplication-on-right-cosets.witness | A rule that depends on the name
 In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$ and $g = (1\,3)$. The coset $H$ has the names $He$ and $H(1\,2)$. By the first name it would go to
 
 $$H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace ,$$
@@ -196,13 +200,21 @@ is an isomorphism from the action on left cosets to this one.
 Left multiplication, $Ha \mapsto Hga$, is well defined for all $g$ only if $H$ is normal.
 :::
 
-So right cosets give nothing new. They are the left cosets under other names.
+:::pause
+Check that the map $aH \mapsto Ha^{-1}$ respects the two actions. Why does it not depend on the name $a$?
++++
+The coset $aH$ consists of all $ah$, and their inverses are all $h^{-1}a^{-1}$. These form $Ha^{-1}$. So the map takes the inverse of every element, and no name is needed.
+
+Moving first gives $gaH$, which goes to $H(ga)^{-1} = Ha^{-1}g^{-1}$. This is what $g$ makes of $Ha^{-1}$.
+:::
+
+So right cosets give the same actions as left cosets, and nothing new.
 
 ## What to take with you
 
 - To describe an action with a single orbit, choose one point and find what leaves it in its place. The group and this subgroup determine the rest.
 - When a rule is written with a name, ask whether another name would give another result.
-- When a group moves two sets, ask of a map between them whether it respects the movement. A quick test is to look at one point: whatever leaves it in place must leave its image in place.
+- When a group moves two sets, ask of a map between them whether it respects the movement. If something leaves a point in its place and moves the image, the answer is no.
 
 ## Problems
 

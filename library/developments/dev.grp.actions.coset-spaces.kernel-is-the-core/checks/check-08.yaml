@@ -5,15 +5,15 @@ about:
 capability: apply
 form: table
 question: |-
-  A symmetry of a polygon carries each diagonal to a diagonal. The corners are numbered in order. The group $D_4$ of the symmetries of a square acts on the two diagonals $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$ of the square and on its four corners, and the group $D_6$ of the twelve symmetries of a hexagon acts on the three diagonals $\lbrace 1, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$ of the hexagon that join opposite corners. Each of these actions is transitive. Give the order of the stabiliser of the point named, and the order of the kernel of the action.
+  A symmetry of a polygon carries each diagonal to a diagonal. The corners are numbered in order. The group $D_4$ of the symmetries of a square acts on the two diagonals $\lbrace 1, 3 \rbrace$ and $\lbrace 2, 4 \rbrace$ of the square and on its four corners, and the group $D_6$ of the twelve symmetries of a hexagon acts on the three diagonals $\lbrace 1, 4 \rbrace$, $\lbrace 2, 5 \rbrace$, $\lbrace 3, 6 \rbrace$ of the hexagon that join opposite corners. Each of these actions is transitive. Each row names one of the things that are moved. Give the order of its stabiliser, and the order of the kernel of the action.
 table:
   columns: ["Order of the stabiliser", "Order of the kernel"]
   rows:
-  - label: "$D_4$ on the two diagonals; the point $\\lbrace 1, 3 \\rbrace$"
+  - label: "$D_4$ on the two diagonals; the diagonal $\\lbrace 1, 3 \\rbrace$"
     answers: [4, 4]
-  - label: "$D_4$ on the four corners; the point $1$"
+  - label: "$D_4$ on the four corners; the corner $1$"
     answers: [2, 1]
-  - label: "$D_6$ on the three diagonals; the point $\\lbrace 1, 4 \\rbrace$"
+  - label: "$D_6$ on the three diagonals; the diagonal $\\lbrace 1, 4 \\rbrace$"
     answers: [4, 2]
 explanation: |-
   *First row.* Let $r = (1\,2\,3\,4)$ and $s = (2\,4)$ in $D_4$. The elements $e$, $r^2 = (1\,3)(2\,4)$, $s = (2\,4)$ and $r^2 s = (1\,3)$ carry $\lbrace 1, 3 \rbrace$ to itself, and $r$, $r^3$, $rs = (1\,2)(3\,4)$ and $r^3 s = (1\,4)(2\,3)$ carry it to $\lbrace 2, 4 \rbrace$. So the stabiliser has order $4$. An element that keeps one of two diagonals keeps the other, so the kernel is the same subgroup. This agrees with the theorem: the stabiliser is carried to itself by $r$, because $r s r^{-1} = r^2 s$ and $r^2$ commutes with everything, and by its own elements; so it is normal and is its own core.

@@ -1,0 +1,50 @@
+id: x.ana.ergodic.differences.solution
+kind: solution
+cluster: ana-ergodic
+status: draft
+title: Too many sets of the same size must overlap
+gist: The sets that are shifted copies of one set of positive measure cannot all be disjoint.
+body: |-
+  *The answer*
+
+  (a) Among more than $\frac1\delta$ sets of measure $\delta$ in a space of measure $1$, two overlap in a set of positive measure. (b) If $m_1<\cdots<m_r$ is a longest list without a difference in $D$, then $g=m_r+1$ has the property.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Take $X,T,\mu,A$ for $S$ from [[ana.ergodic.correspondence]]. The sets $T^{-m_1}A,\ldots,T^{-m_r}A$ have the measure $\delta$ each, and $r\delta>1$. So they are not disjoint up to sets of measure $0$, and there are $i<j$ with $\mu(T^{-m_i}A\cap T^{-m_j}A)>0$. So $(S-m_i)\cap(S-m_j)$ has positive upper density. Let $a$ be a member. Then $a+m_i$ and $a+m_j$ belong to $S$, and $m_j-m_i\in D$.
+
+  *Step 2.* Part (b) holds. By (a) a list $0\le m_1<\cdots<m_r$ in which no difference of two members belongs to $D$ has $r\le\frac1\delta$. Choose such a list with the largest possible $r$. We may assume $m_1=0$, by subtracting $m_1$ from all members. Let $g=m_r+1$, and let $t,t+1,\ldots,t+g-1$ be consecutive positive integers. The number $m=t+m_r$ is greater than $m_r$. As the list with $m$ added is longer, there is $i$ with $m-m_i\in D$. We have $t\le m-m_i\le t+m_r=t+g-1$. So $m-m_i$ is one of the given integers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+solves: x.ana.ergodic.differences
+requires:
+- atom: ana.ergodic.correspondence
+  capability: apply
+  reason: Find a set of measure δ whose overlaps bound the density of the common shifts.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Part (a)
+- id: s2
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+hypotheses:
+- hypothesis: the upper density δ is positive
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/IntervalAndLattices/Correspondence.lean
+  declaration: Arche.Lessons.IntervalAndLattices.Correspondence.differences
+  scope: Parts (a) and (b) of the problem. A list m_1 < ... < m_r is a finite set of natural numbers. Part (a) uses
+    the correspondence principle and the measure of a union of sets that overlap in null sets; part (b) uses a longest
+    list without a difference in D and g = m_r + 1. The normalisation m_1 = 0 is not needed and is left out.

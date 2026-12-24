@@ -1,0 +1,82 @@
+id: logic.diagonal.post.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: The lower row is always one word ahead
+gist: The tiles force both rows to write down a sequence of words in which each one arises from the one before by
+  the rules.
+body: |-
+  *The idea*
+
+  We want tiles whose two rows can only agree if both contain the history $w|w_1|w_2|\cdots|z$ of a rewriting. The lower row starts with the first word in advance. To catch up, the upper row must copy this word, and while it does so, the tiles write the next word into the lower row.
+
+  *The argument*
+
+  Let $A$, $\mathcal R$ and $z$ be as in [[logic.diagonal.rewriting]], let $w$ be a nonempty word over $A$, and let $|$ and $\$$ be two new letters.
+
+  *Step 1.* Consider the following pairs: the *first pair* $(\$,\ \$w|)$; the pairs $(a,a)$ for $a\in A$ and $(|,|)$; the pairs $(u,v)$ for the rules $u\to v$; and the *last pair* $(z|\$,\ \$)$. We look at sequences that begin with the first pair.
+
+  *Step 2.* If $w\Rightarrow z$, there is a solution that begins with the first pair. Let $w=w_0,w_1,\ldots,w_m=z$ be words, each of which arises from the one before by one step. After the first pair the upper row is $\$$ and the lower one is $\$w_0|$. We lay tiles whose upper words give $w_0|$: a pair $(u,v)$ for the part that is replaced, and pairs $(a,a)$ for the other letters and for $|$. Then the upper row is $\$w_0|$ and the lower one is $\$w_0|w_1|$. We continue until the upper row is $\$w_0|\cdots|w_{m-1}|$ and the lower one $\$w_0|\cdots|w_m|$. The last pair makes both equal to $\$w_0|\cdots|w_m|\$$.
+
+  *Step 3.* If there is a solution that begins with the first pair, then $w\Rightarrow z$. Consider the first place after the beginning where the first or the last pair is used again. There is one, since otherwise the lower row would contain one letter $|$ more than the upper row. Before this place the upper row is $\$y_1|y_2|\cdots|y_m|y$ and the lower one is $\$w|x_1|x_2|\cdots|x_m|x$, with $m\ge0$ and words $y_i,x_i,x,y$ over $A$ such that $x_i$ arises from $y_i$ by applying some rules at separate places, and $x$ from $y$ in the same way. So $y_i\Rightarrow x_i$. In both complete rows the parts up to the second letter $\$$ are equal. If the first pair is used at this place, these parts are $\$y_1|\cdots|y_m|y$ and $\$w|x_1|\cdots|x_m|x$, and their numbers of letters $|$ are different. So the last pair is used, and
+  $$y_1|y_2|\cdots|y_m|yz|\ =\ w|x_1|x_2|\cdots|x_m|x.$$
+  Comparing the parts between the letters $|$ gives $y_1=w$, $y_{i+1}=x_i$ for $1\le i<m$, further $yz=x_m$, or $yz=w$ if $m=0$, and $x=\varnothing$ as a word. As the words in the rules are not empty, $y$ is empty too. So $w=y_1\Rightarrow x_1=y_2\Rightarrow\cdots\Rightarrow x_m=z$.
+
+  *Step 4.* There is a list of pairs that can be computed from $w$ and has a solution exactly if $w\Rightarrow z$. Let $*$ and $\diamond$ be new letters. For a word $u=a_1a_2\cdots a_r$ let $\lambda u=*a_1*a_2\cdots*a_r$ and $\varrho u=a_1*a_2*\cdots a_r*$. We take all pairs $(\lambda u,\varrho v)$ for the pairs $(u,v)$ of the first step, further the pair $(\lambda\$,\ *\varrho(\$w|))$ and the pair $(*\diamond,\diamond)$. If $w\Rightarrow z$, take the solution of the second step, use the new first pair at the beginning, the pairs $(\lambda u,\varrho v)$ after it and the pair $(*\diamond,\diamond)$ at the end. Both rows are equal: up to the last pair the lower row has one $*$ more at the end. Conversely let a solution be given. In all pairs except $(\lambda\$,*\varrho(\$w|))$ the two words begin with different letters. So the solution begins with this one. Its pairs, up to the end, have upper words that do not end with $*$, and lower words that end with $*$, except the pair with $\diamond$. So this one is used. Up to its first use both rows are equal, since $\diamond$ occurs in no other pair and only once in each word. Now delete all letters $*$ and the pair with $\diamond$. If the special first pair is used in the middle too, it becomes the first pair of the first step there. What remains is a solution of the first step's list that begins with the first pair. By the third step $w\Rightarrow z$.
+
+  *Step 5.* The alphabet $\{0,1\}$ is enough, and the theorem holds. Let $a_1,\ldots,a_N$ be the letters that occur, and replace $a_i$ by $0^i1$. Different words become different words, because the letters $1$ show where the parts end. So a sequence is a solution for the new pairs exactly if it is one for the old pairs. An algorithm for all correspondence problems over $\{0,1\}$ would therefore decide for every nonempty $w$ whether $w\Rightarrow z$. This contradicts [[logic.diagonal.rewriting]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.post
+requires:
+- atom: logic.diagonal.rewriting
+  capability: apply
+  reason: Translate the question whether a word can be reached into tiles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'Consider the following pairs: the *first pair* $(\$,\ \$w|)$; the pairs $(a,a)$ for $a\in A$ and $(|,|)$;
+    the pairs $(u,v)$ for the rules $u\to v$; and the *last pair* $(z|\$,\ \$)$.'
+  title: The tiles
+- id: s2
+  output: If $w\Rightarrow z$, there is a solution that begins with the first pair.
+  title: From steps to a solution
+  after:
+  - s1
+- id: s3
+  output: If there is a solution that begins with the first pair, then $w\Rightarrow z$.
+  title: From a solution to steps
+  after:
+  - s1
+- id: s4
+  output: There is a list of pairs that can be computed from $w$ and has a solution exactly if $w\Rightarrow z$.
+  title: The first tile
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The alphabet $\{0,1\}$ is enough, and the theorem holds.
+  title: Two letters are enough
+  after:
+  - s4
+hypotheses:
+- hypothesis: the rules have nonempty words on both sides
+  used_in:
+  - s3
+- hypothesis: the sequence must not be empty
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/Post.lean
+  declaration: Arche.Lessons.MachinesAndEquations.Post.cert
+  scope: 'The full statement over {0,1}: the predicate "has a solution" on finite lists of pairs of words is not
+    computable. The five steps are followed with the same tiles, the comparison of the numbers of letters |, the
+    letters * and ⋄, and the code 0^i 1. That the tiles can be computed from w, for the fixed rules and z, is proved.
+    The example of the statement is checked in Shared.lean.'

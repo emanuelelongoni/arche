@@ -1,0 +1,46 @@
+id: logic.diagonal.diophantine
+kind: definition
+cluster: logic-diagonal
+status: draft
+title: Diophantine sets
+gist: A set of numbers is Diophantine if membership means that an equation with whole coefficients has a solution.
+body: |-
+  A set $S\subseteq\mathbb N^n$ is *Diophantine* if there are $m\ge0$ and a polynomial $P$ with integer coefficients in $n+m$ variables such that for all $x\in\mathbb N^n$
+  $$x\in S\iff P(x,y)=0\ \text{ for some }y\in\mathbb N^m.$$
+  A relation between numbers is Diophantine if the set of the tuples that satisfy it is, and a function is if its graph is.
+
+  *Simple examples*
+
+  - $x\le z$ means $x+y=z$ for some $y$, and $x<z$ means $x+y+1=z$.
+  - $x$ divides $z$ if $xy=z$ for some $y$.
+  - $x\equiv z$ modulo $w$ means $(x-z)^2=w^2y^2$ for some $y$.
+  - $x$ is not a prime number and $x\geq 2$ if $x=(y+2)(z+2)$ for some $y,z$.
+
+  *Rules*
+
+  If $S$ and $S'$ are given by $P(x,y)$ and $P'(x,y')$, then $S\cap S'$ is given by $P(x,y)^2+P'(x,y')^2$, and $S\cup S'$ by the product $P(x,y)P'(x,y')$. If $S\subseteq\mathbb N^{n+1}$ is Diophantine, so is the set of all $x\in\mathbb N^n$ with $(x,z)\in S$ for some $z$. So conditions that are formed from Diophantine relations with "and", "or" and "there is" are Diophantine. In them polynomials and Diophantine functions may be inserted for variables. "Not" and "for all" are not among these rules.
+
+  *Whole numbers in place of natural numbers*
+
+  It makes no difference if one asks for solutions $y$ in $\mathbb Z$. An integer is a difference of two natural numbers, and by Lagrange's theorem a natural number is a sum of four squares of integers.
+
+  *An easy direction*
+
+  Every Diophantine set $S\subseteq\mathbb N$ is listable: a program goes through all pairs $(x,y)$ and tests whether $P(x,y)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Compare with the sets that a program can list.
+parts:
+- id: simple-examples
+  title: Simple examples
+- id: rules
+  title: Rules
+- id: whole-numbers-in-place-of-natural-numbers
+  title: Whole numbers in place of natural numbers
+- id: an-easy-direction
+  title: An easy direction

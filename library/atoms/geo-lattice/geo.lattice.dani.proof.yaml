@@ -1,0 +1,95 @@
+id: geo.lattice.dani.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Balance the two coordinates
+gist: A vector whose two coordinates have a small product different from zero is shortest when their absolute values
+  are equal, and then it is short.
+body: |-
+  *The idea*
+
+  For a vector of $\Lambda_t(x)$ the product of its two coordinates is $q(qx-p)$ at all times. If the product is not $0$, the vector is shortest at the one real time at which both coordinates have the same absolute value, and then its length is determined by the product. Before this time it is shortened, and after it stretched. The time may be negative. If $qx=p$ and $q\ne0$, the vector is shortened for ever.
+
+  *The argument*
+
+  Let $\lambda_t$ be the smallest length of a vector of $\Lambda_t(x)$ different from $0$.
+
+  *Step 1.* The lattices $\Lambda_t(x)$, $t\ge0$, stay in a compact set if and only if there is $\delta>0$ with $\lambda_t\ge\delta$ for all $t\ge0$. If $t_k\ge0$, then no subsequence of $\Lambda_{t_k}(x)$ converges if and only if $\lambda_{t_k}\to0$. Both claims follow from [[geo.lattice.mahler]]. For the second one apply it to the sets of the members of subsequences: if $\lambda_{t_k}$ does not tend to $0$, there is a subsequence with a positive lower bound, and this one has a convergent subsequence. If a subsequence converges to a lattice, each sequence of its members has a subsequence that is constant or converges to the same lattice. So the set of its members satisfies (a) of that theorem, and its $\lambda$ have a positive lower bound.
+
+  *Step 2.* If $|qx-p|\ge\frac\kappa q$ for all $q\ge1$ and $p$, then $\lambda_t\ge\min(1,\sqrt{2\kappa})$ for all $t\ge0$. A vector with $q=0$ has the length $e^t|p|\ge1$ for $p\ne0$. Let $q\ne0$. We may assume $q\ge1$, since a vector and its negative have the same length. The square of the length is
+  $$e^{2t}(qx-p)^2+e^{-2t}q^2\ge2|q(qx-p)|\ge2\kappa.$$
+
+  *Step 3.* If $0<\delta\le1$ and $\lambda_t\ge\delta$ for all $t\ge0$, then $|qx-p|\ge\frac{\delta^2}{2q}$ for all $q\ge1$ and $p$. Let $u=|qx-p|$. If $u=0$, the length of the vector is $e^{-t}q$, which is smaller than $\delta$ for large $t$. So $u>0$. If $u>q$, then $u>1\ge\frac{\delta^2}{2q}$. Otherwise there is $t\ge0$ with $e^{2t}=\frac qu$. At this time both coordinates have the absolute value $\sqrt{qu}$, so $2qu\ge\lambda_t^2\ge\delta^2$. With the second step this proves (a).
+
+  *Step 4.* If $x=\frac pq$ with $q\ge1$, then $\lambda_t\to0$ for $t\to\infty$. The vector for $q$ and $p$ is $(0,e^{-t}q)$.
+
+  *Step 5.* If $\lambda_t\to0$ for $t\to\infty$, then $x$ is rational. There is $t_0$ with $\lambda_t<1$ for all $t\ge t_0$. For a pair $v=(p,q)\in\mathbb Z^2$ different from $(0,0)$ without a common divisor greater than $1$ let $U_v$ be the set of the $t\ge t_0$ at which the vector for $p,q$ is shorter than $1$. The length depends continuously on $t$, so $U_v$ is open in $[t_0,\infty)$. Each $t\ge t_0$ belongs to some $U_v$, because a shortest vector has no common divisor in $p$ and $q$. Let $t\in U_v\cap U_{v'}$. The determinant of the two vectors is $\pm(pq'-p'q)$, which is an integer, and its absolute value is at most the product of the lengths, so smaller than $1$. So it is $0$, and $v'=\pm v$. So the sets $U_v$, with one $v$ taken from each pair $\pm v$, are disjoint and open and cover the interval $[t_0,\infty)$. An interval is connected, so $U_v=[t_0,\infty)$ for one $v=(p,q)$. Then $e^t|qx-p|<1$ for all $t\ge t_0$, hence $qx=p$. If $q=0$, then $p=0$, which is excluded. So $x=\frac pq$. With the first and the fourth step this proves (b). $\blacksquare$
+
+  *Remarks*
+
+  The fifth step shows more. If $x$ is irrational, there are arbitrarily large $t$ with $\lambda_t\ge1$. The shortest vectors belong to best approximations in the following sense. If the vector for $q\ge1$ and $p$ is a shortest one at some time, then $|q'x-p'|>|qx-p|$ for all integers $p'$ and $1\le q'<q$. Otherwise the vector for $q'$ and $p'$ would be shorter. At the beginning a vector with $q=0$ may be the shortest.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: geo.lattice.dani
+requires:
+- atom: geo.lattice.mahler
+  capability: apply
+  reason: Translate compactness into a lower bound for the shortest vectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The lattices $\Lambda_t(x)$, $t\ge0$, stay in a compact set if and only if there is $\delta>0$ with $\lambda_t\ge\delta$
+    for all $t\ge0$.
+  title: Compactness and short vectors
+- id: s2
+  output: If $|qx-p|\ge\frac\kappa q$ for all $q\ge1$ and $p$, then $\lambda_t\ge\min(1,\sqrt{2\kappa})$ for all
+    $t\ge0$.
+  title: Badly approximable numbers have no short vectors
+  after:
+  - s1
+- id: s3
+  output: If $0<\delta\le1$ and $\lambda_t\ge\delta$ for all $t\ge0$, then $|qx-p|\ge\frac{\delta^2}{2q}$ for all
+    $q\ge1$ and $p$.
+  title: Bounded lattices give a bound for the approximation
+  after:
+  - s1
+- id: s4
+  output: If $x=\frac pq$ with $q\ge1$, then $\lambda_t\to0$ for $t\to\infty$.
+  title: Rational numbers
+  after:
+  - s1
+- id: s5
+  output: If $\lambda_t\to0$ for $t\to\infty$, then $x$ is rational.
+  title: Irrational numbers
+  after:
+  - s1
+hypotheses:
+- hypothesis: x is a real number
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: only times t ≥ 0 are considered
+  used_in:
+  - s2
+  - s3
+  note: For negative times the vector with q = 0 and p = 1 becomes short for every x.
+lean:
+  path: lean/Arche/Lessons/IntervalAndLattices/Dani.lean
+  declaration: Arche.Lessons.IntervalAndLattices.Dani.cert
+  scope: 'Parts (a) and (b) for every real x, the covolume 1, and the description of Λ_t(x) as an image of Λ_0(x).
+    The five steps are followed: Mahler''s criterion for sequences of times, the inequality between the two means,
+    the balanced time with e^(2t) = q/u, rational numbers, and the connectedness of [t₀,∞) with primitive vectors.
+    In the first step, a convergent subsequence excludes λ → 0 by the lemma of step 4 of Mahler''s proof, not by
+    the set of its members. The examples of the statement are the theorems golden, liouville and returns of the
+    same file; irrationality of the golden ratio and Liouville''s estimate are Mathlib''s. The phrase "farther and
+    farther away" is formalised as: along some sequence of times tending to infinity no subsequence converges.'

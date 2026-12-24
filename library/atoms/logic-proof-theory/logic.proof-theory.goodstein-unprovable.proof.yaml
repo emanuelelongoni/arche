@@ -1,0 +1,59 @@
+id: logic.proof-theory.goodstein-unprovable.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: The sequences are too long
+gist: Every function that arithmetic knows to be total is bounded by one of the functions E, and the lengths of
+  Goodstein's sequences are not.
+body: |-
+  *The idea*
+
+  A proof in arithmetic would contain a bound for the length of the sequences. The lengths grow too fast for any such bound.
+
+  *The argument*
+
+  *Step 1.* The sentence $\forall x\,\exists y\ g(x,y)=0$ cannot be proved in $\mathrm{PA}$. Suppose that it can. By [[logic.proof-theory.provably-total]] there are $\beta<\varepsilon_0$ and $n_0$ such that for each $n\ge n_0$ the sequence that starts with $n$ reaches $0$ after at most $E(\beta,n)$ steps. By part (e) of [[logic.sets.goodstein-length]] there are infinitely many $n$ for which it needs more than $E(\beta,n)$ steps. This is a contradiction.
+
+  *Step 2.* For each $n$ the sentence $\exists y\ g(\overline n,y)=0$ can be proved in $\mathrm{PA}$. The sequence that starts with $n$ reaches $0$ at some index $m$. So the equation $g(\overline n,\overline m)=0$ is true. A true equation without variables can be proved from the defining equations of the function symbols, by computing both sides. $\blacksquare$
+
+  *Remarks*
+
+  The proof of Goodstein's theorem uses that there is no infinite descending sequence of ordinals smaller than $\varepsilon_0$. So this fact cannot be proved in $\mathrm{PA}$ either, for descending sequences that are given by primitive recursive functions with a parameter.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.proof-theory.goodstein-unprovable
+requires:
+- atom: logic.proof-theory.provably-total
+  capability: apply
+  reason: Bound the length of the sequences if there were a proof.
+- atom: logic.sets.goodstein-length
+  capability: apply
+  reason: Find sequences that are longer than the bound.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sentence $\forall x\,\exists y\ g(x,y)=0$ cannot be proved in $\mathrm{PA}$.
+  title: No proof for all numbers
+- id: s2
+  output: For each $n$ the sentence $\exists y\ g(\overline n,y)=0$ can be proved in $\mathrm{PA}$.
+  title: A proof for each number
+hypotheses:
+- hypothesis: g(x,y) = 0 says that the sequence has reached 0 at the index y at the latest
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/OrdinalsAndArithmetic/GoodsteinUnprovable.lean
+  declaration: Arche.Lessons.OrdinalsAndArithmetic.GoodsteinUnprovable.goodsteinUnprovable
+  scope: 'For every symbol g as in the statement: the sentence is true, PA does not prove it, and PA proves each
+    instance ∃y g(n,y)=0, where the values are computed inside PA from the defining equations. Also proved, though
+    the prose does not argue it: such a symbol exists (GoodsteinFunction.lean). The remark on descending sequences
+    of ordinals is not formalised.'

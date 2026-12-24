@@ -1,0 +1,26 @@
+id: logic.forcing.cardinals
+kind: statement
+cluster: logic-forcing
+status: draft
+title: The countable chain condition preserves cardinals
+gist: If the conditions satisfy the countable chain condition, then every value of a new function lies in a countable
+  set that was known before.
+body: |-
+  Let $M$, $P$ be as in [[logic.forcing.names]], let $G$ be generic over $M$, and suppose that "$P$ satisfies the countable chain condition" is true in $M$.
+
+  (a) Let $X,Y\in M$, and let $f:X\to Y$ be a function in $M[G]$. There is a function $F\in M$ on $X$ such that for every $x\in X$ the set $F(x)\subseteq Y$ is countable in $M$ and $f(x)\in F(x)$.
+
+  (b) An ordinal is a cardinal number in $M$ exactly if it is one in $M[G]$. So $\aleph_\alpha^M=\aleph_\alpha^{M[G]}$ for all ordinals $\alpha\in M$.
+
+  Here an ordinal $\kappa$ is a cardinal number if there is no surjective map from a smaller ordinal onto $\kappa$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.names
+  capability: read
+  reason: Use names and generic extensions.
+- atom: logic.forcing.order
+  capability: read
+  reason: Use antichains.

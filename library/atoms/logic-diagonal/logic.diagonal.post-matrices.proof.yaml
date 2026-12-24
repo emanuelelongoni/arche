@@ -1,0 +1,67 @@
+id: logic.diagonal.post-matrices.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Words as numbers in base three
+gist: Writing one word after another is an affine map of numbers, and a matrix can carry out two such maps at the
+  same time.
+body: |-
+  *The idea*
+
+  If a word is read as a number, then to append a word means to multiply by a power of the base and to add. Such maps can be written as matrices, and joining words becomes the product of matrices.
+
+  *The argument*
+
+  *Step 1.* For words over $\{1,2\}$ let $|a_1\cdots a_r|=r$ and $\sigma(a_1\cdots a_r)=\sum_{i=1}^ra_i3^{r-i}$, with $\sigma=0$ for the empty word; then $\sigma(uu')=\sigma(u)3^{|u'|}+\sigma(u')$, and different words have different numbers. The formula is clear. Let $u=a_1\cdots a_r$. The number $\sigma(u)$ has the digits $a_1,\ldots,a_r$ in base $3$, and none of them is $0$. So it determines the word.
+
+  *Step 2.* For words $u,v,u',v'$ over $\{1,2\}$ we have $M(u,v)M(u',v')=M(uu',vv')$, where
+  $$M(u,v)=\begin{pmatrix}3^{|u|}&0&0\\0&3^{|v|}&0\\\sigma(u)&\sigma(v)&1\end{pmatrix}.$$
+  The last row of the product is $(\sigma(u)3^{|u'|}+\sigma(u'),\ \sigma(v)3^{|v'|}+\sigma(v'),\ 1)$, and the other rows are clear. Use the first step.
+
+  *Step 3.* The theorem holds. Let a correspondence problem over $\{0,1\}$ be given. Write $1$ and $2$ for the letters $0$ and $1$, and let $M_i=M(u_i,v_i)$. By the second step $M_{i_1}\cdots M_{i_m}=M(u_{i_1}\cdots u_{i_m},v_{i_1}\cdots v_{i_m})$. The first two entries of its last row are equal exactly if the two words are equal, by the first step. So an algorithm as described would decide all correspondence problems over $\{0,1\}$, against [[logic.diagonal.post]]. $\blacksquare$
+
+  *Remarks*
+
+  Paterson has shown, also with Post's problem, that no algorithm decides for finitely many $3\times3$ matrices with entries in $\mathbb Z$ whether the zero matrix is a product of them. We quote this.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.post-matrices
+requires:
+- atom: logic.diagonal.post
+  capability: apply
+  reason: Encode each pair of words in one matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For words over $\{1,2\}$ let $|a_1\cdots a_r|=r$ and $\sigma(a_1\cdots a_r)=\sum_{i=1}^ra_i3^{r-i}$, with
+    $\sigma=0$ for the empty word; then $\sigma(uu')=\sigma(u)3^{|u'|}+\sigma(u')$, and different words have different
+    numbers.
+  title: Joining words
+- id: s2
+  output: For words $u,v,u',v'$ over $\{1,2\}$ we have $M(u,v)M(u',v')=M(uu',vv')$, where $M(u,v)=\begin{pmatrix}3^{|u|}&0&0\\0&3^{|v|}&0\\\sigma(u)&\sigma(v)&1\end{pmatrix}$.
+  title: The matrices
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s2
+hypotheses:
+- hypothesis: the entries are natural numbers
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/Matrices.lean
+  declaration: Arche.Lessons.MachinesAndEquations.Matrices.cert
+  scope: 'The full statement for finite lists of 3×3 matrices over ℕ. The three steps are followed: σ and its digits
+    in base 3, M(u,v)M(u'',v'') = M(uu'',vv''), and the reduction from Post''s problem, with a proof that the matrices
+    can be computed from the tiles. The remark on Paterson''s theorem, which the prose only quotes, is not formalised.'

@@ -1,0 +1,78 @@
+id: logic.diagonal.rewriting.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: A carriage that runs along the word
+gist: The registers of a machine are blocks of strokes, and one symbol runs to the right block, changes it and runs
+  back.
+body: |-
+  *The idea*
+
+  A word can hold the contents of all registers, written as strokes. A rule only sees a few neighbouring letters. So a special letter, which stands for the current line, has to travel to the register that is to be changed.
+
+  *The argument*
+
+  By [[logic.diagonal.halting-listable]] and [[logic.diagonal.register-machine]] there is a register machine with the registers $R_1,\ldots,R_k$ and the lines $1,\ldots,l$ for which no algorithm decides for every $x$ whether it stops if it is started with $x$ in $R_1$ and $0$ in the other registers. We describe the line $i$ with the contents $r_1,\ldots,r_k$ by the word
+  $$[\,q_i\,1^{r_1}\#\,1^{r_2}\#\cdots1^{r_k}\#\,],$$
+  where $1^r$ is a sequence of $r$ letters $1$.
+
+  *Step 1.* The alphabet consists of $[$, $]$, $1$, $\#$, and the letters $q_i$, $b_i$ for $1\le i\le l$ and $p_{i,c}$ for $1\le i<l$ and $1\le c\le k$, and the rules are the following. For every line $i<l$ that concerns the register $R_j$:
+
+  - $q_i\to p_{i,1}$, and for $c<j$ the rules $p_{i,c}1\to1p_{i,c}$ and $p_{i,c}\#\to\#p_{i,c+1}$,
+  - if the line is $R_j+1\to a$: $\ p_{i,j}\to b_a1$,
+  - if the line is $R_j-1\to a\mid b$: $\ p_{i,j}1\to b_a$ and $p_{i,j}\#\to b_b\#$.
+
+  For every line $i$ the rules $1b_i\to b_i1$, $\ \#b_i\to b_i\#$ and $[\,b_i\to[\,q_i$. For the last line $q_l1\to q_l$ and $q_l\#\to q_l$.
+
+  We call $q_i,b_i,p_{i,c}$ *carriages*. Each rule has exactly one carriage on each side. So a word with exactly one carriage keeps this property.
+
+  *Step 2.* From the word for a line $i<l$ and contents $r_1,\ldots,r_k$ exactly one sequence of steps leads on, and it reaches the word for the next line and the new contents. The carriage $q_i$ becomes $p_{i,1}$ and moves to the right. It becomes $p_{i,c}$ when it has passed $c-1$ letters $\#$. As $p_{i,j}$ it stands directly before the block of $R_j$. There it adds a stroke, or removes one if there is one, or sees $\#$ and changes nothing. It becomes $b_a$ or $b_b$, moves to the left as far as $[$ and becomes $q_a$ or $q_b$. In each of these situations exactly one rule can be applied, because the carriage and its neighbours determine the rule.
+
+  *Step 3.* The machine started with $x$ stops exactly if $w_x\Rightarrow z$, where $w_x$ is the word for the line $1$ with $x$ in $R_1$ and $0$ in the other registers, and $z=[\,q_l\,]$. If it stops, the second step leads to a word with $q_l$ after $[$. Then the last rules remove all letters between $q_l$ and $]$. If it does not stop, the only possible sequence of steps from $w_x$ goes through the words of all its situations without end, and the letter $q_l$ never occurs. As $w_x$ can be computed from $x$, an algorithm that decides whether $w\Rightarrow z$ would decide for which $x$ the machine stops. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.rewriting
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: Take a machine that stops exactly for the members of a set that is not decidable.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: Use a listable set that is not decidable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The alphabet consists of $[$, $]$, $1$, $\#$, and the letters $q_i$, $b_i$ for $1\le i\le l$ and $p_{i,c}$
+    for $1\le i<l$ and $1\le c\le k$, and the rules are the following.
+  title: The rules
+- id: s2
+  output: From the word for a line $i<l$ and contents $r_1,\ldots,r_k$ exactly one sequence of steps leads on, and
+    it reaches the word for the next line and the new contents.
+  title: One step of the machine
+  after:
+  - s1
+- id: s3
+  output: The machine started with $x$ stops exactly if $w_x\Rightarrow z$, where $w_x$ is the word for the line
+    $1$ with $x$ in $R_1$ and $0$ in the other registers, and $z=[\,q_l\,]$.
+  title: The end
+  after:
+  - s2
+hypotheses:
+- hypothesis: the rules may depend only on the machine
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/Rewriting.lean
+  declaration: Arche.Lessons.MachinesAndEquations.Rewriting.cert
+  scope: 'The full statement: a finite alphabet, a finite list of rules with nonempty sides and a nonempty z such
+    that no algorithm decides for nonempty w whether w ⇒ z. The rules are those of the atom, and the three steps
+    are followed: at most one step is possible from a word with one carriage (none from [q_l]), and one exists along
+    the simulation of a line before the last, one step of the machine is at least one step of the rewriting, and
+    a word that leads to [q_l] has no endless sequence of steps. The last fact replaces the remark that q_l never
+    occurs. That w_x can be computed from x is proved.'

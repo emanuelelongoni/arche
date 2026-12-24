@@ -6,7 +6,7 @@ about:
 capability: explain
 form: choice
 question: |-
-  Step 2 of the proof is stated for a subgroup $H$. In the group $\mathbb{Z}/4$ under addition let $N = \lbrace 0, 2 \rbrace$, with cosets $N$ and $1 + N = \lbrace 1, 3 \rbrace$. Which one of the following subsets $S$ of $\mathbb{Z}/4$ satisfies $N \cap S = \lbrace 0 \rbrace$ and nevertheless has two different elements in one coset of $N$?
+  Suppose that we take any subset $S$ in place of a subgroup $H$. In the group $\mathbb{Z}/4$ under addition let $N = \lbrace 0, 2 \rbrace$, with cosets $N$ and $1 + N = \lbrace 1, 3 \rbrace$. Which one of the following subsets $S$ of $\mathbb{Z}/4$ satisfies $N \cap S = \lbrace 0 \rbrace$ and nevertheless has two different elements in one coset of $N$?
 choice:
   multiple: false
   options:
@@ -16,7 +16,7 @@ choice:
   - '$S = \lbrace 0, 1, 2 \rbrace$'
   answer: [2]
 explanation: |-
-  For $S = \lbrace 0, 1, 3 \rbrace$ the intersection $N \cap S$ is $\lbrace 0 \rbrace$, and the coset $1 + N$ contains the two elements $1$ and $3$ of $S$. Step 2 would pass from these two elements to their difference $3 - 1 = 2$, which lies in $N$, and would need it to lie in $S$. It does not: $S$ is not closed under subtraction, so it is not a subgroup. That is the place where Step 2 uses that $H$ is a subgroup.
+  For $S = \lbrace 0, 1, 3 \rbrace$ the intersection $N \cap S$ is $\lbrace 0 \rbrace$, and the coset $1 + N$ contains the two elements $1$ and $3$ of $S$. Their difference $3 - 1 = 2$ lies in $N$. For a subgroup it would also lie in $S$. But $S$ is not closed under subtraction.
 
   Of the others, $\lbrace 0, 1 \rbrace$ has one element in each coset; and $\lbrace 0, 2 \rbrace$ and $\lbrace 0, 1, 2 \rbrace$ both contain $2$, so their intersection with $N$ is $N$, not $\lbrace 0 \rbrace$.
 lean:

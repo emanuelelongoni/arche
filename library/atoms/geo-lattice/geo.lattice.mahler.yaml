@@ -1,0 +1,31 @@
+id: geo.lattice.mahler
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Mahler's compactness criterion
+gist: 'Lattices of a fixed volume can degenerate in only one way: they acquire very short vectors.'
+body: |-
+  Let $n\ge1$. We say that lattices $L_1,L_2,\ldots$ in $\mathbb R^n$ *converge* to a lattice $L$ if there are bases $v_1^{(k)},\ldots,v_n^{(k)}$ of $L_k$ and a basis $v_1,\ldots,v_n$ of $L$ with $v_i^{(k)}\to v_i$ for each $i$. For a lattice $L$ let $\lambda(L)$ be the smallest length of a vector of $L$ different from $0$.
+
+  Let $D>0$ and let $\mathcal S$ be a nonempty set of lattices in $\mathbb R^n$, all with the covolume $D$. The following are equivalent.
+
+  (a) Each sequence in $\mathcal S$ has a subsequence that converges to a lattice.
+
+  (b) There is $\delta>0$ with $\lambda(L)\ge\delta$ for all $L\in\mathcal S$.
+
+  The limits in (a) also have the covolume $D$.
+
+  *In the language of matrices*
+
+  For $D=1$ a basis with determinant $1$ is a matrix $g\in SL_n(\mathbb R)$, and by [[geo.lattice.basis-change]] two such matrices give the same lattice exactly if $g'=g\gamma$ with $\gamma\in SL_n(\mathbb Z)$. So the set of the lattices of covolume $1$ is the quotient $SL_n(\mathbb R)/SL_n(\mathbb Z)$. This space is not compact for $n\ge2$: the lattices with the bases $\frac1ke_1,ke_2,e_3,\ldots,e_n$ contain vectors of length $\frac1k$, so by the theorem they have no convergent subsequence. The criterion describes the subsets with compact closure.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Use lattices, their bases and the covolume.
+parts:
+- id: in-the-language-of-matrices
+  title: In the language of matrices

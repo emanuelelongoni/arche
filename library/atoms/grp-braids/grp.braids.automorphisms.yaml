@@ -1,0 +1,26 @@
+id: grp.braids.automorphisms
+kind: definition
+cluster: grp-braids
+status: draft
+title: Artin's automorphisms of the free group
+gist: Every braid acts on a free group by sending each generator to a conjugate of a generator.
+body: |-
+  Let $F_n$ be the free group on $x_1,\ldots,x_n$. For $1\le i\le n-1$ let $s_i:F_n\to F_n$ be the homomorphism with
+  $$s_i(x_i)=x_{i+1},\qquad s_i(x_{i+1})=x_{i+1}^{-1}x_ix_{i+1},\qquad s_i(x_j)=x_j\ \ (j\ne i,i+1).$$
+  It has the inverse with $x_{i+1}\mapsto x_i$ and $x_i\mapsto x_ix_{i+1}x_i^{-1}$, so it is an automorphism. We have $s_i(x_ix_{i+1})=x_ix_{i+1}$, and therefore
+  $$s_i(x_1x_2\cdots x_n)=x_1x_2\cdots x_n.$$
+
+  The $s_i$ satisfy Artin's relations. For $|i-j|\ge2$ this is clear. For $j=i+1$ both $s_is_{i+1}s_i$ and $s_{i+1}s_is_{i+1}$ map $x_i$ to $x_{i+2}$ and $x_{i+1}$ to $x_{i+2}^{-1}x_{i+1}x_{i+2}$. They fix the product $x_ix_{i+1}x_{i+2}$, so they agree on $x_{i+2}$ as well.
+
+  So there is a homomorphism from $B_n$ to the group of automorphisms of $F_n$ with $\sigma_i\mapsto s_i$. We write $\beta(w)$ for the image of $w\in F_n$ under the automorphism that belongs to $\beta$. Then $(\beta\gamma)(w)=\beta(\gamma(w))$. For every $\beta\in B_n$ and every $i$ the element $\beta(x_i)$ is a conjugate of $x_{p(\beta)(i)}$, since this is true for the generators and their inverses. And $\beta$ fixes $x_1x_2\cdots x_n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.braid-group
+  capability: read
+  reason: Know the braid relations.
+- atom: grp.free.universal-property
+  capability: apply
+  reason: Define homomorphisms on a free group by the images of the generators.

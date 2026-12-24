@@ -1,0 +1,27 @@
+id: grp.braids.braid-group
+kind: definition
+cluster: grp-braids
+status: draft
+title: Braid groups
+gist: The braid group has one generator for each crossing of neighbouring strands, and two simple kinds of relations.
+body: |-
+  Let $n\ge1$. The *braid group* $B_n$ has the generators $\sigma_1,\ldots,\sigma_{n-1}$ and *Artin's relations*
+  $$\sigma_i\sigma_{i+1}\sigma_i=\sigma_{i+1}\sigma_i\sigma_{i+1}\quad(1\le i\le n-2),\qquad\sigma_i\sigma_j=\sigma_j\sigma_i\quad(|i-j|\ge2).$$
+  So $B_1$ is trivial, and $B_2$ is infinite cyclic with the generator $\sigma_1$. The *positive braid monoid* $B_n^+$ is the monoid with the same generators and relations. Its elements are words in the $\sigma_i$ without inverses, where two words are equal if one becomes the other by finitely many applications of the relations inside the word.
+
+  *Pictures.* A word stands for $n$ strands that run from left to right. The letter $\sigma_i$ lets the strands in the positions $i$ and $i+1$ cross once, and $\sigma_i^{-1}$ is the crossing with upper and lower strand exchanged. We choose the pictures so that $\sigma_i$ is a positive crossing if both strands are directed from left to right. Artin proved that two words describe the same element of $B_n$ exactly if the strands in space can be deformed into each other with fixed ends, always running from left to right. This theorem explains the definition. It is not proved here and not used in proofs about $B_n$.
+
+  *Two homomorphisms.* The relations hold for the transpositions $(i\ \,i{+}1)$ and for the number $1$ in $\mathbb Z$. So there are homomorphisms
+  $$p:B_n\to S_n,\ \ p(\sigma_i)=(i\ \,i{+}1),\qquad e:B_n\to\mathbb Z,\ \ e(\sigma_i)=1.$$
+  Permutations are multiplied as maps, so $p(\beta\gamma)=p(\beta)\circ p(\gamma)$. The kernel $P_n$ of $p$ is the *pure braid group*. The number $e(\beta)$ is the *exponent sum*. On $B_n^+$ it is the number of letters, the *length*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.free.presentation
+  capability: read
+  reason: Know groups that are given by generators and relations.
+- atom: grp.free.symmetric-group-presentation
+  capability: read
+  reason: Know the symmetric group as a group with similar relations.

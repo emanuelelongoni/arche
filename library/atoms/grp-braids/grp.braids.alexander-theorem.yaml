@@ -1,0 +1,23 @@
+id: grp.braids.alexander-theorem
+kind: statement
+cluster: grp-braids
+status: draft
+title: Every link is a closed braid
+gist: Any oriented link can be deformed so that all its parts run around one straight line in the same direction.
+body: |-
+  In this statement a *link* is a union of finitely many disjoint closed polygons in $\mathbb R^3$ with a direction on each of them. An *elementary deformation* replaces a side $PQ$ of a link by the two sides $PC$ and $CQ$ of a triangle $PQC$ that meets the link only in the side $PQ$, or does the reverse. A link is a *closed braid* around a straight line $a$ that it does not meet if every side runs around $a$ in the positive direction, that is, if the angle around $a$ increases along each side.
+
+  Every link can be transformed into a closed braid by finitely many elementary deformations. (Alexander)
+
+  A closed braid with axis $a$ meets each half-plane that is bounded by $a$ in the same number $n$ of points. If it is cut along one half-plane, it becomes a braid with $n$ strands, and the link arises from this braid by joining the right ends to the left ends. By Reidemeister's theorem, which is quoted in [[top.knots.diagram]], links that are connected by elementary deformations have equivalent diagrams.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Know links and their diagrams.
+- atom: grp.braids.braid-group
+  capability: read
+  reason: Know the pictures of braids.

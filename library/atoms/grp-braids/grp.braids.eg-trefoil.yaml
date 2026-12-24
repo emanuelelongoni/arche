@@ -1,0 +1,31 @@
+id: grp.braids.eg-trefoil
+kind: example
+cluster: grp-braids
+status: draft
+title: The trefoil as a closed braid
+gist: The third power of one crossing of two strands closes to the trefoil, and both polynomials can be computed
+  in a few lines.
+body: |-
+  Let $\beta=\sigma_1^3\in B_2$. If the ends are joined, the result is a trefoil with three positive crossings.
+
+  *The Burau representation.* The classes of $\binom10$ and $-\binom01$ in $\Lambda^2/\Lambda\mathbf1$ agree. The matrix $B(\sigma_1)$ maps $\binom10$ to $\binom0t$. So $\bar B(\sigma_1)=-t$ and $\bar B(\beta)=-t^3$. Hence $1+t^3=(1+t)P_\beta$ and
+  $$P_\beta=1-t+t^2.$$
+
+  *The Jones polynomial.* In $TL_2$ let $e=e_1$. The element $A+A^{-1}e$ acts on $e$ as the factor $A+A^{-1}\delta=-A^{-3}$. So
+  $$\theta(\beta)=(A+A^{-1}e)^3=A^3-\frac{A^{-9}+A^3}\delta\,e.$$
+  With $\operatorname{tr}_2(1)=\delta^2$ and $\operatorname{tr}_2(e)=\delta$ we get
+  $$\operatorname{tr}_2(\theta(\beta))=A^3\delta^2-A^{-9}-A^3=A^7+A^3+A^{-1}-A^{-9}.$$
+  Since $e(\beta)=3$, we divide by $-A^9\delta$. The result is
+  $$J(\beta)=A^{-4}+A^{-12}-A^{-16}.$$
+  With $A=t^{-1/4}$ this is $t+t^3-t^4$. It changes if $A$ is replaced by $A^{-1}$. So this trefoil is not equivalent to its mirror image.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.burau
+  capability: apply
+  reason: Compute a determinant for a braid with two strands.
+- atom: grp.braids.jones
+  capability: apply
+  reason: Compute a trace for a braid with two strands.

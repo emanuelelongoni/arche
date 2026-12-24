@@ -22,9 +22,9 @@ source:
 references: []
 proves: grp.cohomology.baer-sum
 requires:
-- atom: grp.extensions.group-from-cocycle
+- atom: grp.extensions.factor-set
   capability: apply
-  reason: It gives the correspondence between classes of cocycles and extensions that part (c) uses.
+  reason: The class of the factor set does not depend on the section, and equivalent extensions have the same class.
 parts:
 - id: argument
   title: The argument
@@ -45,3 +45,11 @@ hypotheses:
 - hypothesis: Both extensions induce the same action of $Q$ on $A$
   used_in:
   - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/LowDegree/BaerSum.lean
+  declaration: Arche.Lessons.LowDegree.BaerSum.baerSum
+  scope: Parts (a), (b) and (c) for arbitrary groups Q and Q-modules A, with E ×_Q E', D, the quotient, the section
+    x ↦ [(s(x), s'(x))] and its factor set built as in Steps 1 to 4. H²(Q,A) is normalised cocycles modulo coboundaries
+    of normalised cochains; the bijection between classes and extensions up to equivalence, which the prose cites,
+    is proved as well.

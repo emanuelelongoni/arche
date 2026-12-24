@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* If $sf\sim0$, there is a quasi-isomorphism $t$ with $ft\sim0$. Let $h:X^n\to Y'^{n-1}$ with $sf=dh+hd$. Let $W=C(s)[-1]$, that is, $W^n=Y^n\oplus Y'^{n-1}$ with $d(y,y')=(dy,-s(y)-dy')$. The map $g(x)=(f(x),-h(x))$ is a map of complexes $X\to W$, since $-sf(x)+dh(x)=-h(dx)$. The projection $\pi:W\to Y$ satisfies $\pi g=f$. By Step 1, applied to $g:X\to W$ and the quasi-isomorphism $0\to W$, which is one because $W$ has no cohomology, there is a quasi-isomorphism $t:X'\to X$ with $gt\sim0$. Then $ft=\pi gt\sim0$.
 
-  *Step 3.* Roofs can be composed, and they describe all morphisms of $D(\mathcal A)$. For the roofs $fs^{-1}$ with $s:X'\to X$, $f:X'\to Y$ and $gt^{-1}$ with $t:Y'\to Y$, $g:Y'\to Z$, Step 1 gives a quasi-isomorphism $t'$ and a map $f'$ with $ft'\sim tf'$. In every category in which quasi-isomorphisms are invertible, $gt^{-1}fs^{-1}=gf'(st')^{-1}$. So every product of maps and inverses of quasi-isomorphisms is a single roof. Call $fs^{-1}$ and $f_1s_1^{-1}$ equal if there are $u,u_1$ with $su\sim s_1u_1$ a quasi-isomorphism and $fu\sim f_1u_1$. That this is an equivalence relation, and that the composition respects it, uses only Steps 1 and 2: given two roofs, Step 1 brings them to a common source, and Step 2 removes the difference of two maps that agree after a quasi-isomorphism. So the classes of roofs form a category. It has the universal property, since a functor that inverts the quasi-isomorphisms must send $fs^{-1}$ to $F(f)F(s)^{-1}$. A map $f$ is $0$ in it if the roofs $f\cdot1^{-1}$ and $0\cdot1^{-1}$ are equal, which says $fu\sim0$ for a quasi-isomorphism $u$. $\blacksquare$
+  *Step 3.* Roofs can be composed, and they describe all morphisms of $D(\mathcal A)$. For the roofs $fs^{-1}$ with $s:X'\to X$, $f:X'\to Y$ and $gt^{-1}$ with $t:Y'\to Y$, $g:Y'\to Z$, Step 1 gives a quasi-isomorphism $t'$ and a map $f'$ with $ft'\sim tf'$. In every category in which quasi-isomorphisms are invertible, $gt^{-1}fs^{-1}=gf'(st')^{-1}$. So every product of maps and inverses of quasi-isomorphisms is a single roof. Call $fs^{-1}$ and $f_1s_1^{-1}$ equal if there are $u,u_1$ with $su\sim s_1u_1$ a quasi-isomorphism and $fu\sim f_1u_1$. That this is an equivalence relation, and that the composition respects it, uses Steps 1 and 2 and one property: if two of the maps $a$, $b$ and $ab$ are quasi-isomorphisms, so is the third. Given two roofs, Step 1 brings them to a common source, and Step 2 removes the difference of two maps that agree after a quasi-isomorphism. So the classes of roofs form a category. It has the universal property, since a functor that inverts the quasi-isomorphisms must send $fs^{-1}$ to $F(f)F(s)^{-1}$. A map $f$ is $0$ in it if the roofs $f\cdot1^{-1}$ and $0\cdot1^{-1}$ are equal, which says $fu\sim0$ for a quasi-isomorphism $u$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -39,3 +39,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Spectral/Roofs.lean
+  declaration: Arche.Lessons.Spectral.Roofs.roofs
+  scope: The completion of a corner to a square in the homotopy category, the cancellation of quasi-isomorphisms,
+    and the category of roofs with its universal property, all constructed as in Steps 1 to 3 without Mathlib's
+    calculus of fractions. The description of morphisms as roofs and of their equality is stated for every localisation
+    of the homotopy category at the quasi-isomorphisms.

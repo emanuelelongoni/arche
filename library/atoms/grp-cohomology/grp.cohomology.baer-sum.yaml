@@ -24,7 +24,10 @@ requires:
   reason: It fixes normalised cocycles and the group they form modulo coboundaries.
 - atom: grp.extensions.group-from-cocycle
   capability: read
-  reason: Each class of cocycles belongs to an extension, and this is the bijection in the statement.
+  reason: Each class of cocycles belongs to an extension.
+- atom: grp.extensions.factor-set
+  capability: state
+  reason: It gives the class of an extension and the bijection between classes of extensions and classes of cocycles.
 relations:
 - relation: same-idea-as
   target: mod.homological.baer-sum

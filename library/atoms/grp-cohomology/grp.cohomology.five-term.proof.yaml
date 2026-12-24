@@ -18,7 +18,7 @@ body: |-
   $$dF(gn,h)=F(g)+g\bigl(F(n)+nF(h)\bigr)-F(ghn_1)=F(g)+gF(h)+ghF(n_1)-F(gh)-ghF(n_1)=dF(g,h).$$
   Moreover $dF(ng,h)=F(n)+nF(g)+ngF(h)-F(n)-nF(gh)=n\,dF(g,h)$. Since $ng=g(g^{-1}ng)$, the left side is also $dF(g,h)$. So $dF(g,h)\in A^N$. Finally $d(dF)=0$.
 
-  *Step 2.* Let $f:N\to A$ be a cocycle. Its class is fixed by $Q$ if and only if $f$ has an adapted extension $F$. Suppose $F$ is adapted with $F|_N=f$. For $g\in G$ and $n\in N$ put $n_1=g^{-1}ng$. Then $F(ng)=F(gn_1)$ gives $gf(n_1)=f(n)+nF(g)-F(g)$. So $g*f$ and $f$ differ by the coboundary of $F(g)$.
+  *Step 2.* The class of a cocycle $f:N\to A$ is fixed by $Q$ if and only if $f$ has an adapted extension $F$. Suppose $F$ is adapted with $F|_N=f$. For $g\in G$ and $n\in N$ put $n_1=g^{-1}ng$. Then $F(ng)=F(gn_1)$ gives $gf(n_1)=f(n)+nF(g)-F(g)$. So $g*f$ and $f$ differ by the coboundary of $F(g)$.
 
   Conversely let the class be fixed. Choose a set $S$ of representatives of the cosets with $1\in S$. For $s\in S$ choose $a_s\in A$ with $s f(s^{-1}ns)=f(n)+na_s-a_s$ for all $n\in N$, and $a_1=0$. Put $F(ns)=f(n)+na_s$. Then $F|_N=f$, and $F(n'\cdot ns)=f(n')+n'f(n)+n'na_s=F(n')+n'F(ns)$. For $g=ms$ with $m\in N$ and $n\in N$ let $n'=sns^{-1}$. Then $gn=mn's$ and
   $$F(gn)=f(m)+m\bigl(f(n')+n'a_s\bigr)=f(m)+m\bigl(sf(n)+a_s\bigr)=F(g)+gF(n),$$
@@ -53,7 +53,7 @@ steps:
   output: If $F$ is adapted, then $dF$ depends only on the cosets of its arguments and has values in $A^N$, so it
     is a cocycle on $Q$ with values in $A^N$.
 - id: s2
-  output: Let $f:N\to A$ be a cocycle.
+  output: The class of a cocycle $f:N\to A$ is fixed by $Q$ if and only if $f$ has an adapted extension $F$.
 - id: s3
   output: The transgression is a well defined homomorphism $H^1(N,A)^Q\to H^2(Q,A^N)$.
 - id: s4
@@ -68,3 +68,12 @@ hypotheses:
   - s1
   - s2
   - s3
+  - s4
+  - s5
+  - s6
+lean:
+  path: lean/Arche/Lessons/LowDegree/FiveTerm.lean
+  declaration: Arche.Lessons.LowDegree.FiveTerm.fiveTerm
+  scope: Exactness of the five terms at all four places and the description of the transgression by any adapted
+    extension F, following Steps 1 to 6 with explicit unnormalised cochains, the extension F(ns) = f(n) + n a_s
+    and the actions of G/N on A^N and on H¹(N,A). The quoted spectral sequence is not formalised.

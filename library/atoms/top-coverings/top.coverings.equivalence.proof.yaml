@@ -28,7 +28,7 @@ body: |-
 
   *Remarks*
 
-  The hypothesis that small loops contract in $X$ is used twice: for one cover that serves all coverings, and for the existence of a covering to each subgroup. Without it the functor is still faithful.
+  The hypothesis that small loops contract in $X$ is essential in Step 4: for one cover that serves infinitely many coverings at once, and for the existence of a covering to each subgroup. In Step 3 it is only convenient. A path connected open set around $p(e)$ that is evenly covered for $E$ and for $E'$ would do as well. So without the hypothesis the functor is still full and faithful.
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -79,6 +79,8 @@ hypotheses:
   used_in:
   - s2
   - s3
+  - s4
+  - s5
 - hypothesis: $X$ is locally path connected
   used_in:
   - s1
@@ -87,4 +89,13 @@ hypotheses:
 - hypothesis: $X$ is semilocally simply connected
   used_in:
   - s1
+  - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Coverings/Equivalence.lean
+  declaration: Arche.Lessons.Coverings.Equivalence.main
+  scope: 'Parts (a), (b) and (c), following Steps 1 to 5: common evenly covered sets from the lifting criterion,
+    faithfulness and fullness by carrying points along paths, a disjoint union of coverings for the orbits, and
+    restriction to the fibre as an isomorphism of symmetry groups. The space, the total spaces and the sets lie
+    in one universe, and right actions of loops in the order of travel are actions of the opposite of Mathlib''s
+    fundamental group; the remarks after the proof are not formalised.'

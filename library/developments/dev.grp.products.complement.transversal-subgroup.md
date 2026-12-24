@@ -23,7 +23,7 @@ In $S_3$ the even permutations form a normal subgroup $A_3$, and the quotient ha
 Now take the cyclic group $C_4 = \lbrace e, a, a^2, a^3 \rbrace$ and $N = \lbrace e, a^2 \rbrace$. Again the quotient has two elements, $N$ and $aN = \lbrace a, a^3 \rbrace$. Can you choose [one element from each][^choices], so that the two form a subgroup?
 
 [^choices]: ![choices]
-  The boxes are the cosets of $N$. Above, in $S_3$, the element $e$ forms a subgroup with each of the three elements on the right. Below, in $C_4$, it does so with neither.
+  The boxes are the cosets of $N$. Above, in $S_3$, the element $e$ (dark) forms a subgroup with each of the three green elements on the right. Below, in $C_4$, it does so with neither $a$ nor $a^3$.
 
 :::pause
 Try it. What goes wrong?
@@ -39,24 +39,24 @@ There is a subgroup of order two in $C_4$, namely $N$. It is isomorphic to the q
 
 Let $N$ be a normal subgroup of $G$, and let $\pi \colon G \to G/N$ send each element to its coset. We wish for a subgroup $H$ of $G$ that $\pi$ carries isomorphically onto $G/N$.
 
-Such a wish is not yet a good definition. To test it one would have to work in the quotient. Can it be said with $N$ and $H$ alone?
+One could make this the definition. But to test it one would have to work in the quotient. Can the same be said with $N$ and $H$ alone?
 
 On $H$ the map $\pi$ is a homomorphism in any case. So we wish for two things: $H$ should have at least one element in each coset of $N$, and at most one.
 
 :::pause
 Let $h$ and $h'$ be different elements of $H$ in the same coset of $N$. Find an element that lies both in $N$ and in $H$ and is not $e$.
 +++
-The element $h'h^{-1}$. It lies in $N$, because the cosets are equal, and in $H$, because $H$ is a subgroup.
+The element $h'h^{-1}$. It lies in $N$, because the cosets are equal, and in $H$, because $H$ is a subgroup. It is not $e$, because $h' \ne h$.
 :::
 
-So if $H$ meets some coset twice, then it meets $N$ itself twice: in $e$ and in another element. One needs to look only at the coset $N$. And that $H$ meets each coset means that each $g$ is $nh$ for some $n$ in $N$ and some $h$ in $H$.
+So if $H$ meets some coset twice, then it meets $N$ itself twice: in $e$ and in another element. To exclude this, one needs to look only at the coset $N$. And that $H$ meets each coset means that each $g$ is $nh$ for some $n$ in $N$ and some $h$ in $H$.
 
 :::atom grp.products.complement | A complement
 Let $N$ be a normal subgroup of $G$. A *complement* of $N$ in $G$ is a subgroup $H$ of $G$ with
 
 $$NH = G \qquad \text{and} \qquad N \cap H = \lbrace e \rbrace .$$
 
-If there is one, one says that $G$ *splits* over $N$.
+If there is one, one says that $G$ *splits* over $N$, and one writes $G = N \rtimes H$.
 :::
 
 :::atom grp.products.complement-is-transversal-subgroup | What the two conditions say
@@ -68,11 +68,11 @@ Let $N$ be a normal subgroup and $H$ a subgroup of $G$.
 So $H$ is a complement exactly when it contains one element from each coset of $N$ and no more.
 :::
 
-The definition does not mention the quotient, and it can be tested. But what we wanted is the second statement.
+What we wanted is one element in each coset. What we test are the two conditions.
 
 ::check check-04
 
-In the second condition we looked only at the coset $N$. This is allowed for a subgroup.
+For the second condition it was enough to look at the coset $N$. Would this also be enough if $H$ were only a subset?
 
 ::check check-05
 
@@ -89,10 +89,10 @@ The group $C_4$ refutes this, with $N = \lbrace e, a^2 \rbrace$. The chosen elem
 If $N$ has index two, it is easy to find all complements.
 
 :::atom grp.products.eg-which-transversals-are-subgroups | Index two
-Let $N$ have index two in $G$. The complements of $N$ are the sets $\lbrace e, x \rbrace$ with $x \notin N$ and $x^2 = e$.
+Let $N$ be a subgroup of index two in $G$. It is normal, and its complements of $N$ are the sets $\lbrace e, x \rbrace$ with $x \notin N$ and $x^2 = e$.
 :::
 
-For a complement must contain $e$ and one element $x$ outside $N$. The square $x^2$ can be only $e$ or $x$, and it is not $x$.
+For a complement consists of $e$ and one element $x$ outside $N$. Its square $x^2$ can be only $e$ or $x$, and $x^2 = x$ would give $x = e$. Conversely, if $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup, and it has one element in each of the two cosets.
 
 ::check check-06
 
@@ -108,19 +108,21 @@ Let $N$ and $H$ be subgroups of a finite group $G$. If two of these conditions h
 $$N \cap H = \lbrace e \rbrace, \qquad NH = G, \qquad |N| \cdot |H| = |G| .$$
 :::
 
+For $NH = G$ means that $NH$ has $|G|$ elements, and the formula connects this number with the other two.
+
 So to test a subgroup of the right order, it is enough to look at the intersection.
 
 :::pause
 Why does the group have to be finite? Look at the integers with $N = 2\mathbb{Z}$ and $H = 3\mathbb{Z}$, and then at $N = 2\mathbb{Z}$ and $H = \lbrace 0 \rbrace$. Which conditions hold?
 +++
-For $H = 3\mathbb{Z}$ we have $N + H = \mathbb{Z}$, since $1 = 3 - 2$. But the intersection is $6\mathbb{Z}$. For $H = \lbrace 0 \rbrace$ the intersection is trivial, but the sum is only $2\mathbb{Z}$. In both cases $N \times H$ has as many elements as $\mathbb{Z}$, infinitely many. So for infinite groups the third condition says nothing.
+For $H = 3\mathbb{Z}$ we have $N + H = \mathbb{Z}$, since $1 = 3 - 2$. But the intersection is $6\mathbb{Z}$. For $H = \lbrace 0 \rbrace$ the intersection is trivial, but the sum is only $2\mathbb{Z}$. In both cases there are as many pairs in $N \times H$ as there are integers. So in an infinite group the third condition and one of the others do not give the remaining one.
 :::
 
 ::check check-08
 
 ## What a complement gives
 
-Let $H$ be a complement of $N$. Each $g$ lies in one coset $Nh$ with $h$ in $H$. So $g = nh$, and both $h$ and $n$ are determined by $g$. They are something like coordinates of $g$.
+Let $H$ be a complement of $N$. Each $g$ lies in one coset $Nh$ with $h$ in $H$, and there is only one such $h$. So $g = nh$, and $g$ determines first $h$ and then $n$. They are something like coordinates of $g$.
 
 :::atom grp.products.semidirect-unique-factorisation | Two coordinates
 Let $H$ be a complement of $N$ in $G$. Every element of $G$ is $nh$ for exactly one $n$ in $N$ and one $h$ in $H$.
@@ -128,19 +130,19 @@ Let $H$ be a complement of $N$ in $G$. Every element of $G$ is $nh$ for exactly 
 
 ::check check-07
 
-In this table the exponents of $t$ add, but those of $c$ do not. This is no accident. Move $h$ past $n'$:
+Compare the product with its factors $(1\,3) = ct$ and $(2\,3)$. The exponents of $t$ add modulo $2$. But those of $c$ do not add modulo $3$. To see why, move $h$ past $n'$:
 
 $$(nh)(n'h') = n\,(hn'h^{-1}) \cdot hh' .$$
 
-The element $hn'h^{-1}$ lies in $N$, since $N$ is normal. So the second coordinate of a product is the product of the second coordinates. In the first coordinate $n'$ has been changed.
+The element $hn'h^{-1}$ lies in $N$, since $N$ is normal. So the second coordinate of a product is the product of the second coordinates. But in the first coordinate $n'$ is replaced by $hn'h^{-1}$.
 
-:::atom grp.products.semidirect-projection-and-quotient | The complement is the quotient
+:::atom grp.products.semidirect-projection-and-quotient | The complement is a copy of the quotient
 Let $H$ be a complement of $N$ in $G$. The map $nh \mapsto h$ is a homomorphism from $G$ onto $H$ with kernel $N$. The map $h \mapsto hN$ is an isomorphism from $H$ to $G/N$.
 :::
 
 So our wish has been fulfilled. And all complements of $N$ are isomorphic to one another, because each is isomorphic to $G/N$.
 
-What $h$ does to $n'$ is all that we still need in order to multiply in $G$.
+One says that $H$ *acts* on $N$, where $h$ sends $n'$ to $hn'h^{-1}$. Whoever knows how to multiply in $N$ and in $H$, and knows this action, can multiply in $G$.
 
 ## What to take with you
 

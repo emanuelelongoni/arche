@@ -3,3 +3,4 @@
 The items under "Numbers" of the list "atoms to write" (draft pull request 1169), with the IDs they received and the changes to their wording. Written by Opus 5.6 on 24 December 2026. The list had been checked by its author only, so each statement was checked again before it was written.
 
 - Hecke operators and eigenforms: `nt.modforms.petersson`, `nt.modforms.self-adjoint`, `nt.modforms.eigenforms` and the example `nt.modforms.eg-weight-24`. Added: the basis of normalised eigenforms is unique, and the product converges for $\operatorname{Re}s>\frac k2+1$.
+- Composition and genus theory: `nt.genus.composition`, `nt.genus.classes` and the example `nt.genus.eg-two-discriminants`. Restricted to discriminants of imaginary quadratic fields, as in the cluster `nt-ideals`. The statement about congruences concerns all values coprime to the discriminant, not only primes.

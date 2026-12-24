@@ -1,0 +1,120 @@
+id: nt.genus.classes.proof
+kind: proof
+cluster: nt-genus
+status: draft
+title: Signs from the Hilbert symbol
+gist: The product formula limits the signs, Dirichlet's primes realise them, and Legendre's theorem finds the square
+  root of a class.
+body: |-
+  *The idea*
+
+  (Gauss) A value $n$ of $q_I$ is a norm of an ideal. If moreover $(n,D)_p=1$ for all $p\mid D$, then the symbol is $1$ everywhere, so $n$ is the norm of a number. An ideal and a number with the same norm differ by a square of an ideal class.
+
+  *The argument*
+
+  Let $\chi$ stand for the family $(\varepsilon_p)_{p\mid D}$. By [[nt.quadratic.formulas]] each $\varepsilon_p$ is multiplicative.
+
+  *Step 1.* Part (a) holds, and each $\varepsilon_p$ takes both signs. If $p$ is odd, it divides $D$ exactly once. So $(n,D)_p=\bigl(\frac np\bigr)$ by [[nt.quadratic.formulas]]. Let $D=4d$ with odd $d$. Then $d\equiv3$ modulo $4$, and the formula gives $(n,D)_2=(n,d)_2=(-1)^{\varepsilon(n)}$, where $\varepsilon(n)=0$ for $n\equiv1$ modulo $4$ and $1$ otherwise. Let $D=4d$ with $d=2w$ and odd $w$. Then $(n,D)_2=(-1)^{\varepsilon(n)\varepsilon(w)+\omega(n)}$, where $\omega(n)=0$ for $n\equiv\pm1$ modulo $8$ and $1$ otherwise. This depends on $n$ modulo $8$, and it is $-1$ for $n=5$. So it is $1$ for exactly two of the four odd residues. One of them is $1$. The other one is $1-d$: the number $n=1-d=1^2-d\cdot1^2$ satisfies $n\cdot1^2+D\cdot(\frac12)^2=1$, so $(n,D)_2=1$, and $1-d\not\equiv1$ modulo $8$ as $8\nmid d$.
+
+  *Step 2.* An integer $r$ coprime to $D$ is congruent modulo $D$ to $N(\eta)$ for some $\eta\in\mathcal O$ if and only if $\varepsilon_p(r)=1$ for all $p\mid D$. Let $n=N(\eta)=x^2-dy^2$ with rational $x,y$, where $D$ is $d$ or $4d$. Then $n\cdot1^2+d\cdot y^2=x^2$, so $(n,D)_p=1$. Conversely let all signs of $r$ be $1$. By the Chinese remainder theorem it is enough to find $\eta$ modulo each prime power that exactly divides $D$. For odd $p$ take an integer $\eta$ with $\eta^2\equiv r$. For $p=2$ take $\eta=1$ if $r\equiv1$, and $\eta=1+\sqrt d$ if $8\mid D$ and $r\equiv1-d$ modulo $8$.
+
+  *Step 3.* Part (b) holds, and $\chi(cc')=\chi(c)\chi(c')$. By [[nt.genus.composition]] $W(c)$ is not empty. Let $n=\frac{N(\alpha)}{N(I)}$ and $n'=\frac{N(\alpha')}{N(I)}$ be in $W(c)$ with $\alpha,\alpha'\in I$. Then $\alpha\bar\alpha'\in I\bar I=(N(I))$, so $\eta=\frac{\alpha\bar\alpha'}{N(I)}\in\mathcal O$ and $nn'=N(\eta)$. By Step 2 all signs of $nn'$ are $1$. So $n$ and $n'$ have the same signs. If $r$ has the same signs as $n$, then there is $s$ with $ns\equiv r$ modulo $D$, and the signs of $s$ are $1$. By Step 2 there is $\eta$ with $N(\eta)\equiv s$. Then $\frac{N(\alpha\eta)}{N(I)}=nN(\eta)\equiv r$, and this is in $W(c)$. By part (a) of [[nt.genus.composition]] the product of $n\in W(c)$ and $n'\in W(c')$ is in $W(cc')$. So $\chi$ is a homomorphism on $C$.
+
+  *Step 4.* Every $n\in W(c)$ is the norm of an ideal $J$ with $[J]=c^{-1}$, and $(n,D)_v=1$ for every place $v$ that does not divide $D$. Let $n=\frac{N(\alpha)}{N(I)}$ with $\alpha\in I$. By [[nt.ideals.factorisation]] $(\alpha)=IJ$ with an ideal $J$, and $N(J)=n$. For the second claim we may replace $n$ by the norms of the prime factors of $J$, since the symbol is multiplicative. If such a norm is $p^2$, the symbol is $1$. Otherwise it is a prime $p\nmid D$ of the case (b) in [[nt.ideals.split]]. Then $D$ is a square modulo $p$, or $p=2$ and $D\equiv1$ modulo $8$. In both cases $D$ is a square in $\mathbb Q_p$, and $(p,D)_p=1$. For an odd prime $v\ne p$ with $v\nmid D$ both numbers are units in $\mathbb Z_v$, so $(p,D)_v=1$. If $v=2\ne p$ and $2\nmid D$, then $D\equiv1$ modulo $4$, and $(p,D)_2=1$ by the formula. As $p>0$, $(p,D)_\infty=1$.
+
+  *Step 5.* The image of $\chi$ consists of the families of signs with the product $1$. For $n\in W(c)$ Step 4 and [[nt.quadratic.product]] show $\prod_{p\mid D}\varepsilon_p(n)=1$. Conversely let signs with the product $1$ be given. By Step 1 and the Chinese remainder theorem there is a residue modulo $D$ with these signs. By [[nt.analytic.dirichlet]] it contains an odd prime $\ell$. The symbols $(\ell,D)_v$ are $1$ for all $v\nmid D\ell$, as in Step 4. So the product formula gives $(\ell,D)_\ell=1$, and $D$ is a square modulo $\ell$. By [[nt.ideals.split]] there is an ideal $P$ of norm $\ell$. The form $q_P$ has the value $\frac{N(\ell)}{N(P)}=\ell$. So $\ell\in W([P])$, and $[P]$ has the given signs.
+
+  *Step 6.* If ideals $A$ and $B$ have the same norm, then $[A][B]^{-1}$ is a square in $C$. Compare the prime factors above each prime number $p$. If there is only one prime ideal above $p$, it occurs in $A$ and in $B$ with the same exponent, because the norms are equal. If $(p)=P\bar P$ with $P\ne\bar P$, let $P^i\bar P^j$ be the part of $A$ and $P^k\bar P^l$ that of $B$. Then $i+j=k+l$. As $[\bar P]=[P]^{-1}$, the quotient of the classes is $[P]^{i-j-k+l}=[P]^{2(i-k)}$.
+
+  *Step 7.* Part (c) holds. The squares are in the kernel, since $\chi$ is a homomorphism into a group in which all squares are $1$. Let $\chi(c)=1$ and $n\in W(c)$. By Step 4 $(n,D)_v=1$ for all places $v$. By [[nt.quadratic.ternary]] there are rational $x,y,z$, not all $0$, with $z^2=nx^2+Dy^2$. We have $x\ne0$, since $D<0$ is not a square. So $n=N(\gamma)$ with $\gamma=\frac{z+y\sqrt D}x$. Write $\gamma=\frac\delta m$ with $\delta\in\mathcal O$ and an integer $m\ge1$. Let $J$ be the ideal of Step 4. The ideals $mJ$ and $(\delta)$ have the same norm $m^2n$. By Step 6 $[J]=c^{-1}$ is a square, and so is $c$. With Step 5 the group $C/C^2$ has $2^{t-1}$ elements.
+
+  *Step 8.* Part (d) holds. Let $c=[I]$. By (c) $c'=cb^2$ with a class $b$. By [[nt.genus.composition]] and Step 4 there is an ideal $B$ in $b$ whose norm $N$ is coprime to $mD$: take a value of the form of the class $b^{-1}$ that is coprime to $mD$. Then $IB^2$ is in $c'$. Let $n=\frac{N(\alpha)}{N(I)}$ with $\alpha\in I$, and let $u$ be an integer with $uN\equiv1$ modulo $mD$. As $N\in B$ by $B\bar B=(N)$, the number $\alpha'=uN^2\alpha$ lies in $IB^2$. We have
+  $$n'=\frac{N(\alpha')}{N(IB^2)}=\frac{u^2N^4N(\alpha)}{N(I)N^2}=(uN)^2n\equiv n\pmod{mD}.$$
+  So $n'$ is coprime to $D$, positive, and in $W(c')$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.genus.classes
+requires:
+- atom: nt.quadratic.formulas
+  capability: apply
+  reason: It computes the signs from residues.
+- atom: nt.quadratic.product
+  capability: apply
+  reason: The product of all symbols is one, which gives the relation between the signs.
+- atom: nt.quadratic.ternary
+  capability: apply
+  reason: A number with all symbols equal to one is a norm.
+- atom: nt.ideals.split
+  capability: apply
+  reason: It tells which primes are norms of ideals.
+- atom: nt.ideals.factorisation
+  capability: apply
+  reason: Ideals of the same norm are compared prime by prime.
+- atom: nt.ideals.norm
+  capability: apply
+  reason: Values of forms are norms of ideals.
+- atom: nt.analytic.dirichlet
+  capability: apply
+  reason: It supplies a prime with prescribed signs.
+- atom: nt.genus.composition
+  capability: apply
+  reason: It gives values that are coprime to a given number, and products of values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and each $\varepsilon_p$ takes both signs.
+  title: The signs as residues
+- id: s2
+  output: An integer $r$ coprime to $D$ is congruent modulo $D$ to $N(\eta)$ for some $\eta\in\mathcal O$ if and
+    only if $\varepsilon_p(r)=1$ for all $p\mid D$.
+  title: Values of the principal form
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds, and $\chi(cc')=\chi(c)\chi(c')$.
+  title: One coset for each class
+  after:
+  - s2
+- id: s4
+  output: Every $n\in W(c)$ is the norm of an ideal $J$ with $[J]=c^{-1}$, and $(n,D)_v=1$ for every place $v$ that
+    does not divide $D$.
+  title: Values are norms of ideals
+- id: s5
+  output: The image of $\chi$ consists of the families of signs with the product $1$.
+  title: The image
+  after:
+  - s1
+  - s3
+  - s4
+- id: s6
+  output: If ideals $A$ and $B$ have the same norm, then $[A][B]^{-1}$ is a square in $C$.
+  title: Ideals of equal norm
+- id: s7
+  output: Part (c) holds.
+  title: The kernel
+  after:
+  - s4
+  - s5
+  - s6
+- id: s8
+  output: Part (d) holds.
+  title: Every other modulus
+  after:
+  - s7
+hypotheses:
+- hypothesis: $D$ is the discriminant of a field
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $D<0$
+  used_in:
+  - s4
+  - s7
+  note: It makes the values of the forms positive.

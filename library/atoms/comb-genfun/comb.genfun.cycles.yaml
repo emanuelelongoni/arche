@@ -1,0 +1,27 @@
+id: comb.genfun.cycles
+kind: statement
+cluster: comb-genfun
+status: draft
+title: The two kinds of Stirling numbers undo each other
+gist: One kind turns rising products into powers, and the other turns powers into falling products.
+body: |-
+  Let $c(n,k)$ be the number of permutations of a set with $n$ elements with exactly $k$ cycles, and $S(n,k)$ the number of its partitions into $k$ blocks.
+
+  (a) For $n,k\ge0$ we have $c(n+1,k+1)=c(n,k)+n\,c(n,k+1)$.
+
+  (b) As polynomials in $x$, for $n\ge0$,
+  $$x(x+1)(x+2)\cdots(x+n-1)=\sum_{k=0}^nc(n,k)\,x^k.$$
+
+  (c) For $n,m\ge0$ the sum $\displaystyle\sum_{k=0}^n(-1)^{n-k}c(n,k)\,S(k,m)$ is $1$ for $n=m$ and $0$ otherwise.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.stirling-bell
+  capability: read
+  reason: It defines both kinds of numbers.
+relations:
+- relation: illuminates
+  target: comb.count.stirling
+  reason: Its second part is the opposite change between powers and falling products.

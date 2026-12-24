@@ -1,0 +1,31 @@
+id: comb.genfun.false-orders.witness
+kind: witness
+cluster: comb-genfun
+status: draft
+title: Two halves of a product of four
+gist: Two different orders of multiplication can lead to the same brackets.
+body: |-
+  For $n=1$ and $n=2$ the claim is true. For $n=3$ it gives $6$. But a product of four factors has only $5$ bracketings:
+  $$((ab)c)d,\quad(a(bc))d,\quad(ab)(cd),\quad a((bc)d),\quad a(b(cd)).$$
+
+  *Where the argument breaks*
+
+  In $(ab)(cd)$ one can compute $ab$ first and $cd$ second, or the other way round. These are two orders and one bracketing. The other four bracketings allow only one order each, and $4\cdot1+2=6$. So the fibres of the map from orders to bracketings have different sizes, and no division helps.
+
+  *What is true*
+
+  Look at the multiplication that is done last. It splits the product into a left and a right factor, and both are bracketed in the same way. So a bracketing of $n+1$ factors is a binary tree with $n$ nodes, and there are $C_n=\frac1{n+1}\binom{2n}n$ of them [[comb.paths.objects]]. For $n=3$ this is $\frac14\binom63=5$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.genfun.false-orders
+requires:
+- atom: comb.paths.objects
+  capability: apply
+  reason: Bracketings correspond to binary trees, which are counted there.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

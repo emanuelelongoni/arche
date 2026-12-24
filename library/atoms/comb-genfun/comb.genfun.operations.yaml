@@ -1,0 +1,25 @@
+id: comb.genfun.operations
+kind: statement
+cluster: comb-genfun
+status: draft
+title: Sums, pairs and sequences of objects
+gist: Three ways to build objects correspond to three operations with power series.
+body: |-
+  Let $\mathcal A$ and $\mathcal B$ be classes of objects with sizes, with the generating functions $A$ and $B$ in $\mathbb Z[\![X]\!]$.
+
+  (a) If $\mathcal A$ and $\mathcal B$ have no common object, then $\mathcal A\cup\mathcal B$ is a class with the generating function $A+B$.
+
+  (b) The pairs $(a,b)$ with $a\in\mathcal A$ and $b\in\mathcal B$, with the size $s(a)+s(b)$, form a class with the generating function $AB$.
+
+  (c) Let $\mathcal A$ contain no object of size $0$. The finite sequences $(a_1,\ldots,a_k)$ of objects of $\mathcal A$ with $k\ge0$, with the size $s(a_1)+\cdots+s(a_k)$, form a class with the generating function $\frac1{1-A}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.ordinary
+  capability: read
+  reason: It defines classes of objects with sizes and their series.
+- atom: comb.genfun.invertible
+  capability: read
+  reason: The third formula contains an inverse.

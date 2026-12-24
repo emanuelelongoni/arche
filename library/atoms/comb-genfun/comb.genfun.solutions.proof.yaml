@@ -1,0 +1,70 @@
+id: comb.genfun.solutions.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: Compare the first r terms
+gist: Two solutions that agree at the beginning agree everywhere, so a formula has to be checked only there.
+body: |-
+  *The idea*
+
+  The recurrence computes everything from the first $r$ terms. So the solutions are as many as the choices of these terms, and a formula with $r$ free constants is good enough if it can match every choice.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $a_n=b_n$ for $n<r$. For $n=r,r+1,\ldots$ the recurrence gives $a_n$ from terms already known. It leaves no choice, and the sequence computed in this way is a solution.
+
+  *Step 2.* Part (b) holds. If two sequences satisfy the homogeneous recurrence, add the equations, or multiply one by a constant. If $a$ and $p$ satisfy the recurrence with the right side $d$, subtract the equations: the terms $d_n$ cancel, and $h=a-p$ is homogeneous. It is the only $h$ with $a=p+h$. If $h$ is homogeneous, add the equations for $p$ and $h$.
+
+  *Step 3.* For a root $\lambda$ of the characteristic polynomial the sequence $1,\lambda,\lambda^2,\ldots$ is a solution of the homogeneous recurrence. Multiply $\lambda^r=c_1\lambda^{r-1}+\cdots+c_r$ by $\lambda^{n-r}$ for $n\ge r$. By the second step all combinations of such sequences are solutions.
+
+  *Step 4.* For all $b_0,\ldots,b_{r-1}\in R$ there are unique $u_1,\ldots,u_r$ with $\sum_iu_i\lambda_i^n=b_n$ for $0\le n<r$. The map $R^r\to R^r$ that sends $(u_i)$ to the numbers $\sum_iu_i\lambda_i^n$ with $n<r$ is linear. Suppose that it sends $(u_i)$ to $0$. Then $\sum_iu_iq(\lambda_i)=0$ for every polynomial $q$ of degree less than $r$. For a given $j$ take $q=\prod_{i\ne j}(T-\lambda_i)$. Only the term with $i=j$ remains, so $u_jq(\lambda_j)=0$. Since the roots are different, $q(\lambda_j)\ne0$, and $u_j=0$. So the map is injective, and by [[lin.dimension.injective-iff-surjective]] it is bijective.
+
+  *Step 5.* Part (c) holds. Let $a$ be a solution. By the fourth step there are unique $u_i$ such that $a_n=\sum_iu_i\lambda_i^n$ for $n<r$. Both sides are solutions of the homogeneous recurrence with the same initial values. By the first step they are equal for all $n$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.solutions
+requires:
+- atom: comb.genfun.recurrence
+  capability: apply
+  reason: Every term from the r-th on is computed from earlier ones.
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: A linear map of a finite-dimensional space to itself that is injective reaches everything.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Initial values determine the solution
+- id: s2
+  output: Part (b) holds.
+  title: Differences are homogeneous
+- id: s3
+  output: For a root $\lambda$ of the characteristic polynomial the sequence $1,\lambda,\lambda^2,\ldots$ is a solution
+    of the homogeneous recurrence.
+  title: Geometric sequences are solutions
+- id: s4
+  output: For all $b_0,\ldots,b_{r-1}\in R$ there are unique $u_1,\ldots,u_r$ with $\sum_iu_i\lambda_i^n=b_n$ for
+    $0\le n<r$.
+  title: The first terms can be matched
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The formula
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The roots are different.
+  used_in:
+  - s4
+- hypothesis: In (c) the ring is a field.
+  used_in:
+  - s4

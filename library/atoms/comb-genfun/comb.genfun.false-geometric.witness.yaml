@@ -1,0 +1,33 @@
+id: comb.genfun.false-geometric.witness
+kind: witness
+cluster: comb-genfun
+status: draft
+title: Equal steps
+gist: The sequence of the whole numbers grows, but the only geometric solution is constant.
+body: |-
+  The recurrence $a_n=2a_{n-1}-a_{n-2}$ says that $a_n-a_{n-1}=a_{n-1}-a_{n-2}$. So the steps are equal, and $a_n=n$ is a solution. The characteristic polynomial is $T^2-2T+1=(T-1)^2$. Its only root is $1$. The multiples of the sequence $1,1,1,\ldots$ are constant, and the sequence $0,1,2,\ldots$ is not.
+
+  *Where the argument breaks*
+
+  A recurrence of order $2$ has a free choice of two initial values. One root gives only one free constant. That is too few.
+
+  *What is true*
+
+  If the constant coefficient $c_r$ of the recurrence is not $0$ and a root $\lambda$ occurs $m$ times, then besides $\lambda^n$ also $n\lambda^n,\ldots,n^{m-1}\lambda^n$ are solutions, and these give everything [[comb.partitions.recurrence]]. Here the solutions are $u+vn$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.genfun.false-geometric
+requires:
+- atom: comb.genfun.solutions
+  capability: apply
+  reason: It holds only if there are as many different roots as the order says.
+- atom: comb.partitions.recurrence
+  capability: apply
+  reason: It gives the true form of the solutions.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

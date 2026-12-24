@@ -1,0 +1,55 @@
+id: comb.genfun.operations.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: Sort the pairs by the size of the first part
+gist: The convolution of coefficients is the rule of sum and product for pairs of a given total size.
+body: |-
+  *The idea*
+
+  A pair of total size $n$ has a first part of some size $i$ and a second part of size $n-i$. The product of two power series adds up exactly these possibilities.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The objects of size $n$ in the union are the $a_n$ objects from $\mathcal A$ and the $b_n$ objects from $\mathcal B$, and none is counted twice.
+
+  *Step 2.* Part (b) holds. The pairs of size $n$ fall into $n+1$ sorts according to the size $i$ of $a$. There are $a_ib_{n-i}$ pairs of the $i$-th sort. So their number is $a_0b_n+a_1b_{n-1}+\cdots+a_nb_0$, the coefficient of $X^n$ in $AB$.
+
+  *Step 3.* Part (c) holds. By the second step, used again and again, the sequences of length $k$ have the generating function $A^k$; for $k=0$ there is only the empty sequence, of size $0$. A sequence of length $k$ has at least the size $k$. So a sequence of size $n$ has at most the length $n$, and there are finitely many. Their number is the coefficient of $X^n$ in $1+A+\cdots+A^n$. By [[comb.genfun.invertible]] this is the coefficient in $\frac1{1-A}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.operations
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: Objects of a given size are counted by the rules of sum and product.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: The powers of the series add up to an inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Disjoint classes
+- id: s2
+  output: Part (b) holds.
+  title: Pairs
+- id: s3
+  output: Part (c) holds.
+  title: Sequences
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: In (a) the classes have no common object.
+  used_in:
+  - s1
+- hypothesis: In (c) every object has a positive size.
+  used_in:
+  - s3

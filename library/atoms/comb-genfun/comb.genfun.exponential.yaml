@@ -1,0 +1,40 @@
+id: comb.genfun.exponential
+kind: definition
+cluster: comb-genfun
+status: draft
+title: Exponential generating functions
+gist: If the objects to be counted live on a set with names, each number is divided by a factorial.
+body: |-
+  Let $R$ be a commutative ring that contains the rational numbers, and let $f_0,f_1,f_2,\ldots$ be a sequence in $R$. Its *exponential generating function* is
+  $$F=\sum_{n\ge0}f_n\frac{X^n}{n!}\in R[\![X]\!].$$
+
+  It is used if $f_n$ is the number of *structures* of some kind on a set with $n$ elements, where the elements have names and can be told apart. The number may depend only on $n$ and not on the names.
+
+  *Three examples*
+
+  If every set carries exactly one structure, then $f_n=1$, and the series is $\exp(X)=\sum\frac{X^n}{n!}$.
+
+  If a structure is a way of putting the elements in a row, then $f_n=n!$, and the series is $\sum X^n=\frac1{1-X}$. The same series belongs to the permutations.
+
+  If a structure is a subset of the set, then $f_n=2^n$, and the series is $\sum\frac{(2X)^n}{n!}=\exp(2X)$.
+
+  *Why the factorial*
+
+  It makes the product of two series count something, namely the ways to share out the names. This is shown in [[comb.genfun.labelled]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.ordinary
+  capability: read
+  reason: This is a second way to write a sequence as a series.
+relations:
+- relation: illuminates
+  target: comb.species.species
+  reason: Species make precise what a kind of structure on finite sets is.
+parts:
+- id: three-examples
+  title: Three examples
+- id: why-the-factorial
+  title: Why the factorial

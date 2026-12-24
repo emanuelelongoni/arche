@@ -1,0 +1,50 @@
+id: comb.genfun.labelled.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: The factorials become a binomial coefficient
+gist: Multiplying the two series and collecting powers leaves exactly the number of ways to choose the first part.
+body: |-
+  *The idea*
+
+  The coefficient of $X^n$ in a product of two series is a sum over $k$ and $n-k$. The denominators $k!$ and $(n-k)!$ together with the factor $n!$ give $\binom nk$.
+
+  *The argument*
+
+  *Step 1.* We have $n!\,[X^n](FG)=\sum_{k=0}^n\binom nkf_kg_{n-k}$. The coefficient of $X^n$ in $FG$ is $\sum_k\frac{f_k}{k!}\cdot\frac{g_{n-k}}{(n-k)!}$, and $\frac{n!}{k!\,(n-k)!}=\binom nk$.
+
+  *Step 2.* The number $h_n$ counts the divided sets with two structures. Sort them by the first part. There are $\binom nk$ possible first parts with $k$ elements. For each of them there are $f_k$ structures on it and $g_{n-k}$ on the rest.
+
+  *Step 3.* Part (b) holds. We have $n\,\frac{f_n}{n!}=\frac{f_n}{(n-1)!}$, so the coefficient of $X^m$ in $F'$ is $\frac{f_{m+1}}{m!}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.labelled
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: It counts the possible first parts, and equals a quotient of factorials.
+- atom: comb.tally.rules
+  capability: apply
+  reason: The possibilities are sorted by the first part and multiplied.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $n!\,[X^n](FG)=\sum_{k=0}^n\binom nkf_kg_{n-k}$.
+  title: Multiply the series
+- id: s2
+  output: The number $h_n$ counts the divided sets with two structures.
+  title: What the coefficient counts
+- id: s3
+  output: Part (b) holds.
+  title: The derivative
+hypotheses:
+- hypothesis: The ring contains the rational numbers.
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,64 @@
+id: comb.genfun.bell-recursion.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: Who is not in the block of the last element?
+gist: The elements outside one block form a smaller partition, and the resulting equation has only one solution.
+body: |-
+  *The idea*
+
+  Take the block that contains the last element away. A smaller partition remains. Written with exponential series this says that the derivative of the series is the series times $\exp(X)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Consider a partition of $\{1,\ldots,n+1\}$, and let $K$ be the set of the elements that are not in the block of $n+1$. It is a subset of $\{1,\ldots,n\}$, and the other blocks form a partition of $K$. Conversely every $K$ and every partition of $K$ come from exactly one partition of $\{1,\ldots,n+1\}$. There are $\binom nk$ sets $K$ with $k$ elements, and each has $B_k$ partitions.
+
+  *Step 2.* The series $B=\sum B_n\frac{X^n}{n!}$ satisfies $B'=\exp(X)\,B$. By [[comb.genfun.labelled]] the left side is the exponential generating function of $B_1,B_2,\ldots$, and the right side is that of $\sum_k\binom nkB_k\cdot1$. By the first step these are equal.
+
+  *Step 3.* The series $E=\exp(\exp(X)-1)$ satisfies $E'=\exp(X)\,E$, and its constant coefficient is $1$. For a series $A$ with the constant coefficient $0$ we have $(A^n)'=nA^{n-1}A'$. Add these equations, divided by $n!$, for all $n\ge1$. This gives $\exp(A)'=A'\exp(A)$. For $A=\exp(X)-1$ we have $A'=\exp(X)$.
+
+  *Step 4.* We have $B=E$. If a series $F$ satisfies $F'=\exp(X)\,F$, then for each $n$ the coefficient of $X^n$ says that $(n+1)\,[X^{n+1}]F$ is a combination of $[X^0]F,\ldots,[X^n]F$. So all coefficients are determined by the first one. Both series have the constant coefficient $1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.bell-recursion
+requires:
+- atom: comb.tally.rules
+  capability: apply
+  reason: The partitions are sorted by the set of elements outside one block.
+- atom: comb.genfun.labelled
+  capability: apply
+  reason: It turns the sum with binomial coefficients into a product of series.
+- atom: comb.partitions.exp-log
+  capability: apply
+  reason: It defines the exponential of a series without constant term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sort by the block of the last element
+- id: s2
+  output: The series $B=\sum B_n\frac{X^n}{n!}$ satisfies $B'=\exp(X)\,B$.
+  title: The recursion as an equation for the series
+  after:
+  - s1
+- id: s3
+  output: The series $E=\exp(\exp(X)-1)$ satisfies $E'=\exp(X)\,E$, and its constant coefficient is $1$.
+  title: The right side satisfies the same equation
+- id: s4
+  output: We have $B=E$.
+  title: The equation has one solution
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The coefficients are rational numbers.
+  used_in:
+  - s2
+  - s3
+  - s4

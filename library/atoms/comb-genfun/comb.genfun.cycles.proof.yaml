@@ -1,0 +1,58 @@
+id: comb.genfun.cycles.proof
+kind: proof
+cluster: comb-genfun
+status: draft
+title: Insert the last element into a cycle
+gist: A new element forms its own cycle or is put behind one of the others.
+body: |-
+  *The idea*
+
+  Write a permutation by its cycles. A new element can stand alone, or it can be inserted directly behind any of the $n$ old elements in its cycle.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Take a permutation $\sigma$ of $\{1,\ldots,n+1\}$ with $k+1$ cycles. If $n+1$ is fixed, the others form a permutation with $k$ cycles. Otherwise take $n+1$ out of its cycle: the element $i$ with $\sigma(i)=n+1$ is now sent to $\sigma(n+1)$. A permutation of $\{1,\ldots,n\}$ with $k+1$ cycles remains. From it and from $i$ one can recover $\sigma$, and all $n$ values of $i$ are possible.
+
+  *Step 2.* Part (b) holds. For $n=0$ both sides are $1$. Multiply the equation for $n$ by $x+n$. For $k\ge0$ the coefficient of $x^{k+1}$ on the right becomes $c(n,k)+n\,c(n,k+1)$, which is $c(n+1,k+1)$ by the first step. The constant coefficient becomes $n\,c(n,0)$. This is $0$ like $c(n+1,0)$, because $c(n,0)=0$ for $n\ge1$.
+
+  *Step 3.* We have $x(x-1)\cdots(x-n+1)=\sum_{k=0}^n(-1)^{n-k}c(n,k)\,x^k$. Put $-x$ for $x$ in the second step, and multiply by $(-1)^n$.
+
+  *Step 4.* Part (c) holds. Write $p_m=x(x-1)\cdots(x-m+1)$. By [[comb.count.stirling]] we have $x^k=\sum_mS(k,m)\,p_m$. Put this into the third step. Then
+  $$p_n=\sum_m\Bigl(\sum_k(-1)^{n-k}c(n,k)S(k,m)\Bigr)p_m.$$
+  The polynomials $p_0,p_1,p_2,\ldots$ have the degrees $0,1,2,\ldots$, so a polynomial can be written as a combination of them in only one way. So the bracket is $1$ for $m=n$ and $0$ for all other $m$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: comb.genfun.cycles
+requires:
+- atom: comb.genfun.stirling-bell
+  capability: apply
+  reason: Permutations are sorted by their number of cycles.
+- atom: comb.count.stirling
+  capability: apply
+  reason: It writes powers as combinations of falling products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A new element
+- id: s2
+  output: Part (b) holds.
+  title: The polynomial
+  after:
+  - s1
+- id: s3
+  output: We have $x(x-1)\cdots(x-n+1)=\sum_{k=0}^n(-1)^{n-k}c(n,k)\,x^k$.
+  title: Falling products
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Change there and back
+  after:
+  - s3

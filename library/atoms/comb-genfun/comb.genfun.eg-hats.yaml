@@ -1,0 +1,44 @@
+id: comb.genfun.eg-hats
+kind: example
+cluster: comb-genfun
+status: draft
+title: Mixed-up hats in one line
+gist: Every permutation consists of its fixed elements and a permutation that moves all the others.
+body: |-
+  *The equation*
+
+  Let $D_n$ be the number of the permutations of a set with $n$ elements that move every element, with $D_0=1$, and let $D=\sum D_n\frac{X^n}{n!}$. A permutation of a set is given by the set of the elements that it fixes, and by a permutation of the rest that moves every element. On the first part there is exactly one structure. So [[comb.genfun.labelled]] gives
+  $$\frac1{1-X}=\exp(X)\cdot D.$$
+
+  *The solution*
+
+  We have $\exp(X)\exp(-X)=1$, because the coefficient of $\frac{X^n}{n!}$ is $\sum_k(-1)^{n-k}\binom nk$, which is $1$ for $n=0$ and $0$ for $n\ge1$. So
+  $$D=\frac{\exp(-X)}{1-X}.$$
+
+  *The numbers*
+
+  Multiplying a series by $\frac1{1-X}=1+X+X^2+\cdots$ replaces each coefficient by the sum of all coefficients up to this place. So
+  $$\frac{D_n}{n!}=1-\frac1{1!}+\frac1{2!}-\cdots+\frac{(-1)^n}{n!}.$$
+  For $n=4$ this is $1-1+\frac12-\frac16+\frac1{24}=\frac9{24}$, so $D_4=9$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.labelled
+  capability: apply
+  reason: Choosing which elements stay fixed divides the set into two parts.
+- atom: comb.genfun.invertible
+  capability: apply
+  reason: The equation for the series is solved by dividing.
+relations:
+- relation: illuminates
+  target: comb.count.derangements
+  reason: A third way to its formula.
+parts:
+- id: the-equation
+  title: The equation
+- id: the-solution
+  title: The solution
+- id: the-numbers
+  title: The numbers

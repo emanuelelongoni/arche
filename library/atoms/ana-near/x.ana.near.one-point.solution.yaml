@@ -1,0 +1,50 @@
+id: x.ana.near.one-point.solution
+kind: solution
+cluster: ana-near
+status: draft
+title: 'Solution: one point at infinity'
+gist: The map that sends a number to its reciprocal carries the space onto a subset of the line whose only missing
+  limit is zero.
+body: |-
+  *The answer*
+
+  (b) Exactly the sequences $(x_n)$ that tend to infinity: for each $M$ we have $x_n>M$ for all large $n$. (c) The set $\{0\}\cup\{1,\frac12,\frac13,\ldots\}$ with the distance of $\mathbb R$, and $m\mapsto\frac1m$. It adds one point. (d) If and only if $\lim_{m\to\infty}f(m)$ exists.
+
+  *The argument*
+
+  The map $i(m)=\frac1m$ preserves distances from $X$ to $\mathbb R$.
+
+  (a) For $n\ne m$ we have $d(m,n)\ge\frac1m-\frac1{m+1}=\frac1{m(m+1)}$. For $n>m$ this is clear, and for $n<m$ we even have $d(m,n)\ge\frac1{m-1}-\frac1m$, which is larger. So a sequence that converges to $m$ is equal to $m$ from some index on. The converse is clear.
+
+  (b) If $x_n\to\infty$, then $\frac1{x_n}\to0$. So $(\frac1{x_n})$ is a Cauchy sequence in $\mathbb R$, and $(x_n)$ is one in $X$. It has no limit in $X$ by (a). Now let $(x_n)$ be a Cauchy sequence that does not tend to infinity. Then there is $M$ with $x_n\le M$ for infinitely many $n$. One of the finitely many values up to $M$, say $m$, is taken infinitely often. So a subsequence converges to $m$, and by [[ana.near.limits]] the whole sequence does.
+
+  (c) Let $Y=\{0\}\cup\{\frac1m:m\ge1\}$. The set $Y$ is closed in $\mathbb R$. For a point outside $Y$ that is negative or greater than $1$ this is clear, and a point between $\frac1{m+1}$ and $\frac1m$ has a positive distance from both and from the rest of $Y$. So $Y$ is complete by [[ana.near.closed]]. The image $i(X)$ is dense in $Y$, because $\frac1m\to0$. So $(Y,i)$ is a completion, and it has the one new point $0$.
+
+  (d) A continuous $F$ on $Y$ with $F(\frac1m)=f(m)$ satisfies $f(m)\to F(0)$, since $\frac1m\to0$. Conversely let $f(m)\to c$ for $m\to\infty$, and put $F(0)=c$. At the points $\frac1m$ the function $F$ is continuous, because by (a) a sequence in $Y$ that converges to $\frac1m$ is constant from some index on; it cannot take the value $0$ infinitely often. At $0$ let $\varepsilon>0$ and choose $M$ with $|f(m)-c|<\varepsilon$ for all $m\ge M$. Every $y\in Y$ with $|y|<\frac1M$ is $0$ or $\frac1m$ with $m>M$, so $|F(y)-F(0)|<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.ana.near.one-point
+requires:
+- atom: ana.near.closed
+  capability: apply
+  reason: A closed subset of the line is complete.
+- atom: ana.near.sequences
+  capability: apply
+  reason: Test continuity at the new point with sequences.
+- atom: ana.near.limits
+  capability: apply
+  reason: One convergent subsequence decides the limit of a Cauchy sequence.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/First/W5Near/OnePoint.lean
+  declaration: Arche.Lessons.First.W5Near.OnePoint.onePoint
+  scope: 'All four parts: convergent sequences are eventually constant, the Cauchy sequences without a limit are
+    those that tend to infinity, the set {0} ∪ {1, 1/2, 1/3, …} is a completion with 0 as its only new point, and
+    f extends continuously to it exactly if f(m) has a limit. The steps are those of the prose; the bound 1/(m(m+1))
+    for n < m is proved directly, without the intermediate term 1/(m-1) - 1/m.'

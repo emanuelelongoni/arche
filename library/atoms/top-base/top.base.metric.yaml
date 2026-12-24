@@ -2,10 +2,18 @@ id: top.base.metric
 kind: definition
 cluster: top-base
 status: draft
-body: A metric on X assigns a nonnegative real d(x,y) to each pair of points. It is symmetric,
-  vanishes exactly for equal points and obeys d(y,x) ≤ d(y,a) + d(a,x). Write B(x,r) for all
-  y with d(y,x) < r. Use the metric topology. Balls of positive radius are open and every open
-  set around x contains such a ball centred at x.
+title: Metric spaces and their open sets
+gist: A distance has balls, and the sets that contain a ball around each of their points are the open sets.
+body: |-
+  A *metric* on a set $X$ assigns to each pair of points a real number $d(x,y)\ge0$ such that for all $x,y,a\in X$
+
+  (a) $d(x,y)=0$ if and only if $x=y$;
+
+  (b) $d(x,y)=d(y,x)$;
+
+  (c) $d(x,y)\le d(x,a)+d(a,y)$, the *triangle inequality*.
+
+  A set with a metric is a *metric space*. For $x\in X$ and a real number $r>0$ the *ball* $B(x,r)$ is the set of all $y\in X$ with $d(y,x)<r$. In the *metric topology* a set $U\subseteq X$ is open if for each $x\in U$ there is $r>0$ with $B(x,r)\subseteq U$. A metric space always carries this topology unless another one is named. Its balls are open. So every open set that contains $x$ contains a ball centred at $x$, and this ball is itself an open set that contains $x$.
 source:
   path: library/evidence/countable-base.md
   original: true
@@ -16,5 +24,5 @@ requires:
   reason: Interpret open sets as members of a topology.
 annotations:
   quoted:
-  - Bradley, Bryson and Terilla, Example 0.2, PDF 4–5. Use Metric.isOpen_iff, Metric.isOpen_ball,
-    Metric.mem_ball_self and the metric axioms.
+  - Bradley, Bryson and Terilla, Example 0.2, PDF 4–5. Use Metric.isOpen_iff, Metric.isOpen_ball, Metric.mem_ball_self
+    and the metric axioms.

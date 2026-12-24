@@ -1,0 +1,52 @@
+id: ana.near.eg-missing-function
+kind: example
+cluster: ana-near
+status: draft
+title: A space of functions with a missing point
+gist: Steeper and steeper ramps form a Cauchy sequence for the integral, and no continuous function is their limit.
+body: |-
+  Let $V$ be the space of the continuous functions $f:[0,1]\to\mathbb R$ with the norm $\|f\|=\int_0^1|f(x)|\,dx$.
+
+  *The ramps*
+
+  For $n\ge2$ let $f_n(x)=0$ for $x\le\frac12$, $f_n(x)=n(x-\frac12)$ for $\frac12\le x\le\frac12+\frac1n$, and $f_n(x)=1$ for $x\ge\frac12+\frac1n$. For $m\ge n$ the functions $f_m$ and $f_n$ differ only between $\frac12$ and $\frac12+\frac1n$, and there by at most $1$. So $\|f_m-f_n\|\le\frac1n$, and the $f_n$ form a Cauchy sequence.
+
+  *No limit*
+
+  Suppose that $\|f_n-f\|\to0$ for a continuous function $f$. All $f_n$ are $0$ on $[0,\frac12]$, so $\int_0^{1/2}|f(x)|\,dx\le\|f_n-f\|$ for all $n$. This integral is $0$, and since $f$ is continuous, $f(x)=0$ for all $x\le\frac12$. Now let $\frac12<a<1$. For large $n$ we have $f_n=1$ on $[a,1]$, so $\int_a^1|1-f(x)|\,dx\le\|f_n-f\|$, and as before $f(x)=1$ for all $x\ge a$. So $f$ is $0$ up to $\frac12$ and $1$ beyond it. This function is not continuous at $\frac12$.
+
+  *What is missing*
+
+  The sequence describes a function with a jump. To give all such sequences a limit one needs more functions, and a wider notion of the integral. This leads to the space of the integrable functions, in which two functions count as equal if they differ only on a set of measure $0$, a set too small to matter for the integral ([[ana.measure.lp]]).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ana.near.norm
+  capability: apply
+  reason: Use the integral of the absolute value as a norm.
+- atom: ana.integral.rules
+  capability: apply
+  reason: Compare integrals of continuous functions.
+relations:
+- relation: contrasts-with
+  target: ana.measure.lp
+  reason: There the space of functions is complete for this length.
+- relation: contrasts-with
+  target: ana.contract.sup-norm
+  reason: With the maximum in place of the integral the same space is complete.
+parts:
+- id: the-ramps
+  title: The ramps
+- id: no-limit
+  title: No limit
+- id: what-is-missing
+  title: What is missing
+lean:
+  path: lean/Arche/Lessons/First/W5Near/MissingFunction.lean
+  declaration: Arche.Lessons.First.W5Near.MissingFunction.missing_function
+  scope: The integral of |f| makes C([0,1]) a normed space. The ramps with their three pieces, the distance at most
+    1/n, the Cauchy property, the absence of a limit by the route of the prose, and so that the space is not complete.
+    Also that the ramps approach the function with the jump for the integral. The closing remark on the space of
+    the integrable functions is not formalised.

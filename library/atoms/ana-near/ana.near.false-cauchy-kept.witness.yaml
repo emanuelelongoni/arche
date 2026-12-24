@@ -1,0 +1,41 @@
+id: ana.near.false-cauchy-kept.witness
+kind: witness
+cluster: ana-near
+status: draft
+title: One divided by a number that shrinks
+gist: Near a missing point a continuous function may grow without bound.
+body: |-
+  Let $X$ be the set of all real $x$ with $0<x\le1$, with the distance $|x-x'|$. Let $f:X\to\mathbb R$ be $f(x)=\frac1x$. This function is continuous. The sequence $x_n=\frac1n$ is a Cauchy sequence in $X$, since it converges in $\mathbb R$. Its images are $f(x_n)=n$. They are not a Cauchy sequence, because neighbours have the distance $1$.
+
+  *Where the argument breaks*
+
+  For a convergent sequence the limit $x$ is a point of $X$, and the $\delta$ that belongs to $x$ serves for all late members. Here the sequence has no limit in $X$. For each $x_n$ there is a $\delta$, but the best $\delta$ for $\varepsilon=1$ shrinks to $0$ as $n$ grows.
+
+  *What is true*
+
+  A uniformly continuous map keeps Cauchy sequences, by [[ana.near.sequences]]. If $X$ is complete, every continuous map does, because then each Cauchy sequence has a limit in $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.near.false-cauchy-kept
+requires:
+- atom: ana.near.false-cauchy-kept
+  capability: read
+  reason: Find a continuous map that destroys a Cauchy sequence.
+relations:
+- relation: contrasts-with
+  target: ana.near.sequences
+  reason: Uniform continuity is enough, and continuity is not.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W5Near/Maps.lean
+  declaration: Arche.Lessons.First.W5Near.Maps.cauchy_not_kept
+  scope: 'The function 1/x on 0 < x ≤ 1 with the sequence 1/n, and the negation of the claim for all metric spaces.
+    Also certified: the sequence has no limit in X, the best δ for ε = 1 at 1/n is exactly 1/(n(n+1)) and tends
+    to 0, and the claim holds for uniformly continuous maps and for complete X. The claims quantified over all spaces
+    range over the lowest universe.'

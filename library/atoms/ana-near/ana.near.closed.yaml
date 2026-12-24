@@ -1,0 +1,25 @@
+id: ana.near.closed
+kind: statement
+cluster: ana-near
+status: draft
+title: Complete subsets are closed
+gist: A complete subset has no limit points outside itself, and in a complete space every closed subset is complete.
+body: |-
+  Let $X$ be a metric space, and let $A$ be a subset of $X$ with the same distance. The set $A$ is *closed* in $X$ if its complement is open, that is, if every point outside $A$ has a ball around it that does not meet $A$. This is the same as to say that $A$ contains the limit of every sequence of points of $A$ that converges in $X$. Indeed, if every ball around $p$ meets $A$, choose $a_n\in A$ with $d(a_n,p)<\frac1n$. Then $a_n\to p$.
+
+  (a) If $A$ is complete, then $A$ is closed in $X$.
+
+  (b) If $X$ is complete and $A$ is closed in $X$, then $A$ is complete.
+
+  So a subset of a complete space is complete if and only if it is closed.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: top.baire.complete
+  capability: read
+  reason: Know what a complete space is.
+- atom: top.baire.closed-limit
+  capability: read
+  reason: A closed set contains the limits of its sequences.

@@ -470,7 +470,7 @@ How far $H$ can be from normal, and how far apart two subgroups can lie. The ind
 
 *What belongs here.* A reading belongs if it draws a conclusion from the number $[G:H]$ alone, or from two such numbers. Why the cosets are equal belongs to the fibres, and what the action on them is belongs to coset actions.
 
-1. **How do indices multiply and intersect?** 4 atoms.
+1. **How do indices multiply and intersect?** **Exists:** `dev.grp.cosets.index.multiply-and-meet`. 4 atoms.
    - *Answer:* Along a chain they multiply. Across two subgroups the index of the intersection is at most the product, because a coset of $H \cap K$ is known from the coset of $H$ and the coset of $K$ in which it lies. Coprime indices reach the bound.
    - *Opening:* A number is known modulo $4$ and modulo $6$. How much is known about it? Modulo $12$, not modulo $24$. With $3$ and $4$ nothing is lost.
    - *Afterwards the reader can* bound the index of an intersection, and decide when the bound is reached
@@ -478,7 +478,7 @@ How far $H$ can be from normal, and how far apart two subgroups can lie. The ind
    - *Afterwards the reader can* show that finitely many subgroups of finite index still meet in one, and that infinitely many need not
    - *Needs* [What survives of the product formula without finiteness?](#fibres): One index bounds another through a matching of cosets, and indices multiply along a chain.
    - *Leads to* [Which pairs of remainders occur?](rings.md#split-ring): The same two moduli in a ring, where one also asks which pairs of remainders occur.
-2. **Why is a subgroup of index two normal?** 5 atoms.
+2. **Why is a subgroup of index two normal?** **Exists:** `dev.grp.cosets.index-two.one-other-coset`. 5 atoms.
    - *Answer:* Because there is nothing to choose. One coset is $H$, so the other is everything else, on the left as on the right. An element is then even or odd, products obey the rule of signs, and every square lies in $H$.
    - *Opening:* Half of the symmetries of a square keep its face up, half of the permutations of four letters are even. Why does a half always behave like the even numbers?
    - *Afterwards the reader can* prove normality at index two in one line, and show that the line fails at index three

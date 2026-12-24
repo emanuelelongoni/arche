@@ -1,0 +1,25 @@
+id: fld.extensions.rings-between
+kind: statement
+cluster: fld-extensions
+status: draft
+title: When every ring in between is a field
+gist: Algebraic extensions are exactly those in which one never has to form a quotient to get a field.
+body: |-
+  Let $L/K$ be an extension of fields. The following are equivalent.
+
+  (a) $L/K$ is algebraic.
+
+  (b) Every ring $A$ with $K\subseteq A\subseteq L$, that is, every subring of $L$ that contains $K$, is a field.
+
+  For example, every ring between $\mathbb Q$ and the field of algebraic numbers is a field, although such a ring may have infinite dimension over $\mathbb Q$. Between $K$ and the field $K(X)$ of rational functions lies the ring $K[X]$, which is not a field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Condition (a) says that every element of $L$ is algebraic over $K$.
+- atom: ring.witt.field
+  capability: read
+  reason: Condition (b) says that certain rings are fields.

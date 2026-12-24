@@ -1,0 +1,69 @@
+id: fld.extensions.finite-domain.proof-by-multiplication
+kind: proof
+cluster: fld-extensions
+status: draft
+title: Multiplication by one element is a linear map
+gist: Multiplying by a nonzero element loses nothing, and in finite dimension a linear map that loses nothing reaches
+  everything, in particular 1.
+body: |-
+  *The idea*
+
+  To find an inverse of $a$ is to solve $ax=1$. This is one linear equation over $K$ for an unknown vector $x\in A$. So look at the map $x\mapsto ax$.
+
+  *The argument*
+
+  Let $a\in A$ and $a\ne0$.
+
+  *Step 1.* The map $\mu:A\to A$, $\mu(x)=ax$, is linear over $K$ and injective. We have $a(x+y)=ax+ay$, and $a(cx)=c(ax)$ for $c\in K$, because $A$ is commutative. If $\mu(x)=\mu(y)$, then $a(x-y)=0$. Since $a\ne0$ and there are no zero divisors, $x=y$.
+
+  *Step 2.* The map $\mu$ is surjective. It is an injective linear map from a space of finite dimension to itself, so this is [[lin.dimension.injective-iff-surjective]].
+
+  *Step 3.* The ring $A$ is a field. By the second step there is $b\in A$ with $ab=1$. This holds for every $a\ne0$. In addition $1\ne0$ in $A$, because $1\ne0$ in $K$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not say how to find $b$, but it says that a system of linear equations finds it. If $A$ is not commutative, and the elements of $K$ commute with all of $A$, the same steps give inverses on the right. Then every nonzero element has an inverse on both sides, and $A$ is a division ring.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.finite-domain
+requires:
+- atom: lin.dimension.injective-iff-surjective
+  capability: apply
+  reason: Pass from injective to surjective for multiplication by $a$, a map of $A$ to itself.
+- atom: lin.maps.linear
+  capability: recognise
+  reason: See that $x\mapsto ax$ respects sums and multiples by elements of $K$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $\mu:A\to A$, $\mu(x)=ax$, is linear over $K$ and injective.
+  title: Multiplication is linear and injective
+- id: s2
+  output: The map $\mu$ is surjective.
+  title: It is surjective
+  after:
+  - s1
+- id: s3
+  output: The ring $A$ is a field.
+  title: The ring is a field
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A$ has no zero divisors.
+  used_in:
+  - s1
+- hypothesis: $A$ has finite dimension over $K$.
+  used_in:
+  - s2
+- hypothesis: $A$ is commutative and contains the field $K$ with the same $1$.
+  used_in:
+  - s1
+  - s3

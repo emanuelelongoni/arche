@@ -1,0 +1,52 @@
+id: x.fld.extensions.denominator.solution
+kind: solution
+cluster: fld-extensions
+status: draft
+title: Two factorisations of a difference and a sum of cubes
+gist: Both inverses come from polynomial identities evaluated at the cube root.
+body: |-
+  *Answer*
+
+  (b) $\frac1{1+c+c^2}=-1+c$.
+
+  (c) $\frac1{1+c}=\frac13-\frac13c+\frac13c^2$.
+
+  (a) The numbers form a ring in $\mathbb R$ of dimension at most $3$ over $\mathbb Q$, and such a ring is a field.
+
+  *The argument*
+
+  *Step 1.* The numbers $p+qc+rc^2$ with rational $p,q,r$ form a field. Because $c^3=2$ and $c^4=2c$, products of such numbers are such numbers. So they form a ring that contains $\mathbb Q$. It has no zero divisors, since it lies in $\mathbb R$. It is spanned over $\mathbb Q$ by $1,c,c^2$, so its dimension is finite. Now use [[fld.extensions.finite-domain]].
+
+  *Step 2.* $(1+c+c^2)(c-1)=1$. The product is $c^3-1=2-1$.
+
+  *Step 3.* $(1+c)\cdot\frac13(1-c+c^2)=1$. We have $(1+c)(1-c+c^2)=1+c^3=3$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.extensions.denominator
+requires:
+- atom: fld.extensions.finite-domain
+  capability: apply
+  reason: The numbers form a ring of finite dimension without zero divisors.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $p+qc+rc^2$ with rational $p,q,r$ form a field.
+  title: The numbers form a field
+- id: s2
+  output: $(1+c+c^2)(c-1)=1$.
+  title: The first inverse
+- id: s3
+  output: $(1+c)\cdot\frac13(1-c+c^2)=1$.
+  title: The second inverse
+hypotheses:
+- hypothesis: $c^3=2$.
+  used_in:
+  - s1
+  - s2
+  - s3

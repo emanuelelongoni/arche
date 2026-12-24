@@ -1,0 +1,30 @@
+id: x.fld.extensions.denominator
+kind: problem
+cluster: fld-extensions
+status: draft
+title: Cube roots in a denominator
+gist: A problem on writing inverses in a cubic field without denominators.
+body: |-
+  Let $c=\sqrt[3]2$. Consider the real numbers $p+qc+rc^2$ with rational $p,q,r$.
+
+  (a) Explain, before any calculation, why the inverse of every such number except $0$ is again such a number.
+
+  (b) Write $\frac1{1+c+c^2}$ in this form.
+
+  (c) Write $\frac1{1+c}$ in this form.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: The numbers $p+qc+rc^2$ are the elements of $\mathbb Q(c)$.
+exercises:
+- atom: fld.extensions.finite-domain
+  capability: apply
+- atom: fld.extensions.one-element
+  capability: apply
+cue: hinted
+difficulty:
+- idea

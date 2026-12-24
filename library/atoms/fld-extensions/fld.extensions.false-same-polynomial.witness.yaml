@@ -1,0 +1,34 @@
+id: fld.extensions.false-same-polynomial.witness
+kind: witness
+cluster: fld-extensions
+status: draft
+title: A real and a complex cube root of two
+gist: One of the two fields lies on the real line and the other does not.
+body: |-
+  *The two numbers*
+
+  Let $K=\mathbb Q$, $L=\mathbb C$, let $a=\sqrt[3]2$ be the real root and $b=\omega a$ with $\omega=e^{2\pi i/3}$. Then $a^3=b^3=2$. The polynomial $X^3-2$ has no rational root and degree $3$, so it is irreducible over $\mathbb Q$. By [[fld.extensions.minimal-polynomial]] it is the minimal polynomial of $a$ and of $b$.
+
+  *The two fields*
+
+  All elements of $\mathbb Q(a)$ are real, and $b$ is not real. So $b\notin\mathbb Q(a)$, and $\mathbb Q(a)\ne\mathbb Q(b)$. $\blacksquare$
+
+  *What is true*
+
+  There is an isomorphism $K(a)\to K(b)$ with $f(a)\mapsto f(b)$, because both fields are copies of $K[X]/(m)$ for the common minimal polynomial $m$. So the two fields cannot be told apart by calculations over $K$. For elements of degree $2$ the claim itself is true: if $X^2+pX+q$ has the roots $a$ and $b$, then $b=-p-a\in K(a)$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.extensions.false-same-polynomial
+requires:
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: An irreducible monic polynomial is the minimal polynomial of each of its roots.
+parts:
+- id: the-two-numbers
+  title: The two numbers
+- id: the-two-fields
+  title: The two fields
+- id: what-is-true
+  title: What is true

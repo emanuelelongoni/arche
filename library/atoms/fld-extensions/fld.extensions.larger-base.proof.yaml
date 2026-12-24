@@ -1,0 +1,53 @@
+id: fld.extensions.larger-base.proof
+kind: proof
+cluster: fld-extensions
+status: draft
+title: The old equation still holds
+gist: A polynomial over the small field is also a polynomial over the large one, and the minimal polynomial there
+  divides it.
+body: |-
+  *The argument*
+
+  Let $p$ be the minimal polynomial of $a$ over $K$.
+
+  *Step 1.* The element $a$ is algebraic over $M$, and its minimal polynomial $q$ over $M$ divides $p$ in $M[X]$. The polynomial $p$ has coefficients in $K\subseteq M$, it is not $0$, and $p(a)=0$. So $a$ is algebraic over $M$, and $q$ divides every polynomial over $M$ that vanishes at $a$ [[fld.extensions.minimal-polynomial]].
+
+  *Step 2.* $[M(a):M]\le[K(a):K]$. By the same statement the two degrees are $\deg q$ and $\deg p$, and $q$ divides $p\ne0$.
+
+  *Step 3.* If $[M:K]$ is finite, then $[M(a):K]\le[M:K]\cdot[K(a):K]$. By [[fld.tower.degree]] $[M(a):K]=[M(a):M]\cdot[M:K]$. Insert the second step. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.larger-base
+requires:
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: Over $M$ the minimal polynomial divides every polynomial that vanishes at $a$, and its degree is $[M(a):M]$.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Multiply the degrees of the two steps from $K$ to $M(a)$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $a$ is algebraic over $M$, and its minimal polynomial $q$ over $M$ divides $p$ in $M[X]$.
+  title: Divisibility over the larger field
+- id: s2
+  output: $[M(a):M]\le[K(a):K]$.
+  title: The inequality of degrees
+  after:
+  - s1
+- id: s3
+  output: If $[M:K]$ is finite, then $[M(a):K]\le[M:K]\cdot[K(a):K]$.
+  title: The degree over the small field
+  after:
+  - s2
+hypotheses:
+- hypothesis: $a$ is algebraic over $K$.
+  used_in:
+  - s1
+- hypothesis: $[M:K]$ is finite in part (c).
+  used_in:
+  - s3

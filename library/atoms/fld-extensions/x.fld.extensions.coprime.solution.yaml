@@ -1,0 +1,59 @@
+id: x.fld.extensions.coprime.solution
+kind: solution
+cluster: fld-extensions
+status: draft
+title: A number that is small and divisible by both
+gist: The degree is at most the product and divisible by both factors.
+body: |-
+  *Answer*
+
+  (a) The degree is a common multiple of $m$ and $n$ that is at most $mn$, so it is $mn$.
+
+  (b) The degree of $b$ over $K(a)$ is $n$, so its minimal polynomial over $K$ is also the one over $K(a)$.
+
+  (c) $a=\sqrt[3]2$ and $b=\omega\sqrt[3]2$ with $\omega=e^{2\pi i/3}$. The degree is $6$.
+
+  *The argument*
+
+  *Step 1.* If $m$ and $n$ have no common divisor except $1$, then $[K(a,b):K]=mn$. By [[fld.extensions.finite]] the degree is at most $mn$, and it is divisible by $m$ and by $n$. Since $m$ and $n$ have no common divisor except $1$, it is divisible by $mn$. A positive number that is at most $mn$ and divisible by $mn$ is $mn$.
+
+  *Step 2.* In this case the minimal polynomial $g$ of $b$ over $K$ is irreducible over $K(a)$. By [[fld.tower.degree]] $[K(a,b):K(a)]=\frac{mn}m=n=\deg g$. So $g$ is a monic polynomial over $K(a)$ that vanishes at $b$ and has the degree $[K(a)(b):K(a)]$. By [[fld.extensions.minimal-polynomial]] it is irreducible over $K(a)$.
+
+  *Step 3.* For $a=\sqrt[3]2$ and $b=\omega a$ both degrees are $3$, the fields are different, and $[\mathbb Q(a,b):\mathbb Q]=6$. The polynomial $X^3-2$ is irreducible over $\mathbb Q$, since it has degree $3$ and no rational root. Both numbers are roots of it. The field $\mathbb Q(a)$ lies in $\mathbb R$, and $b$ does not, so the fields are different. Over $\mathbb Q(a)$ the number $b$ is a root of $X^2+aX+a^2=\frac{X^3-2}{X-a}$. As $b\notin\mathbb Q(a)$, its degree over $\mathbb Q(a)$ is $2$. So the degree is $3\cdot2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.extensions.coprime
+requires:
+- atom: fld.extensions.finite
+  capability: apply
+  reason: The degree of $K(a,b)$ is at most $mn$, and $m$ and $n$ divide it.
+- atom: fld.extensions.minimal-polynomial
+  capability: apply
+  reason: A monic polynomial that vanishes at $b$ and has the degree $[K(a)(b):K(a)]$ is irreducible.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Compute the degree of $b$ over $K(a)$ by division.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m$ and $n$ have no common divisor except $1$, then $[K(a,b):K]=mn$.
+  title: The degree is the product
+- id: s2
+  output: In this case the minimal polynomial $g$ of $b$ over $K$ is irreducible over $K(a)$.
+  title: The polynomial stays irreducible
+  after:
+  - s1
+- id: s3
+  output: For $a=\sqrt[3]2$ and $b=\omega a$ both degrees are $3$, the fields are different, and $[\mathbb Q(a,b):\mathbb
+    Q]=6$.
+  title: Two cube roots of two
+hypotheses:
+- hypothesis: $m$ and $n$ have no common divisor except $1$, in parts (a) and (b).
+  used_in:
+  - s1

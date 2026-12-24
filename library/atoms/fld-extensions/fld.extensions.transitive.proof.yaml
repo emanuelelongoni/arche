@@ -1,0 +1,51 @@
+id: fld.extensions.transitive.proof
+kind: proof
+cluster: fld-extensions
+status: draft
+title: Only finitely many coefficients occur
+gist: One equation has finitely many coefficients, and they and the element generate a finite extension of the base.
+body: |-
+  *The idea*
+
+  The extension $M/K$ may have infinite degree. But a single equation over $M$ uses only finitely many elements of $M$.
+
+  *The argument*
+
+  *Step 1.* If $L/K$ is algebraic, then $M/K$ and $L/M$ are algebraic. The elements of $M$ are elements of $L$. An equation over $K$ for an element of $L$ is also an equation over $M$.
+
+  *Step 2.* If $M/K$ and $L/M$ are algebraic, then $L/K$ is algebraic. Let $a\in L$, and let $c_0+c_1X+\cdots+c_nX^n\ne0$ be a polynomial over $M$ that vanishes at $a$. The $c_i$ are algebraic over $K$. The element $a$ is algebraic over $K(c_0,\ldots,c_n)$. So by [[fld.extensions.finite]] the field $K(c_0,\ldots,c_n,a)$ has finite degree over $K$, and all of its elements, among them $a$, are algebraic over $K$.
+
+  *Step 3.* If $a\in L$ is algebraic over $L_0$, then $a\in L_0$. By [[fld.extensions.finite]] $L_0(a)$ is finite over $L_0$, so $L_0(a)/L_0$ is algebraic. As $L_0/K$ is algebraic, $L_0(a)/K$ is algebraic by the second step. So $a$ is algebraic over $K$ and lies in $L_0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.transitive
+requires:
+- atom: fld.extensions.finite
+  capability: apply
+  reason: Adjoin the coefficients and then $a$, and conclude that $a$ is algebraic over $K$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L/K$ is algebraic, then $M/K$ and $L/M$ are algebraic.
+  title: If the whole extension is algebraic, so are both steps
+- id: s2
+  output: If $M/K$ and $L/M$ are algebraic, then $L/K$ is algebraic.
+  title: If both steps are algebraic, so is the whole extension
+- id: s3
+  output: If $a\in L$ is algebraic over $L_0$, then $a\in L_0$.
+  title: The elements algebraic over the algebraic elements
+  after:
+  - s2
+hypotheses:
+- hypothesis: $M/K$ and $L/M$ are algebraic, for one direction.
+  used_in:
+  - s2
+- hypothesis: $L/K$ is algebraic, for the other direction.
+  used_in:
+  - s1

@@ -1,0 +1,35 @@
+id: fld.extensions.minimal-polynomial
+kind: statement
+cluster: fld-extensions
+status: draft
+title: Four ways to recognise a minimal polynomial
+gist: 'Least degree, dividing all others, irreducible, or of the degree of the generated field: any one of these
+  identifies the minimal polynomial among the monic polynomials that vanish at an element.'
+body: |-
+  Let $L/K$ be an extension of fields, let $a\in L$, and let $p\in K[X]$ be a monic polynomial with $p(a)=0$. The following are equivalent.
+
+  (a) $p$ is the minimal polynomial of $a$ over $K$: no nonzero polynomial over $K$ of smaller degree vanishes at $a$.
+
+  (b) $p$ divides every $f\in K[X]$ with $f(a)=0$.
+
+  (c) $p$ is irreducible over $K$.
+
+  (d) $\deg p=[K(a):K]$.
+
+  Condition (c) is often the easiest to check. For example, $X^3-2$ has no rational root. As its degree is $3$, it is irreducible over $\mathbb Q$. So it is the minimal polynomial of $\sqrt[3]2$, and $[\mathbb Q(\sqrt[3]2):\mathbb Q]=3$.
+
+  The field $K$ matters. Over $\mathbb R$ the minimal polynomial of $\sqrt[3]2$ is $X-\sqrt[3]2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: The minimal polynomial is the monic one of least degree that vanishes at $a$.
+- atom: ring.content.criteria
+  capability: read
+  reason: Condition (c) uses irreducible polynomials.
+- atom: fld.tower.degree-notation
+  capability: read
+  reason: Condition (d) uses the degree of $K(a)$ over $K$.

@@ -1,0 +1,38 @@
+id: fld.extensions.false-quadratic.witness
+kind: witness
+cluster: fld-extensions
+status: draft
+title: The field with four elements
+gist: Over the field with two elements the square roots of 0 and 1 are 0 and 1, so no square root gives anything
+  new.
+body: |-
+  *The field*
+
+  Let $K=\mathbb F_2=\{0,1\}$. The polynomial $X^2+X+1$ has the value $1$ at $0$ and at $1$. So it has no root in $K$, and as its degree is $2$ it is irreducible. By [[ring.splitting.quotient]] $L=K[X]/(X^2+X+1)$ is a field. Let $w$ be the class of $X$. Then $1,w$ is a basis of $L$ over $K$, so $L$ has degree $2$ and the four elements $0,1,w,w+1$.
+
+  *Its squares*
+
+  We have $w^2=w+1$ and $(w+1)^2=w^2+1=w$. So the elements of $L$ whose square lies in $K$ are $0$ and $1$ only. Both are in $K$, and $K(0)=K(1)=K\ne L$. $\blacksquare$
+
+  *Where the argument breaks*
+
+  To remove the middle term from $w^2=w+1$ one would have to replace $w$ by $w-\frac12$, and $2=0$ in $K$. In characteristic $2$ the elements with $s^2-s\in K$ take over the role of the square roots.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.extensions.false-quadratic
+requires:
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Build the field with four elements as a quotient by an irreducible polynomial.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Read off that $1,w$ is a basis over $\mathbb F_2$.
+parts:
+- id: the-field
+  title: The field
+- id: its-squares
+  title: Its squares
+- id: where-the-argument-breaks
+  title: Where the argument breaks

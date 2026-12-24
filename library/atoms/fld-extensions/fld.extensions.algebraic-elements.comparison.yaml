@@ -1,0 +1,20 @@
+id: fld.extensions.algebraic-elements.comparison
+kind: comparison
+cluster: fld-extensions
+status: draft
+title: A proof that there is an equation, and a proof that writes it down
+gist: Counting dimensions is shorter and covers every element at once, while the matrices give a monic equation
+  with controlled coefficients.
+body: |-
+  The proof by degrees [[fld.extensions.algebraic-elements.proof-by-degrees]] never mentions the equation for $a+b$. It uses that $K(a,b)$ is a field of finite degree, and so it treats all elements of this field alike, for example $\frac{a+b}{1+ab}$, if $1+ab\ne0$.
+
+  The proof by matrices [[fld.extensions.algebraic-elements.proof-by-matrices]] constructs the equation as a determinant. It uses no dimension and no minimal polynomial. The coefficients of the result are sums of products of the given ones. This is what one needs for algebraic integers: a sum of two roots of monic polynomials with integer coefficients is again such a root. The proof by degrees does not show this, because it says nothing about the coefficients.
+
+  Neither proof gives the minimal polynomial. The bound $mn$ is reached for $\sqrt2+\sqrt[3]3$, but not for $\sqrt2+\sqrt2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+compares:
+- fld.extensions.algebraic-elements.proof-by-degrees
+- fld.extensions.algebraic-elements.proof-by-matrices

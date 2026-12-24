@@ -1,0 +1,30 @@
+id: lin.invariant.false-sum.witness
+kind: witness
+cluster: lin-invariant
+status: draft
+title: Two maps that forget, and their sum
+gist: One map sends the second unit vector to the first and forgets the first, and the other does the reverse.
+body: |-
+  Let $K$ be any field and $V=K^2$, with $S(x,y)=(y,0)$ and $T(x,y)=(0,x)$. Then $S(1,0)=0$ and $T(0,1)=0$, so $0$ is an eigenvalue of both. The sum is $(S+T)(x,y)=(y,x)$, which is injective. So $0+0=0$ is not an eigenvalue of $S+T$.
+
+  *Where the argument breaks*
+
+  The equations $Sv=\lambda v$ and $Tw=\mu w$ speak about two different vectors. They can be added only if $v=w$.
+
+  *What is true*
+
+  If $v$ is an eigenvector of both, then $(S+T)v=(\lambda+\mu)v$. If $V$ has a basis whose vectors are eigenvectors of both $S$ and $T$, every eigenvalue of $S+T$ is a sum of an eigenvalue of $S$ and one of $T$. But not every such sum occurs. The traces can always be added.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.invariant.false-sum
+requires:
+- atom: lin.invariant.false-sum
+  capability: read
+  reason: 'Know the claim that this example refutes: can eigenvalues be added?'
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

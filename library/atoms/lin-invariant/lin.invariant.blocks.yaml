@@ -1,0 +1,33 @@
+id: lin.invariant.blocks
+kind: statement
+cluster: lin-invariant
+status: draft
+title: An invariant subspace seen in the matrix
+gist: An invariant subspace makes a block of zeros, and the characteristic polynomial becomes a product.
+body: |-
+  Let $V$ be a vector space of finite dimension $n$ over a field $K$, let $T$ be an operator on $V$, and let $b_1,\ldots,b_n$ be a basis of $V$. For $0\le k\le n$ let $U$ be the span of $b_1,\ldots,b_k$.
+
+  (a) $U$ is invariant under $T$ if and only if the matrix of $T$ in this basis has the form
+  $$\begin{pmatrix}A&C\\0&D\end{pmatrix}$$
+  with a $k$ by $k$ block $A$. In that case $A$ is the matrix of the restriction $T|_U$ in the basis $b_1,\ldots,b_k$, and $D$ is the matrix of the induced operator $\overline T$ on $V/U$ in the basis of the classes of $b_{k+1},\ldots,b_n$.
+
+  (b) If $U$ is invariant, then $\chi_T=\chi_{T|_U}\cdot\chi_{\overline T}$. So the determinant of $T$ is the product of the determinants of $T|_U$ and $\overline T$, and the trace of $T$ is the sum of their traces.
+
+  (c) If $U$ is invariant, a number in $K$ is an eigenvalue of $T$ if and only if it is an eigenvalue of $T|_U$ or of $\overline T$.
+
+  Every subspace of $V$ is the span of the first vectors of some basis, so this applies to every invariant subspace.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: read
+  reason: Know the restriction to an invariant subspace and the induced operator on the quotient.
+- atom: lin.invariant.roots
+  capability: read
+  reason: Know the characteristic polynomial of an operator.
+relations:
+- relation: illuminates
+  target: lin.exterior.block-triangular
+  reason: A block of zeros in a matrix says that a subspace is kept.

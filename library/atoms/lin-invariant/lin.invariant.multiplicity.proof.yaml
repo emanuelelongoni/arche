@@ -1,0 +1,75 @@
+id: lin.invariant.multiplicity.proof
+kind: proof
+cluster: lin-invariant
+status: draft
+title: Counting dimensions
+gist: Each eigenspace is an invariant subspace on which the characteristic polynomial is known, and the sums of
+  three lists of numbers are compared.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $1\le d_i\le m_i$ for every $i$. Since $\lambda_i$ is an eigenvalue, $E_i\ne\{0\}$. The subspace $E_i$ is invariant, and $T$ acts on it as multiplication by $\lambda_i$. So the restriction has the characteristic polynomial $(t-\lambda_i)^{d_i}$, and this divides $\chi_T$ by [[lin.invariant.blocks]].
+
+  *Step 2.* The vectors of the bases $B_1,\ldots,B_k$ are independent together. Suppose that a combination of them is $0$. Collect the terms that belong to $B_i$ to a vector $u_i\in E_i$. Then $u_1+\cdots+u_k=0$. If some $u_i$ were not $0$, those would be eigenvectors for different eigenvalues with a relation whose coefficients are all $1$. This contradicts [[lin.turn.independent]]. So every $u_i$ is $0$, and since $B_i$ is independent, all coefficients are $0$.
+
+  *Step 3.* $V$ has a basis of eigenvectors exactly when $d_1+\cdots+d_k=n$. If the sum is $n$, the vectors of step 2 are $n$ independent vectors, so they are a basis. Conversely let $V$ have a basis of eigenvectors. Each of its vectors lies in some $E_i$, and at most $d_i$ of them lie in $E_i$ because they are independent. So $n\le d_1+\cdots+d_k$, and step 2 gives the other inequality.
+
+  *Step 4.* We have $d_1+\cdots+d_k=n$ exactly when $\chi_T$ is a product of linear factors over $K$ and $d_i=m_i$ for every $i$. By step 1 and since $\prod_i(t-\lambda_i)^{m_i}$ divides $\chi_T$,
+  $$d_1+\cdots+d_k\le m_1+\cdots+m_k\le n.$$
+  The first sign is an equality exactly when $d_i=m_i$ for every $i$. The second is one exactly when $\chi_T=\prod_i(t-\lambda_i)^{m_i}$, because both polynomials are monic.
+
+  *Step 5.* If $T$ has $n$ different eigenvalues, $V$ has a basis of eigenvectors. Then $k=n$ and every $d_i\ge1$, so $d_1+\cdots+d_k\ge n$. By step 2 the sum is $n$, and step 3 applies. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.invariant.multiplicity
+requires:
+- atom: lin.invariant.blocks
+  capability: apply
+  reason: See that the polynomial of the restriction to an eigenspace divides the whole one.
+- atom: lin.turn.independent
+  capability: apply
+  reason: Know that eigenvectors for different eigenvalues are independent.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $1\le d_i\le m_i$ for every $i$.
+  title: Compare the two multiplicities
+- id: s2
+  output: The vectors of the bases $B_1,\ldots,B_k$ are independent together.
+  title: Put the eigenspaces together
+- id: s3
+  output: $V$ has a basis of eigenvectors exactly when $d_1+\cdots+d_k=n$.
+  title: A basis of eigenvectors means that the dimensions add up
+  after:
+  - s2
+- id: s4
+  output: We have $d_1+\cdots+d_k=n$ exactly when $\chi_T$ is a product of linear factors over $K$ and $d_i=m_i$
+    for every $i$.
+  title: Compare the sums
+  after:
+  - s1
+  - s3
+- id: s5
+  output: If $T$ has $n$ different eigenvalues, $V$ has a basis of eigenvectors.
+  title: As many eigenvalues as dimensions
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+  - s4

@@ -1,0 +1,67 @@
+id: lin.invariant.real.proof
+kind: proof
+cluster: lin-invariant
+status: draft
+title: Factors of degree one and two
+gist: Real polynomials split into factors of degree one and two, and these give lines and planes.
+body: |-
+  *The argument*
+
+  *Step 1.* There are a vector $v\ne0$ and real polynomials $p_1,\ldots,p_m$, $m\ge1$, each monic of degree $1$ or $2$, with $p_1(T)p_2(T)\cdots p_m(T)v=0$. Take any $v\ne0$. The $n+1$ vectors $v,Tv,\ldots,T^nv$ are dependent, so $f(T)v=0$ for a real polynomial $f\ne0$. It is not constant, since $v\ne0$. Over the real numbers $f$ is a constant times a product of monic factors of degree $1$ and $2$. This follows from [[ana.complex.fundamental-algebra]]: the roots of $f$ that are not real come in pairs $z,\bar z$, and $(t-z)(t-\bar z)$ has real coefficients.
+
+  *Step 2.* There are a vector $w\ne0$ and one of the factors $p$ with $p(T)w=0$. Apply $p_m(T)$, then $p_{m-1}(T)$, and so on to $v$. At the beginning the vector is not $0$ and at the end it is $0$. Take the last vector that is not $0$ and the factor that is applied next.
+
+  *Step 3.* The span of $w$ and $Tw$ contains an invariant subspace of dimension $1$ or $2$. If $p=t-\lambda$, then $Tw=\lambda w$ and the line of $w$ is invariant. If $p=t^2+bt+c$, then $T(Tw)=-b\,Tw-c\,w$. So $T$ sends $w$ and $Tw$ into their span, and this span is invariant. It has dimension $1$ or $2$, because $w\ne0$.
+
+  *Step 4.* If $n$ is odd, $T$ has a real eigenvalue. The characteristic polynomial is $\chi_T(s)=s^n+\cdots$ with real coefficients. Since $n$ is odd, $\chi_T(s)$ is positive for large $s$ and negative for $s$ far to the left. By [[ana.cont.intermediate]] it has a real root, and by [[lin.invariant.roots]] this is an eigenvalue. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.invariant.real
+requires:
+- atom: grp.linear.eigenvalue-over-algebraically-closed-field.proof-first-relation
+  capability: recognise
+  reason: Follow the same path, with factors of degree two allowed.
+- atom: lin.invariant.roots
+  capability: apply
+  reason: Find an eigenvalue as a root of the characteristic polynomial.
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Factor a real polynomial over the complex numbers and pair the roots that are not real.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a real root of a polynomial of odd degree between a negative and a positive value.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a vector $v\ne0$ and real polynomials $p_1,\ldots,p_m$, $m\ge1$, each monic of degree $1$ or
+    $2$, with $p_1(T)p_2(T)\cdots p_m(T)v=0$.
+  title: A product of small factors kills a vector
+- id: s2
+  output: There are a vector $w\ne0$ and one of the factors $p$ with $p(T)w=0$.
+  title: One factor kills a nonzero vector
+  after:
+  - s1
+- id: s3
+  output: The span of $w$ and $Tw$ contains an invariant subspace of dimension $1$ or $2$.
+  title: This gives a line or a plane
+  after:
+  - s2
+- id: s4
+  output: If $n$ is odd, $T$ has a real eigenvalue.
+  title: Odd dimension
+hypotheses:
+- hypothesis: $V$ has finite dimension at least $1$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: The numbers are real.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $n$ is odd, in (b).
+  used_in:
+  - s4

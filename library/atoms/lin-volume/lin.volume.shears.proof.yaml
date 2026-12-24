@@ -20,7 +20,7 @@ body: |-
   $$E(v,w)=E(v+w,w)=E(v+w,-v)=E(w,-v)=-E(w,v).$$
   In the second equation the first argument was subtracted from the second, and in the third equation the second was added to the first.
 
-  *Step 3.* If $v_1,\ldots,v_n$ are independent and $E$ is good, there are $d_1,\ldots,d_n\in K$ and a sign with $E(v_1,\ldots,v_n)=\pm d_1\cdots d_n\,E(b_1,\ldots,b_n)$. We change the list by slides and exchanges. For $i=1,\ldots,n$ in turn do the following. Suppose that for each $r<i$ only the vector at the place $r$ has a coordinate at $b_r$ that is not $0$. Then the $n-i+1$ vectors at the places $i,\ldots,n$ are combinations of $b_i,\ldots,b_n$. If none of them had a coordinate at $b_i$, they would be combinations of the $n-i$ vectors $b_{i+1},\ldots,b_n$ and therefore dependent. But slides and exchanges keep a list independent. So one of them has a coordinate at $b_i$ that is not $0$, and an exchange brings it to the place $i$. By slides subtract suitable multiples of it from all other vectors, so that these lose their coordinate at $b_i$. Since it has no coordinates at $b_1,\ldots,b_{i-1}$, what was reached for $r<i$ remains true. After $i=n$ the vector at the place $r$ is $d_rb_r$ for each $r$. By (b) and step 2 the value has changed at most by its sign, and (a) takes out the factors $d_r$.
+  *Step 3.* If $v_1,\ldots,v_n$ are independent and $E$ is good, there are $d_1,\ldots,d_n\in K$, all different from $0$, and a sign with $E(v_1,\ldots,v_n)=\pm d_1\cdots d_n\,E(b_1,\ldots,b_n)$. We change the list by slides and exchanges. For $i=1,\ldots,n$ in turn do the following. Suppose that for each $r<i$ only the vector at the place $r$ has a coordinate at $b_r$ that is not $0$. Then the $n-i+1$ vectors at the places $i,\ldots,n$ are combinations of $b_i,\ldots,b_n$. If none of them had a coordinate at $b_i$, they would be combinations of the $n-i$ vectors $b_{i+1},\ldots,b_n$. More than $k$ combinations of $k$ vectors are dependent, so the list would be dependent. But slides and exchanges can be undone by slides and exchanges, so they keep a list independent. So one of them has a coordinate at $b_i$ that is not $0$, and an exchange brings it to the place $i$. By slides subtract suitable multiples of it from all other vectors, so that these lose their coordinate at $b_i$. Since it has no coordinates at $b_1,\ldots,b_{i-1}$, what was reached for $r<i$ remains true. After $i=n$ the vector at the place $r$ is $d_rb_r$ for each $r$. By (b) and step 2 the value has changed at most by its sign, and (a) takes out the factors $d_r$.
 
   *Step 4.* We have $D(v_1,\ldots,v_n)=\det X\cdot D(b_1,\ldots,b_n)$, and $D$ is a volume. The map $\Delta(v_1,\ldots,v_n)=\det X$ is linear in each argument and alternating. So it satisfies (a), and it satisfies (b), because $\Delta(\ldots,v_i+cv_j,\ldots,v_j,\ldots)$ differs from $\Delta(\ldots,v_i,\ldots,v_j,\ldots)$ by $c$ times a value with two equal arguments. Hence $E=D-D(b_1,\ldots,b_n)\,\Delta$ is good as well. Since $\Delta(b_1,\ldots,b_n)=1$, we have $E(b_1,\ldots,b_n)=0$. By step 1 $E$ is $0$ at dependent lists, and by step 3 at independent ones. So $E=0$. A multiple of $\Delta$ is a volume. $\blacksquare$
 source:
@@ -48,8 +48,8 @@ steps:
   output: A good map $E$ changes its sign when two arguments are exchanged.
   title: Exchanging two arguments changes the sign
 - id: s3
-  output: If $v_1,\ldots,v_n$ are independent and $E$ is good, there are $d_1,\ldots,d_n\in K$ and a sign with $E(v_1,\ldots,v_n)=\pm
-    d_1\cdots d_n\,E(b_1,\ldots,b_n)$.
+  output: If $v_1,\ldots,v_n$ are independent and $E$ is good, there are $d_1,\ldots,d_n\in K$, all different from
+    $0$, and a sign with $E(v_1,\ldots,v_n)=\pm d_1\cdots d_n\,E(b_1,\ldots,b_n)$.
   title: An independent list slides to stretched basis vectors
   after:
   - s2

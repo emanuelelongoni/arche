@@ -1,0 +1,39 @@
+id: lin.invariant.eg-derivative
+kind: example
+cluster: lin-invariant
+status: draft
+title: The invariant subspaces of differentiation
+gist: One operator has every number as an eigenvalue, or only zero, or none, according to the space on which it
+  is considered.
+body: |-
+  Let $V$ be the real vector space of all functions $f\colon\mathbb R\to\mathbb R$ that can be differentiated any number of times, and let $D(f)=f'$.
+
+  *Every number is an eigenvalue*
+
+  $D(e^{\lambda x})=\lambda e^{\lambda x}$ for every $\lambda\in\mathbb R$. If $f'=\lambda f$, the function $e^{-\lambda x}f(x)$ has the derivative $0$, so it is constant. Hence the eigenspace of $\lambda$ is the line spanned by $e^{\lambda x}$. By [[lin.turn.independent]] the functions $e^{\lambda_1x},\ldots,e^{\lambda_mx}$ are independent if the $\lambda_i$ are different.
+
+  *Only the number zero*
+
+  The polynomials of degree at most $n$ form an invariant subspace $P_n$ of dimension $n+1$. If $f\ne0$ is a polynomial, $f'$ has a smaller degree or is $0$. So $f'=\lambda f$ forces $\lambda=0$, and then $f$ is constant. The only eigenvalue on $P_n$ is $0$, and its eigenspace is a line. For $n\ge1$ there is no basis of eigenvectors.
+
+  *No number at all*
+
+  The span of $\sin$ and $\cos$ is an invariant plane, because $\sin'=\cos$ and $\cos'=-\sin$. On it $D^2f=-f$. An eigenvalue $\lambda$ would satisfy $\lambda^2=-1$, which is impossible in $\mathbb R$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.invariant.subspace
+  capability: recognise
+  reason: See subspaces that an operator keeps.
+- atom: lin.turn.independent
+  capability: apply
+  reason: Conclude that exponential functions are independent.
+parts:
+- id: every-number-is-an-eigenvalue
+  title: Every number is an eigenvalue
+- id: only-the-number-zero
+  title: Only the number zero
+- id: no-number-at-all
+  title: No number at all

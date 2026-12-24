@@ -1,0 +1,24 @@
+id: lin.invariant.false-surjective.witness
+kind: witness
+cluster: lin-invariant
+status: draft
+title: Multiplying a polynomial by its variable
+gist: No nonzero polynomial is sent to zero, but no constant is reached.
+body: |-
+  Let $V=K[t]$ and $T(f)=tf$. Take $\lambda=0$. The constant polynomial $1$ is not of the form $tf$, so $T$ is not surjective and not bijective. But $tf=0$ implies $f=0$, so $0$ is not an eigenvalue.
+
+  *What is true*
+
+  In every dimension $\lambda$ is an eigenvalue exactly when $T-\lambda$ is not injective. In finite dimension an injective operator is also surjective, and then the claim holds. In analysis the numbers $\lambda$ for which $T-\lambda$ has no inverse are studied under a name of their own, the spectrum, because in infinite dimension they need not be eigenvalues.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.invariant.false-surjective
+requires:
+- atom: lin.invariant.false-surjective
+  capability: read
+  reason: 'Know the claim that this example refutes: are the eigenvalues the numbers that spoil invertibility?'
+parts:
+- id: what-is-true
+  title: What is true

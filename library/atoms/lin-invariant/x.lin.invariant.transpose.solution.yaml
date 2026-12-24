@@ -1,0 +1,59 @@
+id: x.lin.invariant.transpose.solution
+kind: solution
+cluster: lin-invariant
+status: draft
+title: Symmetric and antisymmetric matrices
+gist: Transposing twice changes nothing, so only plus and minus one can be eigenvalues, and these agree in characteristic
+  two.
+body: |-
+  *The answer*
+
+  If $1+1\ne0$ in $K$, the eigenvalues are $1$ and $-1$, with eigenspaces of the dimensions $\frac{n(n+1)}2$ and $\frac{n(n-1)}2$, and there is a basis of eigenvectors. If $1+1=0$ in $K$, the only eigenvalue is $1$, with an eigenspace of dimension $\frac{n(n+1)}2$, and there is no basis of eigenvectors. In both cases $\operatorname{tr}T=n$ and $\det T=(-1)^{n(n-1)/2}$, read in $K$.
+
+  *The argument*
+
+  *Step 1.* Every eigenvalue $\lambda$ of $T$ satisfies $\lambda=1$ or $\lambda=-1$. If $X^{\mathsf T}=\lambda X$ with $X\ne0$, transposing once more gives $X=\lambda^2X$, so $\lambda^2=1$ and $(\lambda-1)(\lambda+1)=0$.
+
+  *Step 2.* If $1+1\ne0$, the eigenspaces have the dimensions $\frac{n(n+1)}2$ and $\frac{n(n-1)}2$, and there is a basis of eigenvectors. For $\lambda=1$ the entries on and above the diagonal can be chosen, and the others are determined. For $\lambda=-1$ the diagonal entries satisfy $x=-x$, so they are $0$, and the entries above the diagonal can be chosen. Both numbers are positive for $n\ge2$, and their sum is $n^2$.
+
+  *Step 3.* If $1+1=0$, the only eigenvalue is $1$, and there is no basis of eigenvectors. Here $-1=1$, and the eigenspace consists of the symmetric matrices, of dimension $\frac{n(n+1)}2<n^2$.
+
+  *Step 4.* In every field $\operatorname{tr}T=n$ and $\det T=(-1)^{n(n-1)/2}$. Take the basis of the matrices $E_{ij}$ with a single $1$. The operator $T$ keeps the $n$ matrices $E_{ii}$ and exchanges $E_{ij}$ with $E_{ji}$. So the diagonal of its matrix contains $n$ ones and otherwise zeros. The matrix arises from the identity matrix by $\frac{n(n-1)}2$ exchanges of two columns. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.invariant.transpose
+requires:
+- atom: lin.invariant.multiplicity
+  capability: apply
+  reason: Compare the sum of the dimensions of the eigenspaces with the dimension of the space.
+- atom: lin.volume.trace
+  capability: apply
+  reason: Compute the trace of an operator in a convenient basis.
+- atom: lin.volume.scaling
+  capability: apply
+  reason: Compute the determinant in the same basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every eigenvalue $\lambda$ of $T$ satisfies $\lambda=1$ or $\lambda=-1$.
+  title: Only two numbers are possible
+- id: s2
+  output: If $1+1\ne0$, the eigenspaces have the dimensions $\frac{n(n+1)}2$ and $\frac{n(n-1)}2$, and there is
+    a basis of eigenvectors.
+  title: The case in which they differ
+  after:
+  - s1
+- id: s3
+  output: If $1+1=0$, the only eigenvalue is $1$, and there is no basis of eigenvectors.
+  title: The case in which they agree
+  after:
+  - s1
+- id: s4
+  output: In every field $\operatorname{tr}T=n$ and $\det T=(-1)^{n(n-1)/2}$.
+  title: Trace and determinant

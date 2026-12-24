@@ -2,12 +2,13 @@ id: lin.volume.kernel.proof
 kind: proof
 cluster: lin-volume
 status: draft
-title: The largest minor that is not killed
-gist: Cramer's rule gives one direction, and a row of signed minors gives a column that is sent to zero.
+title: The largest square part that is not killed
+gist: Cramer's rule gives one direction, and a row of signed smaller determinants gives a column that is sent to
+  zero.
 body: |-
   *The idea*
 
-  If $\det A$ itself is killed by $r$, look for the largest square part of $A$ whose determinant is not killed by $r$. One step further everything is killed, and this can be read as a system of equations.
+  Say that $r$ *kills* an element $s$ if $rs=0$. If $\det A$ itself is killed by $r$, look for the largest square part of $A$ whose determinant is not killed by $r$. One step further everything is killed, and this can be read as a system of equations.
 
   *The argument*
 
@@ -21,7 +22,7 @@ body: |-
 
   *Step 4.* In this case there is a column $x\ne0$ with $Ax=0$. Exchanging rows of $A$ does not change which columns are sent to $0$, and exchanging columns of $A$ only exchanges the entries of $x$. So let $B$ consist of the first $k$ rows and columns. For $1\le j\le k+1$ let $B_j$ be the matrix of the first $k$ rows and of the columns $1,\ldots,k+1$ without the column $j$. Put
   $$x_j=(-1)^{j}\,r\det B_j\quad(1\le j\le k+1),\qquad x_j=0\quad(j>k+1).$$
-  Then $x\ne0$, because $B_{k+1}=B$. Let $C_i$ be the $k+1$ by $k+1$ matrix with the rows $1,\ldots,k$ and then the row $i$ of $A$, each restricted to the first $k+1$ columns. Expanding $\det C_i$ along its last row shows that the entry $i$ of $Ax$ is $\pm r\det C_i$. If $i\le k$, two rows of $C_i$ are equal and $\det C_i=0$. If $i>k$, then $C_i$ is a part of $A$ of size $k+1$, up to the order of its rows, so $r\det C_i=0$. Hence $Ax=0$.
+  Then $x\ne0$, because $B_{k+1}=B$. Let $C_i$ be the $k+1$ by $k+1$ matrix with the rows $1,\ldots,k$ and then the row $i$ of $A$, each restricted to the first $k+1$ columns. Expanding $\det C_i$ along its last row, which is one entry of the identity $C\operatorname{adj}(C)=(\det C)I$ in [[lin.exterior.adjugate]] for $C=C_i$, shows that the entry $i$ of $Ax$ is $\pm r\det C_i$. If $i\le k$, two rows of $C_i$ are equal and $\det C_i=0$. If $i>k$, then $C_i$ is a part of $A$ of size $k+1$, up to the order of its rows, so $r\det C_i=0$. Hence $Ax=0$.
 
   *Step 5.* If $1\ne0$ in $R$ and a product is $0$ only when a factor is $0$, then $x\mapsto Ax$ is injective exactly when $\det A\ne0$, and over a field it is then surjective. If $\det A=0$, take $r=1$ in (b). If $\det A\ne0$, then $r\det A=0$ forces $r=0$, so (b) fails. A linear map that sends only $0$ to $0$ is injective. Over a field $\det A\ne0$ is invertible, and [[lin.volume.invertible]] gives a solution of $Ax=b$ for every $b$. $\blacksquare$
 source:

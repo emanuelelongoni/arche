@@ -1,0 +1,61 @@
+id: lin.volume.plane.proof
+kind: proof
+cluster: lin-volume
+status: draft
+title: Two slides to a rectangle
+gist: Slide the second side onto an axis, then the first, and what remains is a stretched unit square.
+body: |-
+  *The argument*
+
+  Let $v=ae_1+be_2$ and $w=ce_1+de_2$.
+
+  *Step 1.* If one of the arguments is $0$, the value of $D$ is $0$. This is (a) with the factor $0$.
+
+  *Step 2.* If $a\ne0$, then $D(v,w)=(ad-bc)D(e_1,e_2)$. Slide $w$ along $v$ to lose its first coordinate: $w-\frac cav=he_2$ with $h=d-\frac{bc}a$. So $D(v,w)=D(v,he_2)=h\,D(v,e_2)$. Now slide $v$ along $e_2$: $D(v,e_2)=D(v-be_2,e_2)=D(ae_1,e_2)=a\,D(e_1,e_2)$. Together $D(v,w)=ha\,D(e_1,e_2)$, and $ha=ad-bc$.
+
+  *Step 3.* If $a=0$, then $D(v,w)=(ad-bc)D(e_1,e_2)$ as well. Here $D(v,w)=b\,D(e_2,w)$, and sliding $w$ along $e_2$ gives $D(e_2,w)=D(e_2,ce_1)=c\,D(e_2,e_1)$. Three slides exchange the two basis vectors:
+  $$D(e_2,e_1)=D(e_2,e_1+e_2)=D(-e_1,e_1+e_2)=D(-e_1,e_2)=-D(e_1,e_2).$$
+  In the second equation the second argument was subtracted from the first, and in the third the first was added to the second. So $D(v,w)=-bc\,D(e_1,e_2)$, and $ad-bc=-bc$.
+
+  *Step 4.* The map $D$ is linear in each argument, $D(v,v)=0$ and $D(w,v)=-D(v,w)$. The expression $ad-bc$ is linear in $(a,b)$ and in $(c,d)$. For $(c,d)=(a,b)$ it is $0$, and exchanging the two pairs changes its sign. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.volume.plane
+requires:
+- atom: mod.free.coordinates
+  capability: apply
+  reason: Write both vectors in the basis.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If one of the arguments is $0$, the value of $D$ is $0$.
+  title: A zero side gives zero
+- id: s2
+  output: If $a\ne0$, then $D(v,w)=(ad-bc)D(e_1,e_2)$.
+  title: Slide when the first coordinate is not zero
+  after:
+  - s1
+- id: s3
+  output: If $a=0$, then $D(v,w)=(ad-bc)D(e_1,e_2)$ as well.
+  title: Slide when the first coordinate is zero
+  after:
+  - s1
+- id: s4
+  output: The map $D$ is linear in each argument, $D(v,v)=0$ and $D(w,v)=-D(v,w)$.
+  title: Read off the consequences
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+- hypothesis: $D$ satisfies (a) and (b).
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -56,3 +56,6 @@ import Arche.Drills.Items.ProductAmbiguity
 import Arche.Drills.Items.WithoutFiniteness
 import Arche.Drills.Items.SubgroupsPermute
 import Arche.Drills.Items.TransversalCoordinates
+import Arche.Drills.Items.ManyIdeals
+import Arche.Drills.Items.LocalPieces
+import Arche.Drills.Items.ThreeTheorems

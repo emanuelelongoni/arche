@@ -1,0 +1,46 @@
+id: logic.termination.well-quasi-order.proof
+kind: proof
+cluster: logic-termination
+status: draft
+title: Colour the pairs of a sequence
+gist: Colour a pair of places by whether the values increase, and take an infinite set of one colour.
+body: |-
+  *The idea*
+
+  A bad sequence is a sequence in which every pair has the wrong colour. Ramsey's theorem finds such a sequence, or an increasing one, in every sequence.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) are equivalent. Clearly (b) implies (a). Let (a) hold and let $x_1,x_2,\ldots$ be a sequence. Colour a pair $i<j$ green if $x_i\le x_j$, and red otherwise. By [[comb.ramsey.infinite]] there is an infinite set of places for which all pairs have one colour. If it were red, the subsequence would be bad. So it is green.
+
+  *Step 2.* Parts (a) and (c) are equivalent. Let (a) hold, and suppose that $M$ has no such $F$. Choose $y_1,y_2,\ldots\in M$ one after another such that $y_n$ is not above any of $y_1,\ldots,y_{n-1}$. This is possible, because the finite set of these elements does not have the property of $F$. The sequence is bad, a contradiction. Now let (c) hold, and let $x_1,x_2,\ldots$ be a sequence. Take $F$ for the set $M$ of its members. Each element of $F$ is some $x_i$. Choose $j$ greater than all these finitely many $i$. Then $x_i\le x_j$ for one of them.
+
+  *Step 3.* Part (d) holds. Let $(x_n,y_n)$ be a sequence. By (b) there is an infinite subsequence for which the $x_n$ increase. In it there are two places $i<j$ with $y_i\le y_j$. So $(x_i,y_i)\le(x_j,y_j)$. The natural numbers have a well-quasi-order, since a bad sequence would be strictly decreasing. Use induction on $n$, where $\mathbb N^0$ has one element. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.termination.well-quasi-order
+requires:
+- atom: comb.ramsey.infinite
+  capability: apply
+  reason: Find infinitely many places with one colour.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (b) are equivalent.
+  title: Increasing subsequences
+- id: s2
+  output: Parts (a) and (c) are equivalent.
+  title: Finite subsets that lie below
+  after:
+  - s1
+- id: s3
+  output: Part (d) holds.
+  title: Pairs
+  after:
+  - s1

@@ -1,0 +1,59 @@
+id: logic.termination.primitive.proof
+kind: proof
+cluster: logic-termination
+status: draft
+title: Compare with the rows of Ackermann's function
+gist: Both hierarchies repeat the level before, so a shift of the argument by two is enough to compare them.
+body: |-
+  *The idea*
+
+  The row $A(m+1,\cdot)$ of Ackermann's function starts at $1$ and repeats the row $m$, and $f_{m+1}$ starts at $n$ and repeats $f_m$. The second one starts higher, except for very small $n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function $f_0$ is primitive recursive. If $f_k$ is, then so is $(i,n)\mapsto f_k^i(n)$ by primitive recursion on $i$. Put $i=n$ to get $f_{k+1}$.
+
+  *Step 2.* For all $m,n\ge0$ we have $A(m,n)+2\le f_m(n+2)$. For $m=0$ both sides are $n+3$. Let the claim hold for $m$, and write $B(y)=A(m,y-2)+2$ for $y\ge2$. So $B(y)\le f_m(y)$. As $A(m+1,n)$ arises from $1$ by applying $A(m,\cdot)$ exactly $n+1$ times, $A(m+1,n)+2=B^{n+1}(3)\le f_m^{n+1}(3)$, because $f_m$ increases. By [[logic.termination.hierarchy]] (a) we have $3\le f_m(2)\le f_m(n+2)$. So
+  $$f_m^{n+1}(3)\le f_m^{n+2}(n+2)=f_{m+1}(n+2).$$
+
+  *Step 3.* Part (b) holds. Let $M=\max(x_1,\ldots,x_r)\ge2$. By [[logic.diagonal.ackermann]] (a) there is $m$ with $g(x)<A(m,M)$ for all $x$, and we may take $m\ge1$, since $A(m,M)$ does not decrease in $m$. For $m\ge1$ and $M\ge2$ we have $f_m(M)\ge f_1(M)=2M\ge M+2$. The first inequality holds because $f_{j+1}(M)=f_j^M(M)\ge f_j(M)$. So
+  $$g(x)<A(m,M)<f_m(M+2)\le f_m(f_m(M))\le f_m^M(M)=f_{m+1}(M).$$
+  Hence $k=m+1$ is possible.
+
+  *Step 4.* Part (c) holds. For given $g$ take $k$ as in (b). For $n\ge\max(k,2)$ we get $g(n)<f_k(n)\le f_{n+1}(n)=f_\omega(n)$. If $f_\omega$ were primitive recursive, this would hold for $g=f_\omega$, and $f_\omega(n)<f_\omega(n)$ for large $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.termination.primitive
+requires:
+- atom: logic.diagonal.ackermann
+  capability: apply
+  reason: Bound a primitive recursive function by one row.
+- atom: logic.termination.hierarchy
+  capability: apply
+  reason: Know that the functions increase.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The finite levels are primitive recursive
+- id: s2
+  output: For all $m,n\ge0$ we have $A(m,n)+2\le f_m(n+2)$.
+  title: Ackermann's rows
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The bound
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The first limit
+  after:
+  - s3

@@ -1,0 +1,40 @@
+id: logic.termination.unprovable
+kind: example
+cluster: logic-termination
+status: draft
+title: Theorems beyond the usual axioms of arithmetic
+gist: Some statements about finite objects are true, but the usual axioms for the natural numbers do not prove them,
+  because the functions behind them grow too fast.
+body: |-
+  These results are quoted. They are not proved in this library.
+
+  *Peano's axioms.* These are the usual axioms for $0$, successor, sum and product, with induction for every formula. Suppose that they prove that a certain program halts for every input $n$. Then the running time of this program is dominated by $f_\alpha$ for some $\alpha<\varepsilon_0$, where $f_\alpha$ belongs to [[logic.termination.fast-growing]]. If induction is allowed only for formulas that say "there is a number with a decidable property", the running time is even bounded by a primitive recursive function.
+
+  *Goodstein's theorem.* Kirby and Paris showed in 1982 that Peano's axioms do not prove [[logic.sets.goodstein]]. The length of the sequence that starts with $n$, as a function of $n$, is not dominated by any $f_\alpha$ with $\alpha<\varepsilon_0$.
+
+  *The hydra.* In the same paper they showed this for the hydra in [[logic.sets.hydra]], in the version where it grows $n$ new copies in the round with the number $n$. The statement that every computable strategy of Hercules wins against it can be expressed in the language of arithmetic, and Peano's axioms do not prove it.
+
+  *Trees.* Friedman showed that the finite form of Kruskal's theorem in [[x.logic.termination.finite-kruskal]] is not provable in Peano's axioms, and not even in a certain much stronger system that also speaks about sets of numbers.
+
+  In each case the theorem has a proof with ordinals or with infinite sequences, such as those in this library.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.termination.fast-growing
+  capability: read
+  reason: Know the hierarchy up to its limit ordinal.
+- atom: logic.sets.goodstein
+  capability: read
+  reason: Know Goodstein's sequences.
+- atom: logic.sets.hydra
+  capability: read
+  reason: Know the battle with the hydra.
+- atom: x.logic.termination.finite-kruskal
+  capability: read
+  reason: Know the finite form of the tree theorem.
+relations:
+- relation: illuminates
+  target: logic.diagonal.incompleteness
+  reason: There a true sentence without a proof is constructed. Here such sentences come from ordinary mathematics.

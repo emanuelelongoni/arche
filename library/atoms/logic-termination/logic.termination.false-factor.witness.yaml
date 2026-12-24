@@ -1,0 +1,24 @@
+id: logic.termination.false-factor.witness
+kind: witness
+cluster: logic-termination
+status: draft
+title: Closed at both ends
+gist: Words that begin and end with a special letter and have only other letters between cannot contain each other.
+body: |-
+  Let $\Sigma=\{a,b\}$ and $w_n=ba^nb$ for $n\ge1$. Suppose that $w_n=pw_mq$ with $m\ne n$. The word $w_n$ has exactly two letters $b$, and $w_m$ has two as well. So $p$ and $q$ contain no $b$. As $w_n$ begins and ends with $b$, both $p$ and $q$ are empty, and $w_n=w_m$. This is false for $m\ne n$. So $w_1,w_2,\ldots$ is a bad sequence.
+
+  *What is true*
+
+  By [[logic.automata.higman]] there are $i<j$ such that $w_i$ arises from $w_j$ by deleting letters. Here $w_1$ arises from $w_2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: logic.termination.false-factor
+requires:
+- atom: logic.automata.higman
+  capability: read
+  reason: Compare with the order in which letters may be left out.
+parts:
+- id: what-is-true
+  title: What is true

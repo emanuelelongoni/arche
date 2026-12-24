@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-141 atoms that the proposed readings need and the library does not hold: 106 statement, 16 definition, 6 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
+133 atoms that the proposed readings need and the library does not hold: 99 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -72,7 +72,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-124 atoms.
+116 atoms.
 
 ### Groups
 
@@ -207,15 +207,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 | Kind | What | For | Why |
 |---|---|---|---|
-| statement | Gauss's composition and genus theory: which classes a congruence can separate | How do forms and ideals correspond? | The question for a general discriminant, and the reason congruences fail for $x^2 + 23y^2$. |
-| statement | Apéry's theorem: $\zeta(3)$ is irrational | Why is $\zeta(3)$ irrational? | The library has the recurrence and the growth of the numbers and not the conclusion. |
-| statement | The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2 x)$ | What does the best known remainder say? | The zeros are named in the reading and nothing links them to the count. |
 | proof | Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones | How often does each symmetry occur as a Frobenius element? | nt.frobenius.density states it without proof; the cyclotomic case is proved. |
-| statement | Tate's functional equation for the zeta function of a number field | What are the characters of the adeles? | The family's natural summit; self-duality is held. |
-| statement | Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions) | What does a formal group generate? | The question itself. |
-| example | The rank of three curves computed by descent: $0$, $1$ and $2$ | Why do finitely many points generate all? | The second and third reading prove finiteness and never compute a group. |
-| statement | Hasse's bound $\|\#E(\mathbb{F}_p) - p - 1\|\le 2\sqrt p$ for every elliptic curve | How many points are there modulo a prime? | The library counts points for special curves; the general bound is what cryptography and modularity use. |
-| statement | On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the primes | Which forms have multiplicative coefficients? | nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent. |
 
 ### Probability
 

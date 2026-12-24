@@ -8,11 +8,11 @@ gist: The gradient at a point of the curve is perpendicular to the point and to 
 body: |-
   *The idea*
 
-  Let $\gamma=(u,v,w)$ and $\gamma'=(u',v',w')$. Both are perpendicular to $\nabla F(\gamma)$. In a space of dimension three this leaves only one direction for $\nabla F(\gamma)$.
+  Let $\gamma=(u,v,w)$ and $\gamma'=(u',v',w')$. Both are perpendicular to $\nabla F(\gamma)$. If $\gamma$ and $\gamma'$ are linearly independent, this leaves only one direction for $\nabla F(\gamma)$, that of the cross product. If they are dependent, the cross product is $0$.
 
   *The argument*
 
-  *Step 1.* There is a polynomial $h\in k[t]$ with $\gamma\times\gamma'=h\,\nabla F(\gamma)$. By Euler's formula $\gamma\cdot\nabla F(\gamma)=dF(\gamma)=0$. The derivative of $F(\gamma(t))=0$ is $\gamma'\cdot\nabla F(\gamma)=0$. So over the field $k(t)$ the vector $\gamma\times\gamma'$ is a multiple of $\nabla F(\gamma)\ne0$ by some $h\in k(t)$. At each $t_0\in k$ we have $\gamma(t_0)\ne0$, so some component of $\nabla F(\gamma)$ is not $0$ at $t_0$. So $h$ has no pole at $t_0$, and it is a polynomial.
+  *Step 1.* There is a polynomial $h\in k[t]$ with $\gamma\times\gamma'=h\,\nabla F(\gamma)$. By Euler's formula $\gamma\cdot\nabla F(\gamma)=dF(\gamma)=0$. The derivative of $F(\gamma(t))=0$ is $\gamma'\cdot\nabla F(\gamma)=0$. If $\gamma$ and $\gamma'$ are linearly dependent over the field $k(t)$, then $\gamma\times\gamma'=0$, and $h=0$ will do. Otherwise the vectors over $k(t)$ that are perpendicular to both are the multiples of $\gamma\times\gamma'\ne0$. One of them is $\nabla F(\gamma)$, which is not $0$. So $\gamma\times\gamma'=h\,\nabla F(\gamma)$ with some $h\in k(t)$. At each $t_0\in k$ we have $\gamma(t_0)\ne0$, so some component of $\nabla F(\gamma)$ is not $0$ at $t_0$. So $h$ has no pole at $t_0$, and it is a polynomial.
 
   *Step 2.* $h=0$. Let $e$ be the greatest degree of $u,v,w$, and let $e\ge1$. The components of $\gamma\times\gamma'$, like $vw'-wv'$, have a degree of at most $2e-2$, because the terms with $t^{2e-1}$ cancel. Let $\gamma_\infty\ne0$ be the vector of the coefficients of $t^e$. The coefficient of $t^{(d-1)e}$ in $\nabla F(\gamma)$ is $\nabla F(\gamma_\infty)$. From $F(\gamma)=0$ we get $F(\gamma_\infty)=0$, and in any case $\nabla F(\gamma_\infty)\ne0$. So some component of $\nabla F(\gamma)$ has the degree $(d-1)e\ge2e$. So $h\ne0$ is impossible.
 

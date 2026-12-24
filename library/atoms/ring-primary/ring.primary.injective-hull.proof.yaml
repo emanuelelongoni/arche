@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $J$ be an injective module that contains $S$. There is a submodule $E$ of $J$ that is essential over $S$ and not contained in a larger one with this property. A module $J$ exists by [[mod.exact.enough-injectives]]. The union of a chain of essential submodules is essential: a nonzero element of a submodule lies in one of the members of the chain. So Zorn's lemma [[grp.order.zorn]] applies.
+  *Step 1.* In every injective module $J$ that contains $S$ there is a submodule $E$ that is essential over $S$ and not contained in a larger one with this property. A module $J$ exists by [[mod.exact.enough-injectives]]. The union of a chain of essential submodules is essential: a nonzero element of a submodule lies in one of the members of the chain. So Zorn's lemma [[grp.order.zorn]] applies. As $S$ is simple, a submodule $N\ne0$ of $E$ even contains $S$, because $N\cap S\ne0$ is a submodule of $S$.
 
   *Step 2.* There is a submodule $C$ with $J=E\oplus C$, so $E$ is injective. By Zorn's lemma choose a submodule $C$ of $J$ that is as large as possible with $C\cap E=0$. The map $E\to J/C$ is injective. Each nonzero submodule of $J/C$ meets its image $\bar E$: it is $C'/C$ with $C'\supsetneq C$, and $C'\cap E\ne0$ by the choice of $C$. The inverse map $\bar E\to E\subseteq J$ extends to a linear map $g:J/C\to J$, since $J$ is injective. The kernel of $g$ meets $\bar E$ only in $0$, so $g$ is injective. The image of $g$ contains $E$. Each nonzero submodule of the image meets $E$, and so it meets $S$. By the choice of $E$ the image is $E$. So $\bar E=J/C$, which means $J=E+C$. A linear map from a submodule $A\subseteq B$ to $E$ extends to a map $B\to J$, and its composition with the projection to $E$ is an extension with values in $E$.
 
@@ -36,7 +36,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $J$ be an injective module that contains $S$.
+  output: In every injective module $J$ that contains $S$ there is a submodule $E$ that is essential over $S$ and
+    not contained in a larger one with this property.
   title: A largest essential extension
 - id: s2
   output: There is a submodule $C$ with $J=E\oplus C$, so $E$ is injective.
@@ -52,7 +53,6 @@ hypotheses:
 - hypothesis: $S$ is simple.
   used_in:
   - s1
-  - s3
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Primary/InjectiveHull.lean
   declaration: Arche.Lessons.MissingAlgebra.Primary.InjectiveHull.injectiveHull

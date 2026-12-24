@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* If two forms $W$ and $W'$ give the same class, they are isomorphic over $K$. After changing one of the isomorphisms by some $b$ the cocycles of $\varphi:V_L\to W_L$ and $\varphi':V_L\to W'_L$ are equal. Then $\psi=\varphi'\varphi^{-1}$ satisfies $\sigma(\psi)=\sigma(\varphi')\sigma(\varphi)^{-1}=\varphi'a_\sigma a_\sigma^{-1}\varphi^{-1}=\psi$. So $\psi:W_L\to W'_L$ commutes with $G$. By [[fld.descent.vector-spaces]] it comes from a linear bijection $W\to W'$. This respects the maps $t_j$, because $\psi$ does and $W^{\otimes p}\to(W_L)^{\otimes p}$ is injective.
 
-  *Step 3.* Every cocycle $a$ is the cocycle of a form. Define a new action of $G$ on the space $V_L$ by $\sigma*v=a_\sigma(\sigma(v))$. It is an action, because $\sigma*(\tau*v)=a_\sigma\sigma a_\tau\tau(v)=a_\sigma\,\sigma(a_\tau)\,\sigma\tau(v)=a_{\sigma\tau}\,\sigma\tau(v)$. It is semilinear. Let $W$ be the space of the fixed vectors. By [[fld.descent.vector-spaces]] the map $\iota:W_L\to V_L$ is an isomorphism. The new action extends to the tensor powers of $V_L$, and the fixed elements there are the tensor powers of $W$, by the same theorem and a comparison of bases. The maps $t_j$ of $V_L$ commute with $\sigma$ and with $a_\sigma$. So they map fixed elements to fixed elements, and $W$ is a structure over $K$ with $W_L\cong V_L$. Let $\varphi=\iota^{-1}$. The action of $\sigma$ on $W_L$ corresponds under $\iota$ to the new action, so $\iota\sigma\iota^{-1}=a_\sigma\sigma$. So $\varphi^{-1}\sigma\varphi\sigma^{-1}=\iota\sigma\iota^{-1}\sigma^{-1}=a_\sigma$. $\blacksquare$
+  *Step 3.* Every cocycle $a$ is the cocycle of a form. Define a new action of $G$ on the space $V_L$ by $\sigma*v=a_\sigma(\sigma(v))$. It is an action, because $\sigma*(\tau*v)=a_\sigma\sigma a_\tau\tau(v)=a_\sigma\,\sigma(a_\tau)\,\sigma\tau(v)=a_{\sigma\tau}\,\sigma\tau(v)$. From $a_1=a_1a_1$ we get $a_1=1$, so $1*v=v$. The action is semilinear. Let $W$ be the space of the fixed vectors. By [[fld.descent.vector-spaces]] the map $\iota:W_L\to V_L$ is an isomorphism. The new action extends to the tensor powers of $V_L$, and the fixed elements there are the tensor powers of $W$, by the same theorem and a comparison of bases. The maps $t_j$ of $V_L$ commute with $\sigma$ and with $a_\sigma$. So they map fixed elements to fixed elements, and $W$ is a structure over $K$ with $W_L\cong V_L$. Let $\varphi=\iota^{-1}$. The action of $\sigma$ on $W_L$ corresponds under $\iota$ to the new action, so $\iota\sigma\iota^{-1}=a_\sigma\sigma$. So $\varphi^{-1}\sigma\varphi\sigma^{-1}=\iota\sigma\iota^{-1}\sigma^{-1}=a_\sigma$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
@@ -52,6 +52,8 @@ hypotheses:
   - s3
 - hypothesis: The structure is given by linear maps between tensor powers.
   used_in:
+  - s1
+  - s2
   - s3
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Descent/Forms.lean

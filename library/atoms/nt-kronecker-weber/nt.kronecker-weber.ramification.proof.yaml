@@ -14,7 +14,7 @@ body: |-
 
   Let $R$ be the ring of all $\frac xy$ with $x,y\in\mathcal O$ and $y\notin Q$. Its ideals different from $0$ are the $\pi^jR$, $j\ge0$, its residue field is $k$, and $\pi^jR\cap\mathcal O=Q^j$. The elements of $D$ map $R$ to itself. The conditions $\sigma(x)-x\in Q^{i+1}$ for all $x\in\mathcal O$ and $\sigma(x)-x\in\pi^{i+1}R$ for all $x\in R$ are equivalent for $\sigma\in D$, by the rule for the difference of two fractions.
 
-  *Step 1.* Let $m\ge0$. Every class of $k$ contains an element $b\in\mathcal O$ with $\sigma(b)-b\in Q^{m+1}$ for all $\sigma\in V_0$. Let $q=|k|$. If $x-y\in Q^j$ with $j\ge1$, then $x^q-y^q\in Q^{j+1}$: write $x=y+z$; in $(y+z)^q-y^q$ all terms are divisible by $qz$ or by $z^2$, and $q\in Q$. Let $a$ be in the class and $b=a^{q^m}$. As $x^q=x$ for $x\in k$, the element $b$ is in the same class. As $\sigma(a)-a\in Q$, we get $\sigma(b)-b\in Q^{m+1}$.
+  *Step 1.* For each $m\ge0$ every class of $k$ contains an element $b\in\mathcal O$ with $\sigma(b)-b\in Q^{m+1}$ for all $\sigma\in V_0$. Let $q=|k|$. If $x-y\in Q^j$ with $j\ge1$, then $x^q-y^q\in Q^{j+1}$: write $x=y+z$; in $(y+z)^q-y^q$ all terms are divisible by $qz$ or by $z^2$, and $q\in Q$. Let $a$ be in the class and $b=a^{q^m}$. As $x^q=x$ for $x\in k$, the element $b$ is in the same class. As $\sigma(a)-a\in Q$, we get $\sigma(b)-b\in Q^{m+1}$.
 
   *Step 2.* Part (a) holds. One direction follows from the definition. Let $\sigma\in V_0$ with $v(\sigma(\pi)-\pi)\ge i+1$, and let $x\in\mathcal O$. Choose representatives as in the first step for $m=i$. Then $x-(b_0+b_1\pi+\cdots+b_i\pi^i)\in\pi^{i+1}R$ for suitable representatives $b_j$: choose $b_0$ in the class of $x$, then $b_1$ in the class of $\frac{x-b_0}\pi$, and so on. Modulo $\pi^{i+1}R$ we get
   $$\sigma(x)-x\equiv\sum_jb_j\bigl(\sigma(\pi)^j-\pi^j\bigr)\equiv0,$$
@@ -45,7 +45,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $m\ge0$.
+  output: For each $m\ge0$ every class of $k$ contains an element $b\in\mathcal O$ with $\sigma(b)-b\in Q^{m+1}$
+    for all $\sigma\in V_0$.
   title: Representatives that hardly move
 - id: s2
   output: Part (a) holds.

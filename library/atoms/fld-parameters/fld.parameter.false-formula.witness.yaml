@@ -6,7 +6,9 @@ title: Two exchanges for each root sign
 gist: For a formula with one layer of root signs an explicit pair of loops around the equation of the fifth roots
   of unity shows the failure.
 body: |-
-  *Step 1.* No formula with one layer of root signs works. Take $x^5-1$ with the roots $x_1,\ldots,x_5$, where $x_k=e^{2\pi ik/5}$. Let $\alpha$ be a loop of the coefficients along which the roots move by the cycle $x_1\mapsto x_5\mapsto x_3\mapsto x_1$, and $\beta$ one along which they move by $x_1\mapsto x_4\mapsto x_2\mapsto x_1$. Such loops exist by [[fld.parameter.loops]]. Follow the loop $\alpha$, then $\beta$, then $\alpha$ backwards and $\beta$ backwards. The root that begins in $x_1$ is in $x_5$ after $\alpha$, in $x_5$ again after $\beta$, in $x_1$ after $\alpha$ backwards, and in $x_2$ at the end. But a value of $\sqrt[m]{g(a)}$, with a continuous function $g$, receives a factor $\omega_\alpha$ along $\alpha$, a factor $\omega_\beta$ along $\beta$, and then the inverse factors. So it can be followed such that it returns to its old value, and with it every continuous function of the coefficients and of this value. So such a function cannot be equal to a root that moves from $x_1$ to $x_2$.
+  *The argument*
+
+  *Step 1.* No formula with one layer of root signs works. Take $x^5-1$. Let $x_1$ be the root that the formula gives for some choice of the values of the root signs, and number the other roots as $x_2,\ldots,x_5$ in any order. Let $\alpha$ be a loop of the coefficients along which the roots move by the cycle $x_1\mapsto x_5\mapsto x_3\mapsto x_1$, and $\beta$ one along which they move by $x_1\mapsto x_4\mapsto x_2\mapsto x_1$. Such loops exist by [[fld.parameter.loops]]. Follow the loop $\alpha$, then $\beta$, then $\alpha$ backwards and $\beta$ backwards. The root that begins in $x_1$ is in $x_5$ after $\alpha$, in $x_5$ again after $\beta$, in $x_1$ after $\alpha$ backwards, and in $x_2$ at the end. But a value of $\sqrt[m]{g(a)}$, with a continuous function $g$, receives a factor $\omega_\alpha$ along $\alpha$, a factor $\omega_\beta$ along $\beta$, and then the inverse factors. So it can be followed such that it returns to its old value, and with it every continuous function of the coefficients and of this value. So the formula gives $x_1$ again at the end. But it must follow the root that moves from $x_1$ to $x_2$, a contradiction.
 
   *Step 2.* No formula with more layers works either. This is [[fld.parameter.no-formula]] for $n=5$ and $P=1$. In its proof the loops $\alpha$ and $\beta$ are themselves replaced by commutators of loops, once for each further layer. This is possible for every number of layers, because each cycle of length three on five points is again a commutator of such cycles.
 
@@ -26,6 +28,8 @@ requires:
   capability: apply
   reason: Find loops of coefficients that move the roots by given cycles.
 parts:
+- id: argument
+  title: The argument
 - id: what-is-true
   title: What is true
 steps:
@@ -38,9 +42,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Parameters/FalseFormula.lean
   declaration: Arche.Lessons.MissingAlgebra.Parameters.FalseFormula.falseFormula
-  scope: 'The two loops over x⁵ - 1 with the cycles of the atom and the way of x₁ through x₅, x₅, x₁ to x₂; from
+  scope: The two loops over x⁵ - 1 with the cycles of the atom and the way of x₁ through x₅, x₅, x₁ to x₂; from
     them, no formula with one layer of any number of root signs works, because each value of a root sign returns;
     no formula with more layers works (our certificate of fld.parameter.no-formula for n = 5, P = 1); near each
-    point each single root is a continuous function of the coefficients. The claim is read as in no-formula: a root
-    for every choice of the values. The roots are numbered x₁, x₁ζ, …, x₁ζ⁴ from the root x₁ that the formula gives,
-    where the atom fixes x_k = e^{2πik/5} and so covers only one case. The remark on Hermite is not formalised.'
+    point each single root is a continuous function of the coefficients. The roots are numbered x₁, x₁ζ, …, x₁ζ⁴
+    from the root x₁ that the formula gives. The remark on Hermite is not formalised.

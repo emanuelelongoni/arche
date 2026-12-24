@@ -17,9 +17,9 @@ body: |-
 
   *Step 2.* A partial map $f:I\to R$ is $0$ or injective. Let $xf=0$ with $x\ne0$ in $I$, and let $y\in I$, $y\ne0$. There are $r,s\in R$ with $rx=sy\ne0$. So $s\,(yf)=r\,(xf)=0$ and $s\ne0$. So $yf=0$.
 
-  *Step 3.* Call $f:I\to R$ and $g:J\to R$ equivalent if they agree on some nonzero left ideal in $I\cap J$. The classes form a ring $D$ with
+  *Step 3.* If $f:I\to R$ and $g:J\to R$ count as equal when they agree on some nonzero left ideal in $I\cap J$, the classes of partial maps form a ring $D$ that contains $R$, with
   $$x(f+g)=xf+xg,\qquad x(fg)=(xf)g$$
-  wherever the right sides are defined. The relation is transitive, because two nonzero left ideals meet. The sum is defined on $I\cap J\ne0$. The product is defined on $I'=\{x\in I:xf\in J\}$. This is not $0$: if $f=0$, it is $I$, and otherwise the left ideal $If$ is not $0$, so it meets $J$. Restricting $f$ or $g$ to a smaller nonzero left ideal changes sum and product only to equivalent ones, for the same reason. The laws of a ring hold, because they hold at each $x$ at which all terms are defined. For $r\in R$ let $\varrho_r:R\to R$ be the map $x\mapsto xr$. Then $\varrho_{r+s}=\varrho_r+\varrho_s$ and $\varrho_r\varrho_s=\varrho_{rs}$. If $\varrho_r$ is equivalent to $0$, then $xr=0$ for some $x\ne0$, so $r=0$. So $r\mapsto\varrho_r$ embeds $R$ in $D$.
+  wherever the right sides are defined. Call such $f$ and $g$ equivalent. The relation is transitive, because two nonzero left ideals meet. The sum is defined on $I\cap J\ne0$. The product is defined on $I'=\{x\in I:xf\in J\}$. This is not $0$: if $f=0$, it is $I$, and otherwise the left ideal $If$ is not $0$, so it meets $J$. Restricting $f$ or $g$ to a smaller nonzero left ideal changes sum and product only to equivalent ones, for the same reason. The laws of a ring hold, because they hold at each $x$ at which all terms are defined. For $r\in R$ let $\varrho_r:R\to R$ be the map $x\mapsto xr$. Then $\varrho_{r+s}=\varrho_r+\varrho_s$ and $\varrho_r\varrho_s=\varrho_{rs}$. If $\varrho_r$ is equivalent to $0$, then $xr=0$ for some $x\ne0$, so $r=0$. So $r\mapsto\varrho_r$ embeds $R$ in $D$.
 
   *Step 4.* $D$ is a division ring. The class of a partial map $f:I\to R$ is $0$ or $f$ is injective, by the second step. In the second case the inverse map $If\to I\subseteq R$ is a partial map, and both products with $f$ are identities on nonzero left ideals.
 
@@ -50,7 +50,8 @@ steps:
   output: A partial map $f:I\to R$ is $0$ or injective.
   title: Partial maps are zero or injective
 - id: s3
-  output: Call $f:I\to R$ and $g:J\to R$ equivalent if they agree on some nonzero left ideal in $I\cap J$.
+  output: If $f:I\to R$ and $g:J\to R$ count as equal when they agree on some nonzero left ideal in $I\cap J$, the
+    classes of partial maps form a ring $D$ that contains $R$, with $x(f+g)=xf+xg,\qquad x(fg)=(xf)g$.
   title: They form a ring
   after:
   - s2
@@ -76,12 +77,14 @@ hypotheses:
   used_in:
   - s2
   - s3
+  - s4
   - s5
 - hypothesis: Any two nonzero left ideals meet.
   used_in:
   - s2
   - s3
   - s4
+  - s5
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Modules/Condition.lean
   declaration: Arche.Lessons.MissingAlgebra.Modules.Condition.condition

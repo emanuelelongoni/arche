@@ -21,7 +21,7 @@ body: |-
 
   *Step 4.* Part (b) holds. An operator is diagonalisable if and only if its nilpotent part is $0$, because of the uniqueness of the splitting. The nilpotent part of $e^T$ is $e^DPN$. As $e^D$ and $P$ are invertible, it is $0$ if and only if $N=0$.
 
-  *Step 5.* Part (c) holds. By [[lin.operator.jordan]] $V$ is a direct sum of blocks $U$ of $T$. Consider one of size $m$ for $\lambda$. It is mapped to itself by $T$, so also by $e^T$. On $U$ we have $D=\lambda$, because $T=\lambda+(T-\lambda)$ is the splitting there. So on $U$ the operator $e^T-e^\lambda=e^\lambda NP$ has the same powers as $N$ up to invertible factors that commute with it. The rank of $N^{m-1}$ on $U$ is $1$ and $N^m=0$. So $(e^T-e^\lambda)^{m-1}\ne0$ on the space $U$ of dimension $m$, and $U$ is one Jordan block of size $m$ of $e^T$ for $e^\lambda$. So the blocks of $T$ are the blocks of $e^T$. By [[lin.operator.jordan]] their numbers do not depend on the choice of the decomposition. $\blacksquare$
+  *Step 5.* Part (c) holds. By [[lin.operator.jordan]] $V$ is a direct sum of blocks $U$ of $T$. Consider one of size $m$ for $\lambda$. It is mapped to itself by $T$, so also by $e^T$. The operator that is $\lambda$ on each block $U$, with its eigenvalue $\lambda$, and the difference of $T$ and this operator form a splitting of $T$ on $V$. By the uniqueness it is $D$. So $D=\lambda$ on $U$. So on $U$ the operator $e^T-e^\lambda=e^\lambda NP$ has the same powers as $N$ up to invertible factors that commute with it. The rank of $N^{m-1}$ on $U$ is $1$ and $N^m=0$. So $(e^T-e^\lambda)^{m-1}\ne0$ on the space $U$ of dimension $m$, and $U$ is one Jordan block of size $m$ of $e^T$ for $e^\lambda$. So the blocks of $T$ are the blocks of $e^T$. By [[lin.operator.jordan]] their numbers do not depend on the choice of the decomposition. $\blacksquare$
 
   *Remarks*
 
@@ -80,6 +80,23 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s5
+- hypothesis: $T=D+N$ and $DN=ND$.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $D$ is diagonalisable.
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s5
+- hypothesis: $N$ is nilpotent.
+  used_in:
+  - s2
+  - s3
+  - s4
   - s5
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Linear/ExponentialParts.lean

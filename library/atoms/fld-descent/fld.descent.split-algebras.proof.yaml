@@ -24,7 +24,7 @@ body: |-
 
   *Step 4.* Part (c) holds. A homomorphism $h:A\to B$ gives $x\mapsto xh$ from $X(B)$ to $X(A)$, and a map $u:X\to Y$ that commutes with $G$ gives $f\mapsto fu$ from $A(Y)$ to $A(X)$. Under the isomorphisms of the second and the third step these assignments are inverse to each other. If $u$ is surjective, then $f\mapsto fu$ is injective. If $u$ is not surjective, the complement of the image is a union of orbits, and the function that is $1$ there and $0$ elsewhere is in $A(Y)$ and goes to $0$.
 
-  *Step 5.* Part (d) holds. If $X$ is a union of two nonempty disjoint sets that are mapped to themselves by $G$, the function that is $1$ on the first and $0$ on the second is in $A(X)$. It is a zero divisor, so $A(X)$ is not a field. If $X=\varnothing$, then $A(X)=0$. If $G$ has one orbit and $f\in A(X)$ is $0$ at one point, then $f(\sigma x)=\sigma(f(x))$ shows $f=0$. So a nonzero $f$ has no zero, and $x\mapsto f(x)^{-1}$ is in $A(X)$. So $A(X)$ is a field. $\blacksquare$
+  *Step 5.* Part (d) holds. By the second step we may take $A=A(X)$ with $X=X(A)$. If $X$ is a union of two nonempty disjoint sets that are mapped to themselves by $G$, the function that is $1$ on the first and $0$ on the second is in $A(X)$. It is a zero divisor, so $A(X)$ is not a field. If $X=\varnothing$, then $A(X)=0$. If $G$ has one orbit and $f\in A(X)$ is $0$ at one point, then $f(\sigma x)=\sigma(f(x))$ shows $f=0$. So a nonzero $f$ has no zero, and $x\mapsto f(x)^{-1}$ is in $A(X)$. So $A(X)$ is a field. $\blacksquare$
 
   *Remarks*
 
@@ -73,8 +73,8 @@ steps:
   output: Part (d) holds.
   title: Fields
   after:
+  - s2
   - s3
-  - s4
 hypotheses:
 - hypothesis: $E/k$ is a finite Galois extension.
   used_in:
@@ -83,6 +83,7 @@ hypotheses:
 - hypothesis: $A$ is split by $E$.
   used_in:
   - s2
+  - s4
   - s5
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Descent/SplitAlgebras.lean

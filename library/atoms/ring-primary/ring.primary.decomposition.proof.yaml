@@ -20,17 +20,17 @@ body: |-
 
   *Step 3.* A minimal decomposition exists. If $Q$ and $Q'$ are primary with the same radical $P$, then $Q\cap Q'$ is primary with the radical $P$. For let $ab\in Q\cap Q'$ and $a\notin Q\cap Q'$, say $a\notin Q$. Then $b\in P$, so powers of $b$ lie in $Q$ and in $Q'$. So components with the same radical can be collected into one. After this leave out components that contain the intersection of the others, one after another.
 
-  *Step 4.* Let $Q$ be $P$-primary and $x\in R$. If $x\in Q$, then $(Q:x)=R$. If $x\notin Q$, then $(Q:x)\subseteq P$. The first claim is clear. For the second one let $ax\in Q$. As $x\notin Q$, a power of $a$ is in $Q$, so $a\in P$.
+  *Step 4.* If $Q$ is $P$-primary, then $(Q:x)=R$ for $x\in Q$ and $(Q:x)\subseteq P$ for $x\in R\setminus Q$. The first claim is clear. For the second one let $ax\in Q$. As $x\notin Q$, a power of $a$ is in $Q$, so $a\in P$.
 
   *Step 5.* Part (b) holds. Let $(I:x)=P$ be prime. Then $(I:x)=\bigcap_i(Q_i:x)$, and $x\notin I$. A prime ideal that is a finite intersection of ideals contains one of them, so it is equal to one of them: $P=(Q_i:x)$ with $x\notin Q_i$. So $Q_i\subseteq P\subseteq P_i$ by the fourth step. As $P$ is prime and contains $Q_i$, it contains $P_i$. So $P=P_i$.
 
-  Conversely consider some $i$. As the decomposition is minimal, there is $x\in\bigcap_{j\ne i}Q_j$ with $x\notin Q_i$. By [[ring.chains.finite-ideals]] $P_i$ has finitely many generators, and a power of each is in $Q_i$. So $P_i^m\subseteq Q_i$ for some $m$, and $P_i^mx\subseteq I$. Let $m\ge1$ be as small as possible with $P_i^mx\subseteq I$, where $P_i^0=R$. Choose $y\in P_i^{m-1}x$ with $y\notin I$. Then $P_iy\subseteq I$. As $y\in\bigcap_{j\ne i}Q_j$, we have $y\notin Q_i$, so $(I:y)\subseteq(Q_i:y)\subseteq P_i$. So $(I:y)=P_i$.
+  Conversely consider some $i$. As the decomposition is minimal, there is $x\in\bigcap_{j\ne i}Q_j$ with $x\notin Q_i$. By [[ring.chains.finish]] $P_i$ has finitely many generators, and a power of each is in $Q_i$. So $P_i^m\subseteq Q_i$ for some $m$, and $P_i^mx\subseteq I$. Let $m\ge1$ be as small as possible with $P_i^mx\subseteq I$, where $P_i^0=R$. Choose $y\in P_i^{m-1}x$ with $y\notin I$. Then $P_iy\subseteq I$. As $y\in\bigcap_{j\ne i}Q_j$, we have $y\notin Q_i$, so $(I:y)\subseteq(Q_i:y)\subseteq P_i$. So $(I:y)=P_i$.
 
   *Step 6.* Part (c) holds. If $sa\in I\subseteq Q_i$ and $s\notin P_i$, then no power of $s$ is in $Q_i$, so $a\in Q_i$. Conversely let $a\in Q_i$. For $j\ne i$ the ideal $P_j$ is not contained in $P_i$. Choose $s_j\in P_j\setminus P_i$. Some power $s_j^{n_j}$ lies in $Q_j$. The product $s$ of these powers is not in $P_i$ and lies in all $Q_j$ with $j\ne i$. So $sa\in I$. If $r=1$, take $s=1$. $\blacksquare$
 
   *Remarks*
 
-  In $\mathbb Z$ the primary ideals are $0$ and the ideals $(p^k)$ with prime numbers $p$. The decomposition of $(n)$ for $n\ne0$ is the factorisation of $n$ into prime powers.
+  In $\mathbb Z$ the primary ideals are $0$ and the ideals $(p^k)$ with prime numbers $p$ and $k\ge1$. The decomposition of $(n)$ for $n\notin\{0,1,-1\}$ is the factorisation of $n$ into prime powers.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
@@ -40,7 +40,7 @@ requires:
 - atom: ring.chains.maximal
   capability: apply
   reason: Choose a maximal counterexample among ideals.
-- atom: ring.chains.finite-ideals
+- atom: ring.chains.finish
   capability: apply
   reason: Find one power of the radical that lies in a primary ideal.
 parts:
@@ -65,7 +65,7 @@ steps:
   after:
   - s2
 - id: s4
-  output: Let $Q$ be $P$-primary and $x\in R$.
+  output: If $Q$ is $P$-primary, then $(Q:x)=R$ for $x\in Q$ and $(Q:x)\subseteq P$ for $x\in R\setminus Q$.
   title: Ideal quotients
 - id: s5
   output: Part (b) holds.

@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* There are a basis $D_1,\ldots,D_n$ of $\mathfrak g$ and $x_1,\ldots,x_n\in L$ with $D_i(x_j)=1$ for $i=j$ and $0$ for $i\ne j$, and then $D_iD_j=D_jD_i$ and $D_i^p=0$. Let $E_1,\ldots,E_n$ be any basis. The vectors $(E_1(x),\ldots,E_n(x))$ with $x\in L$ span $L^n$. Otherwise there are $a_i\in L$, not all $0$, with $\sum a_iE_i(x)=0$ for all $x$, that is, $\sum a_iE_i=0$. So there are $x_1,\ldots,x_n$ for which the matrix $(E_i(x_j))$ is invertible. Multiply the basis by the inverse matrix. This gives the $D_i$. The derivations $[D_i,D_j]$ and $D_i^p$ lie in $\mathfrak g$, so they are combinations $\sum_ka_kD_k$. The coefficient $a_k$ is the value at $x_k$. Each value is $0$, because $D_i(x_k)$ is $0$ or $1$ and a derivation is $0$ on both.
 
-  *Step 3.* Let $D$ be a derivation of $L$ with $D^p=0$ and $D(x)=1$ for some $x\in L$, and let $N=\{y:D(y)=0\}$. Then $1,x,\ldots,x^{p-1}$ is a basis of $L$ over $N$. For $y\in L$ let
+  *Step 3.* If $D$ is a derivation of $L$ with $D^p=0$ and $D(x)=1$ for some $x\in L$, then $1,x,\ldots,x^{p-1}$ is a basis of $L$ over $N=\{y:D(y)=0\}$. For $y\in L$ let
   $$\varepsilon(y)=\sum_{j=0}^{p-1}\frac{(-x)^j}{j!}D^j(y).$$
   Then $D(\varepsilon(y))=\sum_{j=1}^{p-1}-\frac{(-x)^{j-1}}{(j-1)!}D^j(y)+\sum_{j=0}^{p-1}\frac{(-x)^j}{j!}D^{j+1}(y)=\frac{(-x)^{p-1}}{(p-1)!}D^p(y)=0$. So $\varepsilon(y)\in N$. Moreover
   $$\sum_{i=0}^{p-1}\frac{x^i}{i!}\,\varepsilon(D^i(y))=\sum_{m=0}^{p-1}\frac{D^m(y)}{m!}\sum_{i+j=m}\binom mix^i(-x)^j=y,$$
@@ -56,7 +56,8 @@ steps:
     and $0$ for $i\ne j$, and then $D_iD_j=D_jD_i$ and $D_i^p=0$.
   title: A basis of partial derivatives
 - id: s3
-  output: Let $D$ be a derivation of $L$ with $D^p=0$ and $D(x)=1$ for some $x\in L$, and let $N=\{y:D(y)=0\}$.
+  output: If $D$ is a derivation of $L$ with $D^p=0$ and $D(x)=1$ for some $x\in L$, then $1,x,\ldots,x^{p-1}$ is
+    a basis of $L$ over $N=\{y:D(y)=0\}$.
   title: One variable
   after:
   - s2

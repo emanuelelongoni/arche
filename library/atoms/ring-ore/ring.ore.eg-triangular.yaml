@@ -7,15 +7,15 @@ gist: Different rings can have the same matrix ring of fractions, but triangular
 body: |-
   *Integer matrices*
 
-  Let $R=M_2(\mathbb Z)$. A matrix is regular exactly if its determinant is not $0$. Every rational matrix is $\frac1mA=(m1)^{-1}A$ with an integer $m\ne0$ and $A\in R$. So the ring of left fractions is $M_2(\mathbb Q)$.
+  Let $R=M_2(\mathbb Z)$. A matrix $A$ is regular exactly if its determinant is not $0$. For the adjugate $A^*$, which also lies in $R$, satisfies $AA^*=A^*A=\det A\cdot1$. If $\det A=0$, then $A$ is a zero divisor, because $A^*=0$ holds only for $A=0$. If $\det A\ne0$, then $A$ is even a unit of $M_2(\mathbb Q)$. Every rational matrix is $\frac1mA=(m1)^{-1}A$ with an integer $m\ne0$ and $A\in R$. So the ring of left fractions is $M_2(\mathbb Q)$.
 
   *A smaller ring*
 
-  Let $R'$ be the ring of all integer matrices $\begin{pmatrix}a&b\\5c&d\end{pmatrix}$. It contains $5M_2(\mathbb Z)$. So every rational matrix is $(m1)^{-1}A$ with $A\in R'$, and the ring of left fractions is $M_2(\mathbb Q)$ again.
+  Let $R'$ be the ring of all integer matrices $\begin{pmatrix}a&b\\5c&d\end{pmatrix}$. It contains $5M_2(\mathbb Z)$. It contains the adjugate of each of its elements, so its regular elements are again those with determinant different from $0$. So every rational matrix is $(m1)^{-1}A$ with $A\in R'$, and the ring of left fractions is $M_2(\mathbb Q)$ again.
 
   *Triangular matrices*
 
-  Let $T$ be the ring of all matrices $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ with integers $a,b,d$. The rational triangular matrices are its ring of left fractions. It is not isomorphic to a ring $M_n(D)$, because the matrices with $a=d=0$ form a two-sided ideal. In the language of Goldie's theorem $T$ is not prime: for $e=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ we have $eTe=0$.
+  Let $T$ be the ring of all matrices $\begin{pmatrix}a&b\\0&d\end{pmatrix}$ with integers $a,b,d$. It also contains the adjugates of its elements. The rational triangular matrices are its ring of left fractions. It is not isomorphic to a ring $M_n(D)$, because the matrices with $a=d=0$ form a two-sided ideal. In the language of Goldie's theorem $T$ is not prime: for $e=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ we have $eTe=0$.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
@@ -35,8 +35,8 @@ lean:
   path: lean/Arche/Lessons/MissingAlgebra/Modules/EgTriangular.lean
   declaration: Arche.Lessons.MissingAlgebra.Modules.EgTriangular.egTriangular
   scope: 'All three rings: every regular element becomes a unit and every rational matrix (rational triangular matrix
-    for T) is c⁻¹a with c = m1; the criterion det ≠ 0 for M₂(ℤ) is proved by the adjugate, which the atom leaves
-    out, and the same argument serves the other two rings. The rational triangular matrices are not isomorphic to
-    M_n(D) for n ≥ 1 because of the two-sided ideal a = d = 0; eTe = 0 and T is not prime. That M_n(D) is a simple
-    ring is taken from Mathlib. The sentence of the gist that no ring of left fractions of T is a matrix ring follows
-    with the uniqueness of rings of fractions, which is not formalised here.'
+    for T) is c⁻¹a with c = m1; the criterion det ≠ 0 for M₂(ℤ) is proved by the adjugate, and the same argument
+    serves the other two rings. The rational triangular matrices are not isomorphic to M_n(D) for n ≥ 1 because
+    of the two-sided ideal a = d = 0; eTe = 0 and T is not prime. That M_n(D) is a simple ring is taken from Mathlib.
+    The sentence of the gist that no ring of left fractions of T is a matrix ring follows with the uniqueness of
+    rings of fractions, which is not formalised here.'

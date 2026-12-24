@@ -20,7 +20,7 @@ body: |-
   $$(p-1)\,i=v\Bigl(\prod_{\sigma\ne1}(\pi-\sigma(\pi))\Bigr)=v(g'(\pi)),\qquad g'(\pi)=p\,\pi^{p-1}+\sum_{j=1}^{p-1}(p-j)c_j\,\pi^{p-j-1}.$$
   The first summand has the value $2p-1$. The summand for $j$ has the value $v(c_j)+p-j-1\ge p$, or it is $0$. These values are different, since they are different modulo $p$. So $v(g'(\pi))$ is the smallest of them, and $p\le(p-1)\,i\le2p-1$. For $p\ge3$ the only multiple of $p-1$ in this range is $2(p-1)$, because $3(p-1)>2p-1$ for $p\ge3$. So $i=2$.
 
-  *Step 3.* Let $n=p^2$ and $G\cong(\mathbb Z/p)^2$, let $U\subset G$ be a subgroup of order $p$ and $\sigma\in G\setminus U$. Then
+  *Step 3.* If $n=p^2$ and $G\cong(\mathbb Z/p)^2$, then for each subgroup $U\subset G$ of order $p$ and each $\sigma\in G\setminus U$
   $$\sum_{\tau\in\sigma U}i(\tau)=2p.$$
   Let $K'$ be the fixed field of $U$. In it only $p$ is ramified, by [[nt.kronecker-weber.inertia]]. Let $R'$, $v'$ and $\varpi$ be the ring, the exponent and an element with $v'(\varpi)=1$ for $K'$. By the first step $R'=Z[\varpi]$. As $p$ has the exponents $p^2$ in $R$ and $p$ in $R'$, we have $v=p\,v'$ on $K'$. By the second step $v(\sigma(\varpi)-\varpi)=2p$. So the claim says that $a=\sigma(\varpi)-\varpi$ and $b=\prod_{\tau\in\sigma U}(\pi-\tau(\pi))$ divide each other in $R$. Let $f=\prod_{\tau\in U}(x-\tau(\pi))$. Its coefficients lie in $R'$. For a polynomial $h$ let $h^\sigma$ be the polynomial with the coefficients moved by $\sigma$. Then $f^\sigma(\pi)=b$ and $f(\pi)=0$. All coefficients of $f^\sigma-f$ are divisible by $a$, because each element of $R'$ is a polynomial in $\varpi$ over $Z$. So $a$ divides $b$. Conversely write $\varpi=h(\pi)$ with $h\in Z[x]$. The polynomial $h-\varpi\in R'[x]$ has the root $\pi$. So it is a multiple of the minimal polynomial $f$ of $\pi$ over $K'$, and since $f$ is monic, $h-\varpi=f\cdot r$ with $r\in R'[x]$. Apply $\sigma$ to the coefficients and put $x=\pi$. This gives $\varpi-\sigma(\varpi)=b\cdot r^\sigma(\pi)$. So $b$ divides $a$.
 
@@ -66,8 +66,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $n=p^2$ and $G\cong(\mathbb Z/p)^2$, let $U\subset G$ be a subgroup of order $p$ and $\sigma\in G\setminus
-    U$.
+  output: If $n=p^2$ and $G\cong(\mathbb Z/p)^2$, then for each subgroup $U\subset G$ of order $p$ and each $\sigma\in
+    G\setminus U$ $\sum_{\tau\in\sigma U}i(\tau)=2p$.
   title: Movement in a subfield
   after:
   - s1
@@ -86,9 +86,14 @@ hypotheses:
 - hypothesis: $p$ is odd.
   used_in:
   - s2
+  - s3
+  - s4
+  - s5
 - hypothesis: Only $p$ is ramified.
   used_in:
   - s1
+  - s2
+  - s3
   - s4
   - s5
 lean:

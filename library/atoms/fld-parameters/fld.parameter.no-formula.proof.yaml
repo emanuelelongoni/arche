@@ -14,9 +14,9 @@ body: |-
 
   Fix $a_0\in B$. For a loop $\alpha$ write $\bar\alpha$ for the same loop backwards, and $\alpha\beta$ for $\alpha$ followed by $\beta$. Let $L_0$ be the set of all loops in $B$ at $a_0$, and for $i\ge1$ let $L_i$ be the set of all loops $\alpha\beta\bar\alpha\bar\beta$ with $\alpha,\beta\in L_{i-1}$. A *lift* of a loop $\alpha$ to $Y_i$ is a path in $Y_i$ whose first component is $\alpha$.
 
-  *Step 1.* Let $m\ge1$, let $c:[0,1]\to\mathbb C$ be continuous and let $\rho_0^m=c(0)$. Then there is a continuous $\rho:[0,1]\to\mathbb C$ with $\rho(0)=\rho_0$ and $\rho(s)^m=c(s)$ for all $s$. The set of all $s$ with $c(s)\ne0$ is a union of disjoint intervals that are open in $[0,1]$. On each of them there is a continuous root, by [[top.coverings.homotopy-lifting]] for the covering $z\mapsto z^m$ of the plane without $0$. If $0$ lies in one of the intervals, choose the root with the value $\rho_0$ there. Put $\rho(s)=0$ where $c(s)=0$. As $|\rho|=|c|^{1/m}$, the function $\rho$ is continuous at these points too.
+  *Step 1.* For $m\ge1$, a continuous $c:[0,1]\to\mathbb C$ and a number $\rho_0$ with $\rho_0^m=c(0)$ there is a continuous $\rho:[0,1]\to\mathbb C$ with $\rho(0)=\rho_0$ and $\rho(s)^m=c(s)$ for all $s$. The set of all $s$ with $c(s)\ne0$ is a union of disjoint intervals that are open in $[0,1]$. On each of them there is a continuous root, by [[top.coverings.homotopy-lifting]] for the covering $z\mapsto z^m$ of the plane without $0$. If $0$ lies in one of the intervals, choose the root with the value $\rho_0$ there. Put $\rho(s)=0$ where $c(s)=0$. As $|\rho|=|c|^{1/m}$, the function $\rho$ is continuous at these points too.
 
-  *Step 2.* Let $0\le i\le N$, $\gamma\in L_i$ and let $y\in Y_i$ be a point over $a_0$. Then $\gamma$ has a lift to $Y_i$ that begins and ends in $y$. For $i=0$ the loop is its own lift. Let $i\ge1$, $\gamma=\alpha\beta\bar\alpha\bar\beta$ and $y=(y',\rho_0)$ with $y'\in Y_{i-1}$. By induction $\alpha$ and $\beta$ have lifts $\alpha'$ and $\beta'$ to $Y_{i-1}$ that begin and end in $y'$. By the first step there are continuous functions $\rho_\alpha$ and $\rho_\beta$ that begin with $\rho_0$ and are $m_i$th roots of $g_i\circ\alpha'$ and $g_i\circ\beta'$. Their last values are $m_i$th roots of $g_i(y')=\rho_0^{m_i}$. So they are $\omega_\alpha\rho_0$ and $\omega_\beta\rho_0$ with $\omega_\alpha^{m_i}=\omega_\beta^{m_i}=1$. Over $\alpha'\beta'\bar\alpha'\bar\beta'$ take one after the other the roots
+  *Step 2.* For $0\le i\le N$ and each point $y\in Y_i$ over $a_0$, every $\gamma\in L_i$ has a lift to $Y_i$ that begins and ends in $y$. For $i=0$ the loop is its own lift. Let $i\ge1$, $\gamma=\alpha\beta\bar\alpha\bar\beta$ and $y=(y',\rho_0)$ with $y'\in Y_{i-1}$. By induction $\alpha$ and $\beta$ have lifts $\alpha'$ and $\beta'$ to $Y_{i-1}$ that begin and end in $y'$. By the first step there are continuous functions $\rho_\alpha$ and $\rho_\beta$ that begin with $\rho_0$ and are $m_i$th roots of $g_i\circ\alpha'$ and $g_i\circ\beta'$. Their last values are $m_i$th roots of $g_i(y')=\rho_0^{m_i}$. So they are $\omega_\alpha\rho_0$ and $\omega_\beta\rho_0$ with $\omega_\alpha^{m_i}=\omega_\beta^{m_i}=1$. Over $\alpha'\beta'\bar\alpha'\bar\beta'$ take one after the other the roots
   $$\rho_\alpha,\qquad\omega_\alpha\rho_\beta,\qquad\omega_\beta\rho_\alpha\text{ backwards},\qquad\rho_\beta\text{ backwards}.$$
   The first goes from $\rho_0$ to $\omega_\alpha\rho_0$, the second from there to $\omega_\alpha\omega_\beta\rho_0$, the third from there to $\omega_\beta\rho_0$, and the fourth from there to $\rho_0$. So they fit together to a continuous root, and this gives a lift of $\gamma$ to $Y_i$ that begins and ends in $y$.
 
@@ -50,10 +50,12 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $m\ge1$, let $c:[0,1]\to\mathbb C$ be continuous and let $\rho_0^m=c(0)$.
+  output: For $m\ge1$, a continuous $c:[0,1]\to\mathbb C$ and a number $\rho_0$ with $\rho_0^m=c(0)$ there is a
+    continuous $\rho:[0,1]\to\mathbb C$ with $\rho(0)=\rho_0$ and $\rho(s)^m=c(s)$ for all $s$.
   title: A continuous root along a path
 - id: s2
-  output: Let $0\le i\le N$, $\gamma\in L_i$ and let $y\in Y_i$ be a point over $a_0$.
+  output: For $0\le i\le N$ and each point $y\in Y_i$ over $a_0$, every $\gamma\in L_i$ has a lift to $Y_i$ that
+    begins and ends in $y$.
   title: Iterated commutators of loops
   after:
   - s1

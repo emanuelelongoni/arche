@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* If $M_k\to1$ and $M_k=Q_k'R_k'$ with the factors of the first step, then $Q'_k\to1$ and $R'_k\to1$. The construction in the first step consists of finitely many sums, products and divisions by lengths that are not $0$. So $Q'$ and $R'$ depend continuously on $M$, and $1=1\cdot1$.
 
-  *Step 3.* Let $\widehat Q_k=Q_1\cdots Q_k$ and $\widehat R_k=R_k\cdots R_1$. Then $A_{k+1}=\widehat Q_k^*A\widehat Q_k$ and $A^k=\widehat Q_k\widehat R_k$. We have $A_{k+1}=R_kQ_k=Q_k^*A_kQ_k$, and the first claim follows by induction. So $A\widehat Q_{k-1}=\widehat Q_{k-1}A_k=\widehat Q_{k-1}Q_kR_k=\widehat Q_kR_k$. With the second claim for $k-1$ this gives $A^k=A\widehat Q_{k-1}\widehat R_{k-1}=\widehat Q_kR_k\widehat R_{k-1}=\widehat Q_k\widehat R_k$.
+  *Step 3.* With $\widehat Q_k=Q_1\cdots Q_k$ and $\widehat R_k=R_k\cdots R_1$ we have $A_{k+1}=\widehat Q_k^*A\widehat Q_k$ and $A^k=\widehat Q_k\widehat R_k$. We have $A_{k+1}=R_kQ_k=Q_k^*A_kQ_k$, and the first claim follows by induction. So $A\widehat Q_{k-1}=\widehat Q_{k-1}A_k=\widehat Q_{k-1}Q_kR_k=\widehat Q_kR_k$. With the second claim for $k-1$ this gives $A^k=A\widehat Q_{k-1}\widehat R_{k-1}=\widehat Q_kR_k\widehat R_{k-1}=\widehat Q_k\widehat R_k$.
 
   By [[lin.operator.diagonalisable]] $A=X\Lambda X^{-1}$ with an invertible $X$, as the eigenvalues are different. By [[lin.further.triangular-permutation]] $X^{-1}=LPU$ with $L$ lower triangular with ones on the diagonal, a permutation matrix $P$ and an upper triangular $U$. Let $XP=QR$ be the factors of the first step, and let $\Lambda'=P^{-1}\Lambda P$. This is a diagonal matrix with the same entries in another order.
 
@@ -30,11 +30,11 @@ body: |-
 
   *Step 6.* The claims (a), (b) and (c) hold. The matrix $B=Q^*AQ$ is upper triangular with the diagonal of $\Lambda'$. For $Q=XPR^{-1}$ gives $B=RP^{-1}X^{-1}AXPR^{-1}=R\Lambda'R^{-1}$. By the third and the fifth step
   $$A_{k+1}=S_k^*\,(Q'^*_kBQ'_k)\,S_k,\qquad Q'^*_kBQ'_k\to B.$$
-  The multiplication by $S_k^*$ and $S_k$ multiplies each entry by a number of absolute value $1$ and does not change the diagonal. So the entries below the diagonal tend to $0$, and the diagonal tends to that of $\Lambda'$. This is (a) and (b). If the upper left blocks of $X^{-1}$ are invertible, one can take $P=1$ by [[lin.further.triangular-permutation]]. Then $\Lambda'=\Lambda$, which is (c). $\blacksquare$
+  The multiplication by $S_k^*$ and $S_k$ multiplies each entry by a number of absolute value $1$ and does not change the diagonal. So the entries below the diagonal tend to $0$, and the diagonal tends to that of $\Lambda'$. This is (a) and (b). If the upper left blocks of $X^{-1}$ are invertible, one can take $P=1$ by [[lin.further.triangular-permutation]]. Then $\Lambda'=\Lambda$, which is (c). For $A=\begin{pmatrix}-2&1\\0&1\end{pmatrix}$ all $A_k$ are upper triangular, and the upper right entry changes its sign in each step. So the entries above the diagonal need not converge. $\blacksquare$
 
   *Remarks*
 
-  The entry at the place $(i,j)$ with $i>j$ in $E_k$ decreases like $|\lambda_i/\lambda_j|^k$. So the iteration is slow if two eigenvalues have almost the same absolute value. For $A=\begin{pmatrix}-2&1\\0&1\end{pmatrix}$ all $A_k$ are upper triangular, and the upper right entry changes its sign in each step. This shows that the entries above the diagonal need not converge.
+  The entry at the place $(i,j)$ with $i>j$ in $E_k$ decreases like $|\lambda_i/\lambda_j|^k$. So the iteration is slow if two eigenvalues have almost the same absolute value.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
@@ -67,7 +67,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $\widehat Q_k=Q_1\cdots Q_k$ and $\widehat R_k=R_k\cdots R_1$.
+  output: With $\widehat Q_k=Q_1\cdots Q_k$ and $\widehat R_k=R_k\cdots R_1$ we have $A_{k+1}=\widehat Q_k^*A\widehat
+    Q_k$ and $A^k=\widehat Q_k\widehat R_k$.
   title: Products of factors
   after:
   - s1
@@ -75,7 +76,7 @@ steps:
   output: There are matrices $F_k\to0$ with $A^k=QR(1+F_k)\Lambda'^kU$.
   title: The powers
   after:
-  - s3
+  - s1
 - id: s5
   output: We have $\widehat Q_k=QQ'_kS_k$ with unitary matrices $Q'_k\to1$ and diagonal matrices $S_k$ whose entries
     have the absolute value $1$.
@@ -83,6 +84,7 @@ steps:
   after:
   - s1
   - s2
+  - s3
   - s4
 - id: s6
   output: The claims (a), (b) and (c) hold.
@@ -97,7 +99,7 @@ hypotheses:
   - s6
 - hypothesis: No eigenvalue is $0$.
   used_in:
-  - s1
+  - s3
   - s4
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Linear/QR.lean

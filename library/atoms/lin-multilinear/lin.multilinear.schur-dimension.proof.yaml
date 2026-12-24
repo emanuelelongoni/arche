@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (c) holds. By [[ring.noncomm.maschke]] and [[grp.symmetric.classification]] $V^{\otimes n}$ is a direct sum of copies of Specht modules. The claimed map respects direct sums, so it is enough to check it for $S^\mu$ in the place of $V^{\otimes n}$. For $\lambda\ne\mu$ there is no homomorphism $S^\lambda\to S^\mu$ except $0$. For $\lambda=\mu$ all homomorphisms are multiples of the identity. This holds over $K$, because it holds over an algebraic closure, where $S^\mu$ is irreducible as well, and the dimension of the solutions of a system of linear equations does not depend on the field. So the map is $S^\mu\otimes K\to S^\mu$, an isomorphism. The formula for $m^n$ follows by counting dimensions, since $\dim S^\lambda=f^\lambda$.
+  *Step 1.* Part (c) holds. By [[ring.noncomm.maschke]] and [[grp.symmetric.classification]] $V^{\otimes n}$ is a direct sum of copies of Specht modules. The claimed map $s\otimes\alpha\mapsto\alpha(s)$ respects the group $S_n$, because $\alpha(\pi s)=\pi\alpha(s)$, and $\operatorname{GL}(V)$, because $T^{\otimes n}(\alpha(s))=(T^{\otimes n}\alpha)(s)$. It respects direct sums, so it is enough to check it for $S^\mu$ in the place of $V^{\otimes n}$. For $\lambda\ne\mu$ there is no homomorphism $S^\lambda\to S^\mu$ except $0$. For $\lambda=\mu$ all homomorphisms are multiples of the identity. This holds over $K$, because it holds over an algebraic closure, where $S^\mu$ is irreducible as well, and the dimension of the solutions of a system of linear equations does not depend on the field. So the map is $S^\mu\otimes K\to S^\mu$, an isomorphism. The formula for $m^n$ follows by counting dimensions, since $\dim S^\lambda=f^\lambda$.
 
   *Step 2.* If $\pi\in S_n$ has the cycle lengths $\varrho_1,\ldots,\varrho_l$, then the trace of $\pi\,g^{\otimes n}$ on $V^{\otimes n}$ is $p_{\varrho_1}\cdots p_{\varrho_l}$ with $p_r=x_1^r+\cdots+x_m^r$. Let $(g_{ij})$ be the matrix of $g$ in a basis $e_1,\ldots,e_m$. The coefficient of $e_{i_1}\otimes\cdots\otimes e_{i_n}$ in its own image under $\pi g^{\otimes n}$ is $\prod_kg_{i_{\pi(k)}i_k}$. The sum over all $(i_1,\ldots,i_n)$ is a product over the cycles of $\pi$, and a cycle of the length $r$ gives $\operatorname{tr}(g^r)$. In a triangular form of $g$, which exists by [[lin.charpoly.triangular]], one sees $\operatorname{tr}(g^r)=p_r$.
 
@@ -87,7 +87,12 @@ hypotheses:
   used_in:
   - s1
   - s4
+  - s5
 - hypothesis: $V$ has finite dimension.
+  used_in:
+  - s2
+  - s4
+- hypothesis: The roots of the characteristic polynomial of $g$ lie in $K$.
   used_in:
   - s2
   - s4

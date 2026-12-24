@@ -8,7 +8,7 @@ gist: The roots of three cubic equations with cyclic groups are written as sums 
 body: |-
   *The family*
 
-  For every integer $a$ the polynomial $f_a=x^3-ax^2-(a+3)x-1$ is irreducible over $\mathbb Q$, and its group is cyclic of order $3$. Its discriminant is $(a^2+3a+9)^2$. By the theorem of Kronecker and Weber its roots lie in a field $\mathbb Q(e^{2\pi i/n})$. A prime that divides $n$ for the smallest $n$ is ramified, so it divides $a^2+3a+9$.
+  For every integer $a$ the polynomial $f_a=x^3-ax^2-(a+3)x-1$ is irreducible over $\mathbb Q$, and its group is cyclic of order $3$. Its discriminant is $(a^2+3a+9)^2$. By the theorem of Kronecker and Weber its roots lie in a field $\mathbb Q(e^{2\pi i/n})$. Let $n$ be as small as possible. Then each prime $p$ that divides $n$ is ramified, so it divides $a^2+3a+9$. To see this, write $n=p^km$ with $p\nmid m$. By [[nt.frobenius.cyclotomic]] $p$ is unramified in $\mathbb Q(e^{2\pi i/m})$, and the inertia group of $p$ in $\mathbb Q(e^{2\pi i/n})$ has $\varphi(p^k)$ elements. So this inertia group is the group of all automorphisms that fix $\mathbb Q(e^{2\pi i/m})$. If $p$ is unramified in the cubic field, this group fixes the cubic field by [[nt.kronecker-weber.inertia]]. Then the cubic field lies in $\mathbb Q(e^{2\pi i/m})$, and $n$ is not the smallest number.
 
   *Ninth roots*
 
@@ -31,6 +31,12 @@ requires:
 - atom: nt.kronecker-weber.theorem
   capability: apply
   reason: Expect that the roots are combinations of roots of unity.
+- atom: nt.kronecker-weber.inertia
+  capability: apply
+  reason: Follow an inertia group to the cubic field.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Know the inertia groups of a cyclotomic field.
 - atom: fld.parameter.eg-specialise
   capability: apply
   reason: Take three members of a family of cubics with cyclic groups.
@@ -48,5 +54,4 @@ lean:
   declaration: Arche.Lessons.MissingAlgebra.KroneckerWeber.EgCubic.egCubic
   scope: 'All four parts. The family (Cubics.lean): irreducible, cyclic of order 3, discriminant (a²+3a+9)², roots
     in some ℚ(ζ_n) by our own Kronecker–Weber theorem, and each prime divisor of the smallest n is ramified and
-    divides a²+3a+9 (proved through inertia groups; the atom gives no reason). The roots for a = 0, −1, 1 are as
-    in the text.'
+    divides a²+3a+9 (proved through inertia groups). The roots for a = 0, −1, 1 are as in the text.'

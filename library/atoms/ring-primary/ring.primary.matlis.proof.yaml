@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* If $M$ has the finite length $l$, then $M^\vee$ has the length $l$, and $\varepsilon_M$ is an isomorphism. The only simple module is $k$. By the first step and induction on the length $M^\vee$ has the length $l$. So $M^{\vee\vee}$ has this length as well, and the injective map $\varepsilon_M$ between modules of the same length is bijective. For example $R/\mathfrak m^n$ has finite length, because each $\mathfrak m^i/\mathfrak m^{i+1}$ is a finitely generated module over $k$.
 
-  *Step 3.* Let $E_n=\{e\in E:\mathfrak m^ne=0\}$. Then $E=\bigcup_nE_n$. Let $0\ne e\in E$. By [[ring.comm.artin-rees]], applied to $k\subseteq Re$, there is $n$ with $\mathfrak m^nRe\cap k\subseteq\mathfrak mk=0$. As every nonzero submodule of $E$ meets $k$, $\mathfrak m^ne=0$.
+  *Step 3.* We have $E=\bigcup_nE_n$ with $E_n=\{e\in E:\mathfrak m^ne=0\}$. Let $0\ne e\in E$. By [[ring.comm.artin-rees]], applied to $k\subseteq Re$, there is $n$ with $\mathfrak m^nRe\cap k\subseteq\mathfrak mk=0$. As every nonzero submodule of $E$ meets $k$, $\mathfrak m^ne=0$.
 
   *Step 4.* Part (a) holds. A linear map $R/\mathfrak m^n\to E$ is given by the image of $1$, so $E_n\cong(R/\mathfrak m^n)^\vee$. By the second step $R/\mathfrak m^n\to(E_n)^\vee$ is an isomorphism, where $a$ goes to the multiplication by $a$. A linear map $\varphi:E\to E$ sends $E_n$ to $E_n$. So on $E_n$ it is the multiplication by exactly one $a_n\in R/\mathfrak m^n$. As $E_n\subseteq E_{n+1}$, the element $a_{n+1}$ is mapped to $a_n$. As $R$ is complete, there is exactly one $a\in R$ with the classes $a_n$. By the third step $\varphi$ is the multiplication by $a$. The equation $R^\vee\cong E$ is clear. These two isomorphisms show that $\varepsilon_R$ and $\varepsilon_E$ are isomorphisms.
 
@@ -67,7 +67,7 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $E_n=\{e\in E:\mathfrak m^ne=0\}$.
+  output: We have $E=\bigcup_nE_n$ with $E_n=\{e\in E:\mathfrak m^ne=0\}$.
   title: Elements of the hull are killed by powers
 - id: s4
   output: Part (a) holds.
@@ -106,6 +106,9 @@ hypotheses:
 - hypothesis: $R$ is complete.
   used_in:
   - s4
+  - s5
+  - s6
+  - s7
 - hypothesis: $R$ is local.
   used_in:
   - s1

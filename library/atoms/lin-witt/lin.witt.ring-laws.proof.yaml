@@ -59,6 +59,7 @@ steps:
   output: $W(K)$ is a commutative ring with identity.
   title: The ring laws
   after:
+  - s2
   - s3
 - id: s5
   output: Forms of the same dimension and the same class are isometric.
@@ -71,6 +72,12 @@ hypotheses:
   - s2
   - s4
   - s5
+- hypothesis: The forms are nondegenerate, on spaces of finite dimension.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
 lean:
   path: lean/Arche/Lessons/MissingAlgebra/Forms/WittRing.lean
   declaration: Arche.Lessons.MissingAlgebra.Forms.WittRing.ringLaws

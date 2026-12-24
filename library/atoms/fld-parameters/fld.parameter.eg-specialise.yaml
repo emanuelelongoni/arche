@@ -14,6 +14,8 @@ body: |-
 
   Let $f=x^3-tx^2-(t+3)x-1$. A computation gives the discriminant
   $$(t^2+3t+9)^2.$$
+  Over $\mathbb Q(t)$ the group is cyclic of order $3$. For a root in $\mathbb Q(t)$ would be an element of $\mathbb Q[t]$ that divides $1$, so a constant $c$. But the coefficient of $t$ in $f(c)$ is $-c^2-c$ and the other one is $c^3-3c-1$, and they are not both $0$. So $f$ is irreducible, and its discriminant is a square.
+
   For an integer $a$ a rational root of $f(a,x)$ would be an integer that divides $1$. But $f(a,1)=-2a-3\ne0$, since $2a$ is even, and $f(a,-1)=1$. So $f(a,x)$ is irreducible over $\mathbb Q$ for every integer $a$. Its group permutes the three roots transitively, and all its elements are even, because the discriminant is a square, and it is not $0$. So the group is cyclic of order $3$, for every integer $a$. There are no exceptions among the integers. For $a=0$ the polynomial is $x^3-3x-1$ with the discriminant $81$.
 
   *Rational values*
@@ -52,6 +54,5 @@ lean:
     a > 0 exactly if a is a square, ⌊√N⌋ exceptions up to N, and no bound C·N^(1-δ) with δ > 1/2. For the cubic:
     the discriminant (t² + 3t + 9)², irreducibility at every integer because a rational root would be an integer
     that divides 1 (shared with our certificate of nt.kronecker-weber.eg-cubic), and the cyclic group of order 3
-    from the square discriminant by our certificate of fld.galois.cubic; also over ℚ(t), which the atom leaves out.
-    The values at t = 0 and t = -3/2, with the trivial group there, and different fields for different squarefree
-    a.'
+    from the square discriminant by our certificate of fld.galois.cubic; also over ℚ(t). The values at t = 0 and
+    t = -3/2, with the trivial group there, and different fields for different squarefree a.'

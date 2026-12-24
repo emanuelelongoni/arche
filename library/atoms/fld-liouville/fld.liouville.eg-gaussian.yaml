@@ -14,11 +14,11 @@ body: |-
 
   *A neighbour that works*
 
-  For $f=x$ the equation is $x=a'-2xa$, and $a=-\frac12$ solves it. Indeed $\int xe^{-x^2}dx=-\frac12e^{-x^2}$. For $f=x^2$ the equation $x^2=a'-2xa$ would need a polynomial of degree $1$, $a=-\frac x2+c$. Then $a'-2xa=-\frac12+x^2-2cx$, which is never $x^2$. So $x^2e^{-x^2}$ has no elementary antiderivative either. But the difference of the two hard cases is easy: $(2x^2-1)e^{-x^2}$ is the derivative of $-xe^{-x^2}$.
+  For $f=x$ the equation is $x=a'-2xa$, and $a=-\frac12$ solves it. Indeed $\int xe^{-x^2}dx=-\frac12e^{-x^2}$. For $f=x^2$ the equation $x^2=a'-2xa$ would need a polynomial of degree $1$, $a=-\frac x2+c$. Then $a'-2xa=-\frac12+x^2-2cx$, which is never $x^2$. So $x^2e^{-x^2}$ has no elementary antiderivative either. But a combination of the two hard cases is easy: $(2x^2-1)e^{-x^2}$ is the derivative of $-xe^{-x^2}$.
 
   *The logarithmic integral*
 
-  For $f=\frac1x$ and $g=x$ the equation is $\frac1x=a'+a$. If $a$ has a pole of order $r$ at some point, then $a'+a$ has one of order $r+1\ge2$. So $a$ has no pole. But then $a'+a$ has no pole, and $\frac1x$ has one. So $\int\frac{e^x}xdx$ is not elementary. With $x=\log y$ this integral becomes $\int\frac{dy}{\log y}$. So this function, which approximates the number of primes up to $y$, is not elementary.
+  For $f=\frac1x$ and $g=x$ the equation is $\frac1x=a'+a$. If $a$ has a pole of order $r$ at some point, then $a'+a$ has one of order $r+1\ge2$. So $a$ has no pole. But then $a'+a$ has no pole, and $\frac1x$ has one. So $\int\frac{e^x}xdx$ is not elementary. With $x=\log y$ this integral becomes $\int\frac{dy}{\log y}$. If this were an elementary function of $y$, one could put $y=e^x$ in all functions of its tower. The tower over $\mathbb C(y)$ would become one over $\mathbb C(e^x)$, in which each step has the same kind by the chain rule. With $x$ and $e^x$ adjoined first it would be an elementary extension of $\mathbb C(x)$ that contains an antiderivative of $\frac{e^x}x$. So this function, which approximates the number of primes up to $y$, is not elementary.
 source:
   path: docs/commissions/atoms-2026-12/l-missing-algebra.md
   original: true
@@ -41,6 +41,5 @@ lean:
     and that it has no rational solution, the antiderivatives of x e^(−x²) and (2x² − 1)e^(−x²) on every disc, and
     that e^(−x²), x² e^(−x²), e^x/x and 1/log y have no elementary antiderivative on any disc (for e^x/x a disc
     without 0, for 1/log y any continuous branch of the logarithm without zeros on the disc). The arguments are
-    those of the prose: orders of poles, then degrees and coefficients. The substitution x = log y, which the atom
-    only names, is proved to turn an elementary extension of ℂ(y) into one of ℂ(x)(e^x). The sentence on the number
-    of primes is not formalised.'
+    those of the prose: orders of poles, then degrees and coefficients. The substitution x = log y is proved to
+    turn an elementary extension of ℂ(y) into one of ℂ(x)(e^x). The sentence on the number of primes is not formalised.'

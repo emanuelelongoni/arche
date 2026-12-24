@@ -9,6 +9,7 @@ import Arche.Lessons.First.W3Natural.Groups
 import Arche.Lessons.First.W3Natural.Orders
 import Arche.Lessons.First.W3Natural.Partial
 import Arche.Lessons.First.W3Natural.PowerMaps
+import Arche.Lessons.First.W3Natural.Retracts
 import Arche.Lessons.First.W3Natural.WhichFunctors
 
 -- Certificates of lane w3 of docs/commissions/first-words. `tools/lean_accept.py --attach First_w3` writes the imports.

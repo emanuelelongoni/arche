@@ -79,7 +79,7 @@ The tests put a stand-in in Claude's place (`tests/browser/neon.mjs`), so they s
 
 ## The connector
 
-`node scripts/mcp.mjs` serves the library over MCP to an assistant on the same computer. The site has no such address. How to try it, and what is undecided: [docs/proposals/connector](../docs/proposals/connector/README.md).
+`/mcp` gives a reader's own assistant, such as Claude, the library over MCP, without an account. The tools are in `lib/mcp`. `npm run build` puts the index they search into the pack. `node scripts/mcp.mjs` serves the same on this computer, with tools about the reader that the site does not have yet. How to use it, and what comes next: [docs/proposals/connector](../docs/proposals/connector/README.md).
 
 ## Accounts
 

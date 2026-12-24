@@ -1,18 +1,17 @@
 // Archē as an MCP server: what an assistant such as Claude or ChatGPT can ask of it. This file knows
-// nothing of how it is reached or who asks; `desk` gives it the reader's own records, if there are any.
-// Proposal: docs/proposals/connector/README.md. Tried with scripts/mcp.mjs; the site does not serve it.
+// nothing of how it is reached or who asks; `desk` stands for the reader, if one is known.
+// app/mcp/route.ts serves it to everybody, without a desk; scripts/mcp.mjs on one computer.
+// About it: docs/proposals/connector/README.md.
 import { McpServer, type ServerExtension } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
 import { KIND } from "../repo";
-import type { Paper } from "../study/store";
-import { note, told } from "./study";
 import { connections, find, key, open } from "./tell";
 
-/** The records of the reader who asks. */
+/** The reader who asks: study.ts says what they did, and makes a note into a record. */
 export interface Desk {
-  papers(): Promise<Paper[]>;
-  /** Keeps one more, and says where it is now. */
-  keep(p: Paper): Promise<string>;
+  study(): Promise<string>;
+  /** Keeps a note, and says where it is now. */
+  keep(title: string, text: string): Promise<string>;
 }
 
 const say = (text: string) => ({ content: [{ type: "text" as const, text }] });
@@ -94,7 +93,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({}),
       annotations: READ,
     },
-    async () => say(told(await desk.papers(), Date.now())),
+    async () => say(await desk.study()),
   );
   server.registerTool(
     "keep_note",
@@ -104,7 +103,7 @@ export function archeServer(desk: Desk | null, extensions: ServerExtension[] = [
       inputSchema: z.object({ title: z.string().min(1).max(120), text: z.string().min(1).max(20_000).describe("Markdown, with LaTeX between dollar signs") }),
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
-    async ({ title, text }) => say(await desk.keep(note(title, text, Date.now()))),
+    async ({ title, text }) => say(await desk.keep(title, text)),
   );
   return server;
 }

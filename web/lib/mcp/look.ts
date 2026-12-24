@@ -1,7 +1,9 @@
 // Finding atoms and readings by what they say. The page /find looks only at titles, and most atoms have none.
+import { existsSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { developments } from "../developments";
 import { gathered } from "../inquiries";
-import { atomTexts } from "../repo";
+import { atomTexts, PACK, ROOT } from "../repo";
 
 export interface Hit {
   id: string;
@@ -33,8 +35,22 @@ interface Index {
 }
 const g = globalThis as typeof globalThis & { __archeLook?: Index };
 
+/** The index as `npm run build` leaves it, since making it takes seconds, which nobody should wait for at the first question. */
+export const LOOK = path.join(PACK, "look.json");
+export function packed(): string {
+  const x = make();
+  return JSON.stringify({ ...x, at: [...x.at] });
+}
+
 function index(): Index {
   if (g.__archeLook) return g.__archeLook;
+  // Where the library itself is, an old pack is never read.
+  if (existsSync(path.join(ROOT, "library", "atoms")) || !existsSync(LOOK)) return (g.__archeLook = make());
+  const kept = JSON.parse(readFileSync(LOOK, "utf8")) as Omit<Index, "at"> & { at: [string, number[]][] };
+  return (g.__archeLook = { ...kept, at: new Map(kept.at) });
+}
+
+function make(): Index {
   const x: Index = { ids: [], at: new Map(), long: [], mean: 0 };
   const add = (id: string, name: string, text: string) => {
     const count = new Map<string, number>();
@@ -57,7 +73,7 @@ function index(): Index {
   for (const d of developments().values()) add(d.id, `${d.id} ${d.title}`, `${d.purpose} ${d.source.slice(0, 2 * BODY)}`);
   for (const d of gathered().values()) add(d.id, `${d.id} ${d.title}`, "");
   x.mean = x.long.reduce((a, b) => a + b, 0) / x.long.length;
-  return (g.__archeLook = x);
+  return x;
 }
 
 /** The best answers first (BM25). `worth` multiplies what an answer counts; 0 leaves it out. */

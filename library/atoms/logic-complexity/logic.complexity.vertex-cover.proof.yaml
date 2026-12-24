@@ -49,3 +49,11 @@ hypotheses:
 - hypothesis: G is finite
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Complexity/VertexCover.lean
+  declaration: Arche.Lessons.Complexity.VertexCover.certificate
+  scope: 'A finite graph is a finite vertex type with its list of edges (pairs of different vertices) in the order
+    in which the method looks at them, and the method is the fold over that list. Step 1 (the result is a cover),
+    step 2 (the chosen edges have 2k different ends, every cover has an end of each, so |C| = 2k ≤ 2τ, τ the least
+    size of a cover) and step 3 (the graph of n disjoint edges on 2n vertices: every edge is chosen in every order
+    of the list, |C| = 2n, τ = n) follow the prose.'

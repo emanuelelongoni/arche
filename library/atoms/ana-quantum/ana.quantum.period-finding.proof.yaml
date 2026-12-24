@@ -67,9 +67,18 @@ hypotheses:
 - hypothesis: N is at least n squared
   used_in:
   - s2
+  - s3
   - s4
 - hypothesis: r is less than n and n is at least 15
   used_in:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Shor/PeriodFinding.lean
+  declaration: Arche.Lessons.Shor.PeriodFinding.certificate
+  scope: 'The space is modelled by the functions Fin N × S → ℂ; the probability of an outcome y is the squared norm
+    of the projection of (Φ ⊗ 1)v to the span of the e_y ⊗ g_s, and that of an event the sum over its outcomes.
+    Steps 1 to 4 follow the prose (the decrease of sin t / t from the concavity of sin on [0, π]); (b) is stated
+    as: every fraction s''/r'' with 1 ≤ r'' < n within 1/(2N) of y/N equals s/r, whose reduced denominator is r.
+    That v is a unit vector and the section on Legendre''s theorem are not formalised.'

@@ -58,7 +58,16 @@ steps:
 hypotheses:
 - hypothesis: n is odd
   used_in:
+  - s2
   - s3
 - hypothesis: n has at least two different prime divisors
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Shor/FactorFromOrder.lean
+  declaration: Arche.Lessons.Shor.FactorFromOrder.certificate
+  scope: 'Part (a) for an integer a prime to any n ≥ 1; part (b) for odd n with k ≥ 2 prime divisors, the numbers
+    prime to n being the units of ZMod n and the probability a count: the good units are a fraction of at least
+    1 - 1/2^(k-1) ≥ 1/2. Steps 1 to 4 follow the prose; the splitting into prime powers is Mathlib''s ZMod.prodEquivPi
+    and the cyclic group of units modulo an odd prime power Mathlib''s ZMod.isCyclic_units_of_prime_pow, as the
+    prose cites; the section on the algorithm of Shor is not formalised.'

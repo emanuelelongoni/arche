@@ -47,3 +47,13 @@ hypotheses:
 - hypothesis: a locked box shows nothing
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Shor/ThreeColouring.lean
+  declaration: Arche.Lessons.Shor.ThreeColouring.certificate
+  scope: Colours are Fin 3. (a) every edge is accepted for every π; (b) a cheating prover fixes the contents (in
+    ℕ) of the boxes of each round as any function of the earlier edges, and at most (m-1)^r of the m^r sequences
+    of edges are accepted, so the probability is at most (1 - 1/m)^r ≤ e^(-r/m) < 1/7 for r ≥ 2m; (c) a verifier
+    names each edge as any function of its earlier views, and each sequence of r pairs of different colours comes
+    from exactly one of the 6^r sequences of permutations, so the views are uniform on these sequences, as those
+    of the simulator. Locked boxes are modelled by contents fixed before the choice; the section without boxes is
+    not formalised.

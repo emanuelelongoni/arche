@@ -50,3 +50,11 @@ hypotheses:
 - hypothesis: the prover does not see b and the permutation
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Shor/GraphNonIsomorphism.lean
+  declaration: Arche.Lessons.Shor.GraphNonIsomorphism.certificate
+  scope: 'Graphs are simple graphs on Fin n with π(G) = G.map π; probabilities are counts over the verifier''s choices
+    (b, π), and a prover is any function of what it has seen (of H; in two rounds the second answer of H₁ and H₂).
+    Proved: (a), (b) with exactly half of the choices accepted for every prover, by the bijection π ↦ πσ and the
+    count for each H as in step 2, and step 3 for two questions (always, resp. exactly a quarter); membership in
+    IP and the running time are not formalised, and randomised provers are mixtures not treated separately.'

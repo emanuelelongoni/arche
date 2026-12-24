@@ -61,3 +61,12 @@ hypotheses:
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/Complexity/SipserLautemann.lean
+  declaration: Arche.Lessons.Complexity.SipserLautemann.certificate
+  scope: 'The random words are V = Fin m → Bool with ⊕ the exclusive or, probabilities are counts over V (uniform
+    distribution = counting), and step 1 is taken from the certified amplification (Amplify.lean). Steps 2 and 3
+    are the counting arguments of the prose (the probabilistic choice of u_1,…,u_m in step 2 is the count of bad
+    tuples, less than all (2^m)^m tuples), and step 4 gives x ∈ L ⟺ ∃u ∀v ∃i (x, v⊕u_i) ∈ R'' and the same form
+    for the complement with the opposite answers. Not formalised: that the test on (x,u,v) runs in polynomial time,
+    and padding v from m to m² ignored bits; BPP is modelled by its probability conditions only.'

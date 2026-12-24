@@ -1,3 +1,16 @@
+import Arche.Lessons.Complexity.Amplify
+import Arche.Lessons.Complexity.SetCover
+import Arche.Lessons.Complexity.SipserLautemann
+import Arche.Lessons.Complexity.SumCheck
+import Arche.Lessons.Complexity.TravellingSalesman
+import Arche.Lessons.Complexity.VertexCover
+import Arche.Lessons.Shor.FactorFromOrder
+import Arche.Lessons.Shor.Fifteen
+import Arche.Lessons.Shor.FourierGates
+import Arche.Lessons.Shor.GraphNonIsomorphism
+import Arche.Lessons.Shor.KeyExchange
+import Arche.Lessons.Shor.PeriodFinding
+import Arche.Lessons.Shor.ThreeColouring
 import Arche.Lessons.Spacetime.Curvature
 import Arche.Lessons.Spacetime.Lorentz
 import Arche.Lessons.Spacetime.Maxwell

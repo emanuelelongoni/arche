@@ -49,4 +49,14 @@ hypotheses:
 - hypothesis: N is a power of two
   used_in:
   - s1
+  - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Shor/FourierGates.lean
+  declaration: Arche.Lessons.Shor.FourierGates.certificate
+  scope: 'The n bits are modelled by functions on bit strings Fin n → Fin 2 (tensor products as products of coordinates)
+    and Φ by its matrix M; (a) is proved on every basis vector as in step 1, and unitarity as Mᴴ M = 1 through the
+    product of the inner products of the factors and the factor that vanishes (step 2). For (b) the gates W, C_{j,l}
+    (j < l), the exchanges and the reversal are explicit linear maps and the circuit an explicit list: Φ = reversal
+    ∘ circuit is proved on basis vectors stage by stage as in step 3, with n gates W, n(n-1)/2 gates C, and the
+    reversal as the product of ⌊n/2⌋ exchanges.'

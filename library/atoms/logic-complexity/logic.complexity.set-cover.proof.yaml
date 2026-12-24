@@ -52,3 +52,12 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Complexity/SetCover.lean
+  declaration: Arche.Lessons.Complexity.SetCover.certificate
+  scope: A run of the greedy method is any list of indices that takes, while U is not covered, a set with the most
+    new points (ties arbitrary) and ends when U is covered; the theorem gives g ≤ H_d τ for every run, and H_d ≤
+    1 + ln d ≤ 1 + ln |U| for U nonempty. Prices are defined as in step 1; step 2 bounds the prices of the points
+    of one set per step, by (a-b)/a ≤ H_a - H_b, which groups the prose's bound 1/j for the j-th last point by the
+    step in which it is covered; step 4 uses 1/j ≤ log j - log(j-1) from 1 - 1/x ≤ log x instead of the integral
+    of 1/t.

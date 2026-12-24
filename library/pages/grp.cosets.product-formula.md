@@ -1,7 +1,7 @@
 ---
 id: grp.cosets.product-formula
 status: draft
-reading: dev.grp.cosets.product-formula.size
+reading: dev.grp.cosets.product-formula.ambiguity
 says: |-
   Let $H$ and $K$ be finite subgroups of a group $G$, and let $HK = \lbrace hk : h \in H,\ k \in K \rbrace$. Then
   $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} ,$$
@@ -120,6 +120,10 @@ So there are as many different $hK$ as there are left cosets of $H \cap K$ in $H
 :::
 
 One can also let $H \times K$ move $G$ by $(h, k) \cdot g = hgk^{-1}$ and count the orbit of $e$. That is the first proof again. [Exchange $k$ and $k^{-1}$](/atom/grp.cosets.product-formula.proof-orbit-of-h-times-k.comparison), and the pairs with one product become a left coset of the stabiliser.
+
+::proofs three-ways
+
+In the picture the three stems grow from one root: an element $x$ of $H \cap K$. In each of them it does the same work. It is what two pairs with one product differ by, what two names of one coset differ by, and what leaves $e$ in its place.
 
 ::drills use
 

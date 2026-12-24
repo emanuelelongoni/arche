@@ -108,7 +108,7 @@ function opening(body: string): string {
   let out = "";
   for (const p of paras) {
     if (out && out.length + p.length > 260) return `${out} …`;
-    out += (out ? " " : "") + p.replace(/^>\s?/gm, "").replace(/\n/g, " ");
+    out += (out ? " " : "") + p.replace(/^>\s?/gm, "").replace(/\n/g, " ").replace(/\$\$/g, () => "$"); // a displayed formula inside a sentence stays in its line
   }
   return out;
 }

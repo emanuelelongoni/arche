@@ -1,0 +1,143 @@
+owner: cat.products.binary
+piles:
+- name: recognise
+  title: Read the sentence
+  show: 3
+  note: '*Say it in words first.* What is an arrow here? What does it mean to have two of them out of the same $S$? Only then
+    look for the $P$ that collects them.'
+  items:
+  - id: cat.products.binary/larger-sets
+    marks: {purpose: read-the-definition, capability: apply, about: [cat.products.binary], needs: [], world: subsets, load: 2, belief: The product of two sets is always their intersection or the set of pairs.}
+    form: choice
+    question: 'The objects are the subsets of $\lbrace 1, 2, 3, 4, 5 \rbrace$, and there is one arrow from $A$ to $B$ when $A$ *contains* $B$. What is the product of $\lbrace 1, 2 \rbrace$ and $\lbrace 2, 3 \rbrace$?'
+    options:
+    - $\lbrace 2 \rbrace$
+    - $\lbrace 1, 2, 3 \rbrace$
+    - $\lbrace 1, 2, 3, 4, 5 \rbrace$
+    - There is none
+    answer: 1
+    notes:
+    - 'From $\lbrace 2 \rbrace$ there is no arrow to $\lbrace 1, 2 \rbrace$, since it does not contain it.'
+    - ''
+    - 'It has arrows to both. But $\lbrace 1, 2, 3 \rbrace$ contains both too, and has no arrow to this one.'
+    - ''
+    explanation: '$S$ has arrows to both when it contains $1, 2$ and $3$, that is, when it contains $\lbrace 1, 2, 3 \rbrace$. Here the product is the union. The definition did not change, only the arrows.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.larger_sets, scope: 'Among the subsets of {1,2,3,4,5}, with one arrow from A to B exactly when A contains B, {1,2,3} is a product of {1,2} and {2,3} and no other subset is. The notes on {2} and on the whole set are proved, and that the product of any two of these subsets is their union.'}
+  - id: cat.products.binary/one-element
+    marks: {purpose: read-the-definition, capability: apply, about: [cat.products.binary], needs: [], world: sets, load: 1, belief: A product has to consist of pairs.}
+    form: yesno
+    question: 'Let $X$ be a set, and let $Y$ be a set with one element. Take $P = X$, with the identity $p : X \to X$ and the only map $q : X \to Y$. Is this a product of $X$ and $Y$?'
+    answer: true
+    explanation: 'Given $a : S \to X$ and $b : S \to Y$, the only $u$ with $p \circ u = a$ is $u = a$. And $q \circ u = b$ holds by itself, since there is only one map $S \to Y$. No pairs are in sight, and none are needed.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.one_element, scope: 'For every set X and every set Y with one element there is exactly one map from X to Y, and X with its identity and this map is a product of X and Y, tested with all sets S. The reason given is proved too: the only u with p ∘ u = a is a, and the second equation always holds.'}
+  - id: cat.products.binary/how-many-ways
+    marks: {purpose: the-projections-belong, capability: apply, about: [cat.products.binary], needs: [], world: sets, load: 2, belief: A set is or is not a product.}
+    form: numbers
+    question: '$X$ has $2$ elements, $Y$ has $3$, and $P = \lbrace 1, 2, 3, 4, 5, 6 \rbrace$.'
+    rows:
+    - 'Pairs of maps $p : P \to X$, $q : P \to Y$ that make $P$ a product'
+    answer:
+    - 720
+    explanation: 'The maps make $P$ a product exactly when $e \mapsto (p(e), q(e))$ matches the six elements of $P$ one to one with the six pairs. There are $6 \cdot 5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 720$ ways to do so. All pairs of maps together are $2^6 \cdot 3^6 = 46656$. The set $P$ alone does not say which is meant.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.how_many_ways, scope: 'For all sets X, Y and P with 2, 3 and 6 elements, exactly 720 of the 46656 pairs of maps make P a product, tested with all sets S. They are those for which e ↦ (p(e), q(e)) is a bijection from P to the pairs, which is proved for sets of any size.'}
+- name: use
+  title: Two maps in place of one
+  show: 3
+  note: '*Take it apart.* An arrow into a product is two arrows. Ask the question of each of them, and then see how the two
+    answers go together.'
+  items:
+  - id: cat.products.binary/one-to-one
+    marks: {purpose: compare-by-parts, capability: explain, about: [cat.products.binary], needs: [], world: sets, load: 1}
+    form: yesno
+    question: 'Let $X$ and $Y$ be sets and $u : S \to X \times Y$ a map. Its part $p \circ u : S \to X$ is one to one. Must $u$ be one to one?'
+    answer: true
+    explanation: 'If $u(s) = u(t)$, then the first parts agree as well, so $s = t$. One good track is enough to tell all moments apart.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.one_to_one, scope: 'For all sets and every map u into the pairs: if the first part of u is one to one, then so is u.'}
+  - id: cat.products.binary/not-from-parts
+    marks: {purpose: compare-by-parts, capability: explain, about: [cat.products.binary], needs: [], world: sets, load: 1, belief: What holds for an arrow into a product holds for one of its parts.}
+    form: yesno
+    question: 'Let $X$ and $Y$ be sets and $u : S \to X \times Y$ a map that is one to one. Must one of its two parts be one to one?'
+    answer: false
+    explanation: 'Let $u$ be the identity of $X \times Y$, where both sets have two elements. Its parts are the projections, and each of them takes every value twice. Together they tell all four pairs apart.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.not_from_parts, scope: 'For all X and Y with two elements the identity of X × Y is one to one and neither projection is; each projection takes every value exactly twice. So the general claim is false.'}
+  - id: cat.products.binary/order-of-a-pair
+    marks: {purpose: compare-by-parts, capability: apply, about: [cat.products.binary, grp.products.product-universal-property], needs: [groups], world: any, load: 2}
+    form: numbers
+    question: 'In a group $G$ the element $g$ has order $4$, and in a group $H$ the element $h$ has order $6$.'
+    rows:
+    - The order of $(g, h)$ in $G \times H$
+    answer:
+    - 12
+    explanation: '$(g, h)^n = (g^n, h^n)$. This is the neutral element exactly when both parts are, that is, when $4$ and $6$ divide $n$. The smallest such $n \ge 1$ is $12$.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.order_of_a_pair, scope: 'For all groups and all elements g of order 4 and h of order 6, the pair has order 12. Its n-th power is neutral exactly when 4 and 6 divide n, and 12 is the smallest such n ≥ 1.'}
+  - id: cat.products.binary/maps-out
+    marks: {purpose: into-not-out-of, capability: explain, about: [cat.products.binary, grp.products.homs-out-of-product], needs: [groups], world: any, load: 2, belief: A homomorphism out of a product is a free choice of two.}
+    form: fault
+    question: 'Someone claims: *for groups $G$, $H$ and $K$, homomorphisms $G \times H \to K$ correspond to pairs of homomorphisms $G \to K$, $H \to K$.* Which is the first line that does not follow?'
+    lines:
+    - 'Let $f : G \times H \to K$ be a homomorphism. Then $\alpha(g) = f(g, e)$ and $\beta(h) = f(e, h)$ are homomorphisms.'
+    - 'Since $(g, h) = (g, e)(e, h)$, we have $f(g, h) = \alpha(g)\beta(h)$. So $\alpha$ and $\beta$ determine $f$.'
+    - 'Conversely, for any two homomorphisms $\alpha$ and $\beta$, the formula $f(g, h) = \alpha(g)\beta(h)$ defines a homomorphism.'
+    - So the two kinds of thing correspond to each other.
+    answer: 2
+    explanation: '$(g, e)$ and $(e, h)$ commute, so $\alpha(g)$ and $\beta(h)$ have to commute as well. For $G = H = K$ not commutative and $\alpha = \beta$ the identity, they do not. The definition of a product promises something for maps *into* it, and nothing for maps out of it.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.maps_out, scope: 'The first two lines hold for all groups. The formula of the third defines a homomorphism exactly when the values of α and β commute, and it does not for G = H = K any group that is not commutative with α = β the identity; S₃ is such a group. The last line follows from the third. For a finite G that is not commutative there is no bijection of any kind between the homomorphisms G × G → G and the pairs of homomorphisms G → G.'}
+  - id: cat.products.binary/sets-out
+    marks: {purpose: into-not-out-of, capability: apply, about: [cat.products.binary], needs: [], world: sets, load: 2, belief: 'Maps out of a product are pairs of maps too.'}
+    form: numbers
+    question: '$X$ has $2$ elements, $Y$ has $3$, and $T$ has $2$.'
+    rows:
+    - Maps from $T$ to $X \times Y$
+    - Maps from $X \times Y$ to $T$
+    - 'Pairs of a map $X \to T$ and a map $Y \to T$'
+    answer:
+    - 36
+    - 64
+    - 32
+    explanation: 'Into the product: $2^2 \cdot 3^2 = 36$, a map to each factor. Out of it: $2^6 = 64$, and that is not $2^2 \cdot 2^3 = 32$. Two maps out of $X$ and $Y$ are one map out of the *sum*, which has $2 + 3$ elements.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.sets_out, scope: 'The three numbers, for all sets with 2, 3 and 2 elements. Maps into the pairs correspond to pairs of maps, and the pairs of maps of the last line correspond to the maps from the disjoint union, which has 5 elements, to T.'}
+- name: rivals
+  title: Which half fails?
+  show: 2
+  note: '*Two halves.* “At least one” says that no pair of tracks is without a film. “At most one” says that the film has
+    nothing beyond its tracks.'
+  items:
+  - id: cat.products.binary/which-half
+    marks: {purpose: two-halves, capability: recognise, about: [cat.products.binary], needs: [], world: sets, load: 2}
+    form: choice
+    question: '$X = Y = \lbrace 0, 1 \rbrace$. For which $P$ is there *at most one* $u : S \to P$ for all given parts $a$ and $b$, but not always one?'
+    options:
+    - '$P$ consists of $(0,0)$ and $(1,1)$, with first and second entry as $p$ and $q$'
+    - '$P$ consists of all triples $(x, y, z)$ of zeros and ones, with $p = x$ and $q = y$'
+    - '$P$ is empty'
+    - '$P$ consists of all pairs, with $p = y$ and $q = x$ for the pair $(x, y)$'
+    many: true
+    answer:
+    - 0
+    - 2
+    notes:
+    - ''
+    - 'Here it is the other way round. There is always a $u$, and in general more than one, since $z$ is free.'
+    - ''
+    - 'This is a product. The projections need not be the usual ones.'
+    explanation: 'In the first and the third no two elements give the same answers, but some answers are missing: for $a = 0$ and $b = 1$ there is no $u$ from a set with one element.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.which_half, scope: 'For each of the four P it is decided, with all sets S, whether there is always at least one u and whether there is always at most one: the first and the third have at most one but not always one, the second at least one but not always at most one, the fourth exactly one. In the first and the third there is no u from a set with one element for a = 0 and b = 1.'}
+  - id: cat.products.binary/every-subset-open
+    marks: {purpose: test-on-all-arrows, capability: explain, about: [cat.products.binary], needs: [real-numbers], world: spaces, load: 3, belief: Single points decide what a product is.}
+    form: choice
+    question: 'Take the plane as the set of pairs of real numbers, and call every subset of it open. What is wrong with it as a product of two real lines, among spaces and continuous maps?'
+    options:
+    - A projection is not continuous
+    - Two different points have the same projections
+    - Some pair of continuous maps $a$, $b$ comes from no continuous $u$
+    - Some pair of continuous maps $a$, $b$ comes from two different continuous $u$
+    answer: 2
+    explanation: 'With every subset open, every map *from* the plane is continuous, the projections too. And $u$ can only be $s \mapsto (a(s), b(s))$, so there is never more than one. But for $a(s) = b(s) = s$ this map is not continuous: the point $(0, 0)$ is an open set, and only $s = 0$ goes there. The set $\lbrace 0 \rbrace$ is not open in the line.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.every_subset_open, scope: 'For the plane with every subset open: every map from it to a space is continuous, so both projections are; points with the same projections are equal; and a map into the plane is determined by its two parts. For a = b the identity of the line, the only map with these parts is s ↦ (s, s), and it is not continuous, since {(0, 0)} is open and {0} is not.'}
+  - id: cat.products.binary/test-with-one-source
+    marks: {purpose: test-on-all-arrows, capability: explain, about: [cat.products.binary, cat.products.singleton-test], needs: [], world: divisibility, load: 2, belief: It is enough to test with one S.}
+    form: yesno
+    question: 'Among sets it is enough to test the definition with one $S$, a set with one element. The objects are now the positive whole numbers, with one arrow from $a$ to $b$ when $a$ divides $b$. Is it enough to test with $S = 1$ here?'
+    answer: false
+    explanation: '$1$ divides every number, so it has exactly one arrow to $X$, one to $Y$ and one to $P$. Every common divisor $P$ of $X$ and $Y$ passes the test. For $12$ and $18$ not only $6$ but also $1$, $2$ and $3$ would pass.'
+    lean: {status: certified, path: lean/Arche/Drills/Items/ProductDefinition.lean, declaration: Arche.Drills.Items.ProductDefinition.test_with_one_source, scope: 'In the category of divisibility there is exactly one arrow from 1 to each number, and P passes the test with S = 1 exactly when it is a common divisor of X and Y. For 12 and 18 the numbers 1, 2, 3 and 6 pass it, and only 6 is a product. For sets of any size the test with any one set that has one element is enough.'}

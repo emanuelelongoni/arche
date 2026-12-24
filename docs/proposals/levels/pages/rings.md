@@ -277,14 +277,14 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Afterwards the reader can* pass between ideals that split a ring and idempotents
    - *Helped by* [Which pairs of remainders occur?](#split-ring): The pairs $(1,0)$ and $(0,1)$ are remainders that occur.
    - *Helped by* [How does one recognise a direct product from inside?](groups.md#direct): A product of groups is recognised by two subgroups. Here one element is enough.
-3. **What do many coprime ideals give?** 8 atoms.
+3. **What do many coprime ideals give?** **Exists:** `dev.ring.crt.family.many-ideals`. 8 atoms.
    - *Answer:* For finitely many ideals, a product of as many rings: if any two of the ideals fill the ring together, then $R/\bigcap_i I_i \cong \prod_i R/I_i$. That all of them together fill the ring is not enough. For commutative rings the intersection of the ideals is then their product. With infinitely many ideals the map can miss nearly everything, as it does for all primes in the integers.
    - *Opening:* The numbers $6$, $10$ and $15$ have no common factor. Still one cannot prescribe remainders for all three at will, since the first two both decide whether a number is even.
    - *Afterwards the reader can* solve several congruences with pairwise coprime moduli by a formula
    - *Afterwards the reader can* prove the theorem for a finite family of ideals, by one combination or by induction
    - *Afterwards the reader can* show with examples that pairwise coprimality cannot be weakened
    - *Needs* [Which pairs of remainders occur?](#split-ring): The case of two ideals.
-4. **What does a finite commutative ring fall into?** 6 atoms.
+4. **What does a finite commutative ring fall into?** **Exists:** `dev.ring.splitting.finite.local-pieces`. 6 atoms.
    - *Answer:* Into local rings, in one way only. Split it by an idempotent other than $0$ and $1$ as long as there is one. A finite commutative ring that is not zero and has no such idempotent is local: each of its elements is a unit or nilpotent. The number of pieces is the number of maximal ideals. The zero ring has none, and is the empty product.
    - *Opening:* Modulo twelve the numbers equal to their own square are $0$, $1$, $4$ and $9$. Into how many pieces does the ring fall, and how can four such numbers tell?
    - *Afterwards the reader can* find the local pieces of a finite commutative ring by listing idempotents
@@ -292,7 +292,7 @@ When it has a central element $e$ with $e^2 = e$ besides $0$ and $1$. From outsi
    - *Afterwards the reader can* say where finiteness is used, and what replaces it
    - *Needs* [What inside a ring shows that it is a product?](#split-ring): One step of the splitting.
    - *Helped by* [What do many coprime ideals give?](#split-ring): The pieces found from the maximal ideals.
-5. **How many theorems is the theorem on remainders?** *(bridge)* 3 atoms.
+5. **How many theorems is the theorem on remainders?** *(bridge)* **Exists:** `dev.ring.interpolation.crt.three-theorems`. 3 atoms.
    - *Answer:* At least three. For integers it solves congruences. For polynomials in one variable it is interpolation. For the polynomials in one operator $T$ on a space of finite dimension, take a polynomial $c\,p_1^{e_1} \cdots p_r^{e_r}$ that kills $T$, with $c \ne 0$ and different monic irreducible $p_i$. The space splits into the kernels of $p_i(T)^{e_i}$. If the factors are linear, these are the generalised eigenspaces.
    - *Opening:* Find a number that leaves $2$ modulo $5$ and $3$ modulo $7$. Find a polynomial with the value $2$ at one point and $3$ at another. The two solutions are the same line of algebra.
    - *Afterwards the reader can* recognise the theorem in a problem that mentions no ring

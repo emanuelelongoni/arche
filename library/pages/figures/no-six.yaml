@@ -1,0 +1,68 @@
+# How the four proofs that A4 has no subgroup with six elements hang together (web/lib/proofmap.ts).
+alt: >-
+  Four proofs that A4 has no subgroup H with 6 elements, drawn as four stems that meet at the top. Three of
+  them grow from one root: H would have index 2. From it, one stem goes straight up: H contains all squares,
+  and so eight 3-cycles. Two more go through the statement that H would be normal. One of them adds up sizes
+  of conjugacy classes, the other looks at the intersection of H with V. Both also use the classes of A4,
+  which stand between them. The fourth proof stands by itself, on another root: a group with 6 elements is
+  cyclic or a copy of S3.
+caption: 'Three proofs grow from one root: $H$ would have index $2$. The fourth has a root of its own, and never mentions cosets.'
+height: {wide: 690, narrow: 960}
+ground: {wide: 524, narrow: 786}
+rooms:
+  goal:
+    text: '$A_4$ has no subgroup<br>with $6$ elements'
+    wide: [50, 54, 38, 86]
+    narrow: [50, 50, 72, 80]
+    tone: goal
+  squares:
+    text: '$H$ contains all squares,<br>and so eight $3$-cycles'
+    wide: [12.5, 192, 25, 96]
+    narrow: [24, 180, 45, 100]
+  classes:
+    text: '$H$ is made of classes. With $1$, their sizes never add up to $6$'
+    wide: [37, 236, 20, 116]
+    narrow: [37, 340, 33, 136]
+  meet:
+    text: '$H \cap V = \lbrace e, d \rbrace$ is normal, but $d$ is not alone in its class'
+    wide: [63, 236, 22, 116]
+    narrow: [70, 430, 30, 166]
+  which:
+    text: 'Neither of the two<br>fits into $A_4$'
+    wide: [88, 192, 21, 96]
+    narrow: [78, 180, 40, 96]
+  sizes:
+    text: 'The classes of $A_4$<br>have $1, 3, 4, 4$<br>elements'
+    wide: [51, 366, 19, 92]
+    narrow: [47, 556, 33, 100]
+    tone: shared
+  normal:
+    text: '$H$ would be<br>normal'
+    wide: [38, 474, 20, 70]
+    narrow: [46, 700, 34, 74]
+    tone: shared
+  two:
+    text: '$H$ would have index $2$:<br>$H$ and one other left coset'
+    wide: [27, 612, 44, 92]
+    narrow: [31, 868, 56, 118]
+    tone: ground
+  six:
+    text: 'A group with $6$ elements<br>is cyclic or a copy of $S_3$'
+    wide: [80, 612, 34, 92]
+    narrow: [82, 868, 34, 124]
+    tone: ground
+struts:
+  - [squares, goal, 14, -24]
+  - [classes, goal, 13]
+  - [meet, goal, 13]
+  - [which, goal, 14, 24]
+  - [sizes, classes, 11]
+  - [sizes, meet, 11]
+  - [normal, classes, 12, [-14, -56]]
+  - [normal, meet, 12, [70, 64]]
+  - [two, normal, 14]
+  - [two, squares, 14, [-60, -170]]
+  - [six, which, 15, [20, 130]]
+routes:
+  - {text: squares, wide: [6, 330], narrow: [11, 112]}
+  - {text: which group, wide: [95, 330], narrow: [88, 112]}

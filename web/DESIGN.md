@@ -112,7 +112,7 @@ A question of yes or no has a bubble with *Yes*, *No* and *Not sure* instead (`A
 
 **The map of proofs** (`lib/proofmap.ts`). Where a statement has more than one proof, a picture shows how they hang together. It is read as it grows. Under the ground is what the proofs have in common that is not about this subject, such as "a map, a partition and a relation are one thing"; each proof is a stem that rises from it; they meet again in the statements they share; the conclusion is at the top. It is one body, grown and not drawn: rooms and struts are melted together with fillets, so it has the look of a printed bracket or a bone, thick where much depends on it and open where nothing does, with the printer's layer lines along its edge. Rules:
 
-- a strut is a true dependence, and a heavier one matters more;
+- a strut is a true dependence: the words in the upper room use those in the lower one. A heavier one matters more;
 - a shared statement is one room, never two copies;
 - the same words stand in two rooms only to show that two steps are the same;
 - there are two shapes, wide and narrow, from one description, and no label is shrunk to fit.

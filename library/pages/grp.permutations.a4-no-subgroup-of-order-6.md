@@ -102,6 +102,14 @@ A group with $6$ elements consists of the powers of one element, or it is a copy
 *Which would you take along?* Change the group and see what is left of each proof. That is a better test than length.
 :::
 
+### How the four are related
+
+::proofs no-six
+
+Three of the four begin with the same remark: $H$ would have index $2$. The first draws its conclusion from this at once. The next two go one step further, to normality, and there they use the same knowledge about the classes of $A_4$ in two ways. One adds up their sizes. The other finds an element that would have to be alone in its class. So these three are branches of one stem, and whoever has the stem can find the branches again.
+
+The fourth has another root. It does not ask how $H$ lies in $A_4$, but what $H$ could be in itself. That is why it needs a list of all groups with $6$ elements, and why it says nothing about other subgroups of index $2$.
+
 ::drills squares
 
 ## What is true instead

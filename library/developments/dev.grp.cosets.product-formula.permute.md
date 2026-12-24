@@ -47,6 +47,8 @@ Let $H$ and $K$ be subgroups of $G$. If $hK = Kh$ for every $h$ in $H$, then $HK
 
 For $HK$ is the union of the sets $hK$, and $KH$ the union of the $Kh$. If $K$ is normal, then $hK = Kh$. If $H$ is normal, exchange the letters.
 
+::drills sets-not-elements
+
 :::pause
 Is this also necessary? In $S_4$ take the $8$ symmetries $D$ of the square and the $6$ permutations $S$ that leave $4$ in place. Two elements are common to both, $e$ and $(1\,3)$. Do $D$ and $S$ permute? And is $hS = Sh$ for $h = (1\,2\,3\,4)$?
 +++
@@ -80,6 +82,8 @@ $H \le L$ was used in both halves, to know that $h$ lies in $L$.
 
 Neither side need be a subgroup, and nothing has to permute. The law is about sets.
 
+::drills dedekind
+
 :::atom grp.cosets.dedekind-intermediate | A factorisation is passed on
 Let $H \le L$, and let $L$ be contained in $HK$. Then $L = H(K \cap L)$. This holds for every $L$ that contains $H$ if $G = HK$.
 :::
@@ -108,6 +112,8 @@ One can see it for each prime by itself. Let the prime occur $\alpha$ times in $
 
 [^clamp]: ![clamp]
   The dark dot is $\min(\alpha, \max(\beta, \gamma))$, and also $\max(\min(\alpha, \beta), \gamma)$. It does not matter which end one looks at first.
+
+::drills push-to-the-end
 
 The same can be said of subgroups. $H$ and $L$ are the ends of an interval, and $K$ is brought into it in two steps. To multiply by $H$ brings it above $H$, and to intersect with $L$ brings it below $L$. The law says that the order of the two steps does not matter.
 
@@ -139,6 +145,8 @@ Prove it from Dedekind's law. Begin with the question which of the sets are subg
 +++
 As $H$ and $K$ permute, $HK$ is a subgroup, and so $HK = \langle H, K \rangle$. Then $HK \cap L$ is a subgroup too. By Dedekind's law it is $H(K \cap L)$. So this product is a subgroup. Hence its factors permute, and it is their join.
 :::
+
+::drills enough-for-joins
 
 With products instead of joins there is no pentagon. Two subgroups $H < L$ differ in their intersection with $K$ or in their product with it.
 
@@ -172,6 +180,8 @@ So $M = x^{-1}M'x$. But $x$ lies in $M'$, and hence $x^{-1}M'x = M'$. So $M = M'
 
 Here we did not use that $M$ is maximal. No group is the product of a proper subgroup and one of its conjugates.
 
+::drills maximal
+
 Is every subgroup normal that permutes with all others? *A subgroup that permutes with every subgroup is normal.* This is false, but one has to look for a while. In a group of $16$ elements there is an example.
 
 :::atom grp.cosets.false-permutable-is-normal.witness | Permuting with all, and not normal
@@ -195,12 +205,26 @@ Hence $bXb^{-1}$ lies in $X$. It has as many elements, so it is $X$. This says $
 
 So each $X$ is moved to itself by $b$, but $B$ is not moved to itself by every element of $G$. That two subgroups permute may have different reasons. Here $B$ moves each $X$ to itself. In $S_4$, for $D$ and $S$, neither moves the other to itself, and they permute because there is room for all products.
 
+::drills permute-with-all
+
 ## What to take with you
 
 - An equation between sets allows the letters to change. From $HK = KH$ one gets $hk = k'h'$, and not $hk = kh$.
 - If $x = hk$ and two of the three lie in a subgroup, then so does the third. This is the whole proof of Dedekind's law.
 - If $H \le L$, then $L \cap HK$ splits as $H(L \cap K)$. Look for this when a subgroup lies above one factor.
 - Before you replace a product by a join, ask whether the factors permute.
+
+:::write whole-proof proof | Dedekind’s law, with nothing in front of you
+Let $H$, $K$ and $L$ be subgroups of a group with $H \le L$. Prove that $H(K \cap L) = HK \cap L$. Conclude that every subgroup $L$ between $H$ and $G = HK$ is $H(K \cap L)$.
++++ hint
+Take $x = hk$ in $L$. Which of $h$ and $k$ lies in $L$?
++++
+Let $x = hk$ with $h \in H$ and $k \in K \cap L$. Then $x \in HK$. And $h \in H \le L$ and $k \in L$, so $x \in L$.
+
+Conversely let $x \in HK \cap L$, and write $x = hk$ with $h \in H$ and $k \in K$. Since $H \le L$, we have $h \in L$, and so $k = h^{-1}x \in L$. Hence $k \in K \cap L$, and $x \in H(K \cap L)$.
+
+If $G = HK$ and $H \le L \le G$, then $HK \cap L = G \cap L = L$. So $L = H(K \cap L)$.
+:::
 
 ## Problems
 

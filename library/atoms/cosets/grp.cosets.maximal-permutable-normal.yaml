@@ -6,6 +6,13 @@ body: |-
   **Theorem (a maximal subgroup that permutes with its conjugates is normal).** Let $M$ be a **maximal subgroup** of $G$: $M \ne G$, and no subgroup lies strictly between $M$ and $G$. If $M$ permutes with each of its conjugates $g M g^{-1}$, $g \in G$, then $M \trianglelefteq G$. In particular, a maximal subgroup that is permutable is normal.
 
   No finiteness is assumed, either of $G$ or of the index of $M$. The hypothesis is only about the conjugates of $M$, which is weaker than permutability. Maximality cannot be dropped: the subgroup of order $2$ in [[grp.cosets.false-permutable-is-normal]] is permutable and not normal. (Some groups, such as the rationals under addition, have no maximal subgroups at all ([[grp.zoo.q-and-q-mod-z]]); then the theorem says nothing.)
+lean:
+  path: lean/Arche/Lessons/Cosets/NormalCalculus.lean
+  declaration: Arche.Lessons.Cosets.NormalCalculus.maximalPermutingConjugatesIsNormal
+  scope: IsCoatom expresses that the subgroup is proper and maximal by inclusion. Conjugates are images under conjugation
+    by each group element, and permutation is equality of pointwise set products in the two orders. The theorem
+    yields ambient normality without a finiteness or index assumption, and the permutable case follows by applying
+    its hypothesis to conjugate subgroups.
 source:
   path: lessons/groups/cosets/09-normal-calculus.md
   first: 203

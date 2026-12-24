@@ -8,6 +8,12 @@ body: |-
   $$a^{\varphi(n)} \equiv 1 \pmod n .$$
 
   In particular, if $p$ is a prime that does not divide $a$, then $a^{p-1} \equiv 1 \pmod p$ (Fermat's little theorem), and for every integer $a$ whatever, $a^p \equiv a \pmod p$.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/FermatEuler.lean
+  declaration: Arche.Lessons.Cosets.Statements.FermatEuler.fermatEuler
+  scope: The modulus is a positive natural number cast to the integers; the base is an arbitrary integer, and congruence
+    is Int.ModEq. The theorem includes Euler's totient congruence under the gcd-one hypothesis and both prime-modulus
+    congruences, with the nondivisibility hypothesis only on the exponent-p-minus-one form.
 source:
   path: lessons/groups/cosets/02-lagrange.md
   first: 144

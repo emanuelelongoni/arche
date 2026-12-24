@@ -12,6 +12,14 @@ body: |-
   $$[L:H] = \frac{\lvert LK \rvert}{\lvert HK \rvert}\, [L \cap K : H \cap K] .$$
 
   So the index of $H$ in $L$ splits into two parts: what $L$ adds to the product with $K$, and what $L$ adds to the intersection with $K$. When $[L : H \cap K]$ is finite, the cancellation theorem is the case where both parts are $1$.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/IndexSplitsAcrossASubgroup.lean
+  declaration: Arche.Lessons.Cosets.Statements.IndexSplitsAcrossASubgroup.indexSplitsAcrossASubgroup
+  scope: In an arbitrary group with H ≤ L, each coset count is the Nat.card of left-coset classes whose cosets are
+    contained in the indicated pointwise product. Finite relative index of H ∩ K in L ensures that every count and
+    relative index in the identity is finite, so the zero convention for infinite types does not apply. The theorem
+    gives H = L when the two coset counts agree and the intersection index is one, and it states the exact rational
+    product-size ratio when L and K are finite.
 source:
   path: lessons/groups/cosets/06-dedekind-law.md
   first: 142

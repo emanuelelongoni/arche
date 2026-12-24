@@ -15,7 +15,7 @@ body: |-
 
   Let $A_k(s)$ and $B_k(s)$ be the sums of $p^{-s}$ over the primes in $[4^k,2\cdot4^k)$ and in $[2\cdot4^k,4^{k+1})$. The sum over the primes in $[N,2N)$ is
   $$\frac1{\ln N}\int_N^{2N}t^{-s}dt\,(1+\varepsilon_N(s)),\qquad\varepsilon_N(s)\to0\text{ uniformly for }1<s\le2.$$
-  To see this, write the number of primes below $t$ as $\frac t{\ln N}+r(t)$ for $N\le t\le2N$. By the theorem, and as $\frac{\ln t}{\ln N}\to1$ uniformly for these $t$, the maximum $m_N$ of $|r|$ satisfies $m_N\frac{\ln N}N\to0$. By partial summation $r$ changes the sum by at most $2m_NN^{-s}+m_N\,s\int_N^{2N}t^{-s-1}dt\le3m_NN^{-s}$. The integral above is at least $N(2N)^{-s}\ge\frac14N^{1-s}$. So $|\varepsilon_N(s)|\le12\,m_N\frac{\ln N}N$.
+  To see this, write the number of primes below $t$ as $\frac t{\ln N}+r(t)$ for $N\le t\le2N$. By the theorem, and as $\frac{\ln t}{\ln N}\to1$ uniformly for these $t$, the supremum $m_N$ of $|r|$ satisfies $m_N\frac{\ln N}N\to0$. By partial summation $r$ changes the sum by at most $2m_NN^{-s}+m_N\,s\int_N^{2N}t^{-s-1}dt\le3m_NN^{-s}$. The integral above is at least $N(2N)^{-s}\ge\frac14N^{1-s}$. So $|\varepsilon_N(s)|\le12\,m_N\frac{\ln N}N$.
 
   The integral for $2N$ is $2^{1-s}$ times the one for $N$, and $\frac{\ln N}{\ln2N}\to1$. So for all large $k$ we have $\frac{B_k(s)}{A_k(s)}=2^{1-s}(1+\eta_k(s))$ with $\eta_k(s)\to0$ uniformly in $s$ for $k\to\infty$. For $s\to1$ the sums over $A$ and $B$ together tend to $\infty$, and finitely many blocks do not matter. So their quotient tends to $1$. The sum over all primes is $\ln\frac1{s-1}+O(1)$ by [[nt.analytic.dirichlet]] for the modulus $1$. So $\delta=\frac12$.
 

@@ -1,0 +1,29 @@
+id: comb.approx.set-cover
+kind: statement
+cluster: comb-approximation
+status: draft
+title: Always take the set that covers most
+gist: The simple rule for covering a set by few given sets misses the best number at most by a factor that grows
+  like a logarithm.
+body: |-
+  Let $U$ be a finite nonempty set, and let $S_1,\ldots,S_m$ be subsets of $U$ whose union is $U$. Let $k$ be the least number of these sets whose union is $U$, and let $d$ be the largest number of elements of one of them.
+
+  The *greedy rule* chooses in each step one of the sets that contains the most elements not yet covered, and stops when all elements are covered. The number $g$ of the sets that it chooses satisfies
+  $$g\le\Bigl(1+\frac12+\frac13+\cdots+\frac1d\Bigr)k\le(1+\ln d)\,k.$$
+
+  Since $d\le|U|$, this is an approximation with the factor $1+\ln|U|$.
+
+  *Can one do better?*
+
+  It is known that a polynomial-time algorithm with the factor $(1-\varepsilon)\ln|U|$ for some fixed $\varepsilon>0$ exists only if $\mathbf P=\mathbf{NP}$ (Dinur and Steurer, after Feige). This is quoted here without proof.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.algorithm
+  capability: read
+  reason: Know what an approximation with a factor is.
+parts:
+- id: can-one-do-better
+  title: Can one do better?

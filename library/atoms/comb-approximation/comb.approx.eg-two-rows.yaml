@@ -1,0 +1,35 @@
+id: comb.approx.eg-two-rows
+kind: example
+cluster: comb-approximation
+status: draft
+title: Two rows beaten by columns
+gist: A family of inputs on which the greedy rule needs as many sets as one likes, while two are enough.
+body: |-
+  *The input*
+
+  Let $q\ge2$. Take a table with two rows and $2^q-1$ columns, and let $U$ be the set of its $n=2^{q+1}-2$ places. The columns are divided into blocks $B_1,\ldots,B_q$, where $B_i$ consists of $2^{i-1}$ columns, so of $2^i$ places. The given sets are the two rows and the $q$ blocks.
+
+  *What happens*
+
+  The two rows cover everything, and one of the given sets is not enough. So the best number is $2$.
+
+  The greedy rule takes $B_q$ first: it has $2^q$ places, and a row has $2^q-1$. After this each row has $2^{q-1}-1$ places that are not covered, and $B_{q-1}$ has $2^{q-1}$. So it takes $B_{q-1}$, and so on. When only $B_1$ is left, it has two places, and each row has one of them. The rule takes all $q$ blocks.
+
+  *Numbers*
+
+  For $q=4$ there are $30$ places. The rule takes blocks with $16$, $8$, $4$ and $2$ places, so four sets instead of two. In general it takes $q=\log_2(n+2)-1$ sets instead of $2$. So its factor is not bounded by a constant, and the logarithm in the theorem cannot be replaced by a function that grows more slowly.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.set-cover
+  capability: read
+  reason: Know the greedy rule and its guarantee.
+parts:
+- id: the-input
+  title: The input
+- id: what-happens
+  title: What happens
+- id: numbers
+  title: Numbers

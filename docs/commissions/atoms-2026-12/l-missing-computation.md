@@ -5,3 +5,4 @@ Five items of the list "atoms to write" (draft pull request 1169) under computat
 ## The items
 
 - BPP: `logic.complexity.bpp`, `logic.complexity.bpp-amplify`, `logic.complexity.p-circuits`, `logic.complexity.adleman`, `logic.complexity.sigma-two`, `logic.complexity.sipser-lautemann`, and the problem `x.logic.complexity.np-in-bpp`.
+- Approximation: `comb.approx.algorithm`, `comb.approx.vertex-cover`, `comb.approx.false-largest-degree`, `comb.approx.set-cover`, `comb.approx.eg-two-rows`, `comb.approx.goemans-williamson`, `comb.approx.eg-pentagon`, and the problem `x.comb.approx.few-sets`. Quoted: the lower bound for set cover, and that semidefinite programs can be solved in polynomial time.

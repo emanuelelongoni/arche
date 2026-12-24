@@ -1,0 +1,58 @@
+id: comb.approx.vertex-cover.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Separate edges need separate vertices
+gist: No vertex can touch two edges of a matching, so the matching is a lower bound for every cover.
+body: |-
+  *The idea*
+
+  One does not know the best cover. But a matching shows how large it must be at least: its edges have no common ends, so each of them needs a vertex of its own.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that some edge $e$ has no end in $C$. Then $e$ has no common end with the edges of $M$, and $e$ could be added to $M$, a contradiction. So $C$ is a cover, and $\tau(G)\le|C|$. The edges of $M$ have no common ends, so $|C|=2|M|$. Every cover contains at least one end of each edge of $M$, and these ends are different. So every cover has at least $|M|$ elements, that is, $|M|\le\tau(G)$. To find $M$, begin with the empty set, go through all edges and add an edge if it has no common end with those already chosen. An edge that was refused has a common end with a chosen edge, and this remains so.
+
+  *Step 2.* Part (b) holds. Let $G$ have the vertices $a_1,\ldots,a_r,b_1,\ldots,b_r$ and all edges $a_ib_j$. If a matching has fewer than $r$ edges, then it misses some $a_i$ and some $b_j$, and $a_ib_j$ can be added. So $|M|=r$ and $|C|=2r$ for every $M$ as in (a). By Step 1 $\tau(G)\ge r$, and $\{a_1,\ldots,a_r\}$ is a cover.
+
+  *Step 3.* Part (c) holds. A cover is a certificate that can be checked quickly, so the problem is in $\mathbf{NP}$. By [[logic.complexity.graphs]] it is enough to reduce CLIQUE to it. Let a graph $G$ with $n$ vertices and a number $k$ be given. If $k>n$, then there are no $k$ vertices that are joined to each other, and we take a fixed input with the answer no, for instance one edge and the number $0$. Let $k\le n$. Let $\overline G$ be the graph with the same vertices in which two different vertices are joined exactly if they are not joined in $G$. A set $K$ of vertices is joined to each other in $G$ exactly if no edge of $\overline G$ has both ends in $K$. This means that $V\setminus K$ is a vertex cover of $\overline G$. So $G$ has $k$ vertices that are joined to each other exactly if $\overline G$ has a vertex cover with $n-k$ elements. A cover with fewer elements can be enlarged to one with $n-k$ elements. The pair $(\overline G,n-k)$ is computed in polynomial time. $\blacksquare$
+
+  *Remarks*
+
+  For bipartite graphs [[comb.order.konig]] says that the largest matching and the smallest cover have the same number of elements. There the lower bound is exact for the best $M$. In a triangle the largest matching has one edge, and the smallest cover has two vertices.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: comb.approx.vertex-cover
+requires:
+- atom: logic.complexity.graphs
+  capability: apply
+  reason: Reduce the problem CLIQUE to the problem of covers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The factor two
+- id: s2
+  output: Part (b) holds.
+  title: The factor is attained
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Covers and cliques
+hypotheses:
+- hypothesis: $M$ is a matching
+  used_in:
+  - s1
+- hypothesis: No edge can be added to $M$
+  used_in:
+  - s1
+  - s2

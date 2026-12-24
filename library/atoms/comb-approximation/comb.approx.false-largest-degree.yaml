@@ -1,0 +1,17 @@
+id: comb.approx.false-largest-degree
+kind: refuted-claim
+cluster: comb-approximation
+status: draft
+title: Always take the vertex that touches most edges
+gist: Choosing the most useful vertex in each step looks better than taking both ends of an arbitrary edge.
+body: Build a vertex cover of a graph as follows. As long as there are edges, choose a vertex with the largest degree,
+  and delete it with all its edges. The chosen vertices are a cover with at most twice as many elements as a smallest
+  one.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.vertex-cover
+  capability: read
+  reason: Know vertex covers and the simple method with the factor two.

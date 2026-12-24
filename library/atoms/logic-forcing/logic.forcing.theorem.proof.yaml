@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* Part (b) holds. The first claim is clear from the definition in each case, for $\wedge$ and $\forall$ by induction. The second claim holds for $a\in b$: if for each $q\le p$ there is $r\le q$ below which a set is dense, this set is dense below $p$. Let the set of $r$ with $r\Vdash a=b$ be dense below $p$, let $c\in\operatorname{dom}a\cup\operatorname{dom}b$, $q\le p$ and $q\Vdash c\in a$. For each $q'\le q$ there is $r\le q'$ with $r\Vdash a=b$, and $r\Vdash c\in a$ by the first claim, so $r\Vdash c\in b$. By the second claim for $c\in b$ we get $q\Vdash c\in b$. The same holds with $a,b$ exchanged. So $p\Vdash a=b$. For $\neg\varphi$: if $q\le p$ and $q\Vdash\varphi$, there is $r\le q$ with $r\Vdash\neg\varphi$, but $r\Vdash\varphi$, a contradiction. For $\wedge$ and $\forall$ the claim follows by induction.
 
-  We prove (c) for atomic formulas by induction on the larger one of the ranks of the two names. For $a=b$ we use the claim for $c\in a$ and $c\in b$ with $c\in\operatorname{dom}a\cup\operatorname{dom}b$, and for $c\in b$ the claim for $c=d$ with $d\in\operatorname{dom}b$. So the induction follows the recursion of the first step. Note that $r\Vdash c=c$ for all $r$ and $c$.
+  We prove (c) for atomic formulas in the next four steps, and the induction follows the recursion of the first step. The claim for $a\in b$ is derived from the claims for $a=c$ with $c\in\operatorname{dom}b$. The claim for $a=b$ is derived from those for $c\in a$ and $c\in b$ with $c\in\operatorname{dom}a\cup\operatorname{dom}b$, so from claims for $c=d$ in which the larger one of the ranks of the two names is smaller than for $a$ and $b$. Note that $r\Vdash c=c$ for all $r$ and $c$.
 
   *Step 3.* If $p\in G$ and $p\Vdash a=b$, then $a_G=b_G$. By symmetry it is enough to show $a_G\subseteq b_G$. An element of $a_G$ is $c_G$ with $(c,s)\in a$ and $s\in G$. Let $q\in G$ with $q\le p,s$. Every $r\le q$ satisfies $r\le s$ and $r\Vdash c=c$, so $q\Vdash c\in a$. As $p\Vdash a=b$, we get $q\Vdash c\in b$, and so $c_G\in b_G$ by induction.
 
@@ -92,4 +92,6 @@ hypotheses:
 - hypothesis: M satisfies the axioms
   used_in:
   - s1
+  - s4
   - s5
+  - s7

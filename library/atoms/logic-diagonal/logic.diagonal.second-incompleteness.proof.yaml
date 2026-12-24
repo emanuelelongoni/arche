@@ -23,7 +23,7 @@ body: |-
 
   *Step 2.* The first two conditions hold, and also with free variables: if $\operatorname{Pr}(u)$ is the formula $\exists p\ \operatorname{th}(p)=u$, then $\mathrm{PA}\vdash\operatorname{Pr}(\operatorname{imp}(u,v))\land\operatorname{Pr}(u)\to\operatorname{Pr}(v)$. If $T\vdash A$, there is a proof with a number $p$, and the equation $\operatorname{th}(\overline p)=\ulcorner A\urcorner$ is true. By [[logic.diagonal.fixed-point]] it is provable in $\mathrm{PA}$, and so is $\Box A$. The second claim follows from the formula at the end of the first step. For the numbers of $A$ and $B$ it is the second condition.
 
-  *Step 3.* For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$, whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables. For each function symbol $f$ we have
+  *Step 3.* For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$, whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables, where the numerals are inserted one after another. $\mathrm{PA}$ proves by induction on the formula that inserting the numeral of $x$ in the number of a formula gives the number of a formula with one free variable less, so that the next insertion makes sense. For each function symbol $f$ we have
   $$\mathrm{PA}\vdash\operatorname{Pr}(\ulcorner f(\dot x)=\dot y\urcorner)\quad\text{for }y=f(x),$$
   where $x$ may stand for several variables. We first note: if $T\vdash\forall z\,A(z)$, then $\mathrm{PA}\vdash\operatorname{Pr}(\ulcorner A(\dot x)\urcorner)$. This follows from the second step and the proof $\langle2,a,x\rangle$. Now we use induction on the way in which $f$ is built. The numeral of $Sx$ arises by writing $S$ before the numeral of $x$. So for $f=S$ the sentence in question is $S\overline x=S\overline x$, and it is an instance of the provable formula $\forall z\,Sz=Sz$. For the constant $0$ and the projections the defining equation is an axiom of $T$, and the first remark applies. Let $f(x)=g(h(x))$. By assumption $\mathrm{PA}$ proves $\operatorname{Pr}(\ulcorner h(\dot x)=\dot u\urcorner)$ for $u=h(x)$ and $\operatorname{Pr}(\ulcorner g(\dot u)=\dot y\urcorner)$ for $y=g(u)$. The formula $h(x)=u\land g(u)=y\to f(x)=y$ is provable in $T$ with $\forall$ in front. By the first remark and the second step the claim for $f$ follows. For several inner functions the reasoning is the same.
 
@@ -68,7 +68,8 @@ steps:
   - s1
 - id: s3
   output: For a formula $A(x)$ let $\ulcorner A(\dot x)\urcorner$ be the term $\operatorname{sub}(\ulcorner A\urcorner,x)$,
-    whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables.
+    whose value for $x=n$ is the number of $A(\overline n)$, and similarly for several variables, where the numerals
+    are inserted one after another.
   title: Provable computations
   after:
   - s1

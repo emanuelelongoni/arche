@@ -1,0 +1,38 @@
+id: top.bundles.eg-lines
+kind: example
+cluster: top-bundles
+status: draft
+title: The bundle of all lines in the complex plane
+gist: Over the two-dimensional sphere the lines in a complex plane of dimension two form a bundle that is not trivial,
+  and its powers give all complex line bundles.
+body: |-
+  For $x=(x_1,x_2,x_3)\in S^2$ let $z=x_1+ix_2$ and
+  $$p(x)=\frac12\begin{pmatrix}1+x_3&\bar z\\z&1-x_3\end{pmatrix}.$$
+  As $z\bar z=1-x_3^2$, we have $p(x)^2=p(x)=p(x)^*$, and the trace of $p(x)$ is $1$. So $L=E_p$ is a complex line bundle. Every orthogonal projection of $\mathbb C^2$ onto a line is $p(x)$ for exactly one $x$. So the fibres of $L$ are the lines in $\mathbb C^2$, each of them once.
+
+  *The gluing map.* For $x\ne(0,0,-1)$ the first column $(1+x_3,z)$ of $2p(x)$ is a basis of the fibre, and for $x\ne(0,0,1)$ the second column $(\bar z,1-x_3)$ is one. They give frames $\varphi_+$ and $\varphi_-$. On the equator $x_3=0$ and $|z|=1$. There $(\bar z,1)=\bar z\,(1,z)$. So $\varphi_-(x,v)=\varphi_+(x,\bar zv)$, and by the first step in [[top.bundles.clutching.proof]] $L\cong E_g$ with $g(z)=\bar z$.
+
+  *All line bundles.* By [[top.bundles.clutching]] the isomorphism classes of complex line bundles over $S^2$ correspond to the homotopy classes of maps $S^1\to\mathbb C\setminus\{0\}$. The map $w\mapsto\frac w{|w|}$ leads to maps $S^1\to S^1$, and by [[top.loops.degree-homotopy]] their homotopy classes correspond to their degrees. So for each $n\in\mathbb Z$ there is exactly one class, that of $E_g$ with $g(z)=z^n$. The bundle $L$ has the degree $-1$, and it is not trivial.
+
+  *A complement.* We have $1-p(x)=p(-x)$. So the pullback $L'$ of $L$ along $x\mapsto-x$ satisfies $L\oplus L'\cong2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.clutching
+  capability: apply
+  reason: Describe complex line bundles over the sphere by maps from the circle.
+- atom: top.bundles.projections
+  capability: apply
+  reason: Define a bundle by a family of projections.
+- atom: top.bundles.clutching.proof
+  capability: read
+  reason: Know how frames over the two hemispheres give the gluing map.
+- atom: top.loops.degree-homotopy
+  capability: apply
+  reason: Classify maps from the circle to itself up to homotopy.
+relations:
+- relation: illuminates
+  target: top.bundles.clutching
+  reason: The gluing map has the degree minus one.

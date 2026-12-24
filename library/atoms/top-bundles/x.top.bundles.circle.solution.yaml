@@ -1,0 +1,75 @@
+id: x.top.bundles.circle.solution
+kind: solution
+cluster: top-bundles
+status: draft
+title: One matrix at the cut
+gist: A bundle over the circle is an interval of vector spaces whose ends are glued by one invertible matrix, and
+  only its component matters.
+body: |-
+  *The answer*
+
+  (a) All of them are trivial, because the group $\mathrm{GL}_k(\mathbb C)$ is path connected. (b) There are exactly two: the trivial bundle, and the sum of the Möbius strip and the trivial bundle of rank $k-1$.
+
+  *The argument*
+
+  Let $K$ be $\mathbb R$ or $\mathbb C$, and let $e:[0,1]\to S^1$, $e(t)=(\cos2\pi t,\sin2\pi t)$.
+
+  *Step 1.* For every vector bundle $E$ of rank $k$ over $S^1$ there are a continuous map $\psi:[0,1]\times K^k\to E$ that maps $\{t\}\times K^k$ linearly and bijectively to the fibre at $e(t)$, and a matrix $g\in\mathrm{GL}_k(K)$ with $\psi(1,v)=\psi(0,gv)$ for all $v$. By [[top.bundles.homotopy]] (c) the bundle $e^*E$ over $[0,1]$ is trivial. An isomorphism $[0,1]\times K^k\to e^*E$, followed by the map $e^*E\to E$, is such a $\psi$. The maps $\psi(1,\cdot)$ and $\psi(0,\cdot)$ are bijective linear maps to the same fibre. This gives $g$.
+
+  *Step 2.* Let $E$ and $F$ be bundles with maps $\psi,\psi'$ and matrices $g,h$ as in the first step; then $E\cong F$ if and only if there is a continuous map $b:[0,1]\to\mathrm{GL}_k(K)$ with $h\,b(1)=b(0)\,g$. If $\chi:E\to F$ is an isomorphism, let $\chi(\psi(t,v))=\psi'(t,b(t)v)$. By [[top.bundles.cocycles]] (a) $\psi$ and $\psi'$ give isomorphisms from the trivial bundle over $[0,1]$ to $e^*E$ and $e^*F$. So $b$ is the matrix of a bundle map between trivial bundles, and it is continuous. Moreover
+  $$\psi'(0,h\,b(1)v)=\psi'(1,b(1)v)=\chi(\psi(1,v))=\chi(\psi(0,gv))=\psi'(0,b(0)gv).$$
+  Conversely, let $b$ be given. By the same computation $\chi(\psi(t,v))=\psi'(t,b(t)v)$ is a well defined map $E\to F$ that is linear and bijective on each fibre. It is continuous: let $B$ be the image of $[0,\frac12]$ or of $[\frac12,1]$ under $e$. By [[top.bundles.cocycles]] (a) $\psi$ gives an isomorphism from the trivial bundle over this interval to $E|_B$, because $e$ is a homeomorphism from the interval to $B$. So $\chi$ is continuous on $E|_B$, and the two sets $E|_B$ are closed and cover $E$. By [[top.bundles.cocycles]] (a) $\chi$ is an isomorphism.
+
+  *Step 3.* Two matrices in $\mathrm{GL}_k(\mathbb C)$ can always be joined by a path in this group, and two matrices in $\mathrm{GL}_k(\mathbb R)$ can be joined if and only if their determinants have the same sign. Along a path in $\mathrm{GL}_k(\mathbb R)$ the determinant is continuous and not $0$, so it keeps its sign. Every invertible matrix becomes a diagonal matrix with the entries $d,1,\ldots,1$, where $d$ is its determinant, if one adds multiples of rows to other rows several times. If one adds $s$ times the multiple, with $s$ from $0$ to $1$, each of these changes is a path. In $\mathbb C\setminus\{0\}$ the number $d$ can be joined to $1$, and in $\mathbb R\setminus\{0\}$ it can be joined to $1$ or to $-1$.
+
+  *Step 4.* The answer is correct. By the second step $E\cong F$ if and only if $g$ and $b(0)^{-1}h\,b(1)$ are equal for some path $b$. For $K=\mathbb C$ choose $b$ with $b(0)=1$ and $b(1)=h^{-1}g$. So all bundles are isomorphic. For $K=\mathbb R$ the determinants of $b(0)$ and $b(1)$ have the same sign. So isomorphic bundles have determinants $\det g$ and $\det h$ of the same sign. Conversely, if the signs are equal, $\det(h^{-1}g)>0$, and there is a path $b$ from $1$ to $h^{-1}g$. So there are at most two classes. For the trivial bundle $g=1$. For the Möbius strip $g=(-1)$, and for its sum with the trivial bundle of rank $k-1$ we have $\det g=-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.bundles.circle
+requires:
+- atom: top.bundles.homotopy
+  capability: apply
+  reason: Show that the pullback to an interval is trivial.
+- atom: top.bundles.cocycles
+  capability: apply
+  reason: Recognise an isomorphism by its fibres.
+- atom: top.sheaves.line-bundles
+  capability: state
+  reason: Know the Möbius strip as a real line bundle.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every vector bundle $E$ of rank $k$ over $S^1$ there are a continuous map $\psi:[0,1]\times K^k\to
+    E$ that maps $\{t\}\times K^k$ linearly and bijectively to the fibre at $e(t)$, and a matrix $g\in\mathrm{GL}_k(K)$
+    with $\psi(1,v)=\psi(0,gv)$ for all $v$.
+  title: The gluing matrix
+- id: s2
+  output: Let $E$ and $F$ be bundles with maps $\psi,\psi'$ and matrices $g,h$ as in the first step; then $E\cong
+    F$ if and only if there is a continuous map $b:[0,1]\to\mathrm{GL}_k(K)$ with $h\,b(1)=b(0)\,g$.
+  title: When two bundles are isomorphic
+  after:
+  - s1
+- id: s3
+  output: Two matrices in $\mathrm{GL}_k(\mathbb C)$ can always be joined by a path in this group, and two matrices
+    in $\mathrm{GL}_k(\mathbb R)$ can be joined if and only if their determinants have the same sign.
+  title: Paths of matrices
+- id: s4
+  output: The answer is correct.
+  title: The count
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Circle.lean
+  declaration: Arche.Lessons.VectorBundles.Circle.solution
+  scope: 'Both parts for every k ≥ 1: complex bundles of rank k are trivial, and each real one is isomorphic to
+    exactly one of two bundles, the trivial one and the sum of the Möbius strip and the trivial bundle of rank k-1.
+    The circle is the unit circle in ℂ. Steps 1 and 2 (the gluing matrix, and h b(1) = b(0) g) are in CircleGlue.lean,
+    and step 3 (paths of matrices by changes of rows and columns) in MatrixPaths.lean. The Möbius strip is the family
+    of the lines in ℝ² with half the angle; with the basis (cos πt, sin πt) its ends are glued by -1.'

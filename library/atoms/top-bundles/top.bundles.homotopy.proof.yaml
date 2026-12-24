@@ -1,0 +1,62 @@
+id: top.bundles.homotopy.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Projections that move slowly
+gist: Along the cylinder the projections change continuously, and near projections have isomorphic images.
+body: |-
+  *The argument*
+
+  *Step 1.* If $F$ is a vector bundle over $Y\times[0,1]$, then $F_0\cong F_1$. The space $Y\times[0,1]$ is a compact Hausdorff space. By [[top.bundles.complement]] we may assume that $F=E_p$ with a continuous family of orthogonal projections $p(y,t)$. Then $F_t=E_{p_t}$ with $p_t(y)=p(y,t)$. Let $s\in[0,1]$. The set $A$ of all $(y,t)$ with $\|p(y,t)-p(y,s)\|\ge1$ is closed. By [[top.compact.closed-projection]] its image in $[0,1]$ is closed, and $s$ is not in this image. So there is $\delta>0$ such that $\|p(y,t)-p(y,s)\|<1$ for all $y\in Y$ and all $t\in[0,1]$ with $|t-s|<\delta$. For an orthogonal projection $q$ we have $|(2q-1)v|=|v|$ for all $v$. So $\|2q-1\|\le1$, and by [[top.bundles.projections]] (b) $F_t\cong F_s$ for these $t$. The function on $[0,1]$ that is $1$ for $F_t\cong F_0$ and $0$ otherwise is locally constant. So it is continuous, and by [[ana.cont.intermediate]] it is constant.
+
+  *Step 2.* If $f$ and $g$ are homotopic, $f^*E\cong g^*E$. Let $h:Y\times[0,1]\to X$ be a homotopy from $f$ to $g$, and apply the first step to $F=h^*E$. Here $F_0\cong f^*E$ and $F_1\cong g^*E$.
+
+  *Step 3.* If the identity of $Y$ is homotopic to a constant map $c$, every vector bundle $E$ over $Y$ is trivial. By the second step $E\cong c^*E$. If $Y$ is empty, there is nothing to show. If $c$ has the value $y_0$, then $c^*E=Y\times E_{y_0}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.homotopy
+requires:
+- atom: top.bundles.complement
+  capability: apply
+  reason: Write a bundle over a compact space by projections.
+- atom: top.bundles.projections
+  capability: apply
+  reason: Compare the bundles of two families that are near to each other.
+- atom: top.compact.closed-projection
+  capability: apply
+  reason: Find a neighbourhood of a time that works for all points of a compact space.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Show that a locally constant relation on an interval holds everywhere.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $F$ is a vector bundle over $Y\times[0,1]$, then $F_0\cong F_1$.
+  title: The cylinder
+- id: s2
+  output: If $f$ and $g$ are homotopic, $f^*E\cong g^*E$.
+  title: Homotopic maps
+  after:
+  - s1
+- id: s3
+  output: If the identity of $Y$ is homotopic to a constant map $c$, every vector bundle $E$ over $Y$ is trivial.
+  title: Contractible spaces
+  after:
+  - s2
+hypotheses:
+- hypothesis: $Y$ is a compact Hausdorff space
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Homotopy.lean
+  declaration: Arche.Lessons.VectorBundles.Homotopy.homotopy
+  scope: 'Parts (a), (b) and (c). The three steps are followed: the bundle over the cylinder is replaced by a family
+    of orthogonal projections, the closed projection along the compact space gives a neighbourhood of each time,
+    ‖2q−1‖ ≤ 1 is proved from |(2q−1)v| = |v|, and the function that is 1 for F_t ≅ F_0 is constant by the intermediate
+    value theorem. In (c) the constant map has a value y₀ in Y, so Y is not empty.'

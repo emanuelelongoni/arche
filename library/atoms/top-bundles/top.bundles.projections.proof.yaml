@@ -1,0 +1,72 @@
+id: top.bundles.projections.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: An invertible matrix that carries one image to the other
+gist: From two projections one writes down a matrix that intertwines them and is invertible when they are near to
+  each other.
+body: |-
+  *The argument*
+
+  *Step 1.* If $p,q\in M_N(K)$ satisfy $p^2=p$, $q^2=q$ and $\|2q-1\|\,\|p-q\|<1$, then $u=qp+(1-q)(1-p)$ is invertible, and $up=qu$. We have $up=qp=qu$. Moreover
+  $$u-1=2qp-p-q=(2q-1)(p-q).$$
+  So $\|u-1\|<1$, and $u$ is invertible by [[ana.contract.perturbation]].
+
+  *Step 2.* $E_p$ is a vector bundle, and $E_p\oplus E_{1-p}\cong N$. Let $x_0\in X$ and $q=p(x_0)$. There is an open set $U$ with $x_0\in U$ such that $\|2q-1\|\|p(x)-q\|<1$ for $x\in U$. Let $u(x)$ be the matrix of the first step for $p(x)$ and $q$. It is continuous in $x$, and it maps the image of $p(x)$ onto that of $q$. Choose a linear bijection $b$ from $K^k$ to the image of $q$. Then $(x,v)\mapsto(x,u(x)^{-1}b(v))$ is a frame of $E_p$ over $U$; its inverse is $(x,w)\mapsto(x,b^{-1}(u(x)w))$. The map $E_p\oplus E_{1-p}\to X\times K^N$ that adds the vectors is a bundle map and bijective on each fibre. So it is an isomorphism by [[top.bundles.cocycles]] (a).
+
+  *Step 3.* Under the condition in (b) $E_p\cong E_q$. Let $u(x)$ be the matrix of the first step for $p(x)$ and $q(x)$. The map $(x,v)\mapsto(x,u(x)v)$ is a bundle map $E_p\to E_q$ and bijective on each fibre. Apply [[top.bundles.cocycles]] (a).
+
+  *Step 4.* In (c) the map $p$ is continuous, and $\iota$ is an isomorphism from $E$ to $E_p$. Let $\varphi$ be a frame of $E$ over $U$ of rank $k$. Then $\iota(\varphi(x,v))=(x,A(x)v)$ with an $N\times k$ matrix $A(x)$ that is continuous in $x$ and injective. The matrix $A(x)^*A(x)$ is invertible, because $A^*Av=0$ implies $|Av|^2=0$. The matrix
+  $$A(x)\bigl(A(x)^*A(x)\bigr)^{-1}A(x)^*$$
+  is equal to its square and to its adjoint, and its image is that of $A(x)$. So it is $p(x)$, and $p$ is continuous on $U$. The bundle map $\iota:E\to E_p$ is bijective on each fibre. Apply [[top.bundles.cocycles]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.projections
+requires:
+- atom: top.bundles.cocycles
+  capability: apply
+  reason: Show that the map to the bundle of projections is an isomorphism.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Invert a matrix near the identity.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p,q\in M_N(K)$ satisfy $p^2=p$, $q^2=q$ and $\|2q-1\|\,\|p-q\|<1$, then $u=qp+(1-q)(1-p)$ is invertible,
+    and $up=qu$.
+  title: The intertwining matrix
+- id: s2
+  output: $E_p$ is a vector bundle, and $E_p\oplus E_{1-p}\cong N$.
+  title: The bundle of a family of projections
+  after:
+  - s1
+- id: s3
+  output: Under the condition in (b) $E_p\cong E_q$.
+  title: Near families
+  after:
+  - s1
+  - s2
+- id: s4
+  output: In (c) the map $p$ is continuous, and $\iota$ is an isomorphism from $E$ to $E_p$.
+  title: The image of a bundle
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\|2q(x)-1\|\,\|p(x)-q(x)\|<1$
+  used_in:
+  - s3
+- hypothesis: $\iota$ is injective on each fibre
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Projections.lean
+  declaration: Arche.Lessons.VectorBundles.Projections.projections
+  scope: 'Parts (a), (b) and (c) over any topological space, with the operator norm of the Euclidean norm on the
+    matrices. That E_p is a vector bundle is the construction `proj`, with the frames u(x)⁻¹b of the text; its topology
+    is that of a subspace of X × K^N. The four steps are followed: the matrix u = qp + (1−q)(1−p) with u − 1 = (2q−1)(p−q),
+    the frames and the sum map, the map v ↦ u(x)v, and the formula A(A*A)⁻¹A* for the orthogonal projection. In
+    (c) the isomorphism E ≅ E_p is given by ι itself.'

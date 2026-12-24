@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-conics
 status: draft
 title: Project from two points of the conic
-gist: The lines from two points of a conic to its other points are matched by a linear map, and such a map between
-  two lines is a projection.
+gist: The lines from two points of a conic to its other points are matched by a linear map, and a linear map between
+  two lines that fixes their common point is a projection.
 body: |-
   *The idea*
 
@@ -18,7 +18,9 @@ body: |-
   $$L_r(\sigma,\tau)=\bigl(t\tau,\ -(s\tau+t\sigma),\ s\sigma\bigr).$$
   It is linear in $(\sigma,\tau)$. If the value is $0$, then $(t\sigma'-s\tau')(\tau\sigma'-\sigma\tau')=0$ for all $(\sigma',\tau')$, and this forces $(\sigma,\tau)=0$. The image of $L_r$ has dimension two. So it consists of all coefficient vectors of lines through $r$.
 
-  *Step 2.* Let $W\subseteq K^3$ be the plane of vectors that belong to the line $p_4p_5$, and let $W'$ be the plane that belongs to $p_5p_6$. There is a linear bijection $g:W\to W'$ with the following property. If $(\sigma,\tau)\ne0$, then $g$ sends the common point of the lines $L_{p_1}(\sigma,\tau)$ and $p_4p_5$ to the common point of the lines $L_{p_3}(\sigma,\tau)$ and $p_5p_6$. Let $e$ and $e'$ be coefficient vectors of $p_4p_5$ and $p_5p_6$. The common points are $L_{p_1}(\sigma,\tau)\times e$ and $L_{p_3}(\sigma,\tau)\times e'$ [[geo.projective.plane-over-field]]. They are linear in $(\sigma,\tau)$, and they are not $0$, since $p_1$ is not on $p_4p_5$ and $p_3$ is not on $p_5p_6$. So both are linear bijections, $K^2\to W$ and $K^2\to W'$. Let $g$ be the second one after the inverse of the first.
+  Let $W\subseteq K^3$ be the plane of vectors that belong to the line $p_4p_5$, and let $W'$ be the plane that belongs to $p_5p_6$.
+
+  *Step 2.* There is a linear bijection $g:W\to W'$ that for every $(\sigma,\tau)\ne0$ sends the common point of the lines $L_{p_1}(\sigma,\tau)$ and $p_4p_5$ to the common point of the lines $L_{p_3}(\sigma,\tau)$ and $p_5p_6$. Let $e$ and $e'$ be coefficient vectors of $p_4p_5$ and $p_5p_6$. The common points are $L_{p_1}(\sigma,\tau)\times e$ and $L_{p_3}(\sigma,\tau)\times e'$ [[geo.projective.plane-over-field]]. They are linear in $(\sigma,\tau)$, and they are not $0$, since $p_1$ is not on $p_4p_5$ and $p_3$ is not on $p_5p_6$. So both are linear bijections, $K^2\to W$ and $K^2\to W'$. Let $g$ be the second one after the inverse of the first.
 
   *Step 3.* Up to factors $g$ sends $X$ to $Y$, $p_5$ to $p_5$, $p_4$ to a point $H$ of the line $p_3p_4$, and a point $J$ of the line $p_6p_1$ to $p_6$. Use the parameters of $p_2,p_5,p_4,p_6$. For $p_2$ the lines are $p_1p_2$ and $p_3p_2$, which gives $X\mapsto Y$. For $p_5$ they are $p_1p_5$ and $p_3p_5$, and both common points are $p_5$. For $p_4$ they are $p_1p_4$ and $p_3p_4$. The first meets $p_4p_5$ in $p_4$, and the second meets $p_5p_6$ in a point $H$. For $p_6$ they are $p_1p_6$ and $p_3p_6$. The first meets $p_4p_5$ in a point $J$, and the second meets $p_5p_6$ in $p_6$.
 
@@ -58,8 +60,8 @@ steps:
     parameter except that of $r$.
   title: Lines from a point of the conic
 - id: s2
-  output: Let $W\subseteq K^3$ be the plane of vectors that belong to the line $p_4p_5$, and let $W'$ be the plane
-    that belongs to $p_5p_6$.
+  output: There is a linear bijection $g:W\to W'$ that for every $(\sigma,\tau)\ne0$ sends the common point of the
+    lines $L_{p_1}(\sigma,\tau)$ and $p_4p_5$ to the common point of the lines $L_{p_3}(\sigma,\tau)$ and $p_5p_6$.
   title: A linear map between two lines
   after:
   - s1

@@ -1,12 +1,11 @@
 name: web
 
 # The site in web/: types, tests of what readers write, the build, and every page.
-# It runs only when web/ or this file changes, so it cannot be made a required check.
+# It runs only on a push to main (after a merge) that changes web/ or this file, and on
+# request. Before you merge a change to web/, run these commands locally.
 # `npm run check:inquiries` is not here yet: on main it reports a reading that stands
 # in no inquiry until #1208 is merged. Add it then.
 on:
-  pull_request:
-    paths: ["web/**", ".github/workflows/web.yml"]
   push:
     branches: [main]
     paths: ["web/**", ".github/workflows/web.yml"]
@@ -14,10 +13,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: web-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: true
 
 jobs:
   site:

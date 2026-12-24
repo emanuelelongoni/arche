@@ -1,0 +1,52 @@
+id: x.set.maps.constant-on-pieces.solution
+kind: solution
+cluster: set-maps
+status: draft
+title: The value is handed on from neighbour to neighbour
+gist: A common point forces equal values, and where no chain leads the values may differ.
+body: |-
+  *The answer*
+
+  (a) For $X_1=\{1\}$, $X_2=\{2\}$ the identity map of $\{1,2\}$ is constant on each piece and not constant.
+
+  *The argument*
+
+  *Step 1.* Neighbours have the same value. Let $c_i$ be the value of $f$ on $X_i$. If $x\in X_i\cap X_j$, then $c_i=f(x)=c_j$. For two pieces this proves the claim in (a).
+
+  *Step 2.* If any two pieces are joined by a chain of neighbours, then $f$ is constant. Let $x,y\in X$, with $x\in X_i$ and $y\in X_j$. There is a chain $i=i_0,i_1,\ldots,i_m=j$ in which each piece is a neighbour of the next. By Step 1 we have $c_{i_0}=c_{i_1}=\cdots=c_{i_m}$, so $f(x)=f(y)$.
+
+  *Step 3.* If no chain leads from $X_k$ to $X_l$, there is a map to $\{0,1\}$ that is constant on each piece and not constant. Let $c_i=1$ if a chain of neighbours leads from $X_k$ to $X_i$, and $c_i=0$ if not. If $X_i$ and $X_j$ are neighbours, then a chain that reaches one of them can be continued to the other, so $c_i=c_j$. So the constant maps $X_i\to\{0,1\}$ with the values $c_i$ agree on all overlaps. By [[set.maps.gluing]] they come from one map $f:X\to\{0,1\}$. It has the value $1$ on $X_k$ and the value $0$ on $X_l$, and neither piece is empty. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.maps.constant-on-pieces
+requires:
+- atom: set.maps.gluing
+  capability: apply
+  reason: The two constant values agree on all overlaps, so they come from one map.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Neighbours have the same value.
+  title: Neighbours have the same value ;
+- id: s2
+  output: If any two pieces are joined by a chain of neighbours, then $f$ is constant.
+  title: Chains hand the value on ;
+- id: s3
+  output: If no chain leads from $X_k$ to $X_l$, there is a map to $\{0,1\}$ that is constant on each piece and
+    not constant.
+  title: Without a chain there is a second value ;
+hypotheses:
+- hypothesis: the pieces are not empty and their union is $X$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f$ is constant on each piece
+  used_in:
+  - s1
+  - s2

@@ -2,21 +2,17 @@ id: grp.order.canonical-factorisation
 kind: statement
 cluster: order
 status: draft
+title: Canonical factorisation of a map
+gist: Every map of sets is a surjection onto its set of non-empty fibres, then a bijection onto its image, then
+  an inclusion.
 body: |-
-  Let $f : X \to Y$ be a map, let $\equiv_f$ be its kernel ($x \equiv_f y$ when $f(x) = f(y)$) and let $\pi : X \to X/{\equiv_f}$ be the projection. Then
-
-  $$f = \iota \circ \beta \circ \pi ,$$
-
-  where $\beta : X/{\equiv_f} \to f(X)$, $\beta([x]) = f(x)$, is a bijection and $\iota : f(X) \to Y$ is the inclusion. The class of $x$ under $\equiv_f$ is the fibre $f^{-1}(f(x))$, so the non-empty fibres of $f$ are in bijection with the image of $f$, the fibre over $y$ going to $y$. If $X$ is finite,
-
-  $$|X| = \sum_{y \in f(X)} \left| f^{-1}(y) \right| .$$
+  The class of $x$ under $\equiv_f$ is the fibre of $f$ over $f(x)$. So $\beta$ matches the non-empty fibres of $f$ with the elements of the image, and the fibre over $y$ goes to $y$. If $X$ is finite, then
+  $$|X|=\sum_{y\in f(X)}\left|f^{-1}(\{y\})\right|.$$
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 118
   last: 126
 references: []
-title: Canonical factorisation of a map
-gist: Every map of sets is a surjection onto its set of non-empty fibres, then a bijection onto its image, then an inclusion.
 requires:
 - atom: grp.order.kernel-of-a-map
   capability: read

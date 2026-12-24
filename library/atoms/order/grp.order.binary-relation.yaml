@@ -6,19 +6,24 @@ title: Relations
 gist: A relation between two sets is a set of pairs, and a map is a relation that gives each element exactly one
   partner.
 body: |-
-  A *relation from $X$ to $Y$* is a subset $R \subseteq X \times Y$; write $x \mathrel{R} y$ for $(x, y) \in R$. A relation *on* $S$ is a relation from $S$ to $S$.
-
-  - The *converse* of $R$ is $R^{-1} = \lbrace (y, x) : (x, y) \in R \rbrace$, a relation from $Y$ to $X$.
-  - For $R$ from $X$ to $Y$ and $Q$ from $Y$ to $Z$, the *composite* is $Q \circ R = \lbrace (x, z) : x \mathrel{R} y \text{ and } y \mathrel{Q} z \text{ for some } y \in Y \rbrace$, a relation from $X$ to $Z$. As with maps, $R$ is applied first.
-  - The *identity relation* on $S$ is $\Delta_S = \lbrace (s, s) : s \in S \rbrace$.
+  *Properties*
 
   A relation $R$ on $S$ is
-  - *reflexive* if $a \mathrel{R} a$ for every $a \in S$, and *irreflexive* if $a \mathrel{R} a$ for no $a \in S$;
-  - *symmetric* if $a \mathrel{R} b$ implies $b \mathrel{R} a$;
-  - *antisymmetric* if $a \mathrel{R} b$ and $b \mathrel{R} a$ imply $a = b$, and *asymmetric* if $a \mathrel{R} b$ implies that $b \mathrel{R} a$ fails;
-  - *transitive* if $a \mathrel{R} b$ and $b \mathrel{R} c$ imply $a \mathrel{R} c$.
 
-  A relation $R$ from $X$ to $Y$ is *total* if every $x \in X$ has at least one $y$ with $x \mathrel{R} y$, and *single-valued* if it has at most one. A map $f \colon X \to Y$ is a total, single-valued relation from $X$ to $Y$, called its *graph*, together with the codomain $Y$; $f(x)$ is the one $y$ with $x \mathrel{f} y$. Two maps are equal when they have the same graph and the same codomain. The graph alone, with no codomain, is a family indexed by $X$ ([[grp.order.family]]). For maps, the composite of graphs is the graph of the composite.
+  - *reflexive* if $a\mathrel Ra$ for every $a\in S$, and *irreflexive* if $a\mathrel Ra$ for no $a\in S$;
+  - *symmetric* if $a\mathrel Rb$ implies $b\mathrel Ra$;
+  - *antisymmetric* if $a\mathrel Rb$ and $b\mathrel Ra$ imply $a=b$, and *asymmetric* if $a\mathrel Rb$ implies that $b\mathrel Ra$ fails;
+  - *transitive* if $a\mathrel Rb$ and $b\mathrel Rc$ imply $a\mathrel Rc$.
+
+  *Maps as relations*
+
+  A relation $R$ from $X$ to $Y$ is *total* if every $x\in X$ has at least one $y$ with $x\mathrel Ry$, and *single-valued* if every $x$ has at most one. The graph of a map $f:X\to Y$, the set of pairs $(x,f(x))$, is a total and single-valued relation. Conversely, a total and single-valued relation from $X$ to $Y$ is the graph of exactly one map $X\to Y$.
+
+  *New relations from old ones*
+
+  - The *converse* of $R$ is $R^{-1}=\{(y,x):(x,y)\in R\}$, a relation from $Y$ to $X$.
+  - For $R$ from $X$ to $Y$ and $Q$ from $Y$ to $Z$, the *composite* $Q\circ R$ is the relation from $X$ to $Z$ that relates $x$ to $z$ if $x\mathrel Ry$ and $y\mathrel Qz$ for some $y\in Y$. As with maps, $R$ is applied first, and the composite of two graphs is the graph of the composite.
+  - The *identity relation* on $S$ is equality, $\Delta_S=\{(s,s):s\in S\}$.
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 157

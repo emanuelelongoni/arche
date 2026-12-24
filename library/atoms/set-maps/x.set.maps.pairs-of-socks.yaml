@@ -1,0 +1,25 @@
+id: x.set.maps.pairs-of-socks
+kind: problem
+cluster: set-maps
+status: draft
+title: Labels for infinitely many pairs of socks
+gist: Choosing one element from each two-element set is as hard as naming the two elements of each.
+body: |-
+  Let $(X_i)_{i\in I}$ be a family of sets with exactly two elements each. The axiom of choice is not to be used.
+
+  (a) Show that the family has a choice function if and only if there is a family of bijections $b_i:X_i\to\{0,1\}$.
+
+  (b) Let $f:X\to Y$ be a surjective map, where $X$ is a set of natural numbers. Show that $f$ has a right inverse.
+
+  (c) Suppose that all the sets $X_i$ are subsets of $\mathbb R$. Show that the family has a choice function.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.axiom-of-choice
+  capability: read
+  reason: The question is whether a family of sets has a choice function.
+- atom: set.maps.disjoint-union
+  capability: read
+  reason: The elements are kept together with the index of their set.

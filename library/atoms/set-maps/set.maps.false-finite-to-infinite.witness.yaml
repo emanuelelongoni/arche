@@ -15,7 +15,7 @@ body: |-
 
   *What this means for choosing*
 
-  One can choose an element from each of $n$ nonempty sets, for every $n$, and this is proved by induction ([[grp.order.finite-choice]]). For an infinite sequence of nonempty sets the same argument proves nothing. There the existence of a choice is an axiom of its own.
+  One can choose an element from each of $n$ nonempty sets, for every $n$, and this is proved by induction ([[grp.order.finite-choice]]). For an infinite sequence of nonempty sets the same argument proves nothing. If a rule names an element of each set, as for the sets $\{0,1\}$, there is a choice. In general its existence is an axiom of its own.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -25,6 +25,9 @@ requires:
 - atom: grp.order.cartesian-product
   capability: apply
   reason: An element of the infinite product is a sequence, and sequences are compared entry by entry.
+- atom: grp.order.finite-choice
+  capability: recognise
+  reason: The statement that holds for finitely many factors.
 parts:
 - id: the-example
   title: The example

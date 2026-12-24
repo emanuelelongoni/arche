@@ -1,0 +1,40 @@
+id: set.maps.eg-remainders
+kind: example
+cluster: set-maps
+status: draft
+title: The remainders sort the integers
+gist: Two integers leave the same remainder exactly when their difference is a multiple of n, and so there are n
+  classes.
+body: |-
+  Let $n\ge1$ be an integer. Two integers $a$ and $b$ are *congruent modulo $n$*, written $a\equiv b\pmod n$, if $a-b$ is a multiple of $n$.
+
+  *It is an equivalence relation*
+
+  $a-a=0\cdot n$. If $a-b=kn$, then $b-a=(-k)n$. If $a-b=kn$ and $b-c=ln$, then $a-c=(k+l)n$.
+
+  *The classes*
+
+  Division with remainder gives, for every integer $a$, exactly one number $r(a)$ in $\{0,1,\ldots,n-1\}$ such that $a-r(a)$ is a multiple of $n$. Two integers are congruent modulo $n$ exactly if $r(a)=r(b)$. In one direction, if $r(a)=r(b)$, then $a-b$ is a difference of two multiples of $n$. In the other, if $a-b$ is a multiple of $n$, then so is $a-r(b)$, and $r(b)$ must be $r(a)$, because there is only one such number.
+
+  So congruence is the relation of having the same remainder. There are exactly $n$ classes, one for each remainder. For $n=3$ they are
+  $$\{\ldots,-3,0,3,6,\ldots\},\qquad\{\ldots,-2,1,4,7,\ldots\},\qquad\{\ldots,-1,2,5,8,\ldots\}.$$
+  The set of classes is written $\mathbb Z/n$, and its elements are called *residue classes* modulo $n$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Congruence is checked to be an equivalence relation.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: The set of classes is found.
+- atom: grp.order.kernel-of-a-map
+  capability: recognise
+  reason: Congruence is the relation of having the same remainder.
+parts:
+- id: it-is-an-equivalence-relation
+  title: It is an equivalence relation
+- id: the-classes
+  title: The classes

@@ -197,7 +197,7 @@ Algebra that does not say which algebra it is.
 ### Which classes of structures can be defined by equations?
 
 1. **Why do the isomorphism theorems hold everywhere?** 7 atoms.
-   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [How do the cosets form a group?](groups.md#quotient-group)
+   - *Needs, traced:* [Which subgroups are kernels?](groups.md#homs) · [What does a map forget?](logic.md#maps) · [How do the cosets form a group?](groups.md#quotient-group)
    - *Missing, statement:* Birkhoff's theorem: varieties are the classes closed under homomorphic images, subalgebras and products. The inquiry has no theorem.
    - *Missing, statement:* Mal'cev's condition for permuting congruences. The atlas asks what commuting congruences mean; groups are the example held.
 

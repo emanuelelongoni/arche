@@ -4,6 +4,78 @@
 
 A grove beside a ladder: what can be said, what can be proved, what can be computed, and how large things are.
 
+## First words
+
+Sets, maps, numbers, sentences and proofs, from the first definition. The only prerequisite is school mathematics.
+
+<a id="maps"></a>
+
+### What can be said with sets and maps alone?
+
+A map can be undone afterwards if it never gives a value twice, and beforehand if it misses nothing. What it forgets is an equivalence relation, and every equivalence relation is what some map forgets. A map into a product is one map to each factor, and a map out of a disjoint union is one map from each part. To choose one element from every set of a family is to undo a surjective map, and for infinitely many sets this needs an axiom.
+
+*What belongs here.* A reading belongs if it speaks of sets and maps and of nothing else: no order, no operation, no distance. Counting is used only for finite sets. How large infinite sets are belongs to the inquiry on sizes, and what else follows from the axiom of choice to the inquiry on choice.
+
+1. **When can a map be undone?** 3 atoms.
+   - *Answer:* Undoing afterwards means to return from $f(x)$ to $x$. It is possible exactly if no value is taken twice, apart from one case with an empty set. Undoing beforehand means to find, for every $y$, some $x$ with $f(x) = y$. It is possible exactly if every $y$ is a value. If both can be done, the two ways agree, and $f$ matches the elements of two sets one to one.
+   - *Opening:* Double a whole number, then halve the result. You are back where you began. Now begin with halving. Half of $1$ is not a whole number, so say that halving rounds down. Then $1$ becomes $0$, and doubling gives $0$. Could a cleverer rule for the odd numbers repair this?
+   - *Afterwards the reader can* decide whether a map is injective, surjective or bijective, and say how the answer depends on the target
+   - *Afterwards the reader can* find all left inverses or all right inverses of a map between small sets, and count them without a list
+   - *Afterwards the reader can* conclude from a composite what is known about its first factor and about its last
+   - *Leads to* [What does a map forget?](#maps): A map that repeats a value cannot be undone. The next question is what exactly has been lost.
+   - *Leads to* [What do adding, shuffling and turning have in common?](groups.md#group-laws): The maps of a set to itself that can be undone form a group. A theorem carries across: a left and a right inverse agree by the same three-term computation.
+   - *Leads to* [What fits into a list?](#sizes): Two sets have the same size if a bijection joins them, also when they are infinite.
+   - *For the writer:* Begin with the words element, subset, union and intersection, as plain agreements. The picture is two columns of points with arrows: injective means that no two arrows meet, surjective that every point on the right is met. The definitions are for counting solutions of $f(x) = y$: at most one, at least one, exactly one. Say that $g \circ f$ means first $f$. The rule for the empty set needs a sentence: a map must give one value to each element of its source, and if there are no elements, nothing has to be given. Put each false claim and its counterexample next to the theorem that it touches, not at the end. The proof that a surjective map has a right inverse chooses an element over every $y$. Say openly that this is a choice and that the reading on choice comes back to it. Problems to use: `x.set.maps.both-composites` after the statement on composites, and `x.set.maps.count-inverses` at the end. The tempting argument against the empty set breaks where the remaining elements must be sent somewhere.
+2. **What does a map do to the subsets of a set?** 3 atoms.
+   - *Answer:* It carries them forwards and backwards. Backwards is the better direction: preimages respect unions, intersections and complements, because to take a preimage is to compose a yes-or-no question with the map. Images respect unions, and intersections only for injective maps. The two directions answer each other: $f(A)$ lies in $B$ exactly if $A$ lies in $f^{-1}(B)$.
+   - *Opening:* Square the whole numbers from $-3$ to $-1$, and those from $1$ to $3$. The two sets have no number in common, and their squares are the same. Now go backwards. Take two sets of squares with no number in common, and collect all the numbers whose squares lie in the first set, and in the second. Can one number turn up twice?
+   - *Afterwards the reader can* compute images and preimages, and say which of the two respects a given operation on sets
+   - *Afterwards the reader can* decide by a preimage whether an image lies in a given set
+   - *Afterwards the reader can* turn a statement about subsets into one about maps to $\{0, 1\}$
+   - *Needs* [When can a map be undone?](#maps): Injective and surjective maps are the cases in which going there and back changes nothing.
+   - *Leads to* [What do maps to two points say?](topology.md#opens): In topology a map is continuous if preimages of open sets are open. A theorem carries across: open sets are the continuous maps to a space with two points.
+   - *Leads to* [Which subgroups does a quotient have?](groups.md#homs): Groups have the same two directions between their subgroups.
+   - *For the writer:* Answer the question of the opening: one number has one square, so disjoint sets have disjoint preimages. The picture is one column of points above another, with a subset shaded on one side and what corresponds to it on the other. The definition of image and preimage closes with a part on groups, which is left out here. Families of subsets are lists of subsets, finite or not, and the word is defined two readings later, so take two or three subsets first. Problem to use: `x.set.maps.preimage-sets`. The symbol $f^{-1}(B)$ does not say that $f$ can be undone. Say so before it is first used. The three proofs are short and of one kind: take one element and ask where it lies. Prove preimages by composing with the characteristic function as well, since this shows why they behave so well. The equivalence of $f(A) \subseteq B$ and $A \subseteq f^{-1}(B)$ is the first case of a pattern that returns for subgroups, for fields and for closed sets, two directions that reverse or keep inclusions and answer each other. Name the pattern and promise nothing more. The tempting proof that $f(A \cap A') = f(A) \cap f(A')$ breaks where one value is supposed to come from one element.
+3. **What does a map forget?** 7 atoms.
+   - *Answer:* It forgets the difference between elements with the same value. This sorts the source into classes, and any way of sorting a set into classes arises from a map. If the classes are made into the elements of a new set, the map becomes injective on them. So every map is a sorting, then a matching, then an inclusion. A rule on classes that is stated with representatives is a map exactly if the representative does not matter.
+   - *Opening:* Take a fraction and add its numerator to its denominator. From $\frac12$ one gets $3$. From $\frac24$ one gets $6$. But $\frac12$ and $\frac24$ are the same number. What went wrong, and which rules for fractions are safe?
+   - *Afterwards the reader can* check that a relation is an equivalence relation, or name the law that fails
+   - *Afterwards the reader can* pass between an equivalence relation, its classes and a map that has them as fibres
+   - *Afterwards the reader can* decide whether a rule on classes is well defined, and repair it if it is not
+   - *Afterwards the reader can* find the equivalence relation that a few given pairs generate
+   - *Needs* [When can a map be undone?](#maps): The map from the classes to the image is a bijection.
+   - *Needs* [What does a map do to the subsets of a set?](#maps): The classes are the preimages of single elements.
+   - *Leads to* [When do blocks multiply?](groups.md#quotient-group): If the set is a group, one asks which sortings allow the classes to be multiplied. The theorem on well defined maps carries across and gives the answer.
+   - *Leads to* [How do gluing and matching work with spaces?](topology.md#gluing-spaces): A circle is an interval whose ends are declared the same. A theorem carries across: a map out of the glued space is a map that does not see the gluing.
+   - *Leads to* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): There the classes all have the same size, and counting becomes division.
+   - *For the writer:* Three descriptions of one thing: a relation, a cutting into pieces, a map. Show them side by side for the five partitions of a set with three elements. Two ideas are met here for the first time and should be named. The first is the quotient: declare some elements the same and go on as if they were. The second is the universal property: what matters about $X/{\sim}$ is not that its elements are sets, but which maps leave it. The statement on schemes shows this, since any two sets that do the work are matched in one way only. A scheme is for that freedom: remainders, or points on a clock, may stand for the classes. The remainders are the running example, and they assume nothing beyond division with remainder. Of the example with three elements leave out the part on groups. Return to the fractions at the end: the rule that sends $\frac ab$ to $\frac{a+b}{b}$ is safe, because it adds $1$ to the number. The argument that a symmetric and transitive relation is reflexive breaks at its first step, where an element is supposed to be related to something. Problem to use: `x.set.maps.two-quotients`. Its last part needs that $am + bn = 1$ has a solution when $m$ and $n$ have no common divisor greater than $1$. The fact is taken from arithmetic, so state it.
+4. **How is a map known by its parts?** 4 atoms.
+   - *Answer:* In three ways. A map into a product is one map to each factor. A map out of a disjoint union is one map from each part. And maps on overlapping pieces come from one map exactly if they agree on the overlaps. The first two are the same statement with all arrows turned round. Moreover a map of two variables is a map whose values are maps.
+   - *Opening:* One newspaper prints the temperatures in the north of a country, another those in the south, and the places in a strip in the middle appear in both. When can the two lists be joined to one list for the whole country, and could two different lists for the country have led to the same two pages?
+   - *Afterwards the reader can* describe all maps into a product and all maps out of a disjoint union, also for an empty family
+   - *Afterwards the reader can* read a map $E \to I$ as a family of sets, and a family as a map
+   - *Afterwards the reader can* decide whether maps on pieces fit together, and which properties may be checked on the pieces
+   - *Needs* [When can a map be undone?](#maps): Bijections between sets of maps say that two descriptions are the same.
+   - *Needs* [What does a map do to the subsets of a set?](#maps): The members of the family are the preimages of single indices.
+   - *Helped by* [What does a map forget?](#maps): Gluing can also be read as a map out of a set of classes.
+   - *Leads to* [Why are products unique, and in what sense?](categories.md#uniqueness): The property that describes a product by the maps into it describes it completely. This is a theorem for every kind of object, not only for sets.
+   - *Leads to* [What is a sheaf?](topology.md#sheaves): Continuous, differentiable and holomorphic functions can be glued like maps, and bounded functions cannot. The statement for sets is the model of the definition of a sheaf.
+   - *Leads to* [What do maps to two points say?](topology.md#opens): Products and disjoint unions of spaces are found by asking for the same two properties.
+   - *For the writer:* Three ideas should be named here. The universal property was met in the last reading and returns twice. Duality: turn every arrow round and a product becomes a disjoint union. From places to the whole: what is known on pieces and agrees on overlaps is known everywhere. The picture for families is a set $E$ drawn above a line $I$, with a column above each point. A section picks one point in each column. Do the empty family with care, because it is where the two statements look least alike: an empty product has one element, an empty disjoint union none. The argument that injectivity can be checked on pieces breaks for two points in different pieces, since no piece sees both. That a map of two variables is a map to a set of maps is best seen in a table: a table is a list of rows, and each row is a list. It is used whenever one variable is held fixed, first when a group acts on a set. Problem to use: `x.set.maps.constant-on-pieces`. Constancy too is checked on two points at once, and the problem shows what hangs together must mean for it to be checked on pieces.
+5. **What does a choice function give?** 2 atoms.
+   - *Answer:* It gives one element from every set of a family. For finitely many sets it can always be found, one step after the other. For infinitely many sets a rule may do it. If there is no rule, that a choice function exists is an axiom. The same axiom says that every surjective map can be undone beforehand, and that one representative can be taken from every class.
+   - *Opening:* From infinitely many pairs of shoes, take one shoe of each pair. Say "the left one" and you are done. Now do it with infinitely many pairs of socks.
+   - *Afterwards the reader can* say whether an argument uses the axiom of choice, finitely many choices, or a rule
+   - *Afterwards the reader can* pass between a choice function, a right inverse and a set of representatives
+   - *Afterwards the reader can* find the place where an induction over finite cases says nothing about the infinite one
+   - *Needs* [When can a map be undone?](#maps): A right inverse of a surjective map is a choice of one element over every value.
+   - *Needs* [What does a map forget?](#maps): A set of representatives takes one element from each class.
+   - *Needs* [How is a map known by its parts?](#maps): An element of a product is a choice, and a section is the same thing.
+   - *Leads to* [In how many forms does choice appear?](#choice): The same axiom orders every set and gives largest elements.
+   - *Leads to* [Which theorems of other fields are choice in disguise?](#choice): That every vector space has a basis, and that a product of compact spaces is compact, are theorems equivalent to the axiom.
+   - *Leads to* [What does one gain by choosing a point in every coset?](groups.md#fibres): One representative from each coset turns a group into pairs.
+   - *For the writer:* This reading returns to the first one and to the gap left there. Problem to use: `x.set.maps.pairs-of-socks`. Say that the other axioms for sets only state which sets there are, such as unions, sets of subsets and images, and that a proof "without choice" uses those. That the axiom cannot be proved from the others is quoted, not proved. The induction in the false claim is sound for every finite number of factors. It breaks at the words "and so on": the infinite product is not one of the cases that were reached. For the picture take the columns above a line from the reading before, and a line that crosses every column once. Say that most readers have already used the axiom without noticing, in the proof that a surjective map has a right inverse.
+
 ## Languages and structures
 
 What a sentence can and cannot see.
@@ -170,7 +242,7 @@ How large, in what order, and at what price.
 2. **What does choice make that nobody can show?** 6 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice)
 3. **Which theorems of other fields are choice in disguise?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [How do local facts become finite ones?](topology.md#compact) · [Which functions vanish everywhere?](rings.md#spectrum)
+   - *Needs, traced:* [Why is there always a basis?](linear.md#basis) · [How do local facts become finite ones?](topology.md#compact) · [What does a choice function give?](#maps) · [Which functions vanish everywhere?](rings.md#spectrum)
    - Joins: [What does compactness let one do?](topology.md#compact) · [What shape do the prime ideals of a ring make?](rings.md#spectrum) · [What does a choice of basis let one say, and what does it hide?](linear.md#basis)
 
 <a id="order-laws"></a>

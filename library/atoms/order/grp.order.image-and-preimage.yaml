@@ -5,17 +5,17 @@ status: draft
 title: Images, preimages and the operations on sets
 gist: Going backwards respects unions, intersections and complements, and going forwards respects only unions.
 body: |-
-  Let $f \colon X \to Y$ be a map. For $A \subseteq X$ the *image* is $f(A) = \lbrace f(a) : a \in A \rbrace$, and for $B \subseteq Y$ the *preimage* is $f^{-1}(B) = \lbrace x \in X : f(x) \in B \rbrace$. The preimage is defined for every map, invertible or not. Let $(B_i)_{i \in I}$ be a family of subsets of $Y$ and $(A_i)_{i \in I}$ a family of subsets of $X$, with $I$ not empty.
+  Let $f:X\to Y$ be a map. For $A\subseteq X$ the *image* is $f(A)=\{f(a):a\in A\}$, and for $B\subseteq Y$ the *preimage* is $f^{-1}(B)=\{x\in X:f(x)\in B\}$. The preimage is defined for every map, invertible or not. Let $I$ be a non-empty set, and for every $i\in I$ let $A_i\subseteq X$ and $B_i\subseteq Y$ be subsets.
 
-  1. Preimage commutes with every Boolean operation: for every $B \subseteq Y$,
+  1. Taking preimages respects unions, intersections and complements. For every $B\subseteq Y$,
+  $$f^{-1}\Bigl(\bigcup_iB_i\Bigr)=\bigcup_if^{-1}(B_i),\qquad f^{-1}\Bigl(\bigcap_iB_i\Bigr)=\bigcap_if^{-1}(B_i),\qquad f^{-1}(Y\setminus B)=X\setminus f^{-1}(B).$$
 
-  $$f^{-1}\Bigl(\bigcup_{i} B_i\Bigr) = \bigcup_{i} f^{-1}(B_i), \qquad f^{-1}\Bigl(\bigcap_{i} B_i\Bigr) = \bigcap_{i} f^{-1}(B_i), \qquad f^{-1}(Y \setminus B) = X \setminus f^{-1}(B) .$$
+  2. Taking images respects unions. For intersections only one half holds in general:
+  $$f\Bigl(\bigcup_iA_i\Bigr)=\bigcup_if(A_i),\qquad f\Bigl(\bigcap_iA_i\Bigr)\subseteq\bigcap_if(A_i).$$
 
-  2. Image commutes with unions, and only half of the law for intersections holds in general:
+  3. $f(A\cap A')=f(A)\cap f(A')$ for all $A,A'\subseteq X$ if and only if $f$ is injective.
 
-  $$f\Bigl(\bigcup_{i} A_i\Bigr) = \bigcup_{i} f(A_i), \qquad f\Bigl(\bigcap_{i} A_i\Bigr) \subseteq \bigcap_{i} f(A_i) .$$
-
-  3. $f(A \cap A') = f(A) \cap f(A')$ for all $A, A' \subseteq X$ if and only if $f$ is injective.
+  *Remarks.* The index set is not empty because an intersection of no sets has no meaning until one says in which set it is taken. For complements there is no rule for images: if $X=\{1,2\}$, $Y=\{0\}$ and $A=\{1\}$, then $f(X\setminus A)=\{0\}$ and $Y\setminus f(A)=\varnothing$.
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 172

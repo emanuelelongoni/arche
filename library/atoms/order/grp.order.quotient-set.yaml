@@ -5,11 +5,9 @@ status: draft
 title: The set of classes
 gist: Dividing by an equivalence relation makes one element out of each class.
 body: |-
-  The *quotient set* of $X$ by $\sim$ is the set of classes,
+  The *projection* is the map $\pi:X\to X/{\sim}$, $\pi(x)=[x]$. It is surjective, because every class is the class of one of its elements. By [[grp.order.classes-equal-or-disjoint]] we have $\pi(x)=\pi(y)$ exactly when $x\sim y$. An element of a class $C$ is a *representative* of $C$.
 
-  $$X/{\sim} = \lbrace [x] : x \in X \rbrace ,$$
-
-  and the *projection* is the map $\pi : X \to X/{\sim}$, $\pi(x) = [x]$. An element $x$ of a class $C$ is a *representative* of $C$. The projection is surjective, because every class is the class of one of its elements, and $\pi(x) = \pi(y)$ exactly when $x \sim y$, by [[grp.order.classes-equal-or-disjoint]]; so the kernel of $\pi$ ([[grp.order.kernel-of-a-map]]) is $\sim$ itself. Examples: $\mathbb{Z}/n$ is the quotient set of $\mathbb{Z}$ by congruence modulo $n$; for a subgroup $H$ of a group $G$, the set of left cosets of $H$ is the quotient set of $G$ by "$x^{-1} y \in H$", written $G/H$.
+  *What it is for.* In $X/{\sim}$ related elements of $X$ have become one element. For example, let $x\sim y$ hold for two integers if both are even or both are odd. Then $\mathbb Z/{\sim}$ has two elements, the set of the even numbers and the set of the odd numbers, and each of them has infinitely many representatives.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 102

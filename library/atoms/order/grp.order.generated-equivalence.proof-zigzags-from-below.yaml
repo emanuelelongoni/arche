@@ -2,8 +2,10 @@ id: grp.order.generated-equivalence.proof-zigzags-from-below
 kind: proof
 cluster: order
 status: draft
+title: Join elements by chains of given pairs
+gist: Being joined by a chain is an equivalence relation, and no smaller one can contain the given pairs.
 body: |-
-  **Proof B of statements 2 and 4: build from below.**
+  This proves statements 2 and 4.
 
   *Idea.* "Joined by a finite zigzag" is already an equivalence relation containing $R$, and an equivalence relation containing $R$ contains every zigzag, by induction on its length.
 
@@ -11,25 +13,16 @@ body: |-
 
   *$Z$ is an equivalence relation containing $R$.* *Reflexive:* the zigzag with $n = 0$ joins $x$ to itself. *Symmetric:* reverse the zigzag; the condition on each step, "$x_{i-1} \mathrel{R} x_i$ or $x_i \mathrel{R} x_{i-1}$", does not change when the two ends are exchanged. *Transitive:* a zigzag from $x$ to $y$ followed by one from $y$ to $z$ is a zigzag from $x$ to $z$. *Contains $R$:* if $x \mathrel{R} y$ then $x_0 = x$, $x_1 = y$ is a zigzag with $n = 1$.
 
-  *$Z$ lies in every equivalence relation $T$ containing $R$.* We show by induction on $n$ that a zigzag $x_0, \dots, x_n$ gives $x_0 \mathrel{T} x_n$. For $n = 0$ this is $x_0 \mathrel{T} x_0$, which holds by reflexivity. Let $n \ge 1$, and assume $x_0 \mathrel{T} x_{n-1}$, by the induction hypothesis applied to the zigzag $x_0, \dots, x_{n-1}$. The last step gives $x_{n-1} \mathrel{R} x_n$ or $x_n \mathrel{R} x_{n-1}$. In the first case $x_{n-1} \mathrel{T} x_n$ because $R \subseteq T$; in the second $x_n \mathrel{T} x_{n-1}$ for the same reason, and then $x_{n-1} \mathrel{T} x_n$ by symmetry. Transitivity applied to $x_0 \mathrel{T} x_{n-1}$ and $x_{n-1} \mathrel{T} x_n$ gives $x_0 \mathrel{T} x_n$.
+  *$Z$ lies in every equivalence relation $T$ containing $R$.* We show by induction on $n$ that a zigzag $x_0, \dots, x_n$ gives $x_0 \mathrel{T} x_n$. For $n = 0$ this is $x_0 \mathrel{T} x_0$, which holds by reflexivity. Let $n \ge 1$, and assume $x_0 \mathrel{T} x_{n-1}$, by the induction hypothesis applied to the zigzag $x_0, \dots, x_{n-1}$. The pair $x_{n-1},x_n$ satisfies $x_{n-1} \mathrel{R} x_n$ or $x_n \mathrel{R} x_{n-1}$. In the first case $x_{n-1} \mathrel{T} x_n$ because $R \subseteq T$; in the second $x_n \mathrel{T} x_{n-1}$ for the same reason, and then $x_{n-1} \mathrel{T} x_n$ by symmetry. Transitivity applied to $x_0 \mathrel{T} x_{n-1}$ and $x_{n-1} \mathrel{T} x_n$ gives $x_0 \mathrel{T} x_n$.
 
   So $Z$ is an equivalence relation containing $R$ and lies in every such relation: it is the smallest, $Z = \langle R \rangle$. $\blacksquare$
 source:
   path: lessons/groups/order/02-equivalence-and-partition.md
   first: 256
   last: 273
-cited_uses:
-- atom: grp.order.equivalence-relation
-  citation: '[[grp.order.equivalence-relation]].'
-proves: grp.order.generated-equivalence-by-zigzags
-scope_review: reconciled
 references:
 - grp.order.equivalence-relation
-annotations:
-  uses_note:
-  - '[[grp.order.equivalence-relation]].'
-  packaging:
-  - Direct, with an induction on the length of the zigzag.
+proves: grp.order.generated-equivalence-by-zigzags
 requires:
 - atom: grp.order.equivalence-relation
   capability: apply
@@ -43,3 +36,12 @@ lean:
     n ≥ 0 joins them. A zigzag is a sequence indexed by the natural numbers of which only the terms 0 to n count.
     The proof reverses and joins zigzags and then inducts on the length. Statements 1 and 3 of the parent theorem
     belong to its other proof and are not here.'
+cited_uses:
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]].'
+scope_review: reconciled
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]].'
+  packaging:
+  - Direct, with an induction on the length of the zigzag.

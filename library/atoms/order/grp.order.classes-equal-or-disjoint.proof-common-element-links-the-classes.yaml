@@ -2,36 +2,51 @@ id: grp.order.classes-equal-or-disjoint.proof-common-element-links-the-classes
 kind: proof
 cluster: order
 status: draft
+title: One common element links the classes
+gist: Two steps, forwards and back, lead from x to y through the element that both classes contain.
 body: |-
-  **Proof that classes are equal or disjoint.**
+  *The idea*
 
-  *Idea.* An element in both classes is related to $x$ and to $y$; symmetry and transitivity then link $x$ to $y$, and once $x \sim y$ every element of one class is carried into the other.
+  A common element is related to $x$ and to $y$, and this relates $x$ to $y$.
 
-  *1 ⇒ 2.* Suppose $x \sim y$. Let $z \in [y]$, so $y \sim z$. From $x \sim y$ and $y \sim z$, transitivity gives $x \sim z$, so $z \in [x]$. Hence $[y] \subseteq [x]$. By symmetry $y \sim x$, and the same argument with $x$ and $y$ exchanged gives $[x] \subseteq [y]$. So $[x] = [y]$.
+  *The argument*
 
-  *2 ⇒ 3.* By reflexivity $y \sim y$, so $y \in [y] = [x]$, and $y$ lies in $[x] \cap [y]$.
+  *Step 1. Related elements have the same class.* Let $x\sim y$ and let $z\in[y]$, so $y\sim z$. By transitivity $x\sim z$, so $z\in[x]$. Hence $[y]\subseteq[x]$. By symmetry $y\sim x$, and the same argument gives $[x]\subseteq[y]$. So $[x]=[y]$.
 
-  *3 ⇒ 1.* Let $z \in [x] \cap [y]$. Then $x \sim z$ and $y \sim z$ by the definition of a class. Symmetry turns the second into $z \sim y$, and transitivity applied to $x \sim z$ and $z \sim y$ gives $x \sim y$.
+  *Step 2. Equal classes have a common element.* By reflexivity $y\in[y]=[x]$, so $y$ lies in $[x]\cap[y]$.
 
-  Two classes $[x]$ and $[y]$ either meet, and then they are equal by 3 ⇒ 1 ⇒ 2, or they are disjoint. $\blacksquare$
+  *Step 3. If two classes have a common element, then $x\sim y$.* Let $z\in[x]\cap[y]$. Then $x\sim z$ and $y\sim z$. By symmetry $z\sim y$, and by transitivity $x\sim y$. $\blacksquare$
 source:
   path: lessons/groups/order/02-equivalence-and-partition.md
   first: 182
   last: 197
+references:
+- grp.order.equivalence-relation
+proves: grp.order.classes-equal-or-disjoint
+requires:
+- atom: grp.order.equivalence-relation
+  capability: apply
+  reason: Reflexivity, symmetry, and transitivity respectively give the nonempty intersection, the reversed comparison,
+    and the final link.
+steps:
+- id: s1
+  output: Related elements have the same class.
+- id: s2
+  output: Equal classes have a common element.
+- id: s3
+  output: If two classes have a common element, then $x\sim y$.
+hypotheses:
+- hypothesis: $\sim$ is an equivalence relation
+  used_in:
+  - s1
+  - s2
+  - s3
 cited_uses:
 - atom: grp.order.equivalence-relation
   citation: '[[grp.order.equivalence-relation]].'
-proves: grp.order.classes-equal-or-disjoint
 scope_review: reconciled
-references:
-- grp.order.equivalence-relation
 annotations:
   uses_note:
   - '[[grp.order.equivalence-relation]].'
   packaging:
   - Direct; a cycle of three implications.
-requires:
-- atom: grp.order.equivalence-relation
-  capability: apply
-  reason: Reflexivity, symmetry, and transitivity respectively give the nonempty intersection, the reversed
-    comparison, and the final link.

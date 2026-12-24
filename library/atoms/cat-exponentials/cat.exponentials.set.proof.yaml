@@ -2,41 +2,37 @@ id: cat.exponentials.set.proof
 kind: proof
 cluster: cat-exponentials
 status: draft
+title: Hold the first variable fixed
+gist: The equation gives every value of every map g(a), so it leaves no freedom and can always be satisfied.
 body: |-
-  **Idea.** One round trip makes the chart, the other excludes a rival.
+  *Step 1. There is such a map.* For $a\in A$ let $g(a):B\to C$ be the map $b\mapsto f(a,b)$. This is a map from $B$ to $C$, so $g(a)\in C^B$, and $a\mapsto g(a)$ is a map $A\to C^B$. By the definition of evaluation $\mathrm{ev}(g(a),b)=g(a)(b)=f(a,b)$ for all $a$ and $b$.
 
-  **Existence.** Take g = K(f). The chart equation U(K(f)) = f says
-  that ev(K(f)(a),b) = f(a,b) at every pair.
+  *Step 2. There is only one.* Let $g'$ be a second map $A\to C^B$ with $\mathrm{ev}(g'(a),b)=f(a,b)$ for all $a$ and $b$. Fix $a$. Then $g'(a)(b)=f(a,b)=g(a)(b)$ for every $b\in B$. The maps $g'(a)$ and $g(a)$ have the same source, the same target and the same values, so they are equal. This holds for every $a$, hence $g'=g$.
 
-  **Uniqueness.** Suppose g also works. Its readings give U(g) = f by
-  equality on pairs. Apply K and use the family equation to obtain
-  g = K(U(g)) = K(f).
+  *Step 3. The passage from $f$ to $g$ is a bijection.* Every map $g:A\to C^B$ comes from the map $f(a,b)=g(a)(b)$, and from no other, since the equation gives all values of $f$ in terms of $g$. $\blacksquare$
 source:
   path: library/sources/S.p164-167.cards.json
   part: set.proof
 references:
 - arche.cards.reader
-requires:
-- atom: cat.exponentials.test
-  capability: apply
-  reason: Check both clauses for each source and chart.
-- atom: cat.exponentials.trips
-  capability: apply
-  reason: Use the chart identity for existence and the family identity for uniqueness.
-- atom: cat.products.arrows
-  capability: apply
-  reason: Turn the rival’s pointwise readings into equality of charts.
 proves: cat.exponentials.set
+requires:
+- atom: cat.quotients.maps
+  capability: apply
+  reason: Two maps with the same source, target and values are equal.
 steps:
 - id: existence
-  output: The curry works.
-- id: sameChart
-  output: Every rival uncurries to f.
-- id: only
-  output: Applying K recovers the rival as the chosen curry.
-  after:
-  - sameChart
+  output: A map g with the required values.
+- id: uniqueness
+  output: Two such maps are equal.
+- id: bijection
+  output: Every g comes from exactly one f.
+hypotheses:
+- hypothesis: $A$, $B$, $C$ are sets and $f:A\times B\to C$ is a map
+  used_in:
   - existence
+  - uniqueness
+  - bijection
 lean:
   declaration: Arche.Evaluation.setReader
   path: lean/Arche/Lessons/Category/Evaluation.lean

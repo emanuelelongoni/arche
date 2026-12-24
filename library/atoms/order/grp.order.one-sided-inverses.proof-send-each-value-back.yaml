@@ -2,45 +2,37 @@ id: grp.order.one-sided-inverses.proof-send-each-value-back
 kind: proof
 cluster: order
 status: draft
+title: Send each value back to where it came from
+gist: Injectivity leaves only one place to go back to, and surjectivity guarantees that there is one.
 body: |-
-  **Proof of the theorem on one-sided inverses: send each value back.**
+  *The idea*
 
-  *Idea.* A left inverse must send $f(x)$ back to $x$, which is possible exactly when no value comes from two points; values not hit can go anywhere, so somewhere must exist. A right inverse must pick, for each $y$, a point that $f$ sends to $y$, which is possible exactly when every fibre is non-empty.
+  A left inverse must send $f(x)$ back to $x$. This is possible exactly if no value comes from two elements, and the elements of $Y$ that are not values may go anywhere. A right inverse must pick, for each $y$, an element that $f$ sends to $y$. This is possible exactly if there always is one.
 
-  *Statement 1.* Suppose $g \circ f = \mathrm{id}_X$. If $f(x) = f(x')$ then $x = g(f(x)) = g(f(x')) = x'$, so $f$ is injective. Conversely suppose $f$ is injective and $X$ is not empty; fix $x_0 \in X$. For $y \in f(X)$ there is exactly one $x$ with $f(x) = y$, by injectivity; put $g(y) = x$. For $y \notin f(X)$ put $g(y) = x_0$. Then $g(f(x)) = x$ for every $x$.
+  *The argument*
 
-  *Statement 2.* Suppose $f \circ h = \mathrm{id}_Y$. Each $y$ equals $f(h(y))$, so $f$ is surjective. Conversely suppose $f$ is surjective. Each fibre $f^{-1}(\lbrace y \rbrace)$ is non-empty; choose one element $h(y)$ of it, for each $y$. Then $f(h(y)) = y$. The graph of $h$ is an element of the product of the family of fibres, $\prod_{y \in Y} f^{-1}(\lbrace y \rbrace)$. When $Y$ is finite the choices are finitely many and need nothing beyond induction on $|Y|$; in general they are an application of the axiom of choice ([[grp.order.axiom-of-choice]]).
+  *Step 1. If $f$ has a left inverse, then $f$ is injective.* Let $g\circ f=\mathrm{id}_X$ and $f(x)=f(x')$. Then $x=g(f(x))=g(f(x'))=x'$.
 
-  *Statement 3.* If $g \circ f = \mathrm{id}_X$ and $f \circ h = \mathrm{id}_Y$, then, composition being associative,
+  *Step 2. If $f$ is injective and $X$ is not empty, then $f$ has a left inverse.* Fix an element $x_0\in X$. If $y$ is a value of $f$, there is exactly one $x$ with $f(x)=y$, and we put $g(y)=x$. If $y$ is not a value of $f$, we put $g(y)=x_0$. Then $g(f(x))=x$ for every $x$.
 
-  $$g = g \circ \mathrm{id}_Y = g \circ (f \circ h) = (g \circ f) \circ h = \mathrm{id}_X \circ h = h .$$
+  *Step 3. If $f$ has a right inverse, then $f$ is surjective.* Let $f\circ h=\mathrm{id}_Y$. Then every $y$ is the value $f(h(y))$.
 
-  So a map with a left and a right inverse has a two-sided one, and any two two-sided inverses $k, k'$ are equal, since $k$ is a left inverse and $k'$ a right inverse. If $f$ is bijective, the map $g$ sending each $y$ to the unique $x$ with $f(x) = y$ satisfies $g \circ f = \mathrm{id}_X$ and $f \circ g = \mathrm{id}_Y$ (no choice and no non-emptiness is needed). Conversely a two-sided inverse is a left and a right inverse, so $f$ is injective by the first half of statement 1, which needs no non-emptiness, and surjective by statement 2. $\blacksquare$
+  *Step 4. If $f$ is surjective, then $f$ has a right inverse.* For each $y\in Y$ there is at least one $x$ with $f(x)=y$. Choose one of them for each $y$ and call it $h(y)$. Then $f(h(y))=y$. If $Y$ is finite, these are finitely many choices, made one after the other. If $Y$ is infinite, that all these choices can be made together is the axiom of choice ([[grp.order.axiom-of-choice]]).
 
+  *Step 5. A left inverse and a right inverse agree.* Let $g\circ f=\mathrm{id}_X$ and $f\circ h=\mathrm{id}_Y$. Composition is associative, so
+  $$g=g\circ(f\circ h)=(g\circ f)\circ h=h.$$
+  In particular two two-sided inverses are equal, since one of them is a left inverse and the other a right inverse.
 
-  No proof of this theorem by a different idea is known to the writer of this lesson. What changes from one presentation to another is only how the choice in statement 2 is justified.
+  *Step 6. There is a two-sided inverse exactly if $f$ is bijective.* If $f$ is bijective, let $g(y)$ be the only $x$ with $f(x)=y$. Then $g\circ f=\mathrm{id}_X$ and $f\circ g=\mathrm{id}_Y$. This needs no choice, and $X$ may be empty. Conversely, a map with a two-sided inverse is injective by Step 1 and surjective by Step 3. $\blacksquare$
 source:
   path: lessons/groups/order/01-sets-families-multisets.md
   first: 295
   last: 314
-cited_uses:
-- atom: grp.order.axiom-of-choice
-  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
-- atom: grp.order.binary-relation
-  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
-- atom: grp.order.cartesian-product
-  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
-proves: grp.order.one-sided-inverses
-scope_review: reconciled
 references:
 - grp.order.axiom-of-choice
 - grp.order.binary-relation
 - grp.order.cartesian-product
-annotations:
-  uses_note:
-  - '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
-  packaging:
-  - Direct, in each direction.
+proves: grp.order.one-sided-inverses
 requires:
 - atom: grp.order.binary-relation
   capability: apply
@@ -51,6 +43,26 @@ requires:
 - atom: grp.order.axiom-of-choice
   capability: apply
   reason: An arbitrary family of nonempty fibres has a choice function.
+steps:
+- id: s1
+  output: If $f$ has a left inverse, then $f$ is injective.
+- id: s2
+  output: If $f$ is injective and $X$ is not empty, then $f$ has a left inverse.
+- id: s3
+  output: If $f$ has a right inverse, then $f$ is surjective.
+- id: s4
+  output: If $f$ is surjective, then $f$ has a right inverse.
+- id: s5
+  output: A left inverse and a right inverse agree.
+- id: s6
+  output: There is a two-sided inverse exactly if $f$ is bijective.
+hypotheses:
+- hypothesis: $X$ is not empty, in statement 1
+  used_in:
+  - s2
+- hypothesis: $f$ is surjective, for a right inverse
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/First/W1Maps/InheritedInverses.lean
   declaration: Arche.Lessons.First.W1Maps.InheritedInverses.one_sided_inverses
@@ -59,3 +71,16 @@ lean:
     a right inverse is a member of the product of the fibres, taken by Lean''s choice axiom; the two-sided inverse
     takes the unique point over y. The remark on finite Y is the separate theorem right_of_surjective_finite, by
     finite choice, which does not use Classical.choice.'
+cited_uses:
+- atom: grp.order.axiom-of-choice
+  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+- atom: grp.order.binary-relation
+  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+- atom: grp.order.cartesian-product
+  citation: '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+scope_review: reconciled
+annotations:
+  uses_note:
+  - '[[grp.order.binary-relation]], [[grp.order.cartesian-product]], and in general [[grp.order.axiom-of-choice]].'
+  packaging:
+  - Direct, in each direction.

@@ -2,35 +2,22 @@ id: grp.order.kernel-of-a-map.proof-equality-is-an-equivalence
 kind: proof
 cluster: order
 status: draft
+title: The laws of equality, pulled back along a map
+gist: Having the same value is an equivalence relation because equality is one.
 body: |-
-  **Proof of the proposition on kernels.**
+  *Step 1. Having the same value is an equivalence relation.* We have $f(x)=f(x)$, so $x\equiv_fx$. If $f(x)=f(y)$, then $f(y)=f(x)$. If $f(x)=f(y)$ and $f(y)=f(z)$, then $f(x)=f(z)$.
 
-  *Idea.* The three axioms for the kernel are the three properties of equality in $Y$, pulled back along $f$.
+  *Step 2. The classes are the non-empty fibres.* The class of $x$ consists of the $y$ with $f(x)=f(y)$, and this is the fibre over $f(x)$. It contains $x$, so it is not empty. Conversely, a non-empty fibre over $b$ contains some $x$, so $b=f(x)$ and the fibre is the class of $x$.
 
-  *Statement 1.* $f(x) = f(x)$, so $x \equiv_f x$. If $f(x) = f(y)$ then $f(y) = f(x)$. If $f(x) = f(y)$ and $f(y) = f(z)$ then $f(x) = f(z)$.
-
-  *Statement 2.* The class of $x$ is $\lbrace y : f(x) = f(y) \rbrace$, which is the fibre $f^{-1}(f(x))$ by the definition of a fibre. A fibre $f^{-1}(b)$ that is non-empty contains some $x$, so $b = f(x)$ and the fibre is the class of $x$. Every class is a fibre containing its own element, so it is non-empty.
-
-  *Statement 3.* For $x, y \in X$ we have $\pi(x) = \pi(y)$ exactly when $[x] = [y]$, and by [[grp.order.classes-equal-or-disjoint]] that holds exactly when $x \sim y$. So the kernel of $\pi$ is $\sim$. $\blacksquare$
+  *Step 3. Every equivalence relation is a kernel.* For $x,y\in X$ we have $\pi(x)=\pi(y)$ exactly when $[x]=[y]$, and by [[grp.order.classes-equal-or-disjoint]] this holds exactly when $x\sim y$. So the kernel of $\pi$ is $\sim$. $\blacksquare$
 source:
   path: lessons/groups/order/02-equivalence-and-partition.md
   first: 230
   last: 243
-cited_uses:
-- atom: grp.order.classes-equal-or-disjoint
-  citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
-- atom: grp.order.equivalence-relation
-  citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
-proves: grp.order.kernel-of-a-map
-scope_review: reconciled
 references:
 - grp.order.classes-equal-or-disjoint
 - grp.order.equivalence-relation
-annotations:
-  uses_note:
-  - '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
-  packaging:
-  - Direct.
+proves: grp.order.kernel-of-a-map
 requires:
 - atom: grp.order.equivalence-relation
   capability: apply
@@ -38,8 +25,34 @@ requires:
 - atom: grp.order.classes-equal-or-disjoint
   capability: apply
   reason: Equality of the projection's class values is equivalent to equivalence of the arguments.
+steps:
+- id: s1
+  output: Having the same value is an equivalence relation.
+- id: s2
+  output: The classes are the non-empty fibres.
+- id: s3
+  output: Every equivalence relation is a kernel.
+hypotheses:
+- hypothesis: $f$ is a map
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\sim$ is an equivalence relation, in statement 3
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/First/W1Maps/InheritedQuotients.lean
   declaration: Arche.Lessons.First.W1Maps.InheritedQuotients.kernel_of_a_map
   scope: All three statements, with classes as literal subsets of X and X/∼ as the set of classes. Statement 3 uses
     the class test [x] = [y] iff x ∼ y, proved in the file as class_test. Classical.choice is not used.
+cited_uses:
+- atom: grp.order.classes-equal-or-disjoint
+  citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
+- atom: grp.order.equivalence-relation
+  citation: '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
+scope_review: reconciled
+annotations:
+  uses_note:
+  - '[[grp.order.equivalence-relation]], and for statement 3 [[grp.order.classes-equal-or-disjoint]].'
+  packaging:
+  - Direct.

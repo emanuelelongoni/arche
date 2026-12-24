@@ -124,7 +124,7 @@ Let $G$ consist of the maps $x \mapsto x + k$ and $x \mapsto -x + k$ of the inte
 A left coset $gH$ consists of the maps that send $0$ to the same remainder as $g$ does. So $H$ moves its cosets as it moves the remainders. The map $x \mapsto -x$ lies in $H$, and it exchanges the remainders $1$ and $2$. So $H$ is not normal.
 :::
 
-The proof breaks at the same place. Two cosets are exchanged. In a finite group the order of $H$ could forbid it. Here $H$ is infinite and forbids nothing.
+The proof breaks at the same place. Two cosets are exchanged. In a finite group the order of $H$ could forbid it. Here $H$ is infinite, and there is no order to argue with. That alone does not make the exchange possible, but in this group it happens.
 
 And the theorem does not promise that there is a subgroup of index $p$.
 
@@ -137,7 +137,7 @@ For such a subgroup $M$ would be normal, and in the group $A_4/M$ of two element
 ## What to take with you
 
 - To find out whether $H$ is normal, let $H$ move its own cosets, and ask whether anything moves.
-- An orbit has two limits: its size divides the order of the group that acts, and it must fit among the points that are there. Together they often leave only size one.
+- If a finite group acts, an orbit has two limits: its size divides the order of the group, and it must fit among the points that are there. Together they often leave only size one.
 - After a proof, go back and ask of each hypothesis where it was used. The prime was not used as a prime, and so a stronger theorem holds.
 
 ## Problems

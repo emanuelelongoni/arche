@@ -70,7 +70,7 @@ The map $f$ sends the coset $H$ to some coset $aK$. Compare the stabilisers of t
 An isomorphism keeps the stabiliser of every point. The coset $H$ has the stabiliser $H$, and $aK$ has the stabiliser $aKa^{-1}$. So $H = aKa^{-1}$.
 :::
 
-So the subgroups are conjugate, by an element that we read off from $f$. The argument also tells us what $f$ is, if $H = aKa^{-1}$ is given. It has to send $H$ to $aK$. And since it respects the action, it has to send $gH$ to $gaK$. Does this rule depend on the name $g$?
+So the subgroups are conjugate, by an element that we read off from $f$. Now let $H = aKa^{-1}$ be given, and let us look for an isomorphism. We choose to send $H$ to $aK$, for these two points have the same stabiliser. From here on nothing is free. If the map is to respect the action, it has to send $gH$ to $gaK$. Does this rule depend on the name $g$?
 
 Let $g$ and $g'$ be names of one coset of $H$, so that $g^{-1}g'$ lies in $H$. Then $(ga)^{-1}(g'a) = a^{-1}(g^{-1}g')a$ lies in $a^{-1}Ha = K$. So $gaK = g'aK$, and the rule is good. In the same way $gK \mapsto ga^{-1}H$ is a map, and it undoes the first.
 
@@ -142,7 +142,7 @@ Or compare the two actions themselves, and count for some element how many coset
 ## What to take with you
 
 - When something was found by making a choice, ask what another choice would have given. Here the choice was a point, and the other choices give the conjugates.
-- To see whether two actions are the same, compare a stabiliser in one with a stabiliser in the other. They have to be conjugate. That they are isomorphic is not enough.
+- To see whether two transitive actions are the same, compare a stabiliser in one with a stabiliser in the other. They have to be conjugate. That they are isomorphic is not enough.
 - A map that respects a transitive action is known from what it does to one point. If you know this one value, the rest is forced.
 
 ## Problems

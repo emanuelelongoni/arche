@@ -135,7 +135,7 @@ So a transitive action is known, up to the names of its points, as soon as one s
 :::atom grp.actions.eg-cube-and-its-coset-spaces | Three subgroups, three pictures
 Let $G$ be the group of the $24$ rotations.
 
-- The rotations about the line through the centre of a face form a cyclic subgroup $F$ of order $4$. The action on the faces is the action on $G/F$.
+- The rotations about the line through the centre of the cube and the centre of a face form a cyclic subgroup $F$ of order $4$. The action on the faces is the action on $G/F$.
 - The rotations about a long diagonal form a subgroup $V$ of order $3$. The action on the corners is the action on $G/V$.
 - The rotations that carry this diagonal to itself form a subgroup $D$ of order $6$. The action on the diagonals is the action on $G/D$.
 :::
@@ -154,7 +154,7 @@ To use the theorem, choose a point and ask what leaves it where it is.
 
 ::check check-07
 
-Each of the three subgroups of order four gives an action on six points, and only one of them is the action on the pairs. The number of points alone does not decide which action one has.
+Each of the three subgroups of order four in this exercise gives an action on six points, and only one of them is the action on the pairs. The number of points alone does not decide which action one has.
 
 :::atom grp.actions.eg-lines-in-the-plane | Lines in a finite plane
 Let $p$ be a prime. The invertible $2 \times 2$ matrices over the field $\mathbb{F}_p$ form a group $G$ with $(p^2 - 1)(p^2 - p)$ elements: the first column is any column but $0$, and the second is any column that is not a multiple of the first. Matrices are multiplied with columns, and so they move the lines through $0$ in the plane $\mathbb{F}_p^2$. Any line can be carried to any other, since any column but $0$ is the first column of some invertible matrix.

@@ -78,7 +78,7 @@ For the second condition it was enough to look at the coset $N$. Would this also
 
 ## Is there always one?
 
-One can always choose an element from each coset. So one might believe:
+One can always choose an element from each coset. (If there are infinitely many cosets and no rule to choose by, this is the axiom of choice.) So one might believe:
 
 :::atom grp.products.false-quotient-lifts-to-subgroup | Does every quotient come back?
 *"Every normal subgroup has a complement."*
@@ -92,7 +92,7 @@ If $N$ has index two, it is easy to find all complements.
 Let $N$ be a subgroup of index two in $G$. It is normal, and its complements of $N$ are the sets $\lbrace e, x \rbrace$ with $x \notin N$ and $x^2 = e$.
 :::
 
-For a complement consists of $e$ and one element $x$ outside $N$. Its square $x^2$ can be only $e$ or $x$, and $x^2 = x$ would give $x = e$. Conversely, if $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup, and it has one element in each of the two cosets.
+For a complement consists of $e$ and one element $x$ outside $N$. Its square $x^2$ can be only $e$ or $x$, and $x^2 = x$ would give $x = e$. Conversely, if $x \notin N$ and $x^2 = e$, then $\lbrace e, x \rbrace$ is a subgroup, and it has one element in each of the two cosets.
 
 ::check check-06
 

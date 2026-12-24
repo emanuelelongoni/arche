@@ -83,7 +83,7 @@ The kernel of the action of $G$ on the cosets of $H$ is the core of $H$.
 
 This holds for every transitive action. It is isomorphic to the action on the cosets of a stabiliser $H = G_x$, and an isomorphism does not change which elements move nothing. So its kernel is the core of $G_x$, for any one point $x$.
 
-The core has two descriptions, and they work from two sides. Each conjugate that you intersect with $H$ makes the result smaller, and the core is contained in it. Each normal subgroup that you see inside $H$ is contained in the core. When the two meet, you have found it.
+The core has two descriptions, and they work from two sides. Each conjugate that you intersect with $H$ can only make the result smaller or leave it as it is, and the core is contained in it. Each normal subgroup that you see inside $H$ is contained in the core. When the two meet, you have found it.
 
 ::check check-02
 
@@ -150,7 +150,7 @@ For the splittings, $S_4/V$ has $24/4 = 6$ elements and acts faithfully on three
 Cayley's theorem uses as many points as the group has elements. Often one can do with fewer. Let us ask for a single orbit.
 
 :::atom grp.actions.faithful-transitive-iff-trivial-core | On how many points?
-A group $G$ acts faithfully and transitively on some set of $n$ points exactly when it has a subgroup of index $n$ with trivial core.
+Let $n \ge 1$. A group $G$ acts faithfully and transitively on some set of $n$ points exactly when it has a subgroup of index $n$ with trivial core.
 :::
 
 In one direction, let $G$ act on the cosets of the subgroup. In the other, take the stabiliser of a point. Its cosets correspond to the $n$ points, and its core is the kernel.

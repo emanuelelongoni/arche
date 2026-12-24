@@ -74,7 +74,7 @@ Let $x$ be in $X$. Which products must $(X)$ contain? Which sums? And when can y
 +++
 With $x$ it contains $rx$, and then $(rx)s$, for all $r$ and $s$ in $R$. It also contains all sums of such products.
 
-Now multiply a sum of products $rxs$ by $u$ on the left. Each term becomes $(ur)xs$, which is a product of the same kind. The same happens on the right, and $-(rxs)$ is $(-r)xs$. So the sums already form an ideal, and nothing more is needed.
+Now multiply a sum of products $rxs$ by $u$ on the left. Each term becomes $(ur)xs$, which is a product of the same kind. The same happens on the right, and $-(rxs)$ is $(-r)xs$. So the sums already form an ideal. It contains $X$, since $x = 1x1$, and nothing more is needed.
 :::
 
 :::atom ring.ideals.elements | What is in it
@@ -82,10 +82,10 @@ The ideal $(X)$ consists of all finite sums
 
 $$r_1x_1s_1 + r_2x_2s_2 + \dots + r_nx_ns_n$$
 
-with $x_1, \dots, x_n$ in $X$ and all $r_i$ and $s_i$ in $R$. The same element of $X$ may be [used several times][^twice].
+with $x_1, \dots, x_n$ in $X$ and all $r_i$ and $s_i$ in $R$. The sum with no terms is $0$. The same element of $X$ may be [used several times][^twice].
 :::
 
-[^twice]: In the $2 \times 2$ matrices let $E$ have a single $1$, in the upper left corner. Then $(E)$ contains the identity matrix, but one needs [two terms](/atom/ring.ideals.repeated-generator) to write it.
+[^twice]: In the $2 \times 2$ matrices with integer entries let $E$ have a single $1$, in the upper left corner. Then $(E)$ contains the identity matrix, but one needs [two terms](/atom/ring.ideals.repeated-generator) to write it.
 
 The first description comes from above and the second from below. With the first one it is easy to show that $(X)$ is contained in something: one only has to see that the something is an ideal and contains $X$. With the second one can compute.
 

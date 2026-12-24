@@ -108,7 +108,7 @@ Let $G$ be a simple group of order $60$. Can it have a subgroup of order $15$? A
 +++
 A subgroup of order $15$ has index $4$, and $60$ does not divide $24$. A subgroup of order $20$ has index $3$, and $60$ does not divide $6$. So there is neither.
 
-A subgroup of order $12$ has index $5$, and $60$ divides $120$. The count does not exclude it, and it occurs: the group $A_5$ is simple of order $60$, and the elements that fix one of the five points form a subgroup of order $12$.
+A subgroup of order $12$ has index $5$, and $60$ divides $120$. The count does not exclude it, and it occurs: the group $A_5$ is simple of order $60$, and the elements that leave the point $5$ in its place form a subgroup of order $12$.
 :::
 
 ## What the count leaves open
@@ -141,7 +141,7 @@ A subgroup of order $40$ would have index $3$. So the index of its core would be
 
 ## What to take with you
 
-- If you know a subgroup, let the group move its cosets, and compare the order of the group with $n!$. If the group does not fit, it has a normal subgroup other than $\lbrace e \rbrace$ and itself.
+- If you know a subgroup of finite index $n > 1$, let the group move its cosets, and compare the order of the group with $n!$. If the group does not fit, it has a normal subgroup other than $\lbrace e \rbrace$ and itself.
 - To use Lagrange's theorem, look for the group in which it says something. Here it was $S_n$.
 - When a number is squeezed between two conditions, list what they allow. Then ask which of these values really occur.
 

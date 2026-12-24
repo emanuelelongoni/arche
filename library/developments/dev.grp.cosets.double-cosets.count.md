@@ -70,7 +70,7 @@ ways. If $H$ and $K$ are finite, then
 $$|HgK| = \frac{|H| \cdot |K|}{|H \cap gKg^{-1}|} .$$
 :::
 
-Let us call $H \cap gKg^{-1}$ the overlap at $g$. A piece is small if the overlap is large. In the opening example $K$ is $H$. At $e$ the overlap is $H$ itself, with two elements. At $(1\,3)$ the conjugate is $\lbrace e, (2\,3) \rbrace$, and the overlap is $\lbrace e \rbrace$. The sizes are $4/2$ and $4/1$.
+Let us call $H \cap gKg^{-1}$ the overlap at $g$. If $H$ and $K$ are finite, a piece is small when the overlap is large. In the opening example $K$ is $H$. At $e$ the overlap is $H$ itself, with two elements. At $(1\,3)$ the conjugate is $\lbrace e, (2\,3) \rbrace$, and the overlap is $\lbrace e \rbrace$. The sizes are $4/2$ and $4/1$.
 
 Any element $agb$ of $HgK$, with $a$ in $H$ and $b$ in $K$, can take the place of $g$. It gives the same double coset, since $Ha = H$ and $bK = K$. So if $H$ and $K$ are finite, the number of elements in the overlap must stay the same. What about the overlap itself?
 
@@ -102,7 +102,7 @@ How many pairs leave $g$ in its place?
 
 ::check check-05
 
-So the stabiliser of $g$ has as many elements as the overlap at $g$. The number of pairs divided by this is the size of the orbit, and we have found the formula for $|HgK|$ a second time.
+So the stabiliser of $g$ has as many elements as the overlap at $g$. If $H$ and $K$ are finite, the number of pairs divided by this is the size of the orbit, and we have found the formula for $|HgK|$ a second time.
 
 Orbits of one action may have different sizes. So there is no reason why double cosets should be equally large. That the cosets of a subgroup are, had to be proved: multiplication by a suitable element $a$ of $G$ carries a coset $gK$ to any other. But it carries $HgK$ to $aHgK$, and this need not be a double coset of $H$ and $K$.
 
@@ -158,13 +158,15 @@ Suppose that $K$ is normal in $G$. What can you say about the sizes? And if $H$ 
 If $K$ is normal, then $gKg^{-1} = K$. Every overlap is $H \cap K$, so all pieces have the same size.
 
 If $H$ is normal, then $H = gHg^{-1}$, and the overlap at $g$ is $gHg^{-1} \cap gKg^{-1} = g(H \cap K)g^{-1}$. This may change with $g$, but it always has as many elements as $H \cap K$. So again all pieces have the same size.
+
+This was for finite $H$ and $K$. One can also see it without counting, and then it is true in every group. If $K$ is normal, then $HgK = HKg$, and if $H$ is normal, then $HgK = gHK$. So every piece is carried to $HK$ by multiplication with one element.
 :::
 
 ## What to take with you
 
 - When an argument works for a product $hk$, try it for $hgk$. Carry the argument through and see where $g$ enters. Here it changed $K$ into $gKg^{-1}$, and nothing else.
 - If a set is cut into pieces, ask whether something carries each piece to each other one. If nothing does, the pieces may differ in size, and you have to add.
-- A double coset can be seen as an orbit: of $H \times K$ on the elements of $G$, or of $H$ on the cosets of $K$. In the second picture there are fewer points to follow.
+- A double coset can be seen in two ways through an action: as an orbit of $H \times K$ on the elements of $G$, or as the union of the cosets in one orbit of $H$ on the cosets of $K$. In the second picture there are fewer points to follow.
 
 ## Problems
 

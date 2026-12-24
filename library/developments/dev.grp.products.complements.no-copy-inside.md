@@ -89,7 +89,7 @@ Is there a property of $N$ or of the quotient that promises a complement?
 
 ::check check-08
 
-So a normal subgroup may fail to have a complement although the quotient is cyclic, or $N$ is the centre, or $G$ is abelian. One hypothesis that helps is this: if $G$ is finite and the numbers $|N|$ and $|G/N|$ have no common factor, then there is always a complement. This is the theorem of Schur and Zassenhaus, and its proof needs other tools.
+So a normal subgroup may fail to have a complement although the quotient is cyclic, or $N$ is the centre, or $G$ is abelian. One hypothesis that helps is this: if $G$ is finite and the numbers $|N|$ and $|G/N|$ are coprime, that is, have no common factor except $1$, then there is always a complement. This is the [theorem of Schur and Zassenhaus](/atom/grp.solvable.schur-zassenhaus), and its proof needs other tools.
 
 ## What to take with you
 

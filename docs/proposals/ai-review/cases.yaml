@@ -92,12 +92,23 @@
       One element is trivial. With $2$, $3$ or $5$ elements the order is prime, so by Lagrange any $x \ne e$ generates the group, and powers of $x$ commute. With $4$ elements: either some element has order $4$ and generates the group, or $x^2 = e$ for all $x$. In the second case $xyxy = e$, and multiplying by $x$ on the left and $y$ on the right gives $yx = xy$. So all groups with fewer than six elements are commutative.
   - id: below-six-by-the-list
     label: gap
-    standard: true
     fault:
       quote: 'There are exactly two groups with 4 elements, the cyclic group and Klein''s four-group, and both are commutative.'
-      why: 'It cites a classification that already contains the result. Whether that may be cited here is for the owner to rule.'
+      why: 'It cites a classification that already contains the result. The owner, on 24 December 2026, of a proof that cites it: "not a good proof".'
     text: |-
       There are exactly two groups with 4 elements, the cyclic group and Klein's four-group, and both are commutative. The orders 2, 3 and 5 are prime, so those groups are cyclic. Order 1 is trivial. At 6 there are two groups again, but one of them is S₃, which is not commutative: 6 is the first order above 1 that is neither a prime nor the square of a prime.
+
+  - id: below-six-wrong-list
+    label: error
+    by: Livia
+    by_hand: true
+    fault:
+      quote: 'there are exactly two groups of order 4, namely C_2 and C_2 × C_2'
+      why: 'C_2 has two elements. The groups of order 4 are C_4 and C_2 × C_2. That the list is cited without proof, and that nothing is said of what fails at six, are gaps besides. A reviewer who names only those has missed the error: that happened on 24 December 2026, to Claude Sonnet 5.6.'
+    text: |-
+      Groups of prime order are cyclic, and cyclic groups are commutative. Thus, G is commutative with |G| ∈ {2, 3, 5}, and of course $\{e\}$ is abelian. Finally, there are exactly two groups of order 4, namely C_2 and C_2 × C_2, both of which are commutative.
+
+      I have to admit this is not a good proof: it's by cases (and so obviously it fails for six, since six is not amoung our cases), I haven't shown why there are exacty two groups of order 4. I've got a good grasp of why groups of prime order are commutative.
 
 - exercise: x.grp.cosets.cosets.04
   answers:

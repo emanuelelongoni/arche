@@ -51,6 +51,7 @@ test("a review is compared with the known fault", () => {
   const say = (quote: string, kind: "error" | "unclear" = "error") => ({ used, outcome: "error" as const, remarks: [{ kind, quote, text: "t" }] });
   assert.equal(foundBy(known, say("is odd")), "placed");
   assert.equal(foundBy(known, say("Three.")), "elsewhere");
+  assert.equal(foundBy({ ...known, by_hand: true }, say("is odd")), "elsewhere");
   assert.equal(foundBy(known, say("")), "elsewhere");
   assert.equal(foundBy(known, say("is odd", "unclear")), "missed");
   assert.equal(foundBy(known, { used, outcome: "none", remarks: [] }), "missed");

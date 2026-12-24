@@ -11,6 +11,8 @@ export const PRICES: Record<string, [number, number]> = {
 export interface Known {
   label: "sound" | "gap" | "error";
   text: string;
+  /** The passage of the fault has another fault too: a program cannot tell which one was meant. */
+  by_hand?: boolean;
   fault?: { quote?: string; missing?: string; why?: string };
 }
 /**
@@ -25,7 +27,7 @@ export function foundBy(known: Known, said: Judged): Found {
   if (known.label === "sound") return objections.length ? "objected" : "clear";
   if (!objections.length) return "missed";
   const quote = known.fault?.quote;
-  if (quote === undefined) return "elsewhere";
+  if (quote === undefined || known.by_hand) return "elsewhere";
   const from = known.text.indexOf(quote);
   const overlaps = objections.some((r) => {
     const at = r.quote ? known.text.indexOf(r.quote) : -1;

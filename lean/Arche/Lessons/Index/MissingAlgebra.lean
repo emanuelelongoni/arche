@@ -29,6 +29,10 @@ import Arche.Lessons.MissingAlgebra.Linear.ExponentialParts
 import Arche.Lessons.MissingAlgebra.Linear.QR
 import Arche.Lessons.MissingAlgebra.Linear.QRExample
 import Arche.Lessons.MissingAlgebra.Linear.TriangularPermutation
+import Arche.Lessons.MissingAlgebra.Liouville.EgGaussian
+import Arche.Lessons.MissingAlgebra.Liouville.Exponential
+import Arche.Lessons.MissingAlgebra.Liouville.Poles
+import Arche.Lessons.MissingAlgebra.Liouville.Theorem
 import Arche.Lessons.MissingAlgebra.Modules.Bernstein
 import Arche.Lessons.MissingAlgebra.Modules.Condition
 import Arche.Lessons.MissingAlgebra.Modules.Dedekind
@@ -38,6 +42,12 @@ import Arche.Lessons.MissingAlgebra.Modules.EgTriangular
 import Arche.Lessons.MissingAlgebra.Modules.Goldie
 import Arche.Lessons.MissingAlgebra.Modules.PolynomialRings
 import Arche.Lessons.MissingAlgebra.Modules.WeylSize
+import Arche.Lessons.MissingAlgebra.Parameters.AbelRuffini
+import Arche.Lessons.MissingAlgebra.Parameters.EgSpecialise
+import Arche.Lessons.MissingAlgebra.Parameters.FalseFormula
+import Arche.Lessons.MissingAlgebra.Parameters.Hilbert
+import Arche.Lessons.MissingAlgebra.Parameters.Loops
+import Arche.Lessons.MissingAlgebra.Parameters.NoFormula
 import Arche.Lessons.MissingAlgebra.Primary.Decomposition
 import Arche.Lessons.MissingAlgebra.Primary.EgIntegerPolynomials
 import Arche.Lessons.MissingAlgebra.Primary.EgTwoDecompositions

@@ -1,0 +1,23 @@
+id: nt.sumsets.bogolyubov
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Four summands remove the irregularities
+gist: The set of all a+b-c-d contains every element on which a few characters are close to 1.
+body: |-
+  Let $G$ be a finite abelian group, written additively, let $A\subseteq G$ be not empty, and let $\alpha=\frac{|A|}{|G|}$. Let $2A-2A$ be the set of all $a+b-c-d$ with $a,b,c,d\in A$.
+
+  (Bogolyubov) There is a set $\Gamma$ of characters of $G$ with $1\le|\Gamma|\le\frac1{\alpha^2}$ such that $2A-2A$ contains every $x\in G$ with $\operatorname{Re}\chi(x)\ge0$ for all $\chi\in\Gamma$.
+
+  So for $G=\mathbb Z/N$ the set $2A-2A$ contains a Bohr set $B(\Gamma',\frac14)$ with $1\le|\Gamma'|\le\frac1{\alpha^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.transform
+  capability: read
+  reason: Know characters and the Fourier transform on a finite abelian group.
+- atom: nt.sumsets.bohr
+  capability: recognise
+  reason: Know Bohr sets in the integers modulo N.

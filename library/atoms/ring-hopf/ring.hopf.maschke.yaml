@@ -1,0 +1,29 @@
+id: ring.hopf.maschke
+kind: statement
+cluster: ring-hopf
+status: draft
+title: When are all modules semisimple?
+gist: Maschke's theorem holds for a Hopf algebra exactly if it has an integral whose counit is not zero.
+body: |-
+  Let $H$ be a Hopf algebra over a field $k$. The following are equivalent.
+
+  (a) For every left module $M$ over $H$ and every submodule $N\subseteq M$ there is a submodule $N'$ with $M=N\oplus N'$.
+
+  (b) There is a left integral $t$ in $H$ with $\varepsilon(t)=1$.
+
+  If the dimension of $H$ is finite, there is a left integral $t\ne0$, and it is unique up to a factor. So then the condition is $\varepsilon(t)\ne0$ for this $t$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.integral
+  capability: read
+  reason: Know the left integrals.
+- atom: ring.noncomm.semisimple
+  capability: read
+  reason: Know semisimple modules.
+relations:
+- relation: generalises
+  target: ring.noncomm.maschke
+  reason: For the group algebra of a finite group the integral $\sum_gg$ has the counit $|G|$.

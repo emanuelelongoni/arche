@@ -1,0 +1,27 @@
+id: nt.local-fields.hensel
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Lifting simple roots in a local field
+gist: A simple root in the residue field comes from exactly one root in the local field.
+body: |-
+  Let $K$ be a local field.
+
+  (a) Let $f\in\mathcal O[X]$ and $a\in\mathcal O$ with $f(a)\in\mathfrak p$ and $f'(a)\notin\mathfrak p$. Then there is exactly one $b\in\mathcal O$ with $f(b)=0$ and $b-a\in\mathfrak p$.
+
+  (b) The set $T$ of all $x\in K$ with $x^q=x$ has exactly $q$ elements. It is contained in $\mathcal O$ and has exactly one element in each class modulo $\mathfrak p$. The elements of $T$ different from $0$ form a cyclic group $\mu_{q-1}$ of order $q-1$.
+
+  (c) If $K$ has characteristic $p$, then $T$ is a subfield of $K$, and $T\to k$ is an isomorphism.
+
+  The elements of $T$ are called the *Teichmüller representatives*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.field
+  capability: read
+  reason: Know the ring of integers and the residue field.
+- atom: nt.padic.simple-root
+  capability: recognise
+  reason: Compare with the statement for $\mathbb Z_p$.

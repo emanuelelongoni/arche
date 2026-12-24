@@ -1,0 +1,79 @@
+id: logic.interactive.graph-isomorphism.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: Guess the question first
+gist: Someone who knows the question in advance can answer it without knowing the secret, and a wrong guess is simply
+  deleted.
+body: |-
+  *The idea*
+
+  A prover who can answer both questions about the same $H$ knows an isomorphism. The verifier hears only one answer, and this is a random permutation. The simulator chooses the question first and then a graph $H$ that fits. If the verifier asks the other question, it forgets this attempt and begins the round again.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $b=0$ we have $\tau(G_0)=\sigma(G_0)=H$. For $b=1$ we have $\tau(G_1)=\sigma\varphi^{-1}(G_1)=\sigma(G_0)=H$.
+
+  *Step 2.* Part (b) holds. In one round let $H$ be the graph that the prover has sent. If $G_0$ and $G_1$ are not isomorphic, then $H$ is isomorphic to at most one of them. So for at least one of the two values of $b$ there is no answer that is accepted. As $b$ is chosen after $H$ and uniformly, a round is accepted with probability at most $\frac12$. By [[logic.interactive.repetition]] all $t$ rounds are accepted with probability at most $2^{-t}$.
+
+  *Step 3.* If $G_1=\varphi(G_0)$ and everything that happened before the prover sends his graph in some round is fixed, then $H$ has the distribution of $\sigma(G_0)$ for a uniform $\sigma$, and for given $H$ and given new random choices $\omega$ of a verifier $V^*$ after $H$ the answer $\tau$ is uniform in the set of all permutations with $\tau(G_b)=H$, where $b$ is the question of $V^*$. The permutation $\sigma$ is new, so it is uniform. How $V^*$ makes his choices $\omega$ depends only on the past and on $H$. So for a given $H$ they are independent of $\sigma$, and $b$ is a function of $H$ and $\omega$. Under the condition that $H$ is sent and $\omega$ is chosen, $\sigma$ is therefore uniform in the set of the permutations with $\sigma(G_0)=H$. For $b=0$ this is the claim. For $b=1$ the map $\sigma\mapsto\sigma\varphi^{-1}$ is a bijection of this set onto the set of the $\tau$ with $\tau(G_1)=H$.
+
+  *Step 4.* For isomorphic graphs one can produce, without the prover and in two attempts on average, a triple $(H,\omega,\tau)$ with the distribution of Step 3. The simulator does the following. It chooses $b'\in\{0,1\}$ and a permutation $\tau$ independently and uniformly, and computes $H=\tau(G_{b'})$. Then it lets $V^*$ make his random choices $\omega$ after $H$ and compute his question $b$. A question other than $0$ and $1$ is read as $0$, as the prover does. If $V^*$ ends the conversation after $H$, this counts as $b=0$ too. If $b=b'$, the simulator writes down $H$, $\omega$ and $\tau$. Otherwise it forgets this attempt, with $\omega$, and tries again with new choices. We show that each attempt succeeds with probability $\frac12$, and that the triple that is written down has the distribution of Step 3. As $\tau(G_1)=\tau\varphi(G_0)$, and $\tau\varphi$ is uniform if $\tau$ is, the graph $H$ has for $b'=0$ and for $b'=1$ the same distribution as in Step 3. So $H$ and $b'$ are independent. The choices $\omega$ depend on $b'$ and $\tau$ only through $H$, so $b'$ is independent of the pair $(H,\omega)$. Hence for each value of this pair $b'$ is equal to $b$ with probability $\frac12$, and the condition of success does not change the distribution of the pair. For given $H$ and $\omega$ and under the condition of success, $\tau$ is uniform among the permutations with $\tau(G_b)=H$.
+
+  *Step 5.* Part (c) holds. The simulator carries out the algorithm of $V^*$ and makes his random choices for him. Whenever $V^*$ has to receive a graph, it produces $H$, the choices after it and $\tau$ as in Step 4. If $V^*$ ends the conversation after $H$, it writes down only what he has seen until then, without $\tau$. After $t$ rounds, or when $V^*$ ends, it stops. By Steps 3 and 4, applied to one round after the other, the result has the same distribution as the view of $V^*$. In each round it needs $2$ attempts on average, so at most $2t$ in all. In each attempt it carries out a part of the algorithm of $V^*$ and polynomially many further steps, and $t$ is bounded by a polynomial in $|x|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.graph-isomorphism
+requires:
+- atom: logic.interactive.repetition
+  capability: apply
+  reason: Multiply the probabilities of the rounds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: True claims
+- id: s2
+  output: Part (b) holds.
+  title: False claims
+- id: s3
+  output: If $G_1=\varphi(G_0)$ and everything that happened before the prover sends his graph in some round is fixed, then $H$ has the distribution of $\sigma(G_0)$ for a uniform $\sigma$, and for given $H$ and given new random choices $\omega$ of a verifier $V^*$ after $H$ the answer $\tau$ is uniform in the set of all permutations with $\tau(G_b)=H$, where $b$ is the question of $V^*$.
+  title: What is seen in one round
+  after:
+  - s1
+- id: s4
+  output: For isomorphic graphs one can produce, without the prover and in two attempts on average, a triple $(H,\omega,\tau)$ with the distribution of Step 3.
+  title: The simulator for one round
+- id: s5
+  output: Part (c) holds.
+  title: All rounds
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $\sigma$ is uniform and new in each round
+  used_in:
+  - s3
+  - s5
+- hypothesis: The verifier sends $b$ after he has received $H$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/IsomorphismZK.lean
+  declaration: Arche.Lessons.ZeroKnowledge.IsomorphismZK.graph_isomorphism
+  scope: 'All three parts. Part (c) is the full definition of perfect zero knowledge with polynomial-time machines,
+    for T(|x|) rounds with any polynomial T (constants included): for each verifier V* that chooses his next random
+    number, message or end in polynomial time from his view, one simulator has the output distribution of the view,
+    with states of polynomial length and a polynomial expected number of actions, each computed in polynomial time;
+    messages other than 1 count as the question 0, and V* may stop early. Condition (b) is proved as: states of
+    polynomial length, a polynomial expected number of actions, and each action a polynomial-time function of the
+    state; that the expected number of machine steps is then polynomial is one line of multiplication, given in
+    the header of PerfectZK.lean and not as a theorem. Parts (a) and (b) are proved for t rounds with graphs and
+    permutations as mathematical objects, not for messages written as words.'

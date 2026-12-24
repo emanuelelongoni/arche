@@ -1,0 +1,29 @@
+id: top.knots.code.twice
+kind: statement
+cluster: top-knots
+status: draft
+title: A strand pushed over itself
+gist: If a strand is pushed over a piece of itself, its code changes as if it got a kink and then a kink inside
+  the kink.
+body: |-
+  Let a code be given, and let $h$ and $h'$ be the ends of an edge.
+
+  (a) *A loop in the other direction.* Add a crossing $c$ with any $\varepsilon_c$ and replace the edge by
+  $$h-(c,1),\qquad h'-(c,0),\qquad (c,2)-(c,3).$$
+  The new code is related to the old one.
+
+  (b) *An edge over itself.* Add two crossings $a$ and $b$ with $\varepsilon_b=1-\varepsilon_a$ and replace the edge by
+  $$h-(a,0),\quad h'-(a,1),\quad (a,2)-(b,1),\quad (a,3)-(b,0),\quad (b,2)-(b,3).$$
+  The new code is related to the old one. The same is true with $h$ and $h'$ exchanged.
+
+  (c) *A free circle over itself.* Remove a free circle and add $a$ and $b$ as in (b), where now $(a,0)$ and $(a,1)$ are joined to each other. The new code is related to the old one.
+
+  If the code has directions, they are carried along.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.code
+  capability: read
+  reason: Know kinks and related codes.

@@ -1,0 +1,31 @@
+id: geo.blow-ups.eg-cusp
+kind: example
+cluster: geo-blow-ups
+status: draft
+title: The cusp needs one step, or three
+gist: The curve with the equation y² = x³ becomes smooth at once, but then it touches the exceptional curve.
+body: |-
+  *The cusp.* Let $F=y^2-x^3$. The order is $2$, and the lowest form is $y^2$. With $y=xt$
+  $$F(x,xt)=x^2(t^2-x).$$
+  So the strict transform is $t^2=x$, a smooth curve. It meets $E=\{x=0\}$ only at $t=0$. There it touches $E$: on the curve, which is parametrised by $t$, the function $x=t^2$ has a zero of order $2$. So the contact is $2$, and two more blow-ups are needed until the curve crosses only one exceptional curve and with different tangents. After the first of them three curves pass through one point with three different tangents. The second one separates them.
+
+  *A knot.* Let $F=y^2-x^2-x^3$. The lowest form $y^2-x^2$ has two zeros. With $y=xt$ we get $x^2(t^2-1-x)$. The strict transform is smooth and meets $E$ in the two points $t=1$ and $t=-1$. One blow-up separates the two branches, and each of them crosses $E$ with a different tangent.
+
+  *A sharper cusp.* For $F=y^2-x^{2k+1}$ with $k\ge1$ one gets $x^2(t^2-x^{2k-1})$. So exactly $k$ blow-ups make the curve smooth. In the normal form $a_2=-x^{2k+1}$, and the slope is $k+\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.blow-ups.resolution
+  capability: recognise
+  reason: See the steps for one curve.
+- atom: geo.blow-ups.crossings
+  capability: recognise
+  reason: Count the additional steps.
+lean:
+  path: lean/Arche/Lessons/GeoBlowUps/Cusp.lean
+  declaration: Arche.Lessons.GeoBlowUps.Cusp.cusp
+  scope: 'The three examples: the strict transforms, their points and orders, the contact 2 of the cusp and its
+    two further blow-ups in charts, the two transversal branches of the knot, and exactly k blow-ups with the slope
+    k + 1/2 for y^2 = x^(2k+1).'

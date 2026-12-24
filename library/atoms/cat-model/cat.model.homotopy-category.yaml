@@ -1,0 +1,25 @@
+id: cat.model.homotopy-category
+kind: statement
+cluster: cat-model
+status: draft
+title: The homotopy category has honest maps
+gist: Between good objects the arrows of the homotopy category are classes of maps up to homotopy, and weak equivalences
+  have inverses up to homotopy.
+body: |-
+  Let $\mathcal M$ be a model category, let $A$ be cofibrant and $X$ fibrant.
+
+  (a) Two arrows $f,g:A\to X$ are left homotopic if and only if they are right homotopic. This is an equivalence relation, written $\sim$. If $A'$ is cofibrant, $X'$ is fibrant, $u:A'\to A$ and $v:X\to X'$, then $f\sim g$ implies $vfu\sim vgu$.
+
+  (b) Let $X$ and $Y$ be both cofibrant and fibrant. An arrow $f:X\to Y$ is a weak equivalence if and only if there is $g:Y\to X$ with $gf\sim1_X$ and $fg\sim1_Y$.
+
+  (c) Let $\mathcal M_{cf}/{\sim}$ be the category of the objects that are cofibrant and fibrant, with the classes of arrows. The functor $\mathcal M_{cf}/{\sim}\to\operatorname{Ho}(\mathcal M)$ is an equivalence. In particular the arrows between two objects of $\operatorname{Ho}(\mathcal M)$ form a set if those of $\mathcal M$ do.
+
+  For simplicial sets (c) says that the homotopy category consists of the Kan complexes with the homotopy classes of maps.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.model.category
+  capability: read
+  reason: All notions are defined there.

@@ -1,0 +1,72 @@
+id: top.bundles.line-classes.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Turning numbers along edges cancel
+gist: The turning of a section along the border of a triangle is a sum over edges, and in a tetrahedron every edge
+  is used twice.
+body: |-
+  *The argument*
+
+  By [[top.bundles.homotopy]] (c) every line bundle over a simplex is trivial. So the sections without zeros exist, and they are functions with values in $K\setminus\{0\}$ after the choice of one of them. As $\mathbb C\setminus\{0\}$ is path connected, a section over a path can be chosen with prescribed values at both ends in the complex case.
+
+  *Step 1.* Part (a) holds for real line bundles. The section $s$ is unique up to a positive function, since a function without zeros on an interval does not change its sign. Let $\tau:\Delta^2\to Y$ and take a section $s$ of $\tau^*L$ without zeros. For each corner $e_i$ let $u_i\in\mathbb F_2$ be $0$ or $1$, according to the sign of the quotient of $e(\tau(e_i))$ and $s$. On the edge from $e_i$ to $e_j$ we have $w=u_j-u_i$. So $(\delta w)(\tau)=(u_2-u_1)-(u_2-u_0)+(u_1-u_0)=0$. If $e$ is replaced by $e'=he$ with a function $h:Y\to\mathbb R\setminus\{0\}$, and $v(y)\in\mathbb F_2$ is $0$ for $h(y)>0$ and $1$ otherwise, then $w'=w+\delta v$. An isomorphism of line bundles transports the choices.
+
+  *Step 2.* Part (a) holds for complex line bundles. For a path $h:[0,1]\to\mathbb C\setminus\{0\}$ let $\ell(h)\in\mathbb C$ be $\frac1{2\pi i}$ times the change of a continuous logarithm of $h$ along the path. It is additive for products of functions, and the winding number of a closed path is the sum of $\ell$ over its pieces. Another section $s'=gs$ of $\tau^*L$ changes $h$ by the factor $g^{-1}$, which is defined on $\Delta^2$ and has the winding number $0$. So $n(\tau)$ is well defined. Let $\tau:\Delta^3\to Y$, and let $s$ be a section of $\tau^*L$ without zeros. For each edge of $\Delta^3$ let $\ell$ be the number for the quotient of the chosen section and $s$. So $\ell$ is a function on the edges, and $n$ is $\delta\ell$ on the four faces. So $(\delta n)(\tau)=(\delta\delta\ell)(\tau)=0$. Now let $e'$ and $s'_\sigma$ be other choices, $e'(y)=h(y)e(y)$ and $s'_\sigma=h_\sigma s_\sigma$. For each $y$ choose $\lambda(y)\in\mathbb C$ with $e^{2\pi i\lambda(y)}=h(y)$. For a path $\sigma$ the number $m(\sigma)=\ell(h_\sigma)-\lambda(\sigma(e_1))+\lambda(\sigma(e_0))$ is an integer, because $h_\sigma$ goes from $h(\sigma(e_0))$ to $h(\sigma(e_1))$. For $\tau:\Delta^2\to Y$ the difference $n'(\tau)-n(\tau)$ is the sum of the $\ell(h_\sigma)$ over the border, and the terms with $\lambda$ cancel. So $n'=n+\delta m$.
+
+  *Step 3.* Part (b) holds. The choices for $L$ give choices for $\varphi^*L$, with $(\varphi^*e)(y)=e(\varphi(y))$ and the section $s_{\varphi\sigma}$ for $\sigma$. With them the cocycle of $\varphi^*L$ is $\varphi^*$ of that of $L$. If $L$ is trivial, take the values of one section without zeros on $Y$ as $e$ and $s_\sigma$. Then the cocycles are $0$.
+
+  *Step 4.* Part (c) holds for $\mathbb{RP}^1$. The loop $\sigma$ sends the point $(1-t,t)$ of $\Delta^1$ to the line through $(\cos\pi t,\sin\pi t)$. It goes once around the circle $\mathbb{RP}^1$, so it generates $H_1(\mathbb{RP}^1;\mathbb F_2)$. The section $(\cos\pi t,\sin\pi t)$ of $\sigma^*\gamma$ starts with $(1,0)$ and ends with $-(1,0)$. So $w_1(\gamma)$ has the value $1$ on this cycle. Over the field $\mathbb F_2$ a class in $H^1$ is determined by its values on $H_1$: a cocycle that is $0$ on all cycles is a linear function of the boundary, and this function extends to all chains of degree $0$. So $H^1(\mathbb{RP}^1;\mathbb F_2)$ has two elements, and $w_1(\gamma)$ generates it.
+
+  *Step 5.* Part (c) holds for $\mathbb{CP}^1$. By [[top.bundles.eg-lines]] we may take $S^2$ and the bundle $E_p$ with sections $s_+$ and $s_-$ without zeros over the closed hemispheres $D_+$ and $D_-$ and $s_-=\bar z\,s_+$ on the equator $|z|=1$. The map $x\mapsto$ line of $p(x)$ has near the north pole the coordinate $\frac z{1+x_3}$, so it carries the orientation of $S^2$ by the outer normal to that of $\mathbb{CP}^1$. Let $\tau_+:\Delta^2\to D_+$ and $\tau_-:\Delta^2\to D_-$ be homeomorphisms that agree on $\partial\Delta^2$ and run through the equator in the positive direction there. Then $\tau_+-\tau_-$ is a cycle. We have $H_2(S^2)\cong H_2(S^2,D_-)\cong H_2(D_+,S^1)$ by the sequence of the pair and by excision. For the excision one first enlarges $D_-$ to $D'_-=\{x_3<\frac12\}$, which can be deformed to $D_-$, and then leaves out the closed set $\{x_3\le-\frac12\}$, which lies in the open set $D'_-$. The two spaces $\{x_3>-\frac12\}$ and $\{|x_3|<\frac12\}$ that remain can be deformed to $D_+$ and to $S^1$, so by the sequences of the pairs and [[mod.exact.five]] their pair has the homology of $(D_+,S^1)$. So the class of $\tau_+$ generates the last module. So $\tau_+-\tau_-$ is the class of $S^2$ with this orientation. Let $b$ be the section given by the choices on the equator. The value of the cocycle on $\tau_+-\tau_-$ is the winding number of $b/s_+$ minus that of $b/s_-$, that is, the winding number of $s_-/s_+=\bar z$. This is $-1$. By [[top.singular.cohomology]] $H^2(S^2;\mathbb Z)\cong H^2(S^2,D_-;\mathbb Z)\cong\mathbb Z$. If $g$ is a generator and $c_1(\gamma)=rg$, then $-1$ is $r$ times the value of $g$. So $r=\pm1$, and $c_1(\gamma)$ is a generator. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.bundles.line-classes
+requires:
+- atom: top.bundles.homotopy
+  capability: apply
+  reason: Over a simplex every bundle is trivial.
+- atom: top.loops.degree
+  capability: apply
+  reason: It gives the winding number of a closed path.
+- atom: top.bundles.eg-lines
+  capability: apply
+  reason: It computes the gluing map of the bundle of lines.
+- atom: top.singular.excision
+  capability: apply
+  reason: It shows which cycle generates the homology of the sphere.
+- atom: top.singular.cohomology
+  capability: apply
+  reason: It gives the cohomology of the sphere from that of a pair.
+- atom: mod.exact.five
+  capability: apply
+  reason: It compares the homology of a pair with that of a slightly larger one.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds for real line bundles.
+- id: s2
+  output: Part (a) holds for complex line bundles.
+- id: s3
+  output: Part (b) holds.
+- id: s4
+  output: Part (c) holds for $\mathbb{RP}^1$.
+- id: s5
+  output: Part (c) holds for $\mathbb{CP}^1$.
+lean:
+  path: lean/Arche/Lessons/CharacteristicClasses/LineClasses.lean
+  declaration: Arche.Lessons.CharacteristicClasses.LineClasses.certificate
+  scope: 'Parts (a), (b) and (c) in full, by Steps 1 to 5, spread over Turning, RealClass, ComplexCount, ComplexClass,
+    Lines, Disc, Dual and LineClasses in the same folder: w(σ) and n(τ) exist and do not depend on the auxiliary
+    sections, every cochain of these values is a cocycle, its class does not depend on the choices, on isomorphism
+    or on pullback, and it is 0 for trivial bundles; w₁(γ) and c₁(γ) generate H¹(ℝP¹;𝔽₂) ≅ 𝔽₂ and H²(ℂP¹;ℤ) ≅ ℤ.
+    The orientation of ℂP¹ enters as an explicit cycle: c₁(γ) has the value -1 on [1:D] - [conj D:1] for every continuous
+    D from the triangle to ℂ that has |D| = 1 on the border and winds once around 0 there in the positive direction
+    (such a D into the closed disc is constructed), so τ₊ covers the disc of the holomorphic coordinate positively.
+    Differences: ℓ is the change of a real angle and not of a complex logarithm (its real part); the loop and the
+    cycle are shown to generate the homology by the values of the cocycles on them, with the homology of the spheres
+    and explicit homeomorphisms of ℝP¹ and ℂP¹ with spheres, and not by excision to (D₊,S¹).'

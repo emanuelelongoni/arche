@@ -1,0 +1,25 @@
+id: comb.expanders.boundary
+kind: statement
+cluster: comb-expanders
+status: draft
+title: A gap forbids bottlenecks
+gist: In a graph with a gap many edges leave every set that contains at most half of the vertices, and any two vertices
+  are close to each other.
+body: |-
+  Let $\rho$ be a labelled graph of degree $D$ on a set $V$ with $N\ge2$ vertices, and $\lambda=\lambda(\rho)$.
+
+  (a) Let $S\subseteq V$ with $0<|S|\le\frac N2$. The number of the pairs $(v,i)$ with $v\in S$ whose edge leads to a vertex outside $S$ is at least $\frac{1-\lambda}2D|S|$.
+
+  (b) If $k\ge1$ and $\lambda^k<\frac1N$, one can go from any vertex to any vertex in exactly $k$ steps along edges.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.expanders.graph
+  capability: read
+  reason: Know the operator of a labelled graph and its gap.
+relations:
+- relation: same-idea-as
+  target: comb.spectra.cheeger
+  reason: This is the easy half of that inequality, for graphs with multiple edges.

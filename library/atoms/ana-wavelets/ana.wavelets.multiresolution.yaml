@@ -1,0 +1,24 @@
+id: ana.wavelets.multiresolution
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: From a scaling function to a wavelet
+gist: The details that one level of a multiresolution analysis adds to the one before are spanned by translates
+  of a single function.
+body: |-
+  Let $(V_j)$ be a multiresolution analysis with the scaling function $\varphi$. There are uniquely determined numbers $h_n$ with $\sum|h_n|^2<\infty$ and
+  $$\varphi(x)=\sqrt2\sum_{n\in\mathbb Z}h_n\,\varphi(2x-n),$$
+  where the series converges in $L^2(\mathbb R)$. Let
+  $$\psi(x)=\sqrt2\sum_{n\in\mathbb Z}(-1)^n\,\overline{h_{1-n}}\;\varphi(2x-n).$$
+
+  (a) For each $j$ the $\varphi_{j,k}$ and the $\psi_{j,k}$ with $k\in\mathbb Z$ together are an orthonormal basis of $V_{j+1}$.
+
+  (b) $\psi$ is a wavelet: the $\psi_{j,k}$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$. (Mallat, Meyer)
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.scaling
+  capability: read
+  reason: Know multiresolution analyses and wavelets.

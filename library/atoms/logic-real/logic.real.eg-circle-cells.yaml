@@ -1,0 +1,45 @@
+id: logic.real.eg-circle-cells
+kind: example
+cluster: logic-real
+status: draft
+title: The cells of a circle
+gist: The plane is cut into thirteen cells such that a circle and its disc are unions of some of them.
+body: |-
+  Let $A=\{(y,x)\in\mathbb R^2:x^2+y^2=1\}$ and $B=\{(y,x):x^2+y^2<1\}$. Both are described by $p(y,x)=x^2+y^2-1$.
+
+  *The parameter line*
+
+  For $|y|>1$ the polynomial $p(y,\cdot)$ has no real root, for $|y|=1$ it has the root $0$, and for $|y|<1$ the two roots $\pm\sqrt{1-y^2}$. We cut the line into the five cells
+  $$y<-1,\qquad y=-1,\qquad-1<y<1,\qquad y=1,\qquad y>1.$$
+
+  *The cells of the plane*
+
+  Over $y<-1$ and over $y>1$ there is one strip each, a half-plane. Over $y=-1$ and over $y=1$ there are three cells each: the point $(\pm1,0)$ and the two open half-lines above and below it. Over $-1<y<1$ there are five cells: the graphs of $\sqrt{1-y^2}$ and $-\sqrt{1-y^2}$, the part between them, and the parts above and below. Together these are $1+3+5+3+1=13$ cells.
+
+  The circle $A$ consists of four of them: two points and two arcs. The disc $B$ is one cell.
+
+  *What the derivative adds*
+
+  The proof of [[logic.real.cells]] also uses the derivative $2x$ with the root $0$. Then the segment $x=0$ cuts the disc, and the two half-planes outside are cut by the line $x=0$ too. There are more cells than necessary, but the pieces found before are unions of the new ones.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.real.cells
+  capability: recognise
+  reason: Follow the roots of one polynomial over the line of its parameter.
+parts:
+- id: the-parameter-line
+  title: The parameter line
+- id: the-cells-of-the-plane
+  title: The cells of the plane
+- id: what-the-derivative-adds
+  title: What the derivative adds
+lean:
+  path: lean/Arche/Lessons/TypesAndTruth/CircleCells.lean
+  declaration: Arche.Lessons.TypesAndTruth.CircleCells.circleCells
+  scope: The roots for each y, the five cells of the line, the thirteen explicit cells of the plane as a cell decomposition
+    with 1, 3, 5, 3, 1 cells over the cells of the line, the circle as the union of four and the disc as one of
+    them. With the root of the derivative one gets a decomposition into nineteen cells that contains the parts of
+    the line x = 0 and refines the first one.

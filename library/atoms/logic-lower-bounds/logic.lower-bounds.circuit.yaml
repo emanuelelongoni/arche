@@ -1,0 +1,16 @@
+id: logic.lower-bounds.circuit
+kind: definition
+cluster: logic-lower-bounds
+status: draft
+title: Circuits with small gates
+gist: A circuit computes a function by a list of steps, each of which combines two bits found before.
+body: |-
+  Let $n\ge1$. A *circuit with $s\ge1$ gates* for the variables $x_1,\ldots,x_n$ is a list $g_1,\ldots,g_s$. Each *gate* $g_i$ consists of a function $\beta:\{0,1\}^2\to\{0,1\}$ and of two entries $u$ and $v$ of the list $x_1,\ldots,x_n,g_1,\ldots,g_{i-1}$, which may be equal. For an input in $\{0,1\}^n$ the value of $g_i$ is $\beta(u,v)$, computed from the values of $u$ and $v$. The circuit *computes* the function $f:\{0,1\}^n\to\{0,1\}$ whose value is that of the last gate $g_s$.
+
+  There are $16$ functions $\beta$, among them the conjunction, the disjunction, the sum mod $2$, the negation of $u$ and the two constants.
+
+  The value of a gate may be used several times. For each length $n$ of the input one has another circuit, and nothing is said about how to find it.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

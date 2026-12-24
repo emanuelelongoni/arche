@@ -1,0 +1,24 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-02
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.image
+capability: apply
+form: number
+question: |-
+  Find the integer from $0$ to $35$ that has the remainder $5$ on division by $12$ and the remainder $11$ on division by $18$.
+number:
+  answer: 29
+explanation: |-
+  The difference is $5 - 11 = -6 = 12 - 18$. So $i = 12$ and $j = -18$, and $x = 5 - 12 = 11 - 18 = -7$. The solutions are the numbers $-7 + 36k$, because the common multiples of $12$ and $18$ are the multiples of $36$. The one from $0$ to $35$ is $29 = 2 \cdot 12 + 5 = 18 + 11$.
+
+  With the wrong sign, $r + i = 17$, the remainder modulo $12$ is right, but modulo $18$ it is $17$.
+lean:
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check02.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check02.certificate
+  scope: >-
+    29 is the only integer from 0 to 35 with the two remainders, and the solutions among all integers are
+    exactly the numbers -7 + 36k. The splitting of the difference, the common multiples of 12 and 18, and that
+    17 has the remainder 17 modulo 18 are proved too.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

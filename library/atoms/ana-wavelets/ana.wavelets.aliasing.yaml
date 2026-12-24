@@ -1,0 +1,27 @@
+id: ana.wavelets.aliasing
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: What sampling does to high frequencies
+gist: If a signal has frequencies outside the allowed band, sampling moves them into the band.
+body: |-
+  Let $g\in L^1(\mathbb R)$ and $f(x)=\int_{\mathbb R}g(\xi)e^{2\pi ix\xi}\,d\xi$. Let $s(x)=\frac{\sin\pi x}{\pi x}$ and $s(0)=1$. For almost all $\xi\in[-\frac12,\frac12]$ the series $G(\xi)=\sum_{m\in\mathbb Z}g(\xi+m)$ converges absolutely. Suppose that $\int_{-1/2}^{1/2}|G|^2<\infty$.
+
+  (a) The series $f^*(x)=\sum_{n\in\mathbb Z}f(n)\,s(x-n)$ converges uniformly, and
+  $$f^*(x)=\int_{-1/2}^{1/2}G(\xi)\,e^{2\pi ix\xi}\,d\xi.$$
+  So $f^*(n)=f(n)$ for all integers $n$, and the frequency $\xi+m$ of $f$ appears in $f^*$ as the frequency $\xi$.
+
+  (b) For all $x\in\mathbb R$
+  $$|f(x)-f^*(x)|\le2\int_{|\xi|>1/2}|g(\xi)|\,d\xi.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.sampling
+  capability: read
+  reason: Know the sampling theorem for functions with frequencies in the band.
+relations:
+- relation: generalises
+  target: ana.transform.sampling
+  reason: There the frequencies outside the band are absent, and there is no error.

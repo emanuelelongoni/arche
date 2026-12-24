@@ -1,0 +1,22 @@
+id: ana.sparse.coherence-recovery
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Small coherence gives recovery
+gist: If the columns are almost perpendicular, one inequality between two numbers guarantees that sparse vectors
+  are recovered.
+body: |-
+  Let $n\ge2$, let $A$ be a real $m$ by $n$ matrix whose columns have length $1$, and let $s\ge1$ be an integer with
+  $$(2s-1)\,\mu(A)<1.$$
+  Then every $s$-sparse $x\in\mathbb R^n$ is recovered: if $z\ne x$ and $Az=Ax$, then $\|z\|_1>\|x\|_1$. In particular $x$ is the only $s$-sparse vector with its measurements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.coherence
+  capability: read
+  reason: The hypothesis is a bound for the coherence.
+- atom: ana.sparse.setting
+  capability: read
+  reason: The conclusion speaks of recovery by the smallest sum.

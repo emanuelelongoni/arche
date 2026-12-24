@@ -1,0 +1,64 @@
+id: x.ana.plane-flows.van-der-pol.solution
+kind: solution
+cluster: ana-plane-flows
+status: draft
+title: From strong to weak friction
+gist: The friction has the shape that the theorem on one limit cycle needs, and in rotating coordinates the equation
+  has the form that is needed for averaging.
+body: |-
+  *The answer*
+
+  For (a) use $F(x)=\mu\bigl(\frac{x^3}3-x\bigr)$ in the theorem of Liénard. For (b) the coordinates $p,q$ change slowly, and on the line $q=0$ the averaged equation is the equation for $r$. The averaged amplitude $r(\tau)$ tends to $2$ for $\tau\to\infty$, since it is monotone and its limit is positive and a zero of the right side.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F(x)=\mu\bigl(\frac{x^3}3-x\bigr)$. Then $F'(x)=-\mu(1-x^2)$. The function $F$ is odd, negative for $0<x<\sqrt3$ and positive for $x>\sqrt3$. It is increasing for $x\ge1$ and tends to $\infty$. So [[ana.plane-flows.lienard]] applies with $a=\sqrt3$ to the system $x'=y-F(x)$, $y'=-x$. The map $(x,x')\mapsto(x,x'+F(x))$ is continuous and bijective with a continuous inverse, and it carries the solutions of the equation to the solutions of this system. So closed orbits and limit sets correspond to each other. It remains to show that the distance $d(t)$ from a solution to its limit set $\gamma$ tends to $0$. Suppose that there is $\varepsilon>0$ with $d(t)\ge\varepsilon$ for arbitrarily large $t$. There are also arbitrarily large $t$ with $d(t)<\varepsilon$, because $\gamma$ is the limit set. As $d$ is continuous, there are $t_k\to\infty$ with $d(t_k)=\varepsilon$. The points at the distance $\varepsilon$ from the compact set $\gamma$ form a compact set. So a subsequence of these points of the solution converges to a point at the distance $\varepsilon$ from $\gamma$. This point is in the limit set by the definition in [[ana.plane-flows.flow]], a contradiction.
+
+  *Step 2.* For $p$ and $q$ as in the hint the equation is equivalent to
+  $$p'=-\mu\,g\sin t,\qquad q'=\mu\,g\cos t,\qquad g=(1-x^2)\,x',$$
+  where $x$ and $x'$ are expressed by $t,p,q$. From $x=p\cos t+q\sin t$ and $x'=-p\sin t+q\cos t$ we get $p'\cos t+q'\sin t=0$ and $-p'\sin t+q'\cos t=x''+x=\mu g$. Solve for $p'$ and $q'$. The right sides are $\mu$ times functions of $t,p,q$ with the period $2\pi$ in $t$. They are polynomials in $p,q,\cos t,\sin t$. At $t=0$ we have $p=r_0$ and $q=0$.
+
+  *Step 3.* Part (b) holds. We compute the average at the points $(p,q)=(r,0)$. There $x=r\cos t$, $x'=-r\sin t$ and
+  $$-g\sin t=r\sin^2t-r^3\sin^2t\cos^2t,\qquad g\cos t=-r\sin t\cos t+r^3\sin t\cos^3t.$$
+  The mean values over a period are $\frac r2-\frac{r^3}8$ and $0$, because $\sin^2t\cos^2t=\frac14\sin^22t$ has the mean value $\frac18$. So $\xi(\tau)=(r(\tau),0)$ is a solution of the averaged system. The function $r$ exists for all $\tau\ge0$, since it stays between $r_0$ and $2$. By [[ana.plane-flows.averaging]] $|p(t)-r(\mu t)|+|q(t)|\le C\mu$ for small $\mu$ and $0\le t\le\frac L\mu$. As $x=p\cos t+q\sin t$, the claim follows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.plane-flows.van-der-pol
+requires:
+- atom: ana.plane-flows.lienard
+  capability: apply
+  reason: Get one closed orbit for every strength of the friction.
+- atom: ana.plane-flows.flow
+  capability: apply
+  reason: Conclude that the solutions come close to the closed orbit.
+- atom: ana.plane-flows.averaging
+  capability: apply
+  reason: Approximate the slow change of the amplitude.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One closed orbit
+- id: s2
+  output: For $p$ and $q$ as in the hint the equation is equivalent to $p'=-\mu\,g\sin t,\qquad q'=\mu\,g\cos t,\qquad
+    g=(1-x^2)\,x'$.
+  title: Rotating coordinates
+- id: s3
+  output: Part (b) holds.
+  title: The average
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/VanDerPol.lean
+  declaration: Arche.Lessons.PlaneFlows.VanDerPol.vanDerPol
+  scope: (a) For every μ > 0 the system for (x, x') has exactly one closed orbit, and every solution except 0 exists
+    for all t ≥ 0, has it as limit set and has a distance to it that tends to 0. (b) The function r exists on [0,
+    ∞), and for every L > 0 there are C and μ₀ with |x_μ(t) - r(μt) cos t| ≤ Cμ as stated. The proof follows the
+    three steps and rests on the certificates of Liénard's theorem and of the averaging theorem; that the distance
+    tends to 0 is proved as in the text. The remark in the answer that r tends to 2 is not formalised.

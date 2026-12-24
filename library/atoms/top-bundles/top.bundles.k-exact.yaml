@@ -1,0 +1,25 @@
+id: top.bundles.k-exact
+kind: statement
+cluster: top-bundles
+status: draft
+title: The exact sequence of a closed subset
+gist: A class of bundles on a compact Hausdorff space that becomes zero on a closed subset comes from the space
+  in which this subset is one point.
+body: |-
+  Let $X$ be a compact Hausdorff space, let $A\subseteq X$ be closed, and let $x_0\in A$. Let $X/A$ be the space that one gets from $X$ by identifying all points of $A$. Its points are the points of $X\setminus A$ and one point $a_0$, the image of $A$. Let $q:X\to X/A$ be the projection. A subset $V$ of $X/A$ is open if $q^{-1}(V)$ is open. Let $i:A\to X$ be the inclusion. We form $\widetilde K$ with the points $a_0\in X/A$, $x_0\in X$ and $x_0\in A$.
+
+  (a) $X/A$ is a compact Hausdorff space.
+
+  (b) Let $E$ be a complex vector bundle over $X$ such that $E|_A$ is trivial. Then there is a complex vector bundle $E'$ over $X/A$ with $q^*E'\cong E$.
+
+  (c) In the sequence
+  $$\widetilde K(X/A)\xrightarrow{\;q^*\;}\widetilde K(X)\xrightarrow{\;i^*\;}\widetilde K(A)$$
+  the image of $q^*$ is the kernel of $i^*$.
+source:
+  path: docs/commissions/atoms-2026-12/l-k-theory.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.k-maps
+  capability: read
+  reason: Know the reduced group and pullbacks.

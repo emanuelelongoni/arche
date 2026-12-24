@@ -24,3 +24,13 @@ source_proof_group:
 references:
 - grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both
 - grp.cosets.coprime-orders-meet-trivially.proof-element-orders
+requires:
+- atom: grp.cosets.coprime-orders-meet-trivially.proof-intersection-is-a-subgroup-of-both
+  capability: read
+  reason: Know the argument by intersection is a subgroup of both that is weighed here.
+- atom: grp.cosets.coprime-orders-meet-trivially.proof-element-orders
+  capability: read
+  reason: Know the argument by element orders that is weighed here.
+- atom: grp.zoo.v4
+  capability: read
+  reason: V_4 is the example of a group of exponent 2 with more than 2 elements.

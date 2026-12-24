@@ -4,13 +4,14 @@ title: Why do all the cosets of a subgroup have the same size?
 status: draft
 commission: the entry "lagrange" in docs/vision/level-2-map.md (level-2 unit "uniform fibres", wave 1, the spine)
 checks: dev.grp.cosets.lagrange.equal-cosets/checks/
+mathematics: dev.grp.cosets.lagrange.equal-cosets/mathematics.yaml
 proof_structure: dev.grp.cosets.lagrange.equal-cosets/proof-structure.yaml
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.order.equivalence-and-partition, capability: apply}
 ---
 
-Take the multiples of three and slide them along the number line. [Slide them by one, by two, by three][^shifts]: after three steps they are back where they began. However far you slide them, only three sets ever appear. Between them they use up every integer, no two of them overlap, and each is a perfect copy of the first.
+Take the multiples of three and slide them along the number line. [Slide them by one, by two, by three][^shifts]: after three steps they are back where they began. However many steps you take, only three sets ever appear. Between them they use up every integer, no two of them overlap, and each is a perfect copy of the first.
 
 The integers are a very orderly group, so perhaps this is no surprise. Let us try somewhere less tidy. In $S_3$, take $H = \lbrace e, (1\,2) \rbrace$ and multiply it on the left by each of the six permutations in turn, [composing from right to left][^compose]:
 
@@ -78,7 +79,7 @@ Whatever is special about subgroups must be in the other half: that the pieces d
 
 ## When are two cosets the same?
 
-The trouble with cosets is that each has many names. In $S_3$ we found that $(2\,3)H$ and $(1\,3\,2)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
+The trouble with cosets is that one coset can have many names. In $S_3$ we found that $(2\,3)H$ and $(1\,3\,2)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
 
 Suppose $aH = bH$. Then $b$, which lies in $bH$, lies in $aH$. So $b = ah$ for some $h$ in $H$. Is that enough? If $b = ah$, then
 
@@ -102,7 +103,7 @@ In other words, a coset can be named by any one of its elements, and by nothing 
 Until now all we had asked of $H$ was that it contain $e$. Here, for the first time, it had to be closed under products and inverses.
 
 :::pause
-Could some other set do as well? Let $S$ be a subset of a group that contains $e$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
+Could some other set do as well? Let $G$ be a group and $e \in S \subseteq G$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
 +++
 It must. Let $s \in S$. The translate $s^{-1}S$ contains $s^{-1}s = e$, and so does $S$. They overlap, so they are the same set: $s^{-1}S = S$. This says that $s^{-1}t \in S$ for all $s$ and $t$ in $S$, which is enough for a subgroup.
 
@@ -203,13 +204,11 @@ This is a strong restriction from very little. A group of order $12$ has no subg
 
 [It is tempting to read it backwards](/atom/grp.cosets.false-converse-of-lagrange): $6$ divides $12$, so surely a group of order $12$ has a subgroup of order $6$. Not so.
 
-The group $A_4$, of the even permutations of four things, has order $12$. Suppose it had a subgroup $H$ of order $6$. Then $H$ would have only two cosets. Let $c$ be any $3$-cycle, and look at $H$, $cH$ and $c^2H$: three names for two cosets, so two of them agree. Compare them by $a^{-1}b \in H$:
+The group $A_4$, of the even permutations of four things, has order $12$. Suppose it had a subgroup $H$ of order $6$. Then $H$ would have only two cosets: $H$ itself and one other.
 
-- if $H = cH$, then $c \in H$;
-- if $cH = c^2H$, then $c^{-1}c^2 = c \in H$;
-- if $H = c^2H$, then $c^2 \in H$, and so is $(c^2)^2 = c^4 = c$.
+Take an element $g$ outside $H$. The other coset is $gH$. Where is $g^2H$? It is not $gH$, for that would put $g^{-1}g^2 = g$ into $H$. So it is $H$, and $g^2$ lies in $H$. If $g$ lies in $H$ to begin with, so does $g^2$. We see that $H$ contains the square of every element.
 
-So $H$ contains every $3$-cycle. But there are eight of them, and $H$ has room for six elements.
+Now let $c$ be a $3$-cycle. Since $c^3 = e$, we have $c = c^4 = (c^2)^2$. So every $3$-cycle is a square and lies in $H$. But there are eight of them, and $H$ has room for six elements.
 
 :::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
 The group $A_4$ has order $12$ and no subgroup of order $6$.
@@ -221,7 +220,7 @@ Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a s
 
 ## When the group is infinite
 
-The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are three infinite sets, and there is nothing to multiply. But we never needed to count in order to cut, or to pair $H$ with $gH$. What do those two facts say before anyone counts?
+The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are three infinite sets, and their sizes are not whole numbers that one could multiply or divide. But we never needed to count in order to cut, or to pair $H$ with $gH$. What do those two facts say before anyone counts?
 
 They say that an element can be found by two pieces of information: which coset it is in, and where in that coset. To say *where*, choose one element $t$ in each coset, to measure from. A set $T$ of such choices, one from each left coset, is called a [left transversal][^choice].
 
@@ -255,6 +254,8 @@ They cannot. The subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have the same size, a
 Suppose there is a smaller subgroup inside $H$, say $K \le H \le G$. The cosets of $H$ cut $G$ into pieces, and the cosets of $K$ cut it more finely. How are the two cuts related?
 
 Inside $H$, the cosets of $K$ make $[H:K]$ pieces. Any other coset $gH$ is a copy of $H$, and multiplying by $g$ carries the cut along with it: the piece $hK$ of $H$ goes to the piece $ghK$ of $gH$. So [each large piece is cut into the same number of small ones][^tower].
+
+This works for infinitely many pieces too. Choose one element $t_C$ in each coset $C$ of $H$, as before. Then every coset of $K$ in $G$ is $t_C hK$ for exactly one pair of a coset $C$ and a coset $hK$ in $H$.
 
 [^tower]: ![tower]
   Three cosets of $H$, each cut into two cosets of $K$: six in all.

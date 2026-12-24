@@ -1,0 +1,40 @@
+id: cat.abelian.yoneda-ext
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Extensions and morphisms into a quotient
+gist: Extensions of C by A are pullbacks of one extension with an injective middle term, and gluing two extensions
+  corresponds to adding morphisms.
+body: |-
+  Let $A$ and $C$ be objects of an abelian category. An *extension* of $C$ by $A$ is an exact sequence $0\to A\xrightarrow{i}E\xrightarrow{p}C\to0$. Two extensions with the middle terms $E$ and $E'$ are *equivalent* if there is $\varphi:E\to E'$ with $\varphi i=i'$ and $p'\varphi=p$. The *Baer sum* $E+E'$ is the cokernel of
+  $$(i,-i'):A\to E\times_CE',$$
+  where $E\times_CE'$ is the pullback of $p$ and $p'$. The morphism $A\to E+E'$ is induced by $(i,0)$ and the morphism $E+E'\to C$ by $E\times_CE'\to C$.
+
+  (a) A morphism $\varphi$ with $\varphi i=i'$ and $p'\varphi=p$ is an isomorphism. So equivalence is an equivalence relation.
+
+  Let $0\to A\xrightarrow{j}I\xrightarrow{\pi}Q\to0$ be exact with an injective object $I$. For $u:C\to Q$ let $E_u$ be the pullback of $\pi$ and $u$.
+
+  (b) $E_u$ is an extension of $C$ by $A$, with $(j,0):A\to E_u$ and the projection to $C$. Every extension of $C$ by $A$ is equivalent to some $E_u$, and $E_u$ and $E_v$ are equivalent if and only if $v-u=\pi h$ for some $h:C\to I$. So the classes of extensions correspond to the elements of
+  $$\operatorname{Hom}(C,Q)\big/\{\pi h:h\in\operatorname{Hom}(C,I)\}.$$
+
+  (c) The Baer sum of $E_u$ and $E_v$ is an extension that is equivalent to $E_{u+v}$. So the classes of extensions form a commutative group under the Baer sum. Its zero is the class of the extensions that split.
+
+  If the category has enough injectives, this applies to all $A$ and $C$. The group in (b) is then the first derived functor of $\operatorname{Hom}(C,-)$ at $A$. This comparison and longer extensions are not treated here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.injectives
+  capability: state
+  reason: Know injective objects.
+- atom: cat.abelian.elements
+  capability: state
+  reason: Know that pullbacks exist and keep epimorphisms.
+relations:
+- relation: generalises
+  target: mod.exact.extensions
+  reason: The held theorem classifies extensions of modules with a projective module.
+- relation: generalises
+  target: mod.homological.baer-sum
+  reason: The held theorem describes the sum for modules.

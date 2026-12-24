@@ -1,0 +1,51 @@
+id: ana.multipliers.eg-second-derivatives
+kind: example
+cluster: ana-multipliers
+status: draft
+title: The Laplacian controls all second derivatives
+gist: Each second derivative comes from the Laplacian by a multiplier that depends only on the direction of the
+  frequency.
+body: |-
+  Let $n\ge2$ and $1<p<\infty$. There is a number $C$ that depends only on $n$ and $p$ with
+  $$\|\partial_j\partial_lf\|_p\le C\|\Delta f\|_p\qquad\text{for all }f\in\mathcal S(\mathbb R^n)\text{ and all }j,l.$$
+
+  *The multiplier*
+
+  By [[ana.multipliers.transform]] (a) the transform of $\partial_j\partial_lf$ is $-4\pi^2\xi_j\xi_l\hat f(\xi)$ and that of $\Delta f$ is $-4\pi^2|\xi|^2\hat f(\xi)$. So $\partial_j\partial_lf=T_m(\Delta f)$ with
+  $$m(\xi)=\frac{\xi_j\xi_l}{|\xi|^2}.$$
+
+  *The condition*
+
+  This $m$ is smooth for $\xi\ne0$, and $m(t\xi)=m(\xi)$ for $t>0$. Differentiate this equation with respect to $\xi$: $t^{|\alpha|}(\partial^\alpha m)(t\xi)=(\partial^\alpha m)(\xi)$. With $t=\frac1{|\xi|}$ we get $|\partial^\alpha m(\xi)|\le M_\alpha|\xi|^{-|\alpha|}$, where $M_\alpha$ is the largest value of $|\partial^\alpha m|$ on the unit sphere. So [[ana.multipliers.mikhlin]] applies.
+
+  *The exponent two*
+
+  For $p=2$ no theorem on multipliers is needed. As $|m|\le1$, we get $\|\partial_j\partial_lf\|_2\le\|\Delta f\|_2$.
+
+  *What is surprising*
+
+  The Laplacian is only the sum of the $\partial_j^2f$, and in a sum large members may cancel. The bound says that they cannot cancel in the mean of order $p$. For the largest absolute value in place of the mean the situation is different: compare [[ana.sobolev.false-continuous-source]], where the Laplacian is continuous and a mixed derivative is not bounded.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.multipliers.mikhlin
+  capability: apply
+  reason: Check the condition for a factor that depends only on the direction.
+- atom: ana.multipliers.transform
+  capability: apply
+  reason: Write derivatives as factors of the transform.
+relations:
+- relation: contrasts-with
+  target: ana.sobolev.false-continuous-source
+  reason: There the Laplacian is continuous and a second derivative is not bounded.
+parts:
+- id: the-multiplier
+  title: The multiplier
+- id: the-condition
+  title: The condition
+- id: the-exponent-two
+  title: The exponent two
+- id: what-is-surprising
+  title: What is surprising

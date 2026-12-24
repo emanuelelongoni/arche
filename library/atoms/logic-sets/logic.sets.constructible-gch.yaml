@@ -1,0 +1,23 @@
+id: logic.sets.constructible-gch
+kind: statement
+cluster: logic-sets
+status: draft
+title: The continuum hypothesis holds for constructible sets
+gist: If every set is constructible, then every subset of an infinite cardinal appears before the next cardinal,
+  so there are only as many subsets as that cardinal allows.
+body: |-
+  (Gödel) Assume $\mathrm{ZF}$ and $V=L$. Let $\kappa$ be an infinite cardinal number and $\kappa^+$ the next larger one.
+
+  (a) Every subset of $\kappa$ lies in $L_{\kappa^+}$.
+
+  (b) $2^\kappa=\kappa^+$. In particular $2^{\aleph_0}=\aleph_1$.
+
+  So if $\mathrm{ZF}$ is free of contradiction, then $\mathrm{ZFC}$ together with the statement $2^\kappa=\kappa^+$ for all infinite $\kappa$ is too. The continuum hypothesis cannot be refuted in $\mathrm{ZFC}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.constructible
+  capability: read
+  reason: Use the stages of the constructible universe.

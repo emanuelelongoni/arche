@@ -780,29 +780,55 @@ ul.finder {
   color: var(--ink);
   border-bottom-color: var(--moss);
 }
-.mathfield textarea {
-  display: block;
-  width: 100%;
-  box-sizing: border-box;
+.typed {
   padding: 10px 12px;
-  resize: none;
-  overflow: hidden;
-  font: inherit;
-  line-height: 1.5;
   color: inherit;
   background: var(--air-2);
   border: var(--hairline) solid var(--rule-strong);
   border-radius: var(--r-md);
+  cursor: text;
+}
+.typed--wait {
+  min-height: 1.5em;
+}
+.typed:focus-within {
+  border-color: var(--canopy);
+}
+.typed .cm-editor.cm-focused {
+  outline: none;
+}
+.typed .cm-scroller {
+  font: inherit;
+  line-height: 1.5;
+  overflow: visible;
+}
+.typed .cm-content {
+  padding: 0;
+  caret-color: var(--ink);
   -webkit-user-select: text;
   user-select: text;
 }
-.mathfield textarea::placeholder {
+.typed .cm-line {
+  padding: 0;
+}
+.typed .cm-placeholder {
   font-style: italic;
   color: var(--ink-5);
 }
-.mathfield textarea:focus {
-  outline: none;
-  border-color: var(--canopy);
+/* A formula while one writes it. */
+.typed__open {
+  border-radius: 3px;
+  background: var(--canopy-tint);
+}
+.typed__formula {
+  cursor: text;
+}
+.typed__formula--display {
+  display: inline-block;
+  width: 100%;
+}
+.typed__formula .katex-display {
+  margin: 0.4em 0;
 }
 .mathfield__signs {
   display: flex;
@@ -810,7 +836,8 @@ ul.finder {
   gap: 2px;
   margin-top: 6px;
 }
-.mathfield__signs button {
+.mathfield__signs button,
+.mathfield__board button {
   min-width: 34px;
   height: 34px;
   padding: 0 6px;
@@ -822,22 +849,39 @@ ul.finder {
   font-size: 18px;
   cursor: pointer;
 }
-.mathfield__signs button:hover {
+.mathfield__signs button:hover,
+.mathfield__board button:hover {
   background: var(--canopy-tint);
   color: var(--ink);
 }
-.mathfield__shown {
-  margin-top: 12px;
-  padding-left: 14px;
-  border-left: 2px solid var(--moss-soft);
+.mathfield__signs .mathfield__more {
+  margin-left: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--ink-4);
 }
-.mathfield__shown p {
-  margin: 0 0 0.6em;
+.mathfield__board {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: var(--hairline) solid var(--rule);
+}
+.mathfield__board > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 3px 0;
+}
+.mathfield__board > div + div {
+  border-top: var(--hairline) solid var(--rule);
+}
+.mathfield__board .katex {
+  font-size: 0.85em;
 }
 .mathfield[data-small] {
   font-size: 16px;
 }
-.mathfield[data-small] .mathfield__signs button {
+.mathfield[data-small] :is(.mathfield__signs, .mathfield__board) button {
   min-width: 28px;
   height: 28px;
   padding: 0 3px;
@@ -1057,6 +1101,77 @@ ul.finder {
   background: var(--miss);
 }
 
+.counts {
+  font-size: 15px;
+}
+.counts__set {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.counts__set button {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--air-3);
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+}
+.counts__set input {
+  width: 3.4em;
+  margin-right: 7px;
+  padding: 3px 4px;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  background: var(--air);
+  border: 0;
+  border-bottom: 1px solid var(--rule-strong);
+  border-radius: 0;
+}
+.page .counts__table,
+.counts__table {
+  width: auto;
+  margin: 14px 0 0;
+  border-collapse: collapse;
+}
+.page .counts__table :is(th, td),
+.counts__table :is(th, td) {
+  padding: 5px 20px 5px 0;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+.counts__table thead th {
+  font-size: 13.5px;
+  color: var(--ink-4);
+}
+.counts__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+.counts__row > span {
+  min-width: 27px;
+  padding: 2px 6px;
+  border-radius: 14px;
+  color: var(--ink-4);
+  text-align: center;
+}
+.counts__row :is(strong, s) {
+  font-weight: inherit;
+  text-decoration: none;
+}
+.counts__row > span[data-on] {
+  background: var(--canopy);
+  color: var(--canopy-fg);
+}
+
 /* ── A whiteboard ────────────────────────────────────────────────────────────────────────── */
 .board {
   position: fixed;
@@ -1211,12 +1326,92 @@ ul.finder {
   padding: 14px 0;
   border-top: var(--hairline) solid var(--rule-strong);
 }
-.desk > .draft {
+.page .copy {
   margin-top: 72px;
+}
+.page .copy p {
+  max-width: 34rem;
+  margin: 0 0 8px;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.page--account {
+  max-width: 700px;
+}
+.account section,
+.page .desk .before {
+  margin-top: 48px;
+}
+.page .account h2 {
+  font-size: 26px;
+  font-weight: 400;
+  margin: 0 0 14px;
+}
+.standing {
+  color: var(--ink-3);
+}
+.signin {
+  margin: 32px 0;
+}
+.signin label {
+  display: block;
+  margin-bottom: 8px;
+}
+.signin .input {
+  width: 100%;
+  max-width: 24rem;
+  box-sizing: border-box;
+  font-size: 18px;
+}
+.signin .input:focus-visible {
+  border-radius: 999px;
+}
+.signin .signin__code {
+  max-width: 11rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+}
+.page .acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 4px;
+}
+.page .copy__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 10px 0 4px;
 }
 @media print {
   .case,
   .own {
+    display: none;
+  }
+}
+
+/* ── Finding ─────────────────────────────────────────────────────────────────────────────── */
+.search {
+  margin-top: 28px;
+}
+.search .input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 18px;
+}
+.search .quiet {
+  min-height: 1.6em;
+  margin: 10px 0;
+}
+/* Beside the contents of a page a phone has no room for it. */
+@media (max-width: 720px) {
+  body:has(.way) .own [href="/find"] {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  body:has(.way) .top__home span {
     display: none;
   }
 }

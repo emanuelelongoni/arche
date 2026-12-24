@@ -1,0 +1,21 @@
+id: ana.fredholm.determinant-zero
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The determinant decides whether the operator is invertible
+gist: For a trace class operator T the operator 1 + T is invertible exactly if its determinant is not zero, and
+  two factors may be exchanged inside the determinant.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset.
+
+  (a) Let $T$ be a trace class operator. Then $1+T$ is invertible if and only if $\det(1+T)\ne0$. In this case $(1+T)^{-1}-1$ is a trace class operator, and $\det\bigl((1+T)^{-1}\bigr)=\det(1+T)^{-1}$.
+
+  (b) We have $\det(1+AB)=\det(1+BA)$ if $A$ is a trace class operator and $B$ is any operator, and also if $A$ and $B$ are Hilbert–Schmidt operators.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.determinant
+  capability: read
+  reason: Know the determinant.

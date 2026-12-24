@@ -1,0 +1,97 @@
+id: nt.modforms.self-adjoint.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Turn a pair of lattices around
+gist: A sublattice of index p in a lattice contains p times the lattice, again with index p, and this exchange proves
+  the symmetry.
+body: |-
+  *The idea*
+
+  Let $\Lambda'$ be a sublattice of index $p$ in $\Lambda$. Then $p\Lambda$ is a sublattice of index $p$ in $\Lambda'$, because $p\Lambda$ has index $p^2$ in $\Lambda$. So $(\Lambda,\Lambda')\mapsto(\Lambda',p\Lambda)$ maps the set of these pairs to itself, and doing it twice gives $(p\Lambda,p\Lambda')$, which is the first pair up to scale. The product $\langle T_pf,g\rangle$ is an integral over all pairs, in which $f$ is evaluated at $\Lambda'$ and $g$ at $\Lambda$. The exchange moves the operator from $f$ to $g$.
+
+  *The argument*
+
+  *Step 1.* The operators $T_p$ and $T_\ell$ commute. Let $p\ne\ell$, $f=\sum a_nq^n$, and put $a_t=0$ if $t$ is not an integer. The coefficient of $q^n$ in $T_p(T_\ell f)$ is
+  $$a_{\ell pn}+\ell^{k-1}a_{pn/\ell}+p^{k-1}a_{\ell n/p}+(p\ell)^{k-1}a_{n/(p\ell)}.$$
+  Here we used that $\frac{pn}\ell$ is an integer only if $\ell\mid n$, and that $\frac n{p\ell}$ is an integer if and only if $p\mid n$ and $\ell\mid\frac np$. The expression does not change if $p$ and $\ell$ are exchanged.
+
+  *Step 2.* Let $\Gamma_0(p)$ be the group of the $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$ with $p\mid c$, let $\Gamma_0(p)\gamma_i$ for $i=0,\ldots,p$ be its cosets in $\Gamma$, and let $h(z)=f(pz)\,\overline{g(z)}\,y^k$; then $h$ is invariant under $\Gamma_0(p)$ and
+  $$(T_pf)(z)\,\overline{g(z)}\,y^k=p^{k-1}\sum_{i=0}^ph(\gamma_iz).$$
+  Let $F$ be the function on lattices with $F(u\Lambda)=u^{-k}F(\Lambda)$ and $F(\mathbb Zz+\mathbb Z)=f(z)$, as in the proof of [[nt.modforms.hecke]]. That proof shows $(T_pf)(z)=p^{k-1}\sum F(\Lambda')$, where $\Lambda'$ runs through the sublattices of index $p$ in $\Lambda=\mathbb Zz+\mathbb Z$. For $\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$ put $u=az+b$ and $v=cz+d$. This is a basis of $\Lambda$, and $\gamma z=\frac uv$. So
+  $$f(p\gamma z)=F\bigl(\tfrac1v(\mathbb Zpu+\mathbb Zv)\bigr)=v^kF(\mathbb Zpu+\mathbb Zv),\qquad g(\gamma z)=v^kg(z),\qquad\operatorname{Im}\gamma z=\frac y{|v|^2}.$$
+  Therefore $h(\gamma z)=F(\mathbb Zpu+\mathbb Zv)\,\overline{g(z)}\,y^k$. The lattice $\mathbb Zpu+\mathbb Zv$ has index $p$ in $\Lambda$, and modulo $p\Lambda$ it is the line spanned by $v$. So it depends only on the line in $(\mathbb Z/p)^2$ spanned by $(c,d)$. Two matrices $\gamma$ and $\gamma'$ in $\Gamma$ give the same line if and only if $cd'-c'd\equiv0$ modulo $p$. This is, up to the sign, the lower left entry of $\gamma'\gamma^{-1}$. So they give the same line if and only if they lie in the same coset of $\Gamma_0(p)$. This shows the invariance of $h$. Every one of the $p+1$ lines occurs, because each line is spanned by a pair $(c,d)$ of coprime integers: take representatives $(1,j)$ and $(0,1)$. So $\mathbb Zpu+\mathbb Zv$ runs once through all sublattices of index $p$ when $\gamma$ runs through $\gamma_0,\ldots,\gamma_p$. This is the formula.
+
+  *Step 3.* If $D'$ is a domain for $\Gamma_0(p)$, then $\langle T_pf,g\rangle=p^{k-1}\int_{D'}h\,d\mu$. The function $h$ is bounded: $h=p^{-k/2}\cdot(py)^{k/2}f(pz)\cdot y^{k/2}\overline{g(z)}$, and both products are bounded by [[nt.modforms.petersson]]. Let $D$ be a domain for $\Gamma$. By Step 2 and since $\gamma_i$ keeps the area,
+  $$\langle T_pf,g\rangle=p^{k-1}\sum_{i=0}^p\int_{\gamma_iD}h\,d\mu.$$
+  Up to a set of area $0$ the sets $\gamma_iD$ are disjoint and their union contains exactly one point of each orbit of $\Gamma_0(p)$. To see this, leave out the countably many points that are fixed by some $\gamma\in\Gamma$ with $\gamma\ne\pm I$. For the others, a point $w$ is $\gamma z$ with a unique $z\in D$ and with $\gamma\in\Gamma$ unique up to the sign. The sign does not matter, since $-I\in\Gamma_0(p)$. So $w$ is equivalent under $\Gamma_0(p)$ to $\gamma_iz$ for exactly one $i$. On the countable set of the points left out replace the union by $D'$. This changes only a set of area $0$ and gives a domain for $\Gamma_0(p)$. So by [[nt.modforms.petersson]] the integral over the union is the integral over $D'$.
+
+  *Step 4.* The map $w(z)=-\frac1{pz}$ of $\mathbb H$ to itself keeps the area, maps domains for $\Gamma_0(p)$ to domains for $\Gamma_0(p)$, and satisfies
+  $$h(w(z))=f(z)\,\overline{g(pz)}\,y^k.$$
+  This is the exchange of the idea. The pair $(\mathbb Zz+\mathbb Z,\ \mathbb Zpz+\mathbb Z)$ becomes $(\mathbb Zpz+\mathbb Z,\ \mathbb Zpz+\mathbb Zp)$, and division by $-pz$ gives the pair of $w(z)$. The map belongs to the matrix $\frac1{\sqrt p}\begin{pmatrix}0&-1\\p&0\end{pmatrix}$ of determinant $1$, so it keeps the area by [[geo.hyperbolic.area]]. For $\gamma=\begin{pmatrix}a&b\\pc&d\end{pmatrix}\in\Gamma_0(p)$ we find
+  $$\begin{pmatrix}0&-1\\p&0\end{pmatrix}\begin{pmatrix}a&b\\pc&d\end{pmatrix}=\begin{pmatrix}d&-c\\-pb&a\end{pmatrix}\begin{pmatrix}0&-1\\p&0\end{pmatrix}.$$
+  So $w$ maps orbits of $\Gamma_0(p)$ into orbits, and as $w(w(z))=z$, it maps them onto orbits. Finally $f(pw(z))=f(-\frac1z)=z^kf(z)$, $g(w(z))=g(-\frac1{pz})=(pz)^kg(pz)$ and $\operatorname{Im}w(z)=\frac y{p|z|^2}$. In the product the powers of $z$, $\bar z$ and $p$ cancel.
+
+  *Step 5.* We have $\langle T_pf,g\rangle=\langle f,T_pg\rangle$. By Steps 3 and 4
+  $$\langle T_pf,g\rangle=p^{k-1}\int_{w(D')}h\,d\mu=p^{k-1}\int_{D'}h(w(z))\,d\mu=p^{k-1}\int_{D'}f(z)\,\overline{g(pz)}\,y^k\,d\mu.$$
+  The last expression is the complex conjugate of $p^{k-1}\int_{D'}g(pz)\overline{f(z)}\,y^k\,d\mu$. By Step 3 with $f$ and $g$ exchanged this is $\overline{\langle T_pg,f\rangle}=\langle f,T_pg\rangle$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.modforms.self-adjoint
+requires:
+- atom: nt.modforms.hecke
+  capability: reconstruct
+  reason: Its proof writes the operator as a sum over the sublattices of index p.
+- atom: nt.modforms.petersson
+  capability: apply
+  reason: The integral of an invariant bounded function does not depend on the domain chosen.
+- atom: geo.hyperbolic.area
+  capability: apply
+  reason: The map that turns the pairs around is a motion, so it keeps the area.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The operators $T_p$ and $T_\ell$ commute.
+  title: The operators commute
+- id: s2
+  output: Let $\Gamma_0(p)$ be the group of the $\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma$ with $p\mid c$,
+    let $\Gamma_0(p)\gamma_i$ for $i=0,\ldots,p$ be its cosets in $\Gamma$, and let $h(z)=f(pz)\,\overline{g(z)}\,y^k$;
+    then $h$ is invariant under $\Gamma_0(p)$ and $(T_pf)(z)\,\overline{g(z)}\,y^k=p^{k-1}\sum_{i=0}^ph(\gamma_iz)$.
+  title: A sum over cosets
+- id: s3
+  output: If $D'$ is a domain for $\Gamma_0(p)$, then $\langle T_pf,g\rangle=p^{k-1}\int_{D'}h\,d\mu$.
+  title: One integral over a larger domain
+  after:
+  - s2
+- id: s4
+  output: The map $w(z)=-\frac1{pz}$ of $\mathbb H$ to itself keeps the area, maps domains for $\Gamma_0(p)$ to
+    domains for $\Gamma_0(p)$, and satisfies $h(w(z))=f(z)\,\overline{g(pz)}\,y^k$.
+  title: Turn the pairs around
+- id: s5
+  output: We have $\langle T_pf,g\rangle=\langle f,T_pg\rangle$.
+  title: The symmetry
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $f$ and $g$ are cusp forms
+  used_in:
+  - s3
+  note: For forms that are not cusp forms the integral can diverge.
+lean:
+  path: lean/Arche/Lessons/ModularForms/SelfAdjoint.lean
+  declaration: Arche.Lessons.ModularForms.SelfAdjoint.selfAdjoint
+  scope: 'Both parts for every weight k ≥ 1 and all primes: the operator with the stated coefficients maps modular
+    forms to modular forms and cusp forms to cusp forms, any two commute, and it is self-adjoint for the Petersson
+    integral over any domain. The five steps are followed: the four-member coefficient formula, h(z) = f(pz)·conj
+    g(z)·y^k with the sum over the cosets of Γ₀(p) (representatives with lower rows (0,1) and (1,j)), the union
+    of the translates γ_iD outside the countable set of points fixed by some γ ≠ ±I, the map w(z) = -1/(pz) with
+    its matrix identity, and the exchange. The lattice function F is not introduced: its value on the sublattice
+    is written as f(pγz)(cz+d)^{-k}. The operator is built in Shared.lean as the trace from Γ₀(p), with its coefficients
+    from the certificate of nt.modforms.hecke.'

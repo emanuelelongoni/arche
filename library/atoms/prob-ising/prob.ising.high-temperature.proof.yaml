@@ -1,0 +1,75 @@
+id: prob.ising.high-temperature.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Paths carry the correlation
+gist: A set of pairs whose odd points are x and y contains a path between them, and paths are easy to sum.
+body: |-
+  *The idea*
+
+  Take a path out of the set $F$. What remains has no odd points, so for a fixed path the sum over the remainders is at most the denominator.
+
+  *The argument*
+
+  Let $t_{xy}=\tanh J_{xy}\ge0$. For a path $p$ let $t^p$ be the product of the numbers $t$ along its steps.
+
+  *Step 1.* For $x\ne y$ we have $0\le\langle\sigma_x\sigma_y\rangle\le\sum_pt^p$, where $p$ runs through the paths from $x$ to $y$. By [[prob.ising.expansion]] the average is a quotient of sums of numbers that are at least $0$. Let $\partial F=\{x,y\}$, and regard $F$ as a graph. In the component of $x$ the sum of the degrees is even, so it contains another point of odd degree. So $y$ lies in it, and $F$ contains a path $p$ from $x$ to $y$. The set $F\setminus p$ has no odd points, since $p$ has the odd points $x$ and $y$. For a fixed path $p$ different sets $F\supseteq p$ give different sets $F\setminus p$. So
+  $$\sum_{\partial F=\{x,y\}}t^F\le\sum_pt^p\sum_{\partial F'=\varnothing}t^{F'}.$$
+
+  *Step 2.* If the numbers $\tanh J_{xz}$ have a sum of at most $\theta\le1$ at every $x\ne y$, then $0\le\langle\sigma_x\sigma_y\rangle\le\theta^{\delta(x)}$. For $x=y$ both sides are $1$, since $\sigma_x^2=1$ and $\delta(x)=0$. For $N\ge0$ let $W_N(x)$ be the sum of the products of the numbers $t$ along all sequences of at most $N$ steps that lead from $x$ to $y$ and reach $y$ only at the end. Points may be repeated here. We have $W_N(y)=1$ and claim $W_N(x)\le\theta^{\delta(x)}$. For $N=0$ and $x\ne y$ the sum is empty. Let $N\ge1$ and $x\ne y$. Distinguish the first step:
+  $$W_N(x)=\sum_{z\ne x}t_{xz}W_{N-1}(z)\le\sum_{z:\ t_{xz}>0}t_{xz}\,\theta^{\delta(z)}.$$
+  If $t_{xz}>0$, then $\delta(z)\ge\delta(x)-1$, so $\theta^{\delta(z)}\le\theta^{\delta(x)-1}$. For $\delta(x)=\infty$ both are $0$. The sum of the $t_{xz}$ is at most $\theta$. This gives the claim. Each path from $x$ to $y$ is such a sequence with fewer than $|V|$ steps. So the first step gives (a).
+
+  *Step 3.* If $\theta=2d\tanh\beta\le1$ and all points that $x$ reaches by fewer than $n$ steps lie in $\Lambda$, then $0\le\langle\sigma_x\rangle^+_{\Lambda,\beta}\le\theta^n$. Add a point $g$ to $\Lambda$, with the coupling $J_{xg}=\beta k_x$, where $k_x$ is the number of neighbours of $x$ outside $\Lambda$, and without fields. The configurations on $\Lambda\cup\{g\}$ correspond to pairs of $\sigma_g$ and the configuration $\sigma'_x=\sigma_x\sigma_g$ on $\Lambda$. The weight is that of $\sigma'$ with plus boundary conditions. So $\langle\sigma_x\rangle^+_{\Lambda,\beta}=\langle\sigma_x\sigma_g\rangle$. For $a,b\ge0$ we have $\tanh(a+b)=\frac{\tanh a+\tanh b}{1+\tanh a\tanh b}\le\tanh a+\tanh b$, so $\tanh(\beta k)\le k\tanh\beta$. A point $x\in\Lambda$ has $2d$ neighbours, inside or outside $\Lambda$. So the sum of the numbers $t$ at $x$ is at most $2d\tanh\beta=\theta$. A shortest way from $x$ to $g$ reaches $g$ only at the end. The point before it lies in $\Lambda$ and has a neighbour outside. This neighbour is reached from $x$ by as many steps as $g$. So $\delta(x)\ge n$. Use (a) with $y=g$, and $\theta\le1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.high-temperature
+requires:
+- atom: prob.ising.expansion
+  capability: apply
+  reason: Write the correlation as a quotient of sums over sets of pairs.
+- atom: comb.graphs.graph
+  capability: apply
+  reason: In each component of a finite graph the sum of the degrees is even.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\ne y$ we have $0\le\langle\sigma_x\sigma_y\rangle\le\sum_pt^p$, where $p$ runs through the paths
+    from $x$ to $y$.
+  title: A sum over paths
+- id: s2
+  output: If the numbers $\tanh J_{xz}$ have a sum of at most $\theta\le1$ at every $x\ne y$, then $0\le\langle\sigma_x\sigma_y\rangle\le\theta^{\delta(x)}$.
+  title: The sum is small
+  after:
+  - s1
+- id: s3
+  output: If $\theta=2d\tanh\beta\le1$ and all points that $x$ reaches by fewer than $n$ steps lie in $\Lambda$,
+    then $0\le\langle\sigma_x\rangle^+_{\Lambda,\beta}\le\theta^n$.
+  title: The boundary as one more point
+  after:
+  - s2
+hypotheses:
+- hypothesis: $J_{xy}\ge0$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $\theta\le1$
+  used_in:
+  - s2
+  - s3
+  note: The bound for a point at distance at least $n$ is then at most $\theta^n$.
+lean:
+  path: lean/Arche/Lessons/IsingModel/HighTemperature.lean
+  declaration: Arche.Lessons.IsingModel.HighTemperature.certificate
+  scope: Parts (a) and (b), for finite V and for finite subsets of the grid in every dimension. The distance is
+    that of the graph of positive couplings, with values in the natural numbers and infinity. Step 1 is in Paths.lean
+    (a set of pairs with the odd points x and y contains a path, by the parity of the degrees in a component); step
+    2 is the induction on W_N; step 3 adds the point g. In step 3 the bound on the distance is proved from the first
+    arrival at g.

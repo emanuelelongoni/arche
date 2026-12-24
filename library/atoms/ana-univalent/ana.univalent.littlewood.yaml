@@ -1,0 +1,23 @@
+id: ana.univalent.littlewood
+kind: statement
+cluster: ana-univalent
+status: draft
+title: Littlewood's bound for all coefficients
+gist: Every coefficient of a normalised injective function is smaller than e times its index.
+body: |-
+  Let $f\in S$, $f(z)=z+\sum_{n\ge2}a_nz^n$.
+
+  (a) For $0<r<1$
+  $$\frac1{2\pi}\int_0^{2\pi}|f(re^{it})|\,dt\le\frac r{1-r}.$$
+
+  (b) For every $n\ge2$ we have $|a_n|<e\,n$.
+
+  The true bound is $|a_n|\le n$. It was conjectured by Bieberbach and proved by de Branges. It is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.schlicht
+  capability: read
+  reason: Know the class $S$ and its coefficients.

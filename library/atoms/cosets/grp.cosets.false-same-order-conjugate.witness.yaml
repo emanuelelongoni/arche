@@ -12,3 +12,13 @@ source:
   last: 428
 refutes: grp.cosets.false-same-order-conjugate
 references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Modulo 3 the elements 1 and 2 have the same order and separate classes.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Its half turn is central and its reflections are not, though all have order 2.
+- atom: grp.cosets.class-of-central-element
+  capability: apply
+  reason: A central element is alone in its class.

@@ -1,0 +1,83 @@
+id: ana.fredholm.perturbation.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Multiply by an inverse up to finite rank
+gist: Multiplied by an inverse up to finite rank, the perturbed operator becomes a Fredholm operator of index zero,
+  and the index of the factor is known.
+body: |-
+  *The argument*
+
+  By [[ana.fredholm.atkinson]] there is an operator $S$ such that $ST=1-E$ and $TS=1-E'$ with $E,E'$ of finite rank. The same theorem shows that $S$ is a Fredholm operator. By [[ana.fredholm.index]] $\operatorname{ind}S+\operatorname{ind}T=\operatorname{ind}(1-E)=0$.
+
+  *Step 1.* If $R$ is invertible and $F$ has finite rank, then $R+F$ is a Fredholm operator of index $0$. We have $R+F=R(1+R^{-1}F)$. Apply [[ana.fredholm.index]] (a) and (c).
+
+  *Step 2.* If $K$ is compact, then $T+K$ is a Fredholm operator with the index of $T$. The operators $1-S(T+K)=E-SK$ and $1-(T+K)S=E'-KS$ are compact. So $T+K$ is a Fredholm operator by [[ana.fredholm.atkinson]]. By the second step in [[ana.fredholm.atkinson.proof]] $S(T+K)=1-(E-SK)$ is the sum of an invertible operator and one of finite rank. By the first step its index is $0$. So $\operatorname{ind}(T+K)=-\operatorname{ind}S=\operatorname{ind}T$.
+
+  *Step 3.* If $\|S\|\,\|A\|<1$, then $T+A$ is a Fredholm operator with the index of $T$. By [[ana.contract.perturbation]] $1+SA$ and $1+AS$ are invertible. We have
+  $$S(T+A)=(1+SA)-E,\qquad(T+A)S=(1+AS)-E'.$$
+  By the first step both are Fredholm operators of index $0$. So $\ker(T+A)$ has finite dimension, and $(T+A)H$ has finite codimension. So $T+A$ is a Fredholm operator. By [[ana.fredholm.index]] its index is $-\operatorname{ind}S=\operatorname{ind}T$. This proves (b). If $S=0$, any $\varepsilon$ will do; otherwise take $\varepsilon=\|S\|^{-1}$.
+
+  *Step 4.* On a path that is continuous for the norm the index is constant. By the third step each $t\in[0,1]$ has a neighbourhood on which the index of $T_t$ is constant. So the index is a continuous function of $t$, and its values are integers. By [[ana.cont.intermediate]] it is constant on $[0,1]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.perturbation
+requires:
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Find an inverse up to finite rank and recognise Fredholm operators.
+- atom: ana.fredholm.atkinson.proof
+  capability: apply
+  reason: Write the identity minus a compact operator as an invertible operator plus one of finite rank.
+- atom: ana.fredholm.index
+  capability: apply
+  reason: Compute the index of products and of the identity plus finite rank.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Invert an operator near the identity.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Show that a continuous function on an interval with integer values is constant.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $R$ is invertible and $F$ has finite rank, then $R+F$ is a Fredholm operator of index $0$.
+  title: Invertible plus finite rank
+- id: s2
+  output: If $K$ is compact, then $T+K$ is a Fredholm operator with the index of $T$.
+  title: Compact perturbations
+  after:
+  - s1
+- id: s3
+  output: If $\|S\|\,\|A\|<1$, then $T+A$ is a Fredholm operator with the index of $T$.
+  title: Small perturbations
+  after:
+  - s1
+- id: s4
+  output: On a path that is continuous for the norm the index is constant.
+  title: Paths
+  after:
+  - s3
+hypotheses:
+- hypothesis: $T$ is a Fredholm operator
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $K$ is compact
+  used_in:
+  - s2
+- hypothesis: The path is continuous for the norm
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Perturbation.lean
+  declaration: Arche.Lessons.FredholmOperators.Perturbation.perturbation
+  scope: Parts (a), (b) and (c) by the four steps of the text, from the certified files on Atkinson's theorem and
+    on the index. The bound ‖S‖‖A‖ < 1 of the third step is the lemma `small`. The path is a continuous map from
+    the unit interval to the operators with the norm topology, and the last step applies the intermediate value
+    theorem to the index as a real function.

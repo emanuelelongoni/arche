@@ -1,12 +1,25 @@
 id: grp.cosets.cosets-same-size
 kind: statement
+title: All cosets have the same size
+gist: Multiplication by one element can be undone, so it matches a subgroup with each of its cosets.
 cluster: cosets
 status: draft
-body: '**Proposition (all cosets have the size of $H$).** Let $H \le G$ and $g \in G$. The map $h \mapsto
+body: 'Let $H \le G$ and $g \in G$. The map $h \mapsto
   gh$ is a bijection from $H$ to $gH$, and $h \mapsto hg$ is a bijection from $H$ to $Hg$. So every left
   coset and every right coset has as many elements as $H$; when $H$ is finite, $|gH| = |Hg| = |H|$.'
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/CosetsSameSize.lean
+  declaration: Arche.Lessons.Cosets.Statements.CosetsSameSize.cosetsSameSize
+  scope: The subgroup and its translated cosets are subtypes of the ambient group. For every subgroup and representative,
+    the theorem gives equivalences with the stated left and right multiplication formulas and equates the cardinalities
+    using Cardinal.mk. It also gives both Nat.card equalities under the explicit hypothesis that the subgroup is
+    finite.
 source:
   path: lessons/groups/cosets/01-cosets.md
   first: 136
   last: 138
 references: []
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The bijections run from the subgroup onto its left and right cosets.

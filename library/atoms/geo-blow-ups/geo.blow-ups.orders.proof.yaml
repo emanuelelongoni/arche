@@ -1,0 +1,52 @@
+id: geo.blow-ups.orders.proof
+kind: proof
+cluster: geo-blow-ups
+status: draft
+title: Restrict to the exceptional curve
+gist: On the exceptional curve the transformed equation is the lowest form, and an order can only grow by restriction.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write $F=\sum_{k\ge m}F_k$ with forms $F_k$ of degree $k$. Then $F_k(x,xt)=x^kF_k(1,t)$, so $F'(x,t)=F_m(1,t)+xF_{m+1}(1,t)+\cdots$ and $F'(0,t)=F_m(1,t)$. So $F'(0,c)=0$ exactly if $F_m(1,c)=0$. If $F'$ has the order $k$ at $(0,c)$, then the function $t\mapsto F'(0,t)$ of one variable has at $c$ a zero of order at least $k$. This order is the multiplicity of $(1:c)$ as a zero of $F_m$. The direction $(0:1)$ is treated in the second coordinate system. A form of degree $m$ in two variables has $m$ zeros in $\mathbb P^1$, counted with multiplicities.
+
+  *Step 2.* Part (b) holds. By (a) the form $F_m$ has a zero of multiplicity $m$. So it is a constant times the power of a linear form, and the constant can be put into the linear form, since it is an $m$-th power in $\mathbb C$. There are no other zeros.
+
+  *Step 3.* Part (c) holds. Let $\varphi=(\varphi_1,\varphi_2)$ and let $L$ be its derivative at $0$, an invertible matrix. As $\varphi_i(0)=0$, we have $\varphi_i(x,xt)=x\,b_i(x,t)$ with holomorphic $b_i$, and $(b_1,b_2)(0,t)=L(1,t)\ne0$. So near $E$
+  $$\Phi\bigl((x,xt),(1:t)\bigr)=\bigl(\varphi(x,xt),(b_1(x,t):b_2(x,t))\bigr)$$
+  is a holomorphic map to $B$ with $\pi\Phi=\varphi\pi$, and similarly in the second coordinate system. Outside $E$ it is the only map with this property, so the two definitions agree. The map belonging to $\varphi^{-1}$ is its inverse outside $E$, and by continuity on $E$. Let $e$ be a coordinate function that defines $E$ near a point $\Phi(q)$, such as $x$ or $y$. Then $e\circ\Phi$ and the coordinate function that defines $E$ near $q$ differ by a unit, since $\Phi$ maps $E$ to $E$ and is invertible. From $F\circ\pi=e^mF'$ we get $(F\circ\varphi)\circ\pi=F\circ\pi\circ\Phi=(e\circ\Phi)^m(F'\circ\Phi)$. So $F'\circ\Phi$ is, up to a unit, the strict transform of $F\circ\varphi$ near $q$. Orders do not change under an invertible map, because the lowest form is only transformed by an invertible linear map. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.blow-ups.orders
+requires:
+- atom: geo.blow-ups.blow-up
+  capability: apply
+  reason: Compute in the two coordinate systems.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: On the exceptional curve
+- id: s2
+  output: Part (b) holds.
+  title: One point with the full order
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Other coordinates
+hypotheses:
+- hypothesis: $F$ has the order $m\ge1$
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/GeoBlowUps/Orders.lean
+  declaration: Arche.Lessons.GeoBlowUps.Orders.orders
+  scope: Parts (a), (b) and (c) for holomorphic germs in two variables; (a) and (b) are proved in Points.lean. In
+    (c) the lifted map is a bijection between neighbourhoods of the exceptional curve, holomorphic in both directions
+    in the two charts; the strict transforms correspond up to a unit and have the same orders.

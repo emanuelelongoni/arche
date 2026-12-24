@@ -1,0 +1,22 @@
+id: prob.learning.growth
+kind: statement
+cluster: prob-learning
+status: draft
+title: The growth function is a power of two or small
+gist: Below infinite dimension the number of traces grows at most like a fixed power of the number of points.
+body: |-
+  Let $\mathcal C$ be a nonempty class of subsets of a set $X$.
+
+  (a) If the dimension of $\mathcal C$ is infinite, then $\pi_{\mathcal C}(n)=2^n$ for all $n\ge0$.
+
+  (b) If the dimension is a number $d$, then $\pi_{\mathcal C}(n)\le\sum_{i=0}^d\binom ni$ for all $n\ge0$.
+
+  (c) If the dimension is $d\ge1$, then $\pi_{\mathcal C}(n)\le\Bigl(\dfrac{en}d\Bigr)^d$ for all $n\ge d$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know the dimension and the growth function.

@@ -18,7 +18,7 @@ body: |-
 
   *Remarks*
 
-  Too many steps are harmful: the vector turns past $m$. If $M$ is empty or everything, $s$ only changes its sign. If the number $|M|$ is not known, one can choose $r$ at random.
+  Too many steps are harmful: the vector turns past $m$. If $M$ is empty, $s$ does not change, and if $M$ is everything, each step only changes its sign. If the number $|M|$ is not known, one can choose $r$ at random.
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -40,3 +40,10 @@ steps:
   title: The number of steps
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Quantum/Grover.lean
+  declaration: Arche.Lessons.Quantum.Grover.grover
+  scope: 'The whole statement by the two steps of the text: the rotation in the plane of l and m, the probability
+    for every r, the bound for r = ⌊π/(4θ)⌋ and r ≤ (π/4)√(N/|M|); that exactly one θ with the stated properties
+    exists is included. Of the remarks only the cases M = ∅ and M = everything are formalised, in the separate theorem
+    `extreme`.'

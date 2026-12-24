@@ -1,0 +1,26 @@
+id: x.logic.interactive.best-lie
+kind: problem
+cluster: logic-interactive
+status: draft
+title: The best way to lie
+gist: Find out how likely a clever prover can defend a false sum.
+body: |-
+  In the protocol of [[logic.interactive.sum-check]] let $1\le d\le q-1$, and let the claim be false. Show that some prover makes the verifier accept with probability exactly
+  $$1-\Bigl(1-\frac dq\Bigr)^n,$$
+  and compare this with the bound $\frac{nd}q$.
+
+  Begin with the question which polynomials of degree $d$ have $d$ different zeros in $F$ and a prescribed value of $h(0)+h(1)\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.sum-check
+  capability: read
+  reason: Know the protocol and its bound.
+exercises:
+- atom: logic.interactive.sum-check
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

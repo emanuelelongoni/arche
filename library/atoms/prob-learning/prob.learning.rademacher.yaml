@@ -1,0 +1,32 @@
+id: prob.learning.rademacher
+kind: statement
+cluster: prob-learning
+status: draft
+title: Generalisation measured by random signs
+gist: The gap between true and observed means is bounded, for all functions of a class at once, by how well the
+  class follows random signs.
+body: |-
+  Let $(X,\mu)$ be a probability space, and let $\mathcal F$ be a nonempty countable class of measurable functions $X\to[0,1]$. Let $x_1,\ldots,x_n$ be independent random points with the distribution $\mu$, where $n\ge1$. For $x=(x_1,\ldots,x_n)$ let
+  $$\mathcal F(x)=\bigl\{(f(x_1),\ldots,f(x_n)):f\in\mathcal F\bigr\}\subseteq[0,1]^n,\qquad R_n=E\bigl(R(\mathcal F(x))\bigr),$$
+  with the average $R$ of [[prob.learning.contraction]]. Put
+  $$\Phi(x)=\sup_{f\in\mathcal F}\Bigl(\int f\,d\mu-\frac1n\sum_{i=1}^nf(x_i)\Bigr).$$
+
+  (a) We have $E(\Phi)\le2R_n$.
+
+  (b) Let $0<\delta<1$. With a probability of at least $1-\delta$ we have for all $f\in\mathcal F$
+  $$\int f\,d\mu\le\frac1n\sum_{i=1}^nf(x_i)+2R_n+\sqrt{\frac{\ln(1/\delta)}{2n}}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.contraction
+  capability: read
+  reason: Know the average over random signs.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know independent points on a probability space.
+relations:
+- relation: illuminates
+  target: prob.learning.vc
+  reason: The dimension is replaced by an average that depends on the distribution.

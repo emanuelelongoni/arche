@@ -1,0 +1,25 @@
+id: ana.cstar.unitisation
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Adding an identity
+gist: A C*-algebra without identity is an ideal of codimension one in a C*-algebra with identity.
+body: |-
+  A *nonunital $C^*$-algebra* is an algebra $A$ over $\mathbb C$, possibly without an identity, that is complete for a norm with $\|ab\|\le\|a\|\,\|b\|$ and has a map $a\mapsto a^*$ with the rules of a $C^*$-algebra, among them $\|a^*a\|=\|a\|^2$. An identity is allowed, and $A=0$ is allowed.
+
+  Let $A$ be a nonunital $C^*$-algebra that has no identity. On $\tilde A=A\oplus\mathbb C$ let
+  $$(a,\lambda)(b,\mu)=(ab+\lambda b+\mu a,\lambda\mu),\qquad(a,\lambda)^*=(a^*,\overline\lambda).$$
+  There is exactly one norm that makes $\tilde A$ a $C^*$-algebra. Its identity is $(0,1)$, and $\|(a,0)\|=\|a\|$ for $a\in A$. So $A$ is a closed ideal of $\tilde A$, and $\tilde A/A\cong\mathbb C$.
+
+  For example the continuous functions on $\mathbb R$ that tend to $0$ at $\pm\infty$ have no identity. With the constant functions they form the algebra of the continuous functions on $\mathbb R$ that have equal limits at $\pm\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.c-star
+  capability: read
+  reason: Know the rules for $a\mapsto a^*$ and for the norm.
+- atom: ana.cstar.identity
+  capability: read
+  reason: Know that the norm of a $C^*$-algebra is determined.

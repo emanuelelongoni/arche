@@ -1,0 +1,40 @@
+id: grp.braids.burau
+kind: statement
+cluster: grp-braids
+status: draft
+title: The Burau representation
+gist: Matrices with a variable represent the braid group, and a determinant made from them, divided by the right
+  factors, does not change when a strand is added with one crossing.
+body: |-
+  Let $\Lambda=\mathbb Z[t,t^{-1}]$. For $1\le i\le n-1$ let $B(\sigma_i)$ be the $n\times n$ matrix that is the unit matrix except for the rows and columns $i$ and $i+1$, where it has the block $\begin{pmatrix}0&1\\t&1-t\end{pmatrix}$.
+
+  (a) This defines a homomorphism $B$ from $B_n$ to the invertible $n\times n$ matrices over $\Lambda$, the *Burau representation*. Let $\mathbf1$ be the column with all entries $1$. Then $B(\beta)\mathbf1=\mathbf1$ for all $\beta$. So $B$ defines a representation $\bar B$ on $\Lambda^n/\Lambda\mathbf1\cong\Lambda^{n-1}$, the *reduced Burau representation*.
+
+  (b) For each $\beta\in B_n$ there is exactly one $P_\beta\in\Lambda$ with
+  $$\det\bigl(1-\bar B(\beta)\bigr)=(1+t+\cdots+t^{n-1})\,P_\beta.$$
+  Up to sign and a power of $t$, $P_\beta$ is each of the determinants that arise from $1-B(\beta)$ if one row and one column are removed.
+
+  (c) For $\beta,\gamma\in B_n$ we have $P_{\gamma\beta\gamma^{-1}}=P_\beta$. If $\beta\in B_n$ is regarded as an element of $B_{n+1}$, then
+  $$P_{\beta\sigma_n}=P_\beta,\qquad P_{\beta\sigma_n^{-1}}=t^{-1}P_\beta.$$
+  To remove the factor $t^{-1}$, let $s$ be a variable with $t=s^2$. Then the Laurent polynomial $s^{-(e(\beta)-n+1)}P_\beta(s^2)$ in $s$ does not change under these operations. Odd powers of $s$ can occur: for $\beta=\sigma_1^2\in B_2$ we have $P_\beta=1-t$, and the expression is $s^{-1}-s$.
+
+  By the theorem of Markov, which is quoted in [[grp.braids.markov]], (c) shows that $P_\beta$ depends, up to powers of $t$, only on the link that is obtained by closing $\beta$. It is the *Alexander polynomial* of this link. In [[grp.braids.link-polynomial]] this is shown, up to a sign and a power of $t$, without Markov's theorem, from the group of the link.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.braid-group
+  capability: read
+  reason: Know the braid relations and the exponent sum.
+relations:
+- relation: illuminates
+  target: grp.braids.link-polynomial
+  reason: There the element $P_\beta$ is found from the group of the closed braid.
+- relation: illuminates
+  target: grp.braids.markov
+  reason: It gives a first quantity that both of Markov's operations respect.
+- relation: contrasts-with
+  target: grp.braids.action
+  reason: The action on the free group is faithful, and for five or more strands this representation is known not
+    to be.

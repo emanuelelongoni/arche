@@ -7,7 +7,7 @@ gist: A cube of positive dimension cannot move in a discrete fibre.
 body: |-
   *The idea*
 
-  A covering is locally trivial over each component of the base, with a discrete fibre.
+  A covering is locally trivial over each component of the base, with a discrete fibre, since all fibres have the same cardinality there by [[top.coverings.sheets]].
 
   *The argument*
 
@@ -23,6 +23,9 @@ requires:
 - atom: top.fibrations.sequence
   capability: apply
   reason: Insert the trivial groups of the fibre.
+- atom: top.coverings.sheets
+  capability: apply
+  reason: Know that the number of sheets is constant.
 - atom: top.coverings.examples
   capability: apply
   reason: Know the coverings of the torus and of projective space.
@@ -40,3 +43,11 @@ steps:
   title: The examples
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Fibrations/CoveringGroups.lean
+  declaration: Arche.Lessons.Fibrations.CoveringGroups.coverings
+  scope: 'The whole statement for every covering, where the number of sheets may vary: p_* is a homomorphism, bijective
+    on π_n for n ≥ 2 and injective on π₁; π_n of the torus (S¹)^m vanishes for n ≥ 2, and π_n(P^m(ℝ)) is isomorphic
+    to π_n(S^m) for n ≥ 2 and m ≥ 1. As in the prose, the image of a cube lies in one path component of the base,
+    over which the covering is locally trivial with a discrete fibre, whose groups π_n vanish for n ≥ 1; these are
+    inserted in the exact sequence. The examples come from the coverings ℝ^m → (S¹)^m and S^m → P^m(ℝ) of top.coverings.examples.'

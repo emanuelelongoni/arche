@@ -1,0 +1,24 @@
+id: top.bundles.projections
+kind: statement
+cluster: top-bundles
+status: draft
+title: Vector bundles from projections
+gist: A continuous family of projection matrices gives a vector bundle, and families that are near to each other
+  give isomorphic bundles.
+body: |-
+  Let $X$ be a topological space, and let $M_N(K)$ be the space of the $N\times N$ matrices with the norm $\|A\|=\max_{|v|\le1}|Av|$. For a continuous map $p:X\to M_N(K)$ with $p(x)^2=p(x)$ for all $x$ let
+  $$E_p=\{(x,v)\in X\times K^N:p(x)v=v\}.$$
+
+  (a) $E_p$ is a vector bundle, and $E_p\oplus E_{1-p}\cong N$.
+
+  (b) Let $q:X\to M_N(K)$ be continuous too with $q(x)^2=q(x)$, and let $\|2q(x)-1\|\,\|p(x)-q(x)\|<1$ for all $x\in X$. Then $E_p\cong E_q$.
+
+  (c) Let $\iota:E\to X\times K^N$ be a bundle map from a vector bundle $E$ that is injective on each fibre. Let $p(x)$ be the matrix of the orthogonal projection of $K^N$ onto $\iota(E_x)$. Then $p$ is continuous, and $E\cong E_p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.bundle
+  capability: read
+  reason: Know vector bundles and isomorphisms.

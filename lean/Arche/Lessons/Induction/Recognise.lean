@@ -19,7 +19,7 @@ lemma virt_inv {f : G → ℂ} (hf : f ∈ Virt ℂ G) (x : G) : conj (f x) = f 
   induction hf using AddSubgroup.closure_induction with
   | mem a ha =>
     obtain ⟨n, ρ, rfl⟩ := ha
-    exact Characters.SquareRoots.conjugate ρ x
+    exact Characters.Shared.conjugate ρ x
   | zero => simp
   | add a b _ _ ha hb => simp only [Pi.add_apply, map_add, ha, hb]
   | neg a _ ha => simp only [Pi.neg_apply, map_neg, ha]

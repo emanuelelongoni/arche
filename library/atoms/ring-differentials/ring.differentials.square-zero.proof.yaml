@@ -1,0 +1,58 @@
+id: ring.differentials.square-zero.proof
+kind: proof
+cluster: ring-differentials
+status: draft
+title: The product of two small terms vanishes
+gist: In the product of two perturbed values only the terms of first order remain.
+body: |-
+  *The idea*
+
+  Write one lifting as the other one plus a small term and multiply out.
+
+  *The argument*
+
+  *Step 1.* If $\psi$ is a lifting of $\varphi$, then a map $\psi':B\to C$ is a lifting of $\varphi$ exactly if $D=\psi'-\psi$ is an $A$-derivation from $B$ to $N$. The map $\psi'$ agrees with $\varphi$ modulo $N$ exactly if $D$ has values in $N$. Let this be so. Then $\psi'$ is additive exactly if $D$ is, and it agrees with $\psi$ on $A$ exactly if $D$ is $0$ there. Since $N^2=0$,
+  $$(\psi+D)(b)\,(\psi+D)(b')=\psi(bb')+\psi(b)D(b')+\psi(b')D(b).$$
+  Here $\psi(b)D(b')=b\,D(b')$ by the definition of the module structure. So $\psi'$ is multiplicative exactly if $D$ satisfies the product rule. In this case $D(1)=0$ and $\psi'(1)=1$.
+
+  *Step 2.* The algebra $B$ is formally unramified exactly if $\Omega_{B/A}=0$. If $\Omega_{B/A}=0$, every $A$-derivation $D=\lambda\circ d$ is $0$, and by the first step there is at most one lifting. Conversely let there always be at most one. Take $C=B\oplus\varepsilon\Omega_{B/A}$, $N=\varepsilon\Omega_{B/A}$ and $\varphi=\mathrm{id}_B$. Both $b\mapsto b$ and $b\mapsto b+\varepsilon\,db$ are liftings. So $db=0$ for all $b$, and these elements generate $\Omega_{B/A}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.differentials.square-zero
+requires:
+- atom: ring.differentials.derivation
+  capability: apply
+  reason: The dual numbers are a ring with an ideal of square zero.
+- atom: ring.differentials.kaehler
+  capability: apply
+  reason: Every derivation is 0 exactly if the universal one is.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\psi$ is a lifting of $\varphi$, then a map $\psi':B\to C$ is a lifting of $\varphi$ exactly if $D=\psi'-\psi$
+    is an $A$-derivation from $B$ to $N$.
+  title: Differences of liftings
+- id: s2
+  output: The algebra $B$ is formally unramified exactly if $\Omega_{B/A}=0$.
+  title: At most one lifting
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N^2=0$
+  used_in:
+  - s1
+  note: Otherwise $N$ is no module over $C/N$, and a term $D(b)D(b')$ remains.
+lean:
+  path: lean/Arche/Lessons/Differentials/SquareZero.lean
+  declaration: Arche.Lessons.Differentials.SquareZero.certificate
+  scope: Parts (a) and (b), with the lifting properties written out in Lifting.lean. N is made a B-module through
+    C/N and phi as in the text, and the liftings are shown to be exactly the maps psi + D, with exactly one derivation
+    D for each. In (b) the test algebras for the direction from unramified to vanishing differentials lie in the
+    universe of B (the dual numbers over the module of differentials); the converse holds for test algebras in every
+    universe.

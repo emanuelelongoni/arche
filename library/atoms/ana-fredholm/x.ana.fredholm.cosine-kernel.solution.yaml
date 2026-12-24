@@ -1,0 +1,50 @@
+id: x.ana.fredholm.cosine-kernel.solution
+kind: solution
+cluster: ana-fredholm
+status: draft
+title: Half of a projection
+gist: The operator is one half of the projection to the span of a cosine and a sine, so all questions take place
+  in a plane.
+body: |-
+  *The answer*
+
+  (a) $\det(1+zT)=\bigl(1+\frac z2\bigr)^2$. (b) For all $z\ne-2$, and then $f=g-\frac{2z}{2+z}Tg$. (c) For $z=-2$ there is a solution if and only if $\int_0^1g(t)\cos2\pi t\,dt=\int_0^1g(t)\sin2\pi t\,dt=0$. Then the solutions are $f(t)=g(t)+a\cos2\pi t+b\sin2\pi t$ with arbitrary $a,b\in\mathbb C$.
+
+  *The argument*
+
+  Let $u(t)=\sqrt2\cos2\pi t$ and $v(t)=\sqrt2\sin2\pi t$. These functions are orthonormal, since $\cos^2$ and $\sin^2$ have the mean $\frac12$ over a period and $\cos2\pi t\sin2\pi t$ has the mean $0$. From $\cos2\pi(s-t)=\cos2\pi s\cos2\pi t+\sin2\pi s\sin2\pi t$ we get
+  $$Tf=\tfrac12\bigl(\langle f,u\rangle u+\langle f,v\rangle v\bigr).$$
+  So $T=\frac12P$, where $P$ is the perpendicular projection to the span $W$ of $u$ and $v$.
+
+  (a) The operator $zT$ has finite rank, and its image is contained in $W$. On $W$ the operator $1+zT$ is the multiplication by $1+\frac z2$. By [[ana.fredholm.determinant]] (a) its determinant is $(1+\frac z2)^2$.
+
+  (b) If $z\ne-2$, the determinant is not $0$, and $1+zT$ is invertible by [[ana.fredholm.determinant-zero]] (a). Let $c=\frac{2z}{2+z}$. As $T^2=\frac14P=\frac12T$, we have
+  $$(1+zT)(1-cT)=1+\Bigl(z-c-\frac{zc}2\Bigr)T=1,$$
+  because $c(1+\frac z2)=z$. So $f=g-cTg$. If $z=-2$, the determinant is $0$, and the operator $1-2T=1-P$ is not invertible. It is not surjective, because its image is the perpendicular complement of $W\ne0$.
+
+  (c) Let $z=-2$. The equation is $(1-P)f=g$. If it has a solution, $g$ is perpendicular to $W$. This is the condition in the answer. If $g$ is perpendicular to $W$, then $(1-P)g=g$, so $f=g$ is a solution. The solutions of $(1-P)f=0$ are the elements of $W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+solves: x.ana.fredholm.cosine-kernel
+requires:
+- atom: ana.fredholm.determinant
+  capability: apply
+  reason: Compute the determinant on a subspace that contains the image.
+- atom: ana.fredholm.determinant-zero
+  capability: apply
+  reason: Decide whether the operator is invertible.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/FredholmDeterminant/CosineKernel.lean
+  declaration: Arche.Lessons.FredholmDeterminant.CosineKernel.solution
+  scope: 'Parts (a), (b) and (c) for the integral operator on L²([0,1]) with the kernel cos 2π(s−t), with equations
+    between functions almost everywhere. The prose is followed: u and v are orthonormal by their integrals, T =
+    ½P by the addition theorem, 1+zT is the multiplication by 1+z/2 on the plane W, so the determinant is (1+z/2)²,
+    the invertibility for z ≠ −2 comes from the determinant, the inverse is 1 − 2z/(2+z)·T, and for z = −2 the equation
+    is (1−P)f = g.'

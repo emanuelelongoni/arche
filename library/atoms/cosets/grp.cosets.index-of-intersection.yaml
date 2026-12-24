@@ -44,3 +44,9 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: Part 1 compares two indices as sizes of sets of cosets, and part 2 assumes one of them finite.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The map goes from H/(H ∩ K) to G/K.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The image consists of the cosets inside the product set HK.

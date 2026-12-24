@@ -1,0 +1,49 @@
+id: geo.riemannian.metric
+kind: definition
+cluster: geo-riemannian
+status: draft
+title: Riemannian manifolds
+gist: A length for every tangent vector, chosen smoothly, gives lengths of curves and a distance.
+body: |-
+  All manifolds are smooth, Hausdorff, second countable and without boundary, as in [[cat.internal.manifolds]]. The tangent space of $M$ at $p$ is $T_pM$, and $TM$ is the tangent bundle, the manifold of all pairs of a point and a tangent vector there.
+
+  *The metric*
+
+  A *Riemannian metric* on $M$ is a choice of an inner product $\langle\cdot,\cdot\rangle$ on each space $T_pM$ that depends smoothly on $p$. In a chart $x=(x^1,\ldots,x^n)$ with the coordinate fields $\partial_1,\ldots,\partial_n$ it is described by the functions
+  $$g_{ij}=\langle\partial_i,\partial_j\rangle,$$
+  which are smooth and form a symmetric positive definite matrix at each point. The inverse matrix is $(g^{ij})$. Over an index that occurs twice in a product we take the sum from $1$ to $n$. A manifold with a Riemannian metric is a *Riemannian manifold*.
+
+  *Length and distance*
+
+  A *curve* is a continuous map $c:[a,b]\to M$ that is smooth on each interval of some finite subdivision $a=t_0<\cdots<t_m=b$, up to the ends of the interval. Its *length* is $L(c)=\int_a^b|c'(t)|\,dt$. It does not change if the curve is run through with another speed. If $M$ is connected, any two points are joined by a curve, and their *distance* $d(p,q)$ is the infimum of the lengths of all curves from $p$ to $q$. A curve from $p$ to $q$ is *minimal* if its length is $d(p,q)$.
+
+  *Vector fields*
+
+  A smooth vector field $X$ acts on smooth functions by $Xf=X^i\partial_if$. The *bracket* of $X$ and $Y$ is the vector field with $[X,Y]f=X(Yf)-Y(Xf)$. In a chart $[X,Y]^k=X^i\partial_iY^k-Y^i\partial_iX^k$.
+
+  *Isometries*
+
+  A smooth map $F:N\to M$ between Riemannian manifolds is a *local isometry* if each derivative $dF_p:T_pN\to T_{F(p)}M$ is bijective and preserves the inner products. An *isometry* is a bijective local isometry.
+
+  *A fact quoted without proof*
+
+  Let $\Omega\subseteq\mathbb R^N$ be open and $F:\Omega\to\mathbb R^N$ smooth. For $y\in\Omega$ let $t\mapsto\Phi(t,y)$ be the solution of $x'=F(x)$, $x(0)=y$, on its largest interval. Then the set of all $(t,y)$ for which $\Phi(t,y)$ is defined is open in $\mathbb R\times\Omega$, and $\Phi$ is smooth. This is the theorem on the *smooth dependence on the initial values*. It holds in the same form for a smooth vector field on a manifold.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.internal.manifolds
+  capability: read
+  reason: Know what a smooth manifold and a smooth map are.
+parts:
+- id: the-metric
+  title: The metric
+- id: length-and-distance
+  title: Length and distance
+- id: vector-fields
+  title: Vector fields
+- id: isometries
+  title: Isometries
+- id: a-fact-quoted-without-proof
+  title: A fact quoted without proof

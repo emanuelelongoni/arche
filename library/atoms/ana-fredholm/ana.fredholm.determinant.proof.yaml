@@ -1,0 +1,105 @@
+id: ana.fredholm.determinant.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: A bound for polynomials bounds the difference
+gist: The mean of two numbers bounds the determinant for operators of finite rank, and applied to a polynomial that
+  joins two operators this bounds the difference of their determinants.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $w\in W$, then $w+Fw\in W$. Let $W\subseteq W'$, where $W'$ has finite dimension too. Choose a basis of $W$ and complete it to a basis of $W'$. For a new basis vector $w'$ we have $(1+F)w'=w'+Fw'$ with $Fw'\in W$. So the matrix of $1+F$ on $W'$ is $\begin{pmatrix}M&C\\0&1\end{pmatrix}$, where $M$ is its matrix on $W$ and $1$ an identity matrix. By [[lin.exterior.block-triangular]] both determinants are equal. For two arbitrary subspaces compare both with their sum.
+
+  *Step 2.* If $F$ has finite rank, then $|\det(1+F)|\le e^{(1+\|F\|_1)^2/2}$. Let $W=FH$ and $m=\dim W$. If $m=0$, then $\det(1+F)=1$. Let $m\ge1$, let $M$ be the matrix of $F:W\to W$ in an orthonormal basis $w_1,\ldots,w_m$ of $W$, and let $C=1+M$. The matrix $C^*C$ is self-adjoint. By [[lin.spectral.self-adjoint-real]] its eigenvalues $\mu_1,\ldots,\mu_m$ are real, and they are $\ge0$, because $C^*Cx=\mu x$ gives $|Cx|^2=\mu|x|^2$. By [[lin.spectral.schur]] the determinant is the product of the eigenvalues and the trace is their sum. By [[ana.ineq.amgm]]
+  $$|\det C|^2=\det(C^*C)=\mu_1\cdots\mu_m\le\Bigl(\frac{\operatorname{tr}C^*C}m\Bigr)^m.$$
+  We have $\operatorname{tr}C^*C=m+2\operatorname{Re}\operatorname{tr}M+\operatorname{tr}M^*M$. By [[ana.fredholm.trace]] (b) $\operatorname{tr}M=\operatorname{tr}F$, and $\operatorname{tr}M^*M=\sum_i\|Fw_i\|^2\le\|F\|_2^2$, because the $w_i$ belong to an orthonormal basis of $H$. With $f=\|F\|_1$ we get $\operatorname{tr}C^*C\le m+2f+f^2$ by [[ana.fredholm.trace-norm]] (a). As $1+\frac xm\le e^{x/m}$, it follows that $|\det C|^2\le e^{2f+f^2}\le e^{(1+f)^2}$.
+
+  *Step 3.* If $F$ and $G$ have finite rank, then $|\det(1+F)-\det(1+G)|\le\|F-G\|_1e^{(2+\|F\|_1+\|G\|_1)^2/2}$. Let $F\ne G$, $d=\|F-G\|_1$ and $N=\|F\|_1+\|G\|_1$. For $z\in\mathbb C$ let
+  $$h(z)=\det\bigl(1+\tfrac12(F+G)+z(F-G)\bigr).$$
+  On $W=FH+GH$ the entries of the matrix are polynomials in $z$ of degree at most $1$. So $h$ is a polynomial, and $h(\frac12)=\det(1+F)$, $h(-\frac12)=\det(1+G)$. If $|z|\le\frac12+\frac1d$, then
+  $$\|\tfrac12(F+G)+z(F-G)\|_1\le\tfrac N2+\tfrac d2+1\le N+1,$$
+  and by the second step $|h(z)|\le e^{(2+N)^2/2}$. Let $x\in[-\frac12,\frac12]$, and write $h(x+w)=\sum_kc_kw^k$. With $R=\frac1d$ we have $h'(x)=c_1=\frac1{2\pi R}\int_0^{2\pi}h(x+Re^{it})e^{-it}dt$, since the other powers have the integral $0$. So $|h'(x)|\le d\,e^{(2+N)^2/2}$. Integrate $h'$ from $-\frac12$ to $\frac12$.
+
+  *Step 4.* Parts (b), (c) and (e) hold. Let $F_n$ have finite rank with $\|F_n-T\|_1\to0$. Such operators exist: for an orthonormal basis take $F_n=P_nTP_n$ from [[ana.fredholm.trace-norm]] (b). The norms $\|F_n\|_1$ are bounded, and $\|F_n-F_m\|_1\to0$ for $n,m\to\infty$. So by the third step the numbers $\det(1+F_n)$ form a Cauchy sequence and converge. If $F_n'$ is another such sequence, $F_1,F_1',F_2,F_2',\ldots$ is one too, so both limits are equal. If $T$ has finite rank, take $F_n=T$ for all $n$. This proves (b). In (c) the image of $P_nTP_n$ is contained in the span $W$ of $e_1,\ldots,e_n$, and the matrix of $1+P_nTP_n$ on $W$ has the entries $\delta_{ij}+\langle Te_j,e_i\rangle$. For (e) apply the third step to operators of finite rank that converge to $S$ and to $T$. Their norms converge to $\|S\|_1$ and $\|T\|_1$.
+
+  *Step 5.* Part (d) holds. We have $(1+S)(1+T)=1+(S+T+ST)$, and $S+T+ST$ is a trace class operator. First let $S$ and $T$ have finite rank, and let $W=SH+TH$. The maps $1+S$ and $1+T$ send $W$ to $W$, and the determinant of the composed map is the product, by [[lin.exterior.multiplicative]]. In general choose operators of finite rank with $\|F_n-S\|_1\to0$ and $\|G_n-T\|_1\to0$. By [[ana.fredholm.trace-norm]] (a)
+  $$\|F_nG_n-ST\|_1\le\|F_n-S\|_1\|G_n\|+\|S\|\,\|G_n-T\|_1\to0.$$
+  So $F_n+G_n+F_nG_n$ converges to $S+T+ST$, and the equation for $F_n$ and $G_n$ passes to the limit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+proves: ana.fredholm.determinant
+requires:
+- atom: ana.fredholm.trace-norm
+  capability: apply
+  reason: Approximate by operators of finite rank and compare the norms.
+- atom: ana.fredholm.trace
+  capability: apply
+  reason: Know that the trace of an operator of finite rank is the trace on a subspace that contains the image.
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: Compute the determinant on a larger subspace.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Multiply determinants of matrices.
+- atom: lin.spectral.self-adjoint-real
+  capability: apply
+  reason: Know that the eigenvalues of a self-adjoint matrix are real.
+- atom: lin.spectral.schur
+  capability: apply
+  reason: Write the determinant and the trace of a matrix by its eigenvalues.
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Compare the product of the eigenvalues with their mean.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finite rank
+- id: s2
+  output: If $F$ has finite rank, then $|\det(1+F)|\le e^{(1+\|F\|_1)^2/2}$.
+  title: A bound
+  after:
+  - s1
+- id: s3
+  output: If $F$ and $G$ have finite rank, then $|\det(1+F)-\det(1+G)|\le\|F-G\|_1e^{(2+\|F\|_1+\|G\|_1)^2/2}$.
+  title: The estimate for finite rank
+  after:
+  - s2
+- id: s4
+  output: Parts (b), (c) and (e) hold.
+  title: All trace class operators
+  after:
+  - s3
+- id: s5
+  output: Part (d) holds.
+  title: Products
+  after:
+  - s4
+hypotheses:
+- hypothesis: $F$ and $G$ have finite rank
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $S$ and $T$ are trace class operators
+  used_in:
+  - s4
+  - s5
+- hypothesis: The $e_i$ are an orthonormal basis
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/FredholmDeterminant/Determinant.lean
+  declaration: Arche.Lessons.FredholmDeterminant.Determinant.determinant
+  scope: 'The full statement, parts (a) to (e); `det T` stands for det(1+T), defined as the limit along operators
+    of finite rank that converge in ‖·‖₁, and (b) says that it is the only number that is the limit for every such
+    sequence, that such sequences exist, and that it is the number of (a) for finite rank. All five steps are followed:
+    the block triangular form for a larger space (through the quotient by W), the mean of the eigenvalues of C*C,
+    the polynomial h(z), the Cauchy condition, and products of maps on SH + TH. Cauchy''s estimate for h′ and the
+    mean value inequality are taken from Mathlib in place of the integrals over the circle and over the segment,
+    and the joined sequence F₁, F₁′, F₂, … is replaced by the Cauchy condition for all operators of finite rank
+    near T.'

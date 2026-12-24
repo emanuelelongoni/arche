@@ -1,0 +1,53 @@
+id: grp.buildings.building
+kind: definition
+cluster: grp-buildings
+status: draft
+title: Buildings
+gist: A building is a set of chambers in which the distance between two chambers is an element of a Coxeter group.
+body: |-
+  Let $(W,S)$ be a Coxeter system. A *building* of type $(W,S)$ is a nonempty set $\Delta$, whose elements are called *chambers*, with a map $\delta:\Delta\times\Delta\to W$ such that for all $C,D\in\Delta$ the following hold.
+
+  (B1) $\delta(C,D)=1$ if and only if $C=D$.
+
+  (B2) Let $\delta(C,D)=w$, and let $C'\in\Delta$ with $\delta(C',C)=s\in S$. Then $\delta(C',D)$ is $sw$ or $w$. If $\ell(sw)=\ell(w)+1$, then $\delta(C',D)=sw$.
+
+  (B3) Let $\delta(C,D)=w$ and $s\in S$. Then there is $C'\in\Delta$ with $\delta(C',C)=s$ and $\delta(C',D)=sw$.
+
+  The element $\delta(C,D)$ is the *distance* from $C$ to $D$. Chambers $C,C'$ with $\delta(C',C)=s$ are called *$s$-adjacent*. From (B2) with $D=C'$ and $w=\delta(C,C')$ we get $1\in\{sw,w\}$, so $w=s$ since $C\ne C'$. So being $s$-adjacent is symmetric. The building is *thick* if for every $C$ and $s$ there are at least two chambers $C'$ with $\delta(C',C)=s$.
+
+  *The thin building*
+
+  The set $W$ itself with $\delta(u,v)=u^{-1}v$ is a building. If $\delta(u',u)=s$, then $u'=us$, and $\delta(u',v)=su^{-1}v$. So in (B2) only $sw$ occurs. Each chamber has exactly one $s$-adjacent chamber.
+
+  *Apartments*
+
+  An *apartment* of a building $\Delta$ is a subset $\{\alpha(w):w\in W\}$ that belongs to a map $\alpha:W\to\Delta$ with $\delta(\alpha(u),\alpha(v))=u^{-1}v$ for all $u,v\in W$. It is a copy of the thin building inside $\Delta$.
+
+  *A geometric example*
+
+  Let $K$ be a field, and let $\Delta$ be the set of all lines through $0$ in $K^2$. Let $W=\{1,s\}$, and let $\delta(C,D)=s$ for $C\ne D$. This is a building. It is thick, because there are at least three lines. More generally, the chambers of the building of $GL_n(K)$ are the complete flags $0<V_1<\cdots<V_{n-1}<K^n$, and $W$ is the symmetric group $S_n$. Two flags are adjacent if they differ in one term. An apartment consists of the $n!$ flags that are spanned by the vectors of one basis in different orders.
+
+  *The question behind the definition*
+
+  Many groups have two subgroups $B$ and $N$ that satisfy the same few axioms. The building is the geometry on which all these groups act: $B$ fixes a chamber and $N$ maps an apartment to itself. This is made precise in [[grp.buildings.bn-pairs]].
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.buildings.coxeter-system
+  capability: read
+  reason: The distances are elements of a Coxeter group.
+relations:
+- relation: illuminates
+  target: grp.buildings.bn-pairs
+  reason: A building is the geometry on which a group with a BN-pair acts.
+parts:
+- id: the-thin-building
+  title: The thin building
+- id: apartments
+  title: Apartments
+- id: a-geometric-example
+  title: A geometric example
+- id: the-question-behind-the-definition
+  title: The question behind the definition

@@ -5,7 +5,7 @@ about:
 capability: explain
 form: choice
 question: |-
-  Work in the witness: $N = \mathbb{Z}/3$, $H = \mathbb{Z}/2$, $\varphi_0$ is the identity of $\mathbb{Z}/3$, $\varphi_1$ swaps $0$ and $1$ and fixes $2$, and pairs are multiplied by $(n_1, h_1)(n_2, h_2) = (n_1 + \varphi_{h_1}(n_2),\ h_1 + h_2)$. Which of the following statements are true? Select all that are.
+  Let $N = \mathbb{Z}/3$, $H = \mathbb{Z}/2$. Let $\varphi_0$ be the identity of $\mathbb{Z}/3$, let $\varphi_1$ exchange $0$ and $1$ and fix $2$, and multiply pairs by $(n_1, h_1)(n_2, h_2) = (n_1 + \varphi_{h_1}(n_2),\ h_1 + h_2)$. Which of the following statements are true? Select all that are.
 choice:
   multiple: true
   options:
@@ -18,7 +18,7 @@ choice:
 explanation: |-
   The first statement is true: $(0, 0)(n, h) = (0 + \varphi_0(n),\ h) = (n, h)$, because $\varphi_0$ is the identity.
 
-  The second is false: $(0, 1)(0, 0) = (0 + \varphi_1(0),\ 1) = (1, 1)$. This is the computation of the witness. The proof by the axioms gets $(n, h)(e, e) = (n, h)$ from $\varphi_h(e) = e$, and here $\varphi_1(0) = 1$.
+  The second is false: $(0, 1)(0, 0) = (0 + \varphi_1(0),\ 1) = (1, 1)$. An automorphism would send $0$ to $0$, but here $\varphi_1(0) = 1$.
 
   The third is true. The only case to check is $h = k = 1$, where $\varphi_1 \circ \varphi_1$ is the identity and $\varphi_{1 + 1} = \varphi_0$ is the identity. So $\varphi$ is a homomorphism into the group of bijections of $\mathbb{Z}/3$.
 
@@ -26,7 +26,7 @@ explanation: |-
 
   The fifth is false. Take $x = (0, 1)$ and $y = z = (0, 0)$. Then $xy = (1, 1)$ and $(xy)z = (1 + \varphi_1(0),\ 1) = (2, 1)$, while $yz = (0, 0)$ and $x(yz) = (1, 1)$.
 
-  So the condition on $\varphi$ as a map out of $H$ holds, and the condition on each $\varphi_h$ as a map of $N$ fails. In this witness that costs the right identity and associativity.
+  So the condition on $\varphi$ as a map out of $H$ holds, and the condition on each $\varphi_h$ as a map of $N$ fails. This costs the right identity and associativity.
 lean:
   path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check04.lean
   declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check04.certificate

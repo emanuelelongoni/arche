@@ -1,0 +1,57 @@
+id: ana.complex.false-single-valued.witness
+kind: witness
+cluster: ana-complex
+status: draft
+title: The square root around zero
+gist: The square root can be continued along every path that avoids zero, and once around zero it has changed its
+  sign.
+body: |-
+  Let $U=\mathbb C\setminus\{0\}$. This set is open, and it is connected, since any two of its points are joined by a path that avoids $0$. Let $a=1$, and let $f$ be the holomorphic function on $|z-1|<1$ with $f(z)^2=z$ and $f(1)=1$. It exists by [[ana.conformal.star]] (b).
+
+  *It can be continued along every path*
+
+  Let $\gamma$ be a path in $U$ with $\gamma(0)=1$, and write $e(x)=e^{2\pi ix}$. By [[top.loops.path-lifting]] there is a continuous $\theta:[0,1]\to\mathbb R$ with $\theta(0)=0$ and $\gamma(t)=|\gamma(t)|\,e(\theta(t))$. Let $w(t)=\sqrt{|\gamma(t)|}\;e(\theta(t)/2)$. This is continuous, with $w(t)^2=\gamma(t)$ and $w(0)=1$. Let $D_t$ be the disc with the centre $\gamma(t)$ and the radius $|\gamma(t)|$. It does not contain $0$. So by [[ana.conformal.star]] there is a holomorphic $h$ on $D_t$ with $h(z)^2=z$. Of the two functions $h$ and $-h$ let $f_t$ be the one with $f_t(\gamma(t))=w(t)$.
+
+  Then $f_0=f$ near $1$. If $s$ is near $t$, then $\gamma(s)\in D_t$, and both $f_t(\gamma(s))$ and $w(s)$ are near $w(t)\ne0$. Both are square roots of $\gamma(s)$, so they are equal and not opposite. So $f_t$ and $f_s$ agree at $\gamma(s)$. On the convex set $D_s\cap D_t$ the quotient $f_s/f_t$ is continuous and has only the values $1$ and $-1$. So it is $1$ there. So this is a continuation of $f$ along $\gamma$.
+
+  *There is no function on $U$*
+
+  Suppose that $F:U\to\mathbb C$ is holomorphic with $F=f$ near $1$. Then $F(z)^2=z$ near $1$, and so on $U$ by [[ana.complex.identity]]. For $0\le t\le1$ the numbers $F(e(t))$ and $e(t/2)$ are square roots of $e(t)$. Their quotient is continuous with values $\pm1$, so it is a constant $c$. For $t=0$ this gives $F(1)=c$, and for $t=1$ it gives $F(1)=c\,e(1/2)=-c$. So $c=0$, which is false.
+
+  *What fails*
+
+  The continuation once around the unit circle turns $f$ into $-f$, and along the constant path it leaves $f$ as it is. So by [[ana.complex.monodromy]] (b) the unit circle is not homotopic to a constant path in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+refutes: ana.complex.false-single-valued
+requires:
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Choose an angle that varies continuously along a path.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Find a square root on each disc that does not contain zero.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Carry the equation for a root from a disc to the whole region.
+relations:
+- relation: illuminates
+  target: ana.complex.monodromy
+  reason: By that theorem the circle around zero cannot be contracted.
+parts:
+- id: it-can-be-continued-along-every-path
+  title: It can be continued along every path
+- id: there-is-no-function-on-u
+  title: There is no function on $U$
+- id: what-fails
+  title: What fails
+lean:
+  path: lean/Arche/Lessons/EntirePaths/SquareRoot.lean
+  declaration: Arche.Lessons.EntirePaths.SquareRoot.squareRoot
+  scope: 'The region without zero is open and connected, the root f continues along every path from 1 in it, and
+    no holomorphic function on the region agrees with f near 1. The angle comes from top.loops.path-lifting and
+    the roots on discs from ana.conformal.star, as in the prose. Also the last section: once around the unit circle
+    f becomes -f, and the circle is not homotopic to a constant path; the latter, which the prose only states, is
+    derived from ana.complex.monodromy.'

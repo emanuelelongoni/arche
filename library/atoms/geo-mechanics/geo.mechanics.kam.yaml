@@ -1,0 +1,43 @@
+id: geo.mechanics.kam
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Invariant curves of the standard map (Kolmogorov, Arnold, Moser)
+gist: If a regular motion is disturbed a little, the orbits whose rotation number is far from fractions survive
+  in a slightly bent form.
+body: |-
+  For $\varepsilon\in\mathbb R$ let the *standard map* $F_\varepsilon$ be the map of $(\mathbb R/\mathbb Z)\times\mathbb R$ to itself given by
+  $$F_\varepsilon(x,y)=(x+y',\,y'),\qquad y'=y+\varepsilon\sin2\pi x.$$
+  It is bijective and preserves the area. For $\varepsilon=0$ each circle $y=\alpha$ is mapped to itself, and on it the map is the rotation $x\mapsto x+\alpha$.
+
+  Let $\alpha$ be a real number for which there are $\kappa>0$ and an integer $\tau\ge1$ with $|q\alpha-p|\ge\frac\kappa{q^\tau}$ for all integers $q\ge1$ and $p$.
+
+  (a) There is $\varepsilon_0>0$ such that the following holds for $|\varepsilon|<\varepsilon_0$. There are real analytic functions $u$ and $v$ on $\mathbb R/\mathbb Z$ such that $x\mapsto x+u(x)$ is a bijection of $\mathbb R/\mathbb Z$ and
+  $$F_\varepsilon\bigl(\theta+u(\theta),\ \alpha+v(\theta)\bigr)=\bigl(\theta+\alpha+u(\theta+\alpha),\ \alpha+v(\theta+\alpha)\bigr)\qquad\text{for all }\theta\in\mathbb R/\mathbb Z.$$
+  So the closed curve of the points $(\theta+u(\theta),\alpha+v(\theta))$ is mapped to itself, and in the coordinate $\theta$ the map is the rotation by $\alpha$.
+
+  (b) The functions $u$ and $v$ can be chosen such that their greatest absolute values tend to $0$ for $\varepsilon\to0$.
+
+  *What is quoted*
+
+  This is a case of the theorem of Kolmogorov, Arnold and Moser. We quote it without proof. The proof has the same plan as the one of [[ana.conformal.siegel]]: a linear equation with the divisors $e^{2\pi iq\alpha}-1$ is solved, the remaining error has about the size of the square of the old one, and the step is repeated on smaller and smaller domains. An additional difficulty is that the mean value of the error has to vanish. For this one uses that the rotation number of the undisturbed circles changes with $y$, and that the disturbance $\varepsilon\sin2\pi x$ has the integral $0$ over a period, so that no closed curve around the cylinder is moved up or down as a whole. That the map preserves the area is not enough: $(x,y)\mapsto(x+y+\varepsilon,\,y+\varepsilon)$ preserves it too, but for $\varepsilon\ne0$ each orbit leaves every bounded region, so there is no invariant closed curve.
+
+  *What it means for the orbits*
+
+  Let $\alpha_1<\alpha_2$ be two such numbers, and let $|\varepsilon|$ be so small that (a) holds for both and the two curves do not meet. The curves wind once around the cylinder, and $F_\varepsilon$ is a homeomorphism that maps each of them to itself. It changes $y$ by at most $|\varepsilon|$, so it maps the part of the cylinder above a curve to the part above it, and not to the part below. So it maps the region between the curves to itself, and an orbit that begins there has bounded values of $y$ for all times. The sum of the disturbances $\varepsilon\sin2\pi x$ along such an orbit remains bounded, although nothing in the formula suggests this.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.siegel
+  capability: recognise
+  reason: Meet the same condition on the rotation number in a case that is proved in full.
+- atom: top.dynamics.rotation-number
+  capability: read
+  reason: Use the rotation of the circle by a fixed number.
+parts:
+- id: what-is-quoted
+  title: What is quoted
+- id: what-it-means-for-the-orbits
+  title: What it means for the orbits

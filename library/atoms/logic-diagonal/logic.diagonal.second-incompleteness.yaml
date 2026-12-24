@@ -1,0 +1,38 @@
+id: logic.diagonal.second-incompleteness
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Gödel's second incompleteness theorem
+gist: A theory that contains arithmetic and has no contradiction cannot prove that it has none.
+body: |-
+  Let $T$ be a set of sentences in the language of $\mathrm{PA}$ that contains the axioms of $\mathrm{PA}$ and is primitive recursive, which means that there is a primitive recursive function that decides from the number of a sentence whether it belongs to $T$. We write $T\vdash A$ if $A$ can be proved from $T$.
+
+  Finite proofs are numbered in a simple way. There is a function symbol $\operatorname{th}$ such that $\operatorname{th}(p)$ is the number of the sentence that the proof with the number $p$ proves. For a sentence $A$ let $\Box A$ be the sentence $\exists p\ \operatorname{th}(p)=\ulcorner A\urcorner$. It says that $A$ is provable from $T$. For a suitable numbering of the proofs, described in the proof, the following holds.
+
+  (a) (Conditions of Hilbert, Bernays and Löb) For all sentences $A$ and $B$:
+
+  1. If $T\vdash A$, then $\mathrm{PA}\vdash\Box A$.
+  2. $\mathrm{PA}\vdash\Box(A\to B)\to(\Box A\to\Box B)$.
+  3. $\mathrm{PA}\vdash\Box A\to\Box\Box A$.
+
+  (b) (Löb) If $T\vdash\Box A\to A$, then $T\vdash A$.
+
+  (c) (Gödel) Let $\operatorname{Con}_T$ be the sentence $\neg\Box(0=S0)$, which says that no contradiction follows from $T$. If $0=S0$ is not provable from $T$, then $T$ does not prove $\operatorname{Con}_T$.
+
+  *On the sentence that expresses consistency*
+
+  The theorem depends on the formula that is chosen for "provable", not only on the set of the provable sentences. Let $\Box'A$ say that there is a proof of $A$ with a number $p$ such that no proof with a number at most $p$ proves $0=S0$. If $T$ is free of contradiction, exactly the provable sentences $A$ satisfy $\Box'A$. But $\mathrm{PA}$ proves $\neg\Box'(0=S0)$ immediately. So for such a $T$ the sign $\Box'$ cannot satisfy all three conditions.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.arithmetic
+  capability: read
+  reason: Use the theory and its formulas.
+- atom: logic.modal.loeb
+  capability: read
+  reason: Know the three conditions on a provability sign and what follows from them.
+parts:
+- id: on-the-sentence-that-expresses-consistency
+  title: On the sentence that expresses consistency

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In $\mathbb Q(\sqrt5)$ the element $\operatorname{Fr}_p$ is $1$ for $p\equiv\pm1$ modulo $5$ and exchanges $\alpha$ and $\beta$ for $p\equiv\pm2$. By [[nt.frobenius.quadratic]] it depends only on $p$ modulo $5$, through a homomorphism $\chi$ on $(\mathbb Z/5)^\times$. This group is cyclic with the generator $2$. As $\sqrt5\notin\mathbb Q$, $\chi$ is not trivial, so $\chi(2)=-1$ and $\chi(\pm1)=1$, $\chi(\pm2)=-1$.
+  *Step 1.* In $\mathbb Q(\sqrt5)$ the element $\operatorname{Fr}_p$ is $1$ for $p\equiv\pm1$ modulo $5$ and exchanges $\alpha$ and $\beta$ for $p\equiv\pm2$. By the second step of [[nt.frobenius.quadratic.proof]] $\operatorname{Fr}_p(\sqrt5)=\chi(p)\sqrt5$ with the homomorphism $\chi$ on $(\mathbb Z/5)^\times$ for which $\sigma_a(\sqrt5)=\chi(a)\sqrt5$. Here $\sigma_a$ is the symmetry of $\mathbb Q(e^{2\pi i/5})$ with $e^{2\pi i/5}\mapsto e^{2\pi ia/5}$. The group $(\mathbb Z/5)^\times$ is cyclic with the generator $2$. As $\sqrt5\notin\mathbb Q$, some $\sigma_a$ moves $\sqrt5$, and $\chi$ is not trivial, so $\chi(2)=-1$ and $\chi(\pm1)=1$, $\chi(\pm2)=-1$.
 
   *Step 2.* The divisibilities hold. Let $Q$ be a prime ideal above $p$ in $\mathbb Z[\alpha]$. In the first case $\alpha^p\equiv\alpha$ and $\beta^p\equiv\beta$ modulo $Q$. As $\alpha\beta=-1$, both are invertible, so $\alpha^{p-1}\equiv1\equiv\beta^{p-1}$. In the second case $\alpha^p\equiv\beta$ and $\beta^p\equiv\alpha$, so $\alpha^{p+1}\equiv-1\equiv\beta^{p+1}$. In both cases the integer $F$ with the index in question satisfies $F\cdot\sqrt5\in Q$, and $\sqrt5\notin Q$. So $F\in Q\cap\mathbb Z=p\mathbb Z$. $\blacksquare$
 source:
@@ -21,9 +21,9 @@ source:
 references: []
 solves: x.nt.frobenius.fibonacci
 requires:
-- atom: nt.frobenius.quadratic
+- atom: nt.frobenius.quadratic.proof
   capability: apply
-  reason: Know that the splitting depends on a residue.
+  reason: Know how the Frobenius element acts on the root of five.
 - atom: nt.frobenius.element
   capability: apply
   reason: Compute a p-th power modulo a prime ideal.
@@ -42,3 +42,9 @@ steps:
   title: The two cases
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Frobenius/Fibonacci.lean
+  declaration: Arche.Lessons.Frobenius.Fibonacci.fibonacci
+  scope: Both divisibilities, by the nontrivial character on (ℤ/5)ˣ and the congruences for the p-th powers of the
+    golden ratio and its conjugate modulo a prime ideal above p. The Frobenius element is taken in the field of
+    fifth roots of unity, which contains √5, and its action on √5 is the one of the prose.

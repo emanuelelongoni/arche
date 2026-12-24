@@ -1,0 +1,26 @@
+id: x.ana.sparse.square-root
+kind: problem
+cluster: ana-sparse
+status: draft
+title: How far coherence can reach
+gist: Ask how many nonzero entries the condition on the coherence can allow for a given number of measurements.
+body: Let $m\ge1$ and $n\ge2m$, and let $A$ be a real $m$ by $n$ matrix whose columns have length $1$. Suppose that
+  an integer $s\ge1$ satisfies the condition $(2s-1)\mu(A)<1$, which guarantees that all $s$-sparse vectors are
+  recovered. Find an upper bound for $s$ in terms of $m$ alone.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.welch
+  capability: read
+  reason: Know the lower bound for the coherence.
+- atom: ana.sparse.coherence-recovery
+  capability: read
+  reason: Know the condition that is examined.
+exercises:
+- atom: ana.sparse.welch
+  capability: apply
+cue: hinted
+difficulty:
+- idea

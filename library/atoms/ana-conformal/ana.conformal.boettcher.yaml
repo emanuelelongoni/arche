@@ -1,0 +1,25 @@
+id: ana.conformal.boettcher
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Böttcher's coordinate of a quadratic polynomial
+gist: Far away from the origin the map z²+c is the squaring map in another coordinate, and this coordinate exists
+  as far as the critical point allows.
+body: |-
+  For $c\in\mathbb C$ let $f_c(z)=z^2+c$, and let $f_c^n$ be the map $f_c$ applied $n$ times. Let $\log^+t=\max(0,\ln t)$ for $t>0$ and $\log^+0=0$.
+
+  (a) The limit $G_c(z)=\lim_{n\to\infty}2^{-n}\log^+|f_c^n(z)|$ exists for all $c,z\in\mathbb C$. It is a continuous function of $(c,z)$, and $G_c(f_c(z))=2G_c(z)$. We have $G_c(z)=0$ exactly if the sequence $f_c^n(z)$ is bounded.
+
+  (b) Let $U_c=\{z:G_c(z)>G_c(0)\}$ and $\rho_c=e^{G_c(0)}$. There is exactly one holomorphic $\varphi_c:U_c\to\mathbb C$ with
+  $$\varphi_c(f_c(z))=\varphi_c(z)^2\quad\text{and}\quad\frac{\varphi_c(z)}z\to1\ \text{ for }|z|\to\infty.$$
+  It is a bijection from $U_c$ to $\{w:|w|>\rho_c\}$ with a holomorphic inverse, and $\ln|\varphi_c(z)|=G_c(z)$.
+
+  (c) The set $\{(c,z):z\in U_c\}$ is open in $\mathbb C^2$, and $\varphi_c(z)$ is a continuous function on it.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Use holomorphic functions of one variable.

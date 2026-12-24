@@ -1,39 +1,12 @@
 import Mathlib
 import Arche.Lessons.MarkovChains.Kac
+import Arche.Lessons.MarkovChains.Aperiodic
 
 namespace Arche.Lessons.MarkovChains.Ehrenfest
+open Aperiodic (Stoch powers joinPos)
 
 open Matrix Finset
 variable {S : Type} [Fintype S] [DecidableEq S]
-
-def Stoch (P : Matrix S S ℝ) :=
-  (∀ i j, 0 ≤ P i j) ∧ ∀ i, ∑ j, P i j = 1
-
-lemma powers {P : Matrix S S ℝ} (h : Stoch P) (n : ℕ) : Stoch (P^n) := by
-  induction n with
-  | zero =>
-    rw [pow_zero]
-    constructor
-    · intro i j
-      rw [Matrix.one_apply]
-      split <;> norm_num
-    · intro i
-      simp [Matrix.one_apply]
-  | succ n ih =>
-    rw [pow_succ]
-    constructor
-    · intro i j
-      exact sum_nonneg fun k _ => mul_nonneg (ih.1 i k) (h.1 k j)
-    · intro i
-      simp only [Matrix.mul_apply]
-      rw [sum_comm]
-      simp only [← mul_sum, h.2, mul_one, ih.2]
-
-lemma joinPos {P : Matrix S S ℝ} (h : Stoch P) {m n : ℕ} {a b c : S}
-    (u : 0 < (P^m) a b) (v : 0 < (P^n) b c) : 0 < (P^(m+n)) a c := by
-  rw [pow_add, Matrix.mul_apply]
-  exact sum_pos' (fun i _ => mul_nonneg ((powers h m).1 a i) ((powers h n).1 i c))
-    ⟨b,mem_univ _,mul_pos u v⟩
 
 open Filter Topology
 variable {N : ℕ}
@@ -258,5 +231,4 @@ theorem ehrenfest (hn : 0 < N) :
   exact ⟨stochastic hn,norm,stat,reachable hn,ret.symm,by norm_num,drift hn,limitMean,oscillates hn⟩
 
 end Arche.Lessons.MarkovChains.Ehrenfest
-
 

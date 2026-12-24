@@ -1,0 +1,24 @@
+id: geo.rigidity.maxwell
+kind: statement
+cluster: geo-rigidity
+status: draft
+title: Maxwell's count of motions and stresses
+gist: The numbers of joints and rods give the difference between the dimension of the motions and that of the stresses.
+body: |-
+  Let $(G,p)$ be a framework in $\mathbb R^d$ with $n\ge1$ joints and $m$ rods. Let $M$ be the space of its infinitesimal motions, $T$ the set of the trivial ones and $S$ the space of its stresses.
+
+  (a) $\dim M-\dim S=dn-m$.
+
+  (b) $T$ is a subspace of $M$ with $\dim T\le\frac{d(d+1)}2$. Equality holds if the points $p(x)$ do not all lie in one hyperplane. For $d=2$ equality holds if at least two of the points $p(x)$ are different.
+
+  (c) If $\dim T=\frac{d(d+1)}2$, then
+  $$\dim(M/T)-\dim S=dn-\frac{d(d+1)}2-m.$$
+  So an infinitesimally rigid framework of this kind has at least $dn-\frac{d(d+1)}2$ rods, and it has exactly this number of rods if and only if its only stress is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.rigidity.framework
+  capability: read
+  reason: Know motions, trivial motions and stresses.

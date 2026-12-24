@@ -23,17 +23,25 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 |---|---|---|
 | `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
-| The inquiry maps, `docs/vision/level-2-map.md` and `docs/vision/maps/*.md` | `lib/maps.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
+| The plan, `docs/proposals/levels/{units,designs}/*.yaml`, `order.yaml` and `arcs.yaml` | `lib/plan.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
 | `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
 | `design/*.css` | `app/globals.css` | at build |
 
 The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
 
-`data/inquiries.json` is transcribed by hand from the maps: the trees, which inquiry stands on which tree and where, which handle is which development, and the short question under each title. The questions of the ring inquiries and of three group inquiries (uniform fibres, coset actions, complements) are shortenings written for this page, and that of quotients is the first part of its map's question. `between` holds the links between the group inquiries; those between ring inquiries are read from section 3 of their maps. `across` names the rows of `docs/vision/maps/ring-theory.md` that a root stands for; further roots follow from the "Assumes" lines and from what the atoms of one tree require of the other. A development that no map places has a page but no frond.
+The plan alone says which trees, treatises, inquiries and readings there are, and how they depend on one another ([its README](../docs/proposals/levels/README.md)). `data/garden.json` holds what concerns only this site:
 
-**Written, gathered, planned.** A development in `library/developments/` is written. One that is only in a map of a tree with chapters, and whose map names atoms or entries (`R.…`) that exist, is gathered: it has a frond, and a page with those atoms at the address the written development will have. When it is written under the id its map proposes, it takes its place without a change here. Everything else is a bud. The atoms that the maps of group theory name for unwritten developments are not gathered.
+- `places`: where the canopy of an inquiry stands in its tree, on a wide screen and on a phone held upright. Without a place it is put in tiers by what it needs, which is orderly and not beautiful.
+- `shelves`: subjects whose atoms are also given in the order of an index of `library/index`.
+- `moved`: addresses from before the plan, and the page that took the place of each. An address stays there for good.
 
-**A third tree** needs no code: an entry in `trees` (with `chapters` if it has an index like that of `library/index/R`, and `overview` for the document whose table the roots cite), and its inquiries with `tree` and `map`. Without a `place` an inquiry is put in tiers by what it needs, which is orderly and not beautiful.
+**The garden and the outline.** An inquiry that is designed (it has a file in `designs/`) stands in the garden, and its tree with it. The others have a page with their questions and statements, under `/plan/<tree>`. When one is designed it moves into the garden without a change here.
+
+**Written, gathered, planned.** A development in `library/developments/` is written, and the plan names it under `exists`. A reading of a designed inquiry that is not written and whose atoms are in the library is gathered: it has a frond, and a page at `/read/<inquiry>.<reading>` with its opening, its answer and those atoms. When it is written that address leads to the development. Everything else is a bud.
+
+**Branches and roots.** Within a tree a branch is a need from one inquiry to another. Between trees a strand is a need, or else a comparison made of what the plan calls `helps` and `leads`. The reasons are those of the plan.
+
+**Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
 
 ## Checks
 
@@ -44,10 +52,31 @@ npm start -- -p 3100 &          # after a build
 npm run check:pages -- http://localhost:3100
 ```
 
-`check:inquiries` compares the data file with the maps, the developments, the atoms and the chapters: every handle, atom and entry that is named must exist, and every root must stand on a row of the overview. Run it after a map or a development is added.
+`check:inquiries` compares `data/garden.json` and the developments with the plan: every development stands in one designed inquiry, and every old address leads to a page. Run it after a design or a development is added. The plan itself is checked by `python3 tools/levels.py`.
 
-`check:pages` asks the server for every development, written or gathered, every inquiry and chapter, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
+`npm run test:unit` tests the copy of a reader's work, the strokes, the whiteboard's movements and typed mathematics. `npm run test:browser` writes with a simulated pencil, finger and mouse on the built site, so run `npm run build` first. Run both before you merge a change to `web/`: CI runs them, with the types, the build and `check:pages`, only after the merge to `main` (`.github/workflows/web.yml`). Outside CI the browser may have to be downloaded once: `npx playwright install chromium`. A simulated pencil in Chromium says nothing about a real iPad.
+
+`check:pages` asks the server for every development, written or gathered, every inquiry, tree and chapter, every old address, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
 
 ## Not here
 
-Accounts, progress, search, comments, analytics, dark mode, deployment. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md). The root `vercel.json` still turns off automatic Git deployments. To deploy to Vercel, the project's Root Directory must be `web`, and the server needs `library/` at run time, which has not been set up.
+Accounts, progress, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
+
+## Accounts
+
+Reading needs no account. Someone who signs in, with a code sent to their email, has what they write on all their devices.
+
+- `lib/study/store.ts` is what the pages talk to. It writes to the browser first, so nothing waits for a connection. Each account has a browser database of its own; what was written while nobody was signed in has another, and is moved into the account only when its reader says so. Signing out takes the account's copy off the browser, once everything has been sent.
+- `lib/account/sync.ts` sends what has changed 1.5 seconds after it was written, and asks for news when a window comes into view and every 30 seconds while it is in use.
+- `app/api/papers/route.ts` keeps one row for each record of each reader, with a version. It takes a record only if it was made from the version it holds; otherwise the browser gets the other form, puts the two together (`merge` in `lib/study/backup.ts`, which knows the form both came from) and sends the result. So what one device rubs out goes everywhere, and what two devices write at once stays.
+- `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
+- `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
+
+## Online
+
+The site is the Vercel project `arche`, at <https://www.arche.academy>; <https://arche.academy> leads there. The project's Root Directory is `web`.
+
+- **What is deployed.** Every push to `main`, and nothing else: [`vercel.json`](vercel.json) says so, and previews are also off in the project's settings, because most branches change only the library and a day has 100 deployments. If a build fails, the site stays as it was.
+- **How it finds the library.** The pages made at build read the library as they do here. The server that makes atom pages has no `library/atoms`: `npm run build` first writes all atoms into two files in `web/.pack` (`writePack` in `lib/repo.ts`) and the plan into a third, and `outputFileTracingIncludes` in `next.config.ts` names these and the few other files read at run time. A page that needs another file at run time needs it named there. Where `library/atoms` exists, the pack is never read.
+- **Atom pages** are kept by Vercel's cache from the first visit until the next deployment.
+- **Search engines** are asked not to list the site. One value decides this, `SEARCH_ENGINES_MAY_LIST` in [`lib/site.ts`](lib/site.ts): set it to `true` and deploy to undo it. There is deliberately no `robots.txt` that keeps crawlers out; the file says why.

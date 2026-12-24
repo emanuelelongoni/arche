@@ -1,0 +1,22 @@
+id: top.symbolic.morse-hedlund
+kind: statement
+cluster: top-symbolic
+status: draft
+title: The theorem of Morse and Hedlund
+gist: A sequence that is not periodic in the end has at least one more word of each length than the length itself.
+body: |-
+  Let $A$ be a finite set. For a sequence $x$ over $A$ let $p_x(n)$ be the number of the different words of length $n$ that occur in $x$, its *complexity*. So $p_x(0)=1$.
+
+  (a) For $x\in A^{\mathbb N}$ the following are equivalent: the function $p_x$ is bounded; $p_x(n)\le n$ for some $n\ge1$; there are $q\ge1$ and $k_0$ with $x_{k+q}=x_k$ for all $k\ge k_0$.
+
+  (b) For $x\in A^{\mathbb Z}$ the following are equivalent: the function $p_x$ is bounded; $p_x(n)\le n$ for some $n\ge1$; there is $q\ge1$ with $x_{k+q}=x_k$ for all $k\in\mathbb Z$.
+
+  So a sequence in $A^{\mathbb N}$ that is not periodic from some place on satisfies $p_x(n)\ge n+1$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know words in sequences with and without a beginning.

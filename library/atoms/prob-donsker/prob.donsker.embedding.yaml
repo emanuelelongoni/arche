@@ -1,0 +1,24 @@
+id: prob.donsker.embedding
+kind: statement
+cluster: prob-donsker
+status: draft
+title: A random walk inside Brownian motion
+gist: Every random walk with steps of mean zero can be found on a Brownian path by looking at it at suitable random
+  times.
+body: |-
+  (Skorokhod) Let $X$ be a real random variable with $E(X)=0$ and $E(X^2)=1$. There is a probability space with a Brownian motion $B$, all of whose paths are continuous, and random variables $0=T_0\le T_1\le T_2\le\cdots$ such that
+
+  (a) the variables $B_{T_k}-B_{T_{k-1}}$, $k\ge1$, are independent and have the distribution of $X$,
+
+  (b) the variables $T_k-T_{k-1}$, $k\ge1$, are independent, have the same distribution, and $E(T_k-T_{k-1})=1$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.motion
+  capability: read
+  reason: Know Brownian motion.
+- atom: prob.brownian.exit
+  capability: read
+  reason: Know when and where Brownian motion leaves an interval.

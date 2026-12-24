@@ -1,0 +1,18 @@
+id: logic.diagonal.rewriting
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Rewriting words
+gist: Whether one word can be changed into another by a few fixed replacement rules cannot be decided by any procedure.
+body: |-
+  Let $A$ be a finite alphabet, and let $\mathcal R$ be a finite set of *rules* $u\to v$ with nonempty words $u,v$ over $A$. A *step* replaces in a word $pur$ the part $u$ by $v$, where $u\to v$ is a rule and $p,r$ are any words. We write $w\Rightarrow z$ if $z$ can be reached from $w$ in finitely many steps, possibly none.
+
+  There are $A$, $\mathcal R$ and a nonempty word $z$ such that no algorithm decides for every nonempty word $w$ over $A$ whether $w\Rightarrow z$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.halting
+  capability: read
+  reason: Know a problem that no program decides.

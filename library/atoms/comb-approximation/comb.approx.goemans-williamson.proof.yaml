@@ -1,0 +1,86 @@
+id: comb.approx.goemans-williamson.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Separate the vectors by a random plane
+gist: A random hyperplane separates two vectors with a probability proportional to their angle, and this is compared
+  with the term in the sum.
+body: |-
+  *The idea*
+
+  A cut gives each vertex one of two opposite vectors. Allow all unit vectors instead. Then the best value can only grow. But now $W(v)$ is a linear function of the scalar products $\langle v_x,v_y\rangle$, and the matrices of these scalar products form a convex set. To come back, cut the space by a random hyperplane through the origin. Vectors that point in nearly opposite directions contribute most to $W(v)$, and these are separated most often.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function $W$ is continuous on the set of all families of $n$ unit vectors in $\mathbb R^n$, and this set is compact and nonempty. So $W$ has a largest value. For a cut let $e$ be a fixed unit vector, and let $v_x=e$ on one side and $v_x=-e$ on the other side. Then $\frac{1-\langle v_x,v_y\rangle}2$ is $1$ for separated edges and $0$ for the others. So $W(v)$ is the weight of the cut, and it is at most $\sigma(G)$.
+
+  *Step 2.* For unit vectors $u,v$ with the angle $\theta\in[0,\pi]$, that is, $\langle u,v\rangle=\cos\theta$, the probability that exactly one of the numbers $\langle g,u\rangle$, $\langle g,v\rangle$ is positive is $\frac\theta\pi$. If $v=u$, it is $0$. If $v=-u$, it is $1$, because $\langle g,u\rangle=0$ has probability $0$. Otherwise there are orthonormal vectors $e_1,e_2$ with $u=e_1$ and $v=\cos\theta\,e_1+\sin\theta\,e_2$. Let $Z_i=\langle g,e_i\rangle$. The pair $(Z_1,Z_2)$ is Gaussian with $E(Z_i^2)=1$ and $E(Z_1Z_2)=0$. By [[prob.brownian.gaussian]] it has the same distribution as two independent standard normal variables. Its density $\frac1{2\pi}e^{-(z_1^2+z_2^2)/2}$ depends only on the distance from the origin. So the direction of $(Z_1,Z_2)$ is uniformly distributed on the circle. We have $\langle g,u\rangle>0$ if this direction lies in the open half circle around the direction with the angle $0$, and $\langle g,v\rangle>0$ if it lies in the open half circle around the direction with the angle $\theta$. The points that lie in exactly one of the two half circles form two arcs of the length $\theta$, up to end points. So the probability is $\frac{2\theta}{2\pi}$.
+
+  *Step 3.* For $0\le\theta\le\pi$ we have $\frac\theta\pi\ge0.878\cdot\frac{1-\cos\theta}2$. Let $c=0.439\,\pi$ and $f(\theta)=\theta-c(1-\cos\theta)$. We have to show $f\ge0$. On $[0,\frac\pi2]$ the function $1-\cos\theta$ is convex, with the values $0$ and $1$ at the ends, so it is at most $\frac{2\theta}\pi$. Hence $f(\theta)\ge\theta(1-0.878)\ge0$. On $[\frac\pi2,\pi]$ we have $f''(\theta)=-c\cos\theta\ge0$. So $f$ is convex there and lies above each of its tangents. Take the point $t=2.33$. We have $1.3791<c<1.3792$, $\cos t>-0.6884$ and $0.7253<\sin t<0.7254$. So
+  $$f(t)>2.33-1.3792\cdot1.6884>0.0013,$$
+  and $f'(t)=1-c\sin t$ lies between $-0.0005$ and $0$. Since $|\theta-t|<1$ for $\theta\in[\frac\pi2,\pi]$, we get $f(\theta)\ge f(t)+f'(t)(\theta-t)>0.0013-0.0005>0$.
+
+  *Step 4.* Parts (b) and (c) hold. For an edge $xy$ let $\theta_{xy}$ be the angle of $v_x$ and $v_y$. By Step 2 the edge is separated with probability $\frac{\theta_{xy}}\pi$. Since $w_{xy}\ge0$, Step 3 shows that the expected weight of the cut is
+  $$\sum_{xy\in E}w_{xy}\frac{\theta_{xy}}\pi\ge0.878\sum_{xy\in E}w_{xy}\frac{1-\langle v_x,v_y\rangle}2=0.878\,W(v).$$
+  Take vectors with $W(v)=\sigma(G)$. The weight of a cut is never larger than $\operatorname{mc}(G)$, so its expected value is not larger either. This gives $0.878\,\sigma(G)\le\operatorname{mc}(G)$. The other inequality is part (a). $\blacksquare$
+
+  *Remarks*
+
+  The best constant that this argument gives is the minimum of $\frac{2\theta}{\pi(1-\cos\theta)}$ for $0<\theta\le\pi$. It is $0.87856\ldots$, attained near $\theta=2.331$, that is, near $134$ degrees.
+
+  The algorithm in the statement also works with finitely many coin tosses in place of $g$. Let the weights be rational, and let $w$ be their sum. If $w=0$, every cut is a best one. Let $w>0$. A cut that puts each vertex on one of the two sides by a fair coin separates each edge with probability $\frac12$, so $w\le2\operatorname{mc}(G)$.
+
+  *A better constant.* For $0\le\theta\le\pi$ we have $\frac\theta\pi\ge0.8782\cdot\frac{1-\cos\theta}2$. On $[0,\frac\pi2]$ this holds even with $1$ in place of $0.8782$, by the convexity used in Step 3. On $[\frac\pi2,\pi]$ Step 3 gives $f(\theta)>0.0008$, so $\frac\theta\pi-0.878\cdot\frac{1-\cos\theta}2=\frac{f(\theta)}\pi>0.0002\ge0.0002\cdot\frac{1-\cos\theta}2$. So the random cut of part (b) has an expected weight of at least $0.8782\,W(v)$.
+
+  *An approximation of $g$.* Let $\eta=10^{-5}n^{-2}$. There is a random vector $h$ with rational coordinates that can be computed from coin tosses in polynomial time, and that can be thought of as chosen together with $g$ such that $|h_i-g_i|\le\eta$ for all $i$, except with probability at most $\eta$. Let $\Phi$ be the distribution function of the standard normal distribution, and let $U$ be uniform in $[0,1]$. Then $\Phi^{-1}(U)$ has this distribution, and we take it as $g_i$. Choose $T\ge1$ with $ne^{-T^2/2}\le\eta$. As $|g_i|>T$ has probability at most $e^{-T^2/2}$, all $|g_i|$ are at most $T$ except with probability at most $\eta$. On $[-T-1,T+1]$ the derivative of $\Phi$ is at least $\lambda=\frac1{\sqrt{2\pi}}e^{-(T+1)^2/2}$. Choose $k$ with $2^{-k}\le\frac{\lambda\eta}2$. The first $k$ binary digits of $U$ are $k$ coin tosses. Let $U'$ be the number with these digits, and if it is $0$, take $2^{-k}$ instead. Then $|U-U'|\le2^{-k}$, and for $|g_i|\le T$ we get $|\Phi^{-1}(U')-g_i|\le\frac\eta2$. Let $h_i$ be a rational number that differs from $\Phi^{-1}(U')$ by at most $\frac\eta2$. One can take $T^2$ and $k$ of the order of $\log(n+1)$ here, and so $h_i$ is found by numerical computation of $\Phi$ in polynomial time.
+
+  *The error.* Let $u_x$ and $v_x$ be the vectors from the quoted algorithm for $\delta=10^{-4}$. The algorithm returns the cut into the vertices with $\langle h,u_x\rangle>0$ and the others. The sign of $\langle h,u_x\rangle$ is that of $\langle h,v_x\rangle$. If $|h_i-g_i|\le\eta$ for all $i$, then $|\langle h,v_x\rangle-\langle g,v_x\rangle|\le|h-g|\le\sqrt n\,\eta$. So the vertex $x$ can be on different sides for $g$ and for $h$ only if $|\langle g,v_x\rangle|\le\sqrt n\,\eta$. The number $\langle g,v_x\rangle$ has the standard normal distribution, whose density is less than $\frac12$, so this has probability at most $\sqrt n\,\eta$. Hence the two cuts are different with probability at most $\eta+n\sqrt n\,\eta\le2n^2\eta$. If they are different, their weights differ by at most $w\le2\operatorname{mc}(G)$. With $\sigma(G)\ge\operatorname{mc}(G)$ the expected weight of the cut that is returned is at least
+  $$0.8782\,(1-\delta)\,\sigma(G)-4n^2\eta\operatorname{mc}(G)\ge(0.8782-0.0001-0.00004)\operatorname{mc}(G)>0.878\operatorname{mc}(G).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: comb.approx.goemans-williamson
+requires:
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Replace the coordinates of the random vector by its coordinates in another orthonormal system.
+- atom: prob.finite.expectation
+  capability: recognise
+  reason: Add expectations over the edges; the rule is the same for a random vector with a density.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The larger problem
+- id: s2
+  output: For unit vectors $u,v$ with the angle $\theta\in[0,\pi]$, that is, $\langle u,v\rangle=\cos\theta$, the
+    probability that exactly one of the numbers $\langle g,u\rangle$, $\langle g,v\rangle$ is positive is $\frac\theta\pi$.
+  title: Two vectors
+- id: s3
+  output: For $0\le\theta\le\pi$ we have $\frac\theta\pi\ge0.878\cdot\frac{1-\cos\theta}2$.
+  title: An inequality for angles
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The cut
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The weights are nonnegative
+  used_in:
+  - s4
+- hypothesis: The coordinates of $g$ are independent and standard normal
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Approximate/GoemansWilliamson.lean
+  declaration: Arche.Lessons.Approximate.GoemansWilliamson.goemansWilliamson
+  scope: 'Parts (a), (b) and (c), with nonnegative weights on the edges, unit vectors in R^n for n vertices, and a random vector with independent standard normal coordinates. The steps are those of the prose: compactness; the probability θ/π (in RandomPlane.lean) from two uncorrelated Gaussian variables, polar coordinates and two arcs of length θ; the inequality with 0.878 by the chord and the tangent at 2.33; the sum over the edges. The section on the algorithm and the remarks (the best constant 0.87856, finitely many coin tosses) are not formalised.'

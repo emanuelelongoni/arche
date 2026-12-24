@@ -1,0 +1,25 @@
+id: grp.hall.algebra
+kind: statement
+cluster: grp-hall
+status: draft
+title: Hall's algebra
+gist: If types of abelian p-groups are multiplied by counting extensions as subgroups, the product is associative
+  and commutative.
+body: |-
+  Let $p$ be a prime number, and let $H(p)$ be the free abelian group whose basis consists of one element $u_\lambda$ for each partition $\lambda$. Define a bilinear product on $H(p)$ by
+  $$u_\mu u_\nu=\sum_\lambda G^\lambda_{\mu\nu}(p)\,u_\lambda.$$
+  The sum is finite, because only partitions with $|\lambda|=|\mu|+|\nu|$ occur.
+
+  With this product $H(p)$ is a commutative ring, and $u_\varnothing$ is its identity. (Hall, and earlier Steinitz)
+
+  More generally, the coefficient of $u_\lambda$ in $u_{\mu_1}u_{\mu_2}\cdots u_{\mu_s}$ is the number of chains $0=N_0\le N_1\le\cdots\le N_s=M_\lambda$ of subgroups such that $N_i/N_{i-1}$ has the type $\mu_i$ for all $i$.
+
+  For example, $u_{(1)}u_{(1,1)}=u_{(2,1)}+(p^2+p+1)\,u_{(1,1,1)}$: the group of type $(2,1)$ has one subgroup of order $p$ with an elementary abelian quotient, and the elementary abelian group of order $p^3$ has $p^2+p+1$ subgroups of order $p$.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.hall.numbers
+  capability: read
+  reason: Know the numbers that define the product.

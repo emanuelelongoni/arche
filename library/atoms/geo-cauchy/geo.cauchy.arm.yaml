@@ -1,0 +1,18 @@
+id: geo.cauchy.arm
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: The arm lemma on the sphere
+gist: If a convex arm is opened at its joints and stays convex, its ends move apart.
+body: |-
+  (Cauchy) Let $p_1,\ldots,p_n$ and $p'_1,\ldots,p'_n$ be convex spherical polygons, $n\ge3$, with the angles $\alpha_i$ and $\alpha'_i$. Suppose that $|p_ip_{i+1}|=|p'_ip'_{i+1}|$ for $1\le i\le n-1$ and $\alpha_i\le\alpha'_i$ for $2\le i\le n-1$. Then
+  $$|p_1p_n|\le|p'_1p'_n|,$$
+  with equality only if $\alpha_i=\alpha'_i$ for $2\le i\le n-1$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.cauchy.polygon
+  capability: read
+  reason: Know convex spherical polygons and their angles.

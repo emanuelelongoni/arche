@@ -1,0 +1,62 @@
+id: x.prob.donsker.area.solution
+kind: solution
+cluster: prob-donsker
+status: draft
+title: The integral of Brownian motion
+gist: The sum is an integral of the path, and the integral of Brownian motion is normally distributed with variance
+  one third.
+body: |-
+  *The answer*
+
+  The limit is normally distributed with mean $0$ and variance $\frac13$.
+
+  *The argument*
+
+  *Step 1.* $\frac{S_1+\cdots+S_n}{n^{3/2}}=\int_0^1W_n(t)\,dt+\frac{S_n}{2n^{3/2}}$. On $[\frac{k-1}n,\frac kn]$ the function $W_n$ is linear, so its integral is $\frac1n\cdot\frac{S_{k-1}+S_k}{2\sqrt n}$. The sum over $k$ is $n^{-3/2}\bigl(S_1+\cdots+S_n-\frac12S_n\bigr)$.
+
+  *Step 2.* $Y=\int_0^1B_t\,dt$ is normally distributed with mean $0$ and variance $\frac13$. The sums $Y_m=\frac1m\sum_{j=1}^mB_{j/m}$ converge to $Y$ for each continuous path. The variables $Y_m$ are Gaussian, as linear combinations of the parts of a Gaussian vector. We have $E\bigl((Y_m-Y)^2\bigr)\to0$, since
+  $$E\bigl((Y_m-Y)^2\bigr)\le\sum_{j=1}^m\int_{(j-1)/m}^{j/m}E\bigl((B_{j/m}-B_t)^2\bigr)dt\le\frac1m$$
+  by the inequality of Cauchy and Schwarz. So $Y$ is Gaussian by [[prob.brownian.gaussian]] (c), with
+  $$E(Y^2)=\int_0^1\!\!\int_0^1\min(s,t)\,ds\,dt=2\int_0^1\!\!\int_0^ts\,ds\,dt=\int_0^1t^2\,dt=\frac13.$$
+
+  *Step 3.* The sum in the problem converges in distribution to $Y$. The function $\Phi(w)=\int_0^1w(t)\,dt$ is continuous on $C$, because $|\Phi(w)-\Phi(w')|\le\|w-w'\|$. By [[prob.donsker.theorem]] $\Phi(W_n)\to Y$ in distribution. The remaining term $R_n=\frac{S_n}{2n^{3/2}}$ satisfies $E(R_n^2)=\frac1{4n^2}\to0$. If $g$ is bounded with a bounded derivative, then $|E(g(\Phi(W_n)+R_n))-E(g(\Phi(W_n)))|\le\sup|g'|\,E|R_n|\to0$. By [[prob.limits.weak]] such functions $g$ are enough. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+solves: x.prob.donsker.area
+requires:
+- atom: prob.donsker.theorem
+  capability: apply
+  reason: Pass from the walk to the integral of Brownian motion.
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: See that the integral is normally distributed.
+- atom: prob.limits.weak
+  capability: read
+  reason: Know which functions are enough to test convergence in distribution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\frac{S_1+\cdots+S_n}{n^{3/2}}=\int_0^1W_n(t)\,dt+\frac{S_n}{2n^{3/2}}$.
+  title: The sum is nearly an integral
+- id: s2
+  output: $Y=\int_0^1B_t\,dt$ is normally distributed with mean $0$ and variance $\frac13$.
+  title: The integral of Brownian motion
+- id: s3
+  output: The sum in the problem converges in distribution to $Y$.
+  title: The limit
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ProbDonsker/Area.lean
+  declaration: Arche.Lessons.ProbDonsker.Area.area_limit
+  scope: (S_1+...+S_n)/n^(3/2) converges in distribution to the normal law with mean 0 and variance 1/3, by the
+    three steps of the prose. That an L²-limit of normal variables is normal, which the prose cites, is proved with
+    characteristic functions; E(Y²) is the double integral of min(s,t), evaluated in the order ∫(t - t²/2)dt; the
+    last step uses bounded Lipschitz test functions instead of functions with a bounded derivative.

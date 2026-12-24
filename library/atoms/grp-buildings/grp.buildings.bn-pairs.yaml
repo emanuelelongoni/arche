@@ -1,0 +1,25 @@
+id: grp.buildings.bn-pairs
+kind: statement
+cluster: grp-buildings
+status: draft
+title: BN-pairs and buildings
+gist: A BN-pair is the same thing as a group action on a thick building that is as transitive as possible.
+body: |-
+  (a) Let $(B,N,S)$ be a BN-pair in $G$ with the Weyl group $W$. Then $(W,S)$ is a Coxeter system, and $G$ is the disjoint union of the double cosets $BwB$ with $w\in W$. On the set $\Delta=G/B$ of the cosets $gB$ let
+  $$\delta(gB,hB)=w\quad\text{if }g^{-1}h\in BwB.$$
+  Then $\Delta$ is a thick building of type $(W,S)$, on which $G$ acts by multiplication from the left with $\delta(gC,gD)=\delta(C,D)$. The sets $\{gnB:n\in N\}$ with $g\in G$ are apartments. Let $\mathcal A$ be the set of these apartments.
+
+  (b) In the situation of (a) the action is *strongly transitive* with respect to $\mathcal A$. This means: $G$ permutes the elements of $\mathcal A$, any two chambers lie in a common $A\in\mathcal A$, and $G$ is transitive on the set of all pairs $(A,C)$ with $A\in\mathcal A$ and $C\in A$.
+
+  (c) Conversely, let $G$ act on a thick building $\Delta$ of type $(W,S)$ such that $\delta(gC,gD)=\delta(C,D)$ for all $g$, $C$ and $D$, and let the action be strongly transitive with respect to a nonempty set $\mathcal A$ of apartments. Let $C\in A\in\mathcal A$, let $B$ be the stabiliser of $C$, and let $N=\{g\in G:gA=A\}$. Then $B$ and $N$ form a BN-pair in $G$ whose Weyl group is isomorphic to $W$ in such a way that $S$ corresponds to $S$. (Tits)
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+requires:
+- atom: grp.buildings.bn-pair
+  capability: read
+  reason: Know the axioms of a BN-pair.
+- atom: grp.buildings.building
+  capability: read
+  reason: Know buildings and apartments.

@@ -1,0 +1,306 @@
+import Arche.Lessons.PermutationGroups.SharedB
+import Arche.Lessons.PermutationGroups.Defs
+import Mathlib.GroupTheory.GroupAction.Primitive
+import Mathlib.Algebra.Group.Subgroup.Finite
+
+/-!
+# When the product action is primitive (`grp.permutation-groups.product-action`)
+-/
+namespace Arche.Lessons.PermutationGroups.ProductAction
+open MulAction SharedB
+open scoped Pointwise Classical
+
+variable {K H I Y : Type*} [Group K] [Group H] [MulAction H I] [MulAction K Y]
+
+/-- The constant function with the value `y`. -/
+def const (y : Y) : Choices I Y := fun _ => y
+
+/-- A constant function, changed at one element `i` of `I`. -/
+noncomputable def change (y : Y) (i : I) (z : Y) : Choices I Y := fun j => if j = i then z else y
+
+lemma smul_mem_orbit {A B : Type*} [Group A] [MulAction A B] (a : A) (b c : B) :
+    a • c ∈ orbit A b ↔ c ∈ orbit A b := by
+  rw [← orbit_eq_iff, ← orbit_eq_iff, orbit_smul]
+
+section Necessary
+variable [Nontrivial Y]
+
+/-- Step 1. `H` is transitive on `I`: otherwise use "`φ` and `ψ` agree on the orbit `J`". -/
+lemma top_transitive [prim : IsPreprimitive (Wreath K H I) (Choices I Y)] : IsPretransitive H I := by
+  by_contra hH
+  obtain ⟨i, j, hij⟩ : ∃ i j : I, ∀ h : H, h • i ≠ j := by
+    by_contra hall
+    push Not at hall
+    exact hH ⟨hall⟩
+  obtain ⟨y, z, hyz⟩ := exists_pair_ne Y
+  let r : Setoid (Choices I Y) :=
+    { r := fun φ ψ => ∀ l ∈ orbit H i, φ l = ψ l
+      iseqv := ⟨fun _ _ _ => rfl, fun h l hl => (h l hl).symm,
+        fun h h' l hl => (h l hl).trans (h' l hl)⟩ }
+  have rinv (w : Wreath K H I) (φ ψ) (h : r φ ψ) : r (w • φ) (w • ψ) := fun l hl => by
+    rw [product_rule, product_rule, h _ ((smul_mem_orbit _ _ _).mpr hl)]
+  have all := Defs.rel_all r rinv (x := const y) (y := change y j z)
+    (fun e => hyz (by have := congrFun e j; simpa [const, change] using this))
+    (fun l hl => by
+      have : l ≠ j := by rintro rfl; obtain ⟨h, hh⟩ := hl; exact hij h hh
+      simp [const, change, this])
+  exact hyz (all (const y) (const z) i (mem_orbit_self i))
+
+omit [Nontrivial Y] in
+/-- Step 1. `K` is transitive on `Y`: otherwise the number of `i` with `φ(i)` in an orbit `Z` is an
+invariant that takes different values. -/
+lemma bottom_transitive [Finite I] [Nonempty I]
+    [prim : IsPretransitive (Wreath K H I) (Choices I Y)] : IsPretransitive K Y := by
+  by_contra hK
+  obtain ⟨y, z, hyz⟩ : ∃ y z : Y, ∀ k : K, k • y ≠ z := by
+    by_contra hall
+    push Not at hall
+    exact hK ⟨hall⟩
+  let c : Choices I Y → ℕ := fun φ => Nat.card {i // φ i ∈ orbit K y}
+  have cinv (w : Wreath K H I) (φ) : c (w • φ) = c φ := by
+    refine Nat.card_congr (Equiv.subtypeEquiv (MulAction.toPerm w.right⁻¹) fun i => ?_)
+    rw [product_rule, smul_mem_orbit]; rfl
+  obtain ⟨w, hw⟩ := prim.exists_smul_eq (const y : Choices I Y) (const z)
+  have h := cinv w (const y)
+  rw [hw] at h
+  have h0 : c (const z) = 0 := by
+    have : IsEmpty {i // (const z : Choices I Y) i ∈ orbit K y} :=
+      ⟨fun ⟨_, k, hk⟩ => hyz k hk⟩
+    exact Nat.card_of_isEmpty
+  have h1 : c (const y) ≠ 0 := by
+    have : Nonempty {i // (const y : Choices I Y) i ∈ orbit K y} :=
+      ⟨⟨Classical.arbitrary I, mem_orbit_self y⟩⟩
+    exact Nat.card_pos.ne'
+  exact h1 (h.symm.trans h0)
+
+omit [Nontrivial Y] in
+/-- Step 1. `K` is primitive on `Y`: otherwise use "`φ(i) ∼ ψ(i)` for all `i`". -/
+lemma bottom_primitive [Finite I] [Nonempty I]
+    [prim : IsPreprimitive (Wreath K H I) (Choices I Y)] : IsPreprimitive K Y := by
+  have := bottom_transitive (K := K) (H := H) (I := I) (Y := Y)
+  by_contra hK
+  obtain ⟨B, x, y, z, hB, hx, hy, hxy, hz⟩ := Defs.exists_block hK
+  -- the invariant relation on `Y`: to lie in the same translates of the block `B`
+  let s : Y → Y → Prop := fun a b => ∀ k : K, a ∈ k • B ↔ b ∈ k • B
+  have sinv (k : K) (a b : Y) (h : s a b) : s (k • a) (k • b) := fun l => by
+    have := h (k⁻¹ * l)
+    rwa [mul_smul, Set.mem_inv_smul_set_iff, Set.mem_inv_smul_set_iff] at this
+  have sB (a b : Y) (ha : a ∈ B) (hb : b ∈ B) : s a b := by
+    have one (a b : Y) (ha : a ∈ B) (hb : b ∈ B) (k : K) (h : a ∈ k • B) : b ∈ k • B := by
+      rw [hB.smul_eq_of_mem (g := k) (a := k⁻¹ • a) (Set.mem_smul_set_iff_inv_smul_mem.mp h)
+        (by rwa [smul_inv_smul])]
+      exact hb
+    exact fun k => ⟨one a b ha hb k, one b a hb ha k⟩
+  let r : Setoid (Choices I Y) :=
+    { r := fun φ ψ => ∀ i, s (φ i) (ψ i)
+      iseqv := ⟨fun _ _ _ => Iff.rfl, fun h i k => (h i k).symm,
+        fun h h' i k => (h i k).trans (h' i k)⟩ }
+  have rinv (w : Wreath K H I) (φ ψ) (h : r φ ψ) : r (w • φ) (w • ψ) := fun i =>
+    sinv _ _ _ (h _)
+  have all := Defs.rel_all r rinv (x := const x) (y := const y)
+    (fun e => hxy (congrFun e (Classical.arbitrary I))) (fun _ => sB x y hx hy)
+  have h := all (const x) (const z) (Classical.arbitrary I) 1
+  rw [one_smul] at h
+  exact hz (h.mp hx)
+
+/-- Step 1. If `K` is primitive and `K_y` fixes every point, then the permutations of `Y` induced by
+`K` form a group in which `1` is maximal. So it is generated by one element, and it is abelian. -/
+lemma commute [IsPreprimitive K Y] (y : Y) (hy : ∀ k ∈ stabilizer K y, ∀ z : Y, k • z = z)
+    (k l : K) (z : Y) : k • l • z = l • k • z := by
+  let C := (toPermHom K Y).range
+  let p : K → C := fun k => ⟨toPermHom K Y k, k, rfl⟩
+  let i : Y →ₑ[p] Y := ⟨id, fun _ _ => rfl⟩
+  have : IsPreprimitive C Y := IsPreprimitive.of_surjective (f := i) Function.surjective_id
+  have bot : stabilizer C y = ⊥ := by
+    refine (Subgroup.eq_bot_iff_forall _).mpr ?_
+    rintro ⟨_, k, rfl⟩ hk
+    exact Subtype.ext (Equiv.ext fun z => hy k hk z)
+  have max := (isCoatom_stabilizer_iff_preprimitive C y).mpr inferInstance
+  rw [bot] at max
+  obtain ⟨c, hc⟩ : ∃ c : C, c ≠ 1 := by
+    by_contra hall
+    push Not at hall
+    exact max.1 ((Subgroup.eq_top_iff' _).mpr fun c => Subgroup.mem_bot.mpr (hall c))
+  have gen : Subgroup.zpowers c = ⊤ :=
+    max.2 _ (bot_lt_iff_ne_bot.mpr fun e => hc (Subgroup.zpowers_eq_bot.mp e))
+  have comm (a b : C) : a * b = b * a := by
+    obtain ⟨m, rfl⟩ := Subgroup.mem_zpowers_iff.mp (gen ▸ Subgroup.mem_top a)
+    obtain ⟨n, rfl⟩ := Subgroup.mem_zpowers_iff.mp (gen ▸ Subgroup.mem_top b)
+    rw [← zpow_add, ← zpow_add, add_comm]
+  exact congrArg (fun a : C => a • z) (comm (p k) (p l))
+
+/-- Step 1. `K_y` moves some point: otherwise use "`ψ = c φ` for some `c`". -/
+lemma not_regular [Nontrivial I] [IsPreprimitive K Y]
+    [prim : IsPreprimitive (Wreath K H I) (Choices I Y)] (y : Y) :
+    ∃ k ∈ stabilizer K y, ∃ z : Y, k • z ≠ z := by
+  by_contra hall
+  push Not at hall
+  have comm := commute y hall
+  let r : Setoid (Choices I Y) :=
+    { r := fun φ ψ => ∃ k : K, ∀ i, ψ i = k • φ i
+      iseqv := ⟨fun _ => ⟨1, fun _ => (one_smul _ _).symm⟩,
+        fun ⟨k, h⟩ => ⟨k⁻¹, fun i => by rw [h, inv_smul_smul]⟩,
+        fun ⟨k, h⟩ ⟨l, h'⟩ => ⟨l * k, fun i => by rw [h', h, mul_smul]⟩⟩ }
+  have rinv (w : Wreath K H I) (φ ψ) (h : r φ ψ) : r (w • φ) (w • ψ) := by
+    obtain ⟨k, h⟩ := h
+    exact ⟨k, fun i => by rw [product_rule, product_rule, h, comm]⟩
+  obtain ⟨z, hz⟩ := exists_ne y
+  obtain ⟨k, hk⟩ := exists_smul_eq K y z
+  obtain ⟨i, j, hij⟩ := exists_pair_ne I
+  have all := Defs.rel_all r rinv (x := const y) (y := const z)
+    (fun e => hz (congrFun e i).symm) ⟨k, fun _ => hk.symm⟩
+  -- a constant function, changed at one element of `I`, is in another class
+  obtain ⟨l, hl⟩ := all (const y) (change y i z)
+  have h1 : y = l • y := by simpa [const, change, hij.symm] using hl j
+  have h2 : z = l • y := by simpa [const, change] using hl i
+  exact hz (h2.trans h1.symm)
+end Necessary
+
+section Sufficient
+
+/-- Step 2. The stabiliser of the constant function is `K_y^I ⋊ H`. -/
+lemma mem_L (y : Y) (w : Wreath K H I) :
+    w ∈ stabilizer (Wreath K H I) (const y : Choices I Y) ↔ ∀ i, w.left i ∈ stabilizer K y :=
+  ⟨fun h i => congrFun h i, fun h => funext h⟩
+
+/-- Step 2. `W` is transitive on `Y^I`. -/
+lemma transitive [Nonempty Y] [IsPretransitive K Y] :
+    IsPretransitive (Wreath K H I) (Choices I Y) := by
+  obtain ⟨y⟩ := ‹Nonempty Y›
+  rw [isPretransitive_iff_base (const y : Choices I Y)]
+  intro φ
+  choose f hf using fun i => exists_smul_eq K y (φ i)
+  exact ⟨⟨f, 1⟩, funext hf⟩
+
+/-- Steps 2 and 3. If `K_y` is maximal and moves a point, then an element `u` outside `K_y` does not
+normalise `K_y`. -/
+lemma not_normalise [IsPretransitive K Y] (y : Y) (max : IsCoatom (stabilizer K y))
+    (moves : ∃ k ∈ stabilizer K y, ∃ z : Y, k • z ≠ z) (u : K) (hu : u ∉ stabilizer K y) :
+    ∃ k ∈ stabilizer K y, u * k * u⁻¹ ∉ stabilizer K y ∨ u⁻¹ * k * u ∉ stabilizer K y := by
+  by_contra hall
+  push Not at hall
+  have hN : u ∈ Subgroup.normalizer (stabilizer K y : Set K) := Subgroup.mem_normalizer_iff.mpr
+    fun k => ⟨fun hk => (hall k hk).1, fun hk => by
+      have := (hall _ hk).2
+      simpa [mul_assoc] using this⟩
+  -- the normaliser is larger than `K_y`, so it is `K`
+  have top := max.2 _ (lt_of_le_of_ne Subgroup.le_normalizer fun e => hu (e ▸ hN))
+  obtain ⟨k, hk, z, hz⟩ := moves
+  -- so `K_y = K_{g y}` for all `g`, and `K_y` fixes every point
+  obtain ⟨g, rfl⟩ := exists_smul_eq K y z
+  have hg : g⁻¹ ∈ Subgroup.normalizer (stabilizer K y : Set K) := top ▸ Subgroup.mem_top _
+  have h := (Subgroup.mem_normalizer_iff.mp hg k).mp hk
+  rw [inv_inv, mem_stabilizer_iff, mul_smul, mul_smul, inv_smul_eq_iff] at h
+  exact hz h
+
+/-- The element of `K_(i)` with the value `k` at `i`. -/
+noncomputable def single (i : I) (k : K) : Wreath K H I := SemidirectProduct.inl (Pi.mulSingle i k)
+
+/-- Step 3. A subgroup `M` larger than the stabiliser `L` contains some `K_(i)`. -/
+lemma step3 [IsPretransitive K Y] (y : Y) (max : IsCoatom (stabilizer K y))
+    (moves : ∃ k ∈ stabilizer K y, ∃ z : Y, k • z ≠ z) (M : Subgroup (Wreath K H I))
+    (hM : stabilizer (Wreath K H I) (const y : Choices I Y) < M) :
+    ∃ i, ∀ k : K, single i k ∈ M := by
+  obtain ⟨le, w, hw, hwL⟩ := lt_iff_le_and_exists_mem_notMem.mp hM
+  -- `f ∈ M`, because `H ≤ M`
+  have hf : (SemidirectProduct.inl w.left : Wreath K H I) ∈ M := by
+    have hr : (SemidirectProduct.inr w.right : Wreath K H I) ∈ M :=
+      le ((mem_L y _).mpr fun i => (stabilizer K y).one_mem)
+    rw [eq_mul_inv_of_mul_eq (SemidirectProduct.inl_left_mul_inr_right w)]
+    exact M.mul_mem hw (M.inv_mem hr)
+  rw [mem_L] at hwL
+  push Not at hwL
+  obtain ⟨i, hi⟩ := hwL
+  -- after replacing `f` by `f⁻¹` if necessary, `f(i) k f(i)⁻¹` is not in `K_y`
+  obtain ⟨f, hfM, k, hk, hfk⟩ : ∃ f : I → K, (SemidirectProduct.inl f : Wreath K H I) ∈ M ∧
+      ∃ k ∈ stabilizer K y, f i * k * (f i)⁻¹ ∉ stabilizer K y := by
+    obtain ⟨k, hk, h | h⟩ := not_normalise y max moves _ hi
+    · exact ⟨w.left, hf, k, hk, h⟩
+    · refine ⟨w.left⁻¹, ?_, k, hk, by simpa using h⟩
+      rw [map_inv]; exact M.inv_mem hf
+  have inM {l : K} (hl : l ∈ stabilizer K y) : single i l ∈ M := le ((mem_L y _).mpr fun j => by
+    change (Pi.mulSingle i l : I → K) j ∈ _
+    by_cases hj : j = i
+    · subst hj; rwa [Pi.mulSingle_eq_same]
+    · rw [Pi.mulSingle_eq_of_ne hj]; exact one_mem _)
+  have hconj : single i (f i * k * (f i)⁻¹) ∈ M := by
+    have e : (single i (f i * k * (f i)⁻¹) : Wreath K H I) =
+        SemidirectProduct.inl f * single i k * (SemidirectProduct.inl f)⁻¹ := by
+      rw [single, single, ← map_inv, ← map_mul, ← map_mul]
+      congr 1
+      ext j
+      by_cases hj : j = i
+      · subst hj; simp
+      · simp [Pi.mulSingle_eq_of_ne hj]
+    rw [e]
+    exact M.mul_mem (M.mul_mem hfM (inM hk)) (M.inv_mem hfM)
+  -- the values at `i` of `M ∩ K_(i)` form a subgroup larger than `K_y`
+  let S : Subgroup K := M.comap (SemidirectProduct.inl.comp (MonoidHom.mulSingle (fun _ : I => K) i))
+  have hS (l : K) : l ∈ S ↔ single i l ∈ M := Iff.rfl
+  have top : S = ⊤ := max.2 S (lt_iff_le_and_exists_mem_notMem.mpr
+    ⟨fun l hl => (hS l).mpr (inM hl), _, (hS _).mpr hconj, hfk⟩)
+  exact ⟨i, fun l => (hS l).mp (top ▸ Subgroup.mem_top l)⟩
+
+/-- `h K_(i) h⁻¹ = K_(h i)`. -/
+lemma conj_single (h : H) (i : I) (k : K) :
+    (SemidirectProduct.inr h * single i k * (SemidirectProduct.inr h)⁻¹ : Wreath K H I) =
+      single (h • i) k := by
+  rw [single, single, ← map_inv, ← SemidirectProduct.inl_aut]
+  congr 1
+  ext j
+  rw [shift_apply]
+  by_cases hj : j = h • i
+  · subst hj; rw [inv_smul_smul, Pi.mulSingle_eq_same, Pi.mulSingle_eq_same]
+  · rw [Pi.mulSingle_eq_of_ne hj, Pi.mulSingle_eq_of_ne fun e => hj (inv_smul_eq_iff.mp e)]
+
+/-- Step 4. -/
+lemma sufficient [Finite I] [Nonempty I] [Nontrivial Y] [IsPreprimitive K Y] [IsPretransitive H I]
+    (moves : ∀ y : Y, ∃ k ∈ stabilizer K y, ∃ z : Y, k • z ≠ z) :
+    IsPreprimitive (Wreath K H I) (Choices I Y) := by
+  obtain ⟨y⟩ := (inferInstance : Nonempty Y)
+  have max := (isCoatom_stabilizer_iff_preprimitive K y).mpr inferInstance
+  have : IsPretransitive (Wreath K H I) (Choices I Y) := transitive
+  have : Nontrivial (Choices I Y) := inferInstanceAs (Nontrivial (I → Y))
+  rw [← isCoatom_stabilizer_iff_preprimitive (Wreath K H I) (const y : Choices I Y)]
+  constructor
+  · -- `L ≠ W`, because `K_y ≠ K`
+    intro e
+    refine max.1 ((Subgroup.eq_top_iff' _).mpr fun k => ?_)
+    have : (⟨fun _ => k, 1⟩ : Wreath K H I) ∈ stabilizer (Wreath K H I) (const y : Choices I Y) :=
+      e ▸ Subgroup.mem_top _
+    exact (mem_L y _).mp this (Classical.arbitrary I)
+  · intro M hM
+    obtain ⟨i, hi⟩ := step3 y max (moves y) M hM
+    have hH (h : H) : (SemidirectProduct.inr h : Wreath K H I) ∈ M :=
+      hM.le ((mem_L y _).mpr fun i => (stabilizer K y).one_mem)
+    -- all `K_(j)` lie in `M`, and they generate `K^I`
+    have hj (j : I) (k : K) : single j k ∈ M := by
+      obtain ⟨h, rfl⟩ := exists_smul_eq H i j
+      rw [← conj_single]
+      exact M.mul_mem (M.mul_mem (hH h) (hi k)) (M.inv_mem (hH h))
+    have hK (f : I → K) : (SemidirectProduct.inl f : Wreath K H I) ∈ M :=
+      Subgroup.pi_mem_of_mulSingle_mem (H := M.comap SemidirectProduct.inl) f fun j => hj j (f j)
+    refine (Subgroup.eq_top_iff' _).mpr fun w => ?_
+    rw [← SemidirectProduct.inl_left_mul_inr_right w]
+    exact M.mul_mem (hK _) (hH _)
+end Sufficient
+
+/-- `grp.permutation-groups.product-action.proof`. The product action of `K^I ⋊ H` on `Y^I` is
+primitive if and only if `K` is primitive on `Y`, no `K_y` fixes every point of `Y`, and `H` is
+transitive on `I`. -/
+theorem primitive_iff [Nontrivial Y] [Finite I] [Nontrivial I] :
+    IsPreprimitive (Wreath K H I) (Choices I Y) ↔
+      IsPreprimitive K Y ∧ (∀ y : Y, ¬ ∀ k ∈ stabilizer K y, ∀ z : Y, k • z = z) ∧
+        IsPretransitive H I := by
+  constructor
+  · intro h
+    have hK : IsPreprimitive K Y := bottom_primitive (H := H) (I := I)
+    refine ⟨hK, fun y hy => ?_, top_transitive (K := K) (Y := Y)⟩
+    obtain ⟨k, hk, z, hz⟩ := not_regular (K := K) (H := H) (I := I) y
+    exact hz (hy k hk z)
+  · rintro ⟨hK, h2, hH⟩
+    exact sufficient fun y => by
+      have := h2 y
+      push Not at this
+      exact this
+end Arche.Lessons.PermutationGroups.ProductAction

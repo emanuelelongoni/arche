@@ -1,0 +1,24 @@
+id: x.comb.approx.few-sets
+kind: problem
+cluster: comb-approximation
+status: draft
+title: Cover as much as possible with few sets
+gist: Compare the greedy rule with the best choice if only a given number of sets may be taken.
+body: |-
+  Let $S_1,\ldots,S_m$ be subsets of a finite set, at least one of them not empty, and let $1\le k\le m$. Let $N$ be the largest number of elements in the union of $k$ of these sets. The greedy rule chooses $k$ times one of the sets that contains the most elements not yet covered. If no new element can be covered, it chooses any set.
+
+  Show that the sets it chooses cover together more than $\bigl(1-\frac1e\bigr)N$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: comb.approx.set-cover
+  capability: read
+  reason: Know the greedy rule.
+exercises:
+- atom: comb.approx.set-cover
+  capability: explain
+cue: named
+difficulty:
+- idea

@@ -2,7 +2,7 @@
 
     python3 tools/lint_atom_edits.py                  # against the merge base with origin/main
     python3 tools/lint_atom_edits.py --base origin/claude/inquiry-uniform-fibres
-    python3 tools/lint_atom_edits.py --base HEAD^1    # in CI, on a pull request's merge commit
+    python3 tools/lint_atom_edits.py --base HEAD^1    # in CI, on a merge commit on main
 
 Two kinds of finding. An ERROR is wrong whatever the intent, and the exit code is 1.
 A REVIEW finding is a change that is sometimes right: the writer says why in the pull

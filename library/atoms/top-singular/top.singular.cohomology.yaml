@@ -1,0 +1,37 @@
+id: top.singular.cohomology
+kind: statement
+cluster: top-singular
+status: draft
+title: Cohomology of spaces and its product
+gist: Functions on singular simplices give a cohomology with a product, and all rules for homology hold for it too.
+body: |-
+  Let $R$ be a commutative ring and $X$ a space. A *cochain* of degree $n$ is a linear map $f:C_n(X)\to R$, that is, any function on the singular simplices of dimension $n$. Let $\delta f=f\circ\partial$. For $A\subseteq X$ let $C^n(X,A)$ be the module of the cochains of degree $n$ that are $0$ on all simplices in $A$. The *cohomology* $H^n(X,A)$ is the kernel of $\delta$ on $C^n(X,A)$ modulo $\delta C^{n-1}(X,A)$, and $H^n(X)=H^n(X,\emptyset)$. A map of pairs $\varphi$ gives maps $\varphi^*$ in the opposite direction. For cochains $f$ and $g$ of the degrees $p$ and $q$ and a simplex $\sigma$ of dimension $p+q$ let
+  $$(f\cup g)(\sigma)=f\bigl(\sigma\circ[e_0,\ldots,e_p]\bigr)\;g\bigl(\sigma\circ[e_p,\ldots,e_{p+q}]\bigr).$$
+
+  (a) $\delta(f\cup g)=\delta f\cup g+(-1)^pf\cup\delta g$, and $\varphi^*(f\cup g)=\varphi^*f\cup\varphi^*g$. The product is associative, and the constant function $1$ of degree $0$ is a unit. Let $A,B\subseteq X$ be open, and let $C^n(X;A,B)$ be the module of the cochains of degree $n$ that are $0$ on the simplices in $A$ and on those in $B$. A simplex in $A\cup B$ need not lie in one of the two sets. But the inclusion $C^*(X,A\cup B)\to C^*(X;A,B)$ induces isomorphisms on cohomology. If $f$ is $0$ on $A$ and $g$ is $0$ on $B$, then $f\cup g\in C^{p+q}(X;A,B)$. So the formula gives a bilinear product $H^p(X,A)\times H^q(X,B)\to H^{p+q}(X,A\cup B)$, and this product is associative for three open sets.
+
+  (b) $y\cup x=(-1)^{pq}x\cup y$ for $x\in H^p(X,A)$ and $y\in H^q(X,B)$ with open sets $A,B$.
+
+  (c) Homotopic maps of pairs induce the same map. For $B\subseteq A\subseteq X$ there is a long exact sequence
+  $$\cdots\to H^n(X,A)\to H^n(X,B)\to H^n(A,B)\xrightarrow{\ \delta\ }H^{n+1}(X,A)\to\cdots.$$
+  If the closure of $Z$ lies in the interior of $A$, then $H^n(X,A)\to H^n(X\setminus Z,A\setminus Z)$ is an isomorphism. If $X$ is the union of the open sets $U$ and $V$, there is a long exact sequence
+  $$\cdots\to H^n(X)\to H^n(U)\oplus H^n(V)\to H^n(U\cap V)\xrightarrow{\ \delta\ }H^{n+1}(X)\to\cdots.$$
+
+  (d) Let $y\in H^q(X)$. For $x\in H^n(A,B)$ in the first sequence, where $A$ and $B$ are open, $\delta(x\cup y|_A)=\delta x\cup y$. The same holds for $x\in H^n(U\cap V)$ in the last sequence.
+
+  (e) For a point $H^0=R$ and $H^n=0$ for $n\ge1$. For $m\ge1$ the module $H^n(\mathbb R^m,\mathbb R^m\setminus\{0\})$ is $R$ for $n=m$ and $0$ otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.singular.homology
+  capability: state
+  reason: The cochains are the linear functions on singular chains.
+- atom: top.singular.excision
+  capability: read
+  reason: The rules for pairs and unions are transferred from homology.
+relations:
+- relation: generalises
+  target: top.cohomology.cup
+  reason: The product has the same formula as for simplicial complexes.

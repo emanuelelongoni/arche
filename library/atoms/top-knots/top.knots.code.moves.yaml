@@ -1,0 +1,25 @@
+id: top.knots.code.moves
+kind: statement
+cluster: top-knots
+status: draft
+title: Moves of drawings are moves of codes
+gist: If two diagrams are equivalent, their codes are related by the listed moves, so an invariant can be checked
+  on codes.
+body: |-
+  Let $D$ and $D'$ be equivalent diagrams. Then their codes are related: one becomes the other by finitely many steps (K), (C), (T) and their reverses.
+
+  If the components of $D$ have directions, then these are carried along in each step.
+
+  So every quantity that is computed from the code and does not change under (K), (C) and (T) has the same value for equivalent diagrams.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.code
+  capability: read
+  reason: Know the three listed moves on codes.
+relations:
+- relation: illuminates
+  target: top.knots.bracket
+  reason: The bracket is computed from the code, so it is enough to check the listed moves.

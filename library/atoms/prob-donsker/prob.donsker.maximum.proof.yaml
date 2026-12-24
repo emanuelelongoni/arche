@@ -1,0 +1,56 @@
+id: prob.donsker.maximum.proof
+kind: proof
+cluster: prob-donsker
+status: draft
+title: The maximum is a continuous function of the path
+gist: One applies the limit theorem to the maximum and the reflection principle to its limit.
+body: |-
+  *The argument*
+
+  *Step 1.* $\frac1{\sqrt n}\max_{0\le k\le n}S_k$ converges in distribution to $M=\max_{0\le t\le1}B_t$. The function $\Phi(w)=\max_tw(t)$ on $C$ satisfies $|\Phi(w)-\Phi(w')|\le\|w-w'\|$, so it is continuous. The path $W_n$ is linear between the points $\frac kn$, so its maximum is attained at one of them. So $\Phi(W_n)=\frac1{\sqrt n}\max_kS_k$. Use [[prob.donsker.theorem]].
+
+  *Step 2.* For $x\ge0$ we have $P(M\le x)=\sqrt{\frac2\pi}\int_0^xe^{-s^2/2}ds$, and the claim follows. By [[prob.brownian.reflection]] $P(M\ge a)=P(|B_1|\ge a)$ for $a>0$, and $B_1$ is normally distributed with variance $1$. So $M$ has the distribution of $|B_1|$, since both are $\ge0$. Its distribution function is continuous, and by [[prob.limits.weak]] the distribution functions converge at every point. $\blacksquare$
+
+  *Remarks*
+
+  No calculation with the steps $X_i$ was needed. For walks with steps $\pm1$ one can also count paths and let $n$ tend to infinity. By the theorem the answer is then known for all other steps.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: prob.donsker.maximum
+requires:
+- atom: prob.donsker.theorem
+  capability: apply
+  reason: Pass from the walk to Brownian motion.
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Compute the distribution of the maximum of Brownian motion.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Pass from convergence in distribution to distribution functions.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $\frac1{\sqrt n}\max_{0\le k\le n}S_k$ converges in distribution to $M=\max_{0\le t\le1}B_t$.
+  title: The limit
+- id: s2
+  output: For $x\ge0$ we have $P(M\le x)=\sqrt{\frac2\pi}\int_0^xe^{-s^2/2}ds$, and the claim follows.
+  title: Its distribution
+  after:
+  - s1
+hypotheses:
+- hypothesis: The steps are independent with the same distribution, mean $0$ and variance $1$
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ProbDonsker/Maximum.lean
+  declaration: Arche.Lessons.ProbDonsker.Maximum.maximum
+  scope: The limit of P(max S_k ≤ x√n) for every x ≥ 0, by Donsker's theorem for the 1-Lipschitz function max and
+    the law of |B_1|. The equality P(M ≥ a) = P(|B_1| ≥ a), which the prose cites, is derived from the Markov property
+    at the first visit to a; the passage to distribution functions is Mathlib's portmanteau theorem. The remarks
+    are not formalised.

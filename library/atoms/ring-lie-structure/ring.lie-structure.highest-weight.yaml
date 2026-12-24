@@ -1,0 +1,32 @@
+id: ring.lie-structure.highest-weight
+kind: statement
+cluster: ring-lie-structure
+status: draft
+title: The theorem of the highest weight
+gist: The irreducible representations of a semisimple Lie algebra are labelled by lists of integers that are not
+  negative, one for each simple root.
+body: |-
+  Let $L$ be a semisimple Lie algebra over $\mathbb C$ of finite dimension, $H$ a largest toral subalgebra, $\Phi$ its roots, with simple roots $\alpha_1,\ldots,\alpha_r$ and positive roots $\Phi^+$. Let $h_i=h_{\alpha_i}$.
+
+  A vector $v\ne0$ of a representation $V$ has the *weight* $\lambda\in H^*$ if $hv=\lambda(h)v$ for all $h\in H$. It is a *vector of highest weight* if also $L_\alpha v=0$ for all $\alpha\in\Phi^+$. Call $\lambda$ *dominant* if every $\lambda(h_i)$ is an integer $\ge0$.
+
+  (a) Every irreducible representation $V$ of finite dimension contains a vector of highest weight. It is unique up to a factor, and its weight $\lambda$ is dominant. All weights of $V$ have the form $\lambda-\sum k_i\alpha_i$ with integers $k_i\ge0$.
+
+  (b) For each dominant $\lambda$ there is, up to isomorphism, exactly one irreducible representation $V(\lambda)$ of finite dimension with the highest weight $\lambda$.
+
+  (c) The weights of $V(\lambda)$ and their multiplicities are invariant under the Weyl group, which acts by $s_{\alpha_i}\mu=\mu-\mu(h_i)\alpha_i$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie-structure.roots
+  capability: read
+  reason: Roots, root spaces and the elements h belong to a chosen toral subalgebra.
+- atom: grp.root-systems.simple
+  capability: read
+  reason: It gives positive and simple roots.
+relations:
+- relation: generalises
+  target: ring.lie-representations.sl-three
+  reason: There the algebra has two simple roots and the labels are pairs.

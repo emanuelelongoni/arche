@@ -1,0 +1,62 @@
+id: ana.fourier-pointwise.riesz-products.proof
+kind: proof
+cluster: ana-fourier-pointwise
+status: draft
+title: Each frequency has one representation
+gist: When the product is expanded, every frequency is a sum of the given numbers with signs, and the largest of
+  them decides about its size.
+body: |-
+  *The idea*
+
+  The sum of all smaller numbers $\lambda_j$ is less than half of $\lambda_k$. So the digits $-1,0,1$ of a number with respect to $\lambda_1,\ldots,\lambda_m$ are determined by the number.
+
+  *The argument*
+
+  *Step 1.* We have $R(x)=\sum_\varepsilon c_\varepsilon e^{2\pi i(\varepsilon_1\lambda_1+\cdots+\varepsilon_m\lambda_m)x}$ over all $\varepsilon\in\{-1,0,1\}^m$. Here $c_\varepsilon$ is the product of the factors $\frac{u_k}2$ for $\varepsilon_k=1$ and $\frac{\overline{u_k}}2$ for $\varepsilon_k=-1$. This is the product of the sums $1+\frac{u_k}2e^{2\pi i\lambda_kx}+\frac{\overline{u_k}}2e^{-2\pi i\lambda_kx}$.
+
+  *Step 2.* Different $\varepsilon$ give different sums $\sum\varepsilon_k\lambda_k$. For every $k$ we have
+  $$\sum_{j<k}\lambda_j\le\lambda_k\sum_{i=1}^{k-1}M^{-i}<\frac{\lambda_k}{M-1}\le\frac{\lambda_k}2.$$
+  Suppose that $\varepsilon\ne\varepsilon'$ give the same sum, and let $k$ be the largest index with $\varepsilon_k\ne\varepsilon'_k$. Then $\lambda_k\le|\varepsilon_k-\varepsilon_k'|\lambda_k\le\sum_{j<k}2\lambda_j<\lambda_k$, a contradiction.
+
+  *Step 3.* The three claims hold. Each factor of $R$ is at least $1-|u_k|\ge0$. By the second step $\hat R(0)$ is the coefficient for $\varepsilon=0$, which is $1$, and $\hat R(\lambda_k)$ is the coefficient for the $\varepsilon$ with the only entry $1$ at $k$. This is $\frac{u_k}2$. Let $n\ge1$ and $\hat R(n)\ne0$. Then $n=\sum\varepsilon_j\lambda_j$ for some $\varepsilon\ne0$. Let $k$ be the largest index with $\varepsilon_k\ne0$. As the sum over $j<k$ is less than $\lambda_k$ and $n>0$, we have $\varepsilon_k=1$. So $|n-\lambda_k|\le\sum_{j<k}\lambda_j\le\frac{\lambda_k}{M-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fourier-pointwise.riesz-products
+requires:
+- atom: ana.fourier.coefficients
+  capability: apply
+  reason: Read the coefficients from the expanded product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $R(x)=\sum_\varepsilon c_\varepsilon e^{2\pi i(\varepsilon_1\lambda_1+\cdots+\varepsilon_m\lambda_m)x}$
+    over all $\varepsilon\in\{-1,0,1\}^m$.
+  title: The expansion
+- id: s2
+  output: Different $\varepsilon$ give different sums $\sum\varepsilon_k\lambda_k$.
+  title: Unique representations
+  after:
+  - s1
+- id: s3
+  output: The three claims hold.
+  title: The three claims
+  after:
+  - s2
+hypotheses:
+- hypothesis: each frequency is at least three times the one before
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/FourierPointwise/RieszProducts.lean
+  declaration: Arche.Lessons.FourierPointwise.RieszProducts.rieszProducts
+  scope: 'All three parts, for every m (also m = 0), integers λ_1, ..., λ_m ≥ 1 with λ_{k+1} ≥ Mλ_k, real M ≥ 3
+    and complex u_k with |u_k| ≤ 1; R is the real function of the atom and its coefficients are the integrals over
+    [0,1]. Steps as in the prose: expansion over the digits ε ∈ {-1,0,1}^m, uniqueness of the digits by the largest
+    index at which two families differ, and the largest nonzero digit for (c). The bound Σ_{j<k} λ_j < λ_k/(M-1)
+    is proved by induction on k instead of by writing out the geometric series.'

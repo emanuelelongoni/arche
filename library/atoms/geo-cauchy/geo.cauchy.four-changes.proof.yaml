@@ -1,0 +1,61 @@
+id: geo.cauchy.four-changes.proof
+kind: proof
+cluster: geo-cauchy
+status: draft
+title: Cut the polygon between plus and minus
+gist: If there were only two changes, one diagonal would separate plus from minus, and it would have to become both
+  longer and shorter.
+body: |-
+  *The argument*
+
+  Around a circle the number of changes is even. So we have to exclude the numbers $0$ and $2$.
+
+  *Step 1.* The number of changes is not $0$. Suppose that all marks are $+$; otherwise exchange the two polygons. By [[geo.cauchy.polygon]] we may rotate the list so that a mark stands at an index between $2$ and $n-1$. Then the arm lemma gives $|p_1p_n|<|p'_1p'_n|$. But these sides are equally long.
+
+  *Step 2.* The number of changes is not $2$. Otherwise, after a rotation and possibly an exchange of the polygons, there is $k$ with $1\le k<n$ such that among $1,\ldots,k$ there are marks and all of them are $+$, and among $k+1,\ldots,n$ there are marks and all of them are $-$. Let $x$ be the midpoint of the side $p_np_1$ and $y$ that of $p_kp_{k+1}$. They are positive multiples of $p_n+p_1$ and $p_k+p_{k+1}$. If $k=1$, then $y$ is the midpoint of $p_1p_2$.
+
+  The lists $x,p_1,\ldots,p_k,y$ and $y,p_{k+1},\ldots,p_n,x$ are convex polygons. Consider the first one. Up to positive factors, its determinants are sums of determinants of the $p_i$ that are positive or have two equal columns, so they are $\ge0$, and we have to find one positive term in each. For $1\le i<j\le k$ the determinant of $p_n,p_i,p_j$ and that of $p_i,p_j,p_{k+1}$ are positive. This settles the triples $x,p_i,p_j$ and $p_i,p_j,y$. For $x,p_i,y$ a positive term is $\det(p_n,p_i,p_{k+1})$ if $k+1<n$, and $\det(p_1,p_i,p_n)$ if $k+1=n$ and $i>1$, and $\det(p_n,p_1,p_k)$ if $k+1=n$ and $i=1$; in the last case $k=n-1\ge2$. The second list is treated in the same way, by symmetry.
+
+  The angle of the first polygon at $p_i$ is $\alpha_i$ for $1\le i\le k$, because $x$ and $y$ lie on the sides. Its sides are the sides of the old polygon or halves of them. The same is true for the points $x',y'$ of the other polygon. So the arm lemma, with $x$ and $y$ as ends, gives $|xy|<|x'y'|$ from the first lists. From the second lists, with the roles of the two polygons exchanged, it gives $|x'y'|<|xy|$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.cauchy.four-changes
+requires:
+- atom: geo.cauchy.arm
+  capability: apply
+  reason: Compare the lengths of a diagonal in both polygons.
+- atom: geo.cauchy.polygon
+  capability: apply
+  reason: Rotate the list of the corners.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of changes is not $0$.
+  title: Marks of one kind
+- id: s2
+  output: The number of changes is not $2$.
+  title: Two changes
+hypotheses:
+- hypothesis: Both polygons are convex
+  used_in:
+  - s1
+  - s2
+- hypothesis: All sides are equally long in both polygons
+  used_in:
+  - s1
+  - s2
+  note: Also the last side is used.
+- hypothesis: There is a mark
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/GeoCauchy/FourChanges.lean
+  declaration: Arche.Lessons.GeoCauchy.FourChanges.four_changes
+  scope: The full statement, with the two cases of the prose (marks of one kind, two blocks cut at midpoints). Instead
+    of first showing that the number of changes is even, a lemma shows directly that fewer than four changes leave
+    one kind or two blocks.

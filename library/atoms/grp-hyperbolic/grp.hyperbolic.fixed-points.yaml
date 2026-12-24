@@ -1,0 +1,32 @@
+id: grp.hyperbolic.fixed-points
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Fixed points at infinity
+gist: An element of infinite order fixes exactly two points at infinity, and two such elements share both points
+  or none.
+body: |-
+  Let $G$ be a hyperbolic group and $g\in G$ an element of infinite order.
+
+  (a) For $k\ne0$ and $\xi\in\partial G$ we have $g^k\xi=\xi$ if and only if $\xi=g^+$ or $\xi=g^-$.
+
+  (b) Let $h\in G$ also have infinite order. The following are equivalent.
+
+  (1) The sets $\{g^+,g^-\}$ and $\{h^+,h^-\}$ have a common element.
+
+  (2) These sets are equal.
+
+  (3) There are integers $i,j\ne0$ with $g^i=h^j$.
+
+  (c) Let $E(g)$ be the group of [[grp.hyperbolic.centralisers]] and $x\in G$. Then $x\in E(g)$ if and only if $xg^+\in\{g^+,g^-\}$. In this case $x$ maps $\{g^+,g^-\}$ onto itself.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.north-south
+  capability: read
+  reason: Know the two limits of an element of infinite order.
+- atom: grp.hyperbolic.centralisers
+  capability: read
+  reason: Know the group E(g).

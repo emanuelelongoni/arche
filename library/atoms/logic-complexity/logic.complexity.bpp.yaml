@@ -1,0 +1,49 @@
+id: logic.complexity.bpp
+kind: definition
+cluster: logic-complexity
+status: draft
+title: Fast algorithms that toss coins
+gist: A problem belongs to BPP if a fast algorithm with random bits gives the right answer for each input with probability
+  at least two thirds.
+body: |-
+  $\mathbf{BPP}$ is the set of all problems $L$ for which there are a problem $R\in\mathbf P$ of pairs of words and a function $m(n)=C(n+1)^k$ with integers $C\ge1$, $k\ge0$ such that the following holds for every word $x$. If $w$ is chosen uniformly from $\{0,1\}^{m(|x|)}$, then
+
+  (a) for $x\in L$ we have $P\bigl((x,w)\in R\bigr)\ge\frac23$,
+
+  (b) for $x\notin L$ we have $P\bigl((x,w)\in R\bigr)\le\frac13$.
+
+  The word $w$ is a list of *random bits*. An algorithm tosses $m(|x|)$ coins, writes the results as $w$ and answers yes exactly if $(x,w)\in R$. Its *error* at $x$ is the probability that this answer is wrong, so here at most $\frac13$.
+
+  *Where the chance is*
+
+  The probability refers to the coins and not to the input. The error is at most $\frac13$ for every single $x$, also for the worst one. An algorithm that ignores its coins has error $0$ or $1$ at each input. So $\mathbf P\subseteq\mathbf{BPP}$.
+
+  *Two simple facts*
+
+  If $L$ is in $\mathbf{BPP}$, then so is its complement: replace $R$ by its complement. And $\mathbf{BPP}\subseteq\mathbf{EXP}$, because one can try all $2^{m(|x|)}$ words $w$ and count the answers.
+
+  *The difference from NP*
+
+  In both classes a second word $w$ is given to a fast test. For [[logic.complexity.np]] one $w$ that is accepted is enough, and it may be very rare. Here at least two thirds of all words are accepted or at most one third is, and so a random $w$ is a good guide.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know the class P and how pairs of words are written.
+- atom: prob.finite.space
+  capability: read
+  reason: Know what a uniform choice from a finite set is.
+relations:
+- relation: illuminates
+  target: logic.complexity.miller-rabin
+  reason: The test for primes is an algorithm of this kind, with an error on composite numbers only.
+parts:
+- id: where-the-chance-is
+  title: Where the chance is
+- id: two-simple-facts
+  title: Two simple facts
+- id: the-difference-from-np
+  title: The difference from NP

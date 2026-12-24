@@ -1,0 +1,26 @@
+id: top.bundles.clutching
+kind: statement
+cluster: top-bundles
+status: draft
+title: Complex bundles over spheres
+gist: A complex vector bundle over a sphere is glued from two trivial ones along the equator, and only the homotopy
+  class of the gluing map matters.
+body: |-
+  Let $n\ge1$ and $k\ge1$. Let $S^n$ be the unit sphere in $\mathbb R^{n+1}$, let $S^{n-1}$ be its *equator*, which is given by $x_{n+1}=0$, and let $U_+$ and $U_-$ be the open sets of all $x\in S^n$ with $x_{n+1}\ne-1$ and $x_{n+1}\ne1$. For $x\in U_+\cap U_-$ let $r(x)\in S^{n-1}$ be the point that one gets from $x$ by replacing the last coordinate by $0$ and dividing by the norm. For a continuous map $g:S^{n-1}\to\mathrm{GL}_k(\mathbb C)$ let $E_g$ be the complex vector bundle over $S^n$ with frames $\varphi_+$ over $U_+$ and $\varphi_-$ over $U_-$ such that
+  $$\varphi_-(x,v)=\varphi_+\bigl(x,g(r(x))v\bigr)\qquad\text{for }x\in U_+\cap U_-.$$
+  By [[top.bundles.cocycles]] it exists and is unique up to isomorphism.
+
+  (a) Every complex vector bundle of rank $k$ over $S^n$ is isomorphic to $E_g$ for some $g$.
+
+  (b) $E_g\cong E_h$ if and only if $g$ and $h$ are homotopic as maps $S^{n-1}\to\mathrm{GL}_k(\mathbb C)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.cocycles
+  capability: read
+  reason: Know how a cocycle gives a bundle.
+- atom: top.homotopy.equivalence
+  capability: read
+  reason: Know homotopies.

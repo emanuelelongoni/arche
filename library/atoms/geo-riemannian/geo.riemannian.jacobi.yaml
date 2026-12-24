@@ -1,0 +1,26 @@
+id: geo.riemannian.jacobi
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Jacobi fields
+gist: The distance between neighbouring geodesics obeys a linear equation in which the curvature is the force.
+body: |-
+  Let $c:I\to M$ be a geodesic in a Riemannian manifold of dimension $n$, with $0\in I$. A field $J$ along $c$ is a *Jacobi field* if
+  $$J''+R(J,c')c'=0 .$$
+
+  (a) For $a,b\in T_{c(0)}M$ there is exactly one Jacobi field along $c$ with $J(0)=a$ and $J'(0)=b$. If $a$ and $b$ are perpendicular to $c'(0)$, then $J(t)$ is perpendicular to $c'(t)$ for all $t$.
+
+  (b) Let $f(s,t)$ be smooth, let $f(0,t)=c(t)$, and let $t\mapsto f(s,t)$ be a geodesic for each $s$. Then $J(t)=\partial_sf(0,t)$ is a Jacobi field.
+
+  (c) Let $p=c(0)$, $v=c'(0)$ and $w\in T_pM$. The Jacobi field with $J(0)=0$ and $J'(0)=w$ is $J(t)=d(\exp_p)_{tv}(tw)$ for all $t\in I$. So for $0\ne t\in I$ the derivative of $\exp_p$ at $tv$ is not invertible if and only if there is a Jacobi field $J\ne0$ with $J(0)=0$ and $J(t)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the map $x\mapsto R(x,v)v$.
+- atom: geo.riemannian.exponential
+  capability: read
+  reason: Know the exponential map, whose derivative is described.

@@ -1,0 +1,120 @@
+id: logic.diagonal.mrdp.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Write a computation into a few large numbers
+gist: The contents of a register at all times are the digits of one number, and the rules of the machine become
+  relations between these numbers.
+body: |-
+  *The idea*
+
+  A machine that stops after $s$ steps has only finitely many numbers in its history. We take a large number $Q$ and write the contents of one register at the times $0,\ldots,s$ as digits in base $Q$. One time step is a multiplication by $Q$. So the rule "the content at time $t+1$ is the content at time $t$ plus $1$" for all $t$ becomes one equation between large numbers. What remains is to say that some digits are only $0$ or $1$, and this can be done with binomial coefficients.
+
+  *The argument*
+
+  *Step 1.* The relation $a\preceq b$, which means that each binary digit of $a$ is at most the corresponding digit of $b$, is Diophantine. By [[nt.modular.lucas]] for the prime $2$ the number $\binom ba$ is congruent modulo $2$ to the product of the numbers $\binom{b_i}{a_i}$ for the binary digits. So $\binom ba$ is odd exactly if $a\preceq b$. It remains to see that $c=\binom ba$ is a Diophantine relation. Let $u=2^b+1$. In the expansion $(1+u)^b=\sum_k\binom bku^k$ all coefficients are smaller than $u$. So $c=\binom ba$ exactly if there are $v,w$ with
+  $$(1+u)^b=v\,u^{a+1}+c\,u^a+w,\qquad c<u,\quad w<u^a.$$
+  By [[logic.diagonal.exponential-diophantine]] this is Diophantine.
+
+  *Step 2.* Each run of a register machine that stops after $s$ steps gives numbers $B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ that satisfy six conditions, formed from polynomials, powers and $\preceq$. Let $S$ be listable, and let a register machine with the registers $R_1,\ldots,R_k$ and the lines $1,\ldots,l$ stop for the input $x$ exactly if $x\in S$. We may assume $l\ge2$. We describe a run that stops. Suppose the machine, started with $x$, reaches the last line for the first time at time $s$. Let $r_{j,t}$ be the content of $R_j$ at time $t$, and let $l_{i,t}$ be $1$ if the machine is in line $i$ at time $t$, and $0$ otherwise, for $0\le t\le s$. Choose a power $B$ of $2$ with $B>l$ and $B>r_{j,t}$ for all $j,t$, and let
+  $$Q=2B,\quad I=\sum_{t=0}^sQ^t,\quad R_j=\sum_{t=0}^sr_{j,t}Q^t,\quad L_i=\sum_{t=0}^sl_{i,t}Q^t,\quad P_j=\sum_{t=0}^sp_{j,t}Q^t,$$
+  where $p_{j,t}=1$ if $r_{j,t}>0$ and $p_{j,t}=0$ otherwise. For a line $i$ of the form $R_j-1\to a\mid b$ let $D_i=\sum_tl_{i,t}p_{j,t}Q^t$. Finally let $e_j=r_{j,s}$. Then the following conditions hold.
+
+  1. $B$ is a power of $2$, $B>l$, $Q=2B$ and $(Q-1)I=Q^{s+1}-1$.
+  2. $R_j\preceq(B-1)I$, $\ L_i\preceq I$, $\ L_1+\cdots+L_l=I$, $\ L_l=Q^s$, and $1\preceq L_1$.
+  3. $P_j\preceq I$, and there is $T_j\preceq(B-1)I$ with $R_j+(B-1)I=B\,P_j+T_j$.
+  4. For each line $i$ of the form $R_j+1\to a$: $\ QL_i\preceq L_a$.
+  5. For each line $i$ of the form $R_j-1\to a\mid b$: $\ D_i\preceq L_i$, $\ D_i\preceq P_j$, $\ L_i+P_j-D_i\preceq I$, $\ QD_i\preceq L_a$ and $Q(L_i-D_i)\preceq L_b$.
+  6. $x<Q$, and for each $j$: $\ e_j<Q$ and
+  $$R_j+e_jQ^{s+1}=x_j+Q\Bigl(R_j+\sum_{i}L_i-\sum_{i'}D_{i'}\Bigr),$$
+  where $x_1=x$ and $x_j=0$ for $j>1$, $i$ runs over the lines $R_j+1\to a$, and $i'$ over the lines $R_j-1\to a\mid b$.
+
+  The first two are clear. As $Q$ is a power of $2$, the relation $\preceq$ can be checked for each digit in base $Q$ separately. In the third condition the digits are $r_{j,t}+B-1$, which is at least $B$ exactly if $r_{j,t}\ge1$, and is smaller than $2B$. The fourth and the fifth say in which line the machine is at time $t+1$. Here $l_{i,s}=0$ for $i<l$, so no digit is lost at the end. The sixth says how the contents change. At time $s$ nothing changes any more, which gives the term $e_jQ^{s+1}$.
+
+  *Step 3.* Conversely, if numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions, then the machine started with $x$ stops after $s$ steps. By the first condition $I=\sum_{t\le s}Q^t$. By the second, third and fifth all numbers $R_j,L_i,P_j,T_j$ and $D_i$ have only digits at the places $0,\ldots,s$ in base $Q$. The digits $r_{j,t}$ of $R_j$ are smaller than $B$, and the digits $l_{i,t}$, $p_{j,t}$, $d_{i,t}$ of $L_i,P_j,D_i$ are $0$ or $1$. As $l<Q$, the digits of $L_1+\cdots+L_l$ are the sums of the digits. So for each $t$ exactly one $l_{i,t}$ is $1$. At $t=0$ this is $i=1$, at $t=s$ it is $i=l$, and at no other time it is $l$. Comparing digits in the third condition, where $r_{j,t}+B-1<Q$ and $Bp_{j,t}+(\text{digit of }T_j)<Q$, shows that $p_{j,t}=1$ exactly if $r_{j,t}\ge1$. By the fifth condition $d_{i,t}\le l_{i,t}$ and $d_{i,t}\le p_{j,t}$, and $l_{i,t}+p_{j,t}-d_{i,t}\le1$. So $d_{i,t}=l_{i,t}p_{j,t}$.
+
+  We show by induction on $t$ that at time $t$ the machine is in the line $i$ with $l_{i,t}=1$ and has the contents $r_{j,t}$. The sixth condition gives $r_{j,0}=x_j$, since all other terms are divisible by $Q$ and both numbers are smaller than $Q$. So the claim holds for $t=0$. Let it hold for $t<s$. Conditions 4 and 5 give the line at time $t+1$: if $l_{i,t}=1$ for a line $R_j+1\to a$, then $l_{a,t+1}=1$, and for a line $R_j-1\to a\mid b$ it is $l_{a,t+1}=1$ if $r_{j,t}>0$ and $l_{b,t+1}=1$ otherwise. In the bracket of the sixth condition the digit at the place $t$ is $r_{j,t}+\sum_il_{i,t}-\sum_{i'}d_{i',t}$. At most one term of the two sums is not $0$, and $d_{i',t}=1$ only if $r_{j,t}\ge1$. So this number lies between $0$ and $B<Q$, and it is the digit indeed. Comparing the digits at the place $t+1\leq s$ on both sides gives $r_{j,t+1}=r_{j,t}+\sum_il_{i,t}-\sum_{i'}d_{i',t}$. This is the content at time $t+1$. So the machine is in the last line at time $s$.
+
+  *Step 4.* A set $S\subseteq\mathbb N$ is listable exactly if it is Diophantine. If $S$ is Diophantine, it is listable, as shown in [[logic.diagonal.diophantine]]. If $S$ is listable, then by the second and the third step $x\in S$ holds exactly if there are natural numbers with the six conditions. These are finitely many conditions, formed from polynomials, powers and the relation $\preceq$. Differences can be avoided by bringing terms to the other side or by new variables. "$B$ is a power of $2$" means $B=2^c$ for some $c$. So by the first step the conditions are Diophantine, and $S$ is Diophantine.
+
+  *Step 5.* The consequences hold. By [[logic.diagonal.halting-listable]] and [[logic.diagonal.halting]] there is a listable set that is not decidable. Let $P$ belong to it by the fourth step. An algorithm that decides for all $x$ whether $P(x,y)=0$ has a solution $y$ would decide this set. For whole numbers replace each $y_i$ by a sum of four squares. $\blacksquare$
+
+  *Remarks*
+
+  We quote that at most $9$ unknowns in natural numbers are enough. For equations of degree $2$ there is an algorithm. For rational numbers in place of whole numbers the question is open.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.mrdp
+requires:
+- atom: logic.diagonal.register-machine
+  capability: apply
+  reason: Replace the listing program by a machine with very simple steps.
+- atom: logic.diagonal.exponential-diophantine
+  capability: apply
+  reason: Use powers in the equations.
+- atom: logic.diagonal.diophantine
+  capability: apply
+  reason: Combine the conditions on the numbers into one equation, and list a Diophantine set.
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: Know that this set is not decidable.
+- atom: nt.modular.lucas
+  capability: apply
+  reason: Compare the binary digits of two numbers by the parity of a binomial coefficient.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: Take a listable set that is not decidable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The relation $a\preceq b$, which means that each binary digit of $a$ is at most the corresponding digit
+    of $b$, is Diophantine.
+  title: Comparing digits
+- id: s2
+  output: Each run of a register machine that stops after $s$ steps gives numbers $B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$
+    that satisfy six conditions, formed from polynomials, powers and $\preceq$.
+  title: The numbers that describe a run
+  after:
+  - s1
+- id: s3
+  output: Conversely, if numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions, then the machine
+    started with $x$ stops after $s$ steps.
+  title: The conditions describe a run
+  after:
+  - s1
+  - s2
+- id: s4
+  output: A set $S\subseteq\mathbb N$ is listable exactly if it is Diophantine.
+  title: The theorem
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The consequences hold.
+  title: The consequences
+  after:
+  - s4
+hypotheses:
+- hypothesis: S is listable
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/ListableDiophantine.lean
+  declaration: Arche.Lessons.MachinesAndEquations.ListableDiophantine.cert
+  scope: 'The full statement: S ⊆ ℕ is listable exactly if it is Diophantine; some polynomial P has no algorithm
+    that decides for every x whether P(x,y) = 0 has a solution y in ℕ; and no algorithm decides for every polynomial
+    with integer coefficients, given as a finite list of terms, whether it has a zero in natural numbers, or in
+    whole numbers. Step 1 (Lucas, the binomial coefficient as a digit) is in Digits.lean, steps 2 and 3 with the
+    six conditions are in Conditions.lean, steps 4 and 5 in this file. The powers come from the certificate of logic.diagonal.exponential-diophantine.proof,
+    Lucas'' theorem from Mathlib. In the sixth condition the subtracted sum stands on the other side, and the assumption
+    l ≥ 2 is not needed. For the last two claims x is put into the polynomial P² + (v₀ - x)². The remarks, which
+    the prose only quotes, are not formalised.'

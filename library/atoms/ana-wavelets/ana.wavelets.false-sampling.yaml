@@ -1,0 +1,18 @@
+id: ana.wavelets.false-sampling
+kind: refuted-claim
+cluster: ana-wavelets
+status: draft
+title: Is sampling at the critical rate stable?
+gist: At the critical rate the samples determine a square integrable signal, so small samples should mean a small
+  signal.
+body: |-
+  Let $\mathcal B$ be the set of the functions $f:\mathbb C\to\mathbb C$ that are holomorphic on $\mathbb C$ and satisfy $|f(x+iy)|\le Me^{\pi|y|}$ for all real $x,y$ with some number $M$ that may depend on $f$. There is a number $C$ with
+  $$\sup_{x\in\mathbb R}|f(x)|\le C\sup_{n\in\mathbb Z}|f(n)|\qquad\text{for all }f\in\mathcal B.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.sampling
+  capability: read
+  reason: Know the sampling theorem.

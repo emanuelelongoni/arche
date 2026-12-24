@@ -41,3 +41,10 @@ steps:
   title: Two contributions
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Asymptotics/Bessel.lean
+  declaration: Arche.Lessons.Asymptotics.Bessel.bessel
+  scope: The whole statement, with J as the integral over [0,2π] divided by 2π. As in the solution, 2πJ(r) is the
+    sum of the integrals of g₁e^{ir cos θ} and g₂e^{ir cos θ} (split) with explicit smooth cutoffs, g₁ even and
+    1 on [-π/4,π/4]; then the certified theorem on stationary phase is used at 0 and at π, and the two exponentials
+    add up to the cosine.

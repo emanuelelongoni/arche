@@ -1,0 +1,20 @@
+id: grp.hyperbolic.boundary
+kind: definition
+cluster: grp-hyperbolic
+status: draft
+title: The boundary of a hyperbolic space
+gist: Sequences that run away in the same direction define a point at infinity.
+body: |-
+  Let $X$ be a $\delta$-hyperbolic space and $w\in X$. A sequence $(x_i)$ in $X$ *converges to infinity* if $(x_i|x_j)_w\to\infty$ for $i,j\to\infty$, that is, if for each $r$ there is $i_0$ with $(x_i|x_j)_w\ge r$ for all $i,j\ge i_0$. Two such sequences $(x_i)$ and $(y_i)$ are *equivalent* if $(x_i|y_i)_w\to\infty$ for $i\to\infty$. The *boundary* $\partial X$ is the set of the equivalence classes.
+
+  This does not depend on $w$, since $|(x|y)_w-(x|y)_{w'}|\le d(w,w')$. It is an equivalence relation, since $(x_i|z_i)_w\ge\min((x_i|y_i)_w,(y_i|z_i)_w)-\delta$. In particular every subsequence of $(x_i)$ is equivalent to $(x_i)$.
+
+  Here $\partial X$ is a set. One can also give it a topology, in which two points are close if their sequences stay together for a long time.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know Gromov products.

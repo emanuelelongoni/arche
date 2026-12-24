@@ -22,3 +22,17 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Complexity/FalseSearch.lean
+  declaration: Arche.Lessons.Complexity.FalseSearch.refuted
+  scope: 'If SAT is in P, one of Mathlib''s finite stack machines (FinTM2, with TauCeti''s binary code for lists
+    of clauses) finds in polynomial time, for every list of clauses that can be made true, a list with exactly one
+    value for each of its variables that makes it true; so the claim is false. The machine and the proof are those
+    of the prose: one question for each variable, values inserted by deleting clauses and literals, satisfiability
+    kept by induction, and no question longer than the first list (restrict_shorter). The first sentence of "What
+    is true" is also proved: if an NP-complete problem L is in P, then for every problem R in P of pairs and every
+    polynomial bound that define L by certificates, a machine finds certificates in polynomial time; this is done
+    by asking bit by bit whether a word can be continued to a certificate, a question in NP that is reduced to L,
+    and not by way of the satisfying values of SAT. The remarks that this is not known for other problems, and those
+    on primes and factors, are not formalised. The class P for these machines is the same as for the tape machines
+    of the atom logic.complexity.machine (Models.inP_iff in Models.lean).'

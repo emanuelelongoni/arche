@@ -1,0 +1,36 @@
+id: top.hyperbolic-dynamics.markov
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: A Markov partition of the torus
+gist: Two rectangles with sides in the stable and the unstable direction describe a hyperbolic automorphism by sequences
+  without two neighbouring ones.
+body: |-
+  Let $\varphi=\frac{1+\sqrt5}2$, so $\varphi^2=\varphi+1$, and let $\Gamma\subseteq\mathbb R^2$ be the group of all points
+  $$\gamma_{m,l}=\bigl(m+l\varphi,\ m-\tfrac l\varphi\bigr),\qquad m,l\in\mathbb Z.$$
+  The linear map $B(x,y)=(\varphi x,-\frac y\varphi)$ maps $\Gamma$ onto itself, with $B\gamma_{m,l}=\gamma_{l,m+l}$. So it induces a map $f$ of $\mathbb R^2/\Gamma$. In the coordinates $m,l$ this is the automorphism of the torus $\mathbb R^2/\mathbb Z^2$ with the matrix $\begin{pmatrix}0&1\\1&1\end{pmatrix}$. Let
+  $$P_0=\bigl[0,\tfrac1\varphi\bigr]\times[-\varphi,1],\qquad P_1=\bigl[\tfrac1\varphi,1\bigr]\times\bigl[-\tfrac1\varphi,1\bigr].$$
+
+  (a) The translates $\gamma+P_i$ with $\gamma\in\Gamma$ and $i\in\{0,1\}$ cover the plane, and the interiors of different ones are disjoint.
+
+  (b) $B(P_0)=[0,1]\times[-\frac1\varphi,1]$ contains $P_1$ and the part of $P_0$ with $y\ge-\frac1\varphi$. The set $B(P_1)-\gamma_{1,0}=[0,\frac1\varphi]\times[-\varphi,-\frac1\varphi]$ is the rest of $P_0$.
+
+  (c) Let $X$ be the set of all $s\in\{0,1\}^{\mathbb Z}$ without two neighbouring ones. For $s\in X$ let $\pi(s)$ be the class modulo $\Gamma$ of the point
+  $$\Bigl(\sum_{j\ge0}s_j\varphi^{-j-1},\ -\sum_{j\ge0}s_{-j-1}(-\varphi)^{-j}\Bigr)\in P_{s_0}.$$
+  The map $\pi:X\to\mathbb R^2/\Gamma$ is continuous and surjective, and $\pi\circ\sigma=f\circ\pi$. If no point of the orbit of $z\in\mathbb R^2/\Gamma$ under $f$ and $f^{-1}$ lies on the boundary of a rectangle, then $z$ has exactly one preimage under $\pi$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.toral
+  capability: read
+  reason: Know hyperbolic automorphisms of the torus.
+- atom: top.dynamics.golden
+  capability: read
+  reason: Know the sequences without two neighbouring ones.
+relations:
+- relation: contrasts-with
+  target: top.hyperbolic-dynamics.horseshoe
+  reason: There every sequence belongs to one point and every point to one sequence. Here points on the boundaries
+    have several sequences.

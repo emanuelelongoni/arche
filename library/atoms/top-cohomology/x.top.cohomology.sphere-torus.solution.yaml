@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The map on $H_2$ is zero. By [[top.cohomology.torus]] there are $x,y\in H^1(T;\mathbb Q)$ with $x\cup y\ne0$. As $H^2(T;\mathbb Q)$ is dual to $H_2(T;\mathbb Q)\cong\mathbb Q$, it has dimension $1$ and is spanned by $x\cup y$. As $H^1(S;\mathbb Q)=0$, $\varphi^*(x\cup y)=\varphi^*x\cup\varphi^*y=0$. So $\varphi^*=0$ on $H^2$, and for a cycle $z$ in $S$ all classes in $H^2(T;\mathbb Q)$ vanish on $\varphi_*z$.
+  *Step 1.* The map on $H_2$ is zero. By [[top.cohomology.torus]] there are $x,y\in H^1(T;\mathbb Q)$ with $x\cup y\ne0$. Let a cycle of degree $2$ in $T$ have the coefficients $a_i$ at $[i,i+1,i+3]$ and $b_i$ at $[i,i+2,i+3]$. The edge from $i$ to $i+3$ gives $a_i+b_i=0$, and the edge from $i$ to $i+1$ gives $a_i+b_{i-2}=0$. So $a_i=a_{i-2}$ for all $i$ modulo $7$. So all $a_i$ are equal, and $H_2(T;\mathbb Q)\cong\mathbb Q$. As $H^2(T;\mathbb Q)$ is dual to it, it has dimension $1$ and is spanned by $x\cup y$. As $H^1(S;\mathbb Q)=0$, $\varphi^*(x\cup y)=\varphi^*x\cup\varphi^*y=0$ by (c) of [[top.cohomology.cup]]. So $\varphi^*=0$ on $H^2$, and for a cycle $z$ in $S$ all classes in $H^2(T;\mathbb Q)$ vanish on $\varphi_*z$.
 
   *Step 2.* There is a simplicial map from a triangulated torus that is not zero on $H_2$. Take a triangulated torus and a triangle $t=\{u,v,w\}$ in it. Send $u,v,w$ to three vertices $A,B,C$ of the tetrahedron and all other vertices to the fourth one. This is simplicial, since the border of the tetrahedron contains all sets of at most three vertices, and a triangle of the torus has at most three images. The only triangle that is mapped onto $\{A,B,C\}$ is $t$. So the image of the cycle that contains all triangles with the coefficients $\pm1$ contains $\{A,B,C\}$ with the coefficient $\pm1$, and it is not $0$. There are no boundaries of degree $2$. $\blacksquare$
 source:
@@ -26,6 +26,9 @@ requires:
 - atom: top.cohomology.universal
   capability: apply
   reason: Pass between homology and cohomology.
+- atom: top.cohomology.cup
+  capability: apply
+  reason: Know that simplicial maps preserve products.
 parts:
 - id: answer
   title: The answer
@@ -38,3 +41,13 @@ steps:
 - id: s2
   output: There is a simplicial map from a triangulated torus that is not zero on $H_2$.
   title: From the torus to the sphere
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/SphereTorus.lean
+  declaration: Arche.Lessons.SimplicialCohomology.SphereTorus.sphere_torus
+  scope: 'Both parts. For every finite complex S with H₁(S;ℚ) = 0 every simplicial map to the torus with seven vertices
+    is 0 on H₂ with rational coefficients, by the argument of Step 1: H²(T;ℚ) is spanned by a product of two classes
+    of degree 1, and the product is natural. That H₂(T;ℚ) is spanned by the cycle z is proved here directly from
+    the coefficients of a cycle, since top.simplicial.torus states it only over ℤ. For the question, Step 2 is carried
+    out for the torus with seven vertices and its triangle {0,1,3}, which is one map as asked, and not for a triangle
+    of an arbitrary triangulated torus: its image on H₂ of the border of the tetrahedron is not 0 over ℚ or any
+    other commutative ring with 1 ≠ 0. That a triangulated sphere has H₁ = 0 is not part of the theorem.'

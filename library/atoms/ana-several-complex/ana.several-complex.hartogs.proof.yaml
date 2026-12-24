@@ -51,3 +51,13 @@ steps:
   title: Singularities and zeros
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/SeveralComplex/Hartogs.lean
+  declaration: Arche.Lessons.SeveralComplex.Hartogs.hartogs
+  scope: 'The whole statement for n ≥ 2: a continuation of f from Ω∖K to Ω exists and any two agree on Ω; a function
+    that is holomorphic on an open set except at one point extends over that point; a zero is a limit of other zeros.
+    The route is that of the text: a smooth cutoff χ, the data gⱼ = ∂((1-χ)f)/∂z̄ⱼ continued by 0, the solution
+    u from ana.several-complex.dbar as certified in Dbar.lean, u = 0 on the unbounded component W of the complement
+    of L, W ∩ Ω not empty, and ana.several-complex.cauchy (c) as certified in Cauchy.lean on W, Ω∖K and Ω. The formula
+    gⱼ = -f ∂χ/∂z̄ⱼ is not needed: that gⱼ is 0 outside L follows from (1-χ)f = f there. K = ∅ is treated apart.
+    For the last step the ball is one for the maximum norm.'

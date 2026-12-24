@@ -1,0 +1,27 @@
+id: x.ana.interpolation.weights
+kind: problem
+cluster: ana-interpolation
+status: draft
+title: A matrix and two weights
+gist: A matrix is bounded for two weighted lengths of vectors, and a bound for the weights between them is wanted.
+body: |-
+  Let $T$ be a complex $n\times n$ matrix. For a vector $w$ of positive numbers $w(1),\ldots,w(n)$ and $f\in\mathbb C^n$ let $\|f\|_w=\bigl(\sum_x|f(x)|^2w(x)\bigr)^{1/2}$. Let $w_0$ and $w_1$ be two such vectors, and suppose that
+  $$\|Tf\|_{w_0}\le M_0\|f\|_{w_0},\qquad\|Tf\|_{w_1}\le M_1\|f\|_{w_1}\qquad\text{for all }f\in\mathbb C^n,$$
+  where $M_0,M_1>0$. Let $0<\theta<1$ and $w_\theta(x)=w_0(x)^{1-\theta}w_1(x)^\theta$. Show that
+  $$\|Tf\|_{w_\theta}\le M_0^{1-\theta}M_1^\theta\,\|f\|_{w_\theta}\qquad\text{for all }f\in\mathbb C^n.$$
+
+  It can help to replace $T$ by matrices that depend on a complex number.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know weighted sums of squares as integrals.
+exercises:
+- atom: ana.interpolation.stein
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Sets of measure $0$ are the same for $\gamma$ and for the length.
+  By [[ana.ergodic.gauss-map]] the map $G$ preserves the measure $\gamma$ and is ergodic. Sets of measure $0$ are the same for $\gamma$ and for the length.
 
   *Step 1.* Part (a) holds. The limit is $\gamma(a=k)$ by [[ana.ergodic.birkhoff]]. We have $a(x)=k$ for $\frac1{k+1}<x<\frac1k$. So the value is $\log_2\frac{1+1/k}{1+1/(k+1)}=\log_2\frac{(k+1)^2}{k(k+2)}$.
 
@@ -24,6 +24,9 @@ source:
 references: []
 proves: ana.ergodic.digits
 requires:
+- atom: ana.ergodic.gauss-map
+  capability: apply
+  reason: Know that the shift of the digits preserves a measure and is ergodic.
 - atom: ana.ergodic.birkhoff
   capability: apply
   reason: Replace means along the orbit by integrals.
@@ -46,3 +49,13 @@ steps:
   title: The arithmetic mean
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Ergodic/Digits.lean
+  declaration: Arche.Lessons.Ergodic.Digits.digits
+  scope: 'Parts (a), (b) and (c) for Lebesgue-almost every x in (0,1), for its uniquely determined continued fraction
+    digits. Same route: the digit is a function of the point, its distribution under the Gauss measure is computed
+    from the interval (1/(k+1), 1/k), and the ergodic theorem is applied to the indicator of a digit, to its logarithm
+    and to the digit cut off at each natural number M. That the Gauss map preserves the Gauss measure and is ergodic
+    is taken from the certificate of ana.ergodic.gauss-map (GaussMap.lean). The convergence of the infinite product
+    in (b) and the value 0.415… in (a) are proved. The decimal value 2.685… of Khinchin''s constant, which the prose
+    does not derive either, is not formalised.'

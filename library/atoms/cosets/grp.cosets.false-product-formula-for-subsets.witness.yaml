@@ -1,5 +1,7 @@
 id: grp.cosets.false-product-formula-for-subsets.witness
 kind: witness
+title: Two elements of a group with three
+gist: When the factors are only subsets, the number of ways to write a product can change from one product to the next.
 cluster: cosets
 status: draft
 body: |-
@@ -13,3 +15,7 @@ source:
 refutes: grp.cosets.false-product-formula-for-subsets
 references:
 - grp.cosets.product-fibres
+requires:
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The witness is the cyclic group of order 3.

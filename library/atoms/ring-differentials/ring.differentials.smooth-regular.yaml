@@ -1,0 +1,24 @@
+id: ring.differentials.smooth-regular
+kind: statement
+cluster: ring-differentials
+status: draft
+title: Independent equations give regular points
+gist: If the rows of the Jacobian matrix are independent at a point, the point is regular, over every field.
+body: Let $K$ be any field, $c\ge0$, $A=K[x_1,\ldots,x_n]/(f_1,\ldots,f_c)$, and let $M$ be a maximal ideal of $A$
+  with the field $L=A/M$. If the matrix of the classes of $\partial_if_j$ in $L$, with the rows $j=1,\ldots,c$,
+  has the rank $c$, then $A_M$ is regular of dimension $n-c$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.dimension.regular
+  capability: read
+  reason: The conclusion is that the local ring at M is regular in the sense defined there.
+- atom: ring.comm.fraction-ideals
+  capability: read
+  reason: Know the local ring at a prime ideal.
+relations:
+- relation: contrasts-with
+  target: ring.differentials.false-perfect
+  reason: Over a field that is not perfect a regular point need not have independent rows.

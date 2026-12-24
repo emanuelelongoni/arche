@@ -1,0 +1,191 @@
+title: Homomorphisms
+question: What does a homomorphism forget, and what does it keep?
+answer: >-
+  It forgets its kernel and keeps the rest. Every homomorphism is a quotient followed by an inclusion, so its image is
+  $G$ modulo its kernel. The subgroups of the image are the subgroups of $G$ that contain the kernel, in the same
+  arrangement.
+belongs: >-
+  A reading belongs if it compares a group with its image under a homomorphism, or finds all homomorphisms of a kind.
+  The making of quotients is the inquiry before. Homomorphisms from a group to itself have their own.
+readings:
+  - id: isomorphism
+    question: What does an isomorphism keep?
+    role: spine
+    answer: >-
+      Everything that can be said in terms of the multiplication: orders, commuting, the centre, the number of elements of
+      each kind. So one difference is enough to tell two groups apart. To show that they are the same one needs a map.
+    opening: >-
+      Six symmetries of a triangle, six permutations of three letters, six invertible matrices over the field of two
+      elements. Three groups or one?
+    able:
+      - tell two groups of the same order apart by an invariant
+      - build an isomorphism from an action, and check it by counting
+      - carry the multiplication of a group along a bijection
+    needs: {}
+    helps:
+      group-laws/table: Two groups with one table, up to names, are isomorphic.
+    atoms: [grp.homs.hom-preserves-structure, grp.homs.inverse-of-isomorphism, grp.homs.isomorphism-invariants, grp.homs.d3-is-s3, grp.foundations.transport-of-structure]
+    shows:
+      terms: [grp.homs.homomorphism]
+      proofs: [grp.homs.isomorphism-invariants.proof-transport-each-property, grp.homs.d3-is-s3.proof-faithful-action-and-count]
+      examples: [grp.homs.eg-telling-groups-apart, grp.foundations.eg-circle-operation, grp.linear.eg-gl2-f2-is-s3]
+      refutes: [grp.foundations.false-order-preserving-bijection-is-isomorphism, grp.homs.false-hom-carries-centre]
+    leaves:
+      grp.homs.composite-of-homomorphisms: Said where it is first used.
+      grp.homs.isomorphism-equivalence: Being isomorphic sorts groups into kinds.
+      grp.homs.isomorphism-preserves-element-orders: Part of the list of invariants.
+      grp.homs.order-of-image-finite-domain: The count for the next reading but one.
+      grp.homs.order-of-image-index: The same with an index.
+      grp.foundations.isomorphism-preserves-order: The invariants once more.
+      grp.foundations.isomorphism-is-an-equivalence: The same as above, from the first lessons.
+
+  - id: kernels
+    question: Which subgroups are kernels?
+    role: spine
+    exists: dev.grp.homs.kernel.which-subgroups
+    answer: >-
+      The normal ones, and only they. The fibres of a homomorphism are the cosets of its kernel on either side, so a
+      kernel is normal. Conversely a normal $N$ is the kernel of $a \mapsto aN$.
+    opening: >-
+      The sign of a permutation of three letters sends three elements to $1$. Is there a homomorphism that sends just
+      $e$ and $(1\,2)$ to the identity?
+    able:
+      - find the kernel of a homomorphism, and all its fibres from one point
+      - show that a given subgroup is not a kernel
+      - decide whether a homomorphism is injective by looking over $e$ only
+    needs:
+      quotient-group/cosets-form-a-group: It supplies the homomorphism with a given kernel.
+    helps:
+      fibres/orbit-map: The fibres of a homomorphism are those of an orbit map.
+    atoms: [grp.homs.kernel-image-subgroups, grp.homs.kernel-normal, grp.homs.injective-iff-trivial-kernel, grp.homs.fibres-of-homomorphism,
+      grp.homs.canonical-projection]
+    shows:
+      proofs: [grp.homs.kernel-normal.proof-conjugate-lands-in-kernel, grp.homs.injective-iff-trivial-kernel.proof-kernel-test]
+      examples: [grp.homs.eg-sign-on-s3]
+      refutes: [grp.homs.false-every-subgroup-is-a-kernel, grp.homs.false-trivial-kernel-monoid]
+    leaves:
+      grp.homs.kernel-normal-from-fibres: The second proof, from the two kinds of cosets.
+      grp.homs.subgroups-are-images: Every subgroup is an image. A remark that shows how lopsided the situation is.
+
+  - id: dividing-out-the-kernel
+    question: What does dividing out the kernel leave?
+    role: spine
+    exists: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+    answer: >-
+      The image, and nothing else. A homomorphism that kills $N$ passes through $G/N$ in one way only, and with $N$ the
+      whole kernel what remains is injective. So a quotient is often recognised, not computed.
+    opening: >-
+      Wind the real line round a circle. The integers go to one point, and $\mathbb{R}$ modulo $\mathbb{Z}$ is the
+      circle, although no one ever multiplied two cosets.
+    able:
+      - identify a quotient by finding a homomorphism with the right kernel
+      - decide whether a rule on cosets is well defined, and say why testing it on $N$ is enough for a homomorphism but not for an arbitrary function, which must be constant on every coset
+      - relate the orders of a group, a kernel and an image
+    needs:
+      homs/kernels: Kernels are normal, and fibres are their cosets.
+    atoms: [grp.homs.first-isomorphism, grp.homs.quotient-universal-property, grp.homs.surjection-with-multiplying-fibres]
+    shows:
+      proofs: [grp.homs.quotient-universal-property.proof-constant-on-cosets, grp.homs.first-isomorphism.proof-check-the-induced-map]
+      examples: [grp.homs.eg-circle-as-quotient, grp.homs.eg-cyclic-groups-as-quotients-of-z]
+      refutes: [grp.homs.false-quotient-is-codomain, grp.homs.false-any-rule-on-cosets]
+    leaves:
+      grp.order.canonical-factorisation: The same three steps for any map between sets.
+    leads:
+      kill/maps-out: The same theorem for rings, with an ideal in place of $N$.
+      factorise/what-image-without-elements: What the theorem becomes when objects have no elements.
+
+  - id: subgroups-of-a-quotient
+    question: Which subgroups does a quotient have?
+    role: spine
+    exists: dev.grp.homs.correspondence.subgroups-of-a-quotient
+    answer: >-
+      Those of $G$ that contain $N$, each divided by $N$. Inclusions, indices and normality are the same above and below.
+      A subgroup that does not contain $N$ is seen in the quotient only as the larger one $HN$.
+    opening: >-
+      Draw the subgroups of $\mathbb{Z}/12$. The drawing is already there among the subgroups of $\mathbb{Z}$, above
+      $12\mathbb{Z}$.
+    able:
+      - read the subgroups of $G/N$ off those of $G$, and find preimages
+      - move a question about maximal or normal subgroups to a smaller group
+      - say what becomes of a subgroup that does not contain $N$
+    needs:
+      homs/kernels: Subgroups that contain a kernel are unions of its cosets.
+    atoms: [grp.homs.correspondence, grp.homs.preimage-of-subgroup, grp.homs.image-preimage-formulas, grp.homs.correspondence-for-surjections]
+    shows:
+      proofs: [grp.homs.correspondence.proof-union-of-cosets, grp.homs.image-preimage-formulas.proof-same-value-same-coset]
+      examples: [grp.homs.pair-integers-mod-12-and-d4-mod-half-turn, grp.homs.eg-chain-in-s4]
+      refutes: [grp.homs.false-correspondence-all-subgroups, grp.homs.false-correspondence-without-surjectivity]
+    leaves:
+      grp.homs.preimage-of-normal-subgroup: Part of the statement on preimages.
+      grp.homs.restriction-of-projection: The first step of the next reading.
+      grp.homs.subgroups-above-complete-lattice: Meets and joins above $N$.
+      grp.order.correspondence-lattice-isomorphism: The correspondence as an isomorphism of lattices.
+    leads:
+      homs/diamond: A quotient of the quotient by one of these subgroups is a quotient of $G$.
+      galois/why-nothing-lost-either-direction: Another perfect correspondence, which turns the order round.
+
+  - id: diamond
+    question: What does the diamond of subgroups say?
+    role: spine
+    exists: dev.grp.homs.isomorphism-theorems.second-and-third
+    answer: >-
+      Opposite sides are equal: $HN/N \cong H/(H \cap N)$ for a normal subgroup $N$. It is the first isomorphism
+      theorem for the projection restricted to $H$. For two arbitrary subgroups the cosets of $H \cap K$ in $H$ still
+      match the cosets of $K$ that meet $H$, and if $HK$ is a subgroup, this says $[HK:K] = [H : H \cap K]$. Dividing
+      twice is dividing once.
+    opening: >-
+      In $\mathbb{Z}$ take $4\mathbb{Z}$ and $6\mathbb{Z}$. From $2\mathbb{Z}$ down to $6\mathbb{Z}$ is a step of
+      three, and so is the step from $4\mathbb{Z}$ down to $12\mathbb{Z}$.
+    able:
+      - identify $HN/N$ without listing cosets
+      - say which part of the theorem survives when neither subgroup is normal
+      - cancel in a quotient of quotients, and show where cancelling is wrong
+    needs:
+      homs/dividing-out-the-kernel: Both theorems are that one, for a well-chosen map.
+      homs/subgroups-of-a-quotient: It names the subgroups of $G/N$ that occur.
+      fibres/without-finiteness: The matching of cosets without normality.
+    atoms: [grp.homs.second-isomorphism, grp.homs.third-isomorphism, grp.homs.diamond-indices, grp.homs.complement-copies-quotient]
+    shows:
+      proofs: [grp.homs.second-isomorphism.proof-restrict-the-projection, grp.homs.third-isomorphism.proof-induced-map]
+      examples: [grp.homs.eg-s4-modulo-v4, grp.homs.eg-gcd-and-lcm]
+      refutes: [grp.homs.false-diamond-other-side, grp.homs.false-hn-over-n-is-h, grp.homs.false-third-without-containment]
+      compares: [grp.homs.second-and-third-theorems-as-one-map-each]
+    leaves:
+      grp.homs.diamond-index-equality: The case in which $HK$ is a subgroup.
+      grp.homs.diamond-indices-finite: The product formula again.
+      grp.homs.butterfly-body-meets-wings: A lemma for taking a group apart in two ways.
+    leads:
+      complements/complement: When $H$ meets $N$ trivially and $HN = G$, the subgroup $H$ is a copy of the quotient inside the group.
+      jordan-holder/two-complete-dismantlings-give-same: The diamond, used on two chains at once, shows that the pieces of a group do not depend on the chain.
+
+  - id: out-of-cyclic
+    question: What are all the homomorphisms out of a cyclic group?
+    role: spine
+    answer: >-
+      One for each element that satisfies the relation of the generator. A homomorphism out of
+      $\mathbb{Z}$ is a free choice of an element of $H$, and out of $C_n$ it is a choice of an element with
+      $h^n = e$.
+    opening: >-
+      How many homomorphisms are there from $C_{12}$ to $C_{18}$, and how many the other way? And how many from $C_4$
+      to $Q_8$?
+    able:
+      - count homomorphisms between cyclic groups
+      - decide whether a choice for the generator of a cyclic group extends to a homomorphism, and show with two commuting generators that more relations bring more conditions
+      - use orders to prove that only the trivial homomorphism exists
+      - use that a homomorphism is determined by its values on generators, without concluding that every choice of values extends
+    needs:
+      homs/dividing-out-the-kernel: $C_n$ is $\mathbb{Z}$ modulo $n\mathbb{Z}$, and a map must kill $n\mathbb{Z}$.
+      cyclic/every-divisor: Cyclic groups, and one subgroup for each divisor.
+    atoms: [grp.homs.homs-from-cyclic, grp.homs.homs-between-cyclic, grp.homs.counting-homs-from-cyclic, grp.homs.determined-on-generators, grp.homs.order-of-image-element]
+    shows:
+      proofs: [grp.homs.homs-from-cyclic.proof-factor-through-z-mod-n, grp.homs.determined-on-generators.proof-equaliser-subgroup]
+      examples: [grp.homs.eg-c4-into-q8, grp.homs.eg-v4-into-q8]
+      refutes: [grp.homs.false-two-generators-free-choice]
+    leaves:
+      grp.homs.existence-of-homs-from-cyclic: Existence alone, by a graph.
+      grp.homs.homs-from-finite-cyclic: The finite case by itself.
+      grp.homs.finite-order-of-image-element-divides: Part of the order of an image.
+      grp.homs.order-of-image-finite-codomain: The order of an image divides the order of the target.
+      grp.homs.order-of-image-coprime: An exercise on the last two.
+    leads:
+      presentations/what-largest-group-obeys-given: For any generators and relations, a homomorphism is a choice of elements that obey the relations.

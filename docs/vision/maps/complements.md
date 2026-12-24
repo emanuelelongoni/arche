@@ -1,5 +1,7 @@
 # A map of the inquiry "complements"
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: 21 December 2026. A proposal, written by Fable as stage 1 of issue 584 under the common brief of issue 580. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the map of the first inquiry](../level-2-map.md), which is the model, and uses the seven capability words of [the gluing trial](../gluing-trial.md#the-capabilities-defined). Atoms are as they stood at commit `b6e5a5db` of `claude/inquiry-uniform-fibres`. No atom, development or ticket was written for this map.
 
 Each development has a short handle in bold (**copy**, **section**, and so on). The handles are for this document only. An atom numbered C01 to C15 does not exist yet and is specified in section 5.

@@ -1,0 +1,21 @@
+id: ana.plane-flows.limit-sets
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: Where a bounded solution ends up
+gist: A solution that stays in a compact set has a nonempty connected limit set, and this set consists of whole
+  orbits.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, $f:U\to\mathbb R^n$ continuously differentiable, and let $x$ be a solution of $x'=f(x)$ that exists for all $t\ge0$ and stays in a compact set $K\subseteq U$.
+
+  (a) $\omega(x)$ is a nonempty compact connected subset of $K$, and the distance from $x(t)$ to $\omega(x)$ tends to $0$ for $t\to\infty$.
+
+  (b) $\omega(x)$ is invariant: if $y\in\omega(x)$, then the solution through $y$ exists for all real times and stays in $\omega(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know solutions, orbits and limit sets.

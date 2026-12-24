@@ -1,0 +1,24 @@
+id: ana.plane-flows.lasalle
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: LaSalle's principle
+gist: If a function does not increase along solutions in a compact set, then the solutions approach the largest
+  invariant set on which the function has derivative zero.
+body: |-
+  (LaSalle) Let $U\subseteq\mathbb R^n$ be open, and let $f:U\to\mathbb R^n$ and $V:U\to\mathbb R$ be continuously differentiable. Let $K\subseteq U$ be a compact positively invariant set with $\dot V(x)=\langle\nabla V(x),f(x)\rangle\le0$ for all $x\in K$. Let $M$ be the union of all invariant sets that are contained in
+  $$Z=\{x\in K:\dot V(x)=0\}.$$
+  Then $M$ is invariant, and for every solution $x$ with $x(0)\in K$ we have $\omega(x)\subseteq M$, and the distance from $x(t)$ to $M$ tends to $0$ for $t\to\infty$. The function $V$ is constant on $\omega(x)$.
+
+  The function $V$ need not have a minimum, and it need not be positive. If $M$ consists of one point $p$, then all solutions that start in $K$ tend to $p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.lyapunov
+  capability: read
+  reason: Know functions that do not increase along solutions.
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know invariant sets and limit sets.

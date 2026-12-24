@@ -1,0 +1,39 @@
+id: top.bundles.bott.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Gluing maps for large matrices
+gist: Adding trivial bundles to a bundle over a sphere means adding ones to the diagonal of its gluing map.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $E_{g\oplus1}\cong E_g\oplus1$. So $g$ and $g\oplus1$ are sent to the same element, and by [[top.bundles.clutching]] homotopic maps are too. Let $[E_g]-k=[E_h]-l$. Then $[E_g\oplus l]=[E_h\oplus k]$, and by [[top.bundles.k-ring]] (b) $E_g\oplus l\oplus m\cong E_h\oplus k\oplus m$ for some $m$. By [[top.bundles.clutching]] (b) the maps $g$ and $h$ become homotopic after adding $l+m$ and $k+m$ ones. So the map is injective. Let $[E]-[F]\in\widetilde K(S^n)$. By [[top.bundles.complement]] choose $F'$ with $F\oplus F'\cong N$. The element is $[E\oplus F']-N$, and the rank of $E\oplus F'$ at the base point is $N$. If the rank is constant, $E\oplus F'\cong E_g$ for some $g$ by [[top.bundles.clutching]] (a). For $n\ge1$ the sphere $S^n$ is connected, so the rank is constant, and for $N=0$ one adds $1$. So the map is surjective.
+
+  *Step 2.* Part (b) holds. The space $S^0$ consists of two points. So $K(S^0)=\mathbb Z^2$ and $\widetilde K(S^0)\cong\mathbb Z$. For $n=1$ a map from $S^0$ to $\mathrm{GL}_k(\mathbb C)$ is homotopic to a constant map, because this group is path connected, as was shown in [[top.bundles.clutching.proof]]. So $\widetilde K(S^1)=0$ by (a). The quoted isomorphisms $\widetilde K(S^n)\cong\widetilde K(S^{n+2})$ give the other spheres. The statements on matrices follow from (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.bundles.bott
+requires:
+- atom: top.bundles.clutching
+  capability: apply
+  reason: It turns bundles over spheres into maps to matrices.
+- atom: top.bundles.complement
+  capability: apply
+  reason: It writes every class as a bundle minus a trivial one.
+- atom: top.bundles.k-ring
+  capability: apply
+  reason: It says when two bundles have the same class.
+relations:
+- relation: uses
+  target: top.bundles.clutching.proof
+  reason: A construction from that proof is used.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: Part (b) holds.

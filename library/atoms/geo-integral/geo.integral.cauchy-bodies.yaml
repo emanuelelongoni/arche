@@ -1,0 +1,31 @@
+id: geo.integral.cauchy-bodies
+kind: statement
+cluster: geo-integral
+status: draft
+title: The mean shadow of a convex body
+gist: The shadow of a convex body, averaged over all directions, has one quarter of the area of its surface.
+body: |-
+  Let $K\subseteq\mathbb R^3$ be a convex body. For a unit vector $u$ let $A(u)$ be the area of the shadow of $K$ in the direction $u$, which is the orthogonal projection of $K$ to the plane through $0$ orthogonal to $u$. Let $\sigma$ be the measure on the unit sphere $\mathbb S$, with $\sigma(\mathbb S)=4\pi$.
+
+  (a) The function $A$ is continuous on $\mathbb S$.
+
+  (b) (Cauchy) $\displaystyle\frac1{4\pi}\int_{\mathbb S}A(u)\,d\sigma(u)=\frac{S(K)}4.$
+
+  (c) There are directions $u$ and $v$ with $A(u)\le\frac14S(K)\le A(v)$.
+
+  For a ball of radius $r$ all shadows are discs with the area $\pi r^2$. So (b) says that a sphere of radius $r$ has the area $4\pi r^2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.surface
+  capability: read
+  reason: Know how the surface area is defined.
+- atom: geo.integral.cauchy-surface
+  capability: read
+  reason: Know the shadows of a polyhedron.
+relations:
+- relation: generalises
+  target: geo.integral.cauchy-surface
+  reason: There the body is a polyhedron.

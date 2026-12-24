@@ -1,0 +1,73 @@
+id: ana.univalent.distortion.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: The second coefficient at every point
+gist: Moving any point to the centre turns the bound for the second coefficient into a differential inequality.
+body: |-
+  *The idea*
+
+  The bound $|a_2|\le2$ concerns the centre. Applied to the function that has been moved by a disc automorphism, it concerns every point. The result is an estimate for the derivative of $\ln|f'|$ along a radius.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By part (c) of [[ana.univalent.operations]] and [[ana.univalent.bieberbach-two]] $\bigl|(1-r^2)\frac{f''(z)}{f'(z)}-2\bar z\bigr|\le4$. Multiply by $\frac{r}{1-r^2}$, and use $|z|=r$ and $z\bar z=r^2$.
+
+  *Step 2.* Part (b) holds. Let $|c|=1$. For $0<\varrho<1$ and $z=c\varrho$ we have $\varrho\frac d{d\varrho}\ln|f'(c\varrho)|=\operatorname{Re}\frac{zf''(z)}{f'(z)}$. So by (a)
+  $$\frac{2\varrho-4}{1-\varrho^2}\le\frac d{d\varrho}\ln|f'(c\varrho)|\le\frac{2\varrho+4}{1-\varrho^2}.$$
+  The two bounds are the derivatives of $\ln\frac{1-\varrho}{(1+\varrho)^3}$ and $\ln\frac{1+\varrho}{(1-\varrho)^3}$. All three functions are $0$ at $\varrho=0$. Integrate from $0$ to $r$.
+
+  *Step 3.* The upper bound in (c) holds. By (b) $|f(cr)|\le\int_0^r|f'(c\varrho)|d\varrho\le\int_0^r\frac{1+\varrho}{(1-\varrho)^3}d\varrho=\frac r{(1-r)^2}$.
+
+  *Step 4.* The lower bound in (c) holds. Let $z\ne0$ and $w=f(z)$. Since $\frac r{(1+r)^2}<\frac14$, we may assume $|w|<\frac14$. By [[ana.univalent.koebe]] all $tw$ with $0\le t\le1$ are values of $f$. Let $\gamma(t)=f^{-1}(tw)$. By [[ana.conformal.injective]] $\gamma$ is differentiable, and $f'(\gamma(t))\gamma'(t)=w$. Let $\Phi(\varrho)=\frac\varrho{(1+\varrho)^2}$. Its derivative is $\frac{1-\varrho}{(1+\varrho)^3}>0$. For $t>0$ we have $\gamma(t)\ne0$, and by (b)
+  $$\frac d{dt}\Phi(|\gamma(t)|)\le\Phi'(|\gamma(t)|)\,|\gamma'(t)|\le|f'(\gamma(t))|\,|\gamma'(t)|=|w|.$$
+  Integrate from $0$ to $1$. As $\gamma(0)=0$ and $\gamma(1)=z$, this gives $\Phi(r)\le|w|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.distortion
+requires:
+- atom: ana.univalent.operations
+  capability: apply
+  reason: Move an arbitrary point to the centre.
+- atom: ana.univalent.bieberbach-two
+  capability: apply
+  reason: Bound the second coefficient of the moved function.
+- atom: ana.univalent.koebe
+  capability: apply
+  reason: Know that short segments from zero lie in the image.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Use the inverse function on the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bound for the second derivative
+- id: s2
+  output: Part (b) holds.
+  title: The derivative
+  after:
+  - s1
+- id: s3
+  output: The upper bound in (c) holds.
+  title: The upper bound for the values
+  after:
+  - s2
+- id: s4
+  output: The lower bound in (c) holds.
+  title: The lower bound for the values
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Univalent/Distortion.lean
+  declaration: Arche.Lessons.Univalent.Distortion.distortion
+  scope: Parts (a), (b), (c) for every f in S and every point of the disc, and the four equalities for the Koebe
+    function at r and -r with 0 ≤ r < 1. The four steps are those of the prose. The integrations are carried out
+    as comparisons of functions whose derivatives are ordered, and the lower bound in (c) pulls the segment from
+    0 to f(z) back by the inverse function.

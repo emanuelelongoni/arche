@@ -1,0 +1,53 @@
+id: geo.lattice-polytopes.false-pick.witness
+kind: witness
+cluster: geo-lattice-polytopes
+status: draft
+title: Two tetrahedra with four points each
+gist: The same two numbers belong to different volumes.
+body: |-
+  *The witness*
+
+  The tetrahedra $T_1$ and $T_2$ with the vertices $(0,0,0)$, $(1,0,0)$, $(0,1,0)$ and $(1,1,h)$ for $h=1$ and $h=2$.
+
+  *The argument*
+
+  *Step 1.* Both tetrahedra have $I=0$ and $B=4$, and their volumes are $\frac16$ and $\frac13$. By [[geo.lattice-polytopes.reeve]] the only lattice points are the four vertices, which lie on the boundary, and the volumes are $\frac h6$. $\blacksquare$
+
+  *Remarks*
+
+  In space one more number is necessary. By [[geo.lattice-polytopes.ehrhart]] the Ehrhart polynomial $L_P$ has the degree $3$ and the value $1$ at $0$. The numbers of lattice points in $P$ and in $2P$ are $L_P(1)$ and $L_P(2)$, and by [[geo.lattice-polytopes.reciprocity]] the number in the interior of $P$ is $-L_P(-1)$. These four values determine $L_P$, and by [[geo.lattice-polytopes.leading]] (a) its first coefficient is the volume.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.lattice-polytopes.false-pick
+requires:
+- atom: geo.lattice-polytopes.reeve
+  capability: apply
+  reason: Take two of these tetrahedra.
+- atom: geo.lattice-polytopes.ehrhart
+  capability: read
+  reason: Know the degree of the polynomial and its value at $0$ for the remark.
+- atom: geo.lattice-polytopes.reciprocity
+  capability: read
+  reason: Read the value at $-1$ from the interior for the remark.
+- atom: geo.lattice-polytopes.leading
+  capability: read
+  reason: Read the volume from the first coefficient for the remark.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both tetrahedra have $I=0$ and $B=4$, and their volumes are $\frac16$ and $\frac13$.
+  title: The same numbers, different volumes
+lean:
+  path: lean/Arche/Lessons/LatticePolytopes/FalsePick.lean
+  declaration: Arche.Lessons.LatticePolytopes.FalsePick.claim_false
+  scope: 'The negation of the false claim: no function of the two numbers gives the volume of every lattice polytope
+    of dimension 3 in space. The theorem same_numbers shows that T_1 and T_2 both have I = 0 and B = 4 and have
+    the volumes 1/6 and 1/3. The remark that the number of points in 2P is enough as a third number is not formalised.'

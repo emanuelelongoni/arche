@@ -1,0 +1,72 @@
+id: comb.expanders.family.proof
+kind: proof
+cluster: comb-expanders
+status: draft
+title: The bound two fifths reproduces itself
+gist: The square of two fifths leaves enough room for the loss in the zig-zag product.
+body: |-
+  *The argument*
+
+  *Step 1.* If $G$ has the degree $D$, then $G^2$ is a labelled graph of degree $D^2$ with $\lambda(G^2)=\lambda(G)^2$. Going back along the two steps gives the number $(j',i')$ and restores $(i,j)$. The mean over the walks of two steps is $M^2$, and on $\mathbf 1^\perp$ the largest absolute value of an eigenvalue of $M^2$ is the square of that for $M$.
+
+  *Step 2.* $G_t$ has $d^{4t}$ vertices and the degree $d^2$. For $t=1$ the graph $H^2$ has the $d^4$ vertices of $H$ and the degree $d^2$. If the claim holds for $t$, then $G_t^2$ has the degree $d^4$, which is the number of the vertices of $H$. So the product is defined. It has $d^{4t}\cdot d^4$ vertices and the degree $d^2$.
+
+  *Step 3.* $\lambda(G_t)\le\frac25$ for all $t$. By [[comb.expanders.base]] $\lambda(H)\le\frac7q\le\frac15$. So $\lambda(G_1)\le\frac1{25}$. If $\lambda(G_t)\le\frac25$, then by Step 1 and [[comb.expanders.zig-zag]]
+  $$\lambda(G_{t+1})\le\Bigl(\frac25\Bigr)^2+\frac15+\frac1{25}=\frac4{25}+\frac5{25}+\frac1{25}=\frac25.$$
+  The last claim is [[comb.expanders.boundary]] (a) with $\frac{1-\lambda}2\ge\frac3{10}$. $\blacksquare$
+
+  *Remarks*
+
+  The family is explicit in a strong sense. To find a neighbour of a vertex of $G_t$ one needs two neighbours in $G_{t-1}$ and a few steps in $H$. So the number of the steps is at most a constant times $2^t$, while the graph has $d^{4t}$ vertices. One never writes down the whole graph.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: comb.expanders.family
+requires:
+- atom: comb.expanders.zig-zag
+  capability: apply
+  reason: Bound the number lambda of each new graph.
+- atom: comb.expanders.base
+  capability: apply
+  reason: Know the number of vertices, the degree and the gap of the first graph.
+- atom: comb.expanders.boundary
+  capability: apply
+  reason: Translate the gap into edges that leave a set.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $G$ has the degree $D$, then $G^2$ is a labelled graph of degree $D^2$ with $\lambda(G^2)=\lambda(G)^2$.
+  title: The square
+- id: s2
+  output: $G_t$ has $d^{4t}$ vertices and the degree $d^2$.
+  title: Sizes and degrees
+  after:
+  - s1
+- id: s3
+  output: $\lambda(G_t)\le\frac25$ for all $t$.
+  title: The gap
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $q$ is a prime number
+  used_in:
+  - s2
+  - s3
+  note: It is used through the small graph.
+- hypothesis: $q\ge37$
+  used_in:
+  - s3
+  note: What is needed is that seven divided by $q$ is at most one fifth.
+lean:
+  path: lean/Arche/Lessons/CombExpanders/Family.lean
+  declaration: Arche.Lessons.CombExpanders.Family.family
+  scope: λ(G²) = λ(G)² by comparing eigenvalues, sizes and degrees, λ(G_t) ≤ 2/5, that the G_t are a family of expanders,
+    and the bound for the edges that leave S; the numbering of the labels by the vertices of H is arbitrary and
+    may change with t. The index t starts at 0 instead of 1. The remark on the number of computing steps is not
+    formalised.

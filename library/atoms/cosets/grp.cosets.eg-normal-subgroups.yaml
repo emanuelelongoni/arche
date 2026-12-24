@@ -31,15 +31,31 @@ requires:
   reason: Conditions 2 and 5 of the definition are verified in five groups.
 - atom: grp.cosets.normality-on-generators
   capability: apply
-  reason: For the rotations of a dihedral group only the conjugates of a generator by the generators are
-    computed.
+  reason: For the rotations of a dihedral group only the conjugates of a generator by the generators are computed.
 - atom: grp.permutations.conjugacy-is-cycle-type
   capability: apply
-  reason: Shows that the three double transpositions form a whole conjugacy class of the symmetric group
-    on four letters.
+  reason: Shows that the three double transpositions form a whole conjugacy class of the symmetric group on four letters.
 - atom: grp.permutations.sign
   capability: apply
   reason: The sign of a product is the product of the signs, so a conjugate has the sign of the original.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The four-group in S_4 is given by its three double transpositions.
+- atom: grp.permutations.even-and-odd
+  capability: read
+  reason: Elements are sorted into even and odd permutations.
+- atom: grp.zoo.dn
+  capability: read
+  reason: Uses D_n with the rotation r, a reflection s and the rule s r s^{-1} = r^{-1}.
+- atom: grp.linear.general-linear-group
+  capability: read
+  reason: The ambient group is GL_n of a field.
+- atom: grp.linear.special-linear-group
+  capability: read
+  reason: One of the listed normal subgroups consists of the matrices of determinant 1.
+- atom: grp.cosets.eg-affine-group-of-q
+  capability: read
+  reason: The last item uses the group of maps q -> αq + β defined there.
 relations:
 - relation: example-of
   target: grp.cosets.normal-subgroup

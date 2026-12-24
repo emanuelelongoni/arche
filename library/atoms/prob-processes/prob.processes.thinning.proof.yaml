@@ -11,12 +11,12 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $K$ have the Poisson distribution with the mean $a$, and let $K$ independent coins be thrown, which show heads with the probability $p$. The numbers $H$ of heads and $K-H$ of tails are independent and have Poisson distributions with the means $pa$ and $(1-p)a$. We have
+  *Step 1.* If $K$ has the Poisson distribution with the mean $a$ and $K$ independent coins are thrown, which show heads with the probability $p$, then the numbers $H$ of heads and $K-H$ of tails are independent and have Poisson distributions with the means $pa$ and $(1-p)a$. We have
   $$P(H=i,K-H=j)=e^{-a}\frac{a^{i+j}}{(i+j)!}\binom{i+j}ip^i(1-p)^j=e^{-pa}\frac{(pa)^i}{i!}\cdot e^{-(1-p)a}\frac{((1-p)a)^j}{j!}.$$
 
   *Step 2.* The numbers of red and blue events form independent Poisson processes. For $0=t_0<\cdots<t_m$ the increments of $N$ are independent Poisson variables, and different events have independent colours. By the first step the $2m$ increments of $R$ and $B$ are independent and have the right means. So all values of $R$ at finitely many times are independent of those of $B$. Use [[prob.processes.increments]].
 
-  *Step 3.* The converse holds. Begin with a Poisson process with the rate $\alpha+\beta$ and colour its events with $p=\frac\alpha{\alpha+\beta}$. By the second step the red and blue events have the same joint distribution as the given $R$ and $B$. So all statements about $R+B$ and the colours carry over. $\blacksquare$
+  *Step 3.* The converse holds. Begin with a Poisson process with the rate $\alpha+\beta$ and colour its events with $p=\frac\alpha{\alpha+\beta}$. By the second step the red and blue events have the same joint distribution as the given $R$ and $B$. The $k$-th event is red exactly if $R$ increases when $R+B$ goes from $k-1$ to $k$, and increasing paths that are continuous from the right are determined by their values at rational times. So the colours are functions of $R$ and $B$, and all statements about $R+B$ and the colours carry over. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -33,8 +33,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $K$ have the Poisson distribution with the mean $a$, and let $K$ independent coins be thrown, which
-    show heads with the probability $p$.
+  output: If $K$ has the Poisson distribution with the mean $a$ and $K$ independent coins are thrown, which show heads with the probability $p$, then the numbers $H$ of heads and $K-H$ of tails are independent and have Poisson distributions with the means $pa$ and $(1-p)a$.
   title: One interval
 - id: s2
   output: The numbers of red and blue events form independent Poisson processes.
@@ -46,3 +45,12 @@ steps:
   title: The converse
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Processes/Thinning.lean
+  declaration: Arche.Lessons.Processes.Thinning.thinning
+  scope: 'Both parts, for rates in (0, ∞). The colours are independent variables C_k, independent of the whole process
+    N; independence of processes is independence of the generated σ-algebras, proved from all finite families of
+    times. As in the text: the splitting of a Poisson number and the joint law of all increments of all colours
+    (Colours.lean, for any finite number of colours), then the recognition by increments; the converse by transfer
+    of the joint law from a coloured process on a product space, where the colours are written as functions of the
+    red and blue paths at rational times (ReadColours.lean).'

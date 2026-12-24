@@ -1,0 +1,28 @@
+id: grp.modular-representations.decomposition
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: The Cartan matrix is a product of decomposition matrices
+gist: The numbers that describe how complex characters break up modulo p also give the Cartan matrix.
+body: |-
+  Let $p$, $K$, $O$ and $G$ be as in [[grp.modular-representations.brauer-characters]], and let $F$ be an algebraically closed field that contains $O$. Let $\chi_1,\ldots,\chi_r$ be the characters of the irreducible representations $V_1,\ldots,V_r$ of $G$ over $F$. Let $S_1,\ldots,S_k$ be the simple $K[G]$-modules, $\varphi_1,\ldots,\varphi_k$ their Brauer characters, $P_1,\ldots,P_k$ their projective covers, and $\hat P_1,\ldots,\hat P_k$ lifts of these to $O[G]$. The *decomposition matrix* is the $r$ by $k$ matrix $D$ whose entry $d_{ij}$ is the number of times that $V_i$ occurs in the representation $F\otimes_O\hat P_j$.
+
+  (a) For every $p$-regular $g\in G$ we have $\chi_i(g)=\sum_jd_{ij}\varphi_j(g)$. This property determines $D$.
+
+  (b) If $L$ is an $O[G]$-module that is free of finite rank over $O$ and $F\otimes_OL\cong V_i$, then $S_j$ occurs exactly $d_{ij}$ times as a composition factor of $L/\mathfrak mL$, where $\mathfrak m$ is the maximal ideal of $O$.
+
+  (c) The Cartan matrix of $K[G]$ is $C=D^{\mathsf T}D$. So $C$ is symmetric, and $\det C\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.brauer-characters
+  capability: read
+  reason: Know Brauer characters and the ring in which they take values.
+- atom: grp.modular-representations.projective-characters
+  capability: read
+  reason: Know how projective modules lift to characteristic zero.
+- atom: grp.chars.group-algebra
+  capability: read
+  reason: Know the irreducible representations in characteristic zero.

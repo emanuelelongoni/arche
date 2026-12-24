@@ -1,0 +1,30 @@
+id: geo.riemann-roch.dbar
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: The Cauchy–Riemann equation on a compact surface
+gist: The only obstacles to solving the inhomogeneous Cauchy–Riemann equation are the finitely many holomorphic
+  forms.
+body: |-
+  Let $X$ be a compact Riemann surface.
+
+  (a) The vector space $\Omega(X)$ of the holomorphic forms has a finite dimension.
+
+  (b) Let $\eta$ be a smooth form of type $(0,1)$. There is a smooth function $h$ with $\bar\partial h=\eta$ if and only if
+  $$\int_X\eta\wedge\omega=0\qquad\text{for all }\omega\in\Omega(X).$$
+
+  (c) (Hodge) Every closed smooth form $\psi$ of degree one is $\psi=\omega_1+\overline{\omega_2}+dh$ with holomorphic forms $\omega_1,\omega_2$ and a smooth function $h$. The forms $\omega_1$ and $\omega_2$ are determined by $\psi$.
+
+  The number $g=\dim\Omega(X)$ is called the *genus* of $X$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.forms
+  capability: read
+  reason: Know the types of forms and holomorphic forms.
+relations:
+- relation: illuminates
+  target: ana.several-complex.dbar
+  reason: There the domain is a space and the data have compact support; here the surface is closed.

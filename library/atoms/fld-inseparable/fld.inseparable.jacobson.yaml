@@ -1,0 +1,28 @@
+id: fld.inseparable.jacobson
+kind: statement
+cluster: fld-inseparable
+status: draft
+title: Jacobson's correspondence
+gist: Where there are no automorphisms, the subfields correspond to spaces of derivations that are closed under
+  commutators and p-th powers.
+body: |-
+  (Jacobson) Let $L$ be a field of characteristic $p>0$, and let $K\subseteq L$ be a subfield with $L^p\subseteq K$ and $[L:K]$ finite. For $D,E\in\operatorname{Der}_K(L)$ also $[D,E]=DE-ED$ and the $p$-fold composition $D^p$ are derivations. Call a subset $\mathfrak g\subseteq\operatorname{Der}_K(L)$ a *restricted subalgebra over $L$* if it is a subspace over $L$ with
+  $$[D,E]\in\mathfrak g\quad\text{and}\quad D^p\in\mathfrak g\qquad\text{for all }D,E\in\mathfrak g.$$
+  The maps
+  $$M\mapsto\operatorname{Der}_M(L),\qquad\mathfrak g\mapsto L^{\mathfrak g}=\{x\in L:D(x)=0\text{ for all }D\in\mathfrak g\}$$
+  are inverse bijections between the fields $M$ with $K\subseteq M\subseteq L$ and the restricted subalgebras over $L$. They reverse inclusions, and
+  $$[L:L^{\mathfrak g}]=p^{\dim_L\mathfrak g}.$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.inseparable.derivations
+  capability: read
+  reason: Know derivations of a purely inseparable extension.
+- atom: ring.lie.algebra
+  capability: read
+  reason: Know the commutator and Lie algebras.
+- atom: fld.galois.correspondence
+  capability: read
+  reason: Compare with the correspondence for groups.

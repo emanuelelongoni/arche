@@ -1,0 +1,26 @@
+id: nt.lcf.existence
+kind: statement
+cluster: nt-lcf
+status: draft
+title: The existence theorem of local class field theory
+gist: The finite abelian extensions of a local field correspond to the open subgroups of finite index of its multiplicative
+  group, and all of them lie in Lubin–Tate extensions with roots of unity.
+body: |-
+  Let $K$ be a local field with an algebraic closure $\Omega$. A subgroup of $K^\times$ is *open* if it contains $U_m=1+\mathfrak p^m$ for some $m\ge1$.
+
+  (a) The map $L\mapsto N_{L/K}L^\times$ is a bijection from the set of the finite abelian extensions $L\subseteq\Omega$ of $K$ to the set of the open subgroups of finite index in $K^\times$.
+
+  (b) For finite abelian extensions $L$ and $M$ we have $L\subseteq M$ if and only if $N_{M/K}M^\times\subseteq N_{L/K}L^\times$. The norms from $LM$ are the elements that are norms from both $L$ and $M$.
+
+  (c) Let $\pi$ be a uniformiser of $K$. Every finite abelian extension of $K$ in $\Omega$ is contained in $K_{\pi,m}K_n$ for some $m,n\ge1$, where $K_n$ is the unramified extension of degree $n$. So the union of these fields is the largest abelian extension $K^{ab}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.lcf.reciprocity
+  capability: read
+  reason: Know the reciprocity map.
+- atom: nt.local-fields.lubin-tate
+  capability: read
+  reason: Know the fields $K_{\pi,m}$.

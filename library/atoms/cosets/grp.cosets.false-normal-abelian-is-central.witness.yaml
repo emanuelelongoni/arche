@@ -15,3 +15,16 @@ references:
 - grp.permutations.alternating-group
 - grp.zoo.smallest-nonabelian-group
 - x.grp.cosets.normal-subgroups.03
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Check that (1 2) does not commute with (1 2 3).
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: For three points it is the abelian normal subgroup that is not central.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centre of S_3 as trivial.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: In a smaller group everything is central, so S_3 is a smallest witness.

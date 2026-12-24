@@ -1,0 +1,26 @@
+id: x.geo.manifolds.odd-polynomial
+kind: problem
+cluster: geo-manifolds
+status: draft
+title: Roots of polynomials of odd degree
+gist: Count the solutions of a polynomial equation modulo two.
+body: |-
+  Let $p(z)=z^d+q(z)$ be a complex polynomial with $d\ge1$ and $\deg q<d$ or $q=0$. Regard $p$ as a smooth map $\mathbb C\to\mathbb C$, where $\mathbb C=\mathbb R^2$.
+
+  (a) Show that $p$ is proper and that $\deg_2(p)$ is $1$ for odd $d$ and $0$ for even $d$.
+
+  (b) Conclude that $p$ has a root if $d$ is odd. What does the argument say about $p(z)=z^2+1$?
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.degree-two
+  capability: read
+  reason: Know the degree modulo two and its meaning for surjectivity.
+exercises:
+- atom: geo.manifolds.degree-two
+  capability: apply
+cue: named
+difficulty:
+- idea

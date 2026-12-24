@@ -1,0 +1,26 @@
+id: geo.cauchy.polygon
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: Convex polygons on the sphere
+gist: Convexity of a spherical polygon is a condition on signs of determinants, and it passes to polygons with fewer
+  corners.
+body: |-
+  Let $\mathbb S$ be the unit sphere in $\mathbb R^3$, and for $x,y\in\mathbb S$ let $|xy|\in[0,\pi]$ be the angle between them. A *convex spherical polygon* is a list $p_1,\ldots,p_n$ of points of $\mathbb S$, $n\ge3$, with
+  $$\det(p_i,p_j,p_k)>0\qquad\text{for all }i<j<k.$$
+
+  (a) If $p_1,\ldots,p_n$ is a convex spherical polygon, so is $p_2,\ldots,p_n,p_1$, and so is every sublist with at least three points.
+
+  (b) A list $p_1,\ldots,p_n$ is a convex spherical polygon if $\det(p_i,p_{i+1},p_j)>0$ for all $i$ and all $j\ne i,i+1$, where the indices are read modulo $n$. So it is enough that all other points lie on the left side of each side.
+
+  The *angle* $\alpha_i$ of the polygon at $p_i$ is the angle at $p_i$ between the arcs to $p_{i-1}$ and $p_{i+1}$, with indices modulo $n$.
+
+  (c) All angles lie between $0$ and $\pi$. If $n\ge4$ and $p_i$ is removed, the angle at $p_{i+1}$ decreases by the angle at $p_{i+1}$ of the triangle $p_{i-1}p_ip_{i+1}$, and similarly at $p_{i-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.girard
+  capability: read
+  reason: Know angles between great circles on the sphere.

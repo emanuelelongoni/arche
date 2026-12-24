@@ -1,11 +1,10 @@
 name: validate
 
-# The validators run on every pull request. The Python tests run in full on a push
-# to main, nightly, on request, and on a pull request that touches tools/, schema/,
-# the Python tests or their fixtures, or a workflow. Any other pull request runs
-# only the tests that tools/affected_tests.py selects, which is usually none.
-# There are no path filters on the workflow or its jobs, so `graph` and `anchors`
-# always report and can be made required checks.
+# Two jobs. `anchors` is the Lean build: it runs on every pull request, on a push
+# to main, nightly and on request. `graph` is everything else (validators, linters,
+# the full Python suite): it runs only on a push to main, that is after a merge, and
+# on request. On a pull request GitHub shows it as skipped, so run its checks locally
+# before you merge (AGENTS.md lists them).
 on:
   pull_request:
   push:
@@ -14,46 +13,40 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
+# One run at a time for each pull request, and at most one waiting: a new push
+# replaces the run that still waits, and a run in progress is finished. A run
+# that waits for hours behind newer pushes fails at the checkout, because GitHub
+# drops the merge commit it was made for. Other events are never grouped.
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   graph:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2  # on a pull request HEAD is the merge commit and HEAD^1 the base
+          fetch-depth: 2  # after a merge HEAD is the merge commit and HEAD^1 what main was
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema pytest pytest-xdist
-      - name: Generate Lean checks for atom declarations
-        run: python3 tools/validate_atoms.py --lean-checks > /tmp/atom-declarations.lean
-      - uses: actions/upload-artifact@v4
-        with:
-          name: atom-declarations
-          path: /tmp/atom-declarations.lean
       - name: Validate group atoms
         run: python3 tools/validate_atoms.py
       - name: Validate graph
         run: python3 tools/validate.py --report-md report.md
       - name: Anchor file is up to date
         run: python3 tools/gen_anchor_check.py --check
+      - name: Python tests (full suite)
+        run: python3 -m pytest -q -n auto tests
       - name: No conflict markers or home-directory paths
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'push' }}
         run: python3 tools/check_tree.py --base HEAD^1
       - name: Atom edits against their earlier versions
-        if: github.event_name == 'pull_request'
+        if: ${{ !cancelled() && github.event_name == 'push' }}
         run: python3 tools/lint_atom_edits.py --base HEAD^1
-      - name: Python tests (full, or only those the change can affect)
-        run: |
-          if [ "$GITHUB_EVENT_NAME" != pull_request ]; then
-            echo "Full suite: $GITHUB_EVENT_NAME."
-          elif git diff --name-only HEAD^1 HEAD | grep -qE '^(tools/|schema/|tests/[^/]*\.py$|tests/fixtures/|\.github/workflows/)'; then
-            echo "Full suite: the change touches tools, schema, tests or a workflow."
-          else
-            python3 tools/affected_tests.py --base HEAD^1 --run
-            exit
-          fi
-          python3 -m pytest -q -n auto tests
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,12 +55,19 @@ jobs:
 
   anchors:
     runs-on: ubuntu-latest
-    needs: graph
     defaults:
       run:
         working-directory: lean
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml jsonschema
+        working-directory: .
+      - name: Generate Lean checks for atom declarations
+        run: python3 tools/validate_atoms.py --lean-checks > "$RUNNER_TEMP/atom-declarations.lean"
+        working-directory: .
       - name: Install elan
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
@@ -92,12 +92,8 @@ jobs:
         run: lake exe cache get
       - name: Every anchor exists in pinned Mathlib
         run: lake build
-      - uses: actions/download-artifact@v4
-        with:
-          name: atom-declarations
-          path: ${{ runner.temp }}/atom-declarations
       - name: Check curated atom declarations by qualified name
-        run: lake env lean --stdin < "$RUNNER_TEMP/atom-declarations/atom-declarations.lean"
+        run: lake env lean --stdin < "$RUNNER_TEMP/atom-declarations.lean"
       - name: Check action translation, composition order and Yoneda through Arche
         run: lake env lean --stdin < ../tests/two_point_action.lean
       - name: Check both orbit-counting routes through Arche

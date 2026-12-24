@@ -1,0 +1,36 @@
+id: nt.adeles.places
+kind: definition
+cluster: nt-adeles
+status: draft
+title: The places of a number field
+gist: Every nonzero prime ideal and every way to put the field into the real or complex numbers gives a measure
+  of size, and all of them are used together.
+body: |-
+  Let $K$ be a number field with the ring of integers $\mathcal O$. A *place* $v$ of $K$ is one of the following. To each place belongs a function $x\mapsto|x|_v$ on $K$, which we call its *normalised absolute value*.
+
+  - *Finite places*: the prime ideals $P\ne0$ of $\mathcal O$. For $x\ne0$ let $v_P(x)\in\mathbb Z$ be the exponent of $P$ in the factorisation of the fractional ideal $x\mathcal O$ into powers of prime ideals. Then $|x|_P=N(P)^{-v_P(x)}$ with $N(P)=|\mathcal O/P|$, and $|0|_P=0$.
+  - *Real places*: the homomorphisms $\sigma:K\to\mathbb R$, with $|x|_\sigma=|\sigma(x)|$.
+  - *Complex places*: the pairs $\{\sigma,\bar\sigma\}$ of homomorphisms $K\to\mathbb C$ that are not real, with $|x|_\sigma=|\sigma(x)|^2$.
+
+  The real and the complex places are the *infinite places*. There are only finitely many.
+
+  For a complex place $|\cdot|_v$ is the square of an absolute value. It is multiplicative, but the triangle inequality holds only for its square root. The square makes the product over all places equal to $1$.
+
+  Let $K_v$ be the completion of $K$ for $|\cdot|_v$. For an infinite place it is $\mathbb R$ or $\mathbb C$. The function $|\cdot|_v$ extends to $K_v$ and is multiplicative there. For a finite place let
+  $$\mathcal O_v=\{x\in K_v:|x|_v\le1\},\qquad\mathcal O_v^\times=\{x\in K_v:|x|_v=1\}.$$
+  For $x,y\in K_v$ we have $|x+y|_v\le\max(|x|_v,|y|_v)$. So $\mathcal O_v$ is a ring, and $\mathcal O_v^\times$ is the group of its units. An element $x\in K$ belongs to $\mathcal O$ if and only if $|x|_v\le1$ for all finite places $v$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.units.integers
+  capability: read
+  reason: Know number fields, their integers and the norm.
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the completion of the rational numbers for a prime.
+relations:
+- relation: generalises
+  target: nt.padic.absolute-value
+  reason: For the field of rational numbers the places are the primes and the usual absolute value.

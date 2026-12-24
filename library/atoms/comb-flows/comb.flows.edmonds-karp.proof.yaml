@@ -1,0 +1,79 @@
+id: comb.flows.edmonds-karp.proof
+kind: proof
+cluster: comb-flows
+status: draft
+title: The distances only grow
+gist: A step that is used up can be used up again only after its starting point has moved two steps further away
+  from the source.
+body: |-
+  *The idea*
+
+  In each round at least one step of the path loses all its room. It gets room again only if a later path uses the opposite step. We measure how far the points are from $s$ and see that this cannot happen often.
+
+  *The argument*
+
+  For a flow $f$ let $d_f(x)$ be the smallest number of open steps that lead from $s$ to $x$, and $d_f(x)=\infty$ if $x$ cannot be reached. If $f$ is followed by $f'$ in the process, the augmenting path $s=x_0,\ldots,x_k=t$ is a shortest one. So $d_f(x_i)=i$ for all $i$.
+
+  *Step 1.* If the flow $f$ is followed by $f'$, then $d_{f'}(x)\ge d_f(x)$ for all $x$. Let the step from $x$ to $y$ be open for $f'$. We show $d_f(y)\le d_f(x)+1$. This is clear if the step is open for $f$. Otherwise its room has grown. So the path contains the opposite step, from $y=x_{i-1}$ to $x=x_i$, and then $d_f(y)=i-1$ and $d_f(x)=i$. Now follow a shortest way of open steps for $f'$ from $s$ to $x$. At $s$ the number $d_f$ is $0$, and it grows by at most $1$ with each step. So $d_f(x)\le d_{f'}(x)$.
+
+  *Step 2.* For each pair $(x,y)$ there are at most $\frac n2$ rounds in which the path contains the step from $x$ to $y$ and this step has no room afterwards. Let this happen for the flow $f$ and again, later, for the flow $g$. Between these rounds the room from $x$ to $y$ has become positive again. So there was a round with a flow $h$, after $f$ and before $g$, whose path contained the step from $y$ to $x$. By the first step
+  $$d_g(x)\ge d_h(x)=d_h(y)+1\ge d_f(y)+1=d_f(x)+2.$$
+  So $d(x)$ grows by at least $2$ from one of the rounds in question to the next. In each of them $0\le d(x)\le n-2$, because $y$ comes after $x$ on a path with at most $n$ points. If there are $N\ge1$ such rounds, then $2(N-1)\le n-2$, so $N\le\frac n2$.
+
+  *Step 3.* The process ends after at most $nm$ rounds with a flow of the largest value. In each round the amount is the smallest room of a step of the path. So at least one step has no room afterwards. For such a pair $c(x,y)+c(y,x)=r(x,y)+r(y,x)>0$. There are at most $2m$ such pairs. By the second step there are at most $2m\cdot\frac n2$ rounds. At the end there is no augmenting path, and by [[comb.flows.max-flow]] the flow has the largest value. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not use that a largest flow exists. So it gives a second proof of this fact, and one that finds the flow. A shortest path can be found by listing first the points at distance $1$ from $s$, then those at distance $2$, and so on. The bound does not contain the capacities.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.flows.edmonds-karp
+requires:
+- atom: comb.flows.network
+  capability: apply
+  reason: It says how the room of each step changes when an amount is sent along a path.
+- atom: comb.flows.max-flow
+  capability: apply
+  reason: When no augmenting path is left, the flow is a largest one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If the flow $f$ is followed by $f'$, then $d_{f'}(x)\ge d_f(x)$ for all $x$.
+  title: Distances do not fall
+- id: s2
+  output: For each pair $(x,y)$ there are at most $\frac n2$ rounds in which the path contains the step from $x$
+    to $y$ and this step has no room afterwards.
+  title: How often a step is used up
+  after:
+  - s1
+- id: s3
+  output: The process ends after at most $nm$ rounds with a flow of the largest value.
+  title: The number of rounds
+  after:
+  - s2
+hypotheses:
+- hypothesis: Each augmenting path has the smallest number of steps
+  used_in:
+  - s1
+  - s2
+- hypothesis: The largest possible amount is sent
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/EdmondsKarp.lean
+  declaration: Arche.Lessons.NetworkFlows.EdmondsKarp.certificate
+  scope: 'A run is a sequence of functions that begins with any given flow, each obtained from the one before by
+    sending the largest possible amount along an augmenting path with the smallest number of steps. Every run has
+    at most nm rounds, a run can be continued as long as there is an augmenting path, and when there is none the
+    flow is a largest one; so a run with at most nm rounds that ends with a largest flow exists. The proof is that
+    of the prose: distances (with infinity) do not fall, the distance of x grows by at least 2 between two rounds
+    that use up the step from x to y, so there are at most n/2 of these for each of at most 2m pairs. The existence
+    of a largest flow is not used. The breadth-first search in the remarks is not formalised.'

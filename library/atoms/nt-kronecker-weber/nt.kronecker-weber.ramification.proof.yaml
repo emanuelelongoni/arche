@@ -1,0 +1,84 @@
+id: nt.kronecker-weber.ramification.proof
+kind: proof
+cluster: nt-kronecker-weber
+status: draft
+title: Watch one element of order one
+gist: Up to elements that hardly move, every integer is a polynomial in an element of order one, so it is enough
+  to see how that element moves.
+body: |-
+  *The idea*
+
+  The quotient $\frac{\sigma(\pi)}\pi$ measures the movement. Its residue gives the first quotient, and its distance from $1$ gives the others.
+
+  *The argument*
+
+  Let $R$ be the ring of all $\frac xy$ with $x,y\in\mathcal O$ and $y\notin Q$. Its ideals different from $0$ are the $\pi^jR$, $j\ge0$, its residue field is $k$, and $\pi^jR\cap\mathcal O=Q^j$. The elements of $D$ map $R$ to itself. The conditions $\sigma(x)-x\in Q^{i+1}$ for all $x\in\mathcal O$ and $\sigma(x)-x\in\pi^{i+1}R$ for all $x\in R$ are equivalent for $\sigma\in D$, by the rule for the difference of two fractions.
+
+  *Step 1.* For each $m\ge0$ every class of $k$ contains an element $b\in\mathcal O$ with $\sigma(b)-b\in Q^{m+1}$ for all $\sigma\in V_0$. Let $q=|k|$. If $x-y\in Q^j$ with $j\ge1$, then $x^q-y^q\in Q^{j+1}$: write $x=y+z$; in $(y+z)^q-y^q$ all terms are divisible by $qz$ or by $z^2$, and $q\in Q$. Let $a$ be in the class and $b=a^{q^m}$. As $x^q=x$ for $x\in k$, the element $b$ is in the same class. As $\sigma(a)-a\in Q$, we get $\sigma(b)-b\in Q^{m+1}$.
+
+  *Step 2.* Part (a) holds. One direction follows from the definition. Let $\sigma\in V_0$ with $v(\sigma(\pi)-\pi)\ge i+1$, and let $x\in\mathcal O$. Choose representatives as in the first step for $m=i$. Then $x-(b_0+b_1\pi+\cdots+b_i\pi^i)\in\pi^{i+1}R$ for suitable representatives $b_j$: choose $b_0$ in the class of $x$, then $b_1$ in the class of $\frac{x-b_0}\pi$, and so on. Modulo $\pi^{i+1}R$ we get
+  $$\sigma(x)-x\equiv\sum_jb_j\bigl(\sigma(\pi)^j-\pi^j\bigr)\equiv0,$$
+  since each summand is divisible by $\sigma(\pi)-\pi$. So $\sigma\in V_i$. An element that lies in all $V_i$ fixes every $x\in\mathcal O$, because the intersection of all $Q^i$ is $0$. So it is $1$. As $G$ is finite, $V_i=1$ for large $i$.
+
+  *Step 3.* The map $\theta:V_0\to k^\times$ that sends $\sigma$ to the class of $\frac{\sigma(\pi)}\pi$ is a homomorphism with the kernel $V_1$. Since $\sigma(Q)=Q$, the quotient is a unit of $R$. We have
+  $$\frac{\sigma\tau(\pi)}\pi=\sigma\Bigl(\frac{\tau(\pi)}\pi\Bigr)\cdot\frac{\sigma(\pi)}\pi,$$
+  and $\sigma\in V_0$ does not change classes in $k$. The class is $1$ exactly if $v(\sigma(\pi)-\pi)\ge2$, that is, for $\sigma\in V_1$ by the second step. A finite subgroup of $k^\times$ is cyclic, and $|k|-1$ is not divisible by $p$.
+
+  *Step 4.* If $G$ is commutative, the values of $\theta$ lie in $\mathbb F_p^\times$. By [[ring.valuations.galois]] there is $\varphi\in D$ that acts on $k$ as $x\mapsto x^p$. Let $\sigma\in V_0$ and $\pi'=\varphi^{-1}(\pi)$. Then $\pi'=u\pi$ with a unit $u$ of $R$, and $\frac{\sigma(\pi')}{\pi'}=\frac{\sigma(u)}u\cdot\frac{\sigma(\pi)}\pi$ also has the class $\theta(\sigma)$. Apply $\varphi$. The class of $\frac{\varphi\sigma\varphi^{-1}(\pi)}\pi$ is $\theta(\sigma)^p$. As $\varphi\sigma\varphi^{-1}=\sigma$, we get $\theta(\sigma)=\theta(\sigma)^p$, so $\theta(\sigma)\in\mathbb F_p^\times$, a group of the order $p-1$.
+
+  *Step 5.* Part (c) holds. Let $i\ge1$. For $\sigma\in V_i$ write $\sigma(\pi)=\pi(1+a_\sigma\pi^i)$ with $a_\sigma\in R$. For $\sigma,\tau\in V_i$
+  $$\sigma\tau(\pi)=\sigma(\pi)\bigl(1+\sigma(a_\tau)\sigma(\pi)^i\bigr)\equiv\pi(1+a_\sigma\pi^i)(1+a_\tau\pi^i)\equiv\pi\bigl(1+(a_\sigma+a_\tau)\pi^i\bigr)$$
+  modulo $\pi^{i+2}R$. So the class of $a_\sigma$ in $k$ gives a homomorphism $V_i\to k$. Its kernel is $V_{i+1}$ by the second step. The additive group $k$ has a power of $p$ as its order, and $V_i=1$ for large $i$. So $|V_1|$ is a power of $p$. The groups $V_i$ are normal in $D$, since each $\sigma\in D$ maps $Q^{i+1}$ to itself. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: nt.kronecker-weber.ramification
+requires:
+- atom: ring.valuations.galois
+  capability: apply
+  reason: Find an element of the decomposition group that acts as the p-th power on the residue field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $m\ge0$ every class of $k$ contains an element $b\in\mathcal O$ with $\sigma(b)-b\in Q^{m+1}$
+    for all $\sigma\in V_0$.
+  title: Representatives that hardly move
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: The map $\theta:V_0\to k^\times$ that sends $\sigma$ to the class of $\frac{\sigma(\pi)}\pi$ is a homomorphism
+    with the kernel $V_1$.
+  title: The first quotient
+  after:
+  - s2
+- id: s4
+  output: If $G$ is commutative, the values of $\theta$ lie in $\mathbb F_p^\times$.
+  title: The commutative case
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The other quotients
+  after:
+  - s2
+hypotheses:
+- hypothesis: $G$ is commutative.
+  used_in:
+  - s4
+  note: Only for the last sentence of part (b).
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/KroneckerWeber/Ramification.lean
+  declaration: Arche.Lessons.MissingAlgebra.KroneckerWeber.Ramification.ramification
+  scope: 'All parts, by the five steps of the prose: representatives a^(q^m), expansion in powers of π, the maps
+    σ ↦ class of σ(π)/π and σ ↦ class of a_σ with their kernels, and the Frobenius element for the commutative case.
+    R is the set of x in K with Q-adic valuation at most 1; "v(σπ − π) ≥ i+1" is written as σπ − π ∈ Q^(i+1); the
+    isomorphisms onto subgroups are given as homomorphisms with kernels V_1 and V_(i+1). That V_1 is a p-group is
+    read off from σ ∈ V_i ⇒ σ^p ∈ V_(i+1) instead of from the orders of the quotients.'

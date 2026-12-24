@@ -1,0 +1,95 @@
+id: ana.multipliers.kernel.proof
+kind: proof
+cluster: ana-multipliers
+status: draft
+title: Good part, bad part, and duality
+gist: The bounded part of the function is treated by Plancherel's theorem and the parts with mean zero by the slow
+  variation of the kernel.
+body: |-
+  *The idea*
+
+  If $\int b=0$ and $b$ lives on a cube with the centre $c$, then $(K*b)(x)=\int b(y)\bigl(K(x-y)-K(x-c)\bigr)dy$. Far from the cube the difference is small in the mean.
+
+  *The argument*
+
+  Let $f\in L^1(\mathbb R^n)$ and $t>0$, and let $f=g+\sum_jb_j$ be the decomposition of [[ana.sobolev.calderon-zygmund]] with the cubes $Q_j$. Let $c_j$ be the centre and $l_j$ the side of $Q_j$. We write $C_n$ for numbers that depend only on $n$.
+
+  *Step 1.* We have $\lambda\bigl(|K*g|>\frac t2\bigr)\le\frac{2^{n+2}A^2}t\|f\|_1$. As $|g|\le2^nt$ and $\|g\|_1\le\|f\|_1$, we have $\|g\|_2^2\le2^nt\|f\|_1$. By [[ana.multipliers.transform]] (c) and (d) $\|K*g\|_2\le A\|g\|_2$. So the measure is at most $\frac4{t^2}\|K*g\|_2^2\le\frac{4A^2}{t^2}2^nt\|f\|_1$.
+
+  *Step 2.* We have $\lambda\bigl(|K*\sum_jb_j|>\frac t2\bigr)\le\frac{C_n+4B}t\|f\|_1$. Let $P_j$ be the ball with the centre $c_j$ and the radius $\sqrt n\,l_j$. Each $y\in Q_j$ satisfies $|y-c_j|\le\frac{\sqrt n}2l_j$. So for $x\notin P_j$ we have $|x-c_j|\ge2|y-c_j|$. As $\int b_j=0$,
+  $$\int_{\mathbb R^n\setminus P_j}|K*b_j|\,dx\le\int_{Q_j}|b_j(y)|\int_{|x-c_j|\ge2|y-c_j|}|K(x-y)-K(x-c_j)|\,dx\,dy\le B\|b_j\|_1,$$
+  where the inner integral is the one in the condition, after the shift by $c_j$, with $y-c_j$ in place of $y$. The union $P$ of the $P_j$ has at most the measure $C_n\sum_j\lambda(Q_j)\le\frac{C_n}t\|f\|_1$. The sum $\sum_jb_j$ converges in $L^1(\mathbb R^n)$, since $\sum_j\|b_j\|_1\le2\|f\|_1$. As $K$ is integrable, $K*\sum_jb_j=\sum_jK*b_j$ almost everywhere, and
+  $$\int_{\mathbb R^n\setminus P}\Bigl|K*\sum_jb_j\Bigr|\,dx\le B\sum_j\|b_j\|_1\le2B\|f\|_1.$$
+  So outside of $P$ the function exceeds $\frac t2$ on a set of measure at most $\frac{4B}t\|f\|_1$.
+
+  *Step 3.* Part (a) holds, and (b) holds for $1<p\le2$. If $|K*f|>t$ at a point, then one of the two parts exceeds $\frac t2$ there. So (a) follows from the first two steps with $C_1=2^{n+2}A^2+C_n+4B$. For $p=2$ we have $\|K*f\|_2\le A\|f\|_2$. The map $f\mapsto K*f$ is linear on $L^1(\mathbb R^n)+L^2(\mathbb R^n)$. So for $1<p<2$ part (b) follows from [[ana.sobolev.marcinkiewicz]] with $r=2$.
+
+  *Step 4.* Part (b) holds for $2<p<\infty$. Let $\frac1p+\frac1{p'}=1$, so that $1<p'<2$. Let $\check K(x)=K(-x)$. Its transform is $\hat K(-\xi)$, and the substitution $x\to-x$ shows that it satisfies the integral condition with the same $B$. So by the third step $\|\check K*h\|_{p'}\le C\|h\|_{p'}$, where $C$ depends only on $n,p,A,B$. Let first $f$ be bounded and $0$ outside of a ball. Then $K*f$ is bounded and integrable. Let $h$ be bounded and $0$ outside of a ball. By Fubini's theorem and Hölder's inequality
+  $$\Bigl|\int(K*f)\,h\,dx\Bigr|=\Bigl|\int f\,(\check K*h)\,dx\Bigr|\le C\|f\|_p\|h\|_{p'}.$$
+  Take $h=|K*f|^{p-2}\,\overline{K*f}$ on a large ball where $K*f\ne0$, and $h=0$ elsewhere. The left side is the integral $J$ of $|K*f|^p$ over the ball, and $\|h\|_{p'}=J^{1-1/p}$. So $J^{1/p}\le C\|f\|_p$. Let the ball grow. For any $f\in L^p(\mathbb R^n)$ choose functions $f_j$ of this kind with $|f_j|\le|f|$ and $f_j\to f$ almost everywhere. Dominated convergence gives $(K*f_j)(x)\to(K*f)(x)$ for almost all $x$, namely where $|K|*|f|$ is finite. This is so almost everywhere: the part of $f$ where $|f|>1$ is in $L^1(\mathbb R^n)$, the rest is in $L^\infty(\mathbb R^n)$, and the convolution of $|K|$ with each of them is finite almost everywhere. By Fatou's lemma $\|K*f\|_p\le C\|f\|_p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.multipliers.kernel
+requires:
+- atom: ana.sobolev.calderon-zygmund
+  capability: apply
+  reason: Split the function at the height t.
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Get the exponents between one and two from the two ends.
+- atom: ana.multipliers.transform
+  capability: apply
+  reason: Bound the operator on square integrable functions by the transform of the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\lambda\bigl(|K*g|>\frac t2\bigr)\le\frac{2^{n+2}A^2}t\|f\|_1$.
+  title: The good part
+- id: s2
+  output: We have $\lambda\bigl(|K*\sum_jb_j|>\frac t2\bigr)\le\frac{C_n+4B}t\|f\|_1$.
+  title: The bad part
+- id: s3
+  output: Part (a) holds, and (b) holds for $1<p\le2$.
+  title: The weak bound and the exponents up to two
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds for $2<p<\infty$.
+  title: The exponents greater than two
+  after:
+  - s3
+hypotheses:
+- hypothesis: $K\in L^1(\mathbb R^n)$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: It makes all sums and convolutions converge, and no bound contains the number $\|K\|_1$.
+- hypothesis: $|\hat K|\le A$
+  used_in:
+  - s1
+  - s3
+- hypothesis: The integral condition with $B$
+  used_in:
+  - s2
+- hypothesis: $1<p<\infty$
+  used_in:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Multipliers/Kernel.lean
+  declaration: Arche.Lessons.Multipliers.Kernel.kernel
+  scope: 'Parts (a) and (b) for every n ≥ 1, with numbers C₁ and C chosen before the kernel K, so that they depend
+    only on n, p, A, B; (b) includes that K*f exists almost everywhere. The four steps follow the prose: the good
+    part by Plancherel''s theorem, with C₁ = 2^(n+2)A² + C_n + 4B, the bad part with the balls of radius √n l_j,
+    the interpolation on L¹ + L², and for p > 2 the duality with K(-x) and the functions h, then cutting off and
+    Fatou''s lemma. The cited decomposition of Calderón and Zygmund and the cited theorem of Marcinkiewicz are taken
+    from TauCeti (the first is moved to the Euclidean space in Cubes.lean).'

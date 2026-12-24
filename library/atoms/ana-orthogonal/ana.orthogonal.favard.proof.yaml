@@ -4,7 +4,7 @@ cluster: ana-orthogonal
 status: draft
 title: Finite matrices and a limit
 gist: The recurrence is multiplication by a symmetric matrix with three diagonals, and the eigenvectors of its finite
-  pieces give measures that converge.
+  pieces give measures of which a subsequence converges.
 body: |-
   *The idea*
 
@@ -27,6 +27,12 @@ source:
 references: []
 proves: ana.orthogonal.favard
 requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Bound the integrals of the even powers for the limit measure.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Pass from convergence in distribution to the means of the truncated powers.
 - atom: lin.spectral.real-spectral
   capability: apply
   reason: Diagonalise symmetric matrices.
@@ -52,6 +58,7 @@ steps:
   output: Part (a) holds.
   title: The limit
   after:
+  - s1
   - s2
 - id: s4
   output: Part (b) holds.
@@ -59,3 +66,13 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Orthogonal/Favard.lean
+  declaration: Arche.Lessons.Orthogonal.Favard.favard
+  scope: 'Both parts, for all real a_n and positive b_n: one probability measure with finite moments, with ∫p_m
+    p_n dμ = 0 for m ≠ n and ∫p_n² dμ = b_1⋯b_n, which gives [-A-2B, A+2B] the mass 1 whenever A bounds the absolute
+    values of the a_n and √b_n ≤ B. The steps follow the prose: the measure on the eigenvalues of J_N with ∫f dμ_N
+    = ⟨f(J_N)e_0,e_0⟩, P_n(J_N)e_0 = e_n (written as p_n(J_N)e_0 = √h_n e_n), equal integrals of polynomials of
+    degree at most 2N-2 through the products p_i p_j, Helly''s theorem and the truncated powers g_c, and the bound
+    A+2B for the Euclidean norm of J_N from the three diagonals. The orthonormal eigenvectors come from Mathlib.
+    Step 3 is in MomentLimit.lean, stated for convergent moments, since Hamburger''s theorem uses it too.'

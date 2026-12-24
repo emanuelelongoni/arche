@@ -1,0 +1,41 @@
+{
+  "path": "library/evidence/replays/grp.permutations.homomorphic-images-of-sn.sage.py",
+  "sha256": "dc08125cd6acac726ffe574f6f55b73585acd0ef010f8fe8c34649f014f45e53",
+  "exit": 0,
+  "output_lines": 22,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 /usr/local/bin/sage -python library/evidence/replays/grp.permutations.homomorphic-images-of-sn.sage.py",
+  "version": "Sage 10.10; GAP 4.15.1",
+  "failures": 0,
+  "atoms": [
+    "grp.permutations.homomorphic-images-of-sn",
+    "grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup",
+    "grp.permutations.false-homomorphic-images-of-sn-for-all-n",
+    "grp.permutations.false-homomorphic-images-of-sn-for-all-n.witness"
+  ],
+  "scope": "For n = 5, 6, 7, checks the three normal subgroup indices n!, 2, 1 in S_n and the two normal subgroups of A_n. For each n = 5, 6 and each target C_2, C_6, V_4, S_3, D_4 (order 8), S_4, S_n, GAP enumerates all homomorphisms from S_n and A_5. It checks injectivity or triviality for A_5, and checks that every homomorphism from S_n is injective, trivial, or has kernel A_n and image of order 2, sending evens to the identity and odds to the image of (1 2). The number of noninjective homomorphisms from S_n is checked against the number of target elements whose square is the identity. For n = 4 it checks the quotient projection image orders 6 and 3, S_4/V isomorphic to S_3, and normal subgroup orders 1, 4, 12, 24 in S_4 and 1, 4, 12 in A_4. For n = 1, 2, 3 it checks that every normal subgroup of S_n is trivial, A_n or S_n and every normal subgroup of A_n is trivial or A_n. The general statement is not tested by this replay.",
+  "output": [
+    "Sage 10.10; GAP 4.15.1",
+    "n=5: S_n normal subgroup indices [1, 2, 120]; A_n has two normal subgroups",
+    "n=6: S_n normal subgroup indices [1, 2, 720]; A_n has two normal subgroups",
+    "n=7: S_n normal subgroup indices [1, 2, 5040]; A_n has two normal subgroups",
+    "S5 -> C2: 2 homomorphisms, 2 noninjective; A5 -> C2: 1 homomorphisms, injective or trivial",
+    "S5 -> C6: 2 homomorphisms, 2 noninjective; A5 -> C6: 1 homomorphisms, injective or trivial",
+    "S5 -> V4: 4 homomorphisms, 4 noninjective; A5 -> V4: 1 homomorphisms, injective or trivial",
+    "S5 -> S3: 4 homomorphisms, 4 noninjective; A5 -> S3: 1 homomorphisms, injective or trivial",
+    "S5 -> D4: 6 homomorphisms, 6 noninjective; A5 -> D4: 1 homomorphisms, injective or trivial",
+    "S5 -> S4: 10 homomorphisms, 10 noninjective; A5 -> S4: 1 homomorphisms, injective or trivial",
+    "S5 -> S5: 146 homomorphisms, 26 noninjective; A5 -> S5: 121 homomorphisms, injective or trivial",
+    "S6 -> C2: 2 homomorphisms, 2 noninjective; A5 -> C2: 1 homomorphisms, injective or trivial",
+    "S6 -> C6: 2 homomorphisms, 2 noninjective; A5 -> C6: 1 homomorphisms, injective or trivial",
+    "S6 -> V4: 4 homomorphisms, 4 noninjective; A5 -> V4: 1 homomorphisms, injective or trivial",
+    "S6 -> S3: 4 homomorphisms, 4 noninjective; A5 -> S3: 1 homomorphisms, injective or trivial",
+    "S6 -> D4: 6 homomorphisms, 6 noninjective; A5 -> D4: 1 homomorphisms, injective or trivial",
+    "S6 -> S4: 10 homomorphisms, 10 noninjective; A5 -> S4: 1 homomorphisms, injective or trivial",
+    "S6 -> S6: 1516 homomorphisms, 76 noninjective; A5 -> S6: 1441 homomorphisms, injective or trivial",
+    "n=4: quotient image orders 6 and 3, S4/V isomorphic to S3; normal orders S4: 1, 4, 12, 24; A4: 1, 4, 12",
+    "n=1: S_n and A_n have only the listed normal subgroups",
+    "n=2: S_n and A_n have only the listed normal subgroups",
+    "n=3: S_n and A_n have only the listed normal subgroups"
+  ]
+}

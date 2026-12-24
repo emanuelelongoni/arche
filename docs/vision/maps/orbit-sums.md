@@ -1,8 +1,17 @@
 # A map of the inquiry "orbit sums"
 
-**Status: 21 December 2026. A proposal, written by Fable for issue 581 under the common brief of issue 580, as planning for level 2 and as a commission to level 0. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the map of the first inquiry](../level-2-map.md), which is the model, and uses the capabilities defined in [the gluing trial](../gluing-trial.md#the-capabilities-defined). No atom, development or ticket was written for this map.
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
 
-Each development has a short handle in bold (**equation**, **congruence**, and so on) used throughout. The handles are for this document only. Handles of the first inquiry ("uniform fibres") are written in italics with its name, as in *burnside* of uniform fibres.
+**Status: 24 December 2026. The map was proposed on 21 December by Fable for issue 581 under the common brief of issue 580. On 24 December, at the owner's request, Opus 5.6 rewrote its readings in the new form and redrew sections 2 to 4 to match. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the map of the first inquiry](../level-2-map.md), and uses the capabilities defined in [the gluing trial](../gluing-trial.md#the-capabilities-defined).
+
+**What changed on 24 December.** Seven readings became five on the spine, and one tangent was written.
+
+- **equation** is now the opening of **congruence**. The sum of the orbit sizes has no question of its own until one asks what its terms have in common, and section 7 already doubted that it should stand alone. The fourth way of reading the sum, for a group that is not a $p$-group, closes the same reading.
+- **centre** is now the second half of **classes**. The class equation of the square asks the question (why are there two ones?) that the theorem on the centre answers. The reading gains the uses of class sizes ($A_4$ has no subgroup of order $6$, $A_5$ is simple) and groups of order $p^2$.
+- **numbers** is written. **sylow-exists** still does not need it: it finds the number of subsets in a cyclic group.
+- **sylow-exists** also counts. The number of subsets is the same for all groups of one order, so the number of subgroups of order $p^n$ is $1$ modulo $p$ in all of them.
+
+Each reading has a short handle in bold (**congruence**, **classes**, and so on). The handles are for this document and for the garden only. Handles of the first inquiry ("uniform fibres") are written in italics with its name, as in *burnside* of uniform fibres. Sections 5 to 7 are the record of 21 December and keep the handles of that day: read **equation** there as part of **congruence**, and **centre** as part of **classes**.
 
 ## 1. What the inquiry is about
 
@@ -29,54 +38,40 @@ By that test the following are outside, each as a neighbour and not a part:
 
 **The boundary against the ticket's expected spine.** The ticket expected: the class equation; the fixed-point congruence; the centre; Cauchy; existence, conjugacy and number of Sylow subgroups "each as an action with its fixed points counted". The map keeps all of these and redraws three things.
 
-- *The orbit equation is put first, before the class equation.* The class equation is one instance of it, and the congruence is proved from it and not from the class equation. A reader who meets the class equation first tends to think that conjugation is the point.
+- *The orbit equation is put first, before the class equation.* It opens **congruence**. The class equation is one instance of it, and the congruence is proved from it and not from the class equation. A reader who meets the class equation first tends to think that conjugation is the point.
 - *Existence of Sylow subgroups is not a count of fixed points.* The proof that needs nothing but actions (Wielandt's) counts orbits modulo $p$ with the whole group acting, which is the fourth reading above. The proof that does count fixed points (a $p$-subgroup acting on its own cosets, then Cauchy in $N_G(H)/H$) needs quotient groups and the correspondence theorem. The first is on the spine as **sylow-exists**; the second is the tangent **normaliser**.
 - *Conjugacy and number are one development.* The number is the size of the orbit that conjugacy shows to be everything, and its congruence is one more fixed-point count on the same set.
 
 ## 2. The developments
 
-Eleven: seven on the spine, one that exists only for a connection, three tangents. An atom numbered W01 to W04 does not exist yet and is specified in section 5.
+Nine: five on the spine, one that exists only for a connection, three tangents. The spine and the tangent **numbers** are written.
 
 ### Spine
 
-**equation. What does the size of a set say about the orbits in it?**
+**congruence. What does a prime see of a group action?**
 
-- *Purpose.* The orbits partition a finite set, so $|X| = \sum [G : G_x]$ over representatives, and the orbits of one point, the fixed points, can be counted apart: $|X| = |X^G| + \sum_{x \in R'} [G : G_x]$. Then the equation is read modulo a number $k$: if $k$ divides every index greater than $1$, the fixed points are congruent to $|X|$; if a prime does not divide $|X|$, some orbit has size prime to it. No group is yet a $p$-group.
-- *Assumes.* `apply` on `grp.actions.orbits-partition` and `grp.actions.orbit-stabiliser-index`; `state` on `grp.actions.orbit-stabiliser-finite-count`; `read` on `grp.actions.fixed-points`.
-- *Leaves the reader able to.* `state` and `reconstruct` `grp.actions.orbit-equation`; `apply` `grp.actions.fixed-points-divisibility` and W01; `recognise` a fixed point as an orbit of size one; `explain` why nothing here needs the group to be finite.
-- *Why it belongs.* It is the sum that every later development reduces modulo $p$, stated before any hypothesis makes it useful.
+- *Purpose.* The orbits partition a finite set, so its size is the number of fixed points plus the sizes of the larger orbits. If $|G| = p^n$, each of these is a multiple of $p$, and $|X^G| \equiv |X| \pmod p$. The congruence is read in three directions, by which side of it is known; it is shown to say nothing when it reads $0 \equiv 0$; and the sum is read once more for any finite group, where a prime that does not divide $|X|$ gives a large stabiliser.
+- *Assumes.* `apply` on `grp.actions.orbits-partition` and `grp.actions.orbit-stabiliser-finite-count`; `read` on `grp.actions.fixed-points`.
+- *Leaves the reader able to.* `state` and `apply` `grp.actions.orbit-equation`; `reconstruct` `grp.actions.fixed-point-congruence`; `apply` `grp.actions.fixed-point-exists` and `grp.actions.orbit-of-size-prime-to-p`; `select` among the readings in a problem that names none; `explain` `grp.actions.false-elementwise-fixed-points-give-common-one` by its witness.
+- *Why it belongs.* It is the centre of the unit. Every other reading is this sum with a set and a group chosen.
 
 **classes. What does a group learn by conjugating itself?**
 
-- *Purpose.* The orbit equation for $G$ acting on $G$ by conjugation: orbits are conjugacy classes, stabilisers are centralisers, fixed points are the centre, and $|G| = |Z(G)| + \sum [G : C_G(a_i)]$. Class equations are computed for small groups, and the reader sees which sums of divisors cannot be class equations and that the equation does not determine the group.
-- *Assumes.* `reconstruct` on `grp.actions.orbit-equation`; `apply` on `grp.actions.orbit-stabiliser-index`; `read` on `grp.cosets.centraliser` and `grp.foundations.subgroup`.
-- *Leaves the reader able to.* `state`, `apply` and `reconstruct` `grp.actions.class-equation`; `apply` `grp.actions.class-size-is-centraliser-index`; `recognise` a normal subgroup as a union of classes (`grp.actions.normal-subgroup-is-union-of-classes`); `explain` why the number of classes need not divide $|G|$ while each class size does.
-- *Why it belongs.* It is the first orbit sum in which the fixed points are something a group theorist already wanted, and the one the literature names.
+- *Purpose.* The same sum for a group acting on itself by conjugation: the class equation. The class sizes alone show that $A_4$ has no subgroup of order $6$ and that $A_5$ is simple. When the order is a power of $p$, the identity is one fixed point, so there are at least $p$, and the centre is not trivial. The same count works in a normal subgroup, and it leaves no room for a group of order $p^2$ that is not abelian.
+- *Assumes.* `apply` on `grp.actions.orbit-equation`, `grp.actions.fixed-point-exists` and `grp.cosets.lagrange`; `read` on `grp.actions.conjugation-action` and `grp.cosets.normal-subgroup`.
+- *Leaves the reader able to.* `state` and `apply` `grp.actions.class-equation`; `apply` `grp.actions.normal-subgroup-is-union-of-classes`; `reconstruct` `grp.pgroups.centre-nontrivial`; `apply` `grp.pgroups.normal-meets-centre`; `explain` `grp.pgroups.order-p-squared`.
+- *Why it belongs.* It is the first orbit sum in which the fixed points are something a group theorist already wanted, and the second reading of the congruence in its plainest case.
 
-**congruence. Why does a $p$-group fix as many points as there are, modulo $p$?**
-
-- *Purpose.* If $|G| = p^n$, an orbit size divides $p^n$, so it is $1$ or a multiple of $p$, and the orbit equation collapses to $|X^G| \equiv |X| \pmod p$. The three readings of section 1 are set out with one small example each, and the hypotheses are broken one at a time: $p$ only dividing $|G|$; the modulus $|G|$ in place of $p$; each element fixing a point but the group fixing none.
-- *Assumes.* `reconstruct` on `grp.actions.orbit-equation`; `apply` on `grp.actions.orbit-size-divides-group-order`; `read` on `grp.pgroups.p-group`.
-- *Leaves the reader able to.* `state`, `reconstruct` and `explain` `grp.actions.fixed-point-congruence`; `apply` `grp.actions.fixed-point-exists`; `select` among the three readings in a problem that names none; `explain` each of `grp.actions.false-congruence-for-any-group`, `grp.actions.false-congruence-modulo-group-order` and `grp.actions.false-elementwise-fixed-points-give-common-one` by its witness.
-- *Why it belongs.* It is the centre of the unit. Every later development is this congruence with a set and a group chosen.
-
-**centre. Why must a group of prime power order have a centre?**
-
-- *Purpose.* The congruence for a $p$-group conjugating itself: the fixed points are $Z(G)$, the set has $p^n$ points, the identity is one fixed point, so there are at least $p$. The same argument on a normal subgroup in place of the whole group shows that it meets the centre. The proof by the class equation is shown to be the same proof with the count left visible. The theorem fails for an infinite $p$-group and for a group of two primes.
-- *Assumes.* `apply` on `grp.actions.fixed-point-exists`; `state` on `grp.actions.class-equation`; `read` on `grp.pgroups.p-group`.
-- *Leaves the reader able to.* `reconstruct` `grp.pgroups.centre-nontrivial` in both forms and `explain` why they are one proof; `apply` `grp.pgroups.normal-meets-centre`; `explain` where finiteness is used (`grp.pgroups.false-infinite-p-group-has-centre`).
-- *Why it belongs.* It is the second reading in its plainest case: the set and the group are given, and only the fixed points need naming.
-
-**cauchy. Why does a prime that divides the order give an element of that order?**
+**cauchy. Where does an element of order $p$ come from?**
 
 - *Purpose.* Here the set has to be made. A group of order $p$ rotates the $p$-tuples of elements of $G$ with product $e$; there are $|G|^{p-1}$ of them; the fixed tuples are the constant ones $(a, \dots, a)$ with $a^p = e$; and $(e, \dots, e)$ is one. So the solutions of $x^p = e$ are a multiple of $p$ in number, which gives an element of order $p$ and also counts them. For $p = 2$ this is the pairing of each element with its inverse.
 - *Assumes.* `apply` on `grp.actions.fixed-point-exists`; `read` on `grp.foundations.order-of-element`; `state` on `grp.cosets.lagrange`.
 - *Leaves the reader able to.* `state` and `reconstruct` `grp.actions.cauchy`; `apply` `grp.actions.solutions-of-x-to-the-p`; `state` W03; `explain` why a composite divisor fails (`grp.actions.false-element-of-every-divisor-order`).
 - *Why it belongs.* It is the first place where the acting group is not the group the theorem is about, and the set is built for the purpose. That is the skill the Sylow theorems need.
 
-**sylow-exists. Why is there a subgroup of the full power of $p$?**
+**sylow-exists. Why is there a subgroup for the full power of $p$?**
 
-- *Purpose.* Write $|G| = p^n m$ with $p \nmid m$. $G$ translates its subsets of size $p^n$. Their number is $\binom{p^n m}{p^n} \equiv m \pmod p$, so it is prime to $p$, so some orbit has size prime to $p$ (W01), so the stabiliser of a subset in it has order divisible by $p^n$. The stabiliser of a subset under translation has order dividing the size of the subset. So it has order exactly $p^n$. No $p$-group acts and no fixed point is counted.
+- *Purpose.* Write $|G| = p^n m$ with $p \nmid m$. $G$ translates its subsets of size $p^n$. Their number is $\binom{p^n m}{p^n} \equiv m \pmod p$, so it is prime to $p$, so some orbit has size prime to $p$ (W01), so the stabiliser of a subset in it has order divisible by $p^n$. The stabiliser of a subset under translation has order dividing the size of the subset. So it has order exactly $p^n$. No $p$-group acts and no fixed point is counted. The number of subsets is found by letting a cyclic group of the same order do the translating, and it then gives the number of subgroups of order $p^n$ modulo $p$ for every group of that order.
 - *Assumes.* `apply` on W01 and `grp.actions.orbit-stabiliser-finite-count`; `read` on `grp.actions.induced-actions`; `state` on `grp.actions.cauchy` (for contrast only).
 - *Leaves the reader able to.* `state` `grp.sylow.existence` and `reconstruct` `grp.sylow.existence.proof-wielandt-subsets`; `apply` `grp.actions.stabiliser-of-subset-under-translation` and `grp.sylow.binomial-congruence`; `explain` why the theorem gives a subgroup and not an element (`grp.sylow.false-element-of-full-p-power-order`).
 - *Why it belongs.* It is the orbit sum used without the congruence, and it shows the reader that "count the fixed points" was one reading of the equation and not the whole of it.
@@ -106,7 +101,7 @@ Eleven: seven on the spine, one that exists only for a connection, three tangent
 - *Leaves the reader able to.* `state` and `reconstruct` `grp.actions.p-subgroup-normaliser-congruence`; `apply` `grp.pgroups.normalisers-grow`; `explain` how `grp.sylow.existence.proof-maximal-subgroup-index` differs from Wielandt's proof in what it assumes.
 - *Why it belongs.* It is the proof of existence the ticket expected on the spine, kept where its prerequisites can be met.
 
-**numbers. What does a group action prove about whole numbers?** *Tangent; branches from **cauchy**, at the rotation of tuples.*
+**numbers. What do rings of beads know about prime numbers?** *Tangent; branches from **cauchy**, at the rotation of tuples.*
 
 - *Purpose.* The third reading with nothing to find: rotate the words of length $p$ over $a$ letters and get $a^p \equiv a$; rotate the columns of a $p \times a$ array and get $\binom{pa}{pb} \equiv \binom{a}{b}$; let a cyclic group translate its subsets and get $\binom{p^n m}{p^n} \equiv m$, the number **sylow-exists** needs; conjugate the $p$-cycles of $S_p$ and get Wilson's theorem.
 - *Assumes.* `apply` on `grp.actions.fixed-point-congruence`; `state` on W03.
@@ -126,12 +121,9 @@ Eleven: seven on the spine, one that exists only for a connection, three tangent
 
 | From | To | Reason |
 |---|---|---|
-| equation | classes | The class equation is the orbit equation for conjugation. |
-| equation | congruence | The congruence is the orbit equation with every non-trivial term a multiple of $p$. |
-| congruence | centre | The centre is the fixed set of a $p$-group acting on itself. |
-| classes | centre | The second proof reads the class equation; the two are compared. |
+| congruence | classes | The class equation is the orbit equation for conjugation, and the centre is the fixed set of a $p$-group acting on itself. |
 | congruence | cauchy | The count of fixed tuples is the congruence for a group of order $p$. |
-| equation | sylow-exists | Needs the orbit of size prime to $p$ (W01), and not the congruence. |
+| congruence | sylow-exists | Needs the orbit of size prime to $p$, and not the congruence. |
 | cauchy | sylow-exists | Optional. Existence generalises Cauchy's theorem, and the building of a set is learned there. |
 | sylow-exists | sylow-conjugate | The cosets acted on are those of a subgroup of order $p^n$. |
 | congruence | sylow-conjugate | Two fixed-point counts. |
@@ -144,7 +136,7 @@ Eleven: seven on the spine, one that exists only for a connection, three tangent
 | numbers | sylow-exists | Optional. Supplies the binomial congruence, which **sylow-exists** may also quote. |
 | congruence | other-moduli | Branches from the first broken hypothesis. |
 
-From outside the unit: **equation** needs *orbit* of uniform fibres (orbit and stabiliser, orbits partition); **sylow-conjugate** needs the product formula from *hk-size* of uniform fibres and two facts about the action on cosets; **induction** and **normaliser** need quotient groups and the correspondence theorem.
+From outside the unit: **congruence** needs *orbit* of uniform fibres (orbit and stabiliser, orbits partition); **sylow-conjugate** needs the product formula from *hk-size* of uniform fibres and two facts about the action on cosets; **induction** and **normaliser** need quotient groups and the correspondence theorem.
 
 ### Diagram
 
@@ -156,10 +148,8 @@ flowchart TD
     classDef tangent fill:#ffffff,stroke:#6b7280,color:#111827,stroke-dasharray: 4 3;
     classDef conn fill:#f3f4f6,stroke:#6b7280,color:#111827;
 
-    E["equation<br/>What does the size of a set say about its orbits?"]:::spine
+    C["congruence<br/>What does a prime see of a group action?"]:::spine
     K["classes<br/>What does a group learn by conjugating itself?"]:::spine
-    C["congruence<br/>Why does a p-group fix |X| points modulo p?"]:::spine
-    Z["centre<br/>Why must a p-group have a centre?"]:::spine
     Y["cauchy<br/>Why an element of order p?"]:::spine
     S["sylow-exists<br/>Why a subgroup of the full power of p?"]:::spine
     T["sylow-conjugate<br/>Why conjugate, and how many?"]:::spine
@@ -170,12 +160,9 @@ flowchart TD
     A("numbers<br/>What does an action prove about whole numbers?"):::tangent
     M("other-moduli<br/>What is left without a p-group?"):::tangent
 
-    E ==> K
-    E ==> C
-    C ==> Z
-    K ==> Z
+    C ==> K
     C ==> Y
-    E ==> S
+    C ==> S
     S ==> T
     C ==> T
 
@@ -203,14 +190,14 @@ A reader who takes only the spine gets one sum and four ways to read it modulo $
 
 Each is a statement to be made to the reader, with the place it would be told. None is a development.
 
-1. **One congruence, read three ways.** Size known, fixed point found (**sylow-conjugate**); one fixed point known, more found (**centre**, **cauchy**); fixed points known, size found ($n_p \equiv 1$ in **sylow-conjugate**, **normaliser**, **numbers**). Stated in **congruence**, cited by name at the corresponding line of each later development, and gathered in a closing retrospect. Needs W04.
-2. **The set is given, then chosen, then built.** In **classes** and **centre** the group acts on itself; in **sylow-conjugate** it acts on cosets and on subgroups that were already there; in **cauchy** and **sylow-exists** the set is made for the theorem (tuples with product $e$, subsets of size $p^n$). Told at the opening of **cauchy**, pointing back to **centre** and forward to **sylow-exists**.
-3. **The acting group is not always the group of the theorem.** $G$ in **classes** and **centre**; a group of order $p$ that is no subgroup of $G$ in **cauchy**; all of $G$, which is no $p$-group, in **sylow-exists**; a $p$-subgroup in **sylow-conjugate**. Told where **sylow-exists** turns to **sylow-conjugate**.
-4. **Two proofs that are one, and two that are not.** The class-equation proof and the fixed-point proof of the centre theorem are the same count (`grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison`). The rotation proof and the class-equation proof of Cauchy's theorem are different ideas (`grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size.comparison`). Told in **induction**, with a pointer from **centre**.
-5. **A circle to avoid.** The congruence has a second proof that peels off a central subgroup of order $p$ (`grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time`), which uses the centre theorem; the centre theorem's fixed-point proof uses the congruence. The spine proves the congruence from the orbit equation and the centre from the congruence. Told in **centre**, in one sentence, and in the remarks of the edited proof.
+1. **One congruence, read three ways.** Size known, fixed point found (**sylow-conjugate**); one fixed point known, more found (**classes**, **cauchy**); fixed points known, size found ($n_p \equiv 1$ in **sylow-conjugate**, **normaliser**, **numbers**). Stated in **congruence**, cited by name at the corresponding line of each later development, and gathered in a closing retrospect. Needs W04.
+2. **The set is given, then chosen, then built.** In **classes** the group acts on itself; in **sylow-conjugate** it acts on cosets and on subgroups that were already there; in **cauchy** and **sylow-exists** the set is made for the theorem (tuples with product $e$, subsets of size $p^n$). Told at the opening of **cauchy**, pointing back to **classes** and forward to **sylow-exists**.
+3. **The acting group is not always the group of the theorem.** $G$ in **classes**; a group of order $p$ that is no subgroup of $G$ in **cauchy**; all of $G$, which is no $p$-group, in **sylow-exists**; a $p$-subgroup in **sylow-conjugate**. Told where **sylow-exists** turns to **sylow-conjugate**.
+4. **Two proofs that are one, and two that are not.** The class-equation proof and the fixed-point proof of the centre theorem are the same count (`grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison`). The rotation proof and the class-equation proof of Cauchy's theorem are different ideas (`grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size.comparison`). Told in **induction**, with a pointer from **classes**.
+5. **A circle to avoid.** The congruence has a second proof that peels off a central subgroup of order $p$ (`grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time`), which uses the centre theorem; the centre theorem's fixed-point proof uses the congruence. The spine proves the congruence from the orbit equation and the centre from the congruence. Told in **classes**, in one sentence, and in the remarks of the edited proof.
 6. **Existence generalises Cauchy, and one proof serves both.** Translating subsets of size $p^k$ gives a subgroup of order $p^k$ for every $k \le n$; at $k = 1$ it is a third proof of Cauchy's theorem (`grp.actions.cauchy.proof-stabiliser-of-a-subset-of-prime-power-size`). Told at the end of **sylow-exists**.
 7. **Fixed by each element, fixed by the group.** *burnside* of uniform fibres adds up $|\mathrm{Fix}(g)|$ over the group and gets the number of orbits; this unit keeps $X^G$, the points fixed by all of $G$ at once, and gets a residue. Each element having a fixed point does not give a common one, and no common one does not give an element with none. Told in **congruence**, pointing to `dev.grp.actions.burnside.counting-orbits`.
-8. **Where the count stops being uniform, again.** Uniform fibres ends with orbits of unequal size and a sum in place of a quotient (*double*, *burnside*). This unit begins there: it asks what the unequal sizes still have in common, and the answer is a divisor. Told at the opening of **equation**.
+8. **Where the count stops being uniform, again.** Uniform fibres ends with orbits of unequal size and a sum in place of a quotient (*double*, *burnside*). This unit begins there: it asks what the unequal sizes still have in common, and the answer is a divisor. Told at the opening of **congruence**.
 9. **What the spine never needed.** No quotient group, no homomorphism theorem, no induction on the order of the group. Told in the closing retrospect, and it is the reason **induction** and **normaliser** are off the spine.
 
 ## 5. The level-0 commission

@@ -1,0 +1,22 @@
+id: comb.algorithms.selection
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: The median in linear time
+gist: To find one number of a given rank, it is not necessary to sort.
+body: |-
+  Let $1\le k\le n$. There is an algorithm that finds the $k$-th smallest of $n$ different real numbers with at most $40n$ comparisons in the worst case.
+
+  In particular the median, the number of rank $\lceil n/2\rceil$, is found with at most $40n$ comparisons. Sorting the numbers first would need about $n\log_2n$ comparisons, and for large $n$ this is more than any fixed multiple of $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: read
+  reason: Count comparisons in the worst case.
+relations:
+- relation: contrasts-with
+  target: comb.algorithms.merge-sort
+  reason: Sorting also finds the median, but needs about $n\log_2n$ comparisons.

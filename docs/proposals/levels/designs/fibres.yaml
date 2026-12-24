@@ -1,0 +1,250 @@
+title: Uniform fibres
+question: Why is something counted the same number of times over every point?
+answer: >-
+  Because one subgroup moves each fibre about, freely and leaving nothing out. This is shown here for three maps, and
+  only for the points that are reached. For the map from $G$ to the cosets of $H$ the subgroup is $H$, for the map to
+  an orbit it is the stabiliser $G_x$, and for multiplying two subgroups it is $H \cap K$. A fibre is therefore a copy
+  of a subgroup that has lost its identity, and in the finite case its size is the number one divides by. A quotient
+  in a formula suggests such a map, but does not yet give one.
+belongs: >-
+  A reading belongs if its subject is a fibre of a map made from a group: why the fibres are alike, what a fibre is, or
+  what remains when they cannot be counted. Sums over unequal fibres belong to orbit counting and to double cosets
+  under the index. Multiplying the fibres themselves belongs to quotient groups.
+readings:
+  - id: equal-cosets
+    question: Why do all the cosets of a subgroup have the same size?
+    role: spine
+    exists: dev.grp.cosets.lagrange.equal-cosets
+    answer: >-
+      Multiplication by $g$ carries $H$ onto $gH$ and can be undone, so every coset is a copy of $H$. This half is
+      true for any subset. That two copies are equal or do not meet is the other half, and there one uses that $H$ is
+      a subgroup.
+    opening: >-
+      The multiples of three slide along the number line and only three sets ever appear. In $S_3$, a far less orderly
+      group, the same happens with $\lbrace e, (1\,2) \rbrace$.
+    able:
+      - prove Lagrange's theorem, and say what becomes of each half of the proof for a subset that is not a subgroup, such as the odd integers
+      - decide from $a^{-1}b$ alone whether $aH$ and $bH$ are the same coset
+      - explain why a divisor of $|G|$ need not be the order of a subgroup
+    needs:
+      subgroups/test: What a subgroup is, and how one is recognised.
+    helps:
+      order-of-element/divides: The case of the powers of one element, drawn as circles.
+    atoms: [grp.cosets.cosets-same-size, grp.cosets.coset-equality, grp.cosets.left-cosets-partition, grp.order.uniform-fibres, grp.cosets.lagrange,
+      grp.cosets.index-multiplicative, grp.permutations.a4-no-subgroup-of-order-6]
+    shows:
+      terms: [grp.cosets.coset]
+      proofs: [grp.cosets.cosets-same-size.proof-translation-is-a-bijection, grp.cosets.lagrange.proof-cosets-equal-size,
+        grp.permutations.a4-no-subgroup-of-order-6.proof-index-two-contains-every-square]
+      refutes: [grp.cosets.false-converse-of-lagrange]
+    leaves:
+      grp.cosets.right-cosets-partition: The mirror image of what is shown, said in a note.
+      grp.cosets.left-right-bijection: Needed only where both sides are used at once.
+      grp.cosets.cosets-characterised: An exercise on the partition.
+    leads:
+      orbit-counting/average: There the pieces are no longer equal, and the count becomes an average.
+    note: >-
+      Prove on the page that a subgroup $H$ of index two contains every square: if $g$ is not in $H$, multiplying by
+      $g$ exchanges the two cosets. All eight three-cycles of $A_4$ are squares.
+
+  - id: orbit-map
+    question: Why are the fibres of an orbit map cosets?
+    role: spine
+    exists: dev.grp.actions.orbit-map.fibres-are-cosets
+    answer: >-
+      If $g$ and $h$ both carry $x$ to $y$, then $h^{-1}g$ leaves $x$ alone. So one solution $h$ gives them all as the
+      coset $hG_x$, and every point that is reached at all is reached equally often.
+    opening: >-
+      Ask each of the six permutations of $1, 2, 3$ only where it sends $1$. The answers form three piles of two, and
+      only one of the piles is a subgroup.
+    able:
+      - find every element that carries $x$ to $y$ from a single one
+      - compute the size of an orbit from a stabiliser, and of a stabiliser from an orbit
+      - recognise the fibres of a homomorphism and the conjugators of two elements as the same theorem
+      - explain why moves that cannot be undone break the count
+    needs:
+      fibres/equal-cosets: The answer is stated with cosets, and the count uses that they have one size.
+    atoms: [grp.actions.transporter-is-coset, grp.actions.transporter-is-right-coset, grp.actions.orbit-stabiliser-bijection,
+      grp.actions.homomorphism-as-orbit-map]
+    shows:
+      terms: [grp.actions.action, grp.actions.stabiliser]
+      proofs: [grp.actions.transporter-is-coset.proof-translate-back, grp.actions.orbit-stabiliser.proof-coset-bijection]
+      examples: [grp.actions.false-monoid-orbit-stabiliser.witness]
+    leaves:
+      grp.actions.conjugator-fibre: The case of conjugation, an exercise.
+      grp.actions.orbit-map-through-transporters: The bijection written with chosen transporters. It returns in the reading on origins.
+    leads:
+      coverings/how-coverings-match-subgroups: The sheets over a point are again the cosets of a subgroup, of a fundamental group.
+
+  - id: product-size
+    question: How large is a product of two subgroups?
+    role: spine
+    exists: dev.grp.cosets.product-formula.size
+    answer: >-
+      $HK$ is a union of cosets of $K$, one for each coset of $H \cap K$ in $H$, so $|HK|\,|H \cap K| = |H|\,|K|$. The
+      formula holds whether or not $HK$ is a subgroup, and counting is a good way to find out which.
+    opening: >-
+      In $S_3$ two subgroups of order two give four products, and no subgroup of $S_3$ has four elements.
+    able:
+      - prove the formula by cutting $HK$ into cosets of $K$
+      - show by a count that two large subgroups must meet, or that they fill the group
+      - decide whether $HK$ is a subgroup by comparing it with $KH$
+    needs:
+      fibres/equal-cosets: The proof counts equal cosets of $K$ inside $HK$.
+    atoms: [grp.cosets.product-formula, grp.cosets.product-is-subgroup, grp.cosets.factorisation-iff-count]
+    shows:
+      terms: [grp.cosets.set-product]
+      proofs: [grp.cosets.product-formula.proof-count-cosets-of-k-in-hk, grp.cosets.product-is-subgroup.proof-inversion-swaps-the-factors]
+      examples: [grp.cosets.eg-products-in-s3, grp.cosets.eg-factorisations-of-s4]
+      refutes: [grp.cosets.false-product-is-subgroup]
+    leaves:
+      grp.cosets.trivial-intersection-product-size: The formula with an overlap of size one, used at once in an exercise.
+
+  - id: ambiguity
+    question: How many ways can an element of $HK$ be written?
+    role: spine
+    exists: dev.grp.cosets.product-formula.ambiguity
+    answer: >-
+      Exactly $|H \cap K|$ ways, whichever element it is: from $hk$ one passes to $(hx)(x^{-1}k)$ with $x$ in both
+      subgroups, and there is no other way. This is what the division in the product formula counts.
+    opening: >-
+      Multiply $A_3$ by itself. Nine products give three elements, and each comes up exactly three times.
+    able:
+      - find all the ways of writing an element of $HK$ from one of them
+      - say where each hypothesis of the product formula is spent, and show the count going wrong for a subset
+      - see the product as an orbit of $H \times K$, and so recognise the formula as orbit and stabiliser again
+    needs:
+      fibres/orbit-map: The last section reads the count as an orbit with its stabiliser.
+      fibres/product-size: The formula is taken as known, and the question is what its denominator means.
+    atoms: [grp.cosets.product-fibres, grp.cosets.finite-subgroup-product-cardinality, grp.cosets.product-formula]
+    shows:
+      proofs: [grp.cosets.product-fibres.proof-solve-for-the-overlap, grp.cosets.product-formula.proof-orbit-of-h-times-k]
+      examples: [grp.cosets.false-product-formula-for-subsets.witness, tech.count-two-ways.false-double-coset-size.witness]
+    leaves:
+      grp.cosets.product-fibre-inverse: The same bijection with its inverse written out. The reading on origins uses it.
+    leads:
+      index/double-cosets: Put $g$ between $h$ and $k$. The fibres stay even, but the subgroup now changes with $g$.
+      elimination/how-many-solutions: One solution of a linear system gives all the others by adding the kernel, for the same reason.
+
+  - id: without-finiteness
+    question: What survives of the product formula without finiteness?
+    role: spine
+    exists: dev.grp.cosets.product-formula.without-finiteness
+    answer: >-
+      The matching of cosets survives: $h(H \cap K) \mapsto hK$ is one to one in every group. The fibres of the
+      multiplication are still copies of $H \cap K$. What fails is dividing by an infinite number. Read with indices,
+      the matching gives $[H : H \cap K] \le [G : K]$, and equality means $HK = G$ only while the indices are finite.
+    opening: >-
+      Put $6\mathbb{Z}$ and $10\mathbb{Z}$ into the product formula. Every number on the page becomes infinite, and yet
+      something true about $2\mathbb{Z}$ and $30\mathbb{Z}$ is still in sight.
+    able:
+      - separate the part of a proof that matches from the part that counts
+      - bound the index of an intersection, and say when the bound is reached
+      - produce an infinite group in which equal indices do not force $HK = G$
+    needs:
+      fibres/equal-cosets: Indices multiply along a chain of subgroups.
+      fibres/product-size: The matching is the first half of the proof given there.
+    helps:
+      fibres/ambiguity: The fibres are matched there, and that proof never counts.
+    atoms: [grp.cosets.index-of-intersection, grp.cosets.index-of-intersection-equality, grp.cosets.index-of-intersection-onto]
+    shows:
+      proofs: [grp.cosets.index-of-intersection.proof-inject-cosets, grp.cosets.index-of-intersection-equality.proof-onto-pairs]
+      examples: [grp.cosets.pair-4z-6z-and-3z-4z, grp.cosets.eg-product-in-the-infinite-dihedral-group]
+      refutes: [grp.cosets.false-equality-criterion-infinite-index, grp.cosets.false-relative-index-equality-without-finiteness]
+    leaves:
+      grp.cosets.index-of-intersection-product-cardinal: The form with all four indices, for when $HK$ is a subgroup.
+      grp.cosets.index-of-intersection-divides: Its finite case, an exercise.
+    leads:
+      index/multiply-and-meet: The bound is applied again and again, to several subgroups at once.
+
+  - id: origin
+    question: What is left of a group if we keep only how it moves itself?
+    role: bridge
+    exists: dev.grp.actions.torsors.fibre-of-multiplication
+    joins: [basis]
+    answer: >-
+      Forget the multiplication and keep only how the group moves its own elements. What is left is a set that is not
+      empty, on which the group acts so that exactly one element carries any point to any other. Such a set is called
+      a torsor. Choose any point as origin and it becomes the group. Two choices differ by one element. Differences
+      make sense before any choice, positions do not.
+    opening: >-
+      The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of
+      themselves. Is this set a coset of some subgroup of $H \times K$?
+    able:
+      - recognise a torsor among cosets, transporters, solutions of a linear equation and ordered bases
+      - turn a torsor into a group by choosing an origin, and say what changes with the choice
+      - explain why a section of a family of torsors is a choice of origin in every fibre at once
+    needs:
+      fibres/orbit-map: Transporters are the first examples.
+      fibres/ambiguity: The motivating fibre is the set of ways to write one element of $HK$.
+    atoms: [grp.cosets.product-fibre-inverse, grp.actions.product-fibre-is-a-coset-iff-abelian-overlap, grp.actions.torsor-difference-laws,
+      grp.actions.torsor-choice-of-origin, grp.actions.sections-of-a-family-of-torsors, grp.linear.ordered-bases-are-a-torsor]
+    shows:
+      terms: [grp.actions.torsor, grp.actions.family-of-torsors]
+      proofs: [grp.actions.torsor-choice-of-origin.proof-compare-orbit-maps]
+      examples: [grp.actions.eg-expressions-of-a-product-form-a-torsor, grp.actions.eg-linear-equation-as-a-torsor, grp.actions.eg-free-not-transitive]
+    leaves:
+      grp.actions.equivariant-automorphisms-act-regularly: The second action on the same set, a remark at the end.
+    leads:
+      basis/when-family-give-every-vector: The ordered bases of a space are a torsor, and a coordinate system is a choice of origin in it.
+      complements/section: A section is a choice of origin in each coset, and one asks whether the choices can be made to multiply.
+
+  - id: permute
+    question: When do two subgroups permute?
+    role: tangent
+    answer: >-
+      Exactly when $HK$ is a subgroup, and normality of either is enough but not necessary. When they do permute,
+      products behave as joins, and an intermediate subgroup splits along the same two factors.
+    opening: >-
+      In $D_4$ the subgroup generated by one reflection permutes with some subgroups and not with others. What does
+      $HK = KH$ promise, if elements of $H$ and $K$ need not commute?
+    able:
+      - use Dedekind's law to split a subgroup that lies between $H$ and $HK$
+      - show with $D_4$ that the law fails when neither subgroup contains the other
+      - prove that a maximal subgroup which permutes with its conjugates is normal
+    needs:
+      fibres/product-size: It asks when $HK$ is a subgroup, and answers with $HK = KH$.
+      quotient-group/blocks-that-multiply: What it means that a subgroup is normal.
+    atoms: [grp.cosets.permutable-subgroups, grp.cosets.dedekind-law, grp.cosets.modular-identity-for-permuting-subgroups,
+      grp.cosets.dedekind-cancellation, grp.cosets.dedekind-intermediate, grp.cosets.maximal-permutable-normal]
+    shows:
+      proofs: [grp.cosets.dedekind-law.proof-chase-an-element, grp.cosets.maximal-permutable-normal.proof-product-with-a-conjugate]
+      examples: [grp.cosets.eg-gcd-lcm-law-in-z, grp.cosets.eg-pentagon-in-d4]
+      refutes: [grp.cosets.false-permutable-is-normal, grp.order.false-subgroup-lattice-modular]
+    leaves:
+      grp.cosets.dedekind-law-for-subgroups: The law again, stated for subgroups only.
+      grp.cosets.dedekind-cancellation-finite: The finite case, which the product formula also proves. An exercise.
+      grp.cosets.join-of-permuting-family: The law for many subgroups at once.
+
+  - id: transversals
+    question: What does one gain by choosing a point in every coset?
+    role: tangent
+    answer: >-
+      Coordinates. Every element of $G$ is $th$ in one way only, and choices for a chain of subgroups multiply to a
+      choice for the whole chain. The price is that the chosen points need not form a subgroup, so the coordinates do
+      not multiply as the elements do.
+    opening: >-
+      An hour and a number of minutes from $0$ to $59$ name each minute of the day once. The whole hours are a subgroup,
+      the sixty numbers are chosen points in its cosets, and adding two times makes the minutes carry.
+    able:
+      - choose a transversal, and write any element in the coordinates it gives
+      - build a transversal of $K$ in $G$ from one of $H$ in $G$ and one of $K$ in $H$
+      - say what a transversal must satisfy to be a subgroup, and show one that cannot be
+    needs:
+      fibres/equal-cosets: One point is chosen in each coset.
+    helps:
+      fibres/ambiguity: The factorisation of $HK$ through a transversal is a fourth proof of the count.
+    atoms: [grp.cosets.transversal-unique-factorisation, grp.cosets.transversal-product, grp.cosets.product-through-transversals,
+      grp.cosets.coset-map-through-a-subgroup]
+    shows:
+      terms: [grp.cosets.transversal]
+      proofs: [grp.cosets.transversal-product.proof-unique-factorisation, grp.cosets.product-through-transversals.proof-factor-in-h]
+      examples: [grp.cosets.eg-transversals-v4-a4-s4, grp.products.eg-which-transversals-are-subgroups]
+    leaves:
+      grp.cosets.intersection-of-cosets: The cosets of $H \cap K$ are the meetings of cosets, used in the reading on remainders.
+      grp.cosets.conjugate-of-coset: A rule of computation.
+      grp.cosets.factorisation-reverses: A remark on $G = HK$.
+      grp.order.transversal-section-correspondence: The same choice for any partition.
+    leads:
+      complements/complement: If the subgroup divided out is normal, a transversal that is a subgroup is a complement, and that is a rare gift.
+      cocycle/what-section-fail-by: The carry is what the choice leaves behind.

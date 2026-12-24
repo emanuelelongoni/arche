@@ -1,0 +1,29 @@
+id: mod.homological.acyclic
+kind: statement
+cluster: mod-homological
+status: draft
+title: Resolutions by acyclic objects suffice
+gist: To compute a derived functor one may resolve by any objects that the functor itself does not see in higher
+  degrees.
+body: |-
+  Let $\mathcal A$ be an abelian category with enough injectives, and let $F:\mathcal A\to\mathcal B$ be an additive functor to an abelian category that is *left exact*: for each exact sequence $0\to A\to B\to C$ the sequence $0\to FA\to FB\to FC$ is exact.
+
+  Every object $A$ has an *injective resolution*, an exact sequence $0\to A\to I^0\to I^1\to\cdots$ with injective objects $I^n$. Let $R^nF(A)$ be the cohomology $H^n(FI^\bullet)$ of the complex $FI^0\to FI^1\to\cdots$. These are the *right derived functors* of $F$. Up to isomorphism they do not depend on the resolution, and $R^0F(A)\cong FA$.
+
+  An object $J$ is *$F$-acyclic* if $R^nF(J)=0$ for all $n\ge1$. Injective objects are $F$-acyclic.
+
+  Let $0\to A\to J^0\to J^1\to\cdots$ be exact with $F$-acyclic objects $J^n$. Then
+  $$R^nF(A)\cong H^n(FJ^\bullet)\qquad\text{for all }n\ge0.$$
+
+  The dual statement holds for a right exact functor, projective resolutions and *left derived functors*. So $\operatorname{Tor}_n(M,N)$ can be computed from a resolution of $M$ by flat modules.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.injectives
+  capability: read
+  reason: It defines injective objects and the condition that there are enough of them.
+- atom: mod.exact.long
+  capability: read
+  reason: The derived functors are cohomology of complexes as defined there, with rising indices.

@@ -32,3 +32,10 @@ annotations:
   - The two reflection classes for even $n$ are the two kinds of axis seen in $D_4$ ([[grp.cosets.eg-classes-of-small-groups]]).
     The classes of $D_n$ are listed in [[grp.zoo.dn]]; the same computation for the infinite dihedral
     group is in [[grp.zoo.infinite-dihedral]].
+requires:
+- atom: grp.cosets.eg-classes-of-dn
+  capability: apply
+  reason: The three rules for conjugating in D_n.
+- atom: grp.cosets.conjugation-preserves-structure
+  capability: apply
+  reason: Part 6 combines conjugation by s followed by conjugation by r^j into conjugation by r^j s.

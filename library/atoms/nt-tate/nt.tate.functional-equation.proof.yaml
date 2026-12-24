@@ -1,0 +1,107 @@
+id: nt.tate.functional-equation.proof
+kind: proof
+cluster: nt-tate
+status: draft
+title: Fold at absolute value one
+gist: Ideles of small absolute value are exchanged with those of large absolute value by Poisson's formula, as in
+  Riemann's proof.
+body: |-
+  *The idea*
+
+  The integral over $J$ is an integral over $t=|a|$ of integrals over $J^1$. The part with $t\ge1$ converges for every $s$. Poisson's formula turns the part with $t\le1$ into one with $t\ge1$. The terms for $0\in K$ are left over, and they produce the two poles.
+
+  *The argument*
+
+  For $t>0$ let $z_t(f)=\int_{J^1}f(b\,\iota(t))\,db$. By [[nt.tate.measure]] and Fubini's theorem this converges absolutely for almost all $t$, and
+  $$Z(f,s)=\int_0^\infty z_t(f)\,t^s\,\frac{dt}t\qquad(\operatorname{Re}s>1).$$
+
+  *Step 1.* For almost all $t$ we have $z_t(f)=\int_F\sum_{x\in K^\times}f(xb\,\iota(t))\,db$, where $F$ is the set in [[nt.tate.measure]]. The group $J^1$ is the disjoint union of the sets $xF$ with $x\in K^\times$, and $db$ is invariant.
+
+  *Step 2.* For almost all $t$ we have
+  $$z_t(f)+\kappa f(0)=\frac1t\bigl(z_{1/t}(\hat f)+\kappa\hat f(0)\bigr).$$
+  Let $b\in F$ and $a=b\,\iota(t)$, so $|a|=t$. Poisson's formula in [[nt.tate.poisson]] is
+  $$f(0)+\sum_{x\in K^\times}f(xa)=\frac1t\Bigl(\hat f(0)+\sum_{y\in K^\times}\hat f(ya^{-1})\Bigr).$$
+  Integrate over $b\in F$. By Step 1 the left side becomes $\kappa f(0)+z_t(f)$. On the right side $a^{-1}=b^{-1}\iota(\frac1t)$. The set $F^{-1}$ also contains exactly one element of each coset of $K^\times$, and $b\mapsto b^{-1}$ preserves $db$. So Step 1 for $F^{-1}$ and $\hat f$ gives $z_{1/t}(\hat f)$.
+
+  *Step 3.* The function $s\mapsto\int_1^\infty z_t(f)\,t^s\frac{dt}t$ is holomorphic on $\mathbb C$. Let $\sigma\ge2$. For $\operatorname{Re}s\le\sigma$ and $t\ge1$ we have $|t^s|\le t^\sigma$. The integral $\int_1^\infty|z_t(f)|t^\sigma\frac{dt}t$ is at most $\int_J|f(a)||a|^\sigma d^\times a$, which is finite by [[nt.tate.measure]]. So the integral converges absolutely and uniformly for $\operatorname{Re}s\le\sigma$. The integrals over $1\le t\le R$ are holomorphic in $s$ and converge uniformly for $R\to\infty$.
+
+  *Step 4.* The function $Z(f,s)$ has a meromorphic continuation, and for all $s$
+  $$Z(f,s)=\kappa\Bigl(\frac{\hat f(0)}{s-1}-\frac{f(0)}s\Bigr)+\int_1^\infty\bigl(z_t(f)\,t^s+z_t(\hat f)\,t^{1-s}\bigr)\frac{dt}t.$$
+  Let $\operatorname{Re}s>1$. By Step 2
+  $$\int_0^1z_t(f)\,t^s\frac{dt}t=\int_0^1z_{1/t}(\hat f)\,t^{s-1}\frac{dt}t+\kappa\hat f(0)\int_0^1t^{s-1}\frac{dt}t-\kappa f(0)\int_0^1t^s\frac{dt}t.$$
+  In the first integral on the right put $\frac1t$ for $t$. It becomes $\int_1^\infty z_t(\hat f)t^{1-s}\frac{dt}t$. The two others are $\frac1{s-1}$ and $\frac1s$. Add the integral over $t\ge1$. This proves the formula for $\operatorname{Re}s>1$. By Step 3 for $f$ and $\hat f$ the integral on the right is holomorphic for all $s$, and so the formula defines the continuation.
+
+  *Step 5.* We have $Z(f,s)=Z(\hat f,1-s)$ for all $s$. By [[nt.tate.transform]] $\hat{\hat f}(x)=f(-x)$. As $-1\in K^\times\subseteq J^1$, we have $z_t(\hat{\hat f})=z_t(f)$, and $\hat{\hat f}(0)=f(0)$. So the formula in Step 4 for $\hat f$ and $1-s$ is
+  $$Z(\hat f,1-s)=\kappa\Bigl(\frac{f(0)}{-s}-\frac{\hat f(0)}{1-s}\Bigr)+\int_1^\infty\bigl(z_t(\hat f)\,t^{1-s}+z_t(f)\,t^s\bigr)\frac{dt}t,$$
+  and this is $Z(f,s)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.tate.functional-equation
+requires:
+- atom: nt.tate.poisson
+  capability: apply
+  reason: It relates the sum over the field for an idele to that for its inverse.
+- atom: nt.tate.measure
+  capability: apply
+  reason: It splits the integral by the absolute value and gives a fundamental set of finite volume.
+- atom: nt.tate.transform
+  capability: apply
+  reason: It says that the transform applied twice gives $f(-x)$.
+relations:
+- relation: generalises
+  target: ana.gamma.zeta-functional
+  reason: For the rational numbers and a Gaussian function this is Riemann's equation, and Poisson's formula becomes
+    the one for the theta function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For almost all $t$ we have $z_t(f)=\int_F\sum_{x\in K^\times}f(xb\,\iota(t))\,db$, where $F$ is the set
+    in [[nt.tate.measure]].
+  title: Unfolding
+- id: s2
+  output: For almost all $t$ we have $z_t(f)+\kappa f(0)=\frac1t\bigl(z_{1/t}(\hat f)+\kappa\hat f(0)\bigr)$.
+  title: Small and large absolute values
+  after:
+  - s1
+- id: s3
+  output: The function $s\mapsto\int_1^\infty z_t(f)\,t^s\frac{dt}t$ is holomorphic on $\mathbb C$.
+  title: The integral over large absolute values
+- id: s4
+  output: The function $Z(f,s)$ has a meromorphic continuation, and for all $s$ $Z(f,s)=\kappa\Bigl(\frac{\hat f(0)}{s-1}-\frac{f(0)}s\Bigr)+\int_1^\infty\bigl(z_t(f)\,t^s+z_t(\hat
+    f)\,t^{1-s}\bigr)\frac{dt}t$.
+  title: Continuation
+  after:
+  - s2
+  - s3
+- id: s5
+  output: We have $Z(f,s)=Z(\hat f,1-s)$ for all $s$.
+  title: The functional equation
+  after:
+  - s4
+hypotheses:
+- hypothesis: $f\in\mathcal S(\mathbb A)$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $K$ is a number field
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/TateThesis/FunctionalEquation.lean
+  declaration: Arche.Lessons.TateThesis.FunctionalEquation.functional_equation
+  scope: 'The whole statement for every number field and every f in 𝒮(𝔸), with κ the measure of the fundamental
+    set of nt.tate.measure and the five steps of the prose: unfolding over K^×, Poisson''s formula for b ι(t) integrated
+    over F and F⁻¹, the integral over t ≥ 1, the formula of Step 4 as the definition of the continuation, and the
+    symmetry. The variable is r = ln t, so dt/t is dr. In Step 3 the integral over t ≥ 1 is differentiated under
+    the integral sign with the same majorant z_t(f) t^σ, instead of being a uniform limit of integrals over 1 ≤
+    t ≤ R. At s = 0 and s = 1 both sides of the equation use Lean''s convention 1/0 = 0.'

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { moved } from "../data/garden.json";
 import { Header } from "./Mark";
 import { PlantEngine, type Place, type Spot } from "../lib/plant/engine";
 import type { View } from "../lib/plant/flight";
@@ -38,9 +39,11 @@ function fromQuery(e: PlantEngine, search: string): { view: View; focus: Spot | 
     const leaf = e.scene.leaves.find((l) => l.id === at);
     if (leaf) return { view: e.viewOf({ type: "dev", index: leaf.dev }), focus: { type: "dev", index: leaf.dev } };
   }
-  const tree = e.scene.trees.findIndex((t) => t.name === q.get("in"));
+  const name = q.get("in");
+  const now = (moved as Record<string, string>)[`/inquiry/${name}`]?.slice("/inquiry/".length) ?? name;
+  const tree = e.scene.trees.findIndex((t) => t.name === now);
   if (tree >= 0) return { view: e.viewOf({ type: "tree", index: tree }), focus: null };
-  const canopy = e.scene.canopies.findIndex((c) => c.name === q.get("in"));
+  const canopy = e.scene.canopies.findIndex((c) => c.name === now);
   if (canopy >= 0) {
     const c = e.scene.canopies[canopy];
     const z = Number(q.get("z") ?? NaN);
@@ -168,8 +171,8 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
 
   const inquiry = place.inquiry === null ? null : data.inquiries[place.inquiry];
   const tree = place.tree === null ? null : data.trees[place.tree];
-  // From the garden, the way to the chapters of whichever tree has them.
-  const chapters = place.level === 3 ? data.trees.find((t) => t.chapters)?.chapters : place.level === 2 ? tree?.chapters : null;
+  // The way to what does not stand in the garden: the whole plan, or the part of one tree.
+  const rest = place.level === 3 ? { href: "/plan", label: "The whole plan" } : place.level === 2 ? tree?.chapters : null;
   const strand = root === null ? null : engine.current?.scene.roots[root];
   const titleOf = (canopy: number) => engine.current?.scene.canopies[canopy].title;
 
@@ -198,17 +201,20 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
           )}
         </nav>
         <div className="top__side">
-          <div className="go" hidden={listed || (place.level > 1 && !chapters)}>
+          <div className="go" hidden={listed || (place.level > 1 && !rest)}>
             {inquiry ? (
               <button type="button" className="btn" onClick={(ev) => engine.current?.open(`/inquiry/${inquiry.name}`, ev.metaKey)}>
                 About this inquiry
               </button>
-            ) : chapters ? (
-              <Link className="btn" href={chapters.href}>
-                {chapters.label}
+            ) : rest ? (
+              <Link className="btn" href={rest.href}>
+                {rest.label}
               </Link>
             ) : null}
           </div>
+          <Link className="btn btn--quiet top__all" href="/library" prefetch={false}>
+            All subjects
+          </Link>
           <button type="button" className="btn btn--quiet" aria-expanded={listed} onClick={() => setListed(!listed)}>
             {listed ? "As a tree" : "As a list"}
           </button>

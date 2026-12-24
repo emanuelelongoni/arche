@@ -1,0 +1,80 @@
+id: comb.hypergeometric.dixon.proof-by-constant-terms
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: The constant term of a product
+gist: The sum is the constant term of a product in three variables, and an identity between three fractions gives
+  a recurrence like that for multinomial coefficients.
+body: |-
+  *The idea*
+
+  (Good) Let
+  $$\Phi_{a,b,c}=\Bigl(1-\frac xy\Bigr)^a\Bigl(1-\frac xz\Bigr)^a\Bigl(1-\frac yz\Bigr)^b\Bigl(1-\frac yx\Bigr)^b\Bigl(1-\frac zx\Bigr)^c\Bigl(1-\frac zy\Bigr)^c.$$
+  This is a sum of products of integral powers of $x,y,z$. Let $C(a,b,c)$ be its constant term. We compute it in two ways.
+
+  *The argument*
+
+  *Step 1.* The constant term $C(a,b,c)$ is the sum in the theorem. For an unknown $t$ we have
+  $$(1-t)^a(1-t^{-1})^b=(-1)^bt^{-b}(1-t)^{a+b}=\sum_k(-1)^k\binom{a+b}{b+k}t^k.$$
+  Use this for $t=\frac xy$ with $a,b$, for $t=\frac yz$ with $b,c$, and for $t=\frac zx$ with $c,a$. The product of the three powers with the exponents $k,l,m$ is $x^{k-m}y^{l-k}z^{m-l}$. It is constant only for $k=l=m$. So
+  $$C(a,b,c)=\sum_k(-1)^{3k}\binom{a+b}{b+k}\binom{b+c}{c+k}\binom{c+a}{a+k}.$$
+  Replace $k$ by $-k$, and use $\binom{a+b}{b-k}=\binom{a+b}{a+k}$ and the same rule for the other two factors.
+
+  *Step 2.* If one of $a,b,c$ is $0$, then $C(a,b,c)=\frac{(a+b+c)!}{a!\,b!\,c!}$. If the variables are renamed, the constant term does not change. So $C$ is a symmetric function of $a,b,c$, and we may assume $c=0$. By Step 1 $C(a,b,0)=\sum_k(-1)^k\binom{a+b}{b+k}\binom bk\binom a{a+k}$, and only the term with $k=0$ is not $0$. It is $\binom{a+b}b$.
+
+  *Step 3.* For $a,b,c\ge1$ we have $C(a,b,c)=C(a-1,b,c)+C(a,b-1,c)+C(a,b,c-1)$. In the field of rational functions
+  $$1=\frac{yz}{(y-x)(z-x)}+\frac{zx}{(z-y)(x-y)}+\frac{xy}{(x-z)(y-z)}.$$
+  This is Lagrange's interpolation of the constant polynomial $1$ at the places $x,y,z$, evaluated at $0$. It can also be checked by multiplying out. The three fractions are the reciprocals of $(1-\frac xy)(1-\frac xz)$, of $(1-\frac yz)(1-\frac yx)$ and of $(1-\frac zx)(1-\frac zy)$. Multiply by $\Phi_{a,b,c}$. We get $\Phi_{a,b,c}=\Phi_{a-1,b,c}+\Phi_{a,b-1,c}+\Phi_{a,b,c-1}$. Take the constant terms.
+
+  *Step 4.* The identity holds. The numbers $\frac{(a+b+c)!}{a!\,b!\,c!}$ satisfy the same recurrence for $a,b,c\ge1$. Multiply it by $\frac{a!\,b!\,c!}{(a+b+c-1)!}$ to get $a+b+c=a+b+c$. By Step 2 they agree with $C$ if one of $a,b,c$ is $0$. So they agree for all $a,b,c$ by induction on $a+b+c$. With Step 1 this is the theorem. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.dixon
+requires:
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Expand a power of a sum with two terms.
+- atom: ring.interpolation.lagrange
+  capability: recognise
+  reason: See the identity for three fractions as interpolation of the constant one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The constant term $C(a,b,c)$ is the sum in the theorem.
+  title: The sum is a constant term
+- id: s2
+  output: If one of $a,b,c$ is $0$, then $C(a,b,c)=\frac{(a+b+c)!}{a!\,b!\,c!}$.
+  title: One of the numbers is 0
+  after:
+  - s1
+- id: s3
+  output: For $a,b,c\ge1$ we have $C(a,b,c)=C(a-1,b,c)+C(a,b-1,c)+C(a,b,c-1)$.
+  title: A recurrence
+- id: s4
+  output: The identity holds.
+  title: The identity
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: a, b and c are integers that are at least 0
+  used_in:
+  - s1
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/DixonConstantTerm.lean
+  declaration: Arche.Lessons.Hypergeometric.DixonConstantTerm.dixon
+  scope: 'The same statement as for the first proof, by Good''s argument in the ring of Laurent polynomials in three
+    variables over the rational numbers (Mathlib''s AddMonoidAlgebra on triples of integers): the constant term
+    is the sum, it is invariant under a cyclic renaming of the variables, and it satisfies the recurrence of the
+    multinomial numbers. Two small differences: only cyclic renamings are used in Step 2, and the identity for three
+    fractions is used in the form without denominators, checked by multiplying out as the text allows; it is also
+    proved in every field, but Lagrange''s interpolation is not used.'

@@ -1,0 +1,18 @@
+id: geo.plane.morley.comparison
+kind: comparison
+cluster: geo-triangles
+status: draft
+title: From the outside or from the inside
+gist: One proof computes the three points from the given triangle, the other one guesses the answer and builds the
+  triangle around it.
+body: |-
+  In [[geo.plane.morley.proof]] the three points are the fixed points of products of rotations. The rotations are written as maps $x\mapsto a_ix+b_i$, and a computation shows $p+jq+j^2r=0$. The only facts from geometry are that two reflections give a rotation and that the cubes of the three rotations cancel. The computation shows where the third root of unity $j$ comes from: it is the product of the three linear parts.
+
+  In [[geo.plane.morley.proof-from-the-inside]] nothing is computed except angles and one ratio of sines. One must know the result in advance, because the proof begins with it. It works because a triangle is determined by its angles, up to similarity. So it is enough to find one triangle with the given angles for which the theorem is true.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- geo.plane.morley.proof
+- geo.plane.morley.proof-from-the-inside

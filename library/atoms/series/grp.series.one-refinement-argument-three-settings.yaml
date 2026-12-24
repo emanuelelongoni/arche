@@ -1,0 +1,64 @@
+id: grp.series.one-refinement-argument-three-settings
+kind: comparison
+cluster: series
+status: draft
+title: One refinement argument for groups, modules and spaces
+gist: The same grid of intersections proves the theorem in each setting, and each setting adds what its simple pieces
+  look like.
+body: |-
+  *What is the same*
+
+  Let $G$ be a group on which a set $W$ of operators acts by endomorphisms. Take two series
+  $$G=G_0\ge G_1\ge\cdots\ge G_n=1,\qquad G=H_0\ge H_1\ge\cdots\ge H_m=1$$
+  of $W$-subgroups, each normal in the one before. Between $G_i$ and $G_{i+1}$ insert the groups $G_{i+1}(G_i\cap H_j)$, and between $H_j$ and $H_{j+1}$ the groups $H_{j+1}(H_j\cap G_i)$. For each pair $(i,j)$ the two factors that arise are $W$-isomorphic to
+  $$\frac{G_i\cap H_j}{(G_{i+1}\cap H_j)(G_i\cap H_{j+1})}.$$
+  If both series cannot be refined, the insertions add only repetitions, and the nontrivial factors match. The proof uses only intersections, products with a normal subgroup, and the isomorphism theorems. All three keep $W$-subgroups and $W$-isomorphisms.
+
+  *What the operators change*
+
+  | setting | group | operators | admissible subgroups | simple pieces |
+  |---|---|---|---|---|
+  | composition series | any group | none | all subgroups | simple groups |
+  | chief series | any group $G$ | conjugations by elements of $G$ | normal subgroups | chief factors |
+  | modules over a ring $R$ | an abelian group | multiplications by elements of $R$ | submodules | simple modules |
+  | vector spaces over a field $K$ | an abelian group | multiplications by elements of $K$ | subspaces | lines |
+
+  The operators make the theorem stronger in two ways. The matching of factors respects the action. So two chief factors that are matched have the same centraliser in $G$, and two matched simple modules are isomorphic as modules and not only as abelian groups. And a group can have a series that ends if fewer subgroups are admitted: $\mathbb Q$ has no composition series as an abelian group, but it is one line as a space over $\mathbb Q$.
+
+  *What each setting adds*
+
+  For groups without operators the factors can be any simple groups. The theorem says that their list is determined, and nothing about how they are put together. The proof must take care that each term is normal only in the one before.
+
+  For chief series all terms are normal in $G$. So all products of terms are subgroups, and the care about normality in the grid is not needed. The general theorem is applied with the conjugations as operators.
+
+  For modules every submodule is normal, and the products are sums. The condition for the existence of a composition series can be stated with chains: a module has one exactly if ascending and descending chains of submodules stop.
+
+  For vector spaces there is only one simple piece, the line $K$. The list of factors is then nothing but its length. So the theorem says that two finite bases have the same number of elements, and the matching gives no further information.
+
+  *Which proof to read*
+
+  The proof with operators is the one that covers all rows. The proof by conjugations shows how to choose the operators so that a new theorem costs no new argument. The proof by spans shows the other half of an application: one must still find a series with simple factors, and there the basis is used.
+source:
+  path: docs/commissions/atoms-2026-12/l-group-atoms.md
+  original: true
+references: []
+compares:
+- grp.series.operator-jordan-holder.proof-repeat-the-butterfly-argument
+- grp.series.chief-jordan-holder.proof-operator-groups-under-conjugation
+- grp.series.dimension-from-jordan-holder.proof-flag-of-spans
+requires:
+- atom: grp.series.operator-jordan-holder
+  capability: read
+  reason: Know the general theorem of which the other settings are instances.
+- atom: grp.series.special-cases-of-operators
+  capability: read
+  reason: Know which operators give modules, spaces and normal series.
+parts:
+- id: what-is-the-same
+  title: What is the same
+- id: what-the-operators-change
+  title: What the operators change
+- id: what-each-setting-adds
+  title: What each setting adds
+- id: which-proof-to-read
+  title: Which proof to read

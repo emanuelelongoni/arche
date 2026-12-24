@@ -7,13 +7,13 @@ gist: A motion in the direction of the normal changes the area by the trace of t
 body: |-
   *The idea*
 
-  If one moves a piece of a curved surface outwards, it is stretched by $1-s\kappa_i$ in each principal direction.
+  If one moves a small piece of a surface by a constant distance $s$ in the direction of the normal, it is stretched by $1-s\kappa_i$ in each principal direction. So its area changes by the factor $1-2sH$ up to terms with $s^2$. If the distance $sh$ varies, the derivatives of $h$ enter only the terms with $s^2$, so the first-order change is still $-2shH$.
 
   *The argument*
 
   *Step 1.* The formula for $\mathcal A'(0)$ holds. We have $X^s_u=X_u+sh_uN+shN_u$. So for $s=0$ the derivatives of $E,F,G$ in $s$ are $-2hL,-2hM,-2hP$, because $N$ is perpendicular to $X_u$, $X_v$. The derivative of $\sqrt{EG-F^2}$ is
   $$\frac{-2hLG-2hPE+4hMF}{2\sqrt{EG-F^2}}=-2hH\sqrt{EG-F^2}$$
-  by [[geo.surfaces.curvature]]. Integrate over $C$.
+  by [[geo.surfaces.curvature]]. This derivative in $s$ is continuous in $s$ and the point, so it is bounded for small $|s|$ on the compact set $C$, and one may differentiate under the integral over $C$.
 
   *Step 2.* The second claim holds. If $H(p)\ne0$, choose $h\ge0$ with $h(p)>0$ that is $0$ outside a small disc on which $H$ does not change its sign. Then the integral is not $0$.
 
@@ -21,12 +21,21 @@ body: |-
 
   *Remarks*
 
-  A stationary area need not be a smallest one, as for a wide catenoid between two circles. By [[geo.surfaces.egregium]] both surfaces have the same Gauss curvature $-\cosh^{-4}v$. One can bend the catenoid without stretching into the helicoid: $X\cos s+Y\sin s$ has the same first fundamental form for all $s$.
+  A stationary area need not be a smallest one. One turn of the catenoid with $|v|\le1$ has the area $2\pi(1+\sinh1\cosh1)>17$. The two plane discs with the same boundary circles have together the area $2\pi\cosh^21<15$. If one joins the discs by a thin tube, one gets a surface of the same kind as the catenoid with a smaller area.
+
+  By [[geo.surfaces.egregium]] both surfaces have the same Gauss curvature $-\cosh^{-4}v$. As $Y_u=X_v$ and $Y_v=-X_u$, the patch $X\cos s+Y\sin s$ has the same first fundamental form for all $s$. So one can bend the catenoid without stretching into the helicoid, if one first cuts it along a curve $u=u_0$. The cut is needed: if $u$ is replaced by $u+2\pi$, the point moves by $(0,0,2\pi\sin s)$.
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
 references: []
 proves: geo.surfaces.minimal
+requires:
+- atom: geo.surfaces.curvature
+  capability: apply
+  reason: Express the mean curvature by the two fundamental forms.
+- atom: geo.surfaces.egregium
+  capability: recognise
+  reason: Compare the Gauss curvatures of the two examples.
 parts:
 - id: idea
   title: The idea
@@ -46,3 +55,14 @@ steps:
 - id: s3
   output: The claims on the examples hold.
   title: The two examples
+lean:
+  path: lean/Arche/Lessons/Surfaces/Minimal.lean
+  declaration: Arche.Lessons.Surfaces.Minimal.minimal
+  scope: 'All claims for a patch with four continuous derivatives on any open set: the moved patch is a patch for
+    small s, its area has the stated derivative, the area is stationary for all variations exactly when H = 0, and
+    catenoid and helicoid are minimal with equal first fundamental forms. The proof follows the three steps: the
+    metric entries as quadratic polynomials in s, differentiation under the integral over the compact set, a bump
+    function where H is not zero, and the explicit normals. K and H are defined by the formulas in E, F, G, L, M,
+    P that the curvature atom gives; Shared.shape proves that H is half the trace of the shape operator. The remarks
+    (the comparison with two discs, the common value of K, and the family between catenoid and helicoid) are not
+    formalised.'

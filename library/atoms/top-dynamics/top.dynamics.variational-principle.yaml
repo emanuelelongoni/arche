@@ -1,0 +1,25 @@
+id: top.dynamics.variational-principle
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The variational principle for entropy
+gist: The number of distinguishable orbits grows as fast as the most uncertain invariant measure allows.
+body: |-
+  Let $X$ be a nonempty compact metric space and $T:X\to X$ continuous. Let $h(T)$ be the topological entropy of [[top.dynamics.entropy]]. For a measure $\mu$ on the Borel sets of $X$ with $\mu(X)=1$ that $T$ preserves let $h_\mu(T)$ be the entropy of [[ana.ergodic.entropy]], but with natural logarithms in place of logarithms to the base $2$. Then
+  $$h(T)=\sup_\mu h_\mu(T),$$
+  where the supremum is taken over all such $\mu$. There is at least one.
+
+  (a) (Goodwyn) For every such $\mu$ we have $h_\mu(T)\le h(T)$.
+
+  (b) (Dinaburg, Goodman) For every $\varepsilon>0$ there is such a $\mu$ with $h_\mu(T)\ge\limsup_{n\to\infty}\frac{\ln s_n(\varepsilon)}n$, where $s_n(\varepsilon)$ is the largest number of points of which any two are at some time $i$ with $0\le i<n$ at least $\varepsilon$ apart.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.entropy
+  capability: read
+  reason: Use the entropy defined by separated orbits.
+- atom: ana.ergodic.entropy
+  capability: read
+  reason: Use the entropy of a map that preserves a measure.

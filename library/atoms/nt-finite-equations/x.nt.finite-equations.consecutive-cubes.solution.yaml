@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The number is $\frac{p-8+A}9$. If $c$ and $c+1$ are nonzero cubes, then $-c$ is a cube too, and $(-c)+(c+1)=1$. So the pairs correspond to the solutions of $u+v=1$ with nonzero cubes $u=-c$ and $v=c+1$. Each of these comes from $3\cdot3$ solutions of $x^3+y^3=1$ with $xy\ne0$. The solutions with $xy=0$ are $(0,y)$ with $y^3=1$ and $(x,0)$ with $x^3=1$, and these are $6$. So the number is $\frac{N-6}9$ with $N=p-2+A$.
 
-  *Step 2.* The number is $0$ exactly for $p=7$ and $p=13$. As $A^2<4p$, the number $p-8+A$ is larger than $p-8-2\sqrt p=(\sqrt p-4)(\sqrt p+2)$, and this is positive for $p>16$. For $p=7$ we have $28=1^2+27$ and $A=1$, and for $p=13$ we have $52=5^2+27$ and $A=-5$. In both cases $p-8+A=0$. $\blacksquare$
+  *Step 2.* The number is $0$ exactly for $p=7$ and $p=13$. If $B=0$, then $4p=A^2$, and $p$ would be a square. So $A^2<4p$, and the number $p-8+A$ is larger than $p-8-2\sqrt p=(\sqrt p-4)(\sqrt p+2)$, and this is positive for $p>16$. For $p=7$ we have $28=1^2+27$ and $A=1$, and for $p=13$ we have $52=5^2+27$ and $A=-5$. In both cases $p-8+A=0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -37,3 +37,9 @@ steps:
   title: No pairs
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/FiniteEquations/ConsecutiveCubes.lean
+  declaration: Arche.Lessons.FiniteEquations.ConsecutiveCubes.consecutiveCubes
+  scope: 'Both parts for every prime p ≡ 1 (mod 3) and all A, B with 4p = A²+27B² and A ≡ 1 (mod 3). The steps are
+    those of the prose: the bijection c ↦ (−c, c+1), nine solutions of x³+y³ = 1 for each pair, six solutions with
+    xy = 0, the number N from the cubic theorem, and the inequality p−8+A > (√p−4)(√p+2).'

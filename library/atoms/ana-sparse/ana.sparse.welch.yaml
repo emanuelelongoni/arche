@@ -1,0 +1,25 @@
+id: ana.sparse.welch
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Welch's bound
+gist: More unit vectors than dimensions cannot all be almost perpendicular, and the best systems are very regular.
+body: |-
+  Let $m\ge1$, $n\ge2$ and $n\ge m$, and let $A$ be a real $m$ by $n$ matrix whose columns $a_1,\ldots,a_n$ have length $1$. Then
+  $$\mu(A)\ge\sqrt{\frac{n-m}{m(n-1)}}.$$
+
+  Equality holds if and only if both of the following are true.
+
+  (a) The number $|\langle a_i,a_j\rangle|$ is the same for all $i\ne j$.
+
+  (b) $AA^{\mathsf T}=\frac nmI$, which means $\sum_i\langle x,a_i\rangle^2=\frac nm|x|^2$ for all $x\in\mathbb R^m$.
+
+  Such a system of vectors is called an *equiangular tight frame*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.coherence
+  capability: read
+  reason: The bound is a lower bound for the coherence.

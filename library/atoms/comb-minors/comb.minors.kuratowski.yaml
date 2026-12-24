@@ -1,0 +1,21 @@
+id: comb.minors.kuratowski
+kind: statement
+cluster: comb-minors
+status: draft
+title: The two obstacles
+gist: A graph is planar exactly if one cannot find in it a subdivision of one of two small graphs.
+body: |-
+  Let $K_5$ be the graph with $5$ vertices in which any two are neighbours, and $K_{3,3}$ the graph with two groups of $3$ vertices in which two vertices are neighbours exactly if they are in different groups.
+
+  (Kuratowski) A graph is planar if and only if it contains neither a subdivision of $K_5$ nor a subdivision of $K_{3,3}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.planar
+  capability: read
+  reason: Know what planar means.
+- atom: comb.minors.minor
+  capability: read
+  reason: Know subdivisions.

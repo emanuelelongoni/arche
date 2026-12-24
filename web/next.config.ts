@@ -1,9 +1,37 @@
 import type { NextConfig } from "next";
 import path from "node:path";
+import garden from "./data/garden.json";
+import { hasPlan, readPlan } from "./lib/plan";
+import { SEARCH_ENGINES_MAY_LIST } from "./lib/site";
+
+const root = process.env.ARCHE_ROOT ?? path.join(import.meta.dirname, "..");
+/** Addresses that lead on: those from before the plan, and those of planned readings that are now written. */
+const moved = () => [
+  ...Object.entries(garden.moved),
+  ...(hasPlan(root) ? readPlan(root) : { trees: [] }).trees.flatMap((t) =>
+    t.treatises.flatMap((s) => s.inquiries.flatMap((q) => q.readings.flatMap((r) => (r.exists ? [[`/read/${q.id}.${r.id}`, `/read/${r.exists}`]] : [])))),
+  ),
+];
 
 const config: NextConfig = {
   // The design system and the library live beside this folder, not in it.
   turbopack: { root: path.join(import.meta.dirname, "..") },
+  outputFileTracingRoot: path.join(import.meta.dirname, ".."),
+  // What the server reads at run time, for a deployment that has only the files it is given.
+  // The atoms and the plan come from the pack that `npm run build` writes.
+  outputFileTracingIncludes: {
+    "/**": [".pack/*", "../library/developments/*.md", "../library/index/**/*.json"],
+  },
+  async redirects() {
+    return moved().map(([source, destination]) => ({ source, destination, permanent: false }));
+  },
+  async headers() {
+    return [
+      ...(SEARCH_ENGINES_MAY_LIST ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }]),
+      // An atom, or a name, changes only with a deployment, and each deployment starts with an empty cache.
+      ...["/atom/:id", "/api/places"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
+    ];
+  },
   devIndicators: false,
   // Next would otherwise write an AGENTS.md here.
   agentRules: false,

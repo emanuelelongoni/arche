@@ -1,0 +1,65 @@
+id: x.nt.tate.negative-integers.solution
+kind: solution
+cluster: nt-tate
+status: draft
+title: Count the poles of the Gamma factors
+gist: The completed function is finite and not zero at these points, so each pole of a Gamma factor needs a zero.
+body: |-
+  *The answer*
+
+  The order is $r_2$ for odd $m$ and $r_1+r_2$ for even $m$. We have $\zeta_K(-1)\ne0$ if and only if $r_2=0$, that is, if all homomorphisms $K\to\mathbb C$ have real values.
+
+  *The argument*
+
+  *Step 1.* The function $\Lambda_K$ of [[nt.tate.dedekind]] is finite and not $0$ at $-m$. By the functional equation $\Lambda_K(-m)=\Lambda_K(1+m)$. As $1+m\ge2$, we have $\zeta_K(1+m)\ne0$ by [[nt.dedekind-zeta.euler]]. The Gamma values $\Gamma(\frac{1+m}2)$ and $\Gamma(1+m)$ are positive numbers.
+
+  *Step 2.* The order of the zero of $\zeta_K$ at $-m$ is the number of poles of the Gamma factors there. This follows from Step 1, since the powers of $|d|$, $\pi$ and $2\pi$ have no zeros. By [[nt.explicit.continuation]] $\Gamma$ has no zeros, and its poles are simple and lie at $0,-1,-2,\ldots$. The factor $\Gamma(s)$ has a pole at each $-m$, and it occurs $r_2$ times. The factor $\Gamma(\frac s2)$ has a pole at $-m$ only for even $m$, and it occurs $r_1$ times.
+
+  *Step 3.* We have $\zeta_K(-1)\ne0$ if and only if $r_2=0$. This is the case $m=1$ of Step 2. For example, for $K=\mathbb Q$ the functional equation gives $\zeta(-1)=-\frac1{12}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+solves: x.nt.tate.negative-integers
+requires:
+- atom: nt.tate.dedekind
+  capability: apply
+  reason: It gives the symmetry of the completed function.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: It gives the poles of the Gamma function and says that it has no zeros.
+- atom: nt.dedekind-zeta.euler
+  capability: apply
+  reason: The product over the prime ideals shows that the zeta function is not zero to the right of one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\Lambda_K$ of [[nt.tate.dedekind]] is finite and not $0$ at $-m$.
+  title: The completed function
+- id: s2
+  output: The order of the zero of $\zeta_K$ at $-m$ is the number of poles of the Gamma factors there.
+  title: The orders
+  after:
+  - s1
+- id: s3
+  output: We have $\zeta_K(-1)\ne0$ if and only if $r_2=0$.
+  title: The value at minus one
+  after:
+  - s2
+hypotheses:
+- hypothesis: $m\ge1$ is an integer
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/TateThesis/NegativeIntegers.lean
+  declaration: Arche.Lessons.TateThesis.NegativeIntegers.negative_integers
+  scope: For every number field and m ≥ 1 the order of the zero of ζ_K at -m is r₂ for odd m and r₁+r₂ for even
+    m; ζ_K(-1) ≠ 0 if and only if r₂ = 0, that is, if all homomorphisms K → ℂ have real values; and ζ(-1) = -1/12.
+    The steps are those of the prose; ζ_K is the continuation of nt.tate.dedekind, Λ_K at -m is the value of the
+    holomorphic function that agrees with it outside of ℤ, and the simple poles of Γ come from our certificate of
+    nt.explicit.continuation. The value ζ(2) = π²/6 is Mathlib's.

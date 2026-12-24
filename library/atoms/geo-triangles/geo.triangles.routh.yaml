@@ -1,0 +1,24 @@
+id: geo.triangles.routh
+kind: statement
+cluster: geo-triangles
+status: draft
+title: Routh's theorem
+gist: Three cevians that miss a common point enclose a triangle, and its area is a formula in the three ratios.
+body: |-
+  Let $ABC$ be a triangle with the area $S$. Let $D,E,F$ be points inside the sides $BC$, $CA$, $AB$, with
+  $$\frac{|BD|}{|DC|}=\lambda,\qquad\frac{|CE|}{|EA|}=\mu,\qquad\frac{|AF|}{|FB|}=\nu.$$
+  Let $P$ be the common point of $AD$ and $BE$, let $Q$ be that of $BE$ and $CF$, and let $T$ be that of $CF$ and $AD$. Then the triangle $PQT$ has the area
+  $$\frac{(\lambda\mu\nu-1)^2}{(\lambda\mu+\lambda+1)(\mu\nu+\mu+1)(\nu\lambda+\nu+1)}\,S.$$
+
+  The area is $0$ exactly for $\lambda\mu\nu=1$. This is the condition of [[geo.plane.ceva]] for the three lines to have a common point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know what a cevian is.
+- atom: geo.plane.ceva
+  capability: recognise
+  reason: See the condition for a common point inside the formula.

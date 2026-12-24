@@ -1,0 +1,87 @@
+id: geo.drums.transplant.proof
+kind: proof
+cluster: geo-drums
+status: draft
+title: Mix the pieces
+gist: The conditions at the sides say that the list of the pieces is fixed by certain matrices, and these conditions
+  are carried over by a matrix that commutes with them.
+body: |-
+  *The idea*
+
+  A function on $D$ is a list of $n$ functions on the triangle $\Delta$. Let these functions be continuous on the closed triangle. Then they fit together to a continuous function on $D$ that vanishes on the border exactly if on each side $s$ the list $u=(u_1,\ldots,u_n)$ satisfies $u=A_su$. If $T$ exchanges the matrices, the list $Tu$ satisfies $Tu=TA_su=B_s\,Tu$.
+
+  *The argument*
+
+  For a function $u$ on $D$ let $u_i=u\circ g_i$, a function on $\Delta$. For functions $v$ on $D'$ let $v_j=v\circ g'_j$. The union of the sides of the triangles has the area $0$, so $\int_Duw=\sum_i\int_\Delta u_iw_i$, and $a(u,w)=\sum_i\int_\Delta\nabla u_i\cdot\nabla w_i$, because isometries preserve products of gradients.
+
+  *Step 1.* For a smooth function $u$ with compact support in $D$ the functions $u_i$ are smooth on $\Delta$, and $u_i(x)=\sum_k(A_s)_{ik}u_k(x)$ for all $x\in s$. If $\pi_s(i)=j\ne i$, then $u_i=u_j$ on $s$, since $g_i=g_j$ there. If $\pi_s(i)=i$, the segment $g_i(s)$ lies in the border, where $u=0$, and $u_i=-u_i$ holds on $s$.
+
+  *Step 2.* For such $u$ let $v_j=\sum_iT_{ji}u_i$; then the $v_j$ are the pieces of a function $v\in H^1_0(D')$. On the side $s$ we have $v=Tu=TA_su=B_sTu=B_sv$ for the lists. So if $\pi'_s(j)=k\ne j$, then $v_j=v_k$ on $s$, and if $\pi'_s(j)=j$, then $v_j=0$ on $s$. Two of the triangles of $D'$ that meet in points of $D'$ inside a side are glued along this side, and at a corner that belongs to $D'$ the triangles around it are glued one to the next. So there is a function $v$ on $D'$ with these pieces, and it is continuous. At a corner $z$ on the border of $D'$ the triangles that contain $z$ form chains, in which each triangle is glued to the next along a side through $z$. Such a chain does not close up, because its triangles would then cover a neighbourhood of $z$. So it ends at sides on the border, where $v=0$. So all pieces have the value $0$ at $z$. With the value $0$ outside $D'$ it is continuous on $\mathbb R^2$ and is Lipschitz continuous, because it is smooth on each closed triangle.
+
+  It remains to see that $v\in H^1_0(D')$. For $\varepsilon>0$ let $v^\varepsilon$ be $v-\varepsilon$ where $v>\varepsilon$, $v+\varepsilon$ where $v<-\varepsilon$, and $0$ elsewhere. This function is Lipschitz continuous, and it is $0$ outside a compact subset of $D'$. Convolution with smooth functions with small support gives test functions on $D'$ that converge to $v^\varepsilon$ in $H^1$. So $v^\varepsilon\in H^1_0(D')$. The weak gradient of $v^\varepsilon$ is $\nabla v$ where $|v|>\varepsilon$, and $0$ elsewhere. To see this, restrict the functions to a line parallel to an axis. There $v$ is Lipschitz continuous, so it has a derivative almost everywhere. Where $|v|\ne\varepsilon$ the claim for the derivative of $v^\varepsilon$ is clear. At almost every point of a set where $v$ is constant the derivative of $v$ is $0$, if it exists, because all but countably many points of the set are limits of other points of it. Integration by parts on each line and Fubini's theorem give the weak derivatives in the plane. For $\varepsilon\to0$ we have $v^\varepsilon\to v$ uniformly, and $\nabla v-\nabla v^\varepsilon$ is $\nabla v$ on the set where $0<|v|\le\varepsilon$ and $0$ almost everywhere else. The area of this set tends to $0$. So $v^\varepsilon\to v$ in $H^1$.
+
+  *Step 3.* The rule $v_j=\sum_iT_{ji}u_i$ defines a linear map $T:H^1_0(D)\to H^1_0(D')$, and in the same way the transposed matrix defines a map $T^t:H^1_0(D')\to H^1_0(D)$. By the formulas for the integrals the norm of $Tu$ in $H^1$ is at most a constant times that of $u$. The test functions are dense in $H^1_0(D)$, and $H^1_0(D')$ is complete. So Step 2 extends to all $u\in H^1_0(D)$. The matrices $A_s$ and $B_s$ are symmetric, because $\pi_s^2=1$. So transposing $TA_s=B_sT$ gives $A_sT^t=T^tB_s$, and Step 2 applies to $T^t$ with $D$ and $D'$ exchanged.
+
+  *Step 4.* $D$ and $D'$ have the same tones with the same multiplicities. Let $u\in H^1_0(D)$ with $a(u,w)=\lambda\int_Duw$ for all $w\in H^1_0(D)$, and let $v=Tu$. For $w'\in H^1_0(D')$ let $w=T^tw'$. Then
+  $$a(v,w')=\sum_{i,j}T_{ji}\int_\Delta\nabla u_i\cdot\nabla w'_j=a(u,T^tw')=\lambda\int_Du\,(T^tw')=\lambda\int_{D'}vw'.$$
+  So $T$ maps the eigenfunctions for $\lambda$ on $D$ to those on $D'$ or to $0$. It is injective, as the matrix is invertible. The inverse matrix satisfies $T^{-1}B_s=A_sT^{-1}$ and gives an injective map in the other direction. So the spaces of the eigenfunctions have the same dimension, and by [[geo.drums.tones]] (a) the multiplicities agree. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+proves: geo.drums.transplant
+requires:
+- atom: geo.drums.tones
+  capability: apply
+  reason: Compare the dimensions of the spaces of eigenfunctions.
+- atom: ana.sobolev.weak
+  capability: apply
+  reason: Approximate by smooth functions and see that a continuous, piecewise smooth function has a weak derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a smooth function $u$ with compact support in $D$ the functions $u_i$ are smooth on $\Delta$, and
+    $u_i(x)=\sum_k(A_s)_{ik}u_k(x)$ for all $x\in s$.
+  title: Pieces of a test function
+- id: s2
+  output: For such $u$ let $v_j=\sum_iT_{ji}u_i$; then the $v_j$ are the pieces of a function $v\in H^1_0(D')$.
+  title: The transplanted function
+  after:
+  - s1
+- id: s3
+  output: The rule $v_j=\sum_iT_{ji}u_i$ defines a linear map $T:H^1_0(D)\to H^1_0(D')$, and in the same way the
+    transposed matrix defines a map $T^t:H^1_0(D')\to H^1_0(D)$.
+  title: All functions
+  after:
+  - s2
+- id: s4
+  output: $D$ and $D'$ have the same tones with the same multiplicities.
+  title: The equation is carried over
+  after:
+  - s3
+hypotheses:
+- hypothesis: $T$ is invertible
+  used_in:
+  - s4
+- hypothesis: $TA_s=B_sT$ for the three sides
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $D$ and $D'$ are made of copies of the same triangle
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/GeoPlane/Transplant.lean
+  declaration: Arche.Lessons.GeoPlane.Transplant.transplant
+  scope: 'For two drums glued from copies of one triangle by two plans and an invertible matrix T that intertwines
+    them: the transplanted functions lie in H¹₀, the eigenspaces for every number are isomorphic, and the lists
+    of tones agree. The corners of the triangles, which the prose treats by chains of glued triangles, are avoided
+    by a density argument.'

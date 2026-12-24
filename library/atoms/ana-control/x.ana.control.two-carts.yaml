@@ -1,0 +1,33 @@
+id: x.ana.control.two-carts
+kind: problem
+cluster: ana-control
+status: draft
+title: The second cart has time to spare
+gist: Two things are to be brought to rest, and one of them needs less time than the other.
+body: |-
+  Let $x_1'=u_1$ and $x_2'=u_2$ with $|u_1|\le1$ and $|u_2|\le1$. The state is to be steered from $(1,\frac12)$ to $(0,0)$.
+
+  (a) Find the least time and all optimal controls.
+
+  (b) Let $u$ be an optimal control with only the values $1$ and $-1$. Show that $u_2$ is not constant on $(0,1)$. Find all such $u$ for which there is $\tau\in(0,1)$ so that $u_2$ is constant on $(0,\tau)$ and on $(\tau,1)$.
+
+  (c) Which vectors $\eta$ are possible in part (b) of [[ana.control.bang-bang]]?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.two-values
+  capability: read
+  reason: Know that two values are enough.
+- atom: ana.control.bang-bang
+  capability: read
+  reason: Know the vectors that decide about the signs.
+exercises:
+- atom: ana.control.two-values
+  capability: recognise
+- atom: ana.control.bang-bang
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -2,9 +2,10 @@
 // no iteration to convergence, no clock. Units are pixels at level 1, the scale at which one
 // canopy fills the screen. y grows downward, as on the screen, so the plant grows toward minus y.
 import { chance, clamp, fromUp, lerp, onCubic, tangent, TAU, type Cubic, type P } from "./geometry";
+import type { Role } from "../plan";
 import { growShrub } from "./shrub";
 
-export type Role = "spine" | "tangent" | "connection";
+export type { Role } from "../plan";
 
 export interface AtomIn {
   id: string;
@@ -40,7 +41,7 @@ export interface InquiryIn {
 export interface TreeIn {
   name: string;
   title: string;
-  /** The page of its chapters, if it has them. */
+  /** The page of its part of the plan. */
   chapters: { href: string; label: string } | null;
 }
 export interface PlantIn {
@@ -175,6 +176,8 @@ const FOOT = { wide: { w: 246, up: 112, down: 46 }, tall: { w: 226, up: 84, down
 
 /** Between two crowns, and how deep the soil is drawn, in units. */
 const GAP = { wide: 300, tall: 130 };
+/** The least a tree takes up, so that the names under two small ones keep apart. */
+const GIRTH = { wide: 2100, tall: 1700 };
 const SOIL = { wide: 860, tall: 1500 };
 
 export function layoutPlant(data: PlantIn, screen: Screen): Scene {
@@ -192,6 +195,9 @@ export function layoutPlant(data: PlantIn, screen: Screen): Scene {
     for (const q of mine) plantCanopy(q, places.get(q.name)!, ti, screen, scene);
     const canopies = mine.map((_, i) => first.canopies + i);
     const own = around(canopies.map((i) => scene.canopies[i].box));
+    const slack = Math.max(0, GIRTH[mode] - (own.x1 - own.x0)) / 2;
+    own.x0 -= slack;
+    own.x1 += slack;
     if (ti === 0) {
       edge = own.x0;
       foot = own.y1;
@@ -363,7 +369,9 @@ function trunksOf(data: PlantIn, scene: Scene): Scene["trunks"] {
     }
   }
   const all = [...links.values()];
-  const reaches = (a: number, b: number, skip: object): boolean => all.some((l) => l !== skip && !l.slight && l.from === a && (l.to === b || reaches(l.to, b, skip)));
+  // Readings never need each other in a circle, but two inquiries may each take something from the other.
+  const reaches = (a: number, b: number, skip: object, seen = new Set<number>()): boolean =>
+    !seen.has(a) && !!seen.add(a) && all.some((l) => l !== skip && !l.slight && l.from === a && (l.to === b || reaches(l.to, b, skip, seen)));
   return all.flatMap((l) => {
     const root = scene.devs[lowest(scene.canopies[l.to].devs, scene)].at;
     const path = bough(l.start.at, root, `${l.from}>${l.to}`, l.slight);

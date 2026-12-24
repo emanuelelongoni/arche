@@ -1,0 +1,23 @@
+id: logic.sets.constructible-zf
+kind: statement
+cluster: logic-sets
+status: draft
+title: The constructible sets satisfy the axioms, with choice
+gist: The smallest universe with all ordinals is a model of set theory, and in it every set can be well-ordered
+  by one formula.
+body: |-
+  (Gödel) In $\mathrm{ZF}$, without the axiom of choice, one can prove for each axiom of $\mathrm{ZF}$ that it is true in $L$. Further
+
+  (a) $V=L$ is true in $L$,
+
+  (b) from $\mathrm{ZF}$ and $V=L$ follows the axiom of choice. More precisely there is a formula that defines a relation which well-orders every set $L_\alpha$, and for $\alpha<\beta$ the elements of $L_\alpha$ come before the other elements of $L_\beta$,
+
+  (c) if $\mathrm{ZF}$ is free of contradiction, so are $\mathrm{ZFC}$ and $\mathrm{ZFC}$ together with $V=L$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.constructible
+  capability: read
+  reason: Use the stages and the class of constructible sets.

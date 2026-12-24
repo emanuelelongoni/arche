@@ -1,0 +1,76 @@
+id: grp.hyperbolic.rational-growth.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Remember the smaller competitors that are still near
+gist: Two shortest words with the same value run side by side, so the machine needs to watch only a bounded neighbourhood.
+body: |-
+  *The idea*
+
+  Counting all shortest words would count an element several times. So the machine must also notice when a smaller word reaches the same point. It keeps a list of the positions, relative to its own, of all smaller words that have stayed near.
+
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic, and let $B$ be the set of the $v\in G$ with $|v|\le2\delta$. For a word $w=a_1\cdots a_n$ let $w_i=a_1\cdots a_i\in G$.
+
+  *Step 1.* If $w$ and $u$ are shortest words of length $n$ with the same value $g$, then $d(w_i,u_i)\le2\delta$ for all $i$. The inequality for the points $w_i,u_i,e,g$ gives
+  $$d(w_i,u_i)+n\le\max\bigl(|w_i|+d(u_i,g),\;|u_i|+d(w_i,g)\bigr)+2\delta=n+2\delta.$$
+
+  *Step 2.* The language of the words $w(g)$ is regular. For a word $w$ of length $n$ let $A(w)$ be the set of the $v\in B$ for which there is a word $u$ of length $n$ that comes before $w$ in the lexicographic order, with $d(w_i,u_i)\le2\delta$ for all $i\le n$ and the value $w_nv$. The states of the automaton are the pairs of a cone type and a subset of $B$, and one more state $\dagger$. By part (a) of [[grp.hyperbolic.cone-types]] there are finitely many. The initial state is $(\tau(e),\emptyset)$. A step with the letter $a$ from $(\tau,A)$ leads to $\dagger$ if $a\notin\tau$. Otherwise it leads to $(\tau',A')$, where $\tau'$ is the cone type that belongs to $\tau$ and $a$ by part (b) of [[grp.hyperbolic.cone-types]], and
+  $$A'=\{a^{-1}vb\in B:v\in A,\;b\in\Sigma\}\cup\{a^{-1}b\in B:b\in\Sigma,\;b<a\}.$$
+  The state $\dagger$ is never left. By induction on the length, the automaton is in the state $(\tau(w_n),A(w))$ after a shortest word $w$, and in $\dagger$ after every other word: a word $ub$ comes before $wa$ if and only if $u$ comes before $w$, or $u=w$ and $b<a$. The accepting states are the pairs $(\tau,A)$ with $e\notin A$. Let $w$ be a shortest word. If $e\in A(w)$, there is an earlier word of the same length with the same value, so $w\ne w(g)$. Conversely let $u$ be an earlier word of the same length with the same value. Then $u$ is also a shortest word, and by the first step $d(w_i,u_i)\le2\delta$ for all $i$. So $e\in A(w)$. So the automaton accepts exactly the words $w(g)$.
+
+  *Step 3.* The series $\sum s(n)X^n$ is a quotient $P/Q$ of polynomials with integer coefficients and $Q(0)=1$. The word $w(g)$ has the length $|g|$, and each $g$ has exactly one. So $s(n)$ is the number of the words of length $n$ in the language of the second step, and [[logic.automata.counting]] applies. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.rational-growth
+requires:
+- atom: grp.hyperbolic.space
+  capability: apply
+  reason: Shortest paths with the same ends stay close at equal times.
+- atom: grp.hyperbolic.cone-types
+  capability: apply
+  reason: Finitely many cone types decide which words are shortest.
+- atom: logic.automata.automaton
+  capability: apply
+  reason: Give the states and the steps of an automaton.
+- atom: logic.automata.counting
+  capability: apply
+  reason: The numbers of words of each length in a regular language have a rational power series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w$ and $u$ are shortest words of length $n$ with the same value $g$, then $d(w_i,u_i)\le2\delta$ for
+    all $i$.
+  title: Shortest words run side by side
+- id: s2
+  output: The language of the words $w(g)$ is regular.
+  title: The automaton
+  after:
+  - s1
+- id: s3
+  output: The series $\sum s(n)X^n$ is a quotient $P/Q$ of polynomials with integer coefficients and $Q(0)=1$.
+  title: Counting
+  after:
+  - s2
+hypotheses:
+- hypothesis: The word metric is $\delta$-hyperbolic
+  used_in:
+  - s1
+  - s2
+  note: So there are finitely many states.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/RationalGrowth.lean
+  declaration: Arche.Lessons.HyperbolicGroups.RationalGrowth.rationalGrowth
+  scope: Both parts, for a finite generating family with a δ-hyperbolic word metric. For every linear order on the
+    set of the elements of length 1, each element has exactly one lexicographically first shortest word, and the
+    language of these words is regular (Mathlib's `Language.IsRegular`); the automaton is the one of the prose,
+    with pairs of a cone type and a subset of the ball of radius 2δ and one dead state. The rational series is stated
+    as Q·Σs(n)Xⁿ = P with integer polynomials and Q(0) = 1, by the certified theorem of logic.automata.counting.
+    The group is a type in the lowest universe.

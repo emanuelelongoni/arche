@@ -14,3 +14,13 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: k is the number of conjugacy classes.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The classes of S_3, A_4 and S_4 are counted by cycle type and corrected for A_4.
+- atom: grp.zoo.a4
+  capability: read
+  reason: One count is in A_4.

@@ -15,3 +15,16 @@ source:
   last: 294
 references:
 - grp.cosets.dedekind-intermediate
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: List the double transpositions and see that none of them fixes 4.
+- atom: grp.zoo.a4
+  capability: read
+  reason: It is the subgroup to which the factorisation of S_4 is restricted.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives |VT| = 24.
+- atom: grp.cosets.dedekind-intermediate
+  capability: apply
+  reason: Each subgroup containing V inherits the factorisation.

@@ -17,7 +17,7 @@ choice:
   - '$gHg^{-1} \subseteq H$ for some $g \in G$.'
   answer: [0, 2, 3]
 explanation: |-
-  The first is condition 2, the definition. The third is one half of condition 4, and the proof shows that either half alone gives condition 3. The fourth is condition 6.
+  The first is the definition. For the third, the coset $Hg$ contains $g$, so the only left coset it can be is $gH$, and $Hg = gH$ for every $g$. For the fourth, take $a = gh$ and $b = g^{-1}$ with $h \in H$: then $ba = h$ lies in $H$, and so does $ab = ghg^{-1}$. Conversely, $ba = a^{-1}(ab)a$.
 
   The other three hold for the subgroup $H = \lbrace e, (1\,2) \rbrace$ of $S_3$, which is not normal. The second asks about $g \in H$ only, and for such $g$ we have $gH = H = Hg$ in every group, because a subgroup absorbs its own elements. The fifth says that $H$ is abelian, and a group with two elements is abelian. The sixth holds with $g = e$ for every subgroup. So none of the three implies that $H$ is normal.
 lean:

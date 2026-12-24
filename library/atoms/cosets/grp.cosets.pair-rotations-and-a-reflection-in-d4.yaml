@@ -40,3 +40,19 @@ source:
   last: 148
 references:
 - grp.cosets.conjugate-of-coset
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute rs and sr from (1 2 3 4) and (2 4).
+- atom: grp.cosets.coset
+  capability: read
+  reason: Both cases compare left and right cosets.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Cosets are multiplied as sets.
+- atom: grp.cosets.conjugate-subset
+  capability: read
+  reason: Both cases compute the conjugates of the subgroup.
+- atom: grp.cosets.conjugate-of-coset
+  capability: apply
+  reason: A left coset of H is a right coset of a conjugate of H.

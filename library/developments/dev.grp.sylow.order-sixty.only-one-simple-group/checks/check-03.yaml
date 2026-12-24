@@ -1,0 +1,19 @@
+id: dev.grp.sylow.order-sixty.only-one-simple-group.check-03
+development: dev.grp.sylow.order-sixty.only-one-simple-group
+about:
+  atom: grp.sylow.order-60-several-sylow-5
+capability: apply
+form: number
+question: |-
+  A group has $60$ elements, and one of them has order $15$. How many subgroups of order $5$ does the group have?
+number:
+  answer: 1
+explanation: |-
+  If there were more than one, the group would be simple, and so it would be $A_5$. But the elements of $A_5$ have orders $1$, $2$, $3$ and $5$. So there is one.
+lean:
+  path: lean/Arche/Developments/SylowOrderSixtyOnlyOneSimpleGroup/Check03.lean
+  declaration: Arche.Developments.SylowOrderSixtyOnlyOneSimpleGroup.Check03.certificate
+  scope: "Every group of order 60 with an element of order 15 has exactly one subgroup of order 5. The proof is shorter than the explanation: the element of order 15 normalises such a subgroup, whose normaliser would have order 10 if there were six. It does not pass through simplicity and A5."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the text by the writer

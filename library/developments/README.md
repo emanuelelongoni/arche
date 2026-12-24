@@ -2,6 +2,8 @@
 
 **The word.** On 22 December 2026 the owner chose *reading* for what this folder calls a development. Pages and new prose say "reading". The IDs (`dev.*`), this folder, most tools and the Lean paths keep the old word, and so does the older part of this file. A *lesson* stays what the [glossary](../../GLOSSARY.md) says: a reading as one student actually receives it. (`lean/Arche/Lessons/` holds certificates of atoms and has nothing to do with either.)
 
+**Where a reading belongs.** The [plan of levels](../../docs/proposals/levels/README.md) gives every reading its question, its answer, its place in the order and its atoms. Write one only when its inquiry has a reviewed design there, and name the finished file under `exists`.
+
 **Proposed format.** The first eight were written for the first inquiry ("uniform fibres", mapped in [docs/vision/level-2-map.md](../../docs/vision/level-2-map.md)). The format is the one the [gluing trial](../../docs/vision/gluing-trial.md) arrived at; the owner has not ruled on it and no schema validates it yet. Write a development only on a ticket.
 
 A development is a sustained piece of exposition that cites atoms and carries its own prose ([glossary](../../GLOSSARY.md)). The source is Markdown with YAML front matter (`id`, `title`, `purpose`, `assumes`) and three line directives:
@@ -38,7 +40,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 | `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
 | `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
 | `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
-| `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about) |
+| `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about), `counts` (the numbers of Sylow subgroups that an order allows) |
 
 **What an adapted atom may do.** Leave out, reorder, rename, and choose the case the reading needs. It may not say more than its atom proves; if it has to, the library is missing an atom, so ask for it.
 

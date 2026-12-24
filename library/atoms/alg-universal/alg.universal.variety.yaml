@@ -1,0 +1,31 @@
+id: alg.universal.variety
+kind: definition
+cluster: alg-universal
+status: draft
+title: Algebras with operations, and varieties
+gist: Groups, rings, lattices and modules are treated at once as sets with operations that satisfy equations.
+body: |-
+  *Algebras*
+
+  A *signature* is a set of symbols, each with a number $n\ge0$ of places. An *algebra* $A$ of this signature is a set, again called $A$, with an operation $s_A:A^n\to A$ for each symbol $s$ with $n$ places. For $n=0$ it is an element of $A$. The set may be empty if there are no symbols with $0$ places. A *homomorphism* $f:A\to B$ satisfies $f(s_A(a_1,\ldots,a_n))=s_B(f(a_1),\ldots,f(a_n))$ for all symbols. A *subalgebra* is a subset that is closed under all operations. A *product* $\prod A_i$ has the operations in each component; the product of the empty family has one element.
+
+  *Terms and identities*
+
+  Let $X$ be a set of *variables*. *Terms* over $X$ are formed step by step: variables are terms, and if $t_1,\ldots,t_n$ are terms and $s$ has $n$ places, then $s(t_1,\ldots,t_n)$ is a term. The terms form an algebra $T(X)$. Each map $a:X\to A$ extends to exactly one homomorphism $T(X)\to A$, the *evaluation*, written $t\mapsto t(a)$. An *identity* is a pair of terms, written $t\approx t'$. It *holds* in $A$ if $t(a)=t'(a)$ for all $a:X\to A$. As each term contains finitely many variables, one may take $X=\{x_1,x_2,\ldots\}$.
+
+  A *variety* is the class of all algebras of a signature in which each identity of a given set holds. For example groups form a variety with the symbols $\cdot,{}^{-1},1$. Fields do not form one with the symbols of rings.
+
+  *Congruences*
+
+  A *congruence* on $A$ is an equivalence relation $\alpha$ with $s(a_1,\ldots,a_n)\mathrel\alpha s(b_1,\ldots,b_n)$ whenever $a_i\mathrel\alpha b_i$ for all $i$. The classes then form an algebra $A/\alpha$, and $A\to A/\alpha$ is a homomorphism. For a homomorphism $f$ the relation $f(a)=f(b)$ is a congruence, the *kernel* of $f$, and the image of $f$ is isomorphic to $A/\ker f$. For groups the congruences correspond to the normal subgroups, for rings to the ideals. The *composition* $\alpha\circ\beta$ consists of the pairs $(a,c)$ for which there is $b$ with $a\mathrel\alpha b\mathrel\beta c$. Two congruences *permute* if $\alpha\circ\beta=\beta\circ\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+parts:
+- id: algebras
+  title: Algebras
+- id: terms-and-identities
+  title: Terms and identities
+- id: congruences
+  title: Congruences

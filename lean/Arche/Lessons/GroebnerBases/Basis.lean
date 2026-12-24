@@ -1,6 +1,8 @@
 import Mathlib
+import Arche.Lessons.GroebnerBases.WellOrder
 
 namespace Arche.Lessons.GroebnerBases.Basis
+open GroebnerBases.WellOrder (dickson)
 
 open MvPolynomial MonomialOrder
 variable {n : ℕ} {K : Type*} [Field K]
@@ -23,15 +25,6 @@ def standard (r : P n K) := ∀ a ∈ r.support, a ∉ leads m I
 def remBy (G : Set (P n K)) (f r : P n K) :=
   ∃ q : G →₀ P n K, f = Finsupp.linearCombination (P n K) (↑) q + r ∧
     (∀ g : G, m.toSyn (m.degree (g.val * q g)) ≤ m.toSyn (m.degree f)) ∧ normal m G r
-
-private lemma dickson {α : Type*} [PartialOrder α] [WellQuasiOrderedLE α]
-    (M : Set α) :
-    {a | Minimal (· ∈ M) a}.Finite ∧ ∀ b ∈ M, ∃ a ≤ b, Minimal (· ∈ M) a := by
-  constructor
-  · apply WellQuasiOrderedLE.finite_of_isAntichain
-    intro a ha b hb hne hab
-    exact hne (le_antisymm hab (hb.2 ha.1 hab))
-  · exact exists_minimal_le_of_wellFoundedLT _
 
 variable {m I} {G : Set (P n K)}
 
@@ -67,7 +60,7 @@ private lemma inSpan {f r : P n K} (hr : remBy m G f r) : f-r ∈ Ideal.span G :
   exact (Finsupp.mem_span_iff_linearCombination (P n K) G _).mpr
     ⟨q,by rw [he,add_sub_cancel_right]⟩
 
-private lemma generates (hG : GB m I G) : Ideal.span G = I := by
+lemma generates (hG : GB m I G) : Ideal.span G = I := by
   have sub : Ideal.span G ≤ I := Ideal.span_le.mpr fun g hg => (hG.2.1 g hg).1
   refine le_antisymm sub fun f hf => ?_
   obtain ⟨r,hr⟩ := divide hG f
@@ -87,7 +80,7 @@ private lemma same (hG : GB m I G) {f r t : P n K}
   · exact hr a h
   · exact ht a h
 
-private lemma standardIff (hG : GB m I G) (a : E n) :
+lemma standardIff (hG : GB m I G) (a : E n) :
     a ∉ leads m I ↔ ∀ g ∈ G, ¬ m.degree g ≤ a := by
   constructor
   · intro ha g hg hd
@@ -104,7 +97,7 @@ private lemma standardIff (hG : GB m I G) (a : E n) :
     obtain ⟨g,hg,hd⟩ := hG.2.2 a ha
     exact h g hg hd
 
-private lemma representative (m : MonomialOrder (Fin n)) (I : Ideal (P n K))
+lemma representative (m : MonomialOrder (Fin n)) (I : Ideal (P n K))
     (f : P n K) : ∃! r, standard m I r ∧ f-r ∈ I := by
   obtain ⟨G,hG⟩ := existsGB m I
   obtain ⟨r,hr⟩ := divide hG f

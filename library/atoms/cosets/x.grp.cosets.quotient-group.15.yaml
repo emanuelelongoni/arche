@@ -14,3 +14,13 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Two quotients are to be identified.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The group is Z x Z.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: Describe which pairs lie in the subgroup that the two given pairs generate.

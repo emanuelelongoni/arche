@@ -1,0 +1,20 @@
+id: geo.cauchy.four-changes
+kind: statement
+cluster: geo-cauchy
+status: draft
+title: At least four changes of sign
+gist: If the angles of a convex spherical polygon change and its sides do not, the changes go up and down at least
+  twice.
+body: Let $p_1,\ldots,p_n$ and $p'_1,\ldots,p'_n$ be convex spherical polygons with $|p_ip_{i+1}|=|p'_ip'_{i+1}|$
+  for all $i$ modulo $n$. Mark the index $i$ with $+$ if $\alpha'_i>\alpha_i$, with $-$ if $\alpha'_i<\alpha_i$,
+  and leave it without a mark if $\alpha'_i=\alpha_i$. Go once around the polygon and count how often a mark is
+  followed by a different mark, where indices without a mark are skipped. If there is a mark at all, this number
+  is at least $4$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.cauchy.polygon
+  capability: read
+  reason: Know convex spherical polygons and their angles.

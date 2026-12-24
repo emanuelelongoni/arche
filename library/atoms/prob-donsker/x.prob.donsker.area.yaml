@@ -1,0 +1,26 @@
+id: x.prob.donsker.area
+kind: problem
+cluster: prob-donsker
+status: draft
+title: The area under a random walk
+gist: Find the limit distribution of the sum of all positions of a long random walk.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent with the same distribution, mean $0$ and variance $1$, and $S_k=X_1+\cdots+X_k$. Find the limit in distribution of
+  $$\frac{S_1+S_2+\cdots+S_n}{n^{3/2}}.$$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: prob.donsker.theorem
+  capability: apply
+  reason: Express the sum by a continuous function of the path.
+exercises:
+- atom: prob.donsker.theorem
+  capability: apply
+- atom: prob.brownian.gaussian
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- length

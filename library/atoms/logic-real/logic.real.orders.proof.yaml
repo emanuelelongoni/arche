@@ -3,7 +3,7 @@ kind: proof
 cluster: logic-real
 status: draft
 title: Enlarge a cone
-gist: An element that is missing in a cone allows one to add its negative, and a largest cone is an order.
+gist: An element that is missing in a cone allows one to add its negative, and a maximal cone is an order.
 body: |-
   *The idea*
 
@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* If $P$ is a cone and $a\notin P$, then $P-aP=\{p-aq:p,q\in P\}$ is a cone that contains $P$ and $-a$. It is closed under addition, and under multiplication, because $a^2\in P$. Suppose that $-1=p-aq$. Then $aq=1+p$. If $q=0$, then $-1=p\in P$, which is false. So $a=(1+p)\,q\,\bigl(\frac1q\bigr)^2\in P$, which is false too.
 
-  *Step 2.* Part (a) holds. By the first step and Zorn's lemma there is a largest cone $Q$ that contains $P$ and $-a$. By the first step for each $b\in K$ we have $b\in Q$ or $-b\in Q$. If both hold and $b\ne0$, then $-1=b\cdot(-b)\cdot\bigl(\frac1b\bigr)^2\in Q$, which is false. So $x\le y\Leftrightarrow y-x\in Q$ defines an order. As $a\ne0$ and $-a\in Q$, we have $a<0$.
+  *Step 2.* Part (a) holds. By the first step and Zorn's lemma there is a maximal cone $Q$ that contains $P$ and $-a$. By the first step for each $b\in K$ we have $b\in Q$ or $-b\in Q$. If both hold and $b\ne0$, then $-1=b\cdot(-b)\cdot\bigl(\frac1b\bigr)^2\in Q$, which is false. So $x\le y\Leftrightarrow y-x\in Q$ defines an order. As $a\ne0$ and $-a\in Q$, we have $a<0$.
 
   *Step 3.* Parts (b) and (c) hold. In an order squares are $\ge0$ and $-1<0$. So the conditions are necessary. Conversely the sums of squares, or the sums $\sum p_iz_i^2$, form a cone if they do not contain $-1$. An order of $L$ in which this second cone is $\ge0$ extends the order of $K$. If $a$ is no sum of squares, (a) gives an order with $a<0$. $\blacksquare$
 source:
@@ -24,7 +24,7 @@ proves: logic.real.orders
 requires:
 - atom: grp.order.zorn
   capability: apply
-  reason: Find a largest cone.
+  reason: Find a maximal cone.
 parts:
 - id: idea
   title: The idea
@@ -36,7 +36,7 @@ steps:
   title: One more element
 - id: s2
   output: Part (a) holds.
-  title: Largest cones
+  title: Maximal cones
   after:
   - s1
 - id: s3
@@ -44,3 +44,10 @@ steps:
   title: The other parts
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/RealClosed/Orders.lean
+  declaration: Arche.Lessons.RealClosed.Orders.orders
+  scope: 'All parts for an arbitrary field, with an order as a linear order that makes the field a strictly ordered
+    ring: the elements that are not negative form a cone, (a), both claims of (b) and (c). The proof is the one
+    of the prose: P - aP is a cone, Zorn''s lemma for the cones that contain it, a maximal cone is an order, and
+    the cones of sums of squares and of weighted sums of squares.'

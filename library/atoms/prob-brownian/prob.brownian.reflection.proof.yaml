@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The first formula holds. Let $\tau$ be the minimum of $t$ and the first time with $B=a$. This is a stopping time. Let $W_s=B_{\tau+s}-B_\tau$. By [[prob.brownian.markov]] $W$ is independent of $\mathcal F_\tau$, and so are $-W$ and $\tau$. As $W$ and $-W$ have the same distribution, $(\tau,W)$ and $(\tau,-W)$ have the same one. If $M_t\ge a$, then $B_\tau=a$ and $B_t=a+W_{t-\tau}$, and $W_{t-\tau}\le b-a$ occurs with the same probability as $-W_{t-\tau}\le b-a$. The last condition is $B_t\ge2a-b$. As $2a-b\ge a$, it implies $M_t\ge a$.
+  *Step 1.* The first formula holds. Let $\tau$ be the minimum of $t$ and the first time with $B=a$. This is a stopping time. Let $W_s=B_{\tau+s}-B_\tau$. By [[prob.brownian.markov]] $W$ is a Brownian motion that is independent of $\mathcal F_\tau$. So $W$ and $-W$ are both independent of $\tau$. As $W$ and $-W$ have the same distribution, $(\tau,W)$ and $(\tau,-W)$ have the same one. As $P(B_t=a)=0$, the events $M_t\ge a$ and $\tau<t$ differ only by an event of probability $0$. If $M_t\ge a$, then $B_\tau=a$ and $B_t=a+W_{t-\tau}$, and $W_{t-\tau}\le b-a$ occurs with the same probability as $-W_{t-\tau}\le b-a$. The last condition is $B_t\ge2a-b$. As $2a-b\ge a$, it implies $M_t\ge a$.
 
-  *Step 2.* The other claims hold. With $b=a$ the first formula gives $P(M_t\ge a,B_t\le a)=P(B_t\ge a)$. Also $P(M_t\ge a,B_t>a)=P(B_t>a)=P(B_t\ge a)$. Add both. For $t\to\infty$ the probability $P(|B_t|\ge a)=P(|B_1|\ge\frac a{\sqrt t})$ tends to $1$. So each $a>0$ is reached almost surely, and by symmetry each $a<0$. $\blacksquare$
+  *Step 2.* The other claims hold. With $b=a$ the first formula gives $P(M_t\ge a,B_t\le a)=P(B_t\ge a)$. Also $P(M_t\ge a,B_t>a)=P(B_t>a)=P(B_t\ge a)$. Add both. For $t\to\infty$ the probability $P(|B_t|\ge a)=P(|B_1|\ge\frac a{\sqrt t})$, by [[prob.brownian.scaling]], tends to $1$. So each $a>0$ is reached almost surely, and by symmetry each $a<0$. So almost surely all integers are reached, and by the intermediate value theorem all real numbers. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -23,6 +23,9 @@ requires:
 - atom: prob.brownian.markov
   capability: apply
   reason: Reflect the motion after the first visit.
+- atom: prob.brownian.scaling
+  capability: apply
+  reason: Compare the motion at the time $t$ with the motion at the time $1$.
 parts:
 - id: idea
   title: The idea
@@ -37,3 +40,11 @@ steps:
   title: The maximum
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Brownian/Reflection.lean
+  declaration: Arche.Lessons.Brownian.Reflection.reflection
+  scope: All claims for a real Brownian motion with almost surely continuous paths, the last one as "almost surely
+    all real numbers are reached at once". B is first changed on a set of probability 0 so that all paths are continuous
+    (for F_t and the stopping time), and the formulas are carried back. Step 1 is the prose with (τ,W) and (τ,-W);
+    "M_t ≥ a" is replaced by τ < t, which differs only by an event of probability 0. M_t is defined as a supremum,
+    and almost surely it is a maximum for all t.

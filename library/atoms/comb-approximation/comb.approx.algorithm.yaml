@@ -1,0 +1,37 @@
+id: comb.approx.algorithm
+kind: definition
+cluster: comb-approximation
+status: draft
+title: A solution with a guarantee
+gist: An approximation algorithm is fast and never misses the best value by more than a fixed factor.
+body: |-
+  In an *optimisation problem* each input $I$ has a finite nonempty set of *solutions*, and each solution $S$ has a *value* $c(S)\ge0$. One looks for a solution with the smallest value, or for one with the largest value. The best value is called $\operatorname{opt}(I)$.
+
+  Let $\alpha\ge1$. An algorithm for a problem of the first kind is an *$\alpha$-approximation* if it finds in polynomial time, for each input $I$, a solution $S$ with
+  $$c(S)\le\alpha\operatorname{opt}(I).$$
+  For a problem of the second kind let $0<\beta\le1$. The algorithm is a *$\beta$-approximation* if it finds in polynomial time a solution $S$ with $c(S)\ge\beta\operatorname{opt}(I)$. The numbers $\alpha$ and $\beta$ may also depend on the size of the input.
+
+  *How can one know this without knowing the best value?*
+
+  For a hard problem no fast way to compute $\operatorname{opt}(I)$ is known. So one uses a second number $b(I)$ that is easy to understand and that is certainly not larger than $\operatorname{opt}(I)$. If the algorithm achieves $c(S)\le\alpha\,b(I)$, then $c(S)\le\alpha\operatorname{opt}(I)$. The choice of this bound is usually the main idea. For the largest value one needs a number that is not smaller than $\operatorname{opt}(I)$.
+
+  *A guarantee is not an average*
+
+  The inequality must hold for every input. To show that a rule has no guarantee with the factor $\alpha$, one input is enough.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.machine
+  capability: read
+  reason: Know what polynomial time means.
+relations:
+- relation: contrasts-with
+  target: prob.finite.max-cut
+  reason: There a cut is compared with the number of all edges and not with the best cut.
+parts:
+- id: how-can-one-know-this-without-knowing-the-best-value
+  title: How can one know this without knowing the best value?
+- id: a-guarantee-is-not-an-average
+  title: A guarantee is not an average

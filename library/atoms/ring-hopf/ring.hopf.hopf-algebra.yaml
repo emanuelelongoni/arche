@@ -1,0 +1,27 @@
+id: ring.hopf.hopf-algebra
+kind: definition
+cluster: ring-hopf
+status: draft
+title: Bialgebras and Hopf algebras
+gist: A Hopf algebra is an algebra and a coalgebra whose structures fit together, with a map that plays the role
+  of the inverse.
+body: |-
+  A *bialgebra* over a field $k$ is an algebra $H$ that is also a coalgebra, such that $\Delta:H\to H\otimes H$ and $\varepsilon:H\to k$ are homomorphisms of algebras. In $H\otimes H$ one multiplies by $(a\otimes b)(c\otimes d)=ac\otimes bd$. So
+  $$\Delta(ab)=\sum a_1b_1\otimes a_2b_2,\quad\Delta(1)=1\otimes1,\quad\varepsilon(ab)=\varepsilon(a)\varepsilon(b),\quad\varepsilon(1)=1.$$
+
+  A *Hopf algebra* is a bialgebra $H$ with a linear map $S:H\to H$, the *antipode*, such that for all $h\in H$
+  $$\sum S(h_1)h_2=\varepsilon(h)1=\sum h_1S(h_2).$$
+
+  A *homomorphism* of bialgebras is a homomorphism of algebras $f$ with $\Delta(f(h))=\sum f(h_1)\otimes f(h_2)$ and $\varepsilon(f(h))=\varepsilon(h)$.
+
+  Let $G$ be a group. The *group algebra* $k[G]$ has the elements of $G$ as a basis, and they are multiplied as in $G$. With
+  $$\Delta(g)=g\otimes g,\qquad\varepsilon(g)=1,\qquad S(g)=g^{-1}\qquad(g\in G)$$
+  it is a Hopf algebra. Each rule has to be checked only for the elements of the basis, and there it is clear.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.coalgebra
+  capability: read
+  reason: Know the comultiplication and its notation.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For a prime ideal $P\ne0$ let $v_P(I)$ be the exponent of $P$ in the factorisation of $I$. Then $v_P(I+J)=\min(v_P(I),v_P(J))$ and $v_P(I\cap J)=\max(v_P(I),v_P(J))$. By [[ring.valuations.dedekind]] $I\subseteq J$ is equivalent to $v_P(I)\ge v_P(J)$ for all $P$. The ideal $I+J$ is the smallest one that contains $I$ and $J$, so its exponents are the largest ones that are at most both. The argument for $I\cap J$ is the same with the order reversed.
+  *Step 1.* For a prime ideal $P\ne0$ the exponents $v_P$ of $P$ in the factorisations satisfy $v_P(I+J)=\min(v_P(I),v_P(J))$ and $v_P(I\cap J)=\max(v_P(I),v_P(J))$. By [[ring.valuations.dedekind]] $I\subseteq J$ is equivalent to $v_P(I)\ge v_P(J)$ for all $P$. The ideal $I+J$ is the smallest one that contains $I$ and $J$, so its exponents are the largest ones that are at most both. The argument for $I\cap J$ is the same with the order reversed.
 
   *Step 2.* Both equations hold. For integers $a,b,c$ we have $\min(a,b)+\max(a,b)=a+b$ and $\max(a,\min(b,c))=\min(\max(a,b),\max(a,c))$. For the second one note that both sides are $a$ if $a\ge\min(b,c)$, and otherwise $\min(b,c)$. Ideals with the same exponents are equal. $\blacksquare$
 source:
@@ -30,10 +30,18 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For a prime ideal $P\ne0$ let $v_P(I)$ be the exponent of $P$ in the factorisation of $I$.
+  output: For a prime ideal $P\ne0$ the exponents $v_P$ of $P$ in the factorisations satisfy $v_P(I+J)=\min(v_P(I),v_P(J))$
+    and $v_P(I\cap J)=\max(v_P(I),v_P(J))$.
   title: Exponents
 - id: s2
   output: Both equations hold.
   title: The two equations
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Valuations/Lcm.lean
+  declaration: Arche.Lessons.Valuations.Lcm.lcm
+  scope: For nonzero ideals I, J, L of a Dedekind domain, (I+J)(I∩J) = IJ and I∩(J+L) = (I∩J)+(I∩L). The exponents
+    are the multiplicities in the factorisation given by the certificate of ring.valuations.dedekind. As in the
+    prose, inclusion becomes an inequality of exponents, the sum and the intersection get the minimum and the maximum
+    because they are the smallest and the largest such ideals, and two equations of integers finish the proof.

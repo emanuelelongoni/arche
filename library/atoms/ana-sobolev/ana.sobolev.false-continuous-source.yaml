@@ -1,0 +1,24 @@
+id: ana.sobolev.false-continuous-source
+kind: refuted-claim
+cluster: ana-sobolev
+status: draft
+title: A continuous right side does not give two continuous derivatives
+gist: The gain of two derivatives is true for square integrable derivatives and false for continuous ones.
+body: Let $U\subseteq\mathbb R^2$ be open, let $F:U\to\mathbb R$ be continuous, and let $u:U\to\mathbb R$ be continuous
+  with $-\Delta u=F$ in the sense of distributions. Then $u$ has continuous partial derivatives up to the order
+  $2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know the equation in the sense of distributions.
+relations:
+- relation: contrasts-with
+  target: ana.sobolev.interior-regularity
+  reason: There smoothness is measured in the mean, and two derivatives are gained.
+- relation: contrasts-with
+  target: ana.multipliers.eg-second-derivatives
+  reason: There the exponent is strictly between one and infinity.

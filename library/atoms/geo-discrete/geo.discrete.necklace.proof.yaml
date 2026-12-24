@@ -16,7 +16,13 @@ body: |-
 
   *Step 1.* One can cut the interval at most $k$ times and distribute the pieces such that both thieves obtain the same length of each kind. For $u\in S^k\subset\mathbb R^{k+1}$ divide $[0,n]$ from left to right into intervals of the lengths $nu_0^2,\ldots,nu_k^2$. The first thief gets the $j$-th one if $u_j>0$, and the second one if $u_j<0$. Let $g_i(u)$ be the length of the $i$-th kind for the first thief minus that for the second one. This is continuous, since a piece whose coordinate changes its sign has the length $0$ at this moment. Also $g_i(-u)=-g_i(u)$. By [[geo.discrete.borsuk-ulam]] there is $u$ with $g_i(u)=g_i(-u)$, so $g_i(u)=0$, for $i=1,\ldots,k$.
 
-  *Step 2.* The cuts can be moved to places between beads. Among all fair divisions with at most $k$ cuts take one with the smallest number of cuts inside beads. Suppose that there is a cut inside a bead of the $i$-th kind. The length of this kind for the first thief is half of an even number, so it is an integer. If there were no other cut inside a bead of this kind, it would not be an integer. So there is a second one. Move the first of the two cuts by a small amount, and the second one in the direction in which it repairs the change. All other lengths stay the same. Continue until one of the two reaches the end of its bead, or until it meets another cut in the same bead. In the second case the piece between them has disappeared, its neighbours belong to the same thief, and both cuts can be removed. In each case there are now fewer cuts inside beads, a contradiction. $\blacksquare$
+  *Step 2.* The cuts can be moved to places between beads. Among all fair divisions with at most $k$ cuts take one with the smallest number of cuts inside beads. Leave out pieces of length $0$ and cuts between two pieces of the same thief. Then the cuts lie at different places, and the owner changes at each cut. Suppose that there is a cut inside a bead of the $i$-th kind. The length of this kind for the first thief is half of an even number, so it is an integer. If there were no other cut inside a bead of this kind, it would not be an integer. So there is a second one.
+
+  If two of these cuts are inside the same bead, take the last two in it and move both to the right by the same amount, until the last one reaches the end of the bead. The piece between them keeps its length. The piece before it grows by as much as the piece after it shrinks inside the bead, and these two pieces belong to the same thief. So the division stays fair.
+
+  Otherwise there are single cuts inside two different beads of the $i$-th kind. Move the first one to the right, and the second one in the direction in which it repairs the change, by the same amount. Continue until one of the two reaches an end of its bead. They meet no other cut on the way, and all other lengths stay the same.
+
+  In both cases there are now fewer cuts inside beads, a contradiction. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -41,3 +47,13 @@ steps:
   title: Cuts between beads
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/DiscreteGeometry/Necklace.lean
+  declaration: Arche.Lessons.DiscreteGeometry.Necklace.necklace
+  scope: 'The full statement for a necklace of n beads coloured with k >= 1 kinds, an even number of each kind:
+    at most k places between beads and a distribution that is constant between these cuts give both thieves equally
+    many beads of each kind. Step 1 is that of the prose: squares of coordinates as lengths, signs as owners, continuity
+    where a sign changes, and the theorem of Borsuk and Ulam imported from its certificate. Step 2 takes a fair
+    division with fewest cuts inside beads and moves two of them; if two cuts lie in one bead, the last two are
+    moved together to its end, and otherwise two single cuts in different beads of one kind are moved, as in the
+    prose. A division is described by the places at which the owner changes.'

@@ -1,0 +1,62 @@
+id: x.geo.integral.box-in-box.solution
+kind: solution
+cluster: geo-integral
+status: draft
+title: Thicken both boxes
+gist: Around both boxes take all points within a large distance, and compare the volumes.
+body: |-
+  *The answer*
+
+  (a) $ab+bc+ca\le a'b'+b'c'+c'a'$, because the surface area of the inner box is no larger than that of the outer box.
+
+  (b) $a+b+c\le a'+b'+c'$, because the volume of the points within a large distance $r$ from a box contains the term $\pi(a+b+c)r^2$, and for the inner box this volume is no larger than for the outer box.
+
+  *The argument*
+
+  *Step 1.* We have $ab+bc+ca\le a'b'+b'c'+c'a'$. Both boxes are convex bodies. By [[geo.integral.nested]] $2(ab+bc+ca)\le2(a'b'+b'c'+c'a')$.
+
+  *Step 2.* For $r>0$ the set $R_r$ of all points with a distance of at most $r$ from $R=[0,a]\times[0,b]\times[0,c]$ has the volume
+  $$V(R_r)=abc+2(ab+bc+ca)\,r+\pi(a+b+c)\,r^2+\frac{4\pi}3r^3.$$
+  We divide $R_r$ by the position of the nearest point of $R$, which one finds in each coordinate separately. The points of $R$ have the volume $abc$. The points for which exactly one coordinate lies outside its interval form six boxes with the height $r$ over the faces, with the volume $2(ab+bc+ca)r$. The points for which exactly two coordinates lie outside form a quarter of a cylinder of radius $r$ at each of the twelve edges. There are four edges of each length, so their volume is $\pi r^2(a+b+c)$. The points for which all three coordinates lie outside form an eighth of a ball at each of the eight corners.
+
+  *Step 3.* We have $a+b+c\le a'+b'+c'$. A motion does not change the volume. If the first box lies in the second one, the points within the distance $r$ from the first box lie within the distance $r$ from the second one. So by the second step for all $r>0$
+  $$abc+2(ab+bc+ca)\,r+\pi(a+b+c)\,r^2\le a'b'c'+2(a'b'+b'c'+c'a')\,r+\pi(a'+b'+c')\,r^2.$$
+  Divide by $\pi r^2$ and let $r\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.integral.box-in-box
+requires:
+- atom: geo.integral.nested
+  capability: apply
+  reason: Compare the surface areas of the boxes.
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Divide the points near a box by their nearest points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $ab+bc+ca\le a'b'+b'c'+c'a'$.
+  title: Surfaces ;
+- id: s2
+  output: For $r>0$ the set $R_r$ of all points with a distance of at most $r$ from $R=[0,a]\times[0,b]\times[0,c]$
+    has the volume $V(R_r)=abc+2(ab+bc+ca)\,r+\pi(a+b+c)\,r^2+\frac{4\pi}3r^3$.
+  title: The volume of the thickened box ;
+- id: s3
+  output: We have $a+b+c\le a'+b'+c'$.
+  title: Large distances
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/BoxInBox.lean
+  declaration: Arche.Lessons.IntegralGeometry.BoxInBox.box_in_box
+  scope: The two boxes are the images of boxes with edges parallel to the axes under arbitrary distance-preserving
+    bijections of space; all edges are positive. Part (a) compares the surface areas 2(ab+bc+ca). For part (b) the
+    volume of the points within r of a box is proved by dividing the points, one coordinate after the other, by
+    whether the coordinate lies in its interval; the parts outside are put together to an interval, a disc and a
+    ball. The polynomial inequality is divided by πr² and r tends to infinity.

@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-146 atoms that the proposed readings need and the library does not hold: 108 statement, 16 definition, 7 example, 8 proof, 2 construction, 2 refuted-claim, 2 comparison, 1 explanation.
+144 atoms that the proposed readings need and the library does not hold: 107 statement, 16 definition, 6 example, 8 proof, 2 construction, 2 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -80,7 +80,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-126 atoms.
+124 atoms.
 
 ### Groups
 
@@ -224,13 +224,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | The rank of three curves computed by descent: $0$, $1$ and $2$ | Why do finitely many points generate all? | The second and third reading prove finiteness and never compute a group. |
 | statement | Hasse's bound $\|\#E(\mathbb{F}_p) - p - 1\|\le 2\sqrt p$ for every elliptic curve | How many points are there modulo a prime? | The library counts points for special curves; the general bound is what cryptography and modularity use. |
 | statement | On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the primes | Which forms have multiplicative coefficients? | nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent. |
-
-### Combinatorics
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The theorem of Robertson and Seymour (quoted) with the case of trees by Kruskal | How much is a graph like a tree? | logic-termination/3 proves the case of trees; the two trees of the library do not know each other. |
-| example | An explicit family of expanders (Margulis or a zig-zag product) with a bound for the gap | What does electricity know about spanning trees? | Expanders are used and none is shown. |
 
 ### Probability
 

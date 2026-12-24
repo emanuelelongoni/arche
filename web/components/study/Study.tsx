@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { start } from "../../lib/account/sync";
 import { gardenSpace, pageSpace, titleOf, type Garden, type Space } from "../../lib/study/space";
 import { Layer } from "./Layer";
 
@@ -9,9 +10,10 @@ import { Layer } from "./Layer";
 export function Study() {
   const path = usePathname();
   const [over, set] = useState<{ path: string; space: Space; host: HTMLElement; title: string } | null>(null);
+  useEffect(start, []);
   useEffect(() => {
     set(null);
-    if (path.startsWith("/board/") || path === "/desk") return;
+    if (path.startsWith("/board/") || path === "/desk" || path === "/account") return;
     // After the page has been put in place, and its title with it.
     const wait = setTimeout(() => {
       const stage = document.querySelector<HTMLElement>(".plant__stage");

@@ -3,7 +3,7 @@ import "server-only";
 // environment variables; where one is missing, as on a laptop, the site works without accounts.
 import { createHmac } from "node:crypto";
 import { createNeonAuth } from "@neon/auth/next/server";
-import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
+import { neon, neonConfig, type NeonQueryFunction } from "@neondatabase/serverless";
 
 const NEEDED = ["DATABASE_URL", "NEON_AUTH_BASE_URL"];
 /** The names of the settings that are missing or cannot be right. Never their values. */
@@ -25,9 +25,31 @@ export const auth = () => (made ??= createNeonAuth({ baseUrl: process.env.NEON_A
 
 export async function reader(): Promise<{ id: string; email: string } | null> {
   if (missing().length) return null;
-  const { data } = await auth().getSession();
+  const { data, error } = await auth().getSession();
+  // Being out of reach is not the same as being signed out.
+  if (error && ![401, 403].includes(error.status)) throw new Error("The accounts do not answer.");
   return data?.user ? { id: data.user.id, email: data.user.email } : null;
 }
 
+// Only the tests set this: their database stands on this machine.
+if (process.env.ARCHE_TEST_SQL) neonConfig.fetchEndpoint = process.env.ARCHE_TEST_SQL;
 let asked: NeonQueryFunction<false, false> | null = null;
 export const sql = () => (asked ??= neon(process.env.DATABASE_URL!));
+
+let tables: Promise<unknown> | null = null;
+/** The tables, made at the first use. `body` is null for a record that was thrown away. */
+export const ready = () =>
+  (tables ??= sql()
+    .transaction([
+      sql()`select pg_advisory_xact_lock(7381)`,
+      sql()`create table if not exists study_readers (reader text primary key, version bigint not null)`,
+      sql()`create table if not exists study_papers (
+        reader text not null references study_readers on delete cascade, id text not null,
+        version bigint not null, body json, size int not null, stored timestamptz not null default now(),
+        primary key (reader, id))`,
+      sql()`create index if not exists study_papers_news on study_papers (reader, version)`,
+    ])
+    .catch((e: unknown) => {
+      tables = null;
+      throw e;
+    }));

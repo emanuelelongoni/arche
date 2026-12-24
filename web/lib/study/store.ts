@@ -1,10 +1,12 @@
 "use client";
-// What the reader writes: kept in this browser until there are accounts. Everything is a record
-// with an id that says what it is: "page:/read/…" for what is written on a page, "board:…" for a
-// whiteboard, "answer:<id of the question>" for an answer, "kept:/read/…" for a place kept.
-import { useCallback, useEffect, useState } from "react";
-import { join, upgrade, VERSION } from "./backup";
-
+// What the reader writes. It is kept in this browser first, so that writing never waits for a
+// connection; for someone signed in, lib/account/sync.ts then keeps it the same in their account.
+// Everything is a record with an id that says what it is: "page:/read/…" for what is written on a
+// page, "board:…" for a whiteboard, "answer:<id of the question>" for an answer, "kept:/read/…" for
+// a place kept.
+import { useCallback, useEffect, useRef, useState } from "react";
+import { isWorth, join, merge, reuse, sameWork, upgrade, VERSION } from "./backup";
+import type { Reply, Sent } from "../account/papers";
 /** x, y and pressure. */
 export type Pt = [number, number, number];
 export type Ink = "ink" | "canopy" | "clay";
@@ -70,39 +72,110 @@ export const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(9)),
 export const blank = (id: string, title: string): Paper => ({ v: VERSION, id, title, strokes: [], things: [], made: Date.now(), changed: Date.now() });
 export { isEmpty } from "./backup";
 
-let opened: IDBDatabase | null = null;
-let opening: Promise<IDBDatabase> | null = null;
-const open = () =>
-  (opening ??= new Promise((yes, no) => {
-    const r = indexedDB.open("arche-study", 1);
-    r.onupgradeneeded = () => r.result.createObjectStore("papers", { keyPath: "id" });
-    r.onsuccess = () => yes((opened = r.result));
-    r.onerror = () => no(r.error);
-  }));
-async function run<T>(mode: IDBTransactionMode, f: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
-  const db = await open();
-  return new Promise((yes, no) => {
-    const r = f(db.transaction("papers", mode).objectStore("papers"));
-    r.onsuccess = () => yes(r.result);
+// ── Whose work it is ──────────────────────────────────────────────────────────────────────────
+
+export interface Reader {
+  id: string;
+  email: string;
+}
+const WHO = "arche-reader";
+const NOBODY = "arche-study";
+const nameFor = (r: Reader | null) => (r ? `${NOBODY}.${r.id}` : NOBODY);
+/** Who is signed in here, as this browser remembers it, also without a connection. Fixed until the page is loaded again. */
+export const reader: Reader | null = (() => {
+  if (typeof window === "undefined") return null;
+  try {
+    const r = JSON.parse(localStorage.getItem(WHO) ?? "null") as Reader | null;
+    return r && typeof r.id === "string" && typeof r.email === "string" ? r : null;
+  } catch {
+    return null;
+  }
+})();
+
+// ── The database of the browser ───────────────────────────────────────────────────────────────
+
+/**
+ * Each account has a database of its own, so that two people at one computer never mix, and what is
+ * written by nobody in particular has another. An account's has two more stores: "todo", the ids
+ * changed here and not yet sent, and "synced", each record as the account last had it, with its
+ * version. Under the id "" that store keeps how far this browser has read.
+ */
+const connect = (name: string, kept: boolean) =>
+  new Promise<IDBDatabase>((yes, no) => {
+    const r = indexedDB.open(name, 1);
+    r.onupgradeneeded = () => {
+      r.result.createObjectStore("papers", { keyPath: "id" });
+      if (kept) for (const s of ["todo", "synced"]) r.result.createObjectStore(s, { keyPath: "id" });
+    };
+    r.onsuccess = () => {
+      r.result.onversionchange = () => r.result.close();
+      yes(r.result);
+    };
     r.onerror = () => no(r.error);
   });
+let opened: IDBDatabase | null = null;
+let opening: Promise<IDBDatabase> | null = null;
+const open = () => (opening ??= connect(nameFor(reader), !!reader).then((db) => (opened = db)));
+const ask = <T>(r: IDBRequest<T>) => new Promise<T>((yes, no) => ((r.onsuccess = () => yes(r.result)), (r.onerror = () => no(r.error))));
+const STORES = reader ? ["papers", "todo", "synced"] : ["papers"];
+
+/** All of it is done or none. */
+async function work<T>(f: (t: IDBTransaction) => Promise<T>, db?: IDBDatabase): Promise<T> {
+  const t = (db ?? (await open())).transaction(db ? ["papers"] : STORES, "readwrite");
+  const done = new Promise<void>((yes, no) => {
+    t.oncomplete = () => yes();
+    t.onabort = () => no(t.error);
+  });
+  // Seen below; without this a failure inside f would be reported twice.
+  done.catch(() => {});
+  let out: T;
+  try {
+    out = await f(t);
+  } catch (e) {
+    try {
+      t.abort();
+    } catch {}
+    throw e;
+  }
+  await done;
+  return out;
 }
+/** The ids given have changed here, and the account has to hear of it. */
+const owe = (t: IDBTransaction, ...ids: string[]) => {
+  if (reader) for (const id of ids) t.objectStore("todo").put({ id });
+};
+const put = (t: IDBTransaction, ...papers: Paper[]) => {
+  for (const p of papers) t.objectStore("papers").put(p);
+  owe(t, ...papers.map((p) => p.id));
+};
+
+// ── Telling whoever shows it ──────────────────────────────────────────────────────────────────
 
 const told = new Set<() => void>();
 const tell = () => told.forEach((f) => f());
 let channel: BroadcastChannel | null = null;
 if (typeof BroadcastChannel !== "undefined" && typeof window !== "undefined") {
   channel = new BroadcastChannel("arche-study");
-  channel.onmessage = () => (refresh(), tell());
+  channel.onmessage = (e) => (e.data === "reader" ? location.reload() : (refresh(), tell()));
 }
 const tellAll = () => (tell(), channel?.postMessage(1));
+let wanted = () => {};
+/** Calls f whenever something here has to be sent to the account. */
+export const onOwed = (f: () => void) => void (wanted = f);
 
-export const load = (id: string) => run<Paper | undefined>("readonly", (s) => s.get(id)).then((p) => p && upgrade(p));
-export const all = () => run<Paper[]>("readonly", (s) => s.getAll()).then((x) => x.map(upgrade));
+// ── Reading and writing ───────────────────────────────────────────────────────────────────────
+
+const read = async () => (await open()).transaction("papers").objectStore("papers");
+export const load = async (id: string) => {
+  const p = await ask<Paper | undefined>((await read()).get(id));
+  return p && upgrade(p);
+};
+export const all = async () => (await ask<Paper[]>((await read()).getAll())).map(upgrade);
+const stamped = (p: Paper): Paper => ({ ...p, v: VERSION, changed: Date.now() });
+const saved = () => (tellAll(), lasting(), wanted());
 export async function save(p: Paper) {
-  await run("readwrite", (s) => s.put({ ...p, v: VERSION, changed: Date.now() }));
-  tellAll();
-  lasting();
+  await work(async (t) => put(t, stamped(p)));
+  saved();
 }
 let asked = false;
 /** Asks the browser, once, not to clear this away by itself when it is short of space. It may refuse. */
@@ -113,27 +186,22 @@ function lasting() {
 }
 /** Brings back a copy, all of it or none, and says how many records it changed. */
 export async function restore(copy: Paper[]): Promise<number> {
-  const db = await open();
-  const n = await new Promise<number>((yes, no) => {
-    const work = db.transaction("papers", "readwrite");
-    const s = work.objectStore("papers");
-    let changed = 0;
-    const r = s.getAll();
-    r.onsuccess = () => {
-      const back = join((r.result as Paper[]).map(upgrade), copy);
-      changed = back.length;
-      back.forEach((p) => s.put(p));
-    };
-    work.oncomplete = () => yes(changed);
-    work.onabort = work.onerror = () => no(work.error);
+  const n = await work(async (t) => {
+    const back = join((await ask<Paper[]>(t.objectStore("papers").getAll())).map(upgrade), copy);
+    put(t, ...back);
+    return back.length;
   });
-  if (n) refresh(), tellAll();
-  lasting();
+  if (n) refresh();
+  saved();
   return n;
 }
 export async function remove(id: string) {
-  await run("readwrite", (s) => s.delete(id));
+  await work(async (t) => {
+    t.objectStore("papers").delete(id);
+    owe(t, id);
+  });
   tellAll();
+  wanted();
 }
 
 /** Everything written, newest first, and again whenever something is saved here or in another window. */
@@ -148,38 +216,74 @@ export function useAll(): Paper[] | null {
   return papers;
 }
 
-/** A record in use. Whoever shows it shares it, so that a title and the writing under it are one thing. */
+// ── A record in use ───────────────────────────────────────────────────────────────────────────
+
+/** Whoever shows a record shares it, so that a title and the writing under it are one thing. */
 interface Shared {
   now: Paper | null;
+  /** As it was last read or stored: what has changed since then was written here. */
+  last: Paper | undefined;
   wait: number;
   users: Set<(p: Paper) => void>;
+  /** Those who have to know what came from elsewhere: the record before and after it. */
+  outside: Set<Outside>;
 }
+type Outside = (before: Paper, after: Paper) => void;
 const shared = new Map<string, Shared>();
-const flush = (s: Shared) => {
+const show = (s: Shared, p: Paper) => ((s.now = p), s.users.forEach((f) => f(p)));
+
+/** Shows what came from another window or another device. */
+function arrive(s: Shared, p: Paper) {
+  const before = s.now!;
+  const after = reuse(before, p);
+  s.outside.forEach((f) => f(before, after));
+  show(s, after);
+}
+
+/** Stores what was written here. If the record has changed underneath, by another window or another device, both are kept. */
+async function flush(s: Shared) {
   if (!s.wait || !s.now) return;
   clearTimeout(s.wait);
   s.wait = 0;
-  void save(s.now);
-};
+  const mine = s.now;
+  const { last } = s;
+  // Set at once: the next change may be stored before this one is done.
+  const next = (s.last = s.now = stamped(mine));
+  const [out, ...others] = await work(async (t) => {
+    const there = await ask<Paper | undefined>(t.objectStore("papers").get(mine.id));
+    const all = there && there.changed !== last?.changed ? merge(last, next, upgrade(there)) : ([next] as const);
+    const done = [all[0] === next ? next : stamped(all[0]), ...all.slice(1)];
+    put(t, ...done);
+    return done;
+  });
+  // Whatever was stored after this has found the other's writing there and put it together itself.
+  if (out !== next && s.last === next) {
+    s.last = out;
+    arrive(s, s.now === next ? out : merge(next, { ...s.now, changed: Date.now() }, out)[0]);
+  }
+  if (others.length || out !== next) refresh();
+  saved();
+}
 /** As the page goes, nothing that waits for a promise is done any more: the request is made at once. */
 const leave = () =>
   shared.forEach((s) => {
-    if (!s.wait || !s.now || !opened) return flush(s);
+    if (!s.wait || !s.now || !opened) return void flush(s);
     clearTimeout(s.wait);
     s.wait = 0;
-    const t = opened.transaction("papers", "readwrite");
-    t.objectStore("papers").put({ ...s.now, v: VERSION, changed: Date.now() });
-    t.oncomplete = tellAll;
+    s.last = s.now = stamped(s.now);
+    const t = opened.transaction(STORES, "readwrite");
+    put(t, s.now);
+    t.oncomplete = () => (tellAll(), wanted());
     t.commit();
   });
-/** A record in use here may have been written on in another window: without this, the next stroke here would undo what was done there. */
+/** A record in use here may have been written on in another window or on another device. */
 function refresh() {
   shared.forEach((s, id) => {
-    if (s.wait) return;
     void load(id).then((p) => {
-      if (!p || s.wait || !s.now) return;
-      s.now = p;
-      s.users.forEach((f) => f(p));
+      if (!p || !s.now || p.changed === s.last?.changed) return;
+      const next = s.wait ? merge(s.last, { ...s.now, changed: Date.now() }, p)[0] : p;
+      s.last = p;
+      arrive(s, next);
     });
   });
 }
@@ -190,25 +294,30 @@ if (typeof window !== "undefined") {
 }
 
 /** One record, saved a moment after each change, and at once when the page is left. Nothing is saved until something is written. */
-export function usePaper(id: string, title: string): [Paper | null, (change: (p: Paper) => Paper) => void] {
+export function usePaper(id: string, title: string, outside?: Outside): [Paper | null, (change: (p: Paper) => Paper) => void] {
   const [paper, set] = useState<Paper | null>(null);
+  const heard = useRef(outside);
+  heard.current = outside;
   useEffect(() => {
     let s = shared.get(id);
     if (!s) {
-      const made: Shared = { now: null, wait: 0, users: new Set() };
+      const made: Shared = { now: null, last: undefined, wait: 0, users: new Set(), outside: new Set() };
       shared.set(id, (s = made));
       void load(id).then((p) => {
-        made.now = p ?? blank(id, title);
-        made.users.forEach((f) => f(made.now!));
+        made.last = p;
+        show(made, p ?? blank(id, title));
       });
     }
     const mine = s;
+    const hear: Outside = (a, b) => heard.current?.(a, b);
     mine.users.add(set);
+    mine.outside.add(hear);
     set(mine.now);
     return () => {
       mine.users.delete(set);
+      mine.outside.delete(hear);
       if (mine.users.size) return;
-      flush(mine);
+      void flush(mine);
       shared.delete(id);
     };
     // The title is only for a record that does not exist yet.
@@ -218,12 +327,131 @@ export function usePaper(id: string, title: string): [Paper | null, (change: (p:
     (f: (p: Paper) => Paper) => {
       const s = shared.get(id);
       if (!s?.now) return;
-      s.now = f(s.now);
-      s.users.forEach((u) => u(s.now!));
+      show(s, f(s.now));
       clearTimeout(s.wait);
-      s.wait = window.setTimeout(() => flush(s), 350);
+      s.wait = window.setTimeout(() => void flush(s), 350);
     },
     [id],
   );
   return [paper, change];
+}
+
+// ── The account's side; only lib/account/sync.ts calls these ──────────────────────────────────
+
+interface Synced {
+  id: string;
+  version: number;
+  paper?: Paper | null;
+}
+/** As many characters as go into one request. They shrink to about a third on the way. */
+const LOAD = 6_000_000;
+
+/** What has to be sent next, and how far this browser has read. Leaves out the ids given. */
+export const owed = (without: Set<string>): Promise<{ since: number; send: Sent[] }> =>
+  work(async (t) => {
+    const synced = t.objectStore("synced");
+    const since = (await ask<Synced | undefined>(synced.get("")))?.version ?? 0;
+    const send: Sent[] = [];
+    let size = 0;
+    for (const id of (await ask(t.objectStore("todo").getAllKeys())) as string[]) {
+      if (without.has(id)) continue;
+      const p = await ask<Paper | undefined>(t.objectStore("papers").get(id));
+      const was = await ask<Synced | undefined>(synced.get(id));
+      if (!was?.paper && (!p || !isWorth(p))) {
+        t.objectStore("todo").delete(id);
+        continue;
+      }
+      size += p ? JSON.stringify(p).length : 0;
+      if (send.length && (size > LOAD || send.length === 200)) break;
+      send.push({ id, version: was?.version ?? 0, paper: p ? upgrade(p) : null });
+    }
+    return { since, send };
+  });
+
+/** Takes in what the account answered. What was written here in the meantime is never lost to it. */
+export async function settle(sent: Sent[], reply: Reply): Promise<void> {
+  const changed = await work(async (t) => {
+    const [papers, todo, synced] = STORES.map((s) => t.objectStore(s));
+    const here = async (id: string) => {
+      const p = await ask<Paper | undefined>(papers.get(id));
+      return p && upgrade(p);
+    };
+    for (const { id, version } of reply.taken) {
+      const { paper } = sent.find((x) => x.id === id)!;
+      synced.put({ id, version, paper });
+      const now = await here(id);
+      if (paper ? now && sameWork(now, paper) : !now) todo.delete(id);
+    }
+    let changed = false;
+    for (const { id, version, paper: got } of reply.papers) {
+      const was = await ask<Synced | undefined>(synced.get(id));
+      if (was && was.version >= version) continue;
+      const paper = got && upgrade(got);
+      const now = await here(id);
+      const mine = !!(await ask(todo.get(id)));
+      synced.put({ id, version, paper });
+      if (!mine || (paper && now && sameWork(now, paper))) {
+        if (paper) papers.put(paper);
+        else papers.delete(id);
+        todo.delete(id);
+        changed ||= !now || !paper || now.changed !== paper.changed;
+      } else if (!now) {
+        // Thrown away here. If it was written on elsewhere since, it comes back.
+        if (!paper) todo.delete(id);
+        else if (!was?.paper || !sameWork(paper, was.paper)) (papers.put(paper), todo.delete(id), (changed = true));
+      } else if (paper) {
+        const [p, ...others] = merge(was?.paper ?? undefined, now, paper);
+        put(t, sameWork(p, now) ? now : stamped(p), ...others);
+        changed = true;
+      }
+    }
+    synced.put({ id: "", version: reply.cursor });
+    return changed;
+  });
+  if (changed) (refresh(), tellAll());
+}
+export const owes = async () => (await ask((await open()).transaction("todo").objectStore("todo").count())) > 0;
+
+// ── Coming and going ──────────────────────────────────────────────────────────────────────────
+
+/** From here on this browser works for that reader, or for nobody. Every window starts again; the caller does so for its own. */
+export async function become(r: Reader | null, forget = false) {
+  leave();
+  if (r) localStorage.setItem(WHO, JSON.stringify(r));
+  else localStorage.removeItem(WHO);
+  channel?.postMessage("reader");
+  if (!forget || !reader) return;
+  // What is safe in the account is not left behind for the next person at this computer.
+  opened?.close();
+  await new Promise<void>((yes) => {
+    const d = indexedDB.deleteDatabase(nameFor(reader));
+    d.onsuccess = d.onerror = () => yes();
+    // Another window is still closing it; the browser goes on by itself.
+    d.onblocked = () => yes();
+  });
+}
+/** Empties this browser of what the account had, when the account has been emptied. */
+export async function empty() {
+  await work(async (t) => STORES.forEach((s) => t.objectStore(s).clear()));
+}
+
+/** What was written in this browser by nobody in particular, before signing in. */
+export async function before(): Promise<Paper[]> {
+  if (!reader) return [];
+  const db = await connect(NOBODY, false);
+  const papers = await ask<Paper[]>(db.transaction("papers").objectStore("papers").getAll());
+  db.close();
+  return papers.map(upgrade).filter(isWorth);
+}
+/** Moves it into the account: first it is stored there, then it is taken away here. */
+export async function moveIn(papers: Paper[]) {
+  await restore(papers);
+  const db = await connect(NOBODY, false);
+  await work(async (t) => {
+    for (const p of papers) {
+      const now = await ask<Paper | undefined>(t.objectStore("papers").get(p.id));
+      if (now?.changed === p.changed) t.objectStore("papers").delete(p.id);
+    }
+  }, db);
+  db.close();
 }

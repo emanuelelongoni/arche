@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { INK, outline } from "../../lib/study/ink";
 import type { Matrix, Space } from "../../lib/study/space";
+import { merge } from "../../lib/study/backup";
 import { blank, newId, save, usePaper, type Pt, type Stroke, type Thing } from "../../lib/study/store";
 import { tools, useTools } from "../../lib/study/tool";
 import { Card } from "./Card";
@@ -21,7 +22,17 @@ type Menu = { type: "link" | "object"; x: number; y: number } | null;
  * its tap is still a click. A mouse or a finger writes when the pencil case is open.
  */
 export function Layer({ id, title, space, host, board }: { id: string; title: string; space: Space; host: HTMLElement; board?: boolean }) {
-  const [paper, change] = usePaper(id, title);
+  const [past, setPast] = useState<Marks[]>([]);
+  const [future, setFuture] = useState<Marks[]>([]);
+  // What comes from another device is no step made here: it belongs to every state one can go back to.
+  const [paper, change] = usePaper(id, title, (before, after) => {
+    const with_ = (m: Marks): Marks => {
+      const [{ strokes, things }] = merge(before, { ...before, ...m, changed: after.changed + 1 }, after);
+      return { strokes, things };
+    };
+    setPast((x) => x.map(with_));
+    setFuture((x) => x.map(with_));
+  });
   const { on: opened, tool, ink } = useTools();
   const on = opened || !!board;
   const router = useRouter();
@@ -31,8 +42,6 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
   const wet = useRef<SVGPathElement>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [menu, setMenu] = useState<Menu>(null);
-  const [past, setPast] = useState<Marks[]>([]);
-  const [future, setFuture] = useState<Marks[]>([]);
   const [gone, setGone] = useState<string | null>(null);
   const latest = useRef(paper);
   latest.current = paper;

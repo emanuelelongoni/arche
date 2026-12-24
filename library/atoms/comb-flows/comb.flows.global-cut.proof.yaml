@@ -28,7 +28,7 @@ body: |-
 
   *Remarks*
 
-  If random contraction is repeated $n(n-1)$ times, a given smallest cut is missed with a probability of at most $\bigl(1-\frac2{n(n-1)}\bigr)^{n(n-1)}\le e^{-2}$.
+  If random contraction is repeated $n(n-1)$ times with independent choices, a given smallest cut is missed with a probability of at most $\bigl(1-\frac2{n(n-1)}\bigr)^{n(n-1)}\le e^{-2}$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -100,8 +100,8 @@ lean:
     choices, as a function that gives each partition of V its probability; it is shown to be nonnegative with sum
     1 and to live on partitions into two classes. A choice is an ordered pair (A,B) of different classes with probability
     c(A,B)/2C, so the set {A,B} has probability c(A,B)/C. Steps 1 to 4 follow the prose: 2C is at least jk, the
-    failing choices have total weight k, the bound 2/(n(n-1)) comes from the product by induction, and the probabilities
-    of different smallest cuts add up to at most 1. The circle has the points Fin (m+3), so n = m+3 is any number
-    at least 3; its smallest cuts correspond to the choices of two connections. The bound in the remark is the theorem
-    `missed`; there the probability that independent repetitions all miss the cut is written as a power, not derived
-    from a product space.'
+    failing sets {A,B} have total weight k (`bad_sum` counts ordered pairs and gets 2k), the bound 2/(n(n-1)) comes
+    from the product by induction, and the probabilities of different smallest cuts add up to at most 1. The circle
+    has the points Fin (m+3), so n = m+3 is any number at least 3; its smallest cuts correspond to the choices of
+    two connections. The bound in the remark is the theorem `missed`; there the probability that independent repetitions
+    all miss the cut is written as a power, not derived from a product space.'

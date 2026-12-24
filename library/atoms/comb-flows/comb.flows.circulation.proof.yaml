@@ -15,9 +15,9 @@ body: |-
 
   For the other direction let $b(x)=-\partial l(x)$ for $x\in V$.
 
-  *Step 2.* There is a network with the points of $V$ and two new points $s$ and $t$ such that the circulations for $l$ and $c$ correspond to the flows from $s$ to $t$ with the value $B=\sum_x\max(b(x),0)$. Let
+  *Step 2.* There is a network with the points of $V$ and two new points $s$ and $t$ such that each flow from $s$ to $t$ with the value $B=\sum_x\max(b(x),0)$ gives a circulation for $l$ and $c$, and each such circulation gives such a flow. Let
   $$c'(s,x)=\max(b(x),0),\qquad c'(x,t)=\max(-b(x),0),\qquad c'(x,y)=c(x,y)-l(x,y)$$
-  for different $x,y\in V$, and let all other capacities be $0$. As the sum of all $b(x)$ is $0$, also $\sum_x\max(-b(x),0)=B$. A flow with the value $B$ uses all steps from $s$ and all steps to $t$ completely. So for its part $g$ on $V$ we have $\partial g(x)=\max(b(x),0)-\max(-b(x),0)=b(x)$. With $f(x,y)=l(x,y)+g(x,y)$ for $x\ne y$ and $f(x,x)=l(x,x)$ we get $\partial f=\partial l+\partial g=0$ and $l\le f\le c$. Conversely, a circulation $f$ gives $g=f-l$ on the pairs of different points, and together with full use of the new steps this is a flow with the value $B$.
+  for different $x,y\in V$, and let all other capacities be $0$. As the sum of all $b(x)$ is $0$, also $\sum_x\max(-b(x),0)=B$. A flow with the value $B$ uses all steps from $s$ and all steps to $t$ completely. So for its part $g$ on $V$ we have $\partial g(x)=\max(b(x),0)-\max(-b(x),0)=b(x)$. With $f(x,y)=l(x,y)+g(x,y)$ for $x\ne y$ and $f(x,x)=l(x,x)$ we get $\partial f=\partial l+\partial g=0$ and $l\le f\le c$. Conversely, a circulation $f$ gives $g=f-l$ on the pairs of different points, and together with full use of the new steps this is a flow with the value $B$. The values $f(x,x)$ play no part in it. So circulations that differ only there give the same flow.
 
   *Step 3.* For $S\subseteq V$ the cut $S\cup\{s\}$ of the new network has the capacity $B+c(S,V\setminus S)-l(V\setminus S,S)$. Write $b(x)=b^+(x)-b^-(x)$ with $b^+=\max(b,0)$ and $b^-=\max(-b,0)$. The capacity is
   $$\sum_{x\notin S}b^+(x)+\sum_{x\in S}b^-(x)+(c-l)(S,V\setminus S)=B-\sum_{x\in S}b(x)+(c-l)(S,V\setminus S).$$
@@ -49,8 +49,9 @@ steps:
   output: If there is a circulation $f$, then $l(V\setminus S,S)\le c(S,V\setminus S)$ for each $S\subseteq V$.
   title: The condition is necessary
 - id: s2
-  output: There is a network with the points of $V$ and two new points $s$ and $t$ such that the circulations for
-    $l$ and $c$ correspond to the flows from $s$ to $t$ with the value $B=\sum_x\max(b(x),0)$.
+  output: There is a network with the points of $V$ and two new points $s$ and $t$ such that each flow from $s$
+    to $t$ with the value $B=\sum_x\max(b(x),0)$ gives a circulation for $l$ and $c$, and each such circulation
+    gives such a flow.
   title: A new network
 - id: s3
   output: For $S\subseteq V$ the cut $S\cup\{s\}$ of the new network has the capacity $B+c(S,V\setminus S)-l(V\setminus
@@ -80,7 +81,8 @@ lean:
   path: lean/Arche/Lessons/NetworkFlows/Circulation.lean
   declaration: Arche.Lessons.NetworkFlows.Circulation.certificate
   scope: 'Hoffman''s condition (a), and (b): if l and c have integer values and a circulation exists, one with integer
-    values exists. The network with a new source and a new sink is built as in the prose, both directions of the
-    correspondence in step 2 are proved (`back_circ`, `forth_flow`), the capacity of the cut S with s is computed
-    as in step 3, and the cut of the empty set shows that the smallest capacity is B. The real case uses the certified
-    comb.flows.max-flow, the integer case the certified comb.order.max-flow.'
+    values exists. The network with a new source and a new sink is built as in the prose, both constructions of
+    step 2 are proved (`back_circ`, `forth_flow`); they are not inverse to each other, because the values f(x,x)
+    are free, the capacity of the cut S with s is computed as in step 3, and the cut of the empty set shows that
+    the smallest capacity is B. The real case uses the certified comb.flows.max-flow, the integer case the certified
+    comb.order.max-flow.'

@@ -13,7 +13,7 @@ body: |-
 
   A *circulation* is a function $h:D\to\mathbb R$ with $h(\alpha d)=-h(d)$ for all $d$, for which the sum over the darts at each vertex is $0$. For a real function $p$ on the set of the faces let $\delta p(d)=p(F(d))-p(F(\alpha d))$.
 
-  *Step 1.* The circulations are exactly the functions $\delta p$, where $p$ is a real function on the set of the faces. Clearly $\delta p(\alpha d)=-\delta p(d)$. As $\varphi(\alpha d)=\sigma(d)$, we have $F(\alpha d)=F(\sigma d)$. So the sum of $\delta p$ over the darts of a cycle of $\sigma$ is $\sum\bigl(p(F(d))-p(F(\sigma d))\bigr)=0$, and $\delta p$ is a circulation. Now compare dimensions with [[lin.dimension.quotient]], which says that the dimensions of the kernel and of the image of a linear map add up to that of the space, since the image is isomorphic to the quotient by the kernel. Let $V,E,F$ be the numbers of vertices, edges and faces. If $\delta p=0$, the function $d\mapsto p(F(d))$ does not change under $\alpha$ and under $\varphi$. So it does not change under $\sigma=\varphi\alpha$, and by the definition of a map it is constant. So the functions $\delta p$ form a space of dimension $F-1$. The functions $h$ with $h(\alpha d)=-h(d)$ form a space $A$ of dimension $E$. Let $L:A\to\mathbb R^V$ assign to $h$ its sums at the vertices. Let $\sum_xq(x)L(h)(x)=0$ for all $h\in A$, where $q$ is a function on the vertices. For the function $h$ with $h(d)=1$, $h(\alpha d)=-1$ and $0$ elsewhere this says that $q$ has the same value at the vertices of $d$ and $\alpha d$. So $q$ is constant, again since all darts are connected by $\sigma$ and $\alpha$. So the image of $L$ has the dimension $V-1$, and its kernel, the space of circulations, has the dimension $E-V+1$. By [[comb.graphs.genus]] this is $F-1$. As one space contains the other one, they are equal.
+  *Step 1.* The circulations are exactly the functions $\delta p$, where $p$ is a real function on the set of the faces. Clearly $\delta p(\alpha d)=-\delta p(d)$. As $\varphi(\alpha d)=\sigma(d)$, we have $F(\alpha d)=F(\sigma d)$. So the sum of $\delta p$ over the darts of a cycle of $\sigma$ is $\sum\bigl(p(F(d))-p(F(\sigma d))\bigr)=0$, and $\delta p$ is a circulation. Now compare dimensions with [[grp.linear.rank-nullity]]: the dimensions of the kernel and of the image of a linear map add up to that of the space. Let $V,E,F$ be the numbers of vertices, edges and faces. If $\delta p=0$, the function $d\mapsto p(F(d))$ does not change under $\alpha$ and under $\varphi$. So it does not change under $\sigma=\varphi\alpha$, and by the definition of a map it is constant. So the functions $\delta p$ form a space of dimension $F-1$. The functions $h$ with $h(\alpha d)=-h(d)$ form a space $A$ of dimension $E$. Let $L:A\to\mathbb R^V$ assign to $h$ its sums at the vertices. Let $\sum_xq(x)L(h)(x)=0$ for all $h\in A$, where $q$ is a function on the vertices. For the function $h$ with $h(d)=1$, $h(\alpha d)=-1$ and $0$ elsewhere this says that $q$ has the same value at the vertices of $d$ and $\alpha d$. So $q$ is constant, again since all darts are connected by $\sigma$ and $\alpha$. Conversely each constant $q$ has the property, since $h(d)+h(\alpha d)=0$. These $q$ form the space of all linear relations between the coordinates that hold on the image of $L$, and its dimension is $V$ minus the dimension of the image. It consists of the constant functions, so it has the dimension $1$. So the image of $L$ has the dimension $V-1$, and its kernel, the space of circulations, has the dimension $E-V+1$. By [[comb.graphs.genus]] this is $F-1$. As one space contains the other one, they are equal.
 
   *Step 2.* The value of a flow $g$ is at most the length of each way. Let $v$ be the value. The sum of $g$ over all darts is $0$, because $g(d)+g(\alpha d)=0$. So the sum of $g$ over the darts at $t$ is $-v$. Let $h(\varepsilon)=-v$, $h(\alpha\varepsilon)=v$ and $h=g$ on all other darts. The dart $\varepsilon$ is at $s$ and $\alpha\varepsilon$ at $t$. So $h$ is a circulation, and by the first step $h=\delta p$ for some $p$. For a way $d_1,\ldots,d_k$ the differences add up:
   $$v=p(F(\alpha\varepsilon))-p(F(\varepsilon))=\sum_{i=1}^k\bigl(p(F(d_i))-p(F(\alpha d_i))\bigr)=\sum_{i=1}^kg(d_i)\le\sum_{i=1}^kc(d_i).$$
@@ -26,7 +26,7 @@ body: |-
 
   *Remarks*
 
-  If the auxiliary edge is absent, the common face has to be divided in two parts, one on each side of a line from $s$ to $t$. For a source and a sink on different faces the largest flow is not a distance between two faces, because the shortest closed curves around one of the points have to be considered instead.
+  If the auxiliary edge is absent, the common face has to be divided in two parts, one on each side of a line from $s$ to $t$. If the source and the sink have no common face, no face can be divided in this way, and the construction with the auxiliary edge is not available. Then one has to look for a shortest closed way through the faces that separates the two points. This is not carried out here.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -39,10 +39,9 @@ requires:
 - atom: comb.graphs.maps
   capability: apply
   reason: Every dart can be reached from every other one by the two permutations.
-- atom: lin.dimension.quotient
+- atom: grp.linear.rank-nullity
   capability: apply
-  reason: The image of a linear map is a quotient by the kernel, so the dimensions of kernel and image add up to
-    that of the space.
+  reason: The dimensions of the kernel and of the image of a linear map add up to that of the space.
 parts:
 - id: idea
   title: The idea
@@ -100,4 +99,5 @@ lean:
     nonnegative only away from the two auxiliary darts, and a bridge as auxiliary edge is allowed. Step 1 (Heights.lean)
     shows that circulations are the differences of heights by the dimension count of the prose, with the inequalities
     between dimensions that are needed; steps 2 to 5 follow the prose, including the way that reaches every face
-    and the shortening of ways that visit a face twice. Max-flow min-cut is not used.'
+    and the shortening of ways that visit a face twice. Max-flow min-cut is not used. The remarks are not formalised:
+    how the auxiliary edge divides a common face, and the case without a common face.'

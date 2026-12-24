@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* For $f$ as in (a) we have $f(x)=\frac1\lambda\sum_nf(\frac n\lambda)K(x-\frac n\lambda)$. Multiply the equation of the second step by $g(\xi)$ and integrate over $[-\frac12,\frac12]$. The function $g$ is integrable there, and the series converges uniformly in $\xi$. So one can integrate term by term, and $\int g(\xi)e^{2\pi in\xi/\lambda}d\xi=f(\frac n\lambda)$. The numbers $f(\frac n\lambda)$ are bounded, so the series converges absolutely.
 
-  *Step 4.* The numbers $\frac1\lambda\sum_n|K(x-\frac n\lambda)|$ have a bound $C_\lambda$ that does not depend on $x$. The sum does not change if $x$ is replaced by $x+\frac1\lambda$. So let $0\le x\le\frac1\lambda$. For $|n|\ge2$ we have $|x-\frac n\lambda|\ge\frac{|n|-1}\lambda$, so $|K(x-\frac n\lambda)|\le\frac{\lambda^2}{\pi^2(\lambda-1)(|n|-1)^2}$. For the other three $n$ use $|K|\le\int\kappa=\lambda$. $\blacksquare$
+  *Step 4.* The numbers $\frac1\lambda\sum_n|K(x-\frac n\lambda)|$ have a bound $C_\lambda$ that does not depend on $x$. The sum does not change if $x$ is replaced by $x+\frac1\lambda$. So let $0\le x\le\frac1\lambda$. For $|n|\ge2$ we have $|x-\frac n\lambda|\ge\frac{|n|-1}\lambda$, so $|K(x-\frac n\lambda)|\le\frac{\lambda^2}{\pi^2(\lambda-1)(|n|-1)^2}$. For the other three $n$ use $|K|\le\int\kappa=\lambda$. So the sum in (b) is at most $C_\lambda\sup_n|e_n|$. With $e_n=f(\frac n\lambda)$ the third step gives the bound for $|f(x)|$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -59,6 +59,8 @@ steps:
   output: The numbers $\frac1\lambda\sum_n|K(x-\frac n\lambda)|$ have a bound $C_\lambda$ that does not depend on
     $x$.
   title: Stability
+  after:
+  - s1
 hypotheses:
 - hypothesis: $\lambda>1$
   used_in:
@@ -69,3 +71,12 @@ hypotheses:
 - hypothesis: $g$ is $0$ outside $[-\frac12,\frac12]$
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Wavelets/Oversampling.lean
+  declaration: Arche.Lessons.Wavelets.Oversampling.oversampling
+  scope: 'Parts (a) and (b) for every λ > 1, with the two consequences on errors of at most ε and on the bound of
+    f by its samples. The route is that of the text: the window as the length of a common part of two intervals
+    and as a convolution of two boxes, its transform K, the sum of the translates of the window times a wave and
+    its Fourier series, integration term by term, and the bound of the sum of |K| on 0 ≤ x ≤ 1/λ (OversamplingKernel.lean
+    holds steps 1 and 4). The variable is rescaled by λ so that Mathlib''s Fourier series of period one applies;
+    the coefficients of the periodised function are Mathlib''s lemma.'

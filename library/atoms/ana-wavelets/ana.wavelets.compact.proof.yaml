@@ -8,7 +8,7 @@ gist: The projection to a fine level compares a function with its average over a
 body: |-
   *The idea*
 
-  The projection to $V_j$ is $P_jf=\sum_k\langle f,\varphi_{j,k}\rangle\varphi_{j,k}$. Each term sees only an interval of length $N2^{-j}$.
+  The projection to $V_j$ is $P_jf=\sum_k\langle f,\varphi_{j,k}\rangle\varphi_{j,k}$ by [[ana.hilbert.orthonormal]]. Each term sees only an interval of length $N2^{-j}$.
 
   *The argument*
 
@@ -32,6 +32,9 @@ requires:
 - atom: ana.wavelets.scaling
   capability: apply
   reason: Check the five properties.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: The projection to a closed span is the sum of the terms with the inner products.
 - atom: ana.wavelets.multiresolution
   capability: apply
   reason: It gives the wavelet.
@@ -77,3 +80,18 @@ hypotheses:
 - hypothesis: The equation for $\varphi$ with the $c_n$
   used_in:
   - s1
+- hypothesis: The translates $\varphi(x-k)$ are orthonormal
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: So the projections are given by inner products.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Compact.lean
+  declaration: Arche.Lessons.Wavelets.Compact.certificate
+  scope: 'The full statement for every bounded measurable complex function that is 0 outside [0,N], with the scaling
+    equation and the sum rule almost everywhere: the five properties, the wavelet, and an interval outside which
+    it is 0. The route is that of the text: nested spaces and the integral of φ in CompactNested.lean, then the
+    estimate of the local average with the constant (N+1)NM², the bound (2r+N+1)2^j M²(∫|f|)² for coarse levels,
+    and the certified theorem on multiresolution analyses. The modulus of continuity is replaced by ε and δ, and
+    the density of continuous functions with bounded support is taken from Mathlib.'

@@ -19,7 +19,7 @@ body: |-
 
   *Step 2.* $\varphi$ is the scaling function of a multiresolution analysis, and $\psi$ is a continuous wavelet that is $0$ outside $[-1,2]$. By [[ana.wavelets.daubechies-function]] and the first step $\varphi$ satisfies the three conditions of [[ana.wavelets.compact]] with $N=3$. The wavelet there is $\sum_n(-1)^nc_{1-n}\varphi(2x-n)$. The terms with $n=1,0,-1,-2$ are those of $\psi$. The function $\varphi(2x-n)$ is $0$ outside $[\frac n2,\frac{n+3}2]$, so $\psi$ is $0$ outside $[-1,2]$.
 
-  *Step 3.* We have $\int\psi=0$ and $\int x\,\psi(x)\,dx=0$. As $\int\varphi(2x-n)\,dx=\frac12$, the first integral is $\frac12(c_1-c_0-c_2+c_3)=0$. Let $\mu=\int t\varphi(t)\,dt$. Then $\int x\,\varphi(2x-n)\,dx=\frac14\int(t+n)\varphi(t)\,dt=\frac14(\mu+n)$. So the second integral is
+  *Step 3.* We have $\int\psi=0$ and $\int x\,\psi(x)\,dx=0$. By the first step $\int\varphi=1$. As $\int\varphi(2x-n)\,dx=\frac12$, the first integral is $\frac12(c_1-c_0-c_2+c_3)=0$. Let $\mu=\int t\varphi(t)\,dt$. Then $\int x\,\varphi(2x-n)\,dx=\frac14\int(t+n)\varphi(t)\,dt=\frac14(\mu+n)$. So the second integral is
   $$\tfrac14\mu(c_1-c_0-c_2+c_3)+\tfrac14\bigl(-c_0+c_2-2c_3\bigr)=0,$$
   since $c_2-c_0=\frac{1-\sqrt3}2=2c_3$. $\blacksquare$
 source:
@@ -52,9 +52,18 @@ steps:
 - id: s3
   output: We have $\int\psi=0$ and $\int x\,\psi(x)\,dx=0$.
   title: Two integrals
+  after:
+  - s1
 hypotheses:
 - hypothesis: $\varphi$ is continuous and $0$ outside $[0,3]$
   used_in:
   - s1
   - s2
   note: So only the translates by $0,\pm1,\pm2$ overlap.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Daubechies.lean
+  declaration: Arche.Lessons.Wavelets.Daubechies.certificate
+  scope: 'Parts (a), (b) and (c) for the function φ of the certified theorem on the scaling equation, whose existence
+    is part of the conclusion. The proof is that of the text: the linear equations for the products α_l with their
+    numerical coefficients give α₁ = α₂ = 0 and α₀ = 1, the theorem on functions with bounded support is applied
+    with N = 3, and the two integrals are computed from the integral and the first moment of φ.'

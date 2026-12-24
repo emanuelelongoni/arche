@@ -76,3 +76,11 @@ hypotheses:
   - s2
   - s3
   note: For closer shifts there are good windows that give frames.
+lean:
+  path: lean/Arche/Lessons/Wavelets/BalianLow.lean
+  declaration: Arche.Lessons.Wavelets.BalianLow.balianLow
+  scope: Parts (a) and (b), the family indexed by the pairs (m,n) of integers. An orthonormal basis is an orthonormal
+    family with dense span. Part (b) says both that x g and ξ ĝ are not both square integrable and that one of the
+    two lower integrals is infinite. Step 1 (BalianLowBox.lean) uses the certified theorem of Parseval on the circle
+    and the density of the continuous functions; steps 2 and 3 are Battle's argument as in the text, with the derivative
+    of Derivative.lean and the integration by parts of Uncertainty.lean.

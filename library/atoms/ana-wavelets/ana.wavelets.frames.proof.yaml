@@ -27,9 +27,6 @@ requires:
 - atom: ana.hilbert.orthonormal
   capability: apply
   reason: The space of square summable families is a Hilbert space with the unit vectors as a basis.
-- atom: ana.hilbert.lax-milgram
-  capability: apply
-  reason: A self-adjoint operator that is bounded below is bijective.
 parts:
 - id: idea
   title: The idea
@@ -64,3 +61,11 @@ hypotheses:
   - s1
   - s2
   note: It makes the frame operator invertible.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Frames.lean
+  declaration: Arche.Lessons.Wavelets.Frames.frames
+  scope: 'Parts (a) to (d) for a frame indexed by any set in a complete real or complex inner product space; series
+    converge unconditionally. The proof is that of the text: the coefficient map T into ℓ², its adjoint on the unit
+    vectors, S = T*T injective with closed range and trivial orthogonal complement, the bounds 1/B and 1/A of the
+    dual frame with their estimates, Pythagoras for (c), and the certified criterion for orthonormal bases in (d).
+    The dual frame is given as the family d with S(d_i) = e_i.'

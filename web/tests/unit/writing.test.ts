@@ -51,6 +51,14 @@ test("the signs of a question are found in it", () => {
   assert.deepEqual(signsIn("Let $H \\le G$, $g \\in G$, $gHg^{-1}$ and $\\mathbb{Z}/n$"), ["∈", "≤", "ℤ", "⁻¹"]);
 });
 
+test("no formula breaks the page or outgrows it", () => {
+  const nested = (n: number) => `$${"{".repeat(n)}x${"}".repeat(n)}$`;
+  for (const s of [nested(500), nested(2400), nested(3000), "$\\def\\a{\\a\\a}\\a$"]) assert.ok(wordsToHtml(s).startsWith("<p>"));
+  assert.ok(wordsToHtml(`$${"<b>".repeat(2000)}$`).includes("&lt;b&gt;"));
+  const wide = wordsToHtml("$\\rule{100000em}{1em}$").replace(/<annotation[\s\S]*?<\/annotation>/g, "");
+  assert.ok(Math.max(...[...wide.matchAll(/([\d.]+)em/g)].map((m) => Number(m[1]))) <= 20);
+});
+
 test("a long word does not stop the page", () => {
   const t = performance.now();
   wordsToHtml(`${"a".repeat(3000)}#`);

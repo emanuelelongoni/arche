@@ -16,7 +16,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
 
 *What belongs here.* A reading belongs if it works with the operation alone: with elements, equations and the table. As soon as it looks at the powers of one element, at a subset or at a map between groups, it belongs to one of the next inquiries.
 
-1. **What do adding, shuffling and turning have in common?** 5 atoms.
+1. **What do adding, shuffling and turning have in common?** **Exists:** `dev.grp.foundations.units-of-a-monoid.undo`. 5 atoms.
    - *Answer:* Two steps make a third, it does not matter how three steps are bracketed, one step changes nothing, and every step can be undone. A set with such an operation is a group. Groups are found by looking for what can be undone: in any monoid the invertible elements form a group.
    - *Opening:* Add five hours to the time on a clock. Turn a square by a quarter turn. Shuffle a deck of cards by a fixed rule. Each can be followed by another step of its kind, and each can be undone. If two steps are done one after the other, how is the pair undone?
    - *Afterwards the reader can* decide whether a set with an operation is a group, and name a law that fails if it is not
@@ -24,7 +24,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Afterwards the reader can* undo a product in the right order
    - *Leads to* [What does an isomorphism keep?](#homs): Three groups with different elements can be the same group under other names.
    - *For the writer:* Begin with a page on maps: what $f \circ g$ means and in which order it acts, which maps can be undone, and that renaming the elements of a set renames its maps. Show that a product of residues does not depend on the numbers chosen, and prove that $ax + ny = 1$ can be solved when $a$ and $n$ have no common factor, before the units modulo $n$ are used. The proof that invertible elements are closed cites the law for many factors. Three are enough here: $(ab)(b'a') = a(b(b'a')) = a((bb')a') = aa'$. Of the example on matrices use only that a product of invertible matrices is invertible. How an inverse is computed comes later.
-2. **Why does each element stand once in every row of a group table?** 7 atoms.
+2. **Why does each element stand once in every row of a group table?** **Exists:** `dev.grp.foundations.cayley-table-latin.each-once`. 7 atoms.
    - *Answer:* Because $ax = b$ has exactly one solution, $x = a^{-1}b$. So multiplying by $a$ from the left moves the elements about without losing or doubling any, and the row of $a$ is the list of where they go. The table shows whether the group is abelian, and two groups are the same up to names exactly when they can be written with one table. But a square in which each symbol stands once in every row and column need not be the table of a group.
    - *Opening:* Four symbols $e, a, b, c$ are the elements of a group, and $e$ is the identity. Can the same symbol stand twice in one row of the table? Settle this first. Then complete the table in every possible way. Do all your tables belong to groups? And if there are five symbols?
    - *Afterwards the reader can* solve $ax = b$ and $ya = b$ in a group, and keep the two sides apart
@@ -34,7 +34,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Leads to* [Why do all the cosets of a subgroup have the same size?](#fibres): The same translations carry a subgroup onto each of its cosets.
    - *Leads to* [What does an isomorphism keep?](#homs): Which facts can be read from the table whatever the names are?
    - *For the writer:* The table with five symbols comes from the refutation, with the three elements for which the brackets matter.
-3. **Why may brackets be forgotten?** 3 atoms.
+3. **Why may brackets be forgotten?** **Exists:** `dev.grp.foundations.generalised-associativity.any-bracketing`. 3 atoms.
    - *Answer:* Because the law for three factors, used again and again, turns every bracketing of a product into any other. So $a_1 a_2 \cdots a_n$ has a meaning for every $n \ge 1$, and so has $a^n$. With the identity there is $a^0$, and with inverses there are negative powers. The laws $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$ hold for all integers. The order of the factors is another matter: $(ab)^n = a^n b^n$ holds for every $n$ only if $a$ and $b$ commute, and $n = 2$ already decides it.
    - *Opening:* A product of five factors can be bracketed in fourteen ways. The law of a group speaks of three factors only. Why should all fourteen give the same element?
    - *Afterwards the reader can* prove a statement about products of any length by induction on the number of factors
@@ -43,7 +43,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Needs* [What do adding, shuffling and turning have in common?](#group-laws): The law for three factors, and inverses for negative powers.
    - *Leads to* [When do the powers of an element come back?](#order-of-element): All powers of one element are now defined. When do two of them agree?
    - *For the writer:* For the failure of $(ab)^2 = a^2b^2$ two exchanges of neighbours among three things are enough. A single exponent can satisfy the law without commuting, as $6$ does in $S_3$. That example uses orders of elements and stands in the reading on small exponents.
-4. **How little must one assume to have a group?** *(tangent)* 4 atoms.
+4. **How little must one assume to have a group?** *(tangent)* **Exists:** `dev.grp.foundations.one-sided-axioms.how-little`. 4 atoms.
    - *Answer:* Of the identity and the inverses one side is enough, if it is the same side for both: an associative operation with a left identity and left inverses is a group. For an associative operation on a set that is not empty one can instead ask that all equations $ax = b$ and $ya = b$ have solutions. If the set is also finite, cancellation on both sides suffices, and the identity need not be mentioned.
    - *Opening:* On a set with two elements let $xy = y$ for all $x$ and $y$. The operation is associative, and every element is a left identity. With respect to any of them every element has a right inverse. Why is this not a group, when it seems to satisfy half of every law?
    - *Afterwards the reader can* derive the right inverse from the left one
@@ -52,7 +52,7 @@ A group is what one gets by collecting steps that can be undone. Three laws desc
    - *Needs* [Why does each element stand once in every row of a group table?](#group-laws): Cancellation, and translations that lose nothing.
    - *Leads to* [How does one recognise a subgroup?](#subgroups): For the same reason a finite subset that is not empty and is closed under products is already a subgroup.
    - *For the writer:* Subtraction of integers shows that solvable equations do not replace the law of brackets.
-5. **Can every set be made into a group?** *(tangent)* 3 atoms.
+5. **Can every set be made into a group?** *(tangent)* **Exists:** `dev.grp.order.every-set-a-group.some-operation`. 3 atoms.
    - *Answer:* Every set that is not empty can be made into a monoid, by a simple rule. With the axiom of choice it can also be made into a group. Conversely, if without this axiom one assumes that every set that is not empty carries some group operation, the axiom follows. This concerns all sets at once. A single infinite set, like the integers, may be a group without any choice.
    - *Opening:* A set with $n > 0$ elements becomes a group if one numbers its elements and adds modulo $n$. What can one do with a set whose elements nobody can put in a list?
    - *Afterwards the reader can* write down an operation that makes a given set a monoid

@@ -9,7 +9,7 @@ body: |-
 
   $P$ has determinant $1 \cdot 2 - 1 \cdot 1 = 1$, so $P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$. Then $PD = \begin{pmatrix} 1 & 2 \\ 1 & 4 \end{pmatrix}$ and $(PD)P^{-1} = \begin{pmatrix} 2 - 2 & -1 + 2 \\ 2 - 4 & -1 + 4 \end{pmatrix} = B$.
 
-  By statement 1 of [[grp.foundations.order-of-conjugate]] with $x = P$ and $g = D$, $B^n = (P D P^{-1})^n = P D^n P^{-1}$ for every integer $n$. Diagonal matrices multiply entry by entry, and $D^{-1}$ has diagonal entries $1$ and $1/2$, so $D^n$ has diagonal entries $1$ and $2^n$ for every integer $n$. Hence
+  In a power of $P D P^{-1}$ each $P^{-1}P$ in the middle disappears. So $B^n = (P D P^{-1})^n = P D^n P^{-1}$ for every integer $n$. Diagonal matrices multiply entry by entry, and $D^{-1}$ has diagonal entries $1$ and $1/2$, so $D^n$ has diagonal entries $1$ and $2^n$ for every integer $n$. Hence
 
   $$B^n = \begin{pmatrix} 1 & 2^n \\ 1 & 2^{n+1} \end{pmatrix} \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 2 - 2^n & 2^n - 1 \\ 2 - 2^{n+1} & 2^{n+1} - 1 \end{pmatrix}.$$
 

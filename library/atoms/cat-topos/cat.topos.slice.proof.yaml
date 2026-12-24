@@ -24,7 +24,7 @@ body: |-
 
   *Step 4.* $\Sigma_f$ is left adjoint to $f^*$. Let $y:Y\to X$ and $z:Z\to X'$. An arrow $Y\to Z$ over $X'$ from $fy$ to $z$ is by the property of the pullback the same as an arrow $Y\to X\times_{X'}Z$ over $X$. This is natural in both objects.
 
-  *Step 5.* $f^*$ has a right adjoint. Since $f$ is an object of $\mathcal T'=\mathcal T/X'$, and since $\mathcal T'/f\cong\mathcal T/X$, we may replace $\mathcal T$ by the topos $\mathcal T'$ and assume that $X'=1$ is terminal. So we need a right adjoint of $Z\mapsto(X\times Z\to X)$. For $y:Y\to X$ let $\Pi(y)$ be the pullback of $y^X:Y^X\to X^X$ along the arrow $1\to X^X$ that names the identity. An arrow $Z\to\Pi(y)$ is an arrow $Z\to Y^X$ whose composition with $y^X$ names the projection $Z\times X\to X$. This is an arrow $Z\times X\to Y$ whose composition with $y$ is the projection, that is, an arrow over $X$ from $X\times Z$ to $Y$. The exponentials exist in the topos. This correspondence is natural, so $\Pi$ is right adjoint. $\blacksquare$
+  *Step 5.* $f^*$ has a right adjoint. Since $f$ is an object of $\mathcal T'=\mathcal T/X'$, and since $\mathcal T'/f\cong\mathcal T/X$, we may replace $\mathcal T$ by the topos $\mathcal T'$ and assume that $X'=1$ is terminal. So we need a right adjoint of $Z\mapsto(X\times Z\to X)$. For $y:Y\to X$ let $\Pi(y)$ be the pullback of $y^X:Y^X\to X^X$ along the arrow $1\to X^X$ that names the identity. An arrow $Z\to\Pi(y)$ is an arrow $Z\to Y^X$ whose composition with $y^X$ names the projection $Z\times X\to X$. This is an arrow $Z\times X\to Y$ whose composition with $y$ is the projection, that is, an arrow over $X$ from $X\times Z$ to $Y$. The exponentials exist in the topos. This correspondence is natural, so $\Pi$ is right adjoint. So $f^*$ is a right adjoint by the fourth step and a left adjoint, and by [[cat.adjunction.limits]] it preserves all limits and colimits that exist. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
@@ -40,6 +40,9 @@ requires:
 - atom: cat.pullback-laws.pasting
   capability: apply
   reason: Pasting of pullback squares is used for the change of the base.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: A functor with adjoints on both sides preserves limits and colimits.
 - atom: cat.closed.category
   capability: apply
   reason: Exponentials in the slice give the right adjoint.
@@ -59,3 +62,10 @@ steps:
   output: $\Sigma_f$ is left adjoint to $f^*$.
 - id: s5
   output: $f^*$ has a right adjoint.
+lean:
+  path: lean/Arche/Lessons/Toposes/Slice.lean
+  declaration: Arche.Lessons.Toposes.Slice.slice
+  scope: 'Parts (a) and (b) for a topos given by finite limits, exponentials and a classifier: C/X is a topos with
+    terminal object 1_X, pullbacks over X as products and X × Ω as classifier, and pullback along f has a left and
+    a right adjoint and preserves limits and colimits. Power objects come from an equaliser and the right adjoint
+    from a pullback of an exponential, as in the prose; the closing paragraph on families of sets is not formalised.'

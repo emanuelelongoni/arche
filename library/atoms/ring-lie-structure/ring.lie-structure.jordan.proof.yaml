@@ -12,7 +12,7 @@ body: |-
   $$\kappa(D'x,y)=\operatorname{tr}([D',\operatorname{ad}x]\operatorname{ad}y)=\operatorname{tr}(D'[\operatorname{ad}x,\operatorname{ad}y])=\operatorname{tr}(D'\operatorname{ad}[x,y])=0$$
   for all $y$. Hence $D'x=0$ for all $x$.
 
-  *Step 2.* If $D$ is a derivation and $D=\Sigma+N$ with $\Sigma$ diagonalisable, $N$ nilpotent and $\Sigma N=N\Sigma$, then $\Sigma$ and $N$ are derivations. The decomposition exists for each linear map, it is unique, and $\Sigma$ and $N$ are polynomials in $D$ without constant term. The eigenspace of $\Sigma$ for $a$ is $L_a=\{y:(D-a)^my=0\text{ for large }m\}$. For $y\in L_a$ and $z\in L_b$ we have
+  *Step 2.* If $D$ is a derivation and $D=\Sigma+N$ with $\Sigma$ diagonalisable, $N$ nilpotent and $\Sigma N=N\Sigma$, then $\Sigma$ and $N$ are derivations. By [[lin.operator.jordan-chevalley]] the decomposition exists for each linear map, it is unique, and $\Sigma$ and $N$ are polynomials in $D$. They can be chosen without constant term: if $D$ is not bijective, $D$, $\Sigma$ and $N$ kill a common vector $v\ne0$, so the constant terms are $0$; if $D$ is bijective, a multiple of its characteristic polynomial can be subtracted. The eigenspace of $\Sigma$ for $a$ is $L_a=\{y:(D-a)^my=0\text{ for large }m\}$. For $y\in L_a$ and $z\in L_b$ we have
   $$(D-a-b)^m[y,z]=\sum_{i=0}^m\binom mi[(D-a)^iy,(D-b)^{m-i}z],$$
   by induction on $m$. For large $m$ this is $0$. So $[L_a,L_b]\subseteq L_{a+b}$, and $\Sigma[y,z]=(a+b)[y,z]=[\Sigma y,z]+[y,\Sigma z]$. As $L$ is the sum of the $L_a$, the map $\Sigma$ is a derivation, and so is $N=D-\Sigma$.
 
@@ -23,6 +23,9 @@ source:
 references: []
 proves: ring.lie-structure.jordan
 requires:
+- atom: lin.operator.jordan-chevalley
+  capability: apply
+  reason: It splits every linear map, and the parts are polynomials in the map.
 - atom: ring.lie.semisimple
   capability: apply
   reason: Nondegeneracy of the Killing form represents linear functions by elements.
@@ -42,3 +45,10 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/LieStructure/Jordan.lean
+  declaration: Arche.Lessons.LieStructure.Jordan.jordan
+  scope: 'Parts (a) and (b) in full for a finite-dimensional complex Lie algebra without soluble ideals other than
+    0, on the route of the prose: the semisimple part of a derivation is a derivation, every derivation is inner,
+    and the decomposition is carried along representations. "Diagonalisable" is stated as: the eigenspaces span
+    the space.'

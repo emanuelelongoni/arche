@@ -7,7 +7,7 @@ gist: The universal property of a single extension is what is needed to define a
 body: |-
   *The argument*
 
-  *Step 1.* The functor $K^*$ has a left adjoint with the values stated in (a). Let $F:\mathcal A\to\mathcal E$, and let $L_F$ be the functor constructed in [[cat.adjunction.kan]]. The bijection between the transformations $L_F\Rightarrow H$ and $F\Rightarrow HK$ is natural in $H$. So it is given by composition with one transformation $\eta_F:F\Rightarrow L_FK$, the image of the identity of $L_F$. This means that $\eta_F$ is a universal arrow from $F$ to $K^*$. If each $F$ has a universal arrow, then $K^*$ has a left adjoint with the values $L_F$, by [[cat.adjunction.four-forms]].
+  *Step 1.* The functor $K^*$ has a left adjoint with the values stated in (a). Let $F:\mathcal A\to\mathcal E$, and let $L_F$ be the functor constructed in [[cat.adjunction.kan]]. The bijection between the transformations $L_F\Rightarrow H$ and $F\Rightarrow HK$ is natural in $H$. So it is given by composition with one transformation $\eta_F:F\Rightarrow L_FK$, the image of the identity of $L_F$. This means that $\eta_F$ is a universal arrow from $F$ to $K^*$. If each $F$ has a universal arrow, then $K^*$ has a left adjoint with the values $L_F$, by [[cat.adjunction.four-forms]]. This step does not need that the arrows between two functors $\mathcal B\to\mathcal E$ form a set: an arrow $F\to F'$ is sent to the only arrow $L_F\to L_{F'}$ that corresponds to $F\to F'\to L_{F'}K$.
 
   *Step 2.* The functor $K^*$ has a right adjoint with the values stated in (b). Apply Step 1 to $K^{op}:\mathcal A^{op}\to\mathcal B^{op}$ and $\mathcal E^{op}$. A colimit in $\mathcal E^{op}$ is a limit in $\mathcal E$, the arrows $Ka\to b$ in $\mathcal B^{op}$ are the arrows $b\to Ka$ in $\mathcal B$, and a left adjoint between opposite categories is a right adjoint.
 
@@ -49,3 +49,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Toposes/KanAdjoint.lean
+  declaration: Arche.Lessons.Toposes.KanAdjoint.kan_adjoint
+  scope: 'Parts (a) to (d), following Steps 1 to 3: the bijection of cat.adjunction.kan gives a universal arrow,
+    the right extension is the left one for the opposite categories, and (d) holds for any left adjoints of the
+    three restrictions. The values are stated as a colimit and a limit over the arrows Ka → b and b → Ka; the homs
+    of the target category may lie in any universe.'

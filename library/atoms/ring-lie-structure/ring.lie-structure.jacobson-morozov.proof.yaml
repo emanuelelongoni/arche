@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $A$ and $Z$ be linear maps on a space $V$ of finite dimension, $A$ nilpotent and $[A,[A,Z]]=0$; then $\operatorname{tr}(AZ)=0$. The map $B=[A,Z]$ commutes with $A$. For $k\ge1$ we have $B^k=[A,Z]B^{k-1}=[A,ZB^{k-1}]$, so $\operatorname{tr}(B^k)=0$. Over $\mathbb C$ this means that $B$ is nilpotent. Let $V_i=\ker A^i$. For $v\in V_i$ we get $A^iZv=ZA^iv+iA^{i-1}Bv=iBA^{i-1}v$, by induction on $i$. Hence $A^i(AZv)=iABA^{i-1}v=iBA^iv=0$. So $AZ$ maps $V_i$ into $V_i$. The map $A^{i-1}$ embeds $V_i/V_{i-1}$ into $V$, and there $AZ$ becomes $iB$, because $A^{i-1}(AZv)=iB(A^{i-1}v)$. So $AZ$ is nilpotent on each $V_i/V_{i-1}$ and has the trace $0$.
+  *Step 1.* Let $A$ and $Z$ be linear maps on a space $V$ of finite dimension, $A$ nilpotent and $[A,[A,Z]]=0$; then $\operatorname{tr}(AZ)=0$. The map $B=[A,Z]$ commutes with $A$. For $k\ge1$ we have $B^k=[A,Z]B^{k-1}=[A,ZB^{k-1}]$, so $\operatorname{tr}(B^k)=0$. Over $\mathbb C$ this means that $B$ is nilpotent, by [[lin.charpoly.nilpotent-traces]]. Let $V_i=\ker A^i$. For $v\in V_i$ we get $A^iZv=ZA^iv+iA^{i-1}Bv=iBA^{i-1}v$, by induction on $i$. Hence $A^i(AZv)=iABA^{i-1}v=iBA^iv=0$. So $AZ$ maps $V_i$ into $V_i$. The map $A^{i-1}$ embeds $V_i/V_{i-1}$ into $V$, and there $AZ$ becomes $iB$, because $A^{i-1}(AZv)=iB(A^{i-1}v)$. So $AZ$ is nilpotent on each $V_i/V_{i-1}$ and has the trace $0$.
 
   *Step 2.* There is $x\in L$ with $[e,[e,x]]=-2e$. The Killing form satisfies $\kappa([e,y],z)=-\kappa(y,[e,z])$. So the orthogonal complement of $A^2L$ is the kernel of $A^2$. As $\kappa$ is nondegenerate, $e\in A^2L$ if $\kappa(e,z)=0$ for all $z$ with $[e,[e,z]]=0$. For such $z$ we have $[\operatorname{ad}e,[\operatorname{ad}e,\operatorname{ad}z]]=\operatorname{ad}[e,[e,z]]=0$. By Step 1 $\kappa(e,z)=\operatorname{tr}(\operatorname{ad}e\operatorname{ad}z)=0$.
 
@@ -24,13 +24,16 @@ body: |-
 
   *Step 5.* There is $f$ with $[e,f]=h$ and $[h,f]=-2f$. By Step 4 the number $-2$ is not an eigenvalue of $H$ on $K$. So $H+2$ is bijective on $K$. Choose $u\in K$ with $[h,u]+2u=y$ and let $f=x-u$. Then $[e,f]=[e,x]=h$, and $[h,f]+2f=y-y=0$.
 
-  *Step 6.* The span of $e,h,f$ is isomorphic to $\mathfrak{sl}_2(\mathbb C)$. By the three relations there is a homomorphism from $\mathfrak{sl}_2(\mathbb C)$ onto the span. Its kernel is an ideal and does not contain the matrix that goes to $e\ne0$. As $\mathfrak{sl}_2(\mathbb C)$ is simple, the kernel is $0$. $\blacksquare$
+  *Step 6.* The span of $e,h,f$ is isomorphic to $\mathfrak{sl}_2(\mathbb C)$. By the three relations there is a homomorphism from $\mathfrak{sl}_2(\mathbb C)$ onto the span. Its kernel is an ideal and does not contain the matrix that goes to $e\ne0$. The algebra $\mathfrak{sl}_2(\mathbb C)$ is simple: applying $\operatorname{ad}$ of its basis $h,e,f$ to a nonzero element of an ideal one reaches a multiple of $e$, and then $h$ and $f$. So the kernel is $0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-topology-categories.md
   original: true
 references: []
 proves: ring.lie-structure.jacobson-morozov
 requires:
+- atom: lin.charpoly.nilpotent-traces
+  capability: apply
+  reason: A map all of whose powers have the trace zero is nilpotent.
 - atom: ring.lie.semisimple
   capability: apply
   reason: Nondegeneracy of the Killing form turns a statement on orthogonal complements into membership.
@@ -62,3 +65,9 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/LieStructure/JacobsonMorozov.lean
+  declaration: Arche.Lessons.LieStructure.JacobsonMorozov.jacobsonMorozov
+  scope: For a nonzero element e with ad e nilpotent, elements h and f with the three relations, and an injective
+    homomorphism from the 2 by 2 matrices of trace 0 onto the span of e, h, f that sends the matrix e to e, by Steps
+    1 to 6. The example with Jordan blocks in the statement atom is not formalised.

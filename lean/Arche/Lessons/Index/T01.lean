@@ -1,4 +1,10 @@
 import Arche.Lessons.Coverings.Equivalence
+import Arche.Lessons.LieStructure.HighestWeight
+import Arche.Lessons.LieStructure.JacobsonMorozov
+import Arche.Lessons.LieStructure.Jordan
+import Arche.Lessons.LieStructure.Roots
+import Arche.Lessons.LieStructure.Serre
+import Arche.Lessons.LieStructure.WeylCharacter
 import Arche.Lessons.LowDegree.BaerSum
 import Arche.Lessons.LowDegree.FiveTerm
 import Arche.Lessons.Morita.Centre
@@ -13,6 +19,12 @@ import Arche.Lessons.Spectral.DoubleComplex
 import Arche.Lessons.Spectral.Pages
 import Arche.Lessons.Spectral.Roofs
 import Arche.Lessons.Spectral.Triangles
+import Arche.Lessons.Toposes.Examples
+import Arche.Lessons.Toposes.HomotopyCategory
+import Arche.Lessons.Toposes.Interchange
+import Arche.Lessons.Toposes.KanAdjoint
+import Arche.Lessons.Toposes.KanThree
+import Arche.Lessons.Toposes.Slice
 import Arche.Lessons.UniversalAlgebra.Birkhoff
 import Arche.Lessons.UniversalAlgebra.Free
 import Arche.Lessons.UniversalAlgebra.Lefschetz

@@ -15,7 +15,7 @@ body: |-
 
   The right extension uses limits in the place of colimits, and it gives a product:
   $$\operatorname{Ran}_KW\cong\{f:G\to W:f(hg)=hf(g)\text{ for }h\in H\},\qquad(xf)(g)=f(gx).$$
-  Here $\operatorname{Hom}_G(V,\operatorname{Ran}_KW)\cong\operatorname{Hom}_H(V,W)$. If the index of $H$ is finite, a finite direct sum of spaces is also their product, and both extensions are isomorphic. For $H=1$ and infinite $G$ and $W=k$ they differ: the first one is $k[G]$, the second one the space of all functions on $G$. This explains why for finite groups one word is enough. The representation called induced in [[grp.chars.induced]] is defined by functions, so it is the right extension.
+  Here $\operatorname{Hom}_G(V,\operatorname{Ran}_KW)\cong\operatorname{Hom}_H(V,W)$. If the index of $H$ is finite, a finite direct sum of spaces is also their product, and both extensions are isomorphic. For $H=1$ and infinite $G$ and $W=k$ they differ: the first one is $k[G]$, the second one the space of all functions on $G$. This explains why for finite groups one word is enough. The representation called induced in [[grp.chars.induced]], for a finite group and complex spaces of finite dimension, is defined by functions, so it is the right extension.
 
   *Realisation of simplicial sets*
 
@@ -30,6 +30,9 @@ requires:
 - atom: cat.adjunction.kan-adjoint
   capability: apply
   reason: All three are adjoints of a restriction, computed by the formula for them.
+- atom: cat.adjunction.kan
+  capability: read
+  reason: For a full and faithful functor the extension keeps the given values.
 - atom: cat.simplicial.realisation
   capability: recognise
   reason: The realisation defined there is the third example.
@@ -40,3 +43,12 @@ parts:
   title: Coinduction
 - id: realisation-of-simplicial-sets
   title: Realisation of simplicial sets
+lean:
+  path: lean/Arche/Lessons/Toposes/KanThree.lean
+  declaration: Arche.Lessons.Toposes.KanThree.kan_three
+  scope: 'For the extensions of cat.adjunction.kan-adjoint: the arrows K(*) → *, one copy of W for each coset, the
+    G-isomorphism with k[G] ⊗ W over k[H], Frobenius reciprocity and its dual, the functions with f(hg) = h f(g)
+    and the action (xf)(g) = f(gx), the isomorphism for finite index, and k[G] against all functions for H = 1 and
+    infinite G, where not even the dimensions agree. The left extension of [n] ↦ |Δ^n| is naturally isomorphic to
+    the realisation of cat.simplicial.realisation (simplicial sets in the lowest universe) and has the value |Δ^n|
+    at Δ[n]. The remark on the representation of grp.chars.induced is not formalised.'

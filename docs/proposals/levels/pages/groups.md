@@ -381,7 +381,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Afterwards the reader can* decide whether two transitive actions are the same after renaming the points
    - *Afterwards the reader can* explain why isomorphic subgroups can give different actions
    - *Needs* [Is every transitive action an action on cosets?](#coset-actions): Each action is replaced by the cosets of a stabiliser.
-4. **Which maps respect the action?** 4 atoms.
+4. **Which maps respect the action?** **Exists:** `dev.grp.actions.maps-between-coset-spaces.which-maps`. 4 atoms.
    - *Answer:* A map out of $G/H$ that respects the action is decided by the image of the coset $H$, and that image may be any point which $H$ leaves alone. So maps out of $G/H$ are fixed points of $H$. The symmetries of $G/H$ are the maps $gH \mapsto gn^{-1}H$ with $n$ in the normaliser of $H$, and they form the group $N_G(H)/H$.
    - *Opening:* The group of the square acts on the four corners. Which ways of exchanging corners commute with every symmetry of the square?
    - *Afterwards the reader can* find every equivariant map between two coset spaces by looking for fixed cosets, also when one starts from another coset $aH$, which is fixed by $aHa^{-1}$
@@ -392,7 +392,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Needs* [How do the cosets form a group?](#quotient-group): The normaliser modulo $H$ is a group.
    - *Leads to* [What does a prime see of a group action?](#fixed-points): Fixed points are now worth counting, for each of them is a map.
    - *Leads to* [What are presheaves for?](categories.md#yoneda-density): To know an object by the maps out of it, each fixed by one value, is the thought behind Yoneda's lemma.
-5. **What does Cayley's embedding look like among all permutations?** *(tangent)* 3 atoms.
+5. **What does Cayley's embedding look like among all permutations?** *(tangent)* **Exists:** `dev.grp.actions.regular.two-translations`. 3 atoms.
    - *Answer:* The left translations are a copy of $G$ in $\mathrm{Sym}(G)$ that moves every point freely and reaches every other. The right translations are a second copy, and each of the two is everything that commutes with the other.
    - *Opening:* Write the multiplication table of $S_3$. Its rows are permutations and so are its columns. Every row permutation commutes with every column permutation, although the elements of $S_3$ do not all commute.
    - *Afterwards the reader can* recognise a regular action, and carry it to left multiplication by choosing a point
@@ -400,7 +400,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Needs* [What does the action on cosets forget?](#coset-actions): Cayley's theorem is proved there.
    - *Helped by* [Which maps respect the action?](#coset-actions): The right translations are the automorphisms of the action, computed there in general.
    - *Leads to* [What is left of a group if we keep only how it moves itself?](#fibres): A regular action is a torsor, looked at from inside the permutations.
-6. **What is an arbitrary action made of?** *(tangent)* 2 atoms.
+6. **What is an arbitrary action made of?** *(tangent)* **Exists:** `dev.grp.actions.decomposition-into-orbits.pieces`. 2 atoms.
    - *Answer:* Of coset spaces side by side, one for each orbit. Two actions are the same exactly when each class of conjugate subgroups occurs equally often among the stabilisers, one orbit counted once.
    - *Opening:* In how many ways can $S_3$ act on four points, if one does not care how the points are named? There are only four transitive actions to build with, of sizes $1$, $2$, $3$ and $6$.
    - *Afterwards the reader can* split an action into orbits, and name each by a subgroup

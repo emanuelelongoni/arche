@@ -84,3 +84,15 @@ hypotheses:
   - s4
   note: Eisenstein series are also eigenvectors, but the inner product and the bound for the coefficients are not
     available for them.
+lean:
+  path: lean/Arche/Lessons/ModularForms/Eigenforms.lean
+  declaration: Arche.Lessons.ModularForms.Eigenforms.eigenforms
+  scope: 'Parts (a), (b), (c) for every weight k ≥ 1. The five steps are followed: the recursion for the coefficients
+    and the induction on n, the orthonormal basis of common eigenvectors from our certificate of lin.spectral.commuting
+    with the argument that every normalised eigenform is a basis vector, the equivalence with the two relations,
+    the factor 1 - a_p x + p^{k-1}x² times the sum over the powers of p, the finite products as sums over integers
+    with small prime factors, and in step 5 the numbers b_n, their absolute convergence and the comparison at the
+    smallest index as s grows. In step 5 one large s₀ bounds all primes at once, so the primes with C + 1 > √p are
+    not treated apart. In (c) the series converges absolutely for every cusp form with a₁ = 1; for the product,
+    absolute convergence and non-zero denominators are stated for eigenforms, which is what the proof shows. Mathlib
+    supplies the finite form of unique factorisation for multiplicative functions, not its Euler product.'

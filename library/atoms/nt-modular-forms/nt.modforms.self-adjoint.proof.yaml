@@ -24,7 +24,7 @@ body: |-
 
   *Step 3.* If $D'$ is a domain for $\Gamma_0(p)$, then $\langle T_pf,g\rangle=p^{k-1}\int_{D'}h\,d\mu$. The function $h$ is bounded: $h=p^{-k/2}\cdot(py)^{k/2}f(pz)\cdot y^{k/2}\overline{g(z)}$, and both products are bounded by [[nt.modforms.petersson]]. Let $D$ be a domain for $\Gamma$. By Step 2 and since $\gamma_i$ keeps the area,
   $$\langle T_pf,g\rangle=p^{k-1}\sum_{i=0}^p\int_{\gamma_iD}h\,d\mu.$$
-  Up to a set of area $0$ the sets $\gamma_iD$ are disjoint and their union contains exactly one point of each orbit of $\Gamma_0(p)$. To see this, leave out the countably many points that are fixed by some $\gamma\in\Gamma$ with $\gamma\ne\pm I$. For the others, a point $w$ is $\gamma z$ with a unique $z\in D$ and with $\gamma\in\Gamma$ unique up to the sign. The sign does not matter, since $-I\in\Gamma_0(p)$. So $w$ is equivalent under $\Gamma_0(p)$ to $\gamma_iz$ for exactly one $i$. By [[nt.modforms.petersson]] the integral over the union is the integral over $D'$.
+  Up to a set of area $0$ the sets $\gamma_iD$ are disjoint and their union contains exactly one point of each orbit of $\Gamma_0(p)$. To see this, leave out the countably many points that are fixed by some $\gamma\in\Gamma$ with $\gamma\ne\pm I$. For the others, a point $w$ is $\gamma z$ with a unique $z\in D$ and with $\gamma\in\Gamma$ unique up to the sign. The sign does not matter, since $-I\in\Gamma_0(p)$. So $w$ is equivalent under $\Gamma_0(p)$ to $\gamma_iz$ for exactly one $i$. On the countable set of the points left out replace the union by $D'$. This changes only a set of area $0$ and gives a domain for $\Gamma_0(p)$. So by [[nt.modforms.petersson]] the integral over the union is the integral over $D'$.
 
   *Step 4.* The map $w(z)=-\frac1{pz}$ of $\mathbb H$ to itself keeps the area, maps domains for $\Gamma_0(p)$ to domains for $\Gamma_0(p)$, and satisfies
   $$h(w(z))=f(z)\,\overline{g(pz)}\,y^k.$$
@@ -84,3 +84,14 @@ hypotheses:
   used_in:
   - s3
   note: For forms that are not cusp forms the integral can diverge.
+lean:
+  path: lean/Arche/Lessons/ModularForms/SelfAdjoint.lean
+  declaration: Arche.Lessons.ModularForms.SelfAdjoint.selfAdjoint
+  scope: 'Both parts for every weight k ≥ 1 and all primes: the operator with the stated coefficients maps modular
+    forms to modular forms and cusp forms to cusp forms, any two commute, and it is self-adjoint for the Petersson
+    integral over any domain. The five steps are followed: the four-member coefficient formula, h(z) = f(pz)·conj
+    g(z)·y^k with the sum over the cosets of Γ₀(p) (representatives with lower rows (0,1) and (1,j)), the union
+    of the translates γ_iD outside the countable set of points fixed by some γ ≠ ±I, the map w(z) = -1/(pz) with
+    its matrix identity, and the exchange. The lattice function F is not introduced: its value on the sublattice
+    is written as f(pγz)(cz+d)^{-k}. The operator is built in Shared.lean as the trace from Γ₀(p), with its coefficients
+    from the certificate of nt.modforms.hecke.'

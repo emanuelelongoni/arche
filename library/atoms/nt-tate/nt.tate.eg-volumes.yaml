@@ -1,0 +1,45 @@
+id: nt.tate.eg-volumes
+kind: example
+cluster: nt-tate
+status: draft
+title: The volume for two kinds of fields
+gist: For the rational numbers and for imaginary quadratic fields the volume of the ideles of absolute value one
+  modulo the field can be read off directly.
+body: |-
+  Let $\kappa$ be the measure of a set $F\subseteq J^1$ that contains one element of each coset of $K^\times$, as in [[nt.tate.measure]]. The group $J^1$ is $K_\infty^1\times J_f$, where the finite part $b_f$ is free and the infinite part is $c\,\iota(|b_f|^{-1})$ with $c\in K_\infty^1$.
+
+  *The rational numbers*
+
+  Here $K_\infty^1=\{1,-1\}$, and each of the two points has the measure $1$, because $\frac{dx}{|x|}$ on $\mathbb R^\times$ is $\frac{dt}t$ on each half-line. Every finite idele is $qu$ with a rational number $q\ne0$ and $u\in\widehat{\mathbb Z}^\times$, and $q$ is determined up to its sign. So every element of $J^1$ is $q\cdot(1,u)$ with exactly one $q\in\mathbb Q^\times$ and one $u\in\widehat{\mathbb Z}^\times$. The sign of $q$ is that of the real component. So $F=\{1\}\times\widehat{\mathbb Z}^\times$ and $\kappa=1$. By [[nt.tate.dedekind]] with $d=1$ the residue of $\zeta$ at $1$ is $1$, as it should be.
+
+  *Imaginary quadratic fields*
+
+  Let $r_1=0$ and $r_2=1$, let $h$ be the class number and $w$ the number of roots of unity in $K$. Then $K_\infty^1$ is the unit circle. With $t=r^2$ the measure is
+  $$\frac{2r\,dr\,d\theta}{r^2}=\frac{dt}t\,d\theta,$$
+  so the circle has the measure $2\pi$. Let $U$ be the subgroup of $J^1$ of the elements with $b_f\in\widehat{\mathcal O}^\times$. It is $K_\infty^1\times\widehat{\mathcal O}^\times$ and has the measure $2\pi$. The quotient $J^1/U$ is the group of the fractional ideals. So $J^1$ is the union of $h$ sets $K^\times g_iU$, one for each ideal class. Two elements of $g_iU$ belong to the same coset of $K^\times$ if and only if they differ by an element of $K^\times\cap U=\mathcal O^\times$. The units of $\mathcal O$ are the $w$ roots of unity. A subset of $g_iU$ that contains one element of each class modulo these $w$ units has the measure $\frac{2\pi}w$. So
+  $$\kappa=\frac{2\pi h}w,\qquad\text{and the residue of }\zeta_K\text{ at }1\text{ is }\frac{2\pi h}{w\sqrt{|d|}}.$$
+
+  For $K=\mathbb Q(i)$ we have $h=1$, $w=4$ and $d=-4$, and the residue is $\frac\pi4=1-\frac13+\frac15-\cdots$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.tate.measure
+  capability: apply
+  reason: It describes the measure on the ideles of absolute value one.
+- atom: nt.tate.dedekind
+  capability: apply
+  reason: It says that the volume is the residue of the zeta function up to the discriminant.
+- atom: nt.adeles.finiteness
+  capability: read
+  reason: Know how ideles give ideals.
+relations:
+- relation: illuminates
+  target: nt.units.class-number-formula
+  reason: The residue is the source of the class number in this formula.
+parts:
+- id: the-rational-numbers
+  title: The rational numbers
+- id: imaginary-quadratic-fields
+  title: Imaginary quadratic fields

@@ -1,0 +1,104 @@
+id: nt.tate.dedekind.proof
+kind: proof
+cluster: nt-tate
+status: draft
+title: A Gaussian function at the infinite places
+gist: For one test function that is almost its own transform the zeta integral splits into one factor for each place.
+body: |-
+  *The argument*
+
+  Let $G_1(s)=\pi^{-s/2}\Gamma(\frac s2)$ and $G_2(s)=(2\pi)^{1-s}\Gamma(s)$. By part (a) of [[nt.explicit.continuation]] they have no zeros. Their poles are simple. Those of $G_1$ are $0,-2,-4,\ldots$, and those of $G_2$ are $0,-1,-2,\ldots$.
+
+  *Step 1.* Let $f(x)=f_\infty(x_\infty)\varphi(x_f)$, where $f_\infty$ is the product of $e^{-\pi x^2}$ for the real places and of $e^{-2\pi|x|^2}$ for the complex ones, and $\varphi$ is $1$ on $\widehat{\mathcal O}$ and $0$ elsewhere; then $\hat f=f_\infty\hat\varphi$, and $\hat\varphi$ is $|d|^{-1/2}$ on $\widehat{\mathcal O^\vee}$ and $0$ elsewhere. The function $e^{-\pi x^2}$ is its own transform. For $x=u+iv$ and $y=u'+iv'$ the transform of $e^{-2\pi|x|^2}$ is
+  $$2\int e^{-2\pi u^2-4\pi iuu'}du\int e^{-2\pi v^2+4\pi ivv'}dv=2\cdot\frac{e^{-2\pi u'^2}}{\sqrt2}\cdot\frac{e^{-2\pi v'^2}}{\sqrt2}=e^{-2\pi|y|^2}.$$
+  The transform $\hat\varphi$ was computed in the sixth step of [[nt.tate.transform.proof]].
+
+  *Step 2.* For $\operatorname{Re}s>1$ we have $Z(f,s)=G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)$. The integral is the product of the integrals over the $K_v^\times$ for the infinite places and over $J_f$. For a real place use $w=\pi x^2$ in [[ana.gamma.integral]]:
+  $$2\int_0^\infty e^{-\pi x^2}x^{s}\frac{dx}x=\pi^{-s/2}\,\Gamma\bigl(\tfrac s2\bigr).$$
+  For a complex place $|x|_v=r^2$, and with $w=2\pi r^2$
+  $$2\pi\int_0^\infty e^{-2\pi r^2}r^{2s}\,\frac{2\,dr}r=2\pi(2\pi)^{-s}\,\Gamma(s).$$
+  The set $J_f\cap\widehat{\mathcal O}$ is the union of the cosets of $\widehat{\mathcal O}^\times$ that belong to the ideals $A\ne0$ of $\mathcal O$. Each has the measure $1$, and $|a|_f=N(A)^{-1}$ on it. So the integral over $J_f$ is $\zeta_K(s)$.
+
+  *Step 3.* For $\operatorname{Re}s>1$ we have $Z(\hat f,s)=|d|^{s-\frac12}\,G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)$. Only the integral over $J_f$ is new. Choose $b\in J_f$ with $\widehat{\mathcal O^\vee}=b\widehat{\mathcal O}$. By [[nt.tate.transform]] $N(\mathcal O^\vee)=\frac1{|d|}$, so $|b|_f=|d|$. With $a=ba'$ the integral is $|d|^{-1/2}|d|^s\zeta_K(s)$.
+
+  *Step 4.* Part (a) holds. By [[nt.tate.functional-equation]] $Z(f,s)$ and $Z(\hat f,s)$ are meromorphic on $\mathbb C$. So Step 2 continues $\zeta_K$, and the equations of Step 2 and Step 3 hold for all $s$. The functional equation $Z(f,s)=Z(\hat f,1-s)$ says
+  $$G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)=|d|^{\frac12-s}\,G_1(1-s)^{r_1}G_2(1-s)^{r_2}\zeta_K(1-s).$$
+  Multiply by $|d|^{s/2}$.
+
+  *Step 5.* Part (b) holds. By [[nt.tate.functional-equation]] $Z(f,s)$ has at most simple poles at $1$ and $0$ and no others. As $\zeta_K=Z(f,s)\,G_1^{-r_1}G_2^{-r_2}$ and $\frac1{G_1}$, $\frac1{G_2}$ are holomorphic, $\zeta_K$ has at most poles at $1$ and $0$. At $1$ the residue of $Z(f,s)$ is $\kappa\hat f(0)=\kappa|d|^{-1/2}$, and $G_1(1)=\pi^{-1/2}\Gamma(\frac12)=1$ and $G_2(1)=1$. At $0$ the product $G_1^{-r_1}G_2^{-r_2}$ has a zero of the order $r_1+r_2\ge1$, so $\zeta_K$ has no pole there.
+
+  *Step 6.* Part (c) holds. The residue of $Z(f,s)$ at $0$ is $-\kappa f(0)=-\kappa\ne0$. So $Z(f,s)$ has a simple pole at $0$, and the product $G_1^{-r_1}G_2^{-r_2}$ has a zero of the order $r_1+r_2$. $\blacksquare$
+
+  *Remarks*
+
+  The volume is $\kappa=\frac{2^{r_1}(2\pi)^{r_2}hR}w$, where $h$ is the class number, $R$ the regulator and $w$ the number of roots of unity in $K$. With this value (b) is the class number formula. It is quoted here and not proved.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.tate.dedekind
+requires:
+- atom: nt.tate.functional-equation
+  capability: apply
+  reason: It continues the zeta integral and reflects it.
+- atom: nt.tate.transform
+  capability: apply
+  reason: It gives the norm of the dual ideal and the transform at the finite places.
+- atom: nt.tate.measure
+  capability: apply
+  reason: It says how the cosets of the units correspond to ideals.
+- atom: ana.gamma.integral
+  capability: apply
+  reason: It turns the integrals at the infinite places into Gamma values.
+- atom: nt.explicit.continuation
+  capability: apply
+  reason: It says that the Gamma function has no zeros, and where its poles are.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $f(x)=f_\infty(x_\infty)\varphi(x_f)$, where $f_\infty$ is the product of $e^{-\pi x^2}$ for the real
+    places and of $e^{-2\pi|x|^2}$ for the complex ones, and $\varphi$ is $1$ on $\widehat{\mathcal O}$ and $0$
+    elsewhere; then $\hat f=f_\infty\hat\varphi$, and $\hat\varphi$ is $|d|^{-1/2}$ on $\widehat{\mathcal O^\vee}$
+    and $0$ elsewhere.
+  title: The test function
+- id: s2
+  output: For $\operatorname{Re}s>1$ we have $Z(f,s)=G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)$.
+  title: Its zeta integral
+- id: s3
+  output: For $\operatorname{Re}s>1$ we have $Z(\hat f,s)=|d|^{s-\frac12}\,G_1(s)^{r_1}G_2(s)^{r_2}\zeta_K(s)$.
+  title: The zeta integral of the transform
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The symmetry
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Poles
+  after:
+  - s1
+  - s2
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: The point zero
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is a number field
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6

@@ -1,0 +1,103 @@
+id: nt.tate.transform.proof
+kind: proof
+cluster: nt-tate
+status: draft
+title: Finite sums over cosets of ideals
+gist: At the finite places everything is a finite sum over a group of cosets, and at the infinite places it is the
+  classical theory.
+body: |-
+  *The argument*
+
+  *Step 1.* For every fractional ideal $I$ and every $x\in\mathbb A_f$ there is $y\in K$ with $x-y\in\widehat I$. For $I=\mathcal O$ this is the third step in [[nt.adeles.adeles.proof]]. In general $I$ contains an integer $m\ge1$. Choose $y'\in K$ with $m^{-1}x-y'\in\widehat{\mathcal O}$, and let $y=my'$. Then $x-y\in m\widehat{\mathcal O}\subseteq\widehat I$. If $x\in\widehat J$ with $J\supseteq I$, then $y\in\widehat J\cap K=J$. So $J/I\to\widehat J/\widehat I$ is an isomorphism, and both groups have $\frac{N(I)}{N(J)}$ elements.
+
+  *Step 2.* Part (a) holds. If $x-y$ and $x-y'$ are in $\widehat{\mathcal O}$, then $y-y'\in\widehat{\mathcal O}\cap K=\mathcal O$ and $\operatorname{tr}(y-y')\in\mathbb Z$. So $\psi_f$ is well defined. It is a homomorphism, since the trace is additive, and it is $1$ on the open subgroup $\widehat{\mathcal O}$. So $\psi_f$ and $\psi_K$ are continuous. For $x\in K$ one can take $y=x$. The number $T(x)$ is the sum of the values of $x$ under all $n$ homomorphisms $K\to\mathbb C$, so $T(x)=\operatorname{tr}(x)$ and $\psi_K(x)=e^{-2\pi i\operatorname{tr}(x)}e^{2\pi i\operatorname{tr}(x)}=1$.
+
+  *Step 3.* The first sentence of (b) holds. Let $\omega_1,\ldots,\omega_n$ be a basis of $\mathcal O$ over $\mathbb Z$, as in [[nt.units.integers]]. The matrix $M=(\operatorname{tr}(\omega_i\omega_j))$ has the determinant $d\ne0$. An element $y=\sum c_j\omega_j$ of $K$ belongs to $\mathcal O^\vee$ if and only if $Mc\in\mathbb Z^n$. So $\mathcal O^\vee$ is a finitely generated group that contains $\mathcal O$ with the index $|d|$. It is closed under multiplication by $\mathcal O$, so it is a fractional ideal, and $N(\mathcal O^\vee)=\frac1{|d|}$. For any $I$ we have $\operatorname{tr}(yI)\subseteq\mathbb Z$ if and only if $\operatorname{tr}(yx\mathcal O)\subseteq\mathbb Z$ for all $x\in I$, that is, $yI\subseteq\mathcal O^\vee$. By [[ring.valuations.dedekind]] $I$ has an inverse. So $I^\vee=I^{-1}\mathcal O^\vee$. Hence $N(I^\vee)=\frac1{|d|N(I)}$ and $(I^\vee)^\vee=(I^{-1}\mathcal O^\vee)^{-1}\mathcal O^\vee=I$.
+
+  *Step 4.* An element $y\in\mathbb A_f$ satisfies $\psi_f(xy)=1$ for all $x\in\widehat I$ if and only if $y\in\widehat{I^\vee}$. There is a fractional ideal $J\subseteq I^\vee$ with $IJ\subseteq\mathcal O$, for example $J=m\mathcal O$ with a suitable integer $m\ge1$. By Step 1 $y=y_0+u$ with $y_0\in K$ and $u\in\widehat J$. As $\widehat I\,\widehat J\subseteq\widehat{\mathcal O}$, we have $\psi_f(xy)=\psi_f(xy_0)$ for $x\in\widehat I$. The function $x\mapsto\psi_f(xy_0)$ is $1$ on $\widehat{I'}$ for a fractional ideal $I'\subseteq I$ with $y_0I'\subseteq\mathcal O$. So by Step 1 it is $1$ on $\widehat I$ if and only if it is $1$ on $I$. For $x\in I$ the value is $e^{2\pi i\operatorname{tr}(xy_0)}$. So the condition says $y_0\in I^\vee$, and this is equivalent to $y\in\widehat{I^\vee}$, because $u\in\widehat J\subseteq\widehat{I^\vee}$.
+
+  *Step 5.* The integral over $\mathbb A_f$ does not depend on the choice of $I$ and $J$, it is invariant under translations, and $\int\varphi(bx)dx=|b|_f^{-1}\int\varphi(x)dx$ for a finite idele $b$ with $|b|_f=\prod_{v\text{ finite}}|b_v|_v$. If $I$ is replaced by a smaller $I'$, each coset of $\widehat I$ consists of $\frac{N(I')}{N(I)}$ cosets of $\widehat{I'}$ by Step 1. This proves the first claim, since two choices can be compared with a common one. The second is clear. For the third let $B=\prod_PP^{j_P}$ with $|b_P|_P=N(P)^{-j_P}$. Then $b\widehat{\mathcal O}=\widehat B$ and $N(B)=|b|_f^{-1}$. The function $\varphi(bx)$ is constant on the cosets of $b^{-1}\widehat I=\widehat{B^{-1}I}$. The sum over cosets has the same terms as that for $\varphi$, and the factor is $\frac1{\sqrt{|d|}N(B^{-1}I)}=\frac{N(B)}{\sqrt{|d|}N(I)}$.
+
+  *Step 6.* Part (c) holds. It is enough to consider $f=f_\infty\varphi$ where $\varphi$ is $1$ on $c+\widehat I$ and $0$ elsewhere, since every function that is locally constant with compact support is a combination of such $\varphi$. For fixed $y$ the function $x\mapsto\varphi(x)\psi_f(xy)$ is locally constant with compact support, so $\hat\varphi(y)$ is defined. With $x=c+x'$
+  $$\hat\varphi(y)=\psi_f(cy)\int_{\widehat I}\psi_f(x'y)\,dx'.$$
+  If the homomorphism $x'\mapsto\psi_f(x'y)$ is not trivial on $\widehat I$, the sum of its values over a finite group of cosets is $0$. So by Step 4 $\hat\varphi(y)=\frac1{\sqrt{|d|}N(I)}\psi_f(cy)$ for $y\in\widehat{I^\vee}$ and $\hat\varphi(y)=0$ otherwise. This function is locally constant with compact support. Apply the same computation again. As $(I^\vee)^\vee=I$,
+  $$\hat{\hat\varphi}(x)=\frac1{\sqrt{|d|}N(I)}\int_{\widehat{I^\vee}}\psi_f((c+x)y)\,dy$$
+  is $0$ unless $c+x\in\widehat I$, and then it is $\frac1{\sqrt{|d|}N(I)}\cdot\frac1{\sqrt{|d|}N(I^\vee)}=1$. So $\hat{\hat\varphi}(x)=\varphi(-x)$.
+
+  The transform on $K_\infty$ is the classical one, taken in one real variable after the other. For a real place this is clear. For a complex place write $x=u+iv$ and $y=u'+iv'$. Then $T(xy)=2(uu'-vv')$. So with the measure $2\,du\,dv$ the transform at $y$ is $2$ times the classical one at $(2u',-2v')$. Doing this twice gives $2\cdot2\cdot\frac1{2\cdot2}=1$ times the classical result. By [[ana.transform.rules]] and [[ana.transform.inversion]], used in each variable, $\hat f_\infty\in\mathcal S(K_\infty)$ and $\hat{\hat f}_\infty(x)=f_\infty(-x)$.
+
+  *Step 7.* Part (d) holds. Multiplication by $a_v$ on $K_v=\mathbb R$ or $\mathbb C$ is an invertible linear map that multiplies the measure by $|a_v|_v$. So with Step 5 $f_a\in\mathcal S(\mathbb A)$ and $\int f_a(x)dx=|a|^{-1}\int f(x)dx$. Use this for the function $x\mapsto f(x)\psi_K(xa^{-1}y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.tate.transform
+requires:
+- atom: nt.adeles.adeles.proof
+  capability: apply
+  reason: Its third step approximates a finite adele by an element of the field.
+- atom: nt.units.integers
+  capability: apply
+  reason: It gives the integral basis and the discriminant as a determinant of traces.
+- atom: ring.valuations.dedekind
+  capability: apply
+  reason: It says that fractional ideals can be inverted.
+- atom: ana.transform.inversion
+  capability: apply
+  reason: It inverts the transform in each real variable.
+- atom: ana.transform.rules
+  capability: apply
+  reason: It shows that the transform preserves smoothness and decay.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every fractional ideal $I$ and every $x\in\mathbb A_f$ there is $y\in K$ with $x-y\in\widehat I$.
+  title: Approximation
+- id: s2
+  output: Part (a) holds.
+  title: The character
+  after:
+  - s1
+- id: s3
+  output: The first sentence of (b) holds.
+  title: The dual ideal
+- id: s4
+  output: An element $y\in\mathbb A_f$ satisfies $\psi_f(xy)=1$ for all $x\in\widehat I$ if and only if $y\in\widehat{I^\vee}$.
+  title: The annihilator
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The integral over $\mathbb A_f$ does not depend on the choice of $I$ and $J$, it is invariant under translations,
+    and $\int\varphi(bx)dx=|b|_f^{-1}\int\varphi(x)dx$ for a finite idele $b$ with $|b|_f=\prod_{v\text{ finite}}|b_v|_v$.
+  title: Integrals over the finite adeles
+  after:
+  - s1
+- id: s6
+  output: Part (c) holds.
+  title: The transform and its inverse
+  after:
+  - s2
+  - s3
+  - s4
+  - s5
+- id: s7
+  output: Part (d) holds.
+  title: Stretching
+  after:
+  - s5
+hypotheses:
+- hypothesis: $K$ is a number field
+  used_in:
+  - s1
+  - s3
+- hypothesis: $f\in\mathcal S(\mathbb A)$
+  used_in:
+  - s6
+  - s7
+- hypothesis: $a$ is an idele
+  used_in:
+  - s7

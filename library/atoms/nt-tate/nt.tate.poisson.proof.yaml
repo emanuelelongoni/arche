@@ -1,0 +1,68 @@
+id: nt.tate.poisson.proof
+kind: proof
+cluster: nt-tate
+status: draft
+title: The finite places choose a lattice
+gist: For a test function that is constant on cosets of an ideal, the sum over the field is a sum over a lattice
+  in a real space.
+body: |-
+  *The idea*
+
+  Let the finite part of $f$ be the function that is $1$ on $\widehat I$ and $0$ elsewhere. Then only the $x\in I$ contribute to the sum, and $I$ is a lattice in $K_\infty$. So the claim is the classical formula of Poisson, and the discriminant enters through the covolume.
+
+  *The argument*
+
+  *Step 1.* For $g\in\mathcal S(K_\infty)$, a fractional ideal $I$ and $c\in K_\infty$ we have
+  $$\sum_{x\in I}g(c+x)=\frac1{\sqrt{|d|}\,N(I)}\sum_{y\in I^\vee}\hat g(y)\,e^{2\pi iT(cy)}.$$
+  Let $\omega_1,\ldots,\omega_n$ be a basis of $I$ over $\mathbb Z$. By [[nt.units.integers]], applied to an integral multiple of $I$, it is a basis of the real vector space $K_\infty$, and the covolume of $I$ is $2^{-r_2}\sqrt{|d|}N(I)$ for the usual measure. For the measure on $K_\infty$, which is doubled at the $r_2$ complex places, it is $V=\sqrt{|d|}N(I)$. Let $h(s)=\sum_{m\in\mathbb Z^n}g\bigl(c+\sum(s_j+m_j)\omega_j\bigr)$ for $s\in\mathbb R^n$. The sum converges uniformly on bounded sets, because $g$ decays faster than every power. So $h$ is continuous, and it has the period $1$ in each variable. As the trace pairing is not degenerate, there is a basis $\eta_1,\ldots,\eta_n$ of $K$ over $\mathbb Q$ with $\operatorname{tr}(\omega_i\eta_j)=1$ for $i=j$ and $0$ otherwise. It is a basis of $I^\vee$ over $\mathbb Z$. For $k\in\mathbb Z^n$ let $y=\sum k_j\eta_j\in I^\vee$. Then $T\bigl(y\sum s_j\omega_j\bigr)=\sum k_js_j$. So the Fourier coefficient of $h$ for $k$ is
+  $$\int_{\mathbb R^n}g\Bigl(c+\sum s_j\omega_j\Bigr)e^{-2\pi i\sum k_js_j}ds=\frac1V\int_{K_\infty}g(x)e^{-2\pi iT((x-c)y)}dx=\frac1V\,\hat g(y)\,e^{2\pi iT(cy)}.$$
+  The sum of these numbers converges absolutely, since $\hat g\in\mathcal S(K_\infty)$. So $h$ is equal to its Fourier series, by [[ana.fourier.unique]] in one variable after the other. Let $s=0$.
+
+  *Step 2.* The first formula holds. Both sides are linear in $f$. So let $f=f_\infty\varphi$, where $\varphi$ is $1$ on $c+\widehat I$ and $0$ elsewhere. By the approximation in the first step of [[nt.tate.transform.proof]] we may take $c\in K$. For $x\in K$ we have $\varphi(x)=1$ if and only if $x-c\in\widehat I\cap K=I$. So the left side is $\sum_{x\in I}f_\infty(c+x)$. By the sixth step there $\hat\varphi(y)=\frac1{\sqrt{|d|}N(I)}\psi_f(cy)$ for $y\in\widehat{I^\vee}$, and $\hat\varphi(y)=0$ otherwise. For $y\in K$ the condition is $y\in I^\vee$, and $\psi_f(cy)=e^{2\pi i\operatorname{tr}(cy)}=e^{2\pi iT(cy)}$. So the right side is the right side in Step 1 for $g=f_\infty$.
+
+  *Step 3.* The second formula holds. Apply the first formula to $f_a(x)=f(ax)$. By part (d) of [[nt.tate.transform]] $\hat f_a(y)=|a|^{-1}\hat f(a^{-1}y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.tate.poisson
+requires:
+- atom: nt.tate.transform
+  capability: apply
+  reason: It computes the finite part of the transform and the effect of an idele.
+- atom: nt.units.integers
+  capability: apply
+  reason: It gives the covolume of an ideal.
+- atom: ana.fourier.unique
+  capability: apply
+  reason: A continuous periodic function with absolutely summable coefficients is its Fourier series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $g\in\mathcal S(K_\infty)$, a fractional ideal $I$ and $c\in K_\infty$ we have $\sum_{x\in I}g(c+x)=\frac1{\sqrt{|d|}\,N(I)}\sum_{y\in
+    I^\vee}\hat g(y)\,e^{2\pi iT(cy)}$.
+  title: Poisson's formula for an ideal
+- id: s2
+  output: The first formula holds.
+  title: The formula on the adeles
+  after:
+  - s1
+- id: s3
+  output: The second formula holds.
+  title: The formula with an idele
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f\in\mathcal S(\mathbb A)$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: In Step 1 only the part at the infinite places occurs.
+- hypothesis: $a$ is an idele
+  used_in:
+  - s3

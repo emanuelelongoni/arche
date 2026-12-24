@@ -6,7 +6,7 @@ namespace Arche.Lessons.Amenable.Means
 
 open Finset
 open scoped Classical Pointwise
-open Arche.Lessons.Geometric.Amenable (Amen loss)
+open Arche.Lessons.Geometric.FreeNotAmenable (Amen loss)
 open Arche.Lessons.Amenable.Equidecomposable
 
 variable {G : Type*} [Group G]

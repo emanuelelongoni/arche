@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* The degree $n$ is bounded by a number that depends only on $D$. Part (a) of [[nt.units.minkowski]] for $I=\mathcal O$ gives $\sqrt{|d|}\ge\bigl(\frac\pi4\bigr)^{r_2}\frac{n^n}{n!}\ge\bigl(\frac\pi4\bigr)^{n/2}\frac{n^n}{n!}$. The right side tends to infinity, as the quotient of two consecutive values is $\sqrt{\frac\pi4}\bigl(1+\frac1n\bigr)^n\ge2\sqrt{\frac\pi4}>1$.
 
-  *Step 2.* There are a constant $C$, depending only on $n$ and $D$, and $\alpha\in\mathcal O$, $\alpha\ne0$, with $|\sigma_j(\alpha)|<1$ for all $j\ne1$ and with $|\sigma_1(\alpha)|\le C$ if $\sigma_1$ is real, and $|\operatorname{Re}\sigma_1(\alpha)|<1$, $|\operatorname{Im}\sigma_1(\alpha)|\le C$ otherwise. These conditions describe a convex symmetric set in $\mathbb R^n$ whose volume is a positive constant times $C$. The integers form a lattice with a covolume of at most $\sqrt D$. For large $C$ Minkowski's theorem on lattice points gives $\alpha$.
+  *Step 2.* There are a constant $C$, depending only on $n$ and $D$, and $\alpha\in\mathcal O$, $\alpha\ne0$, with $|\sigma_j(\alpha)|<1$ for all $j\ne1$ and with $|\sigma_1(\alpha)|\le C$ if $\sigma_1$ is real, and $|\operatorname{Re}\sigma_1(\alpha)|<1$, $|\operatorname{Im}\sigma_1(\alpha)|\le C$ otherwise. These conditions describe a convex symmetric set in $\mathbb R^n$ whose volume is a positive constant times $C$. The integers form a lattice with a covolume of at most $\sqrt D$. For large $C$ Minkowski's theorem on lattice points, [[nt.squares.minkowski]], gives $\alpha$.
 
   *Step 3.* We have $K=\mathbb Q(\alpha)$. As $|N(\alpha)|\ge1$, $|\sigma_1(\alpha)|>1$ if there is another absolute value less than $1$, and for $n=1$ there is nothing to show. So $\sigma_1(\alpha)\ne\sigma_j(\alpha)$ for the other $j$ and their conjugates. If $\sigma_1$ is not real, $|\operatorname{Re}\sigma_1(\alpha)|<1\le|\sigma_1(\alpha)|$, so $\sigma_1(\alpha)$ is not real and different from its conjugate. So the homomorphism $\sigma_1$ is the only one with its value at $\alpha$. If $[K:\mathbb Q(\alpha)]>1$, there would be another one with the same restriction to $\mathbb Q(\alpha)$.
 
@@ -33,6 +33,9 @@ requires:
 - atom: nt.units.integers
   capability: apply
   reason: Know the covolume of the lattice of integers.
+- atom: nt.squares.minkowski
+  capability: apply
+  reason: Find an integer of the field in a long thin box.
 parts:
 - id: idea
   title: The idea
@@ -57,4 +60,13 @@ steps:
   title: Finitely many polynomials
   after:
   - s1
+  - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Frobenius/Hermite.lean
+  declaration: Arche.Lessons.Frobenius.Hermite.hermite
+  scope: For every natural number D the set of subfields of ℂ of finite degree over ℚ with |d| ≤ D is finite. The
+    degree bound, the small integer from Minkowski's lattice point theorem, the proof that it generates the field
+    and the bounded minimal polynomials follow the four steps of the prose; Minkowski's discriminant bound, the
+    volume of the convex set and the covolume of the integers are taken from Mathlib, and its version of Hermite's
+    theorem is not used.

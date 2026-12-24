@@ -1,0 +1,23 @@
+id: nt.kronecker-weber.inertia
+kind: statement
+cluster: nt-kronecker-weber
+status: draft
+title: Inertia groups generate the Galois group
+gist: Inertia groups are mapped onto inertia groups in smaller fields, and together they are everything, because
+  every number field except the rational numbers ramifies somewhere.
+body: |-
+  Let $K$ be a finite Galois extension of $\mathbb Q$ with the group $G$.
+
+  (a) Let $K'\subseteq K$ be a Galois extension of $\mathbb Q$ with the group $G'$. Let $Q$ be a prime ideal of the ring of integers of $K$ and $Q'=Q\cap K'$. The restriction $G\to G'$ maps the inertia group of $Q$ onto the inertia group of $Q'$.
+
+  (b) The inertia groups of all prime ideals $Q\neq0$ together generate $G$.
+
+  (c) Let $G$ be commutative. Then the inertia group of $Q\ne0$ depends only on the prime number $p$ in $Q$, and it is written $I_p$. If $K_1$ and $K_2$ are Galois extensions of $\mathbb Q$ with commutative groups, then so is the field $K_1K_2$ that they generate, and a prime number that is unramified in both is unramified in $K_1K_2$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.galois
+  capability: read
+  reason: Know inertia groups.

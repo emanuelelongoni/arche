@@ -1,0 +1,30 @@
+id: ana.wavelets.zak-frames
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: Reading a window from its Zak transform
+gist: Whether the shifts of a window in time and frequency are a basis, a frame or complete depends only on the
+  absolute value of one function on a square.
+body: |-
+  Let $g\in L^2(\mathbb R)$, $G=Zg$ on $Q=[0,1]^2$, and let $g_{m,n}(x)=e^{2\pi imx}g(x-n)$ for $m,n\in\mathbb Z$.
+
+  (a) If $f\in L^2(\mathbb R)$ and $Zf\cdot\overline G\in L^2(Q)$, then
+  $$\sum_{m,n}|\langle f,g_{m,n}\rangle|^2=\int_Q|Zf|^2|G|^2.$$
+
+  (b) Let $0<A\le B$. The $g_{m,n}$ are a frame of $L^2(\mathbb R)$ with the bounds $A$ and $B$ if and only if $A\le|G|^2\le B$ almost everywhere on $Q$. They are an orthonormal basis if and only if $|G|=1$ almost everywhere.
+
+  (c) The span of the $g_{m,n}$ is dense in $L^2(\mathbb R)$ if and only if $G\ne0$ almost everywhere.
+
+  (d) Let the $g_{m,n}$ be a frame. Then there is exactly one $\tilde g\in L^2(\mathbb R)$ with $Z\tilde g=1/\overline G$. The dual frame consists of the functions $\tilde g_{m,n}(x)=e^{2\pi imx}\tilde g(x-n)$, and
+  $$\langle g_{m,n},\tilde g_{m',n'}\rangle=\begin{cases}1&\text{if }(m,n)=(m',n'),\\0&\text{otherwise.}\end{cases}$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.zak
+  capability: read
+  reason: Know the Zak transform.
+- atom: ana.wavelets.frames
+  capability: read
+  reason: Know frames and dual frames.

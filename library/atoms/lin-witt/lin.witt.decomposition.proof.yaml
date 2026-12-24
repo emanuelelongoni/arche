@@ -1,0 +1,87 @@
+id: lin.witt.decomposition.proof
+kind: proof
+cluster: lin-witt
+status: draft
+title: Split off planes and cancel them
+gist: A nonzero null vector of a nondegenerate form lies in a hyperbolic plane, and Witt's cancellation makes the
+  remainder unique.
+body: |-
+  *The idea*
+
+  The form is nondegenerate. As long as there is a vector $v\ne0$ with $q(v)=0$, one can find a partner for it, and the two span a plane that can be split off.
+
+  *The argument*
+
+  Let $b$ be the symmetric bilinear map with $q(v)=b(v,v)$. In $H$ let $e=(1,0)$ and $f=(0,1)$. Then $q(e)=q(f)=0$ and $b(e,f)=\frac12$. The vectors $e+f$ and $e-f$ are orthogonal with the values $1$ and $-1$, so $H\cong\langle1,-1\rangle$.
+
+  *Step 1.* If $v\ne0$ and $q(v)=0$, then $v$ lies in a plane $P\subseteq V$ that is isometric to $H$. As $q$ is nondegenerate, there is $w$ with $b(v,w)\ne0$. Multiply $w$ by a number so that $b(v,w)=\frac12$. Put $f=w-q(w)v$. Then $b(v,f)=\frac12$ and $q(f)=q(w)-2q(w)b(w,v)+0=0$. If $xv+yf=0$, then $0=b(xv+yf,f)=\frac x2$ and in the same way $y=0$. So $v$ and $f$ span a plane, and $q(xv+yf)=xy$.
+
+  *Step 2.* Part (a) holds. Use induction on $\dim V$. If $q$ is anisotropic, take $r=0$. Otherwise let $P$ be a plane as in the first step. The form is nondegenerate on $P$. By [[lin.forms.orthogonal-split]] $V=P\perp P^\perp$, and $q$ is nondegenerate on $P^\perp$. Apply the induction to $P^\perp$.
+
+  *Step 3.* Part (b) holds. Let $V$ be isometric to $r$ copies of $H$ with an anisotropic $W$ and to $s$ copies of $H$ with an anisotropic $W'$, and let $r\le s$. By [[lin.forms.cancellation]] one may remove $r$ copies of $H$ from both sides. So $W$ is isometric to $W'$ with $s-r$ copies of $H$. But $H$ contains the vector $e\ne0$ with $q(e)=0$ and $W$ does not contain such a vector. So $s=r$, and $W\cong W'$.
+
+  *Step 4.* Part (c) holds. The vectors $e$ from the $r$ copies of $H$ span a subspace of dimension $r$ on which $q$ is $0$. Conversely let $q$ be $0$ on a subspace $N\subseteq V$, so $b$ is $0$ on $N\times N$. Let $E$ and $F$ be the spans of the vectors $e$ and of the vectors $f$, so $V=E\oplus F\oplus V_{an}$. If $x\in E$, $w\in V_{an}$ and $x+w\in N$, then $0=q(x+w)=q(w)$, so $w=0$. So $N\cap(E+V_{an})=N\cap E$. Let $N'\subseteq F$ be the image of $N$ under the projection to $F$ along $E+V_{an}$. Its kernel is $N\cap E$. For $x\in N\cap E$ and $n=y+z+w\in N$ with $y\in E$, $z\in F$, $w\in V_{an}$ we have $0=b(x,n)=b(x,z)$. So $N\cap E$ is orthogonal to $N'$. The map $b$ on $E\times F$ is $\frac12\sum x_iz_i$ in the bases of the vectors $e$ and $f$. So $\dim(N\cap E)\le r-\dim N'$, and $\dim N=\dim(N\cap E)+\dim N'\le r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: lin.witt.decomposition
+requires:
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Split off a plane on which the form is nondegenerate.
+- atom: lin.forms.cancellation
+  capability: apply
+  reason: Remove equal numbers of hyperbolic planes from two decompositions.
+- atom: lin.forms.polarisation
+  capability: apply
+  reason: Compute the form of a sum from the bilinear map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $v\ne0$ and $q(v)=0$, then $v$ lies in a plane $P\subseteq V$ that is isometric to $H$.
+  title: A null vector gives a plane
+- id: s2
+  output: Part (a) holds.
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Null spaces
+  after:
+  - s2
+hypotheses:
+- hypothesis: $1+1\ne0$ in $K$.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: $q$ is nondegenerate.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Forms/Decomposition.lean
+  declaration: Arche.Lessons.MissingAlgebra.Forms.Decomposition.decomposition
+  scope: 'Parts (a), (b), (c) for a nondegenerate form on a finite-dimensional space over any field with 1+1 ≠ 0,
+    with q given by its symmetric bilinear map, and H ≅ ⟨1,−1⟩. Follows the four steps: the partner f = w − q(w)v,
+    splitting off the plane by induction, cancelling r planes by the certificate of Witt''s cancellation, and for
+    (c) the projection of a null space to F with the kernel N ∩ E orthogonal to its image. Part (c) is proved for
+    every decomposition of the form (a).'

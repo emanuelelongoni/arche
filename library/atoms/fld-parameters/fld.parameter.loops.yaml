@@ -1,0 +1,23 @@
+id: fld.parameter.loops
+kind: statement
+cluster: fld-parameters
+status: draft
+title: Loops of coefficients permute the roots
+gist: If the coefficients of a polynomial return to their old values, its roots may have changed places, and every
+  change of places occurs.
+body: |-
+  Let $n\ge1$. For $a=(a_1,\ldots,a_n)\in\mathbb C^n$ let $f_a=x^n+a_1x^{n-1}+\cdots+a_n$. Let $P$ be a nonzero polynomial in $n$ variables over $\mathbb C$, and let $B$ be the set of all $a\in\mathbb C^n$ with $P(a)\ne0$ for which $f_a$ has $n$ different roots.
+
+  (a) $B$ is the set of the points of $\mathbb C^n$ at which a certain nonzero polynomial does not vanish. It is not empty, and it is path connected.
+
+  (b) The projection $\{(a,x)\in B\times\mathbb C:f_a(x)=0\}\to B$ is a covering with $n$ sheets. So along a path in $B$ each root of $f_a$ at the beginning can be followed in exactly one continuous way.
+
+  (c) Let $a_0\in B$. For every permutation $\pi$ of the roots of $f_{a_0}$ there is a loop in $B$ that begins and ends in $a_0$, along which each root $x$ moves to $\pi(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: top.coverings.covering
+  capability: read
+  reason: Know coverings.

@@ -1,0 +1,31 @@
+id: fld.descent.forms
+kind: statement
+cluster: fld-descent
+status: draft
+title: Forms of an object
+gist: The objects that become isomorphic over a larger field are counted by the first cohomology of the Galois group
+  in the symmetries of one of them.
+body: |-
+  Let $L/K$ be a finite Galois extension with the group $G$.
+
+  *Structures.* Fix a finite list of pairs $(p_j,q_j)$ of integers $\ge0$. A *structure* over a field $F$ is a vector space $V$ over $F$ of finite dimension with a linear map $t_j:V^{\otimes p_j}\to V^{\otimes q_j}$ for each $j$. Isomorphisms are linear bijections that carry the maps $t_j$ to each other. For example a bilinear form is a map $V\otimes V\to F$, and the multiplication of an algebra is a map $V\otimes V\to V$. A structure $V$ over $K$ gives a structure $V_L=L\otimes V$ over $L$. A *form* of $V$ that is split by $L$ is a structure $W$ over $K$ with $W_L\cong V_L$.
+
+  *Cohomology.* Let $G$ act on a group $A$ by automorphisms. A *cocycle* is a map $a:G\to A$, $\sigma\mapsto a_\sigma$ with $a_{\sigma\tau}=a_\sigma\,\sigma(a_\tau)$. Two cocycles $a,a'$ are equivalent if $a'_\sigma=b^{-1}a_\sigma\,\sigma(b)$ with some $b\in A$. The set of the classes is $H^1(G,A)$. If $A$ is not abelian, it is only a set with a distinguished element, the class of $a_\sigma=1$.
+
+  *The claim.* Let $V$ be a structure over $K$, and let $A=\operatorname{Aut}(V_L)$ be the group of the automorphisms of the structure $V_L$ over $L$, with the action $\sigma(\alpha)=\sigma\circ\alpha\circ\sigma^{-1}$. There is a bijection between
+
+  - the isomorphism classes of forms of $V$ that are split by $L$, and
+  - the set $H^1(G,A)$.
+
+  It sends a form $W$ with an isomorphism $\varphi:V_L\to W_L$ to the class of $a_\sigma=\varphi^{-1}\,\sigma\varphi\sigma^{-1}$. The form $V$ corresponds to the class of $1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.descent.vector-spaces
+  capability: read
+  reason: Know how the group acts on an extended space.
+- atom: grp.cohomology.cochains
+  capability: read
+  reason: Compare with cohomology with values in an abelian group.

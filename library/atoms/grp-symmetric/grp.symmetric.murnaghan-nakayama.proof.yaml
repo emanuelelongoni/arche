@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* We have $\chi^\lambda(\pi)=\sum_i[l_1,\ldots,l_i-r,\ldots,l_m]$. By [[grp.symmetric.frobenius]] it is the coefficient of $x_1^{l_1}\cdots x_m^{l_m}$ in $g\cdot(x_1^r+\cdots+x_m^r)$.
 
-  *Step 2.* The rule holds. Suppose that $l_i-r\ge0$ is different from all other $l_j$, and that it is smaller than exactly $h$ of the numbers $l_{i+1},\ldots,l_m$. Sorting needs $h$ exchanges and gives the sign $(-1)^h$. The new sequence belongs to the partition $\mu$ with $\mu_j=\lambda_{j+1}-1$ for $i\le j<i+h$, $\mu_{i+h}=\lambda_i-r+h$ and $\mu_j=\lambda_j$ otherwise. The boxes between $\mu$ and $\lambda$ lie in the rows $i,\ldots,i+h$. Row $j<i+h$ contains the boxes with the columns $\lambda_{j+1},\ldots,\lambda_j$, so neighbouring rows have exactly one column in common. This is a rim hook with $r$ boxes and the height $h$. Conversely a rim hook that begins in row $i$ and ends in row $i+h$ consists of exactly these boxes, and it comes from this change of $l_i$. $\blacksquare$
+  *Step 2.* The rule holds. Suppose that $l_i-r\ge0$ is different from all other $l_j$, and that it is smaller than exactly $h$ of the numbers $l_{i+1},\ldots,l_m$. Sorting needs $h$ exchanges and gives the sign $(-1)^h$. The new sequence belongs to the partition $\mu$ with $\mu_j=\lambda_{j+1}-1$ for $i\le j<i+h$, $\mu_{i+h}=\lambda_i-r+h$ and $\mu_j=\lambda_j$ otherwise. By [[grp.symmetric.frobenius]] the coefficient that belongs to $\mu$ is $\chi^\mu(\pi')$. For $n=r$ we have $\mu=\varnothing$ and $g=\Delta$, and the coefficient of $x_1^{m-1}x_2^{m-2}\cdots x_m^0$ in $\Delta$ is $1=\chi^\varnothing$. The boxes between $\mu$ and $\lambda$ lie in the rows $i,\ldots,i+h$. Row $j<i+h$ contains the boxes with the columns $\lambda_{j+1},\ldots,\lambda_j$, so neighbouring rows have exactly one column in common. This is a rim hook with $r$ boxes and the height $h$. Conversely a rim hook that begins in row $i$ and ends in row $i+h$ consists of exactly these boxes, and it comes from this change of $l_i$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -40,3 +40,11 @@ steps:
   title: Rim hooks
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Symmetric/MurnaghanNakayama.lean
+  declaration: Arche.Lessons.Symmetric.MurnaghanNakayama.murnaghan_nakayama
+  scope: The whole rule over every field K of characteristic 0, for n = n' + r (n' = 0 included) and permutations
+    whose cycle lengths, fixed points included, differ by one r; a rim hook is a connected set of boxes without
+    a 2 by 2 square whose removal leaves a diagram, and its height is the number of its rows minus 1; χ^∅ = 1 is
+    included. The proof lowers one exponent in Frobenius's formula, used through its certificate with n variables,
+    and sorts as in the prose; that this gives exactly the rim hooks is proved in both directions in RimHooks.lean.

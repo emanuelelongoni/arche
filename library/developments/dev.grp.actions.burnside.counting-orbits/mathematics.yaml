@@ -1,0 +1,47 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'When may one divide at once?'
+  claim: >-
+    Let a finite group G act on a finite set X, with N orbits. If no element except e leaves any point alone,
+    then N = |X| / |G|. If some element other than e leaves a point alone, then N > |X| / |G|. If all stabilisers
+    have the same number s of elements, then N = |X| · s / |G|, and every orbit has |G| / s points.
+  lean:
+    path: lean/Arche/Developments/BurnsideCountingOrbits/Claim1.lean
+    declaration: Arche.Developments.BurnsideCountingOrbits.Claim1.certificate
+    scope: >-
+      All three parts, for every finite group and every finite set, also the empty one, with the quotients in the
+      rational numbers. As in the reading, the first two parts look at the terms of the sum in the average
+      formula, and the third counts the marks of the grid by columns.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'Back to the square: the question about three colours'
+  claim: >-
+    Let the four rotations of a square act on the 81 colourings of its corners in three colours. The rotations
+    through 0, 90, 180 and 270 degrees leave 81, 3, 9 and 3 colourings alone, and there are 24 orbits.
+  lean:
+    path: lean/Arche/Developments/BurnsideCountingOrbits/Claim2.lean
+    declaration: Arche.Developments.BurnsideCountingOrbits.Claim2.certificate
+    scope: >-
+      The corners are numbered in order around the square, and the cyclic group of the four rotations acts on the
+      81 colourings. A quarter turn leaves a colouring alone exactly if all corners have one colour, and the half
+      turn exactly if opposite corners agree. This gives the four numbers, and the average formula gives 24.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'What did we use?'
+  claim: >-
+    On three points p, q, r take the identity, the constant map to q and the constant map to r. They leave 3, 1
+    and 1 points alone, 5 in all, and 5 is not divisible by 3. From p these maps reach all three points, and from
+    q exactly q and r. These two sets are different and have a point in common.
+  lean:
+    path: lean/Arche/Developments/BurnsideCountingOrbits/Claim3.lean
+    declaration: Arche.Developments.BurnsideCountingOrbits.Claim3.certificate
+    scope: >-
+      The three maps are different and closed under composition. The numbers of points that they leave alone, the
+      sum 5, the two sets of points that are reached, that these are different and that they meet.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

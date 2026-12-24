@@ -1,0 +1,78 @@
+id: grp.hyperbolic.north-south.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: What moves away from one end comes near the other
+gist: The product of a moved point with a power is the length of the power minus the product of the point with the
+  inverse power.
+body: |-
+  *The idea*
+
+  Left multiplication by $g^n$ sends $e$ to $g^n$ and $g^{-n}$ to $e$. A point that does not look towards $g^{-n}$ from $e$ looks, after this motion, from $g^n$ away from $e$. So from $e$ it is seen in the direction of $g^n$.
+
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic. We have $|(x|y)-(x'|y)|\le d(x,x')$ for $x,x',y\in G$. By [[grp.hyperbolic.infinite-order]] and [[grp.hyperbolic.quasi-geodesics]] there is $R$ such that for all integers $a\le k\le b$ each geodesic from $g^a$ to $g^b$ has a point at a distance of at most $R$ from $g^k$.
+
+  *Step 1.* Part (a) holds, and $(g^m|g^n)\ge|g^m|-2R$ and $(g^{-m}|g^{-n})\ge|g^m|-2R$ for $0\le m\le n$. Let $p$ be a point on a geodesic from $e$ to $g^n$ with $d(p,g^m)\le R$. Then $(p|g^n)=|p|$. So $(g^m|g^n)\ge|p|-R\ge|g^m|-2R$. The other inequality is proved in the same way with a geodesic from $g^{-n}$ to $e$, since $|g^{-m}|=|g^m|$. As $|g^m|\to\infty$, both sequences converge to infinity. A geodesic from $g^{-m}$ to $g^n$ with $m,n\ge0$ has a point at a distance of at most $R$ from $e$. So $(g^{-m}|g^n)\le R$ by part (a) of [[grp.hyperbolic.chains]], and $g^+\ne g^-$. The point $g\,g^+$ is the class of $(g^{n+1})$, a subsequence of $(g^n)$, so it is $g^+$. In the same way $g^{-1}g^-=g^-$.
+
+  *Step 2.* If $|g^n|\ge2r+6\delta+2R+2$ and $(\xi|g^-)\le r$, then $(g^n\xi|g^+)\ge r$. By [[grp.hyperbolic.infinite-order]] this condition holds for all large $n$, and so (b) follows. Let $(x_i)$ belong to $\xi$. By part (a) of [[grp.hyperbolic.boundary-topology]] we have $(x_i|g^{-k})\le r+2\delta+1$ for all large $i$ and $k$. Let also $k\ge n$. Then
+  $$r+2\delta+1\ge(x_i|g^{-k})\ge\min\bigl((x_i|g^{-n}),(g^{-n}|g^{-k})\bigr)-\delta,\qquad(g^{-n}|g^{-k})\ge|g^n|-2R>r+3\delta+1.$$
+  So $(x_i|g^{-n})\le r+3\delta+1$ for all large $i$. Left multiplication by $g^n$ is an isometry, so $|g^nx_i|=d(x_i,g^{-n})$ and $d(g^nx_i,g^n)=|x_i|$. This gives
+  $$(g^nx_i|g^n)=\tfrac12\bigl(d(x_i,g^{-n})+|g^n|-|x_i|\bigr)=|g^n|-(x_i|g^{-n})\ge|g^n|-r-3\delta-1.$$
+  For $k\ge n$ we have $(g^n|g^k)\ge|g^n|-2R$, and so $(g^nx_i|g^k)\ge|g^n|-r-4\delta-1-2R$. By part (a) of [[grp.hyperbolic.boundary-topology]] $(g^n\xi|g^+)\ge|g^n|-r-6\delta-1-2R\ge r$.
+
+  *Step 3.* Part (c) holds. There is $r\ge1$ such that $V$ contains all $\xi$ with $(\xi|g^-)>r$ and $U$ contains all $\xi$ with $(\xi|g^+)>r-1$. Use the second step. If $\xi\ne g^-$, there is a neighbourhood $V$ of $g^-$ with $\xi\notin V$, by part (b) of [[grp.hyperbolic.boundary-topology]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.north-south
+requires:
+- atom: grp.hyperbolic.infinite-order
+  capability: apply
+  reason: The lengths of the powers grow linearly.
+- atom: grp.hyperbolic.quasi-geodesics
+  capability: apply
+  reason: The powers stay near geodesics.
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: A point on a geodesic bounds the product of its ends.
+- atom: grp.hyperbolic.boundary-topology
+  capability: apply
+  reason: Calculate products at infinity with sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and $(g^m|g^n)\ge|g^m|-2R$ and $(g^{-m}|g^{-n})\ge|g^m|-2R$ for $0\le m\le n$.
+  title: The two limits
+- id: s2
+  output: If $|g^n|\ge2r+6\delta+2R+2$ and $(\xi|g^-)\le r$, then $(g^n\xi|g^+)\ge r$.
+  title: The powers move points
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Neighbourhoods
+  after:
+  - s2
+hypotheses:
+- hypothesis: $g$ has infinite order
+  used_in:
+  - s1
+  - s2
+  note: An element of finite order has a power that moves nothing.
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/NorthSouth.lean
+  declaration: Arche.Lessons.HyperbolicGroups.NorthSouth.certificate
+  scope: Parts (a), (b) and (c) for every group with a finite generating family whose word metric is δ-hyperbolic;
+    (b) is uniform in ξ and holds for every real r ≥ 0. The points g⁺ and g⁻ are the classes of the sequences of
+    the powers of g and of its inverse, which are proved to converge to infinity; the sequences are indexed from
+    n = 0, which does not change the classes. The steps are those of the text, with the explicit condition |g^n|
+    ≥ 2r+6δ+2R+2 in the lemma for step 2. That it holds for all large n is taken from the finite
+    balls, since only finitely many powers of g lie in each ball, and not from the estimate for geodesics. Part (c) is stated with neighbourhoods and with the convergence of g^n
+    ξ for ξ ≠ g⁻.

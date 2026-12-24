@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* We have $\varphi'^2=w^2-4\sin^2\frac\varphi2$. The energy $\frac12\varphi'^2-\cos\varphi$ is constant, so $\varphi'^2=w^2-2+2\cos\varphi$, and $1-\cos\varphi=2\sin^2\frac\varphi2$.
 
-  *Step 2.* For $w=2$ the motion is $\varphi(t)=2\arcsin(\tanh t)$. We have $\cos\frac\varphi2=\frac1{\cosh t}$. So $\varphi'=\frac2{\cosh t}$ and $\varphi''=-\frac{2\tanh t}{\cosh t}=-2\sin\frac\varphi2\cos\frac\varphi2=-\sin\varphi$. The initial values are right, and the solution is unique. As $|\tanh t|<1$, we have $\varphi(t)<\pi$ always, and $\varphi(t)\to\pi$ for $t\to\infty$.
+  *Step 2.* For $w=2$ the motion is $\varphi(t)=2\arcsin(\tanh t)$. We have $\cos\frac\varphi2=\frac1{\cosh t}$. So $\varphi'=\frac2{\cosh t}$ and $\varphi''=-\frac{2\tanh t}{\cosh t}=-2\sin\frac\varphi2\cos\frac\varphi2=-\sin\varphi$. The initial values are right, and by [[ana.contract.picard]] the solution is unique. As $|\tanh t|<1$, we have $\varphi(t)<\pi$ always, and $\varphi(t)\to\pi$ for $t\to\infty$.
 
-  *Step 3.* The claims in (b) hold. For $w>2$ the speed is at least $\sqrt{w^2-4}>0$. So $\varphi$ increases, and the time for a full turn is the integral of $\frac1{\varphi'}$ over $\varphi$. For $w\to2$ from above the integrand increases to $\frac1{2|\cos(\varphi/2)|}$. The integral of this function over $[0,2\pi]$ is infinite, since it behaves like $\frac1{|\varphi-\pi|}$ near $\pi$. By monotone convergence $T(w)\to\infty$. $\blacksquare$
+  *Step 3.* The claims in (b) hold. For $w>2$ the speed is at least $\sqrt{w^2-4}>0$. So $\varphi$ increases, and the time for a full turn is the integral of $\frac1{\varphi'}$ over $\varphi$. For $w\to2$ from above the integrand increases to $\frac1{2|\cos(\varphi/2)|}$. The integral of this function over $[0,2\pi]$ is infinite, since it behaves like $\frac1{|\varphi-\pi|}$ near $\pi$. By [[ana.measure.monotone]] $T(w)\to\infty$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -25,6 +25,12 @@ requires:
 - atom: ana.ode.eg-pendulum
   capability: apply
   reason: Know that the energy is constant.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Know that the motion with given initial values is unique.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Let the energy tend to the critical one under the integral.
 parts:
 - id: answer
   title: The answer
@@ -44,3 +50,12 @@ steps:
   title: Full turns
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Mechanics/Separatrix.lean
+  declaration: Arche.Lessons.Mechanics.Separatrix.solution
+  scope: For each w there is exactly one motion on R, and φ'^2 = w^2-4sin^2(φ/2). For w = 2 it is 2 arcsin(tanh
+    t), which stays below π and tends to π. For w > 2 the angle φ increases strictly, and φ(t) = 2π holds exactly
+    for t = T(w), the integral of 1/√(w^2-4sin^2(φ/2)) over [0,2π]; T(w) tends to infinity for w → 2 from above.
+    The proof follows the three steps, with the theorem of monotone convergence and the comparison with 1/|φ-π|.
+    The existence of the motion for all times, which the text takes as given, is proved in addition from the bound
+    for the speed.

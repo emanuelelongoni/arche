@@ -1,0 +1,27 @@
+id: ana.fredholm.toeplitz-products
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: Products of Toeplitz operators
+gist: Multiplication by a continuous function, followed by the projection to the powers with exponents that are not
+  negative, respects products up to compact operators.
+body: |-
+  Let $L^2(S^1)$ be the Hilbert space of the square-integrable functions on the circle $S^1=\{z\in\mathbb C:|z|=1\}$, where the circle has the total length $1$. The functions $e_k(z)=z^k$ with $k\in\mathbb Z$ are an orthonormal basis. Let $H^2$ be the closure of the span of the $e_k$ with $k\ge0$, and let $P$ be the perpendicular projection of $L^2(S^1)$ to $H^2$. For a continuous function $f:S^1\to\mathbb C$ the *Toeplitz operator* with the *symbol* $f$ is
+  $$T_f:H^2\to H^2,\qquad T_f(h)=P(fh).$$
+
+  (a) $T_f$ is linear in $f$, $T_1=1$, and $\|T_f\|\le\max|f|$.
+
+  (b) For continuous $f$ and $g$ the operator $T_fT_g-T_{fg}$ is compact.
+
+  (c) For $n\in\mathbb Z$ and $f(z)=z^n$ the operator $T_f$ is a Fredholm operator of index $-n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know the index and compact operators.
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal bases.

@@ -14,15 +14,21 @@ body: |-
 
   *Step 1.* For $n\ge2$ the maps $\mathrm{SO}(n)\to S^{n-1}$ and $\mathrm{SU}(n)\to S^{2n-1}$, $A\mapsto Ae_1$, are locally trivial with the fibres $\mathrm{SO}(n-1)$ and $\mathrm{SU}(n-1)$. Let $x_0=A_0e_1$. For $x$ near $x_0$ the Gram–Schmidt process for $x,A_0e_2,\ldots,A_0e_n$ gives a matrix with orthonormal columns that depends continuously on $x$. Its determinant has the absolute value $1$, and dividing the last column by it gives $s(x)$ in the group with $s(x)e_1=x$. In the real case the determinant is $1$ near $x_0$. So $(x,B)\mapsto s(x)B$ is a homeomorphism from $U\times\{B:Be_1=e_1\}$ to the inverse image of $U$. The matrices with $Be_1=e_1$ are those of the smaller group.
 
-  *Step 2.* Parts (a) and (c) hold. $\mathrm{SO}(1)$ is a point and $\mathrm{SO}(2)$ a circle. By [[geo.quaternions.rotation]] $S^3\to\mathrm{SO}(3)$ is a covering with two sheets. So $\pi_1(\mathrm{SO}(3))$ has two elements, since $S^3$ is simply connected, and $\pi_2(\mathrm{SO}(3))\cong\pi_2(S^3)=0$. The full turn about an axis lifts to the path $\cos\frac\theta2+\sin\frac\theta2\,n$, $0\le\theta\le2\pi$, from $1$ to $-1$. So it is not trivial. For $n\ge4$ consider $\pi_{k+1}(S^{n-1})\to\pi_k(\mathrm{SO}(n-1))\to\pi_k(\mathrm{SO}(n))\to\pi_k(S^{n-1})$. For $k=1$ both ends are trivial, since $n-1\ge3$, and the map between the groups of rotations sends the full turn to the full turn. For $k=2$ the right end is trivial and the group on its left is trivial by induction. So the third term is trivial.
+  *Step 2.* Parts (a) and (c) hold. $\mathrm{SO}(1)$ is a point and $\mathrm{SO}(2)$ a circle. Its fundamental group is $\mathbb Z$ by [[top.coverings.examples]], and its second group is trivial by [[top.fibrations.coverings]]. By [[geo.quaternions.rotation]] the map $S^3\to\mathrm{SO}(3)$ is surjective, and two points have the same image exactly if they are equal or opposite. As $S^3$ is compact, $\mathrm{SO}(3)$ is the quotient of $S^3$ by the group $\{1,-1\}$. So by [[top.coverings.free-quotient]] the map is a covering with two sheets, and $\pi_1(\mathrm{SO}(3))$ has two elements, since $S^3$ is simply connected, and $\pi_2(\mathrm{SO}(3))\cong\pi_2(S^3)=0$. The full turn about an axis lifts to the path $\cos\frac\theta2+\sin\frac\theta2\,n$, $0\le\theta\le2\pi$, from $1$ to $-1$. So it is not trivial. For $n\ge4$ consider $\pi_{k+1}(S^{n-1})\to\pi_k(\mathrm{SO}(n-1))\to\pi_k(\mathrm{SO}(n))\to\pi_k(S^{n-1})$. For $k=1$ both ends are trivial, since $n-1\ge3$, and the map between the groups of rotations sends the full turn to the full turn. For another plane choose $P\in\mathrm O(n)$ that takes the first plane to it. Then $A\mapsto PAP^{-1}$ is a homeomorphism of $\mathrm{SO}(n)$ that fixes $1$ and takes the full turn in the first plane to the one in the other plane, in one of the two directions. So this is not trivial either. For $k=2$ the right end is trivial and the group on its left is trivial by induction. So the third term is trivial.
 
-  *Step 3.* Part (b) holds. $\mathrm{SU}(1)$ is a point. For $n\ge2$ and $k=1,2$ the group $\pi_k(S^{2n-1})$ is trivial, since $2n-1\ge3$. So $\pi_k(\mathrm{SU}(n-1))\to\pi_k(\mathrm{SU}(n))$ is surjective, and induction applies. The map $(z,A)\mapsto\operatorname{diag}(z,1,\ldots,1)A$ is a homeomorphism from $S^1\times\mathrm{SU}(n)$ to $\mathrm U(n)$, and the determinant of the image is $z$. $\blacksquare$
+  *Step 3.* Part (b) holds. $\mathrm{SU}(1)$ is a point. For $n\ge2$ and $k=1,2$ the group $\pi_k(S^{2n-1})$ is trivial, since $2n-1\ge3$. So $\pi_k(\mathrm{SU}(n-1))\to\pi_k(\mathrm{SU}(n))$ is surjective, and induction applies. The map $(z,A)\mapsto\operatorname{diag}(z,1,\ldots,1)A$ is a homeomorphism from $S^1\times\mathrm{SU}(n)$ to $\mathrm U(n)$, and the determinant of the image is $z$. So by [[top.loops.product]] $\det$ induces an isomorphism $\pi_1(\mathrm U(n))\cong\pi_1(S^1)\cong\mathbb Z$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: top.fibrations.rotation-groups
 requires:
+- atom: geo.quaternions.rotation
+  capability: apply
+  reason: Know that quaternions of length one give all rotations of space, each one twice.
+- atom: top.coverings.examples
+  capability: apply
+  reason: Know the loops in the circles of plane rotations and of determinants.
 - atom: top.fibrations.sequence
   capability: apply
   reason: Compare the groups for two consecutive dimensions.
@@ -32,6 +38,12 @@ requires:
 - atom: top.fibrations.coverings
   capability: apply
   reason: Compare rotations with quaternions of length one.
+- atom: top.coverings.free-quotient
+  capability: apply
+  reason: Get the covering of the rotations of space and their fundamental group from the group of two signs.
+- atom: top.loops.product
+  capability: apply
+  reason: Split the loops of unitary matrices into those of the circle and those of determinant one.
 parts:
 - id: idea
   title: The idea
@@ -52,3 +64,12 @@ steps:
   title: Unitary matrices
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Fibrations/RotationGroups.lean
+  declaration: Arche.Lessons.Fibrations.RotationGroups.rotationGroups
+  scope: 'All three parts for all n, for the sets of matrices with the topology of the entries and for every base
+    point; the isomorphism of (b) is the map that det induces, and for n ≥ 3 the full turn in the plane of any two
+    orthonormal vectors is not trivial. The steps follow the prose: Step 1 is FirstColumn.lean (Gram–Schmidt gives
+    a local section, so A ↦ Ae₁ is locally trivial), Step 2 is QuaternionCover.lean and Turns.lean (S³ → SO(3) is
+    a covering with two sheets, the full turn lifts to a path from 1 to -1, then the exact sequence and induction),
+    Step 3 is UnitaryGroups.lean. The passage to an arbitrary plane is PlaneTurns.lean.'

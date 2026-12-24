@@ -44,3 +44,13 @@ steps:
   title: Both compositions
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/Subdivision.lean
+  declaration: Arche.Lessons.SimplicialCohomology.Subdivision.subdivision
+  scope: 'For every finite simplicial complex K with a total order of its vertices: the last vertex map λ from the
+    barycentric subdivision K'' to K is simplicial, and for every commutative ring and every n it induces isomorphisms
+    H_n(K'') → H_n(K) and H^n(K) → H^n(K''). The vertices of K'' are the nonempty faces of K, and its simplices
+    are the sets of faces of which any two are comparable. The homology is the one of Chains.lean. The steps follow
+    the prose: S is defined by S[v] = [{v}] and S(s) = σ * S(∂s), it is a chain map into the subdivision of ⟨σ⟩,
+    and top.cohomology.carriers is applied twice, with the pieces ⟨σ⟩ and ⟨σ_k⟩''. These are acyclic because putting
+    the apex in front of a cycle gives a chain with this boundary.'

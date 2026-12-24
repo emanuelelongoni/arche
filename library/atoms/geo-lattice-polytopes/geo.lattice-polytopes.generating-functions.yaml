@@ -1,0 +1,32 @@
+id: geo.lattice-polytopes.generating-functions
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: Infinite sums of monomials with a rational value
+gist: For a cone with a lattice point as apex and independent integer generators, the sum of the monomials of its
+  lattice points has a rational value, and for a set with a nonzero lattice period the value is zero.
+body: |-
+  Let $n\ge1$. For $m\in\mathbb Z^n$ let $z^m=z_1^{m_1}\cdots z_n^{m_n}$. Let $R$ be the ring of Laurent polynomials, that is, of the finite sums $\sum c_mz^m$ with $c_m\in\mathbb Q$. It has no zero divisors, and $K$ is its field of fractions. Let $M$ be the set of all formal sums $\sum_{m\in\mathbb Z^n}c_mz^m$ with $c_m\in\mathbb Q$, where infinitely many $c_m$ may be different from $0$. Two such sums cannot be multiplied in general. But the product of $g\in R$ and $f\in M$ is defined, since each of its coefficients is a finite sum, and this makes $M$ a module over $R$. For a set $A\subseteq\mathbb R^n$ let
+  $$[A]=\sum_{m\in A\cap\mathbb Z^n}z^m\in M.$$
+
+  Call $f\in M$ *summable* if there is $g\in R$ with $g\ne0$ and $gf\in R$. Then $\sigma(f)=\frac{gf}g\in K$ is called the *value* of $f$.
+
+  (a) The value does not depend on the choice of $g$. The summable elements form a submodule of $M$, and $\sigma$ is an $R$-linear map from it to $K$. For $f\in R$ we have $\sigma(f)=f$.
+
+  (b) If $u\in\mathbb Z^n$, $u\ne0$ and $A+u=A$, then $[A]$ is summable and $\sigma([A])=0$.
+
+  (c) Let $v\in\mathbb Z^n$, let $u_1,\ldots,u_k\in\mathbb Z^n$ be linearly independent, and let $B\subseteq\{1,\ldots,k\}$. Let $A$ be the set of all $v+\sum_{j=1}^k\lambda_ju_j$ with real numbers $\lambda_j\ge0$ and $\lambda_j>0$ for $j\in B$. Let $\Pi$ be the set of all lattice points $v+\sum_{j=1}^k\theta_ju_j$ with $0<\theta_j\le1$ for $j\in B$ and $0\le\theta_j<1$ for $j\notin B$. Then $\Pi$ is finite, $[A]$ is summable, and
+  $$\sigma([A])=\frac{\sum_{p\in\Pi}z^p}{\prod_{j=1}^k(1-z^{u_j})}.$$
+
+  For example, let $n=1$. The integers $m\ge0$ give the value $\frac1{1-z}$, and the integers $m<0$ give $\frac{z^{-1}}{1-z^{-1}}=-\frac1{1-z}$. The sum of the two is $0$, as (b) says for the set of all integers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: read
+  reason: Know the field of fractions of a domain.
+- atom: lin.coords.basis
+  capability: read
+  reason: Know independent vectors.

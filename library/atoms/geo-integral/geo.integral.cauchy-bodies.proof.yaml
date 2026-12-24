@@ -1,0 +1,67 @@
+id: geo.integral.cauchy-bodies.proof
+kind: proof
+cluster: geo-integral
+status: draft
+title: Both sides lie between those of a polyhedron
+gist: Surface and shadows grow when the body grows, so a polyhedron that encloses the body closely decides the formula.
+body: |-
+  *The argument*
+
+  Both sides of (b) do not change if $K$ is moved by a translation. So let $0$ be an interior point of $K$. For $0<\varepsilon<1$ let $Q$ be a polyhedron with $K\subseteq Q\subseteq(1+\varepsilon)K$, as in [[geo.integral.between]], and let $A_Q(u)$ be the areas of its shadows.
+
+  *Step 1.* We have $A(u)\le A_Q(u)\le(1+\varepsilon)^2A(u)$ for all $u\in\mathbb S$. The projection keeps inclusions, and the shadow of $(1+\varepsilon)K$ is $1+\varepsilon$ times the shadow of $K$.
+
+  *Step 2.* Part (a) holds. If $K$ lies in the ball of radius $R$ around $0$, then $A(u)\le\pi R^2$. So the first step gives $|A_Q(u)-A(u)|\le3\varepsilon\pi R^2$ for all $u$. By part (a) of [[geo.integral.cauchy-surface]] $A_Q$ is a finite sum of functions $\frac12a_i|\langle n_i,u\rangle|$, so it is continuous. For $\varepsilon\to0$ the function $A$ is a uniform limit of continuous functions.
+
+  *Step 3.* Part (b) holds. Let $M$ and $M_Q$ be the means of $A$ and $A_Q$ over $\mathbb S$. By part (b) of [[geo.integral.cauchy-surface]] $4M_Q=S(Q)$. By [[geo.integral.nested]] $S(K)\le S(Q)\le(1+\varepsilon)^2S(K)$. With the first step
+  $$S(K)\le S(Q)=4M_Q\le4(1+\varepsilon)^2M,\qquad4M\le4M_Q=S(Q)\le(1+\varepsilon)^2S(K).$$
+  Let $\varepsilon\to0$. Then $S(K)=4M$.
+
+  *Step 4.* Part (c) holds. If $A(u)>\frac14S(K)$ for all $u$, then the continuous function $A$ would have a smallest value greater than $\frac14S(K)$, against (b). The other case is the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.integral.cauchy-bodies
+requires:
+- atom: geo.integral.cauchy-surface
+  capability: apply
+  reason: Use the formula for polyhedra.
+- atom: geo.integral.between
+  capability: apply
+  reason: Enclose the body by a polyhedron.
+- atom: geo.integral.nested
+  capability: apply
+  reason: Compare the surface areas of the body and the polyhedron.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $A(u)\le A_Q(u)\le(1+\varepsilon)^2A(u)$ for all $u\in\mathbb S$.
+  title: Shadows between shadows ;
+- id: s2
+  output: Part (a) holds.
+  title: Continuity
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The formula
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Two directions
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/CauchyBodies.lean
+  declaration: Arche.Lessons.IntegralGeometry.CauchyBodies.cauchy_bodies
+  scope: All three parts and the remark on balls (shadows of area πr², surface 4πr²). The body lies between a polyhedron
+    and a slightly smaller copy of it; continuity comes from the uniform limit with the bound 3επR², the formula
+    from the two inequalities for ε → 0. The formula for polyhedra, the monotonicity of the surface area and the
+    area of a polyhedron as the sum of its faces are imported from the certificates in this folder. For (c) the
+    smallest and the greatest value of A are compared with the mean.

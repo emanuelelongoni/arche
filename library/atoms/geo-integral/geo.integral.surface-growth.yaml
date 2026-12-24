@@ -1,0 +1,30 @@
+id: geo.integral.surface-growth
+kind: statement
+cluster: geo-integral
+status: draft
+title: The surface area is the growth of the volume
+gist: If a convex body is thickened by a small distance, its volume grows by about this distance times the surface
+  area.
+body: |-
+  Let $V$ be the volume and $B$ the closed unit ball in $\mathbb R^3$. Let $K$ be a convex body. For $r>0$ the set $K+rB=\{x+ry:x\in K,\ y\in B\}$ consists of all points with a distance of at most $r$ from $K$.
+
+  (a) For all $r>0$ we have $r\,S(K)\le V(K+rB)-V(K)\le r\,S(K+rB)$.
+
+  (b) $\displaystyle S(K)=\lim_{r\downarrow0}\frac{V(K+rB)-V(K)}r.$
+
+  (c) $S(K)^3\ge36\pi\,V(K)^2$, with equality if $K$ is a ball.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.surface
+  capability: read
+  reason: Know convex bodies and their surface area.
+relations:
+- relation: illuminates
+  target: ana.lebesgue.isoperimetric
+  reason: There the growth of the volume is taken as the definition of the surface.
+- relation: contrasts-with
+  target: geo.integral.steiner
+  reason: In the plane there is an exact formula for the area of the thickened set.

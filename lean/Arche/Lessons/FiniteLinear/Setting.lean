@@ -17,6 +17,7 @@ noncomputable section
 namespace Arche.Lessons.FiniteLinear.Setting
 open Matrix Module Representation
 open Arche.Lessons.Induction.Support Arche.Lessons.Characters.Frobenius
+open Arche.Lessons.Characters.Shared (conjugate)
 open scoped Classical ComplexConjugate MatrixGroups
 attribute [local instance 2000] Fintype.ofFinite
 

@@ -1,0 +1,27 @@
+id: geo.integral.nested
+kind: statement
+cluster: geo-integral
+status: draft
+title: A convex body inside another set has the smaller surface
+gist: Whatever encloses a convex body has at least as much surface as the body.
+body: |-
+  Let $K\subseteq\mathbb R^3$ be a convex body, and let $L$ be a compact set with $K\subseteq L$. Then
+  $$S(K)\le\alpha(\partial L).$$
+  In particular $S(K)\le S(L)$ if $L$ is a convex body too. Moreover $0<S(K)<\infty$.
+
+  The set $L$ need not be convex, but $K$ must be, as [[geo.integral.false-nested]] shows.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.surface
+  capability: read
+  reason: Know the surface area of a convex body.
+relations:
+- relation: contrasts-with
+  target: geo.integral.false-nested
+  reason: Without convexity of the inner set the inequality fails.
+- relation: generalises
+  target: geo.integral.perimeter
+  reason: Part (c) there compares the perimeters of plane convex sets.

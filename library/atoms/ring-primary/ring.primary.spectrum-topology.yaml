@@ -1,0 +1,26 @@
+id: ring.primary.spectrum-topology
+kind: statement
+cluster: ring-primary
+status: draft
+title: The spectrum as a space
+gist: Finitely many basic open sets always suffice to cover the spectrum, and every nonempty closed set that cannot
+  be split has exactly one generic point.
+body: |-
+  Let $R$ be a commutative ring with identity, and let $\operatorname{Spec}R$ have the Zariski topology. For an ideal $I$ let $V(I)$ be the closed set of the prime ideals that contain $I$.
+
+  (a) $\operatorname{Spec}R$ is *quasi-compact*: every covering by open sets contains a finite covering.
+
+  (b) $\operatorname{Spec}R$ is *sober*: every irreducible closed set $Z$ is the closure of exactly one point. Here a closed set $Z$ is *irreducible* if it is not empty and is not the union of two closed sets that are both smaller than $Z$. The point is the intersection $P$ of all prime ideals in $Z$, and $Z=V(P)$.
+
+  (c) The map $e\mapsto D(e)=\{P:e\notin P\}$ is a bijection from the set of all $e\in R$ with $e^2=e$ to the set of all subsets of $\operatorname{Spec}R$ that are both open and closed.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.open
+  capability: read
+  reason: Know the Zariski topology and its basic open sets.
+- atom: ring.spec.prime
+  capability: read
+  reason: Know that the points are prime ideals.

@@ -1,0 +1,47 @@
+id: ring.projective.eg-minus-five
+kind: example
+cluster: ring-projective
+status: draft
+title: A module that is not free, twice of which is free
+gist: Over the integers with the square root of minus five one ideal is a projective module that has no basis.
+body: |-
+  Let $R=\mathbb Z[\sqrt{-5}]$ and $I=(2,1+\sqrt{-5})$. By [[nt.ideals.five]] $R$ has two ideal classes, and $I$ is not principal. So $K_0(R)\cong\mathbb Z\oplus\mathbb Z/2$.
+
+  *Not free*
+
+  The module $I$ has rank $1$. If it were free, it would have a basis of one element, and $I$ would be a principal ideal.
+
+  *Twice the module*
+
+  We have $I^2=(4,\,2+2\sqrt{-5},\,-4+2\sqrt{-5})=(2)$: the difference of the last two generators is $6$, so $2=6-4\in I^2$, and all three generators are divisible by $2$. So $I\oplus I\cong R\oplus I^2\cong R\oplus R$. The module $I\oplus I$ has a basis of two elements, although $I$ has none.
+
+  *An explicit projection*
+
+  With $a_1=2$, $a_2=1+\sqrt{-5}$, $b_1=-1$ and $b_2=\frac{1-\sqrt{-5}}2$ we have $a_1b_1+a_2b_2=-2+3=1$, and $b_1I\subseteq R$, $b_2I\subseteq R$, because $b_2\cdot2=1-\sqrt{-5}$ and $b_2(1+\sqrt{-5})=3$. So the matrix
+  $$\begin{pmatrix}a_1b_1&a_1b_2\\a_2b_1&a_2b_2\end{pmatrix}=\begin{pmatrix}-2&1-\sqrt{-5}\\-1-\sqrt{-5}&3\end{pmatrix}$$
+  has entries in $R$. It is equal to its square, and its image in $R^2$ is isomorphic to $I$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: ring.projective.dedekind
+  capability: apply
+  reason: Read the position of a module in the Grothendieck group.
+- atom: nt.ideals.five
+  capability: apply
+  reason: Use that there are two ideal classes.
+parts:
+- id: not-free
+  title: Not free
+- id: twice-the-module
+  title: Twice the module
+- id: an-explicit-projection
+  title: An explicit projection
+lean:
+  path: lean/Arche/Lessons/MissingAlgebra/Modules/EgMinusFive.lean
+  declaration: Arche.Lessons.MissingAlgebra.Modules.EgMinusFive.egMinusFive
+  scope: 'All claims for I = (2, 1 + √−5) in ℤ[√−5]: rank 1 and not free, I² = (4, 2 + 2√−5, −4 + 2√−5) = (2), I
+    ⊕ I ≅ R ⊕ R by I ⊕ I ≅ R ⊕ I², K₀(R) ≅ ℤ ⊕ ℤ/2 with [R] ↦ (1, 0) and [I] ↦ (1, 1), from our certificates of
+    ring.projective.dedekind and nt.ideals.five. The matrix (a_i b_j) is written through 2b_j ∈ R; it is equal to
+    its square, and its image is shown to be isomorphic to I for the action on rows and for the action on columns.'

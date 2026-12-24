@@ -2,258 +2,226 @@
 id: dev.ring.splitting.idempotent.one-element
 title: What inside a ring shows that it is a product?
 status: draft
-commission: issue 727; the entry "idempotent" in docs/vision/maps/ring-splitting.md (inquiry "splitting", the spine)
+commission: reading 7 in docs/vision/maps/iteration-1.md
 checks: dev.ring.splitting.idempotent.one-element/checks/
-purpose: >-
-  Modulo 6 the equation x² = x has four solutions. Two of them, 3 and 4, separate the ring of
-  integers modulo 6 into a copy of the integers modulo 2 and a copy of the integers modulo 3.
-  The reader finds out that this is how every product of two rings shows itself: a splitting into
-  two-sided ideals gives one element that is its own square and commutes with everything, and one
-  such element gives back the splitting. The other factor is then forced, which is not so for
-  groups. Two rings show how a splitting can fail: in one the element exists and does not commute,
-  and in the other a denominator is missing.
+mathematics: dev.ring.splitting.idempotent.one-element/mathematics.yaml
 assumes:
   - {atom: ring.divisors.ring, capability: state}
-  - {atom: ring.divisors.laws, capability: apply}
   - {atom: ring.split.ideals, capability: apply}
-  - {atom: ring.forced.map, capability: apply}
   - {atom: ring.quotient.ring, capability: apply}
-  - {atom: ring.forced.image, capability: state}
-  - {atom: ring.seq.roman, capability: read}
-  - {atom: ring.ideals.principal, capability: read}
   - {atom: ring.crt.preimage, capability: state}
-  - {atom: ring.crt.values-at-one-and-minus-one, capability: state}
-  - {atom: ring.poly.evaluation, capability: read}
-  - {atom: ring.residues.all, capability: read}
-  - {atom: ring.residues.division, capability: read}
-  - {atom: ring.divisors.rows, capability: apply}
-  - {atom: grp.products.direct-factor, capability: read}
+  - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
   - {atom: grp.zoo.v4, capability: read}
-  - {atom: grp.products.normal-trivial-intersection-commute, capability: state}
-  - {atom: grp.cosets.centraliser, capability: read}
 ---
 
-The equation $x^2 = x$ has two solutions in the integers. It says that $x(x - 1) = 0$, and a product of two integers is zero only if one of them is, so $x$ is $0$ or $1$. Modulo $6$ we can try all six classes:
-
-$$\begin{array}{c|cccccc} x & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline x^2 & 0 & 1 & 4 & 3 & 4 & 1 \end{array}$$
-
-The solutions are $0$, $1$, $3$ and $4$. The new ones are possible because modulo $6$ a product can be zero when neither factor is: $3 \cdot 2 = 0$ and $4 \cdot 3 = 0$. That tells us why $3$ and $4$ are allowed to be solutions. It does not tell us what they do in the ring. To see that, multiply every class by $3$, and then every class by $4$:
+Multiply every element of $\mathbb{Z}/6$ by $3$, and then every element by $4$.
 
 $$\begin{array}{c|cccccc} r & 0 & 1 & 2 & 3 & 4 & 5 \\ \hline 3r & 0 & 3 & 0 & 3 & 0 & 3 \\ 4r & 0 & 4 & 2 & 0 & 4 & 2 \end{array}$$
 
-The class $3r$ depends only on whether $r$ is even or odd. The class $4r$ depends only on the remainder of $r$ modulo $3$. So multiplication by $3$ keeps one remainder of $r$ and forgets the other, and multiplication by $4$ does the opposite. Nothing is lost if we keep both results, because $3r + 4r = 7r = r$.
+In the first row only $0$ and $3$ come out, three times each. In the second only $0$, $2$ and $4$ come out, twice each. So each row forgets something. But [the two together forget nothing][^six], because $3r + 4r = 7r = r$.
 
-Each of the two sets of results is a small ring. In $\lbrace 0, 3 \rbrace$ we have $3 + 3 = 0$ and $3 \cdot 3 = 3$. This is the arithmetic of $\mathbb{Z}/2$, with $3$ in the place of $1$. In $\lbrace 0, 4, 2 \rbrace$ the element $4$ is in the place of $1$, since $4 \cdot 4 = 4$ and $4 \cdot 2 = 2$, and $2 = 4 + 4$ is in the place of $2$. We have $4 + 2 = 0$ and $2 \cdot 2 = 4$, as $1 + 2 = 0$ and $2 \cdot 2 = 1$ in $\mathbb{Z}/3$.
+[^six]: ![six]
+  The six elements $r$, sorted by $3r$ and by $4r$. In each place there is exactly one.
 
-You know that $\mathbb{Z}/6$ is a product, from the theorem on two remainders ([[ring.crt.preimage]]). To apply it one had to know the ideals $(2)$ and $(3)$ of $\mathbb{Z}$, which are outside $\mathbb{Z}/6$. Now the two factors have appeared inside $\mathbb{Z}/6$, and we found them by solving an equation there. Does this always happen? If a ring is a product of two rings, what inside the ring shows it?
+:::pause
+The sets $\lbrace 0, 3 \rbrace$ and $\lbrace 0, 2, 4 \rbrace$ are closed under addition and multiplication. Which element plays the part of $1$ in each of them?
++++
+In $\lbrace 0, 3 \rbrace$ it is $3$, since $3 \cdot 3 = 9 = 3$. In $\lbrace 0, 2, 4 \rbrace$ it is $4$, since $4 \cdot 4 = 16 = 4$ and $4 \cdot 2 = 8 = 2$. So the first is a small copy of $\mathbb{Z}/2$, and the second a small copy of $\mathbb{Z}/3$.
+:::
 
-The conventions are the ones used before. A ring has an identity $1$, its multiplication need not be commutative, and the zero ring, in which $1 = 0$, is allowed. A ring map sends $1$ to $1$. An ideal, without further words, is two-sided. If $A$ and $B$ are rings, the **product** $A \times B$ is the set of pairs $(a, b)$, added and multiplied coordinate by coordinate. Its zero is $(0, 0)$ and its identity is $(1, 1)$.
+The two parts of a product are the products of the parts: $(3r)(3s) = 9rs = 3rs$ and $(4r)(4s) = 16rs = 4rs$. So $\mathbb{Z}/6$ is put together from two smaller rings, and both can be seen inside it. What is special about $3$ and $4$? And if any ring is a product of two rings, is there something inside it that shows this?
 
-You are assumed to be able to compute with ideals and quotient rings, and to know when two remainders can be prescribed. For the comparison in section 4 you should have met direct products of groups and the group $V_4$.
+## What a product looks like from inside
 
-## 1. What a product looks like from inside
+A ring here has a $1$, but its multiplication need not commute. Ideals are two-sided. The product $A \times B$ of two rings consists of the pairs $(a, b)$, which are added and multiplied one coordinate at a time. Its $1$ is the pair $(1, 1)$.
 
-Let $R = A \times B$, and put $e = (1, 0)$ and $f = (0, 1)$. These two pairs belong to every product, whatever $A$ and $B$ are. They satisfy
+Two pairs are there whatever $A$ and $B$ are, namely $e = (1, 0)$ and $f = (0, 1)$. They satisfy
 
-$$\begin{aligned} e^2 &= e, & f^2 &= f, \\ ef &= fe = 0, & e + f &= 1 . \end{aligned}$$
+$$e^2 = e, \qquad f^2 = f, \qquad ef = fe = 0, \qquad e + f = 1 .$$
 
-In $\mathbb{Z}/6$ the elements $3$ and $4$ satisfy the same equations. They have names.
+The elements $3$ and $4$ of $\mathbb{Z}/6$ satisfy the same equations. An element with $e^2 = e$ is called [*idempotent*](/atom/ring.split.notation). In every ring $0$ and $1$ are idempotent. And if $e$ is, then so is $1 - e$, because
 
-::atom ring.split.notation
-
-The sum $R = I \oplus J$ is defined there for additive subgroups. When we need $I$ and $J$ to be ideals we shall say so. One consequence will be used many times. If $R = I \oplus J$, then each $r$ is $x + y$ with $x \in I$ and $y \in J$ in only one way. For if $x + y = x' + y'$, then $x - x' = y' - y$ lies in both $I$ and $J$, so it is $0$.
-
-The elements $0$ and $1$ are idempotent in every ring. If $e$ is idempotent, then so is $1 - e$, since $(1 - e)^2 = 1 - 2e + e^2 = 1 - e$, and the two are orthogonal, since $e(1 - e) = e - e^2 = 0$ and likewise on the other side. So idempotents come in pairs with sum $1$, as $3$ and $4$ do. We shall call $1 - e$ the **partner** of $e$.
+$$(1 - e)^2 = 1 - 2e + e^2 = 1 - e .$$
 
 ::check check-01
 
-The pair $e = (1, 0)$ has one more property. For every $(a, b)$ in $A \times B$,
+The pair $(1, 0)$ has another property:
 
 $$(1, 0)(a, b) = (a, 0) = (a, b)(1, 0) .$$
 
-So $e$ commutes with every element, although $A$ and $B$ need not be commutative.
+It commutes with every element, even if $A$ and $B$ are not commutative. Such an element is called [*central*](/atom/ring.split.central).
 
-::atom ring.split.central
+The two factors are there as well. The pairs $(a, 0)$ form an ideal $I$, and the pairs $(0, b)$ form an ideal $J$. Every element is the sum of one element of $I$ and one of $J$, in only one way. We write $R = I \oplus J$ for this. An element $x$ of both ideals would be $x + 0$ and also $0 + x$. So only $0$ lies in both. And if $R$ is finite, then $|R| = |I| \cdot |J|$.
 
-What do the factors look like? The ring $A$ is not a subset of $A \times B$, but it has a copy there, the set $I = \lbrace (a, 0) : a \in A \rbrace$. In the same way $B$ has the copy $J = \lbrace (0, b) : b \in B \rbrace$. The set $I$ is closed under sums and negatives, and for every $(r, s)$ the products $(r, s)(a, 0) = (ra, 0)$ and $(a, 0)(r, s) = (ar, 0)$ lie in $I$. So $I$ is a two-sided ideal, and so is $J$. Every element is $(a, 0) + (0, b)$, and only $(0, 0)$ lies in both sets. Hence $R = I \oplus J$.
+So a product leaves two traces: a pair of ideals, and a single element. Is one of them enough to get everything back?
 
-The element $e = (1, 0)$ is an identity within $I$, in the sense of part (b) of the definition. It is not the identity of $R$, unless $B$ is the zero ring. So $I$ is a ring under the operations of $R$, but in general it is not a subring of $R$, because a subring has to contain the identity of the ring around it ([[ring.seq.roman]]).
+## From two ideals to one element
 
-We have found two traces of a product inside the ring. One is a pair of two-sided ideals with $R = I \oplus J$. The other is a single element, a central idempotent. Neither mentions $A$ or $B$. We now ask what each of them is worth when it is all we are given.
+Suppose that we know only the ideals: $R$ is a ring, and $R = I \oplus J$.
 
-## 2. From two ideals to one element
+:::pause
+There should be an element $e$ that belongs to this splitting. We know nothing about the elements of $I$ and $J$. Which element of $R$ can we take apart to find it?
++++
+Every ring has $0$ and $1$. Taking $0$ apart gives only $0 + 0$. So take $1$ apart.
+:::
 
-Let $R$ be any ring, and let $I$ and $J$ be two-sided ideals with $R = I \oplus J$. Where is the idempotent?
+Write $1 = e + f$ with $e \in I$ and $f \in J$. The product of an element of $I$ and an element of $J$, in either order, lies in both ideals. So it is $0$. If $x$ is in $I$, then
 
-We know nothing about the elements of $I$ and $J$. The elements that every ring is sure to have are $0$ and $1$, and $0$ decomposes only as $0 + 0$. So decompose $1$. There are $e \in I$ and $f \in J$ with $1 = e + f$. In $\mathbb{Z}/6 = \lbrace 0, 3 \rbrace \oplus \lbrace 0, 2, 4 \rbrace$ this is the equation $1 = 3 + 4$.
+$$x = x \cdot 1 = xe + xf = xe, \qquad x = 1 \cdot x = ex + fx = ex .$$
 
-::atom ring.split.outward
+So $e$ plays the part of $1$ in $I$, and in particular $e^2 = e$. We write $Re$ for the set of all products $re$ with $r \in R$. It is contained in $I$, since $e$ is in $I$, and it contains every $x = xe$ of $I$. So $I = Re$.
 
-::atom ring.split.outward.proof
+Now let $r$ be any element of $R$. We have $r = re + rf$ and also $r = er + fr$. The part of $r$ in $I$ is $re$ by the first equation and $er$ by the second. There is only one such part, so $er = re$.
 
-Two facts carry the proof. One is that $1 = e + f$. The other is that a product of an element of $I$ and an element of $J$ is $0$ in either order, because each of the two ideals absorbs it.
+:::atom ring.split.outward | Take 1 apart
+Let $R = I \oplus J$ with ideals $I$ and $J$, and let $1 = e + f$ with $e \in I$ and $f \in J$. Then $e$ and $f$ are central idempotents, and $ef = 0$. The ideals are $I = Re$ and $J = Rf$, and on them $e$ and $f$ play the part of $1$: they are the *identities* of $I$ and $J$.
+:::
 
-We did not ask for $e$ to be central. It is, because $er$ and $re$ are both the part of $r$ that lies in $I$. This needs the mixed products to vanish in both orders, and so it needs both ideals to be two-sided.
-
-One of the ideals may be $\lbrace 0 \rbrace$. In $\mathbb{Z} = \lbrace 0 \rbrace \oplus \mathbb{Z}$ the decomposition of the identity is $1 = 0 + 1$, and $e = 0$.
+We did not ask that $e$ commute with everything. It must, because both ideals absorb products from both sides.
 
 ::check check-02
 
-So a summand can be recovered from one of its elements, as $I = Re$, and that element is easy to recognise: it is the one that acts as an identity on $I$. No other element of $I$ does, since if $e'$ does too, then $e = ee' = e'$.
+Here is how to find $e$. In $\mathbb{Z}/15$ let $I$ consist of the multiples of $3$, and $J$ of the multiples of $5$. Take $1$ apart into a multiple of $3$ and a multiple of $5$: $1 = 6 + (-5)$. So $e = 6$, and $f = -5 = 10$. And indeed $6 \cdot 6 = 36 = 6$.
 
 ::check check-03
 
-## 3. From one element to a product
+## From one element to a product
 
-Now suppose that all we have is an element. Let $e$ be an idempotent of a ring $R$, and let $f = 1 - e$ be its partner. We do not yet ask that $e$ be central, so that we can see when we need it.
+Now suppose that we know only an element. Let $e$ be idempotent, and let $f = 1 - e$. We do not ask yet that $e$ be central.
 
-In $\mathbb{Z}/6$ we multiplied everything by $3$ and by $4$. Do the same here, and multiply on the right. Since $e + f = 1$, every $r$ is
+Every $r$ is $re + rf$. If $re = 0$, then $r = rf$. And $(rf)e = r(e - e^2) = 0$. So the map $r \mapsto re$, which respects addition, has the kernel $Rf$. Therefore [it takes each of its values equally often](/atom/grp.homs.fibres-of-homomorphism). If $R$ is finite, this gives
 
-$$r = re + rf .$$
+$$|R| = |Re| \cdot |Rf| .$$
 
-An element $z$ of both $Re$ and $Rf$ can be written $z = ae$ and $z = bf$. Then $ze = ae^2 = ae = z$, and $ze = bfe = 0$. So $z = 0$. The set $Re$ is closed under sums and negatives, and $t(re) = (tr)e$ lies in it again, so it is a left ideal, and so is $Rf$. Finally, if we start from any $x \in Re$ and $y \in Rf$ and add them, then $xe = x$ and $ye = 0$, so the coordinates of $x + y$ are $x$ and $y$ again. This is what an idempotent gives without further hypotheses.
+In $\mathbb{Z}/6$ with $e = 3$ this is $6 = 2 \cdot 3$, as in the table at the beginning.
 
-::atom ring.split.coordinates
+:::atom ring.split.coordinates | Two parts of each element
+Let $e$ be an idempotent of $R$, and let $f = 1 - e$. The map
 
-We want more: the two coordinates should multiply separately. Take the first coordinates of $r$ and $s$. Their product is $(re)(se) = r\,(es)\,e$, while the first coordinate of $rs$ is $rse$. The two agree if the idempotent that stands between $r$ and $s$ can be moved past $s$, for then $r\,(es)\,e = r\,(se)\,e = rse$. This is where we ask $e$ to be central. For the first coordinate alone less can be enough: taking $r = 1$ shows that it multiplies separately exactly when $ese = se$ for every $s$. But we want both coordinates to multiply separately, and section 5 will show that this happens only if $e$ is central.
+$$R \to Re \times Rf, \qquad r \mapsto (re, rf)$$
 
-::atom ring.split.product
+is an isomorphism of additive groups. Its inverse is $(x, y) \mapsto x + y$.
+:::
 
-::atom ring.split.product.proof
+Why is this the inverse? We have $re + rf = r$. And if $x \in Re$ and $y \in Rf$, then $xe = x$ and $ye = 0$, while $xf = 0$ and $yf = y$. So $x + y$ goes to $(x, y)$.
 
-Step 3 is the computation with which this section began. Two details of Step 2 are quoted from another proof, and they are short. If $e$ is central then so is $f$, since $fr = r - er = r - re = rf$. And $Re$ absorbs multiplication on the right, since $(re)s = r(es) = r(se) = (rs)e$, and the same works for $f$. So $Re$ and $Rf$ are two-sided ideals.
+So far only addition is split. How do the parts multiply? If $e$ is central, then
 
-We have now passed in both directions, and the two proofs use different things. From the ideals to the element, the hypotheses were that $I$ and $J$ absorb on both sides and meet only in $0$, and the one tool was the decomposition of $1$. That $e$ commutes with everything was a conclusion. From the element to the ideals there is nothing to decompose, since $1 = e + (1 - e)$ is given. That $e^2 = e$ gives the splitting of the additive group. That $e$ is central is a hypothesis, and it is used twice: it makes the two summands two-sided, and it makes the coordinates multiply separately.
+$$(re)(se) = r(es)e = r(se)e = rse,$$
 
-### The answer
+and this is the part of $rs$. Also $(re)s = (rs)e$, so $Re$ is an ideal and not only closed under products from the left. The same holds for $f$.
 
-Going there and back returns to the starting point. Begin with a central idempotent $e$ and form $R = Re \oplus Rf$ with $f = 1 - e$. The part of $1$ that lies in $Re$ is $e$, because $1 = e + f$ is a decomposition of the required kind and there is only one. Begin instead with two-sided ideals $R = I \oplus J$. The part $e$ of $1$ that lies in $I$ satisfies $I = Re$ and $J = R(1 - e)$. So **the ways of writing $R = I \oplus J$ with two-sided ideals $I$ and $J$, taken in this order, correspond one to one to the central idempotents of $R$.** If $R$ is not the zero ring, the idempotents $0$ and $1$ correspond to the two ways in which one summand is $\lbrace 0 \rbrace$. In the zero ring $0 = 1$, and these two ways are the same one, with both summands $\lbrace 0 \rbrace$. Every other central idempotent gives two nonzero ideals.
+:::atom ring.split.product | A central idempotent splits the ring
+Let $e$ be a central idempotent of $R$, and let $f = 1 - e$. Then $Re$ and $Rf$ are ideals. They are rings, in which $e$ and $f$ play the part of $1$, and $r \mapsto (re, rf)$ is an isomorphism of rings from $R$ to $Re \times Rf$.
+:::
 
-It follows that **a ring is isomorphic to a product of two nonzero rings if and only if it has a central idempotent other than $0$ and $1$.** If $e$ is such an idempotent, then $R$ is isomorphic to $Re \times R(1 - e)$. The identities $e$ and $1 - e$ of the two factors are not $0$, so neither factor is the zero ring. Conversely, let $\varphi : R \to A \times B$ be an isomorphism, with $A$ and $B$ nonzero, and let $e$ be the element with $\varphi(e) = (1, 0)$. Since $\varphi$ preserves products and is injective, the equations $(1, 0)^2 = (1, 0)$ and $(1, 0)\varphi(r) = \varphi(r)(1, 0)$ give $e^2 = e$ and $er = re$. And $(1, 0)$ is neither $(0, 0)$ nor $(1, 1)$, because $1 \neq 0$ in $A$ and in $B$. So $e$ is neither $0$ nor $1$.
+If you start with $e$ and form $R = Re \oplus Rf$, then the part of $1$ in $Re$ is $e$ again. If you start with $R = I \oplus J$ and take $1$ apart, you get back $I = Re$ and $J = Rf$. So each central idempotent belongs to exactly one splitting $R = I \oplus J$, and each splitting to exactly one central idempotent, if one says which ideal comes first. The idempotent $0$ belongs to $I = \lbrace 0 \rbrace$, and $1$ belongs to $J = \lbrace 0 \rbrace$. If $e$ is neither $0$ nor $1$, both ideals contain more than $0$, namely $e$ and $f$.
 
-This answers the question of the title.
+This answers the question. A ring is isomorphic to a product of two nonzero rings exactly when it has [a central idempotent other than $0$ and $1$][^iso].
 
-In a commutative ring every element is central, and the question becomes whether $x^2 = x$ has a solution other than $0$ and $1$. For the integers modulo $n$ this can be settled by trial. Modulo $15$ trial finds two further solutions, $6$ and $10$.
+[^iso]: We have just split the ring with such an element. Conversely, if $R$ is isomorphic to $A \times B$, take the element that goes to $(1, 0)$. If neither $A$ nor $B$ is the zero ring, it is neither $0$ nor $1$.
 
-::atom ring.spec.factors
-
-Modulo $9$ there are none. More generally, let $p$ be a prime and $k \geq 1$, and suppose that $p^k$ divides $x(x - 1)$. The numbers $x$ and $x - 1$ differ by $1$, so $p$ does not divide them both. The one that $p$ does not divide contributes no factor $p$ to the product, so $p^k$ divides the other, and the class of $x$ is $0$ or $1$. So $\mathbb{Z}/p^k$ is not a product of two nonzero rings.
+In a commutative ring one has only to solve $x^2 = x$. Often the solutions come from remainders. Let $S$ be a ring with ideals $K$ and $L$, and let $1 = a + b$ with $a \in K$ and $b \in L$. Modulo $K$ the element $b = 1 - a$ is $1$, and modulo $L$ it is $0$. So under [the isomorphism](/atom/ring.crt.preimage) of $S / (K \cap L)$ with $S/K \times S/L$ the class of $b$ goes to $(1, 0)$. In the same way the class of $a$ goes to $(0, 1)$. So both classes are central idempotents, and their sum is $1$. For the ideals $(2)$ and $(3)$ of $\mathbb{Z}$ take $1 = 4 + (-3)$. An integer is divisible by $2$ and by $3$ exactly if it is divisible by $6$, so $K \cap L = (6)$. The classes of $4$ and $-3$ modulo $6$ are $4$ and $3$, the two numbers from the beginning.
 
 ::check check-04
 
-### Where such elements come from
+## How much choice is left?
 
-The integers have no idempotents except $0$ and $1$, and yet $\mathbb{Z}/6$ and $\mathbb{Z}/15$ have others. They come from pairs of ideals. Let $I$ and $J$ now be two-sided ideals of a ring $R$ with $a + b = 1$ for some $a \in I$ and $b \in J$. We know that $R/(I \cap J)$ is isomorphic to $R/I \times R/J$, by the map that sends the class of $r$ to its two remainders. The element $b$ lies in $J$, and $b = 1 - a$ differs from $1$ by an element of $I$. So the class of $b$ is sent to $(1, 0)$, and the class of $a$ to $(0, 1)$. The classes of $b$ and $a$ in $R/(I \cap J)$ are therefore central idempotents, and each is the partner of the other.
+Suppose that you have found one part $I$ of a ring. Does it determine the other?
 
-The elements $a$ and $b$ themselves need not be idempotent. For $I = (2)$ and $J = (3)$ in $\mathbb{Z}$ we can take $a = 4$ and $b = -3$. Then $a^2 = 16$ is not $4$, but the difference $12$ lies in $I \cap J = (6)$. The class of $a$ in $\mathbb{Z}/6$ is $4$, and the class of $b$ is $3$. These are the two solutions we began with.
+For groups it does not. In the group $V_4 = \lbrace 1, a, b, ab \rbrace$ every element is its own inverse. It is the product of the subgroups $\lbrace 1, a \rbrace$ and $\lbrace 1, b \rbrace$, and just as well the product of $\lbrace 1, a \rbrace$ and $\lbrace 1, ab \rbrace$. [No other subgroup][^two] completes $\lbrace 1, a \rbrace$.
 
-## 4. The other factor is forced
+[^two]: Such a subgroup does not contain $a$. It contains $b$ or $ab$, because $b$ is $1 \cdot b$ or $a \cdot ab$. If it contained both, it would contain their product $a$.
 
-Suppose that we have found one summand $I$ of a ring. How much choice is left for the other?
+:::pause
+Let $R = I \oplus J$ with ideals. Can you find a condition that all elements of $J$ satisfy, and that mentions only $I$?
++++
+Every element $j$ of $J$ satisfies $ji = 0$ for all $i \in I$, because $ji$ lies in both ideals.
+:::
 
-For groups there can be a choice. In the abelian group $V_4 = \lbrace 1, a, b, ab \rbrace$, both $\langle b \rangle$ and $\langle ab \rangle$ meet $\langle a \rangle$ only in $1$, and both generate the group together with it. So $\langle a \rangle$ has two direct complements ([[grp.products.direct-factor]]).
+:::atom ring.split.complement-unique | Only one ideal completes another
+Let $R = I \oplus J$ with ideals $I$ and $J$. Then
 
-In a ring, let $R = I \oplus J$ with two-sided ideals. We saw that every product of an element of $J$ and an element of $I$ is $0$. That is a condition on the elements of $J$ that mentions only $I$. It turns out that no other elements satisfy it.
+$$J = \lbrace r \in R : ri = 0 \text{ for all } i \in I \rbrace .$$
 
-::atom ring.split.complement-unique
+So no other ideal $J'$ satisfies $R = I \oplus J'$.
+:::
 
-::atom ring.split.complement-unique.proof
-
-We can also say which ideals are summands. An ideal $I$ has a complement, that is, a two-sided ideal $J$ with $R = I \oplus J$, exactly when $I = Re$ for some central idempotent $e$. If there is a complement, section 2 gives $e$; and if $I = Re$, then $R(1 - e)$ is a complement by section 3.
-
-In $\mathbb{Z}/12$, for example, the ideal $\lbrace 0, 4, 8 \rbrace$ consists of the multiples of the idempotent $4$, and its complement consists of the multiples of $1 - 4 = 9$, which are $0, 3, 6, 9$. The ideal $\lbrace 0, 6 \rbrace$ has no complement. The classes $r$ with $6r = 0$ are the even ones, so the only candidate is the ideal of even classes. It contains $6$, so it does not meet $\lbrace 0, 6 \rbrace$ only in $0$.
-
-What do rings have that $V_4$ lacks? To see it, put a multiplication on the four elements of $V_4$ and follow the two halves of the proof. The last part, on groups with trivial centre, can be left out at a first reading.
-
-::atom ring.split.complement-unique.comparison
+The elements $j$ of $J$ satisfy the condition, because $ji$ lies in both ideals. No others do: if $ri = 0$ for all $i \in I$, then $re = 0$, and $r = re + rf = rf$ is in $J$.
 
 ::check check-05
 
-## 5. An idempotent that does not commute
+So the group in the first line has two answers, and the ring has one. With addition instead of multiplication, $V_4$ is also the additive group of the ring $\mathbb{Z}/2 \times \mathbb{Z}/2$. Let $I$ be the ideal of the pairs $(a, 0)$. Two subgroups complete it. One is the ideal of the pairs $(0, b)$. The other is $\lbrace (0,0), (1,1) \rbrace$, and this is not an ideal, because it contains $(1, 1)$ and not $(1, 1)(1, 0) = (1, 0)$.
 
-In the ring $M_2(\mathbb{Z})$ of $2 \times 2$ integer matrices, let $P$ be the diagonal matrix with diagonal entries $1$ and $0$, and let $Q = 1 - P$. Both are idempotent, and neither is $0$ or $1$. By section 3 the additive group splits, and here this says that a matrix is the sum of its two columns, each completed by zeros. It would be easy to believe that the ring splits as well.
+## An idempotent that does not commute
 
-::atom ring.split.two-sided
+In the ring $M_2(\mathbb{Z})$ of $2$ by $2$ matrices with integer entries take
 
-::atom ring.split.two-sided.witness
+$$P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \qquad Q = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} .$$
 
-The same three matrices show that the coordinates do not multiply separately. The first coordinate of $X$ is $XP$. We have $QP = 0$ and $NP = N$, so the product of the first coordinates of $Q$ and $N$ is $0$. But $QN = N$, and its first coordinate is $NP = N$, which is not $0$.
+Both are idempotent, and $P + Q = 1$. The matrix $XP$ keeps the first column of $X$ and has zeros in the second, and $XQ$ keeps the second column. So every matrix is the sum of two parts. Is the ring a product?
 
-The failure is not special to this example.
+:::atom ring.split.two-sided.witness | A column that is not an ideal
+Let $N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$. The matrix $Q$ is in the set of the matrices whose first column is zero. But $QN = N$ is not. So this set is not an ideal of $M_2(\mathbb{Z})$.
+:::
 
-::atom ring.split.criterion
-
-One direction is in section 3. The other follows from section 2. If $Re$ and $Rf$ are both two-sided, then $R = Re \oplus Rf$ is a decomposition into two-sided ideals. The theorem of section 2 says that the part of $1$ in the first ideal is central, and that part is $e$. The coordinates, too, multiply separately only if $e$ is central. Suppose that they do, and let $x \in Re$. Then $xf = 0$, so for every $s$ we have $(xs)f = (xf)(sf) = 0$, and $xs = (xs)e$ lies in $Re$. In the same way $Rf$ absorbs multiplication on the right. So both ideals are two-sided, and $e$ is central.
-
-Thus an idempotent that is not central splits the additive group into two left ideals, and it does not split the ring.
+So this splitting of the addition is not a splitting of the ring. The reason is that $P$ is not central: $PN = 0$, but $NP = N$.
 
 ::check check-06
 
-Could some other idempotent split $M_2(\mathbb{Z})$? It would have to be central. Let $X = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ commute with $P$ and with the matrix $N$ above. From
-
-$$XP = \begin{pmatrix} a & 0 \\ c & 0 \end{pmatrix}, \qquad PX = \begin{pmatrix} a & b \\ 0 & 0 \end{pmatrix}$$
-
-we get $b = c = 0$. Then
-
-$$XN = \begin{pmatrix} 0 & 0 \\ d & 0 \end{pmatrix}, \qquad NX = \begin{pmatrix} 0 & 0 \\ a & 0 \end{pmatrix}$$
-
-gives $a = d$. So $X = a \cdot 1$, and $X^2 = X$ means $a^2 = a$, so $a$ is $0$ or $1$. The only central idempotents of $M_2(\mathbb{Z})$ are $0$ and $1$. This ring is not a product of two nonzero rings, although it has idempotents other than $0$ and $1$.
-
-Whether an idempotent is central depends on the ring around it. The diagonal matrices in $M_2(\mathbb{Z})$ are multiplied entry by entry, so they form a commutative ring isomorphic to $\mathbb{Z} \times \mathbb{Z}$. In that ring $P$ is central, and it corresponds to $(1, 0)$.
-
-### Two kinds of projection
-
-If $e$ is a central idempotent, then $r \mapsto re$ is a ring map from $R$ onto $Re$, being the first coordinate of an isomorphism. It sends $e$ to the identity of $Re$. Its kernel is $Rf$: if $re = 0$ then $r = re + rf = rf$, and $(rf)e = 0$. So $Re$ is isomorphic to $R/Rf$ ([[ring.forced.image]]). In the language of quotients, the factor $Re$ is what remains of $R$ when $f$ is declared to be zero.
-
-The map $X \mapsto XP$ on $M_2(\mathbb{Z})$ looks similar, and it is a projection of additive groups only. There is no factor behind it. Let us try to make one, by declaring $Q$ to be zero. Let $g$ be a ring map on $M_2(\mathbb{Z})$ with $g(Q) = 0$. Since
-
-$$\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} Q\, N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix} N = P ,$$
-
-we get $g(P) = 0$ as well, and so $g(1) = g(P) + g(Q) = 0$. The target is the zero ring. In no quotient other than the zero ring does $Q$ become $0$ and $P$ become $1$.
+In general, suppose that $r \mapsto (re, rf)$ respects products, and apply it to the product of $e$ and $r$. The second part of $er$ is $erf$, and the product of the second parts is $(ef)(rf) = 0$. So $erf = 0$, and $er = ere$. The product of $f$ and $r$ gives $fre = 0$ in the same way, and $re = ere$. So $er = re$. An idempotent that is not central never splits the multiplication.
 
 ::check check-07
 
-## 6. An idempotent that is missing
+Could another idempotent split $M_2(\mathbb{Z})$? It would have to be central. Let $X$ have the rows $(a, b)$ and $(c, d)$. If $XP = PX$, then $b = c = 0$. If also $XN = NX$, then $a = d$. So $X = a \cdot 1$, and $X^2 = X$ says that $a^2 = a$. Hence $a$ is $0$ or $1$. The ring has [many idempotents][^many], but no central ones besides $0$ and $1$. It is not a product of two nonzero rings.
 
-In a commutative ring there is no question of centrality. The remaining obstacle is that there may be no idempotent to use. Sometimes one can see which element is missing.
+[^many]: For every integer $c$ the matrix $\begin{pmatrix} 1 & 0 \\ c & 0 \end{pmatrix}$ is its own square.
 
-Take $R = \mathbb{Z}[x]/(x^2 - 1)$. In this ring $x^2 = 1$, so $(1 + x)^2 = 1 + 2x + x^2 = 2(1 + x)$. The element $1 + x$ is not its own square, but it is wrong only by a factor of $2$. If we could divide by $2$, then $\tfrac12(1 + x)$ would satisfy
+## An idempotent that is missing
 
-$$\bigl(\tfrac12(1 + x)\bigr)^2 = \tfrac14 \cdot 2(1 + x) = \tfrac12(1 + x) ,$$
+In the ring $\mathbb{Z}[x]/(x^2 - 1)$ we have $x^2 = 1$, and so
 
-and it would be an idempotent. Its partner would be $\tfrac12(1 - x)$. These have coefficients outside $\mathbb{Z}$. That alone does not show that $R$ has no other idempotents. To find them all, use what you know about the values of a polynomial at $1$ and $-1$. They are integers of equal parity, and every such pair occurs.
+$$(1 + x)^2 = 1 + 2x + x^2 = 2(1 + x) .$$
 
-::atom ring.crt.values-at-one-and-minus-one
+This is almost an idempotent. If one could divide by $2$, then $\tfrac12 (1 + x)$ would be one. With integer coefficients one cannot. But perhaps there are others?
 
-Part (c) follows from part (b). An idempotent of $R$ corresponds to a pair $(u, v)$ of integers of equal parity with $u^2 = u$ and $v^2 = v$. So $u$ and $v$ are each $0$ or $1$, and of the four pairs only $(0, 0)$ and $(1, 1)$ have equal parity. The pairs $(1, 0)$ and $(0, 1)$, which would split the ring, are the ones that parity excludes.
+:::atom ring.crt.values-at-one-and-minus-one | The values at 1 and −1
+By $g \mapsto (g(1), g(-1))$ the ring $\mathbb{Z}[x]/(x^2 - 1)$ is isomorphic to the ring of the pairs $(u, v)$ of integers with $u - v$ even. Its only idempotents are $0$ and $1$.
 
-So $\mathbb{Z}[x]/(x^2 - 1)$ is not a product of two nonzero rings. It is isomorphic to a subring of $\mathbb{Z} \times \mathbb{Z}$, and each of its elements is known from two integers. But these integers cannot be chosen independently. To lie inside a product is less than to be one.
+With rational coefficients every pair of values occurs, and $\mathbb{Q}[x]/(x^2 - 1)$ is isomorphic to $\mathbb{Q} \times \mathbb{Q}$.
+:::
 
-The missing $\tfrac12$ can also be seen in the ideals. In $\mathbb{Q}[x]$ we have
+Why these pairs? Since $x^2 = 1$, every element is $a + bx$ with integers $a$ and $b$. Its values are $u = a + b$ and $v = a - b$, and their difference is $2b$. Conversely, if $u - v$ is even, then $b = (u - v)/2$ and $a = (u + v)/2$ are integers, and there is no other choice. With rational coefficients one can always divide by $2$.
 
-$$1 = \tfrac12(1 - x) + \tfrac12(1 + x) ,$$
+Now one sees where the idempotents have gone. If $(u, v)$ is its own square, then $u$ and $v$ are $0$ or $1$. This leaves [four pairs][^corners], and the two that would split the ring have an odd difference.
 
-where the first summand lies in $(x - 1)$ and the second in $(x + 1)$. This is an equation $a + b = 1$ as in section 3, and the class of $b = \tfrac12(1 + x)$ is the idempotent that goes to $(1, 0)$. In $\mathbb{Z}[x]$ there is no such equation. If $1 = (x - 1)g + (x + 1)h$ with integer polynomials $g$ and $h$, then putting $x = 1$ gives $1 = 2h(1)$, which is impossible.
+[^corners]: ![corners]
+  The full dots are the pairs with an even difference, which form the ring. Of the four idempotent pairs in the shaded square, $(1, 0)$ and $(0, 1)$ do not belong to it.
+
+So this ring lies inside the product $\mathbb{Z} \times \mathbb{Z}$, and it is not a product of two nonzero rings itself.
 
 ::check check-08
 
+## What did we use?
+
+The splitting of addition needed only $e^2 = e$. That $e$ commutes was needed for multiplication.
+
+And we took $1$ apart. What if there is no $1$? Take the group $V_4$, written with addition, and let every product be $0$. Then every subgroup absorbs products. So $\lbrace 0, a \rbrace$ is completed both by $\lbrace 0, b \rbrace$ and by $\lbrace 0, a + b \rbrace$, as in the group. So without a $1$ there need not be an element that shows the splitting, and the other part need not be determined.
+
+## What to take with you
+
+- A ring is a product of two nonzero rings exactly when it has an element, other than $0$ and $1$, that is its own square and commutes with everything.
+- If you know the two ideals, take $1$ apart to find it. If you know only the ring, solve $x^2 = x$ and look for solutions that are central.
+- One ideal of a splitting determines the other.
+- An idempotent that does not commute splits the addition of the ring, but not its multiplication.
+
+## Problems
+
+First decide for seven rings whether they are products.
+
 ::check check-09
 
-## Looking back
-
-The two unexpected solutions of $x^2 = x$ in $\mathbb{Z}/6$ are the pairs $(1, 0)$ and $(0, 1)$ of a product, seen from inside the ring. In any ring, a central idempotent other than $0$ and $1$ plays the same part, and without one the ring does not split.
-
-The two summands of a ring are more closely tied than two direct factors of a group. Each is the set of elements that annihilate the other. For this the products across the two ideals had to vanish, and the identity had to be decomposed.
-
-An idempotent can fail to split a ring because it does not commute, as in $M_2(\mathbb{Z})$. Or it can be missing, as in $\mathbb{Z}[x]/(x^2 - 1)$, where it would need a denominator that the integers do not have.
-
-When a ring does split, its two factors are rings again, and we can ask of each of them whether it splits. For a finite ring this leads to the next question: into what pieces does a finite ring fall?
-
-## Work
-
-The first problem asks for both directions again, and it asks you to decide whether two proposed statements are correct as they stand. Try to give the two proofs without looking back. The second determines all the ideals of a product, with the pairs $(1, 0)$ and $(0, 1)$ as the tool. The third asks for all idempotents of the ring of real $2 \times 2$ matrices. When you have them, decide which are central; the computation in section 5 also works with real entries.
-
-::problem x.ring.split.roman
+Then two problems. In the second, decide also which of the idempotents are central.
 
 ::problem x.ring.ideals.product-ring
 

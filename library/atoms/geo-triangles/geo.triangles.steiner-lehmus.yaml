@@ -1,0 +1,22 @@
+id: geo.triangles.steiner-lehmus
+kind: statement
+cluster: geo-triangles
+status: draft
+title: Equal bisectors make an isosceles triangle
+gist: Of two angle bisectors, the one that ends on the longer side is the shorter one.
+body: |-
+  Let $ABC$ be a triangle with the sides $a=|BC|$, $b=|CA|$ and $c=|AB|$. Let $w_A$ be the length of the bisector of the angle at $A$, measured from $A$ to the side $BC$, and let $w_B$ be the length of the bisector of the angle at $B$, measured from $B$ to the side $CA$.
+
+  (a) $\displaystyle w_A^2=bc-\frac{a^2bc}{(b+c)^2}$.
+
+  (b) If $a<b$, then $w_A>w_B$.
+
+  So if $w_A=w_B$, then $a=b$. This is the theorem of Steiner and Lehmus.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.triangles.centres
+  capability: read
+  reason: Know the names of the sides and their lengths.

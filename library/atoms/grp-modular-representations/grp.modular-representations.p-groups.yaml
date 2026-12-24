@@ -1,0 +1,41 @@
+id: grp.modular-representations.p-groups
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: A p-group has only one simple module in characteristic p
+gist: In characteristic p a group of p-power order always fixes a nonzero vector, and this determines its simple
+  and its projective modules.
+body: |-
+  Let $p$ be a prime number, $K$ a field of characteristic $p$, and $P$ a finite group whose order is a power of $p$. Let $I$ be the set of all $\sum_{g}a_gg\in K[P]$ with $\sum_ga_g=0$. It is a two-sided ideal, and $K[P]/I$ has dimension $1$.
+
+  (a) Every $K[P]$-module $M\ne0$ contains a vector $v\ne0$ with $gv=v$ for all $g\in P$.
+
+  (b) Every simple $K[P]$-module has dimension $1$ over $K$, and every $g\in P$ acts on it as the identity.
+
+  (c) $I^{|P|}=0$, and every element of $K[P]$ that is not in $I$ is a unit.
+
+  (d) Every finitely generated projective $K[P]$-module is free.
+
+  A module is *projective* if it is isomorphic to a direct summand of a free module.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.noncomm.simple-module
+  capability: read
+  reason: Know simple modules.
+- atom: ring.noncomm.maschke
+  capability: read
+  reason: Know the group algebra of a finite group.
+relations:
+- relation: contrasts-with
+  target: ring.noncomm.maschke
+  reason: There the characteristic does not divide the order, and every module is a sum of simple ones.
+- relation: illuminates
+  target: ring.noncomm.false-maschke.witness
+  reason: The shear there has only one fixed line. By (b) every simple module of its group is trivial, so a sum
+    of simple modules would be fixed as a whole.
+- relation: illuminates
+  target: grp.extensions.false-maschke-in-any-characteristic.witness
+  reason: The swap of two coordinates in characteristic two is an example of the fixed vector in (a).

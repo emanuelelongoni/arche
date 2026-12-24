@@ -1,0 +1,84 @@
+id: ana.complex-dynamics.critical.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Continue the inverse of the linear coordinate
+gist: The inverse of Koenigs's coordinate can be continued to the whole plane unless a zero of the derivative stands
+  in the way.
+body: |-
+  *The idea*
+
+  Near an attracting fixed point $p$ the polynomial is a multiplication by $\lambda$ in the coordinate of Koenigs. Let $\psi$ be the inverse of this coordinate. The rule $P(\psi(w))=\psi(\lambda w)$ allows one to compute $\psi$ on a larger disc from its values on a smaller one, by inverting $P$. This works as long as $P'$ is not $0$. But $\psi$ is bounded, so it cannot be continued to the whole plane.
+
+  *The argument*
+
+  First let $p$ be a fixed point with $\lambda=P'(p)$ and $0<|\lambda|<1$. Let $A$ be the set of all $z$ with $P^n(z)\to p$. We have $A\subseteq K(P)$, which is bounded by [[ana.complex-dynamics.fatou-julia]]. For $r>0$ let $D_r=\{w:|w|<r\}$.
+
+  *Step 1.* There are $r>0$ and a holomorphic $\psi:D_r\to\mathbb C$ with $\psi(0)=p$, $\psi'(0)=1$ and $P(\psi(w))=\psi(\lambda w)$ for $w\in D_r$, such that no such function exists for a larger radius. All values of $\psi$ are in $A$. By [[ana.complex-dynamics.koenigs]], after a shift, there is a holomorphic $\varphi$ near $p$ with $\varphi(p)=0$, $\varphi'(p)=1$ and $\varphi(P(z))=\lambda\varphi(z)$. By [[ana.conformal.injective]] it has an inverse near $0$, which has the properties for some small radius. Two such functions $\psi$ on two discs agree on the smaller one: both are inverse to $\varphi$ near $0$, because $\varphi\circ\psi$ satisfies $h(\lambda w)=\lambda h(w)$ and $h'(0)=1$, so it is $w$. Then use [[ana.complex.identity]]. If $\psi$ has the properties on $D_r$, then $P^n(\psi(w))=\psi(\lambda^nw)\to p$, so $\psi(w)\in A$. If such functions existed for all radii, they would form a bounded entire function. By [[ana.complex.liouville]] it is constant, which contradicts $\psi'(0)=1$. So the radii are bounded, and for their supremum $r$ the functions on the smaller discs together give one on $D_r$.
+
+  *Step 2.* Let $|w_0|=r$ in the situation of the first step, and suppose that $A$ contains no zero of $P'$. Then there are $\varepsilon>0$ and a holomorphic function $\psi_0$ on the disc $E=\{w:|w-w_0|<\varepsilon\}$ with $\psi_0=\psi$ on $E\cap D_r$. Let $w_j\in D_r$ with $w_j\to w_0$. The $\psi(w_j)$ are bounded, so we may assume that they converge to some $z^*$. Then $P(z^*)=\lim\psi(\lambda w_j)=\psi(\lambda w_0)$, because $|\lambda w_0|<r$. This point is in $A$, so $z^*\in A$ and $P'(z^*)\ne0$. By [[ana.conformal.injective]] there is an open $W$ with $z^*\in W$ on which $P$ is injective, with a holomorphic inverse $g:P(W)\to W$. Choose $\varepsilon$ such that $\lambda E\subseteq D_r$ and $\psi(\lambda w)\in P(W)$ for $w\in E$, and let $\psi_0(w)=g(\psi(\lambda w))$. Choose $j$ with $w_j\in E$ and $\psi(w_j)\in W$. For $w$ near $w_j$ the points $\psi(w)$ and $\psi_0(w)$ are both in $W$ and have the same image $\psi(\lambda w)$ under $P$. So they are equal. The set $E\cap D_r$ is convex, and by [[ana.complex.identity]] $\psi_0=\psi$ on it.
+
+  *Step 3.* If $p$ is a fixed point with $|P'(p)|<1$, then $P^n(q)\to p$ for some zero $q$ of $P'$. If $P'(p)=0$, take $q=p$. Otherwise suppose that $A$ contains no zero of $P'$. The second step gives a disc $E$ and a function for each point of the circle $|w|=r$. If two of these discs meet, the segment between their centres contains a point that lies in both. It lies in $D_r$, since it is not one of the centres or the centres are equal. So the intersection of the two discs, which is convex, contains an open part of $D_r$, and the two functions agree there. By [[ana.complex.identity]] they agree on the intersection. So all these functions together with $\psi$ give a holomorphic function on an open set that contains the closed disc $|w|\le r$. By compactness it contains $D_{r'}$ for some $r'>r$. By [[ana.complex.identity]] the equation $P(\psi(w))=\psi(\lambda w)$ holds on $D_{r'}$. This contradicts the choice of $r$ in the first step.
+
+  *Step 4.* The theorem holds. Let $p$ belong to an attracting cycle with $k$ elements. Then $p$ is a fixed point of the polynomial $P^k$, and $|(P^k)'(p)|<1$. By the third step there is $q'$ with $(P^k)'(q')=0$ and $P^{kn}(q')\to p$. By the chain rule $P'(q)=0$ for some $q=P^i(q')$ with $0\le i<k$. By continuity $P^{kn}(q)=P^i(P^{kn}(q'))\to P^i(p)$. The limit is an element of the cycle. A zero $q$ of $P'$ cannot belong to two cycles in this way, because the distances of $P^n(q)$ from the cycle tend to $0$. And $P'$ has at most $d-1$ zeros. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.critical
+requires:
+- atom: ana.complex-dynamics.koenigs
+  capability: apply
+  reason: Use a linear coordinate near the fixed point.
+- atom: ana.complex-dynamics.fatou-julia
+  capability: apply
+  reason: Bound the points that are attracted.
+- atom: ana.complex.liouville
+  capability: apply
+  reason: Exclude a bounded entire function.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Glue holomorphic functions that agree on a small set.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Invert a polynomial near a point where the derivative is not 0.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $r>0$ and a holomorphic $\psi:D_r\to\mathbb C$ with $\psi(0)=p$, $\psi'(0)=1$ and $P(\psi(w))=\psi(\lambda
+    w)$ for $w\in D_r$, such that no such function exists for a larger radius.
+  title: The largest disc
+- id: s2
+  output: Let $|w_0|=r$ in the situation of the first step, and suppose that $A$ contains no zero of $P'$.
+  title: Continuation at a boundary point
+  after:
+  - s1
+- id: s3
+  output: If $p$ is a fixed point with $|P'(p)|<1$, then $P^n(q)\to p$ for some zero $q$ of $P'$.
+  title: Fixed points
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Cycles
+  after:
+  - s3
+hypotheses:
+- hypothesis: The cycle is attracting
+  used_in:
+  - s1
+  - s4
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Critical.lean
+  declaration: Arche.Lessons.ComplexDynamics.Critical.critical
+  scope: 'The product formula for the multiplier and its independence of the element, the attracted zero of P''
+    for every attracting cycle with k different elements, and that the set of the attracting cycles, as sets of
+    points, has at most d-1 elements. The proof follows the four steps: the largest disc for the inverse of Koenigs''s
+    coordinate, continuation at a boundary point, gluing over the circle, and the passage to P^k. That a zero belongs
+    to one cycle only is seen from the common subsequence P^(kk''n)(q) and not from distances. It uses the certificates
+    of the koenigs and fatou-julia atoms, and Liouville''s theorem and the identity theorem from Mathlib.'

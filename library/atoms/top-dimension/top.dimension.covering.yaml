@@ -1,0 +1,24 @@
+id: top.dimension.covering
+kind: definition
+cluster: top-dimension
+status: draft
+title: Covering dimension
+gist: The dimension says how many sets of a fine open covering must overlap somewhere.
+body: |-
+  Let $X$ be a metric space. An *open covering* of $X$ is here always a finite list $U_1,\ldots,U_k$ of open subsets with the union $X$. A *shrinking* of it is an open covering $V_1,\ldots,V_k$ with $V_i\subseteq U_i$ for all $i$. Some of the sets may be empty. A list of sets has *order at most $m$* if every point is in at most $m$ of them, counted by their index.
+
+  For an integer $n\ge-1$ we write $\dim X\le n$ if every open covering of $X$ has a shrinking of order at most $n+1$. The *covering dimension* $\dim X$ is the smallest such $n$, and $\dim X=\infty$ if there is none.
+
+  So $\dim X=-1$ if and only if $X$ is empty. If $\dim X\le n$, then $\dim X\le m$ for all $m\ge n$.
+
+  It is the same to ask for open coverings $W_1,\ldots,W_l$ of order at most $n+1$ such that each $W_j$ lies in some $U_i$. Then choose such an index $i(j)$ for each $j$, and let $V_i$ be the union of the $W_j$ with $i(j)=i$. If $x$ is in $r$ of the sets $V_i$, it is in at least $r$ of the sets $W_j$.
+
+  The definition uses only the open sets. So spaces with a homeomorphism between them have the same dimension. A subset of $X$ is regarded as a space of its own.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.compact.sequential
+  capability: read
+  reason: Know open coverings of a metric space.

@@ -1,0 +1,25 @@
+id: prob.statistics.neyman-pearson
+kind: statement
+cluster: prob-statistics
+status: draft
+title: The best test between two laws
+gist: Among all tests with a given chance of a false alarm, one that compares the two densities has the greatest
+  power.
+body: |-
+  (Neyman and Pearson) Let $P_0$ and $P_1$ have the densities $p_0$ and $p_1$ for a $\sigma$-finite measure $\mu$ on $\mathcal X$. A test $\varphi^*$ is called a *likelihood ratio test* if there is a real number $k\ge0$ with
+  $$\varphi^*(x)=1\text{ if }p_1(x)>k\,p_0(x),\qquad\varphi^*(x)=0\text{ if }p_1(x)<k\,p_0(x).$$
+  Where $p_1(x)=k\,p_0(x)$, its value may be any number in $[0,1]$.
+
+  (a) If $\varphi^*$ is a likelihood ratio test and $\varphi$ is a test with $E_0(\varphi)\le E_0(\varphi^*)$, then $E_1(\varphi)\le E_1(\varphi^*)$.
+
+  (b) For every $\alpha$ with $0<\alpha<1$ there is a likelihood ratio test of size $\alpha$.
+
+  (c) Let $\varphi^*$ be a likelihood ratio test with the number $k$, and let $\varphi$ be a test with $E_0(\varphi)\le E_0(\varphi^*)$ and $E_1(\varphi)=E_1(\varphi^*)$. Then $\varphi=\varphi^*$ at $\mu$-almost all points with $p_1(x)\ne k\,p_0(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.model
+  capability: read
+  reason: Know tests, their size and their power.

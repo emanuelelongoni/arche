@@ -1,0 +1,17 @@
+id: ana.control.false-eigenvalues
+kind: refuted-claim
+cluster: ana-control
+status: draft
+title: Do frozen eigenvalues decide about stability?
+gist: At each moment the matrix pulls everything towards the origin, so one expects that all solutions go there.
+body: Let $A(t)$ be a real $n\times n$ matrix whose entries are continuous functions of $t\ge0$. Suppose that there
+  is $\alpha>0$ such that for every $t$ all eigenvalues of $A(t)$ have a real part of at most $-\alpha$. Then every
+  solution of $x'(t)=A(t)x(t)$ tends to $0$ for $t\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.stability
+  capability: read
+  reason: Know the criterion for constant matrices.

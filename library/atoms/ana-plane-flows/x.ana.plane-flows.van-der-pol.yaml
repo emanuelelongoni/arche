@@ -1,0 +1,35 @@
+id: x.ana.plane-flows.van-der-pol
+kind: problem
+cluster: ana-plane-flows
+status: draft
+title: The oscillation of van der Pol
+gist: An electrical oscillation with a friction that changes its sign is examined for any strength of the friction
+  and then for weak friction.
+body: |-
+  Let $\mu>0$, and consider the equation $x''-\mu(1-x^2)x'+x=0$ as a system for $(x,x')$.
+
+  (a) Show that it has exactly one closed orbit, and that all solutions except $x=0$ approach it.
+
+  (b) Let $r_0>0$, and let $x_\mu$ be the solution with $x_\mu(0)=r_0$ and $x_\mu'(0)=0$. Let $r$ be the solution of
+  $$r'(\tau)=\frac r2\Bigl(1-\frac{r^2}4\Bigr),\qquad r(0)=r_0.$$
+  Show that for every $L>0$ there are $C$ and $\mu_0>0$ with
+  $$|x_\mu(t)-r(\mu t)\cos t|\le C\mu\qquad\text{for }0<\mu\le\mu_0\text{ and }0\le t\le\frac L\mu.$$
+
+  For (b) write $x=p\cos t+q\sin t$ and $x'=-p\sin t+q\cos t$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.flow
+  capability: read
+  reason: Know closed orbits and limit sets.
+exercises:
+- atom: ana.plane-flows.lienard
+  capability: apply
+- atom: ana.plane-flows.averaging
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- length

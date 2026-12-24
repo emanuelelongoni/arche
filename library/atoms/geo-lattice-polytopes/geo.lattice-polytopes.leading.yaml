@@ -1,0 +1,33 @@
+id: geo.lattice-polytopes.leading
+kind: statement
+cluster: geo-lattice-polytopes
+status: draft
+title: The two highest coefficients
+gist: The Ehrhart polynomial begins with the volume and half of the volume of the boundary, both measured with the
+  lattice.
+body: |-
+  Let $P\subseteq\mathbb R^n$ be a lattice polytope of dimension $d$. The *lattice volume* $\operatorname{vol}'(P)$ is defined as follows. Choose a vertex $v$ of $P$ and a linear isomorphism $\psi$ from the space of all $x-v$, $x\in\operatorname{aff}(P)$, onto $\mathbb R^d$ that maps the vectors with integer coordinates in this space onto $\mathbb Z^d$. Such maps exist. Then $\operatorname{vol}'(P)$ is the volume of $\psi(P-v)$ in $\mathbb R^d$. For $d=n$ it is the usual volume, and for $d=0$ it is $1$.
+
+  Let $L_P(t)=c_dt^d+c_{d-1}t^{d-1}+\cdots+c_0$.
+
+  (a) $c_d=\operatorname{vol}'(P)$. In particular the lattice volume does not depend on the choices.
+
+  (b) If $d\ge1$, then $c_{d-1}=\frac12\sum_F\operatorname{vol}'(F)$, where $F$ runs over the facets of $P$.
+
+  For a lattice polygon in the plane, $\operatorname{vol}'$ of an edge is the number of parts into which the lattice points divide it. So $c_1$ is half of the number of lattice points on the boundary.
+
+  The usual volume of a facet would be wrong. The segment from $(1,0)$ to $(0,1)$ has the length $\sqrt2$, but it contains only two lattice points, and its lattice volume is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice-polytopes.ehrhart
+  capability: read
+  reason: Know the Ehrhart polynomial.
+- atom: geo.polytopes.faces
+  capability: read
+  reason: Know the facets of a polytope.
+- atom: geo.lattice.discrete
+  capability: read
+  reason: Know that a discrete group of vectors has a basis.

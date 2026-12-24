@@ -1,0 +1,20 @@
+id: cat.abelian.eg-torsion
+kind: example
+cluster: cat-abelian
+status: draft
+title: Abelian groups up to torsion
+gist: Allowing division by integers turns homomorphisms with torsion kernel and cokernel into isomorphisms.
+body: |-
+  For an abelian group $M$ let $M_{\mathbb Q}$ be the group of fractions $\frac mn$ with $m\in M$ and an integer $n\ge1$. Here $\frac mn=\frac{m'}{n'}$ if $k(n'm-nm')=0$ for some integer $k\ge1$. A homomorphism $f:M\to N$ gives $f_{\mathbb Q}:M_{\mathbb Q}\to N_{\mathbb Q}$ with $\frac mn\mapsto\frac{f(m)}n$. We have $\frac mn=0$ if and only if $km=0$ for some $k\ge1$.
+
+  This functor is exact. Let $0\to A\xrightarrow{i}B\xrightarrow{p}C\to0$ be exact. If $\frac{i(a)}n=0$, then $i(ka)=0$ for some $k\ge1$, so $ka=0$ and $\frac an=0$. If $\frac{p(b)}n=0$, then $p(kb)=0$ for some $k\ge1$, so $kb=i(a)$ and $\frac bn=\frac{i(a)}{kn}$. Clearly $p_{\mathbb Q}$ is surjective and $p_{\mathbb Q}i_{\mathbb Q}=0$.
+
+  We have $M_{\mathbb Q}=0$ if and only if every element of $M$ has a finite order. So by [[cat.abelian.quotients]] the torsion groups form a Serre subcategory of the category of abelian groups, and $f_{\mathbb Q}$ is an isomorphism if and only if the kernel and the cokernel of $f$ are torsion groups. For example, the inclusion $\mathbb Z\to\mathbb Q$ has the kernel $0$ and the torsion group $\mathbb Q/\mathbb Z$ as its cokernel. It becomes an isomorphism, although $\mathbb Z$ and $\mathbb Q$ are not isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.quotients
+  capability: apply
+  reason: Read off the kernel of an exact functor and the morphisms that it inverts.

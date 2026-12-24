@@ -1,0 +1,20 @@
+id: comb.hypergeometric.franel
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: Sums of cubes of binomial coefficients
+gist: The sum of the cubes of the binomial coefficients in a row is also a sum of products of two kinds of binomial
+  coefficients.
+body: |-
+  For every integer $n\ge0$
+  $$\sum_{k=0}^n\binom nk^3=\sum_{k=0}^n\binom nk^2\binom{2k}n.$$
+
+  These sums are called *Franel's numbers*. The first ones are $1,2,10,56,346$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know the convention for binomial coefficients outside their range.

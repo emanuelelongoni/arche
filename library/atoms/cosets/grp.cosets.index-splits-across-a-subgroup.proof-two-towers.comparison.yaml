@@ -24,3 +24,19 @@ references:
 - grp.cosets.index-splits-across-a-subgroup.proof-two-towers
 - grp.cosets.dedekind-law.proof-unions-of-right-cosets
 - grp.cosets.pair-multiples-and-dihedral-in-s4
+requires:
+- atom: grp.cosets.index-splits-across-a-subgroup.proof-product-formula-twice
+  capability: read
+  reason: Know the argument by product formula twice that is weighed here.
+- atom: grp.cosets.index-splits-across-a-subgroup.proof-two-towers
+  capability: read
+  reason: Know the argument by two towers that is weighed here.
+- atom: grp.cosets.dedekind-law.proof-unions-of-right-cosets
+  capability: apply
+  reason: 'Its count identifies [HK ∩ L : H] with [K ∩ L : H ∩ K].'
+- atom: grp.cosets.index-multiplicative
+  capability: apply
+  reason: The tower law is applied to H ≤ HK ∩ L ≤ L.
+- atom: grp.cosets.pair-multiples-and-dihedral-in-s4
+  capability: read
+  reason: The closing illustration is Case 2 of that pair.

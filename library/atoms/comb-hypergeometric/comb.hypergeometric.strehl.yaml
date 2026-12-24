@@ -1,0 +1,17 @@
+id: comb.hypergeometric.strehl
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: Strehl's identity
+gist: Apéry's numbers are a transform of the sums of cubes of binomial coefficients.
+body: |-
+  (Strehl) For every integer $n\ge0$
+  $$\sum_{k=0}^n\binom nk^2\binom{n+k}k^2=\sum_{k=0}^n\binom nk\binom{n+k}k\sum_{j=0}^k\binom kj^3.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.franel
+  capability: read
+  reason: Know the sums of cubes of binomial coefficients.

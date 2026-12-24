@@ -1,0 +1,20 @@
+id: geo.constructions.gauss-wantzel
+kind: statement
+cluster: geo-constructions
+status: draft
+title: Which numbers of sides are possible?
+gist: The odd prime factors of the number of sides must be different primes that are one more than a power of 2.
+body: |-
+  (Gauss and Wantzel) Let $n\ge3$. A regular polygon with $n$ sides can be constructed with ruler and compass if and only if
+  $$n=2^ap_1p_2\cdots p_r$$
+  with $a\ge0$, $r\ge0$ and different primes $p_i$ of the form $2^{2^k}+1$ with $k\ge0$.
+
+  For $k=0,1,2,3,4$ the numbers $2^{2^k}+1$ are the primes $3$, $5$, $17$, $257$ and $65537$. No other primes of this form are known. For $k=5$ the number is divisible by $641$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.polygons
+  capability: read
+  reason: Know the condition with the function $\varphi$.

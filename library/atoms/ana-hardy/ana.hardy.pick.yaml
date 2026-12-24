@@ -1,0 +1,29 @@
+id: ana.hardy.pick
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Interpolation by bounded functions
+gist: Whether a function bounded by one can take given values at given points is decided by one matrix.
+body: |-
+  (Pick, Nevanlinna) Let $n\ge1$, let $z_1,\ldots,z_n\in D$ be different points, and let $w_1,\ldots,w_n\in\mathbb C$. The following are equivalent.
+
+  (1) There is a holomorphic function $f:D\to\mathbb C$ with $|f|\le1$ and $f(z_i)=w_i$ for all $i$.
+
+  (2) The matrix
+  $$Q=\Bigl(\frac{1-w_i\overline{w_j}}{1-z_i\overline{z_j}}\Bigr)_{i,j=1,\ldots,n}$$
+  is positive semidefinite, that is, $\sum_{i,j}Q_{ij}c_i\overline{c_j}\ge0$ for all $c_1,\ldots,c_n\in\mathbb C$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the disc and bounded holomorphic functions.
+- atom: lin.spectral.positive
+  capability: read
+  reason: Know positive semidefinite matrices.
+relations:
+- relation: generalises
+  target: ana.complex.schwarz
+  reason: For two points it is a form of the lemma of Schwarz.

@@ -1,0 +1,63 @@
+id: ana.complex-dynamics.perfect.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Count solutions in a small disc
+gist: Around an isolated point some iterate would take all values from the filled Julia set, which forces this set
+  to be a single point.
+body: |-
+  *The idea*
+
+  If $z_0$ is an isolated point of $J(P)$, then all points near $z_0$ escape. On a small circle around $z_0$ some iterate is very large, while its value at $z_0$ is bounded. By the theorem of Rouché this iterate takes in the small disc every value of moderate size, in particular all values in $K(P)$. But only $z_0$ itself has a bounded orbit.
+
+  *The argument*
+
+  Let $K=K(P)$ and $J=J(P)$, and let $R$ be as in [[ana.complex-dynamics.fatou-julia]], so $|z|\le R$ for $z\in K$.
+
+  *Step 1.* $J$ has no interior points. $K$ is closed, and $J$ is its boundary. An open set contained in $\partial K\subseteq K$ consists of interior points of $K$, which are not in $\partial K$.
+
+  *Step 2.* Suppose that $J$ has an isolated point. Then there are $z_0\in K$ and a closed disc $E$ with the centre $z_0$ and a positive radius such that $E\cap K=\{z_0\}$. Let $z_0$ be isolated in $J$, and choose $E$ with $E\cap J=\{z_0\}$. The set $E\setminus\{z_0\}$ is connected and contains no boundary point of $K$. So it is contained in $K$ or disjoint from $K$. In the first case $z_0$ would be an interior point of $K$. So the second case holds.
+
+  *Step 3.* In the situation of the second step $K=\{z_0\}$. Let $\gamma$ be the boundary circle of $E$. It is compact and disjoint from $K$. By [[ana.complex-dynamics.fatou-julia]] $|P^n|\to\infty$ uniformly near each point of $\gamma$, so uniformly on $\gamma$. Choose $n$ with $|P^n|>3R$ on $\gamma$. Let $w\in K$, $F=P^n-P^n(z_0)$ and $G=P^n(z_0)-w$. On $\gamma$ we have $|G|\le2R<|F|$. By [[ana.complex.rouche]] $F+G=P^n-w$ has as many zeros in $E$ as $F$, and $F(z_0)=0$. So there is $z\in E$ with $P^n(z)=w$. As $w\in K$, the orbit of $z$ is bounded, so $z=z_0$ and $w=P^n(z_0)$. Therefore $K$ has only one element.
+
+  *Step 4.* $J$ has no isolated points. If $K=\{z_0\}$, then $P^{-1}(z_0)=\{z_0\}$ because $P^{-1}(K)=K$. So $z_0$ is the only zero of $P(z)-z_0$, and $P(z)=z_0+\alpha(z-z_0)^d$ with $\alpha\ne0$. Then $|P(z)-z_0|\le|z-z_0|$ if $|\alpha||z-z_0|^{d-1}\le1$, so $K$ contains a disc. This is a contradiction. If a disc around a point of $J$ contained only finitely many points of $J$, that point would be isolated. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.perfect
+requires:
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Compare the numbers of solutions of two equations in a disc.
+- atom: ana.complex-dynamics.fatou-julia
+  capability: apply
+  reason: Use the uniform escape outside of the filled Julia set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $J$ has no interior points.
+  title: No interior points
+- id: s2
+  output: Suppose that $J$ has an isolated point.
+  title: The surroundings of an isolated point
+- id: s3
+  output: In the situation of the second step $K=\{z_0\}$.
+  title: An iterate takes all values
+  after:
+  - s2
+- id: s4
+  output: $J$ has no isolated points.
+  title: The contradiction
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Perfect.lean
+  declaration: Arche.Lessons.ComplexDynamics.Perfect.perfect
+  scope: Each disc around a point of the Julia set contains infinitely many points of it, and it has no interior
+    points. The four steps of the text are followed, with the certified theorem of Rouché for an iterate on a small
+    circle.

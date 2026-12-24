@@ -1,0 +1,29 @@
+id: geo.conics.dandelin-hyperbola
+kind: statement
+cluster: geo-conics
+status: draft
+title: A steep section of a cone is a hyperbola
+gist: A plane steeper than the cone meets both halves, and the distances from two points have a constant difference.
+body: |-
+  Let $C$ be the cone with the axis $\mathbb Rn$, $|n|=1$, and the half angle $\alpha$, where $0<\alpha<\frac\pi2$. Let $E$ be the plane $\langle X,m\rangle=\delta$ with $|m|=1$ and $\delta>0$. Suppose that $\kappa=\langle m,n\rangle$ satisfies $0\le\kappa<\sin\alpha$. Put
+  $$s_1=\frac\delta{\sin\alpha+\kappa}>0,\qquad s_2=-\frac\delta{\sin\alpha-\kappa}<0.$$
+
+  (a) For $i=1,2$ the sphere with the centre $s_in$ and the radius $|s_i|\sin\alpha$ touches the cone in a circle and the plane $E$ in one point $F_i$. The two spheres lie in different halves of the cone.
+
+  (b) A point $X\in E$ lies on $C$ if and only if
+  $$\Bigl||X-F_1|-|X-F_2|\Bigr|=(s_1-s_2)\cos\alpha.$$
+
+  (c) $|F_1-F_2|=(s_1-s_2)\sqrt{1-\kappa^2}$, and this is greater than $(s_1-s_2)\cos\alpha$.
+
+  So $E\cap C$ is a hyperbola with the foci $F_1$ and $F_2$. The condition $\kappa\ge0$ is no restriction, since $n$ may be replaced by $-n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.dandelin
+  capability: read
+  reason: Know the cone, the plane and the touching spheres.
+- atom: geo.conics.focal
+  capability: recognise
+  reason: See the set in (b) as a hyperbola with given foci.

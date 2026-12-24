@@ -1,0 +1,59 @@
+id: ana.plane-flows.bendixson.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: No flux through an orbit
+gist: A multiple of the field is tangent to a closed orbit, so its flux through the orbit is zero, but the integral
+  of its divergence is not.
+body: |-
+  *The idea*
+
+  The field $bf$ is tangent to the orbits. So nothing flows through a closed orbit, although something is produced or lost everywhere inside.
+
+  *The argument*
+
+  *Step 1.* If $\gamma$ is a closed orbit with the inside $D\subseteq U$, then $\int_Dh\,dx_1\,dx_2=0$. Use (b) of [[ana.plane-flows.inside]] with $F=bf$. Along the solution $x'=f(x)$, so $F_1x_2'-F_2x_1'=b\,(f_1f_2-f_2f_1)=0$.
+
+  *Step 2.* The theorem holds. The function $h$ is continuous and does not change its sign. If its integral over the nonempty open set $D$ is $0$, then $h=0$ on $D$. This contradicts the assumption. So (a) holds. Part (b) follows from (a) and (c) of [[ana.plane-flows.inside]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.bendixson
+requires:
+- atom: ana.plane-flows.inside
+  capability: apply
+  reason: Express the flux through a closed orbit as an area integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\gamma$ is a closed orbit with the inside $D\subseteq U$, then $\int_Dh\,dx_1\,dx_2=0$.
+  title: The flux
+- id: s2
+  output: The theorem holds.
+  title: The contradiction
+  after:
+  - s1
+hypotheses:
+- hypothesis: the inside of the orbit is contained in U
+  used_in:
+  - s1
+- hypothesis: the divergence does not change its sign and is not zero on an open set
+  used_in:
+  - s2
+- hypothesis: every component of the complement of U is unbounded, in part (b)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Bendixson.lean
+  declaration: Arche.Lessons.PlaneFlows.Bendixson.bendixson
+  scope: 'Parts (a) and (b) for every open U in the plane and all continuously differentiable f and b, and the example
+    on the plane without the origin: h = -2, the unit circle is a closed orbit with period 2π, and 0 is inside it
+    (its winding number is computed). The proof is that of the text: the flux of bf through the orbit is zero, by
+    part (b) of the certificate of the statement on the inside, and a continuous function of one sign with integral
+    zero over an open set vanishes there. The inside is the set of points off the orbit with a winding number that
+    is not zero.'

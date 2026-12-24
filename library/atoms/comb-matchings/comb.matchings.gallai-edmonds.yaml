@@ -1,0 +1,32 @@
+id: comb.matchings.gallai-edmonds
+kind: statement
+cluster: comb-matchings
+status: draft
+title: The structure of all maximum matchings
+gist: Three sets of vertices, defined by the graph, tell what every maximum matching looks like.
+body: |-
+  (Gallai, Edmonds) Let $G$ be a graph with the set $V$ of vertices. Let
+
+  - $D$ be the set of the vertices that are missed by some maximum matching,
+  - $A$ be the set of the vertices outside $D$ that have a neighbour in $D$, and
+  - $C=V\setminus(D\cup A)$.
+
+  Let $G[D]$ and $G[C]$ be the graphs with these vertices and all edges of $G$ between them, and let $c$ be the number of components of $G[D]$.
+
+  (a) Every component of $G[D]$ is factor-critical.
+
+  (b) $G[C]$ has a perfect matching.
+
+  (c) Every maximum matching of $G$ contains a perfect matching of $G[C]$ and, in each component of $G[D]$, edges that cover all its vertices except one. It joins the vertices of $A$ to vertices in different components of $G[D]$.
+
+  (d) $\operatorname{def}(G)=c-|A|$. So the maximum in [[comb.matchings.deficiency]] is attained for $S=A$.
+
+  (e) If $T\subseteq A$ is not empty, then there are edges from $T$ to at least $|T|+1$ components of $G[D]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.matchings.gallai
+  capability: read
+  reason: Know when a graph is factor-critical.

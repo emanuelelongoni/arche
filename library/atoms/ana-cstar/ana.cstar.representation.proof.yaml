@@ -1,0 +1,71 @@
+id: ana.cstar.representation.proof
+kind: proof
+cluster: ana-cstar
+status: draft
+title: Take all states at once
+gist: Each state gives a Hilbert space, and in their sum no element is lost.
+body: |-
+  *The idea*
+
+  For each $a$ there is a state $\omega$ with $\omega(a^*a)=\|a\|^2$. In the Hilbert space of this state the vector $v$ is stretched by $a$ as much as possible. The direct sum of the spaces of all states works for all $a$.
+
+  *The argument*
+
+  *Step 1.* For each $a\in A$ there is a representation $\pi_\omega$ on a Hilbert space with $\|\pi_\omega(a)\|=\|a\|$. By [[ana.cstar.enough-states]] there is a state with $\omega(a^*a)=\|a\|^2$. Let $\pi_\omega$ on $H_\omega$ and $v_\omega$ belong to $\omega$ [[ana.banach-algebras.states]]. Then
+  $$\|\pi_\omega(a)v_\omega\|^2=\langle\pi_\omega(a^*a)v_\omega,v_\omega\rangle=\omega(a^*a)=\|a\|^2,$$
+  and $\|v_\omega\|=1$. So $\|\pi_\omega(a)\|\ge\|a\|$. By [[ana.cstar.identity]] $\|\pi_\omega(a)\|\le\|a\|$.
+
+  *Step 2.* The direct sum $\pi$ of the representations $\pi_\omega$ over all states $\omega$ is a representation with $\|\pi(a)\|=\|a\|$ for all $a$. Let $H$ be the space of all families $(x_\omega)$ with $x_\omega\in H_\omega$ and $\sum\|x_\omega\|^2<\infty$. It is a Hilbert space. Since $\|\pi_\omega(a)\|\le\|a\|$ for all $\omega$, $\pi(a)(x_\omega)=(\pi_\omega(a)x_\omega)$ defines a bounded operator with $\|\pi(a)\|\le\|a\|$. The rules for a representation hold in each component. By the first step $\|\pi(a)\|\ge\|a\|$. As $A$ is complete, $\pi(A)$ is complete and hence closed.
+
+  *Step 3.* If $A$ has finite dimension, then finitely many states are enough, and $H$ has finite dimension. For a finite set $F$ of states let $N_F$ be the set of all $a$ with $\pi_\omega(a)=0$ for all $\omega\in F$. Choose $F$ such that $N_F$ has the smallest possible dimension. If $N_F$ contained some $a\ne0$, then by the first step there would be a state $\omega$ with $\pi_\omega(a)\ne0$, and $F\cup\{\omega\}$ would give a smaller space. So the sum of the $\pi_\omega$ with $\omega\in F$ is injective. It preserves the norm by [[ana.cstar.identity]]. Each $H_\omega$ has finite dimension, because the image of $A$ under $a\mapsto\pi_\omega(a)v_\omega$ is dense in $H_\omega$, and a subspace of finite dimension is closed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.cstar.representation
+requires:
+- atom: ana.cstar.representation
+  capability: read
+  reason: Know what has to be constructed.
+- atom: ana.banach-algebras.states
+  capability: apply
+  reason: Construct the representation of a state.
+- atom: ana.cstar.enough-states
+  capability: apply
+  reason: Find a state that sees the norm of a given element.
+- atom: ana.cstar.identity
+  capability: apply
+  reason: Bound the norm of a representation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $a\in A$ there is a representation $\pi_\omega$ on a Hilbert space with $\|\pi_\omega(a)\|=\|a\|$.
+  title: One element
+- id: s2
+  output: The direct sum $\pi$ of the representations $\pi_\omega$ over all states $\omega$ is a representation
+    with $\|\pi(a)\|=\|a\|$ for all $a$.
+  title: The sum of all representations
+  after:
+  - s1
+- id: s3
+  output: If $A$ has finite dimension, then finitely many states are enough, and $H$ has finite dimension.
+  title: Finite dimension
+  after:
+  - s1
+hypotheses:
+- hypothesis: A has finite dimension, in the last assertion
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Representation.lean
+  declaration: Arche.Lessons.CStarAlgebras.Representation.representation
+  scope: 'The isometric representation on a Hilbert space different from 0, with closed image that contains adjoints,
+    and the version with a Hilbert space of finite dimension if A has finite dimension. The three steps are followed:
+    the space of one state, the l2-sum over all states with the action in each component, and a finite set of states
+    whose common kernel has the smallest dimension. The construction for one state is Mathlib''s; its unit vector,
+    the formula for the state and the density are proved here. The bound and the invariance of the norm come from
+    Identity.lean.'

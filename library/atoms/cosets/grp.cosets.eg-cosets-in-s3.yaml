@@ -19,3 +19,10 @@ source:
   last: 369
 references:
 - grp.cosets.pair-residues-and-s3
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example lists left and right cosets.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute the entries of the table of left and right cosets.

@@ -1,0 +1,29 @@
+id: geo.constructions.ruler
+kind: definition
+cluster: geo-constructions
+status: draft
+title: A ruler and free choices
+gist: The rules say what may be drawn with a ruler alone, and that a construction must succeed for every choice
+  of its auxiliary points.
+body: |-
+  A ruler without marks can only draw the line through two given points. In constructions one often begins with the words "choose any point". Then the construction must succeed for every choice that the words allow.
+
+  Let $S$ be a finite set of points in the plane, the *marked points*. In some problems a circle $\Gamma$ is drawn too. We define when a point $p$ *can be constructed from $S$ with a ruler*.
+
+  (1) This is so if $p\in S$.
+
+  (2) Let $q$ be the intersection of two different lines, each of which passes through two different points of $S$. If $p$ can be constructed from $S\cup\{q\}$, it can be constructed from $S$.
+
+  (3) Let $\Gamma$ be drawn, and let $q$ be a point of $\Gamma$ on a line through two different points of $S$. If $p$ can be constructed from $S\cup\{q\}$, it can be constructed from $S$.
+
+  (4) Let $U$ be a nonempty open subset of the plane. If $p$ can be constructed from $S\cup\{q\}$ for *every* $q\in U$, it can be constructed from $S$.
+
+  (5) Let $\Gamma$ be drawn, and let $U$ be an open set that contains a point of $\Gamma$. If $p$ can be constructed from $S\cup\{q\}$ for every $q\in U\cap\Gamma$, it can be constructed from $S$.
+
+  There are no other ways: $p$ can be constructed only if this follows by applying these rules. One can think of an opponent who chooses the point $q$ in (4) and (5). What is drawn next may depend on this choice.
+
+  Two facts follow by going through the rules. If $p$ can be constructed from $S$, it can be constructed from every larger set. If $p$ can be constructed from $S$, and $q$ from $S\cup\{p\}$, then $q$ can be constructed from $S$: first follow the one construction and then the other.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

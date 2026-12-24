@@ -1,27 +1,41 @@
 id: dev.grp.sylow.conjugacy.conjugate-and-counted.check-05
 development: dev.grp.sylow.conjugacy.conjugate-and-counted
 about:
-  atom: grp.sylow.false-same-order-means-conjugate
-capability: explain
-form: choice
+  atom: grp.sylow.counting
+capability: apply
+form: table
 question: |-
-  In $V_4 = \lbrace e, a, b, ab \rbrace$ take $p = 2$, so that $p^n = 4$ and $m = 1$. Try to run the proof of conjugacy with the subgroup $P = \lbrace e, a \rbrace$, of order $2$, in the place of a subgroup of order $p^n$, and let $H = \lbrace e, b \rbrace$ act on the left cosets of $P$. Which of these is true?
-choice:
-  multiple: false
-  options:
-  - '$H$ fixes neither of the two cosets of $P$. The number of cosets is a multiple of $p$, and the congruence $0 \equiv 2 \pmod 2$ holds.'
-  - '$H$ fixes exactly one of the two cosets of $P$, but the conjugate of $P$ that this coset names does not contain $H$.'
-  - '$H$ fixes both cosets of $P$, but neither of them names a conjugate of $P$ that contains $H$.'
-  - '$H$ fixes neither of the two cosets of $P$, and so the fixed-point congruence fails for this action.'
-  answer: [0]
+  For a group of the given order and the given prime $p$, write the order as $p^n m$ with $p \nmid m$. The counting theorem says that $n_p \equiv 1 \pmod p$ and that $n_p$ divides $m$. In each row, give the largest number that these two conditions do not exclude as a value of $n_p$.
+table:
+  columns: ["Largest value not excluded"]
+  rows:
+  - label: "Order $12$, $p = 2$"
+    answers: [3]
+  - label: "Order $12$, $p = 3$"
+    answers: [4]
+  - label: "Order $20$, $p = 5$"
+    answers: [1]
+  - label: "Order $20$, $p = 2$"
+    answers: [5]
+  - label: "Order $56$, $p = 7$"
+    answers: [8]
+  - label: "Order $56$, $p = 2$"
+    answers: [7]
 explanation: |-
-  The cosets of $P$ are $P = \lbrace e, a \rbrace$ and $bP = \lbrace b, ab \rbrace$. The element $b$ carries $P$ to $bP$ and $bP$ to $b^2P = P$, so it fixes neither. The number of fixed cosets is $0$ and the number of cosets is $2$, and $0 \equiv 2 \pmod 2$: the congruence holds, and with a set whose size is a multiple of $p$ it does not give a fixed point. That is where the proof stops. Its Steps 1 and 2 need $P$ to have order $p^n$, so that the number of cosets is $m$, which $p$ does not divide.
+  List the divisors of $m$ and keep those congruent to $1$ modulo $p$.
 
-  The second and third options are excluded by the count, and also by statement 1 of the theorem of section 1: a coset fixed by $H$ always names a conjugate of $P$ that contains $H$. The fourth is false because the congruence holds here, as it does for every group of order a power of $p$ acting on a finite set.
+  - $12 = 2^2 \cdot 3$, $p = 2$: $m = 3$, divisors $1, 3$, both odd. Largest: $3$.
+  - $12 = 3 \cdot 4$, $p = 3$: $m = 4$, divisors $1, 2, 4$; $1$ and $4$ are $1$ modulo $3$. Largest: $4$.
+  - $20 = 5 \cdot 4$, $p = 5$: $m = 4$, divisors $1, 2, 4$; only $1$ is $1$ modulo $5$. Largest: $1$.
+  - $20 = 2^2 \cdot 5$, $p = 2$: $m = 5$, divisors $1, 5$, both odd. Largest: $5$.
+  - $56 = 7 \cdot 8$, $p = 7$: $m = 8$, divisors $1, 2, 4, 8$; $1$ and $8$ are $1$ modulo $7$. Largest: $8$.
+  - $56 = 2^3 \cdot 7$, $p = 2$: $m = 7$, divisors $1, 7$, both odd. Largest: $7$.
+
+  In the third row the two conditions leave only $n_5 = 1$: a group of order $20$ has exactly one subgroup of order $5$. In the other rows they leave more than one value, and the theorem does not say which of them a given group has.
 lean:
   path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check05.lean
   declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check05.certificate
-  scope: "Computes all translates of P in the additive Klein four-group, checks two distinct cosets and zero fixed by H, and verifies divisibility and the congruence, ruling out all three alternatives."
+  scope: "Checks each factorisation and proves the largest admissible divisors are 3, 4, 1, 5, 8, 7 against all natural numbers. Makes no assertion of realisability."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
   written_by: "GPT-6.3 Astra"

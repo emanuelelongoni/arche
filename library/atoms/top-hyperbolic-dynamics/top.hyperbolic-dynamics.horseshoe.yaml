@@ -1,0 +1,29 @@
+id: top.hyperbolic-dynamics.horseshoe
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Smale's horseshoe
+gist: A square is stretched, bent and laid over itself, and the points that never leave it correspond to all two-sided
+  sequences of two symbols.
+body: |-
+  Let $\Sigma_2=\{0,1\}^{\mathbb Z}$ be the space of all two-sided sequences $s=(s_k)_{k\in\mathbb Z}$. Two sequences are close if they agree for all $|k|\le m$ with a large $m$. Let $\sigma$ be the shift, $(\sigma s)_k=s_{k+1}$.
+
+  In the square $[0,1]^2$ let $H_0=[0,1]\times[0,\frac13]$ and $H_1=[0,1]\times[\frac23,1]$, and let
+  $$F(x,y)=\bigl(\tfrac x3,\,3y\bigr)\ \text{ on }H_0,\qquad F(x,y)=\bigl(1-\tfrac x3,\,3-3y\bigr)\ \text{ on }H_1.$$
+  So $F$ makes each strip three times as high and one third as wide, and turns the second one around. The images are the strips $[0,\frac13]\times[0,1]$ and $[\frac23,1]\times[0,1]$. Let $\Lambda$ be the set of all $p\in H_0\cup H_1$ for which there are points $p_k\in H_0\cup H_1$, $k\in\mathbb Z$, with $p_0=p$ and $p_{k+1}=F(p_k)$.
+
+  (a) For every $s\in\Sigma_2$ there is exactly one such sequence $(p_k)$ with $p_k\in H_{s_k}$ for all $k$. The map $\pi:\Sigma_2\to\Lambda$ with $\pi(s)=p_0$ is a homeomorphism, and $\pi\circ\sigma=F\circ\pi$.
+
+  (b) For every $k\ge1$ there are exactly $2^k$ points $p\in\Lambda$ with $F^k(p)=p$. The periodic points are dense in $\Lambda$, and some point of $\Lambda$ has a dense orbit $\{F^k(p):k\ge0\}$ in $\Lambda$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.shift
+  capability: read
+  reason: Know the shift on sequences.
+relations:
+- relation: same-idea-as
+  target: top.dynamics.shift
+  reason: Binary digits describe a point by its future. Here the future gives one coordinate and the past the other.

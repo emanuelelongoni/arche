@@ -1,0 +1,24 @@
+id: ana.complex-dynamics.dichotomy
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Connected or dust
+gist: The filled Julia set of z squared plus c is connected if the orbit of 0 is bounded, and it is a copy of the
+  space of 0-1 sequences if c is large.
+body: |-
+  Let $c\in\mathbb C$ and $f_c(z)=z^2+c$, and let $K_c$ be the set of all $z$ with a bounded orbit under $f_c$.
+
+  (a) If $0\in K_c$, then $K_c$ is connected.
+
+  (b) Let $|c|>\frac{5+2\sqrt5}4$. Let $\Sigma$ be the space of the sequences $s=(s_1,s_2,\ldots)$ in $\{0,1\}$ and $\sigma(s)=(s_2,s_3,\ldots)$. There is a homeomorphism $\pi:\Sigma\to K_c$ with $f_c\circ\pi=\pi\circ\sigma$. So $K_c$ is equal to the Julia set of $f_c$, and no connected subset of $K_c$ has more than one point.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.mandelbrot
+  capability: read
+  reason: Know the maps z squared plus c and the orbit of 0.
+- atom: top.dynamics.shift
+  capability: read
+  reason: Know the space of 0-1 sequences and the shift.

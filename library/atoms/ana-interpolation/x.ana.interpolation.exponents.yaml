@@ -1,0 +1,30 @@
+id: x.ana.interpolation.exponents
+kind: problem
+cluster: ana-interpolation
+status: draft
+title: The exponents are forced
+gist: A change of scale shows which exponents an inequality between norms can have.
+body: |-
+  Let $n\ge1$.
+
+  (a) Let $1\le p,q,r<\infty$. Suppose that there is a constant $C$ with $\|f*g\|_r\le C\|f\|_p\|g\|_q$ for all bounded measurable functions $f,g:\mathbb R^n\to[0,\infty)$ that are $0$ outside of a bounded set. Show that $\frac1p+\frac1q=1+\frac1r$.
+
+  (b) Let $0<\alpha<n$, and let $1\le p,q<\infty$. Suppose that there is a constant $C$ with
+  $$\Bigl(\int\Bigl(\int\frac{f(y)}{|x-y|^{n-\alpha}}\,dy\Bigr)^q\,dx\Bigr)^{1/q}\le C\|f\|_p$$
+  for all these $f$. Which equation must hold for $p$ and $q$?
+
+  Compare $f$ with $x\mapsto f(sx)$ for $s>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: apply
+  reason: Compute how a norm changes if the variable is scaled.
+exercises:
+- atom: ana.interpolation.young
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

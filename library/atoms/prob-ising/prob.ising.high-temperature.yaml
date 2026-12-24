@@ -1,0 +1,24 @@
+id: prob.ising.high-temperature
+kind: statement
+cluster: prob-ising
+status: draft
+title: At high temperatures distant spins hardly know each other
+gist: Without fields and with couplings that are not negative, correlations decay exponentially if the hyperbolic
+  tangents of the couplings at each point add up to less than one.
+body: |-
+  (a) Let $V$ be finite, with an Ising model with couplings $J_{xy}\ge0$ and without fields. Let $y\in V$, and let $0\le\theta\le1$ be a number with
+  $$\sum_{z\ne x}\tanh J_{xz}\le\theta\qquad\text{for every }x\ne y.$$
+  Let $\delta(x)$ be the smallest number of steps that lead from $x$ to $y$, where each step goes between two points with a positive coupling. If there is no such way, put $\delta(x)=\infty$ and $\theta^\infty=0$. Then for every $x\in V$
+  $$0\le\langle\sigma_x\sigma_y\rangle\le\theta^{\delta(x)}.$$
+
+  (b) Let $d\ge1$, let $\beta\ge0$ with $\theta=2d\tanh\beta\le1$, let $\Lambda\subset\mathbb Z^d$ be finite and $x\in\Lambda$. Let $n\ge0$, and suppose that every point that can be reached from $x$ by fewer than $n$ steps between neighbours lies in $\Lambda$. Then
+  $$0\le\langle\sigma_x\rangle^+_{\Lambda,\beta}\le\theta^n.$$
+  So for $2d\tanh\beta<1$ the influence of the boundary dies out exponentially.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know couplings, zero field and plus boundary conditions.

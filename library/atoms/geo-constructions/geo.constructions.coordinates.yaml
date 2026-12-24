@@ -1,0 +1,23 @@
+id: geo.constructions.coordinates
+kind: statement
+cluster: geo-constructions
+status: draft
+title: Calculating with a ruler
+gist: On two axes that are divided into equal units one can add, multiply and divide lengths with a ruler, and one
+  circle gives square roots.
+body: |-
+  Let $S$ contain the five points $(0,0)$, $(1,0)$, $(-1,0)$, $(0,1)$ and $(0,-1)$. Let $F$ be the set of all real numbers $x$ for which $(x,0)$ can be constructed from $S$ with a ruler.
+
+  (a) A point $(x,y)$ can be constructed from $S$ if and only if $x\in F$ and $y\in F$.
+
+  (b) $F$ is a subfield of $\mathbb R$.
+
+  (c) If the circle $\Gamma$ with the equation $x^2+y^2=1$ is drawn, then $\sqrt t\in F$ for every $t\in F$ with $t\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.constructions.ruler
+  capability: read
+  reason: Know what can be constructed.

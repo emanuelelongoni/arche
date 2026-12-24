@@ -1,0 +1,28 @@
+id: ana.control.maximum
+kind: statement
+cluster: ana-control
+status: draft
+title: Pontryagin's maximum principle for linear systems with convex costs
+gist: A control is optimal exactly if at almost every time it maximises an expression that contains the solution
+  of an adjoint equation.
+body: |-
+  Let $T>0$ and $x_0\in\mathbb R^n$ be fixed. Let $U\subseteq\mathbb R^m$ be nonempty, compact and convex, and let $g:U\to\mathbb R$ be convex and continuous. Let $f,h:\mathbb R^n\to\mathbb R$ be convex with continuous partial derivatives. The controls are the measurable functions $u:[0,T]\to U$. The final state is free. The cost is
+  $$J(u)=\int_0^T\bigl(f(x(t))+g(u(t))\bigr)dt+h(x(T)).$$
+
+  Let $u$ be a control and $x$ its state. Let $p:[0,T]\to\mathbb R^n$ be the solution of
+  $$p'(t)=-A^Tp(t)+\nabla f(x(t)),\qquad p(T)=-\nabla h(x(T)).$$
+  Then $J(u)\le J(v)$ for all controls $v$ if and only if for almost all $t\in[0,T]$
+  $$p(t)^TBu(t)-g(u(t))=\max_{w\in U}\bigl(p(t)^TBw-g(w)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.system
+  capability: read
+  reason: Know controls and states.
+relations:
+- relation: same-idea-as
+  target: ana.optimisation.kkt
+  reason: There finitely many conditions with multipliers decide about a minimum, and here the multiplier is a function
+    of the time.

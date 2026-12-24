@@ -1,0 +1,17 @@
+id: prob.statistics.false-finite
+kind: refuted-claim
+cluster: prob-statistics
+status: draft
+title: Are two exchangeable results enough?
+gist: Perhaps a finite exchangeable list is already a mixture of independent tosses.
+body: Let $X_1,X_2$ be random variables with the values $0$ and $1$ such that $P(X_1=1,X_2=0)=P(X_1=0,X_2=1)$. Then
+  there is a probability measure $\nu$ on $[0,1]$ with $P(X_1=e_1,X_2=e_2)=\int p^{e_1+e_2}(1-p)^{2-e_1-e_2}\,d\nu(p)$
+  for all $e_1,e_2\in\{0,1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.de-finetti
+  capability: read
+  reason: Know the theorem for infinite sequences.

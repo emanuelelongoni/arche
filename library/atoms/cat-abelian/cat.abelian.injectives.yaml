@@ -1,0 +1,36 @@
+id: cat.abelian.injectives
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Injective objects
+gist: An object is injective if morphisms into it extend from subobjects, and then it is a direct summand wherever
+  it is a subobject.
+body: |-
+  An object $I$ of an abelian category $\mathcal A$ is *injective* if for every monomorphism $i:A\to B$ and every $f:A\to I$ there is $g:B\to I$ with $gi=f$. The category *has enough injectives* if every object has a monomorphism into an injective object.
+
+  (a) The following are equivalent.
+
+  1. $I$ is injective.
+  2. For every exact sequence $0\to A\to B\to C\to0$ the sequence of abelian groups
+  $$0\to\operatorname{Hom}(C,I)\to\operatorname{Hom}(B,I)\to\operatorname{Hom}(A,I)\to0$$
+  is exact.
+  3. For every monomorphism $j:I\to X$ there is $r:X\to I$ with $rj=1_I$.
+
+  (b) If $I$ is injective and $J$ is an object with morphisms $s:J\to I$ and $r:I\to J$ such that $rs=1_J$, then $J$ is injective. If a family of injective objects has a product, the product is injective.
+
+  For the category of modules over a ring, [[mod.exact.enough-injectives]] says that there are enough injectives. A general abelian category need not have them.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: state
+  reason: Know exact sequences in an abelian category.
+relations:
+- relation: generalises
+  target: mod.exact.baer
+  reason: Injective modules are the injective objects of the category of modules.
+- relation: illuminates
+  target: mod.exact.enough-injectives
+  reason: The held theorem says that the category of modules has enough injectives.

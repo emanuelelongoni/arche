@@ -4,6 +4,12 @@ cluster: permutations
 status: draft
 body: |-
   For $n\ge5$, the only proper subgroup of $S_n$ of index less than $n$ is $A_n$.
+lean:
+  path: lean/Arche/Lessons/Permutations/SubgroupOrdersOfSn.lean
+  declaration: Arche.Lessons.Permutations.SubgroupOrdersOfSn.smallIndexInSn
+  scope: For every n at least 5, a proper subgroup of the permutations of Fin n whose index is less than n equals
+    the alternating group. That the alternating group is itself proper of index 2 is Mathlib's alternatingGroup.index_eq_two
+    and is not restated.
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
   first: 618

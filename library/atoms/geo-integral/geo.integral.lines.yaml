@@ -1,0 +1,24 @@
+id: geo.integral.lines
+kind: definition
+cluster: geo-integral
+status: draft
+title: The measure on the lines of the plane
+gist: A line is given by a direction and a distance, and sets of lines are measured by area in these two coordinates.
+body: |-
+  For $\theta\in\mathbb R$ let $u_\theta=(\cos\theta,\sin\theta)$. For $p\in\mathbb R$ let $\ell_{\theta,p}$ be the line of all $x\in\mathbb R^2$ with $\langle x,u_\theta\rangle=p$. Let $\mathcal L$ be the set of all lines of the plane. Every line is $\ell_{\theta,p}$ for exactly one pair with $0\le\theta<\pi$. The same line has a second pair with $0\le\theta<2\pi$, because $\ell_{\theta+\pi,-p}=\ell_{\theta,p}$.
+
+  A set of lines is *measurable* if the set of its pairs in $[0,\pi)\times\mathbb R$ is a Borel set. Its measure $\mu$ is the area of this set of pairs. So for every measurable $F:\mathcal L\to[0,\infty]$
+  $$\int_{\mathcal L}F\,d\mu=\int_0^\pi\int_{-\infty}^\infty F(\ell_{\theta,p})\,dp\,d\theta=\frac12\int_0^{2\pi}\int_{-\infty}^\infty F(\ell_{\theta,p})\,dp\,d\theta.$$
+
+  The lines that meet a closed disc of radius $r>0$ around $0$ have the measure $2\pi r$, because $|p|\le r$. The lines through a given point have the measure $0$, because for each $\theta$ there is only one $p$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.fubini
+  capability: read
+  reason: Know product measures and repeated integrals.
+- atom: geo.curves.crofton
+  capability: read
+  reason: Know the coordinates of a line.

@@ -1,0 +1,30 @@
+id: geo.conics.dandelin-ellipse
+kind: statement
+cluster: geo-conics
+status: draft
+title: A flat section of a cone is an ellipse
+gist: A plane that is less steep than the cone cuts it in a curve on which the distances from two points have a
+  constant sum.
+body: |-
+  Let $C$ be the cone with the axis $\mathbb Rn$, $|n|=1$, and the half angle $\alpha$, where $0<\alpha<\frac\pi2$. Let $E$ be the plane $\langle X,m\rangle=\delta$ with $|m|=1$ and $\delta>0$. Suppose that $\kappa=\langle m,n\rangle$ satisfies $\kappa>\sin\alpha$. Put
+  $$s_1=\frac\delta{\kappa+\sin\alpha},\qquad s_2=\frac\delta{\kappa-\sin\alpha}.$$
+
+  (a) For $i=1,2$ the sphere with the centre $s_in$ and the radius $s_i\sin\alpha$ touches the cone in a circle and the plane $E$ in one point $F_i$.
+
+  (b) A point $X\in E$ lies on $C$ if and only if
+  $$|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha.$$
+
+  (c) $|F_1-F_2|=(s_2-s_1)\sqrt{1-\kappa^2}$, and this is less than $(s_2-s_1)\cos\alpha$.
+
+  So $E\cap C$ is an ellipse with the foci $F_1$ and $F_2$. The spheres are named after Dandelin. If the plane is orthogonal to the axis, then $\kappa=1$, the foci coincide, and the section is a circle.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.dandelin
+  capability: read
+  reason: Know the cone, the plane and the touching spheres.
+- atom: geo.conics.focal
+  capability: recognise
+  reason: See the set in (b) as an ellipse with given foci.

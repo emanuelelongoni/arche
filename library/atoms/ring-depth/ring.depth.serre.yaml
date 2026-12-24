@@ -1,0 +1,27 @@
+id: ring.depth.serre
+kind: statement
+cluster: ring-depth
+status: draft
+title: Regular means finite projective dimension
+gist: A Noetherian local ring is regular exactly if its residue field has a finite projective resolution.
+body: |-
+  (Auslander, Buchsbaum, Serre) Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, and let $k=R/\mathfrak m$. The following are equivalent.
+
+  (a) $R$ is regular.
+
+  (b) Every finitely generated $R$-module has finite projective dimension.
+
+  (c) The $R$-module $k$ has finite projective dimension.
+
+  In this case $\operatorname{pd}k=\dim R$, and $\operatorname{pd}M\le\dim R$ for every finitely generated $R$-module $M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.dimension.regular
+  capability: read
+  reason: Know regular local rings.
+- atom: mod.homological.dimension
+  capability: read
+  reason: Know when a module has finite projective dimension.

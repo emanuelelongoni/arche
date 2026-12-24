@@ -1,0 +1,23 @@
+id: top.dimension.closed
+kind: statement
+cluster: top-dimension
+status: draft
+title: Closed subsets and compact spaces
+gist: A closed subset does not have a larger dimension, and for a compact space it is enough to find one fine covering
+  of each size.
+body: |-
+  (a) If $A$ is a closed subset of a metric space $X$, then $\dim A\le\dim X$.
+
+  (b) Let $X$ be a compact metric space and $n\ge-1$. Suppose that for every $\varepsilon>0$ there is an open covering of $X$ of order at most $n+1$ by sets of diameter less than $\varepsilon$. Then $\dim X\le n$.
+
+  (c) If $X$ is a compact metric space with $\dim X\le n$, then for every $\varepsilon>0$ there is an open covering of $X$ of order at most $n+1$ by sets of diameter less than $\varepsilon$.
+
+  Here the empty set has the diameter $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.covering
+  capability: read
+  reason: Know the covering dimension.

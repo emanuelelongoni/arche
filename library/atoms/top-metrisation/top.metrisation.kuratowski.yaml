@@ -1,0 +1,30 @@
+id: top.metrisation.kuratowski
+kind: statement
+cluster: top-metrisation
+status: draft
+title: Every metric space lies in a space of functions
+gist: A point is described completely by its distances to the other points, and countably many of these distances
+  are often enough.
+body: |-
+  Let $X$ be a nonempty metric space with the distance $d$, and $a\in X$. Let $B(X)$ be the vector space of all bounded functions $f:X\to\mathbb R$ with the norm $\|f\|=\sup_{y\in X}|f(y)|$, and for $x\in X$ let
+  $$i(x)(y)=d(x,y)-d(a,y)\qquad(y\in X).$$
+
+  (a) (Kuratowski) Every $i(x)$ is bounded, and $\|i(x)-i(x')\|=d(x,x')$ for all $x,x'\in X$.
+
+  (b) (Fréchet) If the points $q_1,q_2,\ldots$ are dense in $X$, then the sequences $j(x)=\bigl(d(x,q_n)-d(a,q_n)\bigr)_{n\ge1}$ are bounded, and $\sup_n|j(x)_n-j(x')_n|=d(x,x')$.
+
+  (c) (Wojdysławski) The set $i(X)$ is closed in its convex hull: if a convex combination of points of $i(X)$ is a limit of points of $i(X)$, it belongs to $i(X)$.
+
+  The function $y\mapsto d(x,y)$ itself is bounded only if $X$ is bounded. This is why $d(a,y)$ is subtracted.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.compact.completion
+  capability: read
+  reason: There the same functions are used to complete a space.
+relations:
+- relation: illuminates
+  target: top.compact.completion
+  reason: The completion is the closure of the image of the space among the bounded functions.

@@ -13,3 +13,10 @@ source:
 refutes: grp.cosets.false-normal-means-elementwise-commuting
 references:
 - grp.cosets.move-past-normal
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Move (1 2) past (1 2 3) and see the 3-cycle turn into its inverse.
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: For n = 3 it is the normal subgroup of the witness.

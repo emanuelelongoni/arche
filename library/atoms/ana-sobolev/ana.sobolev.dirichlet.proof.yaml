@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* For this $u$ and all $w\in H^1_0(U)$ we have $E(w)=E(u)+\frac12a(w-u,w-u)$. Let $w=u+v$. Then $E(u+v)=E(u)+a(u,v)-\int Fv+\frac12a(v,v)$. So $E$ is least at $u$ and only there. This proves (a).
 
-  *Step 3.* Let $SF=u$. Then $S:L^2(U)\to L^2(U)$ is linear, compact, injective, and $\int SF\cdot G=\int F\cdot SG$, $\int SF\cdot F=a(SF,SF)\ge0$. From $a(SF,v)=\int Fv$ with $v=SG$ we get $\int F\cdot SG=a(SF,SG)$, which is symmetric. With $v=SF$ we get $a(SF,SF)\le\|F\|_2\|SF\|_2\le d\|F\|_2a(SF,SF)^{1/2}$. So bounded $F$ give bounded $SF$ in $H^1_0(U)$, and by [[ana.sobolev.rellich]] $S$ is compact. If $SF=0$, then $F=0$ as a distribution, and so as a function.
+  *Step 3.* The map $S:L^2(U)\to L^2(U)$ with $SF=u$ is linear, compact and injective, and $\int SF\cdot G=\int F\cdot SG$ and $\int SF\cdot F=a(SF,SF)\ge0$ for all $F,G\in L^2(U)$. From $a(SF,v)=\int Fv$ with $v=SG$ we get $\int F\cdot SG=a(SF,SG)$, which is symmetric. With $v=SF$ we get $a(SF,SF)\le\|F\|_2\|SF\|_2\le d\|F\|_2a(SF,SF)^{1/2}$. So bounded $F$ give bounded $SF$ in $H^1_0(U)$, and by [[ana.sobolev.rellich]] $S$ is compact. If $SF=0$, then $F=0$ as a distribution, and so as a function.
 
   *Step 4.* Part (b) holds. By [[ana.hilbert.spectral]] there is an orthonormal sequence of eigenvectors $e_k$ of $S$ with eigenvalues $\mu_k\ne0$, and vectors perpendicular to all of them are in the kernel of $S$, which is $0$. So the $e_k$ are an orthonormal basis. $L^2(U)$ has infinite dimension, so the sequence is infinite and $\mu_k\to0$. We have $\mu_k=\int Se_k\cdot e_k>0$. Order them so that they decrease, and let $\lambda_k=\frac1{\mu_k}$. As $e_k=\lambda_kSe_k=S(\lambda_ke_k)$, $e_k\in H^1_0(U)$ and $-\Delta e_k=\lambda_ke_k$. $\blacksquare$
 source:
@@ -52,7 +52,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $SF=u$.
+  output: The map $S:L^2(U)\to L^2(U)$ with $SF=u$ is linear, compact and injective, and $\int SF\cdot G=\int F\cdot
+    SG$ and $\int SF\cdot F=a(SF,SF)\ge0$ for all $F,G\in L^2(U)$.
   title: The solution operator
   after:
   - s1
@@ -61,3 +62,13 @@ steps:
   title: Eigenfunctions
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/SobolevSpaces/Dirichlet.lean
+  declaration: Arche.Lessons.SobolevSpaces.Dirichlet.dirichlet
+  scope: 'For U open, bounded and nonempty in R^{m+1} (dimension at least 1): (a) for every F in L²(U) there is
+    a u in H¹_0(U) such that a function of H¹_0(U) minimises E, or solves the weak equation for all v in H¹_0(U),
+    or satisfies -Δw = F tested with all of D(U), exactly if it equals u almost everywhere; (b) a Hilbert basis
+    e_k of L²(U), indexed by 0, 1, 2, …, with e_k in H¹_0(U), 0 < λ_0 ≤ λ_1 ≤ … → ∞ and -Δe_k = λ_k e_k as distributions.
+    As in the prose: Poincaré in a strip, the certified Lax–Milgram theorem, completing the square, the solution
+    operator S, which is symmetric, injective and compact by the certified Rellich theorem, and the certified spectral
+    theorem. That L²(U) has infinite dimension is proved with disjoint shells.'

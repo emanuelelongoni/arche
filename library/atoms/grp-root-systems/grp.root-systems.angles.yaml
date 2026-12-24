@@ -1,0 +1,31 @@
+id: grp.root-systems.angles
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: Angles and lengths of two roots
+gist: Two roots that are not on one line enclose one of seven angles, and the angle nearly determines the ratio
+  of their lengths.
+body: |-
+  Let $\Phi$ be a root system, and let $\alpha,\beta\in\Phi$ with $\beta\ne\pm\alpha$ and $|\alpha|\le|\beta|$. Let $\theta$ be the angle between $\alpha$ and $\beta$.
+
+  (a) One of the rows of this table holds.
+
+  | $n(\alpha,\beta)$ | $n(\beta,\alpha)$ | $\theta$ | $\lvert\beta\rvert^2/\lvert\alpha\rvert^2$ |
+  |---|---|---|---|
+  | $0$ | $0$ | $90^\circ$ | no condition |
+  | $1$ | $1$ | $60^\circ$ | $1$ |
+  | $-1$ | $-1$ | $120^\circ$ | $1$ |
+  | $1$ | $2$ | $45^\circ$ | $2$ |
+  | $-1$ | $-2$ | $135^\circ$ | $2$ |
+  | $1$ | $3$ | $30^\circ$ | $3$ |
+  | $-1$ | $-3$ | $150^\circ$ | $3$ |
+
+  (b) If $(\alpha,\beta)>0$, then $\alpha-\beta$ is a root. If $(\alpha,\beta)<0$, then $\alpha+\beta$ is a root.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.system
+  capability: read
+  reason: Know the integers attached to two roots.

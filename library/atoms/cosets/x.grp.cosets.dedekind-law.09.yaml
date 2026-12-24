@@ -16,3 +16,16 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is the factorisation G = HK.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Part (b) factorises S_4 with the 3-cycle (1 2 3) and the symmetries of a square.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: Part (b) takes L = A_4.
+- atom: grp.foundations.generated-subgroup
+  capability: read
+  reason: C and D are given by generators.

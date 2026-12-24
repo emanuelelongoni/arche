@@ -1,0 +1,25 @@
+id: comb.cooperation.assignment
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: Prices in a market of pairs
+gist: If gains arise only from pairs of one seller and one buyer, there is always a division that satisfies every
+  group.
+body: |-
+  Let $A$ and $B$ be finite disjoint sets, for instance sellers and buyers, with $N=A\cup B\ne\varnothing$. For $i\in A$ and $j\in B$ let $a_{ij}\ge0$ be what $i$ and $j$ gain if they trade with each other. An *assignment* in $S\subseteq N$ is a set $M$ of pairs $(i,j)$ with $i\in A\cap S$, $j\in B\cap S$, of which no two have a common member. Its value is $a(M)=\sum_{(i,j)\in M}a_{ij}$. Let $v(S)$ be the largest value of an assignment in $S$. This is the *assignment game*.
+
+  (Shapley and Shubik)
+
+  (a) A vector $x\in\mathbb R^N$ is in the core if and only if $x_k\ge0$ for all $k\in N$, $x_i+x_j\ge a_{ij}$ for all $i\in A$, $j\in B$, and $x(N)=v(N)$.
+
+  (b) The core is not empty.
+
+  (c) Let $x$ be in the core and let $M$ be an assignment in $N$ with $a(M)=v(N)$. Then $x_i+x_j=a_{ij}$ for all $(i,j)\in M$, and $x_k=0$ for each $k\in N$ that is in no pair of $M$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.cooperation.core
+  capability: state
+  reason: Know the core of a game.

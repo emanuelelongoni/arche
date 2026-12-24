@@ -1,0 +1,29 @@
+id: grp.braids.temperley-lieb
+kind: statement
+cluster: grp-braids
+status: draft
+title: The Temperley–Lieb algebra
+gist: The algebra with these relations acts on pairings without crossings, and its dimension is a Catalan number.
+body: |-
+  Let $R$ be a commutative ring, $\delta\in R$ and $n\ge1$. The *Temperley–Lieb algebra* $TL_n$ is the $R$-algebra with the generators $e_1,\ldots,e_{n-1}$ and the relations
+  $$e_i^2=\delta e_i,\qquad e_ie_je_i=e_i\ (|i-j|=1),\qquad e_ie_j=e_je_i\ (|i-j|\ge2).$$
+
+  A *noncrossing pairing* of $\{1,\ldots,2n\}$ is a partition into sets with two elements such that there are no $a<b<c<d$ with $a,c$ in one set and $b,d$ in another one. Let $V_n$ be the free $R$-module on these pairings. For $1\le i\le2n-1$ let $E_i:V_n\to V_n$ be the linear map with the following values. If $i$ is paired with $i+1$ in $q$, then $E_iq=\delta q$. Otherwise $E_iq$ arises from $q$ by pairing $i$ with $i+1$ and the former partners of $i$ and $i+1$ with each other. Let $q_0$ be the pairing of $i$ with $2n+1-i$ for all $i$.
+
+  (a) The maps $E_1,\ldots,E_{2n-1}$ satisfy the relations above. So $V_n$ is a module over $TL_n$ with $e_iq=E_iq$ for $i\le n-1$.
+
+  (b) The map $TL_n\to V_n$, $a\mapsto aq_0$, is bijective. So $TL_n$ is a free $R$-module of rank $\frac1{n+1}\binom{2n}n$.
+
+  (c) The products
+  $$(e_{i_1}e_{i_1-1}\cdots e_{k_1})(e_{i_2}e_{i_2-1}\cdots e_{k_2})\cdots(e_{i_m}e_{i_m-1}\cdots e_{k_m})$$
+  with $m\ge0$, $1\le i_1<\cdots<i_m\le n-1$, $1\le k_1<\cdots<k_m$ and $k_j\le i_j$ for all $j$ form a basis of $TL_n$.
+
+  *Pictures.* Draw the points $1,\ldots,n$ on one side of a rectangle and $n+1,\ldots,2n$ on the opposite side, in the order of a walk around it. Then a noncrossing pairing is a set of $n$ curves in the rectangle that do not meet, $q_0$ consists of parallel curves, and the product corresponds to joining two rectangles, where each closed curve gives a factor $\delta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.paths.objects
+  capability: read
+  reason: Know the Catalan numbers.

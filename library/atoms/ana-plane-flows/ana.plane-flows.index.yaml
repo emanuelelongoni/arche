@@ -1,0 +1,23 @@
+id: ana.plane-flows.index
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: A closed orbit surrounds an equilibrium
+gist: Inside each closed orbit in the plane there is a point where the field is zero, if the inside belongs to the
+  domain.
+body: |-
+  Let $U\subseteq\mathbb R^2$ be open, and let $f:U\to\mathbb R^2$ be continuously differentiable. Let $\gamma$ be a closed orbit of $x'=f(x)$ whose inside $D$ is contained in $U$.
+
+  (a) Let $P$ be the period of $\gamma$, and let $\theta:[0,P]\to\mathbb R$ be continuous such that $\theta(t)$ is an angle of the vector $f(x(t))$. Then $\theta(P)-\theta(0)$ is $2\pi$ or $-2\pi$.
+
+  (b) There is $p\in D$ with $f(p)=0$.
+
+  So a field without zeros on the whole plane has no closed orbits. The number $\frac{\theta(P)-\theta(0)}{2\pi}$ is called the *index* of $f$ along $\gamma$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.plane-flows.inside
+  capability: read
+  reason: Know the inside of a closed orbit.

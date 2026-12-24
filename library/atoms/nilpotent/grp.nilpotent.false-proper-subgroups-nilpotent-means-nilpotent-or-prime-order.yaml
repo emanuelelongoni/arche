@@ -1,0 +1,30 @@
+id: grp.nilpotent.false-proper-subgroups-nilpotent-means-nilpotent-or-prime-order
+kind: refuted-claim
+cluster: nilpotent
+status: draft
+title: Minimal non-nilpotent groups have order a product of two primes
+gist: The small dihedral examples suggest an order pq, while Schmidt's theorem allows higher powers of
+  both primes.
+body: |-
+  *The false claim*
+
+  "a finite group that is not nilpotent, all of whose proper subgroups are nilpotent, has order $pq$ for two primes $p$ and $q$."
+
+  *Why it is tempting*
+
+  The first such groups one meets are $S_3$, $D_5$ and $D_7$, of orders $6$, $10$ and $14$, and a non-abelian group of order $pq$ always has this property, since its proper subgroups have order $1$, $p$ or $q$. What Schmidt's theorem gives is the order $p^a q^b$ with $a, b \ge 1$ ([[grp.nilpotent.schmidt-minimal-non-nilpotent]]), and the exponents can be larger than $1$.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.nilpotent.nilpotent-group
+  capability: read
+  reason: The hypothesis distinguishes a non-nilpotent group from its nilpotent proper subgroups.
+references:
+- grp.nilpotent.schmidt-minimal-non-nilpotent
+source:
+  path: library/migration/source/blueprint/grp.nilpotent.yaml
+  first: 693
+  last: 693

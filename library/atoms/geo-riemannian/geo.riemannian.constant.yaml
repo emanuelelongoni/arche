@@ -1,0 +1,23 @@
+id: geo.riemannian.constant
+kind: statement
+cluster: geo-riemannian
+status: draft
+title: Constant curvature determines the metric locally
+gist: Two manifolds of the same dimension and the same constant curvature look alike near any two points.
+body: |-
+  Let $n\ge2$ and $\kappa\in\mathbb R$, and let $M$ and $M'$ be connected Riemannian manifolds of the dimension $n$ whose sectional curvatures are all equal to $\kappa$. Let $p\in M$, $p'\in M'$, let $A:T_pM\to T_{p'}M'$ be linear, bijective and preserve inner products, and let $\varepsilon>0$ be such that $\exp_p$ and $\exp_{p'}$ are diffeomorphisms from the balls of the radius $\varepsilon$ in $T_pM$ and $T_{p'}M'$ onto open sets $U\subseteq M$ and $U'\subseteq M'$. Then
+  $$F=\exp_{p'}\circ A\circ\exp_p^{-1}:U\to U'$$
+  is an isometry with $F(p)=p'$ and $dF_p=A$.
+
+  In particular every connected Riemannian manifold of a dimension $n\ge2$ with the constant sectional curvature $0$ is locally isometric to $\mathbb R^n$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.riemannian.curvature
+  capability: read
+  reason: Know the sectional curvature.
+- atom: geo.riemannian.exponential
+  capability: read
+  reason: Know the exponential map as a chart.

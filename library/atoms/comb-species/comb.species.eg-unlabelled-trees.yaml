@@ -23,3 +23,12 @@ requires:
 - atom: comb.species.eg-equations
   capability: read
   reason: Know the equation of rooted trees.
+lean:
+  path: lean/Arche/Lessons/Examples/UnlabelledTrees.lean
+  declaration: Arche.Lessons.Examples.UnlabelledTrees.unlabelledTrees
+  scope: The equation Ã(x)=x·exp(Σ Ã(x^k)/k) for the series of orbits of rooted trees, the exponent being a convergent
+    sum of formal power series; that the coefficient of x^{n+1} on the right depends only on the coefficients up
+    to x^n, so that the equation determines the series; the coefficients 0,1,1,2,4,9,20,48; and that every rooted
+    tree with four vertices is isomorphic to exactly one of the four described. It follows the prose from A≅X·(E∘A),
+    but the cited formula for the unlabelled series of E∘G (comb.species.plethysm (d)) is proved in SharedUnlabelled.lean
+    by counting multisets of isomorphism classes, not through the cycle index series, which is not formalised.

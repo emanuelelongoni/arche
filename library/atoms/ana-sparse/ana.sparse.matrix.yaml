@@ -1,0 +1,27 @@
+id: ana.sparse.matrix
+kind: statement
+cluster: ana-sparse
+status: draft
+title: The range of a few products
+gist: The columns of A times a small matrix come close to all columns of A as soon as that small matrix sees the
+  main directions.
+body: |-
+  For a real matrix $M$ let $\|M\|_F$ be the square root of the sum of the squares of its entries. Let $A$ be a real $m$ by $n$ matrix and $\Omega$ a real $n$ by $\ell$ matrix, and let $P$ be the matrix of the orthogonal projection of $\mathbb R^m$ onto the space spanned by the columns of $A\Omega$. Let $V$ be an $n$ by $k$ matrix with orthonormal columns, so $V^{\mathsf T}V=I$, and let $R$ be an $\ell$ by $k$ matrix with $V^{\mathsf T}\Omega R=I$. Put $B=A-AVV^{\mathsf T}$.
+
+  (a) We have
+  $$\|A-PA\|_F^2\le\|B\|_F^2+\|B\Omega R\|_F^2.$$
+
+  (b) Let $\sigma_1\ge\cdots\ge\sigma_p$ be the singular values of $A$, where $p=\min(m,n)$ and $k\le p$, and let the columns of $V$ be the first $k$ vectors $v_1,\ldots,v_k$ of a singular value decomposition. Then $\|B\|_F^2=\sum_{i>k}\sigma_i^2$. If moreover $A$ has rank at most $k$, then $PA=A$.
+
+  The matrix $PA$ has rank at most $\ell$. To compute $A\Omega$ one multiplies $A$ with only $\ell$ vectors.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.existence
+  capability: read
+  reason: The main directions come from the singular value decomposition.
+- atom: ana.measure.projection
+  capability: read
+  reason: Know the nearest point of a subspace.

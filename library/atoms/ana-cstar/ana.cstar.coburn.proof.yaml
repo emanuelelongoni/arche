@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $V$ be an isometry. The finite sums $p(V)=\sum_{m,n\ge0}c_{mn}V^mV^{*n}$ with $c_{mn}\in\mathbb C$ are dense in $C^*(V)$. There are rules for the coefficients of sums, products and adjoints that are the same for all isometries. Since $V^*V=1$, the product $V^mV^{*n}\cdot V^kV^{*l}$ is $V^{m+k-n}V^{*l}$ for $k\ge n$ and $V^mV^{*(l+n-k)}$ for $k\le n$. And $(V^mV^{*n})^*=V^nV^{*m}$. So these sums form an algebra that contains $1$, $V$ and $V^*$ and the adjoints of its elements. Its closure is $C^*(V)$.
+  *Step 1.* For every isometry $V$ the finite sums $p(V)=\sum_{m,n\ge0}c_{mn}V^mV^{*n}$ with $c_{mn}\in\mathbb C$ are dense in $C^*(V)$. There are rules for the coefficients of sums, products and adjoints that are the same for all isometries. Since $V^*V=1$, the product $V^mV^{*n}\cdot V^kV^{*l}$ is $V^{m+k-n}V^{*l}$ for $k\ge n$ and $V^mV^{*(l+n-k)}$ for $k\le n$. And $(V^mV^{*n})^*=V^nV^{*m}$. So these sums form an algebra that contains $1$, $V$ and $V^*$ and the adjoints of its elements. Its closure is $C^*(V)$.
 
-  *Step 2.* Let $c_{mn}$ be given, almost all $0$, and let $q(z)=\sum_{m,n}c_{mn}z^{m-n}$ for $|z|=1$. Then $\max_{|z|=1}|q(z)|\le\|p(S)\|$. Let $e_0,e_1,\ldots$ be the standard basis of $\ell^2$, so $Se_k=e_{k+1}$, and let $N$ be larger than all $n$ with some $c_{mn}\ne0$. For $k\ge N$ we have $S^mS^{*n}e_k=e_{k+m-n}$. Let $|z|=1$ and $r\ge1$, and let $x=\frac1{\sqrt r}\sum_{k=N}^{N+r-1}z^{-k}e_k$. Then $\|x\|=1$, and
+  *Step 2.* For all numbers $c_{mn}$, almost all $0$, and $q(z)=\sum_{m,n}c_{mn}z^{m-n}$ we have $\max_{|z|=1}|q(z)|\le\|p(S)\|$. Let $e_0,e_1,\ldots$ be the standard basis of $\ell^2$, so $Se_k=e_{k+1}$, and let $N$ be larger than all $n$ with some $c_{mn}\ne0$. For $k\ge N$ we have $S^mS^{*n}e_k=e_{k+m-n}$. Let $|z|=1$ and $r\ge1$, and let $x=\frac1{\sqrt r}\sum_{k=N}^{N+r-1}z^{-k}e_k$. Then $\|x\|=1$, and
   $$\langle p(S)x,x\rangle=\sum_{m,n}c_{mn}\,z^{m-n}\,\frac{\max(0,r-|m-n|)}r.$$
   For $r\to\infty$ the right side converges to $q(z)$, and the left side is at most $\|p(S)\|$.
 
@@ -43,10 +43,11 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $V$ be an isometry.
+  output: For every isometry $V$ the finite sums $p(V)=\sum_{m,n\ge0}c_{mn}V^mV^{*n}$ with $c_{mn}\in\mathbb C$
+    are dense in $C^*(V)$.
   title: Polynomials in an isometry
 - id: s2
-  output: Let $c_{mn}$ be given, almost all $0$, and let $q(z)=\sum_{m,n}c_{mn}z^{m-n}$ for $|z|=1$.
+  output: For all numbers $c_{mn}$, almost all $0$, and $q(z)=\sum_{m,n}c_{mn}z^{m-n}$ we have $\max_{|z|=1}|q(z)|\le\|p(S)\|$.
   title: The bound by the shift
 - id: s3
   output: For every isometry $V$ we have $\|p(V)\|\le\|p(S)\|$, with equality if $V$ is not unitary.

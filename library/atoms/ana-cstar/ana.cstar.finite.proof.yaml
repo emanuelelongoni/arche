@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* There is an injective representation of $A$ on a space $H$ of finite dimension, and $H$ is an orthogonal sum of subspaces on which $A$ acts irreducibly. The first assertion is in [[ana.cstar.representation]]. If a subspace $E$ is mapped to itself by $A$, then so is its orthogonal complement, because $\langle ay,x\rangle=\langle y,a^*x\rangle=0$ for $x\in E$ and $y$ perpendicular to $E$. So the second assertion follows by induction on the dimension.
 
-  *Step 2.* Let $A$ act irreducibly on $H_1$ and $H_2$, and let $T:H_1\to H_2$ be linear with $Ta=aT$ for all $a\in A$. If $H_1$ and $H_2$ are not equivalent, then $T=0$. If $H_1=H_2$, then $T$ is a scalar. First let $H_1=H_2$. As $H_1$ is a complex space of finite dimension and not $0$, $T$ has an eigenvalue. The eigenspace is mapped to itself by $A$, so it is all of $H_1$, and $T$ is a scalar. Now let $T:H_1\to H_2$. From $Ta^*=a^*T$ we get $aT^*=T^*a$ for all $a\in A$. So $T^*T$ commutes with $A$, so it is a scalar $c\ge0$. If $T\ne0$, then $c>0$, and $c^{-1/2}T$ preserves the inner product. Its image is mapped to itself by $A$ and is not $0$, so it is $H_2$. Hence $H_1$ and $H_2$ are equivalent.
+  *Step 2.* If $A$ acts irreducibly on $H_1$ and $H_2$ and $T:H_1\to H_2$ is linear with $Ta=aT$ for all $a\in A$, then $T=0$ if $H_1$ and $H_2$ are not equivalent, and $T$ is a scalar if $H_1=H_2$. First let $H_1=H_2$. As $H_1$ is a complex space of finite dimension and not $0$, $T$ has an eigenvalue. The eigenspace is mapped to itself by $A$, so it is all of $H_1$, and $T$ is a scalar. Now let $T:H_1\to H_2$. From $Ta^*=a^*T$ we get $aT^*=T^*a$ for all $a\in A$. So $T^*T$ commutes with $A$, so it is a scalar $c\ge0$. If $T\ne0$, then $c>0$, and $c^{-1/2}T$ preserves the inner product. Its image is mapped to itself by $A$ and is not $0$, so it is $H_2$. Hence $H_1$ and $H_2$ are equivalent.
 
   *Step 3.* There are irreducible representations of $A$ on spaces $H_1,\ldots,H_k$, no two of them equivalent, such that $A$ acts injectively on $H'=H_1\oplus\cdots\oplus H_k$. Choose one piece of each type in the decomposition of the first step. If $a\in A$ acts as $0$ on $H'$, then it acts as $0$ on all pieces, because equivalent pieces have the same kernel. So $a=0$.
 
@@ -52,8 +52,8 @@ steps:
     sum of subspaces on which $A$ acts irreducibly.
   title: A sum of irreducible spaces
 - id: s2
-  output: Let $A$ act irreducibly on $H_1$ and $H_2$, and let $T:H_1\to H_2$ be linear with $Ta=aT$ for all $a\in
-    A$.
+  output: If $A$ acts irreducibly on $H_1$ and $H_2$ and $T:H_1\to H_2$ is linear with $Ta=aT$ for all $a\in A$,
+    then $T=0$ if $H_1$ and $H_2$ are not equivalent, and $T$ is a scalar if $H_1=H_2$.
   title: Maps between irreducible spaces
 - id: s3
   output: There are irreducible representations of $A$ on spaces $H_1,\ldots,H_k$, no two of them equivalent, such

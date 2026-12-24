@@ -21,7 +21,7 @@ body: |-
   *Step 3.* For $a,b\ge0$ let $ab=c+id$ with $c=\frac{ab+ba}2$ and $d=\frac{ab-ba}{2i}$. Then $c\ge0$ and $d^2\le c^2$. The first assertion is the second step. The element $bab$ is positive. So by the second step
   $$0\le a(bab)+(bab)a=(ab)^2+(ba)^2=(c+id)^2+(c-id)^2=2(c^2-d^2).$$
 
-  *Step 4.* Let $\lambda\ge1$ be a real number such that $\lambda d^2\le c^2$ for all $a,b\ge0$. Then $\lambda'd^2\le c^2$ for all $a,b\ge0$, where $\lambda'=\sqrt{\lambda^2+2\lambda-1}$. The product of the positive elements $a$ and $bab$ is
+  *Step 4.* If $\lambda\ge1$ is a real number such that $\lambda d^2\le c^2$ for all $a,b\ge0$, then $\lambda'd^2\le c^2$ for all $a,b\ge0$, where $\lambda'=\sqrt{\lambda^2+2\lambda-1}$. The product of the positive elements $a$ and $bab$ is
   $$(ab)^2=(c+id)^2=(c^2-d^2)+i(cd+dc).$$
   So the hypothesis for $a$ and $bab$ gives $\lambda(cd+dc)^2\le(c^2-d^2)^2$. We have
   $$(cd+dc)^2=cd^2c+dc^2d+\bigl(c(dcd)+(dcd)c\bigr).$$
@@ -66,7 +66,8 @@ steps:
   after:
   - s2
 - id: s4
-  output: Let $\lambda\ge1$ be a real number such that $\lambda d^2\le c^2$ for all $a,b\ge0$.
+  output: If $\lambda\ge1$ is a real number such that $\lambda d^2\le c^2$ for all $a,b\ge0$, then $\lambda'd^2\le
+    c^2$ for all $a,b\ge0$, where $\lambda'=\sqrt{\lambda^2+2\lambda-1}$.
   title: A better constant
   after:
   - s2

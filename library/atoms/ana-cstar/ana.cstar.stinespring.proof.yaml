@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $\phi(a)=V^*\pi(a)V$ for all $a$, then $\phi$ is completely positive. The sum in the definition is $\bigl\|\sum_j\pi(a_j)Vx_j\bigr\|^2$.
 
-  *Step 2.* Let $\phi$ be completely positive, and let $W$ be the vector space of all functions $w:A\to H$ that are $0$ except at finitely many elements of $A$. Then $\langle w,z\rangle=\sum_{a,b\in A}\langle\phi(b^*a)w(a),z(b)\rangle$ is linear in $w$, satisfies $\langle z,w\rangle=\overline{\langle w,z\rangle}$, and $\langle w,w\rangle\ge0$. The last claim is the hypothesis. As $\langle w+\lambda z,w+\lambda z\rangle$ is real for $\lambda=1$ and $\lambda=i$, the second claim follows. So the inequality of Cauchy and Schwarz holds, and $N=\{w:\langle w,w\rangle=0\}$ is a subspace that is perpendicular to $W$. Let $K$ be the completion of $W/N$. For $a\in A$ and $x\in H$ let $[a,x]\in K$ be the class of the function with the value $x$ at $a$ and $0$ elsewhere. Then
+  *Step 2.* If $\phi$ is completely positive, then on the vector space $W$ of all functions $w:A\to H$ that are $0$ except at finitely many elements of $A$ the expression $\langle w,z\rangle=\sum_{a,b\in A}\langle\phi(b^*a)w(a),z(b)\rangle$ is linear in $w$, satisfies $\langle z,w\rangle=\overline{\langle w,z\rangle}$, and $\langle w,w\rangle\ge0$. The last claim is the hypothesis. As $\langle w+\lambda z,w+\lambda z\rangle$ is real for $\lambda=1$ and $\lambda=i$, the second claim follows. So the inequality of Cauchy and Schwarz holds, and $N=\{w:\langle w,w\rangle=0\}$ is a subspace that is perpendicular to $W$. Let $K$ be the completion of $W/N$. For $a\in A$ and $x\in H$ let $[a,x]\in K$ be the class of the function with the value $x$ at $a$ and $0$ elsewhere. Then
   $$\langle[a,x],[b,y]\rangle=\langle\phi(b^*a)x,y\rangle.$$
   This shows that $[a,x]$ is linear in $a$ and in $x$, because the right side is, and the $[b,y]$ span a dense subspace.
 
@@ -47,8 +47,9 @@ steps:
   output: If $\phi(a)=V^*\pi(a)V$ for all $a$, then $\phi$ is completely positive.
   title: The easy direction
 - id: s2
-  output: Let $\phi$ be completely positive, and let $W$ be the vector space of all functions $w:A\to H$ that are
-    $0$ except at finitely many elements of $A$.
+  output: If $\phi$ is completely positive, then on the vector space $W$ of all functions $w:A\to H$ that are $0$
+    except at finitely many elements of $A$ the expression $\langle w,z\rangle=\sum_{a,b\in A}\langle\phi(b^*a)w(a),z(b)\rangle$
+    is linear in $w$, satisfies $\langle z,w\rangle=\overline{\langle w,z\rangle}$, and $\langle w,w\rangle\ge0$.
   title: The inner product
 - id: s3
   output: There is a representation $\pi$ of $A$ on $K$ with $\pi(c)[a,x]=[ca,x]$.

@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $A$ has an identity, then the theorem holds, and $X$ is compact. For $A=0$ everything is empty or $0$. If $A\ne0$, then $\|1\|^2=\|1^*1\|=\|1\|$, so $\|1\|=1$ and $A$ is a $C^*$-algebra. A character $\chi\ne0$ satisfies $\chi(1)=1$, since $\chi(a)=\chi(a)\chi(1)$ for some $\chi(a)\ne0$. So $X$ is the compact space of [[ana.banach-algebras.characters]], $C_0(X)=C(X)$, and the claim is the theorem in [[ana.banach-algebras.c-star]].
 
-  *Step 2.* Let $A$ have no identity, and let $\tilde X$ be the space of characters of $\tilde A$. Then $\chi_\infty(a,\lambda)=\lambda$ is in $\tilde X$, and restriction to $A$ is a homeomorphism from $\tilde X\setminus\{\chi_\infty\}$ to $X$. The only character of $\tilde A$ that vanishes on $A$ is $\chi_\infty$, since characters are $1$ at the identity. For $\chi\in X$ the map $(a,\lambda)\mapsto\chi(a)+\lambda$ is a character of $\tilde A$, and it is the only one that extends $\chi$. The topology of $\tilde X$ is the coarsest for which all $\chi\mapsto\chi(a)+\lambda$ are continuous. For $\chi\ne\chi_\infty$ this is the topology of $X$.
+  *Step 2.* If $A$ has no identity, then $\chi_\infty(a,\lambda)=\lambda$ is in the space $\tilde X$ of characters of $\tilde A$, and restriction to $A$ is a homeomorphism from $\tilde X\setminus\{\chi_\infty\}$ to $X$. The only character of $\tilde A$ that vanishes on $A$ is $\chi_\infty$, since characters are $1$ at the identity. For $\chi\in X$ the map $(a,\lambda)\mapsto\chi(a)+\lambda$ is a character of $\tilde A$, and it is the only one that extends $\chi$. The topology of $\tilde X$ is the coarsest for which all $\chi\mapsto\chi(a)+\lambda$ are continuous. For $\chi\ne\chi_\infty$ this is the topology of $X$.
 
   *Step 3.* If $A$ has no identity, then $X$ is locally compact, and $a\mapsto\hat a$ is a bijective homomorphism $A\to C_0(X)$ that preserves the norm and the conjugation. By the second step we regard $X$ as $\tilde X\setminus\{\chi_\infty\}$. This is an open subset of a compact Hausdorff space [[ana.banach-algebras.characters]]. For a point $\chi\in X$ there are disjoint open sets around $\chi$ and $\chi_\infty$, and the complement of the second one is a compact neighbourhood of $\chi$ in $X$. By [[ana.banach-algebras.c-star]] $\tilde A\cong C(\tilde X)$, and $A$ corresponds to the functions $f$ with $f(\chi_\infty)=0$. The restriction of such an $f$ to $X$ is in $C_0(X)$, because $\{|f|\ge\varepsilon\}$ is closed in $\tilde X$ and does not contain $\chi_\infty$. It has the same maximum. Conversely let $g\in C_0(X)$, and put $g(\chi_\infty)=0$. Then $g$ is continuous at $\chi_\infty$, because $\{|g|<\varepsilon\}$ is the complement of a compact set in $\tilde X$. So all of $C_0(X)$ occurs.
 
@@ -47,7 +47,8 @@ steps:
   output: If $A$ has an identity, then the theorem holds, and $X$ is compact.
   title: Algebras with an identity
 - id: s2
-  output: Let $A$ have no identity, and let $\tilde X$ be the space of characters of $\tilde A$.
+  output: If $A$ has no identity, then $\chi_\infty(a,\lambda)=\lambda$ is in the space $\tilde X$ of characters
+    of $\tilde A$, and restriction to $A$ is a homeomorphism from $\tilde X\setminus\{\chi_\infty\}$ to $X$.
   title: The new character
 - id: s3
   output: If $A$ has no identity, then $X$ is locally compact, and $a\mapsto\hat a$ is a bijective homomorphism

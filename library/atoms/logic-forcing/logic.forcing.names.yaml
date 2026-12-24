@@ -1,0 +1,45 @@
+id: logic.forcing.names
+kind: definition
+cluster: logic-forcing
+status: draft
+title: Names and generic extensions
+gist: The elements of the larger model are described in advance by sets of pairs, each of which says which piece
+  of information puts which element into the set.
+body: |-
+  Let $M$ be a countable transitive set in which all axioms of $\mathrm{ZFC}$ are true, and let $P\in M$ be a nonempty set with a reflexive and transitive relation $\le$ that also lies in $M$. The elements of $P$ are the conditions.
+
+  *Generic filters*
+
+  A filter $G\subseteq P$ is *generic over $M$* if it meets every dense set $D\subseteq P$ with $D\in M$. As $M$ is countable, there are only countably many such $D$. So by [[logic.forcing.dense]] for every $p\in P$ there is a generic filter with $p\in G$. In general $G\notin M$.
+
+  If $E\in M$ is *dense below* $p\in G$, that is, if for each $q\le p$ there is $r\le q$ with $r\in E$, then $G$ contains an element of $E$. For the set $\{q\in P:q\in E\text{ or }q\text{ is not compatible with }p\}$ is dense and lies in $M$, and elements of $G$ are compatible with $p$.
+
+  *Names*
+
+  A *name* is a set of pairs $(b,p)$ in which $b$ is a name and $p\in P$. This is a recursion on the rank. The *value* of a name $a$ is
+  $$a_G=\{b_G:(b,p)\in a\text{ for some }p\in G\},$$
+  and the *generic extension* is
+  $$M[G]=\{a_G:a\in M\text{ is a name}\}.$$
+  Here $(b,p)$ means "if $p$ belongs to $G$, then the value of $b$ is an element". In $M$ one knows all names, but not their values.
+
+  *Two examples*
+
+  For $x\in M$ let $\check x=\{(\check y,p):y\in x,\ p\in P\}$. As $G\ne\emptyset$, its value is $x$. So $M\subseteq M[G]$. For $\Gamma=\{(\check p,p):p\in P\}$ the value is $G$. So $G\in M[G]$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.order
+  capability: read
+  reason: Use conditions, dense sets and filters.
+- atom: logic.sets.zfc
+  capability: read
+  reason: Use transitive sets and recursion on the rank.
+parts:
+- id: generic-filters
+  title: Generic filters
+- id: names
+  title: Names
+- id: two-examples
+  title: Two examples

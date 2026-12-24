@@ -1,0 +1,70 @@
+id: logic.sets.collapse.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Leave out the elements that are not there
+gist: Replace every set, from the bottom up, by the set of the images of those of its elements that belong to the
+  given set.
+body: |-
+  *The idea*
+
+  An isomorphism has no choice: the image of $y$ must consist of the images of the elements of $y$ that lie in $N$.
+
+  *The argument*
+
+  *Step 1.* There is exactly one function $\pi$ on $N$ with $\pi(y)=\{\pi(x):x\in y\cap N\}$ for all $y\in N$, and its image $M$ is transitive. This is a recursion on the rank, since $x\in y$ has a smaller rank than $y$. An element of $\pi(y)$ is $\pi(x)$ with $x\in N$, so it lies in $M$.
+
+  *Step 2.* The map $\pi$ is injective. Otherwise choose $x\ne y$ in $N$ with $\pi(x)=\pi(y)$ such that the larger one of their ranks is as small as possible. There is $z\in N$ that belongs to exactly one of them, say $z\in x$ and $z\notin y$. Then $\pi(z)\in\pi(x)=\pi(y)$, so $\pi(z)=\pi(w)$ with $w\in y\cap N$. As $z\notin y$, we have $z\ne w$. The ranks of $z$ and $w$ are smaller than those of $x$ and $y$. This is a contradiction.
+
+  *Step 3.* For $x,y\in N$ we have $x\in y$ exactly if $\pi(x)\in\pi(y)$. If $x\in y$, then $\pi(x)\in\pi(y)$ by definition. If $\pi(x)\in\pi(y)$, then $\pi(x)=\pi(w)$ with $w\in y\cap N$, and $x=w$ by the second step.
+
+  *Step 4.* The set $M$ and the map $\pi$ are unique. Let $\pi':N\to M'$ be a bijection onto a transitive set that preserves and reflects the relation. For $y\in N$ every element of $\pi'(y)$ lies in $M'$, so it is $\pi'(x)$ with $x\in N$, and then $x\in y$. So $\pi'(y)=\{\pi'(x):x\in y\cap N\}$. By the first step $\pi'=\pi$.
+
+  *Step 5.* If $T\subseteq N$ is transitive, then $\pi(y)=y$ for $y\in T$. We use induction on the rank. We have $y\subseteq T\subseteq N$, so $\pi(y)=\{\pi(x):x\in y\}=\{x:x\in y\}=y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.sets.collapse
+requires:
+- atom: logic.sets.zfc
+  capability: apply
+  reason: Use recursion and induction on the rank.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one function $\pi$ on $N$ with $\pi(y)=\{\pi(x):x\in y\cap N\}$ for all $y\in N$, and
+    its image $M$ is transitive.
+  title: The map
+- id: s2
+  output: The map $\pi$ is injective.
+  title: It is injective
+  after:
+  - s1
+- id: s3
+  output: For $x,y\in N$ we have $x\in y$ exactly if $\pi(x)\in\pi(y)$.
+  title: It preserves the relation
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The set $M$ and the map $\pi$ are unique.
+  title: It is unique
+  after:
+  - s1
+- id: s5
+  output: If $T\subseteq N$ is transitive, then $\pi(y)=y$ for $y\in T$.
+  title: Transitive parts stay
+  after:
+  - s1
+hypotheses:
+- hypothesis: different elements of N differ by an element of N
+  used_in:
+  - s2
+- hypothesis: T is transitive
+  used_in:
+  - s5

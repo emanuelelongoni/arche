@@ -1,0 +1,23 @@
+id: logic.forcing.extension
+kind: statement
+cluster: logic-forcing
+status: draft
+title: The extension satisfies the axioms of set theory
+gist: If a generic filter is added to a countable model of set theory, the smallest model that contains both has
+  the same ordinals.
+body: |-
+  Let $M$, $P$ be as in [[logic.forcing.names]], and let $G$ be generic over $M$. Then
+
+  (a) $M[G]$ is countable and transitive, contains $M$ and $G$, and has the same ordinals as $M$,
+
+  (b) all axioms of $\mathrm{ZFC}$ are true in $M[G]$,
+
+  (c) every transitive set $N$ with $M\subseteq N$ and $G\in N$ in which the axioms of $\mathrm{ZFC}$ are true contains $M[G]$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.names
+  capability: read
+  reason: Use names and generic extensions.

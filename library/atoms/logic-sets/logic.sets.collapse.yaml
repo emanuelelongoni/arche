@@ -1,0 +1,19 @@
+id: logic.sets.collapse
+kind: statement
+cluster: logic-sets
+status: draft
+title: Mostowski's collapse
+gist: A set in which different elements can be told apart by their elements inside the set is a copy of a transitive
+  set.
+body: |-
+  Let $N$ be a set such that for any two different $x,y\in N$ there is $z\in N$ that is an element of exactly one of them. Then there are exactly one transitive set $M$ and exactly one bijection $\pi:N\to M$ with
+  $$x\in y\iff\pi(x)\in\pi(y)\qquad\text{for all }x,y\in N.$$
+  If $T\subseteq N$ is transitive, then $\pi(x)=x$ for all $x\in T$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.zfc
+  capability: read
+  reason: Use transitive sets, extensionality and foundation.

@@ -1,0 +1,83 @@
+id: logic.sets.reflection.proof
+kind: proof
+cluster: logic-sets
+status: draft
+title: Collect the witnesses and repeat
+gist: Go to a stage that contains witnesses for all parameters of the stage before, and take the limit of countably
+  many such steps.
+body: |-
+  *The idea*
+
+  A formula can only change its truth value in a stage because a witness for "there is" is missing. We add the missing witnesses. This can create new parameters, so we repeat it infinitely often.
+
+  *The argument*
+
+  We may assume that with a formula also its parts belong to the list, and that the formulas are built from atomic ones with $\neg$, $\wedge$ and $\exists$.
+
+  *Step 1.* For each ordinal $\alpha$ there is an ordinal $g(\alpha)\geq\alpha$ such that the following holds for every formula $\exists x\,\psi(x,y)$ of the list and all values $y$ in $W_\alpha$: if there is $x\in W$ with $\psi^W(x,y)$, there is such an $x$ in $W_{g(\alpha)}$. For each formula and each $y$ take the least ordinal $\gamma$ for which $W_\gamma$ contains such an $x$, or $0$ if there is none. By replacement these ordinals form a set, because the possible $y$ do. Let $g(\alpha)$ be an upper bound of it and of $\alpha$.
+
+  *Step 2.* There is a limit ordinal $\beta>\alpha_0$ with $W_\beta\ne\emptyset$ such that the claim of the first step holds with $\beta$ in place of both $\alpha$ and $g(\alpha)$. Let $\beta_0>\alpha_0$ with $W_{\beta_0}\ne\emptyset$, let $\beta_{k+1}=g(\beta_k)+1$, and $\beta=\sup_k\beta_k$. This is a limit ordinal, and $W_\beta=\bigcup_kW_{\beta_k}$, since the sets increase. Finitely many values in $W_\beta$ lie in one $W_{\beta_k}$, and a witness for them lies in $W_{\beta_{k+1}}\subseteq W_\beta$.
+
+  *Step 3.* Part (a) holds for this $\beta$. We use induction on the structure of the formulas. Atomic formulas have the same truth value in $W_\beta$ and $W$, and this carries over to $\neg$ and $\wedge$. Let $\exists x\,\psi(x,y)$ be in the list and $y$ in $W_\beta$. If it is true in $W_\beta$, there is $x\in W_\beta$ with $\psi^{W_\beta}(x,y)$, so $\psi^W(x,y)$ by the induction hypothesis. If it is true in $W$, by the second step there is $x\in W_\beta$ with $\psi^W(x,y)$, so $\psi^{W_\beta}(x,y)$.
+
+  *Step 4.* Part (b) holds. Apply (a) to $W_\alpha=V_\alpha$. There is a $\beta$ such that $\varphi_1,\ldots,\varphi_n$ are true in the set $V_\beta$, where we may take $\beta$ infinite. By [[logic.models.lowenheim-skolem]] there is a countable elementary substructure $N$ of $(V_\beta,\in)$. The sentences are true in $N$. As extensionality is true in $N$, different elements of $N$ differ by an element of $N$. By [[logic.sets.collapse]] $N$ is isomorphic to a transitive set $M$. It is countable, and the sentences are true in it. $\blacksquare$
+
+  *Remarks*
+
+  The theorem does not give a set in which all axioms of $\mathrm{ZFC}$ are true. It treats finitely many formulas at a time. In fact $\mathrm{ZFC}$, if it is free of contradiction, cannot prove that such a set exists, since it would then prove its own consistency.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.sets.reflection
+requires:
+- atom: logic.sets.zfc
+  capability: apply
+  reason: Use replacement to bound the stages in which witnesses occur.
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Find a countable elementary substructure.
+- atom: logic.sets.collapse
+  capability: apply
+  reason: Make a countable substructure transitive.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: 'For each ordinal $\alpha$ there is an ordinal $g(\alpha)\geq\alpha$ such that the following holds for
+    every formula $\exists x\,\psi(x,y)$ of the list and all values $y$ in $W_\alpha$: if there is $x\in W$ with
+    $\psi^W(x,y)$, there is such an $x$ in $W_{g(\alpha)}$.'
+  title: Bounds for the witnesses
+- id: s2
+  output: There is a limit ordinal $\beta>\alpha_0$ with $W_\beta\ne\emptyset$ such that the claim of the first
+    step holds with $\beta$ in place of both $\alpha$ and $g(\alpha)$.
+  title: A stage that is closed
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds for this $\beta$.
+  title: Part (a)
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s3
+hypotheses:
+- hypothesis: the sets increase with the index
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: at limits the union is taken
+  used_in:
+  - s2
+- hypothesis: extensionality is among the sentences
+  used_in:
+  - s4

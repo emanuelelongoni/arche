@@ -1,0 +1,53 @@
+id: logic.sets.zfc
+kind: definition
+cluster: logic-sets
+status: draft
+title: The axioms of Zermelo and Fraenkel
+gist: All of ordinary mathematics can be derived from a short list of sentences about sets, and a collection of
+  sets can be tested against this list.
+body: |-
+  The language has one relation symbol $\in$ with two places. The theory $\mathrm{ZFC}$ has the following axioms.
+
+  - *Extensionality*: sets with the same elements are equal.
+  - *Foundation*: every nonempty set $x$ has an element $y$ that has no element in common with $x$.
+  - *Pairing*, *union*, *power set*: for all $x,y$ there is a set that contains $x$ and $y$; there is a set that contains all elements of elements of $x$; there is a set that contains all subsets of $x$.
+  - *Infinity*: there is a set that contains $\emptyset$ and with $x$ also $x\cup\{x\}$.
+  - *Separation*: for each formula $\varphi$, each set $a$ and all values $u$ of further variables there is the set $\{x\in a:\varphi(x,u)\}$.
+  - *Replacement*: for each formula $\varphi$, each set $a$ and all $u$: if for every $x\in a$ there is exactly one $y$ with $\varphi(x,y,u)$, there is a set that contains all these $y$.
+  - *Choice*: every set can be well-ordered.
+
+  Without choice the theory is called $\mathrm{ZF}$. Separation and replacement are infinitely many axioms, one for each formula.
+
+  *Classes and rank*
+
+  A *class* is given by a formula: it consists of all sets $x$ with $\varphi(x,u)$. For example all sets form a class $V$, and all ordinals form a class $\mathrm{Ord}$. In $\mathrm{ZF}$ one defines by recursion
+  $$V_0=\emptyset,\qquad V_{\alpha+1}=\text{the set of all subsets of }V_\alpha,\qquad V_\lambda=\bigcup_{\alpha<\lambda}V_\alpha\ \text{ for limit ordinals }\lambda.$$
+  By foundation every set $x$ is a subset of some $V_\alpha$. The least such $\alpha$ is the *rank* of $x$. The elements of $x$ have a smaller rank than $x$, and the rank of an ordinal $\alpha$ is $\alpha$.
+
+  *Truth in a class*
+
+  Let $M$ be a nonempty class or set. The formula $\varphi^M$ arises from $\varphi$ if all quantifiers are restricted to elements of $M$. We say that $\varphi$ is *true in* $M$ if $\varphi^M$ holds. For a set $M$ this is truth in the structure $(M,\in)$. $M$ is *transitive* if every element of $M$ is a subset of $M$. In a transitive $M$ extensionality and foundation are true.
+
+  *Absolute formulas*
+
+  A formula is *bounded* if its quantifiers occur only in the forms $\exists x\in y$ and $\forall x\in y$. If $M$ is transitive, a bounded formula with values in $M$ is true in $M$ exactly if it is true, because all elements of $y\in M$ lie in $M$. We say that it is *absolute*. For example "$x\subseteq y$", "$z=\{x,y\}$", "$f$ is a function from $x$ to $y$", "$x$ is an ordinal" (a transitive set whose elements are transitive) and "$x=\omega$" are absolute. "$x$ is countable" is in general not absolute: the function that counts $x$ may be missing in $M$.
+
+  In transitive models of $\mathrm{ZF}$ also functions are absolute that are defined by recursion from absolute functions, since the values of the recursion up to a given place form a set that satisfies an absolute condition.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.models.structure
+  capability: read
+  reason: Use formulas in a language with one relation symbol.
+- atom: logic.sets.ordinals
+  capability: read
+  reason: Use ordinals to measure the depth of a set.
+parts:
+- id: classes-and-rank
+  title: Classes and rank
+- id: truth-in-a-class
+  title: Truth in a class
+- id: absolute-formulas
+  title: Absolute formulas

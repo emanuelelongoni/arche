@@ -1,0 +1,25 @@
+id: ana.cstar.monotone-squares
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Only commutative algebras respect squares
+gist: If squares keep every inequality between positive elements, then all elements commute.
+body: |-
+  Let $A$ be a $C^*$-algebra. The following are equivalent.
+
+  (a) For all $a,b\in A$ with $0\le a\le b$ we have $a^2\le b^2$.
+
+  (b) $A$ is commutative.
+
+  So the wrong rule "$0\le a\le b$ implies $a^2\le b^2$" fails in every $C^*$-algebra that is not commutative. The theorem is due to Ogasawara.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cstar.order
+  capability: read
+  reason: Know which operations keep inequalities.
+- atom: lin.inequalities.false-square
+  capability: recognise
+  reason: See an example with matrices.

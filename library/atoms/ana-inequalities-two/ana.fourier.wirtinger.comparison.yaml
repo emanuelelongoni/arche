@@ -1,0 +1,21 @@
+id: ana.fourier.wirtinger.comparison
+kind: comparison
+cluster: ana-inequalities-two
+status: draft
+title: All frequencies or one square
+gist: The Fourier proof explains the constant, and the proof by calculus needs no series.
+body: |-
+  The proof with Fourier series [[ana.fourier.wirtinger.proof]] writes the difference of the two sides as a sum over all frequencies. It shows at once why the constant is $\frac1{4\pi^2}$ and which functions give equality. It depends on Parseval's equation. The same argument compares higher derivatives.
+
+  The proof by calculus [[ana.fourier.wirtinger.proof-by-calculus]] needs only the intermediate value theorem and the fundamental theorem. It starts from a function with equality and builds a square from it. This method also works on an interval with zeros at both ends and in other problems where a positive solution of a differential equation is known but no series is at hand.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- ana.fourier.wirtinger.proof
+- ana.fourier.wirtinger.proof-by-calculus
+requires:
+- atom: ana.fourier.wirtinger
+  capability: read
+  reason: Know the inequality that both arguments prove.

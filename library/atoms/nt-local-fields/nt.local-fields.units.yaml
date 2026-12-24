@@ -1,0 +1,27 @@
+id: nt.local-fields.units
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: The multiplicative group of a local field
+gist: Every nonzero element is a power of a uniformiser times a root of unity times a unit near one.
+body: |-
+  Let $K$ be a local field with a uniformiser $\pi$. For $m\ge1$ let $U_m=1+\mathfrak p^m$. These are subgroups of the group of units of $\mathcal O$. The elements of $U_1$ are called *principal units*. Let $\mu_{q-1}$ be the group of all $x\in K$ with $x^{q-1}=1$.
+
+  (a) Every $x\ne0$ in $K$ can be written in exactly one way as $x=\pi^m\zeta u$ with $m\in\mathbb Z$, $\zeta\in\mu_{q-1}$ and $u\in U_1$. So the group of nonzero elements of $K$ is isomorphic to $\mathbb Z\times\mathbb Z/(q-1)\times U_1$.
+
+  (b) For $m\ge1$ the map $1+a\pi^m\mapsto a$ modulo $\mathfrak p$ defines an isomorphism from $U_m/U_{m+1}$ to the additive group of $k$. If $u\in U_m$, then $u^p\in U_{m+1}$.
+
+  (c) Let $u\in U_1$ and $c\in\mathbb Z_p$. If integers $c_j$ converge to $c$ in $\mathbb Z_p$, then the powers $u^{c_j}$ converge in $K$. The limit $u^c\in U_1$ depends only on $u$ and $c$. With these powers $U_1$ is a module over $\mathbb Z_p$, written multiplicatively.
+
+  (d) Every root of unity in $U_1$ has $p$-power order. The roots of unity in $K$ whose order is not divisible by $p$ are the elements of $\mu_{q-1}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.hensel
+  capability: read
+  reason: Know the roots of unity of order dividing $q-1$.
+- atom: nt.padic.roots-of-unity
+  capability: recognise
+  reason: See the roots of unity in $\mathbb Q_p$.

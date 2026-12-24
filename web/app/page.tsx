@@ -66,6 +66,14 @@ export default function Home() {
               ))}
           </section>
         ))}
+        <section className="listing__tree">
+          <h2 className="t-h1">
+            <Link href="/library" prefetch={false}>
+              All subjects
+            </Link>
+          </h2>
+          <p className="quiet">The whole library, with what stands on no tree yet.</p>
+        </section>
       </Plant>
     </main>
   );

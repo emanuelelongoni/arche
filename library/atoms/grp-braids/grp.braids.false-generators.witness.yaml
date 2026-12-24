@@ -7,13 +7,13 @@ gist: In one braid the first two strands turn around each other, and in the othe
 body: |-
   Let $n=3$, $\beta=\sigma_1^2$ and $\gamma=\sigma_2^2$. Both have the permutation $1$ and the exponent sum $2$.
 
-  To see that they are different, count for each pair of strands how often they cross. Let $M$ be the free abelian group with the basis $m_{12},m_{13},m_{23}$, on which $S_3$ acts by permuting the indices, where $m_{ji}=m_{ij}$. In the semidirect product $M\rtimes S_3$ with $(m,s)(m',s')=(m+s(m'),ss')$ let
+  To see that they are different, count for each pair of strands their crossings with signs, $1$ for $\sigma_i$ and $-1$ for $\sigma_i^{-1}$. Let $M$ be the free abelian group with the basis $m_{12},m_{13},m_{23}$, on which $S_3$ acts by permuting the indices, where $m_{ji}=m_{ij}$. In the semidirect product $M\rtimes S_3$ with $(m,s)(m',s')=(m+s(m'),ss')$ let
   $$g_1=(m_{12},(1\ 2)),\qquad g_2=(m_{23},(2\ 3)).$$
   Then $g_1g_2g_1$ has the first part $m_{12}+m_{13}+m_{23}$, and $g_2g_1g_2$ has the same one. The second parts agree as well. So by [[grp.free.von-dyck]] there is a homomorphism from $B_3$ with $\sigma_i\mapsto g_i$. It maps $\beta$ to $(2m_{12},1)$ and $\gamma$ to $(2m_{23},1)$. So $\beta\ne\gamma$.
 
   *What is true*
 
-  For $n=1$ and $n=2$ the claim holds, since $B_1$ is trivial and $e:B_2\to\mathbb Z$ is injective. For $n\ge3$ the braids $\sigma_1^2,\sigma_2^2$ in $B_n$ show in the same way that it fails. Half of the coefficient of $m_{ij}$ for a pure braid is the *linking number* of the strands $i$ and $j$. Even all linking numbers together do not determine a pure braid, because they have values in an abelian group and $P_n$ is not abelian for $n\ge3$. By [[grp.braids.combing]] it contains a free group of rank $n-1$.
+  For $n=1$ and $n=2$ the claim holds, since $B_1$ is trivial and $e:B_2\to\mathbb Z$ is injective. For $n\ge3$ the braids $\sigma_1^2,\sigma_2^2$ in $B_n$ show in the same way that it fails. In a pure braid the strands $i$ and $j$ change their order at each of their crossings, and at the end they have the first order again. So they cross an even number of times, and the coefficient of $m_{ij}$ is even. Half of it is the *linking number* of the two strands. Even all linking numbers together do not determine a pure braid, because they have values in an abelian group and $P_n$ is not abelian for $n\ge3$. By [[grp.braids.combing]] it contains a free group of rank $n-1$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -39,3 +39,5 @@ lean:
     homomorphism to the semidirect product of the free abelian group on the pairs of strands with the symmetric
     group. The claim holds for n = 1, 2 and fails for every n ≥ 3. For n ≥ 3 a pure braid different from 1 is given
     whose crossing numbers for all pairs are zero; it is a commutator in the free group of grp.braids.combing.
+    In Lean the pairs are unordered pairs that may have two equal entries. The coordinates for equal entries are
+    0 for the generators, and the action of the permutations keeps them 0, so they play no role.

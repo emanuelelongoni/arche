@@ -1,0 +1,51 @@
+id: top.dimension.false-union.witness
+kind: witness
+cluster: top-dimension
+status: draft
+title: Rational and irrational numbers
+gist: Both sets have gaps everywhere and dimension zero, but together they form the line.
+body: |-
+  Let $X=\mathbb R$, $Y=\mathbb Q$, $Z=\mathbb R\setminus\mathbb Q$ and $n=0$.
+
+  *The two parts have dimension $0$*
+
+  The intervals $(a,b)$ with irrational $a$ and $b$ cut $\mathbb Q$ in sets that are open and closed in $\mathbb Q$. The intervals with rational $a$ and $b$ do the same for $Z$. In both cases these sets are a base. So $\dim Y\le0$ and $\dim Z\le0$ by [[top.dimension.zero]].
+
+  *The line has a larger dimension*
+
+  The only subsets of $\mathbb R$ that are open and closed are $\varnothing$ and $\mathbb R$, because $\mathbb R$ is connected. So $\mathbb R$ has no base of such sets, and $\dim\mathbb R\le0$ is false by [[top.dimension.zero]].
+
+  *What remains true*
+
+  The claim holds if $Y$ and $Z$ are closed [[top.dimension.sum]]. For arbitrary $Y$ and $Z$ the dimension of the union is at most $2n+1$ [[top.dimension.subspace]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.dimension.false-union
+requires:
+- atom: top.dimension.false-union
+  capability: read
+  reason: Know the claim that is tested.
+- atom: top.dimension.zero
+  capability: apply
+  reason: Recognise spaces of dimension $0$.
+- atom: top.dimension.sum
+  capability: recognise
+  reason: See what holds for closed sets.
+- atom: top.dimension.subspace
+  capability: recognise
+  reason: See the bound for arbitrary sets.
+parts:
+- id: the-two-parts-have-dimension-0
+  title: The two parts have dimension $0$
+- id: the-line-has-a-larger-dimension
+  title: The line has a larger dimension
+- id: what-remains-true
+  title: What remains true
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/FalseUnion.lean
+  declaration: Arche.Lessons.CoveringDimension.FalseUnion.falseUnion
+  scope: 'The claim is refuted for n = 0 with the rational and the irrational numbers, with the clopen intervals
+    of the prose and the connectedness of the line. The two remarks on what remains true are also proved: closed
+    parts, and the bound 2n + 1 in general.'

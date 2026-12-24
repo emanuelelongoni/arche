@@ -12,9 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $V\subset\mathbb R$ be a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, and let $f:V\to\mathbb Q$ be linear over $\mathbb Q$. For a rectangle with the sides $c,d\in V$ let $F=f(c)f(d)$. Then $F$ of the whole rectangle is the sum of the values of the parts. Extend all sides of the parts to lines through the whole rectangle. This divides it, and each part, into a grid. For a grid with the column widths $c_i$ and the row heights $d_j$ we have $f\bigl(\sum c_i\bigr)f\bigl(\sum d_j\bigr)=\sum_{i,j}f(c_i)f(d_j)$. So both sides of the claim are the sum over all small rectangles.
+  *Step 1.* All squares of a division have sides parallel to the sides of the rectangle. Let $x$ be a point inside the rectangle that is not a corner of a square. Near $x$ each square that contains $x$ is a full disc or a half disc. The squares cover a disc around $x$ and do not overlap. So $x$ is an inner point of one square, or it lies on sides of exactly two squares, and these two sides are on the same line. In both cases all squares that contain $x$ have the same two directions of sides. For all points near $x$ the directions are the same as for $x$, because no other square comes near $x$. The inside of the rectangle without finitely many points is connected. So all squares have the same two directions. Now let $x$ be a point on a side of the rectangle that is not a corner of the rectangle or of a square. Near $x$ the rectangle is a half disc, so exactly one square contains $x$, and one of its sides lies on the side of the rectangle.
 
-  *Step 2.* The theorem holds. If $\frac ab$ is irrational, $a$ and $b$ are linearly independent over $\mathbb Q$. The space $V$ spanned by the finitely many coordinates has a basis that contains $a$ and $b$, and there is $f$ with $f(a)=1$ and $f(b)=-1$. Then $F=-1$ for the whole rectangle. But for a square with the side $c$ we have $F=f(c)^2\ge0$, a contradiction. Conversely, if $\frac ab=\frac pq$ with positive integers, $pq$ squares with the side $\frac ap=\frac bq$ fill the rectangle. $\blacksquare$
+  *Step 2.* If $V\subset\mathbb R$ is a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, if $f:V\to\mathbb Q$ is linear over $\mathbb Q$, and if a rectangle with the sides $c,d\in V$ gets the value $F=f(c)f(d)$, then the value of the whole rectangle is the sum of the values of the parts. Extend all sides of the parts to lines through the whole rectangle. This divides it, and each part, into a grid. For a grid with the column widths $c_i$ and the row heights $d_j$ we have $f\bigl(\sum c_i\bigr)f\bigl(\sum d_j\bigr)=\sum_{i,j}f(c_i)f(d_j)$. So both sides of the claim are the sum over all small rectangles.
+
+  *Step 3.* The theorem holds. If $\frac ab$ is irrational, $a$ and $b$ are linearly independent over $\mathbb Q$. The space $V$ spanned by the finitely many coordinates has a basis that contains $a$ and $b$, and there is $f$ with $f(a)=1$ and $f(b)=-1$. Then $F=-1$ for the whole rectangle. But for a square with the side $c$ we have $F=f(c)^2\ge0$, a contradiction. Conversely, if $\frac ab=\frac pq$ with positive integers, $pq$ squares with the side $\frac ap=\frac bq$ fill the rectangle. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -31,11 +33,26 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $V\subset\mathbb R$ be a vector space over $\mathbb Q$ that contains all coordinates of the corners
-    in the division, and let $f:V\to\mathbb Q$ be linear over $\mathbb Q$.
-  title: A new area
+  output: All squares of a division have sides parallel to the sides of the rectangle.
+  title: The squares are not turned
 - id: s2
+  output: If $V\subset\mathbb R$ is a vector space over $\mathbb Q$ that contains all coordinates of the corners
+    in the division, if $f:V\to\mathbb Q$ is linear over $\mathbb Q$, and if a rectangle with the sides $c,d\in
+    V$ gets the value $F=f(c)f(d)$, then the value of the whole rectangle is the sum of the values of the parts.
+  title: A new area
+  after:
+  - s1
+- id: s3
   output: The theorem holds.
   title: Conclusion
   after:
-  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Tilings/Squares.lean
+  declaration: Arche.Lessons.Tilings.Squares.dehn
+  scope: 'For a, b > 0, a rectangle with sides a and b has a division into finitely many squares (positive sides,
+    union the rectangle, disjoint interiors) exactly if a/b is rational. As in the prose: the grid of all extended
+    sides, the additive value f(c)f(d) for a rational-linear f on a subspace V of the reals that contains all coordinates,
+    a basis of V containing a and b, and pq squares for the converse. The certificate is only for
+    squares whose sides are parallel to those of the rectangle. That this is always so is step 1 of the prose, which
+    is not formalised.'

@@ -1,20 +1,17 @@
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.GroupTheory.Perm.Fin
 
 namespace Arche.Developments.ActionsCauchyRotatingTuples.Check01
 
-abbrev C (n : ℕ) := Multiplicative (Fin n)
-abbrev V := C 2 × C 2
+abbrev S := Equiv.Perm (Fin 3)
+def a : S := Equiv.swap 0 1
+def b : S := Equiv.swap 0 2
+def c : S := Equiv.swap 1 2
+def r : S := finRotate 3
 
-def roots (G : Type) [Group G] [Fintype G] [DecidableEq G] (p : ℕ) :=
-  Finset.univ.filter fun x : G => x ^ p = 1
-
-open Multiplicative in
 theorem certificate :
-    roots (C 6) 2 = {1, ofAdd 3} ∧ (roots (C 6) 2).card = 2 ∧
-    roots (C 6) 3 = {1, ofAdd 2, ofAdd 4} ∧ (roots (C 6) 3).card = 3 ∧
-    roots (C 4) 2 = {1, ofAdd 2} ∧ (roots (C 4) 2).card = 2 ∧
-    roots V 2 = Finset.univ ∧ (roots V 2).card = 4 := by decide
+    a * a * 1 = 1 ∧ r * r * r = 1 ∧
+    a * b * c = b ∧ a * b * c ≠ 1 ∧
+    a * b * r = 1 ∧ a * a * a = a ∧ a * a * a ≠ 1 := by decide
 
 #print axioms certificate
 

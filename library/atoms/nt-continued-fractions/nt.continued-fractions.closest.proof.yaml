@@ -1,0 +1,61 @@
+id: nt.continued-fractions.closest.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: Two errors that add up
+gist: Written with two neighbouring convergents, the errors of a fraction cannot cancel.
+body: |-
+  *The idea*
+
+  Two neighbouring convergents have the determinant $\pm1$, so every pair of integers is a combination of them with integer coefficients. The bound for $q$ decides the signs of the coefficients.
+
+  *The argument*
+
+  Put $\delta_k=q_k\alpha-p_k$.
+
+  *Step 1.* There are integers $u\ne0$ and $v$ with $p=up_k+vp_{k+1}$ and $q=uq_k+vq_{k+1}$, and if $v\ne0$, then $u$ and $v$ have opposite signs. By (a) of [[nt.approx.convergents]] the determinant $p_kq_{k+1}-p_{k+1}q_k$ is $1$ or $-1$, so there are such integers $u$ and $v$. If $u=0$, then $q=vq_{k+1}$, which is impossible for $0<q<q_{k+1}$. If $u$ and $v$ are both positive, then $q>q_{k+1}$. If both are negative, then $q<0$. So neither happens.
+
+  *Step 2.* We have $|q\alpha-p|\ge|\delta_k|$. The first step gives $q\alpha-p=u\delta_k+v\delta_{k+1}$. By (c) of [[nt.approx.convergents]] $\delta_k$ and $\delta_{k+1}$ have opposite signs. So $u\delta_k$ and $v\delta_{k+1}$ have the same sign, or $v=0$. In both cases
+  $$|q\alpha-p|=|u|\,|\delta_k|+|v|\,|\delta_{k+1}|\ge|\delta_k|.$$
+  This is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.closest
+requires:
+- atom: nt.continued-fractions.closest
+  capability: read
+  reason: Know which integers $p$ and $q$ are allowed.
+- atom: nt.approx.convergents
+  capability: apply
+  reason: Know the determinant of neighbours and the signs of their errors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $u\ne0$ and $v$ with $p=up_k+vp_{k+1}$ and $q=uq_k+vq_{k+1}$, and if $v\ne0$, then
+    $u$ and $v$ have opposite signs.
+  title: Write the fraction with two neighbours
+- id: s2
+  output: We have $|q\alpha-p|\ge|\delta_k|$.
+  title: The errors add up
+  after:
+  - s1
+hypotheses:
+- hypothesis: $1\le q<q_{k+1}$.
+  used_in:
+  - s1
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/Comparison.lean
+  declaration: Arche.Lessons.ContinuedFractions.Comparison.compare
+  scope: 'For every irrational number, every k ≥ 0, every integer u and every integer v with 0 < v < q_{k+1}: |v
+    α - u| ≥ |q_k α - p_k|. As in the prose, u and v are written with the two neighbouring convergents by the determinant,
+    and the three cases for the sign of the second coefficient are treated. In Lean p and q are stored with index
+    k+1.'

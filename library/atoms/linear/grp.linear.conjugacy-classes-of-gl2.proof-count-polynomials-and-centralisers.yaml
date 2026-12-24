@@ -173,3 +173,20 @@ source:
   first: 498
   last: 498
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyClassesOfGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyClassesOfGL2.conjugacyClasses
+  scope: 'For a finite field F with q elements, G = GL₂(F) and its conjugacy classes (Mathlib''s ConjClasses), by
+    the steps of the atom in order; a characteristic polynomial x² − sx + δ is recorded as the pair (s, δ) with
+    δ a unit. Step 1 is central, invariant, scalarCount and CentraliserOrdersInGL2.scalar (centrality of scalars
+    is computed directly, for the quoted grp.linear.centre-of-gl; the order of G is CentraliserOrdersInGL2.groupOrder).
+    Step 2, the core step, is samePolynomial: conjugates have equal trace (Matrix.trace_mul_comm) and determinant,
+    and two non-scalar elements with the same pair are conjugate by TwoByTwoNormalForm.conjugate, which composes
+    the two conjugations to the companion matrix (part 1 of the quoted grp.zoo.two-by-two-normal-form). Step 3 is
+    companion, everyPolynomial, labels (the bijection between classes of non-scalar elements and pairs) and otherCount
+    (q(q − 1)). Step 4 is pairRoots, splitRoot, rootInj, splitRoots, subsets, rowCount and sortPolynomials: polynomials
+    with a root correspond to one- and two-element subsets of the non-zero elements, and the rootless ones are counted
+    by subtraction; the counts with a division by 2 are stated doubled. Step 5 is upperPoly, diagonalNS, jordanNS,
+    scalarRoots, notDiagonal and representatives. Step 6 is sizes, from CentraliserOrdersInGL2.centraliserOrders.
+    Step 7 is total. The final declaration conjugacyClasses assembles them. No step is left out; the numerical check
+    after the proof is not formalised.'

@@ -1,0 +1,31 @@
+id: ana.interpolation.lorentz
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: The dual of the smaller Lorentz space
+gist: The bounded linear functionals on the Lorentz space with exponents p and 1 are given by the functions in the
+  weak space with the dual exponent.
+body: |-
+  Let $\mu$ be a $\sigma$-finite measure on $X$, let $1<p<\infty$ and $\frac1p+\frac1{p'}=1$. The functions have complex values. For $g\in L^{p',\infty}(\mu)$ we use the norm
+  $$|||g|||_{p',\infty}=\sup\Bigl\{\mu(E)^{-1/p}\int_E|g|\,d\mu:\ 0<\mu(E)<\infty\Bigr\}$$
+  of [[ana.interpolation.weak-inclusions]].
+
+  (a) For $f\in L^{p,1}(\mu)$ and $g\in L^{p',\infty}(\mu)$ the product $fg$ is integrable, and
+  $$\int|fg|\,d\mu\le|||g|||_{p',\infty}\,\|f\|_{p,1}.$$
+
+  (b) Let $\Lambda:L^{p,1}(\mu)\to\mathbb C$ be linear with $|\Lambda f|\le K\|f\|_{p,1}$ for all $f$ and some $K\ge0$. Then there is exactly one $g\in L^{p',\infty}(\mu)$ with
+  $$\Lambda f=\int fg\,d\mu\qquad\text{for all }f\in L^{p,1}(\mu).$$
+  The least possible $K$ is $|||g|||_{p',\infty}$.
+
+  So $(L^{p,1})^*=L^{p',\infty}$. The roles cannot simply be exchanged. In general the weak space has more bounded functionals than those given by functions in $L^{p',1}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.interpolation.weak-spaces
+  capability: read
+  reason: Know the two Lorentz spaces.
+- atom: ana.interpolation.weak-inclusions
+  capability: read
+  reason: Know the norm on a weak space that tests on sets.

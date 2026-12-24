@@ -1,0 +1,30 @@
+id: logic.termination.primitive
+kind: statement
+cluster: logic-termination
+status: draft
+title: Primitive recursion stays below the first limit
+gist: Every primitive recursive function is bounded by one of the first infinitely many functions of the hierarchy,
+  and the next function is above all of them.
+body: |-
+  Let $f_\alpha$ be the functions in [[logic.termination.fast-growing]].
+
+  (a) For every natural number $k$ the function $f_k$ is primitive recursive.
+
+  (b) For every primitive recursive $g:\mathbb N^r\to\mathbb N$ with $r\ge1$ there is a natural number $k$ with $g(x)<f_k(\max(x_1,\ldots,x_r))$ for all $x\in\mathbb N^r$ with $\max(x_1,\ldots,x_r)\ge2$.
+
+  (c) The function $f_\omega$ dominates every primitive recursive function $g:\mathbb N\to\mathbb N$. It is not primitive recursive.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.termination.fast-growing
+  capability: read
+  reason: Know the hierarchy.
+- atom: logic.diagonal.computable
+  capability: read
+  reason: Know primitive recursive functions.
+relations:
+- relation: same-idea-as
+  target: logic.diagonal.ackermann
+  reason: There the bound is a row of Ackermann's function.

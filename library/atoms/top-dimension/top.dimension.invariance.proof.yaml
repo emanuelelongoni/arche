@@ -1,0 +1,74 @@
+id: top.dimension.invariance.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: A small cube keeps its dimension
+gist: A compact cube inside the open set is mapped homeomorphically to a set in the other space, and dimensions
+  can be compared.
+body: |-
+  *The idea*
+
+  The dimension does not change under homeomorphisms, and it is $n$ for a cube with $n$ coordinates.
+
+  *The argument*
+
+  *Step 1.* If a subset $Y$ of $\mathbb R^n$ contains a nonempty open set, then $\dim Y=n$. The set $Y$ contains a cube $Q$ that is homeomorphic to $[0,1]^n$. By [[top.dimension.subspace]] $\dim Q\le\dim Y\le\dim\mathbb R^n$. Here $\dim Q=n$ by [[top.dimension.lebesgue]], and $\dim\mathbb R^n=n$ by [[top.dimension.sum]].
+
+  *Step 2.* If $U\subseteq\mathbb R^n$ is open and not empty and $f:U\to\mathbb R^m$ is continuous and injective, then $n\le m$. Let $Q\subseteq U$ be a closed cube with inner points. It is compact. So $f$ maps closed subsets of $Q$ to compact and hence closed sets, and $Q\to f(Q)$ is a homeomorphism. By the first step $n=\dim Q=\dim f(Q)$. By [[top.dimension.subspace]] $\dim f(Q)\le\dim\mathbb R^m=m$.
+
+  *Step 3.* If $\mathbb R^n$ and $\mathbb R^m$ are homeomorphic, then $n=m$. Apply the second step to the homeomorphism and to its inverse. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.invariance
+requires:
+- atom: top.dimension.invariance
+  capability: read
+  reason: Know the three assertions.
+- atom: top.dimension.lebesgue
+  capability: apply
+  reason: Know the dimension of a cube.
+- atom: top.dimension.sum
+  capability: apply
+  reason: Know the dimension of the space of $n$ coordinates.
+- atom: top.dimension.subspace
+  capability: apply
+  reason: Bound the dimension of a subset.
+- atom: top.compact.eg-circle
+  capability: recognise
+  reason: See why compactness is needed for the inverse map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a subset $Y$ of $\mathbb R^n$ contains a nonempty open set, then $\dim Y=n$.
+  title: Subsets with an inner point
+- id: s2
+  output: If $U\subseteq\mathbb R^n$ is open and not empty and $f:U\to\mathbb R^m$ is continuous and injective,
+    then $n\le m$.
+  title: Injective maps
+  after:
+  - s1
+- id: s3
+  output: If $\mathbb R^n$ and $\mathbb R^m$ are homeomorphic, then $n=m$.
+  title: Homeomorphic spaces
+  after:
+  - s2
+hypotheses:
+- hypothesis: U is open and not empty
+  used_in:
+  - s2
+- hypothesis: f is continuous and injective
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Invariance.lean
+  declaration: Arche.Lessons.CoveringDimension.Invariance.invariance
+  scope: 'Parts (a), (b) and (c) for all n, m >= 0, by the three steps of the prose: a cube in the open set, its
+    homeomorphic image, and the monotonicity of dimension. The curve from [0,1] onto the square is included. That
+    the word "injective" is needed in (b) is shown by the first coordinate of the plane, because the curve is not
+    a counterexample to (b) without this word. No library version of invariance of domain or of dimension is used.'

@@ -1,0 +1,26 @@
+id: top.dimension.sum
+kind: statement
+cluster: top-dimension
+status: draft
+title: The countable sum theorem
+gist: Countably many closed pieces do not make a space of a larger dimension than the pieces.
+body: |-
+  Let $X$ be a metric space and $n\ge-1$. Let $A_1,A_2,\ldots$ be closed subsets of $X$ with the union $X$ and $\dim A_j\le n$ for all $j$. Then $\dim X\le n$.
+
+  For example $\dim\mathbb R^n=n$, because $\mathbb R^n$ is a union of countably many cubes [[top.dimension.lebesgue]].
+
+  The pieces must be closed: see [[top.dimension.false-union]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.lebesgue
+  capability: read
+  reason: Know the dimension of a cube, for the example.
+- atom: top.dimension.false-union
+  capability: recognise
+  reason: See why the pieces must be closed.
+- atom: top.dimension.covering
+  capability: read
+  reason: Know shrinkings of order at most $n+1$.

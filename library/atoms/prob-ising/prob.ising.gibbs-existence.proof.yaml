@@ -1,0 +1,83 @@
+id: prob.ising.gibbs-existence.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Monotone limits of products of spins
+gist: Averages of products of spins fall when the box grows, and all local functions are combinations of such products.
+body: |-
+  *The idea*
+
+  For products of spins the averages are monotone in the box. The rest is linear algebra on finitely many spins.
+
+  *The argument*
+
+  *Step 1.* For each local $f$ the limit $L(f)=\lim\langle f\rangle^+_{\Lambda_n,\beta}$ exists. Let $f$ depend on the spins in $A$. The indicator of a configuration $\varepsilon$ on $A$ is $\prod_{x\in A}\frac{1+\varepsilon_x\sigma_x}2$. So $f$ is a linear combination of the products $\sigma^B$ with $B\subseteq A$. By part (a) of [[prob.ising.phase-transition]] $\langle\sigma^B\rangle^+_{\Lambda_n,\beta}$ does not increase with $n$, as soon as $B\subseteq\Lambda_n$. By [[prob.ising.griffiths]] it is at least $0$. So it has a limit.
+
+  *Step 2.* There is exactly one probability measure $\mu^+$ with $\mu^+(f)=L(f)$ for all local $f$. For finite $A$ and $\varepsilon:A\to\{1,-1\}$ let $p_A(\varepsilon)$ be the value of $L$ at the indicator of $\varepsilon$. It is at least $0$. The limit is linear and $L(1)=1$. So $p_A$ is a probability, and the $p_A$ fit together, since the indicator of $\varepsilon$ is the sum of the indicators of its extensions to a larger set. By [[prob.ising.consistent]] there is exactly one measure $\mu^+$ with these values on the cylinders. Every local function is a linear combination of indicators of cylinders.
+
+  *Step 3.* The measure $\mu^+$ is a Gibbs measure. Let $\Lambda$ be finite, let $f$ be local and $g(\eta)=\langle f\rangle^\eta_{\Lambda,\beta}$, which is local too. For all $n$ with $\Lambda\subseteq\Lambda_n$ we have $\langle f\rangle^+_{\Lambda_n,\beta}=\langle g\rangle^+_{\Lambda_n,\beta}$ by [[prob.ising.gibbs-measures]]. In the limit $\mu^+(f)=\mu^+(g)$.
+
+  *Step 4.* The limits for minus boundary conditions define a Gibbs measure $\mu^-$ with $\mu^-(f)=\mu^+(\hat f)$ for local $f$, and $\mu^+$ and $\mu^-$ do not change under translations. If all spins and all boundary spins change their signs, the weights stay the same. So $\langle f\rangle^-_{\Lambda_n,\beta}=\langle\hat f\rangle^+_{\Lambda_n,\beta}$. This has the limit $\mu^+(\hat f)$. So $\mu^-$ exists and is the image of $\mu^+$ under $\sigma\mapsto-\sigma$. It satisfies the condition for Gibbs measures, since $\langle f\rangle^{-\eta}_{\Lambda,\beta}=\langle\hat f\rangle^\eta_{\Lambda,\beta}$. Now let $v\in\mathbb Z^d$, and let $k$ be the largest absolute value of its coordinates. For $B\subset\mathbb Z^d$ finite and $n$ large we have $\Lambda_{n-k}\subseteq\Lambda_n+v\subseteq\Lambda_{n+k}$ and $B+v\subseteq\Lambda_{n-k}$. By part (a) of [[prob.ising.phase-transition]] the average of $\sigma^{B+v}$ for $\Lambda_n+v$ lies between those for $\Lambda_{n+k}$ and $\Lambda_{n-k}$, so it tends to $\mu^+(\sigma^{B+v})$. But it is equal to the average of $\sigma^B$ for $\Lambda_n$, which tends to $\mu^+(\sigma^B)$. So the two limits are equal. By linearity $\mu^+$ gives the same value to a local function and to its translate, and by uniqueness $\mu^+$ does not change under translations. The same follows for $\mu^-$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.gibbs-existence
+requires:
+- atom: prob.ising.phase-transition
+  capability: apply
+  reason: The averages of products of spins do not increase when the set grows.
+- atom: prob.ising.griffiths
+  capability: apply
+  reason: These averages are at least 0, so the limits exist.
+- atom: prob.ising.consistent
+  capability: apply
+  reason: Turn the limits of the probabilities into a measure.
+- atom: prob.ising.gibbs-measures
+  capability: apply
+  reason: Finite boxes satisfy the condition for smaller sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each local $f$ the limit $L(f)=\lim\langle f\rangle^+_{\Lambda_n,\beta}$ exists.
+  title: Limits exist
+- id: s2
+  output: There is exactly one probability measure $\mu^+$ with $\mu^+(f)=L(f)$ for all local $f$.
+  title: A measure
+  after:
+  - s1
+- id: s3
+  output: The measure $\mu^+$ is a Gibbs measure.
+  title: The condition for Gibbs measures
+  after:
+  - s2
+- id: s4
+  output: The limits for minus boundary conditions define a Gibbs measure $\mu^-$ with $\mu^-(f)=\mu^+(\hat f)$
+    for local $f$, and $\mu^+$ and $\mu^-$ do not change under translations.
+  title: Minus, and translations
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\beta\ge0$
+  used_in:
+  - s1
+  - s4
+  note: So the inequalities of Griffiths apply.
+- hypothesis: The boundary spins are $1$
+  used_in:
+  - s1
+  note: For general boundary conditions the limit need not exist.
+lean:
+  path: lean/Arche/Lessons/IsingModel/GibbsExistence.lean
+  declaration: Arche.Lessons.IsingModel.GibbsExistence.existence
+  scope: 'The full statement, for every d: existence, the Gibbs condition and uniqueness of the plus and of the
+    minus measure, the relation by the change of all signs, and invariance under all translations. The four steps
+    are those of the prose: products of spins have monotone limits, the limits of the probabilities of cylinders
+    fit together, the condition for finite boxes passes to the limit (Gibbs.lean, theorem `boxes`), and the boxes
+    moved by v lie between two boxes. The definitions of local functions and Gibbs measures are in Gibbs.lean.'

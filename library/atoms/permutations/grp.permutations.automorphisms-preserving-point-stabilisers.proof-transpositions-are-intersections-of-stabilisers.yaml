@@ -117,3 +117,13 @@ references:
 source:
   path: library/migration/source/blueprint/grp.permutations.yaml
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.stabilizerIntersections
+  scope: Proves both parts for Perm (Fin n) and every n, by the steps of the atom in order. Step 1 is conjugationMapsPointStabilizer.
+    Step 2 is AutOfSn.smallDegreeIdentity. Step 3 is the transport block of preservingPointStabilizerIsInner. Step
+    4 is pointStabilizerInjective and the construction of the bijection of the points. Step 5, the core step, is
+    offPair, which shows that the permutations fixing every point other than a and b are 1 and swap a b, followed
+    by the blocks mem, intersection and swaps, which carry that intersection over and identify the image of swap
+    a b. Step 6 uses swap_apply_apply, Equiv.Perm.closure_isSwap and MonoidHom.eqOn_closure. No step is left out.
+    The statement's declaration pointStabilizerAutomorphisms is a projection of this one.

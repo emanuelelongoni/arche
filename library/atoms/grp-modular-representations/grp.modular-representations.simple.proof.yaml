@@ -18,9 +18,9 @@ body: |-
 
   *Step 2.* The dimension of $A/S(A)$ is the number of simple $A$-modules. Let $J$ be the radical of $A$. By [[ring.noncomm.radical-algebra]] it is nilpotent, and $A/J$ is semisimple. By [[ring.noncomm.wedderburn]] $A/J\cong M_{n_1}(K)\times\cdots\times M_{n_k}(K)$, where $k$ is the number of simple $A/J$-modules. These are the simple $A$-modules, since $J$ acts as $0$ on them. The division rings are $K$, because they have finite dimension over the algebraically closed field $K$. In $M_n(K)$ the space $[M_n(K),M_n(K)]$ consists of all matrices of trace $0$, since it contains the matrix units $E_{ij}$ and the $E_{ii}-E_{jj}$ with $i\ne j$. For $c=\operatorname{tr}x$ we have $x\equiv cE_{11}$, so $x^{p^n}\equiv c^{p^n}E_{11}$ modulo commutators by the first step. So $S(M_n(K))$ is the set of the matrices of trace $0$ too, and the quotient has the dimension $1$. In a product of rings commutators and powers are formed in each factor, so $\dim(A/J)/S(A/J)=k$. Finally $x\in S(A)$ exactly if the image of $x$ in $A/J$ lies in $S(A/J)$. For if $x^{p^n}=c+j$ with $c\in[A,A]$ and $j\in J$, then $x^{p^{n+r}}\equiv c^{p^r}+j^{p^r}$, and for large $r$ this is in $[A,A]$. So $\dim A/S(A)=k$.
 
-  *Step 3.* Let $A=K[G]$. The classes of the $p$-regular elements span $A/S(A)$, and conjugate elements have the same class. We have $hgh^{-1}-g=(hg)h^{-1}-h^{-1}(hg)$. Every $g\in G$ is $g=us=su$, where $s$ is $p$-regular and the order of $u$ is a power $p^n$, because the order of $g$ is a product of a power of $p$ and a number prime to $p$. As $g$ and $s$ commute, $(g-s)^{p^n}=g^{p^n}-s^{p^n}=0$. So $g-s\in S(A)$.
+  *Step 3.* For $A=K[G]$ the classes of the $p$-regular elements span $A/S(A)$, and conjugate elements have the same class. We have $hgh^{-1}-g=(hg)h^{-1}-h^{-1}(hg)$. Every $g\in G$ is $g=us=su$, where $s$ is $p$-regular and the order of $u$ is a power $p^n$, because the order of $g$ is a product of a power of $p$ and a number prime to $p$. As $g$ and $s$ commute, $(g-s)^{p^n}=g^{p^n}-s^{p^n}=0$. So $g-s\in S(A)$.
 
-  *Step 4.* Let $g_1,\ldots,g_r$ represent the conjugacy classes of $p$-regular elements. If $x=\sum_ia_ig_i\in S(A)$, all $a_i$ are $0$. Choose $n$ such that $x^{p^n}\in[A,A]$ and $g_i^{p^n}=g_i$ for all $i$. This is possible, because $p$ is invertible modulo the order of each $g_i$, and arbitrarily large $n$ have the second property. By the first step $\sum_ia_i^{p^n}g_i\in[A,A]$. In every element of $[A,A]$ the coefficients of the elements of one conjugacy class have the sum $0$, because $gh$ and $hg$ are conjugate. So $a_i^{p^n}=0$. By the third step $\dim A/S(A)=r$, and by the second step $r=k$. $\blacksquare$
+  *Step 4.* If $g_1,\ldots,g_r$ represent the conjugacy classes of $p$-regular elements and $x=\sum_ia_ig_i\in S(A)$, then all $a_i$ are $0$. Choose $n$ such that $x^{p^n}\in[A,A]$ and $g_i^{p^n}=g_i$ for all $i$. This is possible, because $p$ is invertible modulo the order of each $g_i$, and arbitrarily large $n$ have the second property. By the first step $\sum_ia_i^{p^n}g_i\in[A,A]$. In every element of $[A,A]$ the coefficients of the elements of one conjugacy class have the sum $0$, because $gh$ and $hg$ are conjugate. So $a_i^{p^n}=0$. By the third step $\dim A/S(A)=r$, and by the second step $r=k$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -48,12 +48,14 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $A=K[G]$.
+  output: 'For $A=K[G]$ the classes of the $p$-regular elements span $A/S(A)$, and conjugate elements have the same
+    class.'
   title: Every group element is equivalent to a p-regular one
   after:
   - s1
 - id: s4
-  output: Let $g_1,\ldots,g_r$ represent the conjugacy classes of $p$-regular elements.
+  output: 'If $g_1,\ldots,g_r$ represent the conjugacy classes of $p$-regular elements and $x=\sum_ia_ig_i\in
+    S(A)$, then all $a_i$ are $0$.'
   title: Classes of p-regular elements are independent
   after:
   - s1

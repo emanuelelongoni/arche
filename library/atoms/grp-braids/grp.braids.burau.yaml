@@ -3,8 +3,8 @@ kind: statement
 cluster: grp-braids
 status: draft
 title: The Burau representation
-gist: Matrices with a variable represent the braid group, and a determinant made from them does not change when
-  a strand is added with one crossing.
+gist: Matrices with a variable represent the braid group, and a determinant made from them, divided by the right
+  factors, does not change when a strand is added with one crossing.
 body: |-
   Let $\Lambda=\mathbb Z[t,t^{-1}]$. For $1\le i\le n-1$ let $B(\sigma_i)$ be the $n\times n$ matrix that is the unit matrix except for the rows and columns $i$ and $i+1$, where it has the block $\begin{pmatrix}0&1\\t&1-t\end{pmatrix}$.
 
@@ -16,7 +16,7 @@ body: |-
 
   (c) For $\beta,\gamma\in B_n$ we have $P_{\gamma\beta\gamma^{-1}}=P_\beta$. If $\beta\in B_n$ is regarded as an element of $B_{n+1}$, then
   $$P_{\beta\sigma_n}=P_\beta,\qquad P_{\beta\sigma_n^{-1}}=t^{-1}P_\beta.$$
-  So $t^{-(e(\beta)-n+1)/2}P_\beta$ does not change under these operations.
+  To remove the factor $t^{-1}$, let $s$ be a variable with $t=s^2$. Then the Laurent polynomial $s^{-(e(\beta)-n+1)}P_\beta(s^2)$ in $s$ does not change under these operations. Odd powers of $s$ can occur: for $\beta=\sigma_1^2\in B_2$ we have $P_\beta=1-t$, and the expression is $s^{-1}-s$.
 
   By the theorem of Markov, which is quoted in [[grp.braids.markov]], (c) shows that $P_\beta$ depends, up to powers of $t$, only on the link that is obtained by closing $\beta$. It is the *Alexander polynomial* of this link. That it agrees with the definition by the group of the link is not proved here.
 source:

@@ -145,3 +145,19 @@ source:
   first: 731
   last: 731
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/CentraliserAsWreath.lean
+  declaration: Arche.Lessons.Products.CentraliserAsWreath.permuteCyclesAndRotateThemGeneral
+  scope: All seven steps are formalised for an arbitrary permutation of a finite type and follow the prose. Step
+    1 is orbitChart, orbitChart_read, numbered and coordinates, which split the points into the orbits of the powers
+    of τ, choose a base point in each, identify each orbit with the residues modulo its length, number the orbits
+    of each length and prove that τ adds 1; the cycle decomposition quoted by the prose is taken from Mathlib as
+    MulAction.selfEquivSigmaOrbits, MulAction.orbitZPowersEquiv and MulAction.zpow_smul_mod_minimalPeriod, and multiplicity_eq
+    relates the orbit counts to the cycle type. Step 2 is act, with the explicit inverse, and wellDefined. Step
+    3 is phi. Step 4 is injective, reading the kernel at the base points. Step 5 is advance and surjective, with
+    commutation with powers, the image of a whole cycle, equality of lengths, injectivity of the shuffle of cycles
+    on a finite set, and the recovery of the rotations. Step 6 is order, counting functions and permutations through
+    the isomorphism. Step 7 is rotate, cycle, rotations and twoSubgroups. The declarations centralMap, cycleMap
+    and transport carry the conclusions from the coordinate model back to τ. Mathlib's results on the centraliser
+    of a permutation and its order are not used. The alternative finish by comparing orders, given as a remark,
+    is not in the file.

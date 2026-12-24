@@ -1,0 +1,39 @@
+id: nt.elementary-primes.false-divisors.witness
+kind: witness
+cluster: nt-elementary-primes
+status: draft
+title: Most numbers have far fewer divisors
+gist: The average is produced by a few numbers with very many divisors.
+body: |-
+  A number with $\Omega(n)$ prime factors, counted with multiplicity, has at most $2^{\Omega(n)}$ divisors. Every divisor is the product of some of these factors. By part (c) of [[nt.elementary-primes.hardy-ramanujan]] with $\varepsilon=\frac15$ the share of the $n\le x$ with $\Omega(n)>\frac65\ln\ln x$ tends to $0$. For all other $n\le x$
+  $$\tau(n)\le2^{\frac65\ln\ln x}=(\ln x)^{\frac65\ln2}<(\ln x)^{0.84}$$
+  if $x>e$, because $\frac65\ln2=0.831\ldots$. For large $x$ this is less than $\frac12\ln x$. So the share of the $n\le x$ with $\tau(n)\ge\frac12\ln x$ tends to $0$, and the claim is false.
+
+  *What is true*
+
+  By [[nt.functions.divisor-average-hyperbola]] the average of $\tau(n)$ over $n\le x$ is $\ln x$ up to a bounded error. So the few exceptional numbers must have very many divisors. In the same way one obtains for every $\varepsilon>0$ that $\tau(n)$ lies between $(\ln x)^{(1-\varepsilon)\ln2}$ and $(\ln x)^{(1+\varepsilon)\ln2}$ for almost all $n\le x$, since $\tau(n)\ge2^{\omega(n)}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.elementary-primes.false-divisors
+requires:
+- atom: nt.elementary-primes.false-divisors
+  capability: read
+  reason: Know the claim.
+- atom: nt.elementary-primes.hardy-ramanujan
+  capability: apply
+  reason: Know how many prime factors most numbers have.
+- atom: nt.functions.divisor-average-hyperbola
+  capability: read
+  reason: Compare the typical number of divisors with the average.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/FalseDivisors.lean
+  declaration: Arche.Lessons.ElementaryPrimes.FalseDivisors.false_divisors
+  scope: 'The negation of the claim with its quantifiers as stated, and the stronger fact that the share of the
+    n ≤ x with at least ½ ln x divisors tends to 0. The proof is that of the prose: τ(n) ≤ 2^{Ω(n)} and part (c)
+    of the theorem of Hardy and Ramanujan with ε = 1/5. The two-sided bound for almost all n under "What is true"
+    is the theorem typical in the same file; the remark on the average is not part of it.'

@@ -1,0 +1,17 @@
+id: prob.ising.false-finite
+kind: refuted-claim
+cluster: prob-ising
+status: draft
+title: Can a finite box have a phase transition?
+gist: On a large box the magnet seems to change its state suddenly at a certain temperature.
+body: 'There are a finite graph and a number $\beta_0>0$ at which the Ising model has a phase transition in zero
+  field. This means: at $\beta=\beta_0$, $h=0$ the function $\log Z(\beta,h)$ is not real analytic, or for some
+  vertex $x$ the mean spin $\langle\sigma_x\rangle$, as a function of $h$, is not continuous at $h=0$.'
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know the Ising model on a finite graph with inverse temperature and field.

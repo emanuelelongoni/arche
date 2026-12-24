@@ -1,0 +1,24 @@
+id: ana.complex-dynamics.mandelbrot
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: The parameters with a bounded critical orbit
+gist: For the maps z squared plus c the number 2 decides whether the orbit of 0 is bounded.
+body: |-
+  For $c\in\mathbb C$ let $f_c(z)=z^2+c$. The *Mandelbrot set* $\mathcal M$ is the set of all $c\in\mathbb C$ for which the orbit $0,\ f_c(0)=c,\ f_c^2(0)=c^2+c,\ldots$ of $0$ is bounded.
+
+  (a) If $|z|>2$ and $|z|\ge|c|$, then $|f_c^n(z)|\to\infty$.
+
+  (b) $\mathcal M$ is the set of all $c$ with $|f_c^n(0)|\le2$ for all $n\ge1$. It is compact and contained in the disc $|c|\le2$.
+
+  (c) $\mathcal M\cap\mathbb R=[-2,\frac14]$.
+
+  (d) $\mathbb C\setminus\mathcal M$ is connected.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.fatou-julia
+  capability: read
+  reason: Know the set of bounded orbits.

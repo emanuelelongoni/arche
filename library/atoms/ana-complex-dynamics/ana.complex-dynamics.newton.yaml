@@ -1,0 +1,28 @@
+id: ana.complex-dynamics.newton
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: Newton's method for a quadratic polynomial
+gist: Newton's method finds the closer one of the two zeros, and it fails exactly on the line between them.
+body: |-
+  Let $a\ne b$ be complex numbers and $P(z)=(z-a)(z-b)$. For $z\ne\frac{a+b}2$ let
+  $$N(z)=z-\frac{P(z)}{P'(z)}=\frac{z^2-ab}{2z-a-b}.$$
+  Let $z_0\in\mathbb C$ and $z_{n+1}=N(z_n)$, as long as $z_n\ne\frac{a+b}2$.
+
+  (Cayley)
+
+  (a) If $|z_0-a|<|z_0-b|$, then all $z_n$ are defined and $z_n\to a$. If $|z_0-a|>|z_0-b|$, then all $z_n$ are defined and $z_n\to b$.
+
+  (b) If $|z_0-a|=|z_0-b|$, then all $z_n$ that are defined lie on the line of the points with equal distances from $a$ and $b$. If all $z_n$ are defined, the sequence has no limit in $\mathbb C$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.eg-squares
+  capability: recognise
+  reason: Know the dynamics of the square map.
+relations:
+- relation: contrasts-with
+  target: ana.deriv.newton
+  reason: There the convergence is shown only near a zero, here for every starting point outside of one line.

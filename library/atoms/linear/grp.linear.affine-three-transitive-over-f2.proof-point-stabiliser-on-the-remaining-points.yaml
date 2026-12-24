@@ -113,3 +113,13 @@ source:
   first: 553
   last: 553
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/AffineThreeTransitive.lean
+  declaration: Arche.Lessons.Linear.AffineThreeTransitive.pointStabiliser
+  scope: All four steps are formalised on the same route. Step 1 is the lemma independent, which runs through the
+    four pairs of coefficients after LinearIndependent.pair_iff. Step 2 is linearPart; where the prose quotes transitivity
+    of the general linear group on independent pairs, the file identifies the two spanned planes by their bases
+    (Module.Basis.span, Module.Basis.equiv) and extends that to the whole space by Submodule.exists_linearEquiv_restrict_eq.
+    Step 3 forms the differences and uses the map throughZero of the file AffineTwoTransitive. Step 4 cancels two
+    copies of the translation vector and then uses the quadruples (0, e1, e2, e1 + e2) and (0, e1, e2, e3). The
+    remark in the language of point stabilisers is not formalised.

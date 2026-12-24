@@ -1,0 +1,66 @@
+id: nt.continued-fractions.e.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: Three families of integrals
+gist: Small integrals satisfy the same recursion as the errors of the convergents, so they are these errors.
+body: |-
+  *The idea*
+
+  Take the digits of the claim and compute the numbers $p_k$ and $q_k$ from them. It must be shown that $q_ke-p_k$ tends to $0$. These numbers turn out to be integrals of small functions. The proof goes back to Hermite, and in this form to Henry Cohn.
+
+  *The argument*
+
+  For $n\ge0$ let
+  $$A_n=\int_0^1\frac{x^n(x-1)^n}{n!}e^xdx,\quad B_n=\int_0^1\frac{x^{n+1}(x-1)^n}{n!}e^xdx,\quad C_n=\int_0^1\frac{x^n(x-1)^{n+1}}{n!}e^xdx.$$
+
+  *Step 1.* For $n\ge1$ we have $A_n=-B_{n-1}-C_{n-1}$ and $B_n=-2nA_n+C_{n-1}$, and for $n\ge0$ we have $C_n=B_n-A_n$. The last relation follows from $x^n(x-1)^{n+1}=x^{n+1}(x-1)^n-x^n(x-1)^n$. For the first one integrate the derivative of $\frac{x^n(x-1)^n}{n!}e^x$. It is
+  $$\Bigl(\frac{x^n(x-1)^n}{n!}+\frac{x^{n-1}(x-1)^n}{(n-1)!}+\frac{x^n(x-1)^{n-1}}{(n-1)!}\Bigr)e^x,$$
+  and the integral is $0$, because the function is $0$ at both ends. So $A_n+C_{n-1}+B_{n-1}=0$. In the same way the integral of the derivative of $\frac{x^n(x-1)^{n+1}}{n!}e^x$ is $0$. With $x^{n-1}(x-1)^{n+1}=x^n(x-1)^n-x^{n-1}(x-1)^n$ this gives
+  $$C_n+(2n+1)A_n-C_{n-1}=0.$$
+  Insert $C_n=B_n-A_n$.
+
+  *Step 2.* For the digits $a_k$ of the claim and their $p_k$ and $q_k$, the numbers $D_k=q_ke-p_k$ are $D_{3n}=-C_n$ for $n\ge0$ and $D_{3n-2}=A_n$, $D_{3n-1}=-B_n$ for $n\ge1$. We have $D_{-1}=-1$ and $D_0=e-2$, and $D_{k+1}=a_{k+1}D_k+D_{k-1}$. From $B_0=\int_0^1xe^xdx=1$ and $A_0=e-1$ we get $C_0=2-e$. So $D_{-1}=-B_0$ and $D_0=-C_0$. By the first step, for $n\ge1$,
+  $$\begin{aligned}A_n&=1\cdot(-C_{n-1})+(-B_{n-1}),\\-B_n&=2n\cdot A_n+(-C_{n-1}),\\-C_n&=1\cdot(-B_n)+A_n.\end{aligned}$$
+  These are the recursions for $D_{3n-2}$, $D_{3n-1}$ and $D_{3n}$ with the factors $a_{3n-2}=1$, $a_{3n-1}=2n$ and $a_{3n}=1$. So the claim follows by induction.
+
+  *Step 3.* The fractions $\frac{p_k}{q_k}$ converge to $e$, so the $a_k$ are the partial quotients of $e$. On the interval from $0$ to $1$ the factors $x$ and $x-1$ have absolute value at most $1$. So $|A_n|,|B_n|,|C_n|\le\frac e{n!}$. By the second step $D_k\to0$, and $\bigl|e-\frac{p_k}{q_k}\bigr|=\frac{|D_k|}{q_k}\to0$. By [[nt.continued-fractions.every-sequence]] the limit is irrational and has the partial quotients $a_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.e
+requires:
+- atom: nt.continued-fractions.e
+  capability: read
+  reason: Know the pattern of the digits.
+- atom: nt.continued-fractions.every-sequence
+  capability: apply
+  reason: Conclude from the limit of the fractions to the partial quotients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ we have $A_n=-B_{n-1}-C_{n-1}$ and $B_n=-2nA_n+C_{n-1}$, and for $n\ge0$ we have $C_n=B_n-A_n$.
+  title: Three relations between the integrals
+- id: s2
+  output: For the digits $a_k$ of the claim and their $p_k$ and $q_k$, the numbers $D_k=q_ke-p_k$ are $D_{3n}=-C_n$
+    for $n\ge0$ and $D_{3n-2}=A_n$, $D_{3n-1}=-B_n$ for $n\ge1$.
+  title: The integrals are the errors
+  after:
+  - s1
+- id: s3
+  output: The fractions $\frac{p_k}{q_k}$ converge to $e$, so the $a_k$ are the partial quotients of $e$.
+  title: The fractions converge to e
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/Euler.lean
+  declaration: Arche.Lessons.ContinuedFractions.Euler.euler
+  scope: The number e, equal to the sum of the 1/k!, is irrational, with a_0 = 2 and a_{3m-2} = 1, a_{3m-1} = 2m,
+    a_{3m} = 1 for every m ≥ 1. The three families of integrals, their relations from two vanishing boundary terms,
+    the identification with q_k e - p_k by induction, and the bound e/n! are proved as in the prose, and the theorem
+    on every sequence of digits gives the end. That e is the sum of the series is Mathlib's.

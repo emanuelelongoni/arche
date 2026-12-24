@@ -1,0 +1,32 @@
+id: x.ana.unbounded.string
+kind: problem
+cluster: ana-unbounded
+status: draft
+title: The operator of the second derivative with fixed ends
+gist: The vibrating string with fixed ends as a self-adjoint operator, and the best constant in an inequality.
+body: |-
+  Let $H=L^2(0,1)$, and let $W$ be the space $W(I)$ of [[ana.unbounded.momentum]] for $I=(0,1)$. Let
+  $$Au=-u'',\qquad D(A)=\{u\in W:u'\in W,\ u(0)=u(1)=0\}.$$
+
+  (a) Show that $A$ is self-adjoint.
+
+  (b) Show that $H$ has an orthonormal basis of eigenvectors of $A$, and find the eigenvalues.
+
+  (c) Show that $\int_0^1|u'|^2\ge\pi^2\int_0^1|u|^2$ for all $u\in D(A)$. When does equality hold?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.momentum
+  capability: read
+  reason: Know the space $W(0,1)$ and the derivative of its elements.
+exercises:
+- atom: ana.unbounded.self-adjoint
+  capability: select
+- atom: ana.unbounded.resolvent
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- length

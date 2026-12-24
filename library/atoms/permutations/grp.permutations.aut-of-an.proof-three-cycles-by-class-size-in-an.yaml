@@ -146,3 +146,18 @@ source:
   first: 795
   last: 795
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutByThreeCycles.lean
+  declaration: Arche.Lessons.Permutations.AutByThreeCycles.alternatingByThreeCycles
+  scope: 'Proves parts 1 to 3 for alternatingGroup (Fin n), by the steps of the atom in order; r is restriction,
+    which is MulAut.conjNormal. Step 1 is restriction with restriction_apply. Step 2 is AutOfSn.alternatingConjugationInjective,
+    through the centraliser, for n at least 4. Step 3, the core step, is preservesThree, with the two cases of the
+    prose: in degrees 4 and 5 the order of the image and the small-degree part of orderThreeCompareCounts; from
+    degree 7, unsplit shows that the permutations of type 3^k form one conjugacy class of the alternating group,
+    using Mathlib''s Equiv.Perm.OnCycleFactors centralizer_le_alternating_iff for the quoted splitting criterion,
+    and then transportClass on the alternating group, classCardOfShape and onlyOne force k = 1 by the comparison
+    of class sizes. Step 4 is the alternating group case of AutPreservingThreeCycles.overlapInTwoPoints, giving
+    bijectivity and n! automorphisms. Step 5 is innerIndex: the inner automorphisms are the image of the alternating
+    group, of index 2, and an odd permutation does not give an inner automorphism. Step 6 is generator and degreeThree,
+    which determine an automorphism of A_3 by the image of the generator, and the last block for degrees at most
+    2. No step is left out.'

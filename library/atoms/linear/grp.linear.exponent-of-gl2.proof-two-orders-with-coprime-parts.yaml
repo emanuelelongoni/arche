@@ -112,3 +112,14 @@ source:
   first: 502
   last: 502
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/ElementOrdersInGL2.lean
+  declaration: Arche.Lessons.Linear.ElementOrdersInGL2.exponentOfGL2
+  scope: 'For a finite field F with q elements and characteristic p, by the steps of the atom in order. Step 1 is
+    the lemma lcm (Mathlib''s Monoid.order_dvd_exponent and Monoid.exponent_dvd_of_forall_pow_eq_one for the quoted
+    grp.foundations.exponent-and-element-orders). In the final declaration exponentOfGL2: step 2 is the block upper,
+    from elementOrders; step 3 is the block large, a generator of the cyclic centraliser from NonsplitTorus.existence
+    and cyclic; step 4 is the block small, the matrix with rows (1, 1), (0, 1) through case 3 of elementOrders;
+    step 5, the core step, is the block lower, by coprimality of p and q² − 1 (Nat.Coprime.mul_dvd_of_dvd_of_dvd);
+    step 6 is Nat.dvd_antisymm; step 7 is the closing contradiction from the two strict inequalities. No step is
+    left out.'

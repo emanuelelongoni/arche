@@ -1,0 +1,26 @@
+id: ana.control.reachable
+kind: statement
+cluster: ana-control
+status: draft
+title: The set that bounded controls reach
+gist: With controls between minus one and one the reachable states form a compact convex set that changes continuously
+  with the time.
+body: |-
+  A control is called *admissible* if $|u_i(t)|\le1$ for all $t$ and $i=1,\ldots,m$. For $T\ge0$ let
+  $$K(T)=\Bigl\{\int_0^Te^{-sA}Bu(s)\,ds:\ u\text{ admissible on }[0,T]\Bigr\}\subseteq\mathbb R^n.$$
+
+  (a) An admissible control steers $x_0$ to $0$ in the time $T$ if and only if its integral is $-x_0$. So such a control exists if and only if $-x_0\in K(T)$.
+
+  (b) $K(T)$ is convex and compact, it contains $0$, and $K(T)\subseteq K(T')$ for $T\le T'$.
+
+  (c) If $T_k\to T$, $z_k\in K(T_k)$ and $z_k\to z$, then $z\in K(T)$.
+
+  (d) If $T>0$ and $z$ is an interior point of $K(T)$, then $z\in K(T')$ for some $T'<T$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.system
+  capability: read
+  reason: Know controls and states.

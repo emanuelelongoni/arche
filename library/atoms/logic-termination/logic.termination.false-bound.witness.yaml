@@ -1,0 +1,45 @@
+id: logic.termination.false-bound.witness
+kind: witness
+cluster: logic-termination
+status: draft
+title: A program for Ackermann's function
+gist: A single loop with a stack computes Ackermann's function, and its values are too large to be reached in primitive
+  recursive time.
+body: |-
+  *Lists as numbers.* Let the empty list have the code $0$, and let the list that arises from a list with the code $s$ by adding $m$ at the end have the code $2^m(2s+1)$. Different lists have different codes, and every number is a code. With while-loops one can add numbers, double a number, and halve it with remainder. So there is a program that adds $m$ at the end of the list with the code $s$: double $s$, add $1$, and double it $m$ times. And there is one that takes the last member $m$ off a list that is not empty: halve $s$ as long as it is even, count these steps in $m$, then subtract $1$ and halve again.
+
+  *The program.* Let $x$ be the input. First let $n:=x$, and let $s$ be the code of the list with the only member $x$. While $s\ne0$, take the last member $m$ off the list and do one of the following.
+
+  - If $m=0$, let $n:=n+1$.
+  - If $m>0$ and $n=0$, let $n:=1$ and add $m-1$ to the list.
+  - If $m>0$ and $n>0$, add $m-1$ and then $m$ to the list, and let $n:=n-1$.
+
+  *It halts with $n=A(x,x)$.* We show: if the list is $L$ followed by $m$, and the variable $n$ has the value $n_0$, then after finitely many rounds the list is $L$ and $n$ has the value $A(m,n_0)$. We use induction on $m$, and for fixed $m$ on $n_0$. The three cases are the three equations for $A$. In the third case the program first replaces $n_0-1$ by $A(m,n_0-1)$ and then this by $A(m-1,A(m,n_0-1))=A(m,n_0)$.
+
+  *It needs many steps.* One step increases the largest value of the variables by at most $1$. This value is $x$ at the start and at least $A(x,x)$ at the end. So the program makes at least $A(x,x)-x$ steps. Suppose that it makes at most $g(x)$ steps for every $x$, with a primitive recursive $g$. Then $A(x,x)\le x+g(x)$. The right side is primitive recursive, so by [[logic.diagonal.ackermann]] (a) there is $m$ with $x+g(x)<A(m,x)$ for all $x$. For $x=m$ this is a contradiction.
+
+  *What is true*
+
+  Replace the while-loops by counted loops "repeat $x$ times $P$", where the value of $x$ is read once, when the loop begins. Then the running time is primitive recursive. For the final values of the variables and the number of steps are primitive recursive functions of the values at the start. This follows by induction on the construction of the program. For a counted loop one repeats the functions that belong to $P$ and adds up the steps, by primitive recursion on the number of rounds.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: logic.termination.false-bound
+requires:
+- atom: logic.diagonal.ackermann
+  capability: apply
+  reason: Know that no primitive recursive function bounds the diagonal of Ackermann's function.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Termination/FalseBound.lean
+  declaration: Arche.Lessons.Termination.FalseBound.falseBound
+  scope: 'The language of the claim is an inductive type whose semantics counts each assignment and each test as
+    one step (final state and number of steps are proved unique), and the negation of the claim is proved. As in
+    the prose: the coding of lists is a bijection, the single loop with a stack is written out as a program from
+    the four assignments and three constructions, it halts for every x with n = A(x,x) by the double induction over
+    rounds, one step raises the largest value by at most 1, and the bound by a row of Ackermann''s function gives
+    the contradiction. In the code the last member of a list stands first; the variables are numbered by natural
+    numbers, with the input in number 0. The paragraph "What is true" is not formalised.'

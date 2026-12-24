@@ -1,0 +1,26 @@
+id: x.comb.hypergeometric.partial-sums
+kind: problem
+cluster: comb-hypergeometric
+status: draft
+title: Which partial sums are closed?
+gist: Three sums that look alike are tested for a closed form of their partial sums.
+body: |-
+  (a) Find a formula without a sum for $\displaystyle\sum_{k=0}^n\frac1{4^k}\binom{2k}k$.
+
+  (b) Show that the harmonic numbers $H_n=1+\frac12+\cdots+\frac1n$ are not a hypergeometric term.
+
+  (c) Let $\nu$ be a complex number that is not an integer, and let $\binom\nu k=\frac{\nu(\nu-1)\cdots(\nu-k+1)}{k!}$. Show that the partial sums $\displaystyle\sum_{k=0}^n\binom\nu k$ are not a hypergeometric term in $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know what counts as a closed form here.
+exercises:
+- atom: comb.hypergeometric.gosper
+  capability: apply
+cue: named
+difficulty:
+- length

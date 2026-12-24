@@ -1,0 +1,24 @@
+id: top.characterisations.tent-limit
+kind: statement
+cluster: top-characterisations
+status: draft
+title: Fold an interval infinitely often
+gist: The sequences in which each member is the fold of the next one form a connected compact space.
+body: |-
+  Let $T:[0,1]\to[0,1]$ be the *tent map*, $T(x)=2x$ for $x\le\frac12$ and $T(x)=2-2x$ for $x\ge\frac12$. Let
+  $$X=\{(x_0,x_1,x_2,\ldots)\in[0,1]^{\mathbb N}:T(x_{n+1})=x_n\text{ for all }n\ge0\}.$$
+
+  (a) $X$ is a continuum with more than one point.
+
+  (b) For every $n\ge0$ and every $t\in[0,1]$ there is $x\in X$ with $x_n=t$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.characterisations.words
+  capability: read
+  reason: Know what a continuum is.
+- atom: top.compact.countable-product
+  capability: read
+  reason: Know the topology of a countable product.

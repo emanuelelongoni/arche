@@ -19,7 +19,7 @@ body: |-
 
   *Step 2.* For $n\ge1$ we have $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(K,N)$ and $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(M,L)$. In the long sequences the neighbouring modules are $\operatorname{Tor}_i(P,N)$ and $\operatorname{Tor}_i(M,Q)$ with $i\ge1$. The first ones are $0$, because $P$ is its own resolution, and the second ones, because $-\otimes Q$ preserves exact sequences.
 
-  *Step 3.* The theorem holds for all $n\ge1$. If it holds for $n$, then $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(M,L)\cong\operatorname{Tor}_n(L,M)\cong\operatorname{Tor}_{n+1}(N,M)$. The final isomorphism is the second one with $N$ in the first place. $\blacksquare$
+  *Step 3.* The theorem holds for all $n\ge1$. If it holds for $n$, then $\operatorname{Tor}_{n+1}(M,N)\cong\operatorname{Tor}_n(M,L)\cong\operatorname{Tor}_n(L,M)\cong\operatorname{Tor}_{n+1}(N,M)$. The final isomorphism is the first one, applied to $0\to L\to Q\to N\to0$ in place of $0\to K\to P\to M\to0$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -50,3 +50,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Homological/Balance.lean
+  declaration: Arche.Lessons.Homological.Balance.certificate
+  scope: 'An R-linear isomorphism Tor_n(M,N) ≅ Tor_n(N,M) for every n ≥ 0, each side computed by an arbitrary projective
+    resolution. The route is that of the prose: degree 0 by the commutativity of ⊗, degree 1 by the snake lemma
+    for K ⊗ - over A ⊗ -, higher degrees by shifting both variables with the long sequences and induction. M and
+    N may lie in different universes, each containing that of R; the isomorphism is not claimed to be natural.'

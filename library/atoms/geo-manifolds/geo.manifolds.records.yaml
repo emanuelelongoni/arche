@@ -1,0 +1,22 @@
+id: geo.manifolds.records
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: Over a regular value a proper map is a stack of copies
+gist: For a proper map between manifolds of the same dimension, a regular value has finitely many preimages, and
+  nearby values have equally many.
+body: |-
+  Let $M$ and $N$ be manifolds of the same dimension, let $f:M\to N$ be smooth and proper, and let $y$ be a regular value of $f$. Then $f^{-1}(y)$ is a finite set $\{x_1,\ldots,x_k\}$ with $k\ge0$. There are an open set $V$ with $y\in V$ and disjoint open sets $W_1,\ldots,W_k$ with $x_i\in W_i$ such that
+  $$f^{-1}(V)=W_1\cup\cdots\cup W_k,$$
+  and $f$ maps each $W_i$ diffeomorphically onto $V$. So every point of $V$ is a regular value with exactly $k$ preimages. In particular the set of regular values is open in $N$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.tangent
+  capability: read
+  reason: Know regular values.
+- atom: geo.manifolds.manifold
+  capability: read
+  reason: Know proper maps.

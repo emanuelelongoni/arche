@@ -1,0 +1,29 @@
+id: prob.ising.fkg
+kind: statement
+cluster: prob-ising
+status: draft
+title: The inequality of Fortuin, Kasteleyn and Ginibre
+gist: If the weights satisfy a condition for unions and intersections, increasing functions support each other.
+body: |-
+  Order the configurations on a finite set $V$ by $\sigma\le\tau$ if $\sigma_x\le\tau_x$ for all $x$. Let $\sigma\vee\tau$ and $\sigma\wedge\tau$ be the configurations of the larger and of the smaller values. A real function $f$ is *increasing* if $\sigma\le\tau$ implies $f(\sigma)\le f(\tau)$.
+
+  (a) Let $\mu(\sigma)\ge0$ be numbers with
+  $$\mu(\sigma)\mu(\tau)\le\mu(\sigma\vee\tau)\mu(\sigma\wedge\tau)\qquad\text{for all }\sigma,\tau.$$
+  Then for increasing $f$ and $g$
+  $$\sum_\sigma f(\sigma)\mu(\sigma)\sum_\sigma g(\sigma)\mu(\sigma)\le\sum_\sigma f(\sigma)g(\sigma)\mu(\sigma)\sum_\sigma\mu(\sigma).$$
+
+  (b) The weight $w$ of an Ising model with couplings $J_{xy}\ge0$ and arbitrary real fields satisfies the condition in (a). So $\langle fg\rangle\ge\langle f\rangle\langle g\rangle$ for increasing $f$ and $g$.
+
+  (c) If the fields of the model in (b) are replaced by fields $h'_x\ge h_x$, then $\langle f\rangle$ does not decrease, for each increasing $f$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know the Ising model with couplings and fields.
+relations:
+- relation: generalises
+  target: prob.percolation.harris
+  reason: There the coordinates are independent, and equality holds in the lattice condition.

@@ -1,0 +1,30 @@
+id: ana.unbounded.self-adjoint
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: How to recognise self-adjoint operators
+gist: A symmetric operator is self-adjoint when two equations can always be solved, and sometimes one equation is
+  enough.
+body: |-
+  Let $A$ be a symmetric operator in the Hilbert space $H$, and let $s>0$.
+
+  (a) The following are equivalent. (1) $A$ is self-adjoint. (2) $A$ is closed, and $A^*x=isx$ and $A^*x=-isx$ hold only for $x=0$. (3) Both maps $A+is$ and $A-is$ from $D(A)$ to $H$ are surjective.
+
+  (b) The closure $\overline A$ is self-adjoint if and only if the images of $A+is$ and $A-is$ are both dense in $H$. In this case $A$ is called *essentially self-adjoint*, and $\overline A$ is its only self-adjoint extension.
+
+  (c) If there is a real number $r$ for which $A+r:D(A)\to H$ is surjective, then $A$ is self-adjoint.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.operator
+  capability: read
+  reason: Know symmetric and self-adjoint operators.
+- atom: ana.unbounded.closed
+  capability: read
+  reason: Know that symmetric operators have a closure.
+relations:
+- relation: generalises
+  target: ana.semigroups.stone
+  reason: The first step of its proof is the equivalence of (1) and (3).

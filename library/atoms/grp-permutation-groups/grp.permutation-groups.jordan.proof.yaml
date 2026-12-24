@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  We use that $g(x_1\,\ldots\,x_r)g^{-1}=(gx_1\,\ldots\,gx_r)$, by [[grp.permutations.conjugation-relabels]].
+  We use that $g(x_1\,\ldots\,x_r)g^{-1}=(gx_1\,\ldots\,gx_r)$, by [[grp.permutations.conjugation-relabels]]. This is stated there for finite sets. It holds for every $X$, because the left side sends $gx_i$ to $gx_{i+1}$ and $gx_r$ to $gx_1$, and fixes all other points.
 
   *Step 1.* Part (a) holds. Write $x\sim y$ if $x=y$ or $(x\,y)\in G$. This relation is reflexive and symmetric. It is transitive, since $(y\,z)(x\,y)(y\,z)^{-1}=(x\,z)$ for different $x,y,z$. It is preserved by $G$, since $g(x\,y)g^{-1}=(gx\,gy)$. So its classes form an invariant partition. As $G$ contains a transposition, some class has two points. As $G$ is primitive, there is only one class, and $G$ contains all transpositions. (The edges $\{x,y\}$ with $(x\,y)\in G$ form the graph of [[grp.permutations.transposition-graph]].) For finite $X$ the transpositions generate $\operatorname{Sym}(X)$ by [[grp.permutations.standard-transpositions-generate-sn]].
 

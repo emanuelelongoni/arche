@@ -1,0 +1,32 @@
+id: ana.unbounded.resolvent
+kind: statement
+cluster: ana-unbounded
+status: draft
+title: Operators with compact resolvent
+gist: If one inverse is compact, a self-adjoint operator has an orthonormal basis of eigenvectors with eigenvalues
+  that run away.
+body: |-
+  Let $A$ be a self-adjoint operator in the complex Hilbert space $H$. We say that $A$ has *compact resolvent* if there is $\lambda\in\mathbb C$ for which $A-\lambda:D(A)\to H$ is bijective and $(A-\lambda)^{-1}:H\to H$ is compact.
+
+  (a) If $A$ has compact resolvent, then $(A-\lambda)^{-1}$ is compact for every $\lambda\in\mathbb C$ for which $A-\lambda$ is bijective.
+
+  (b) $A$ has compact resolvent if and only if there are a finite or infinite orthonormal basis $e_1,e_2,\ldots$ of $H$ and real numbers $\lambda_1,\lambda_2,\ldots$ with $e_n\in D(A)$ and $Ae_n=\lambda_ne_n$, such that every bounded interval contains $\lambda_n$ for only finitely many $n$.
+
+  (c) In this case
+  $$D(A)=\Bigl\{x\in H:\sum_n\lambda_n^2|\langle x,e_n\rangle|^2<\infty\Bigr\},\qquad Ax=\sum_n\lambda_n\langle x,e_n\rangle e_n,$$
+  and $A-\lambda$ is bijective for every $\lambda\in\mathbb C$ that is different from all $\lambda_n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.unbounded.operator
+  capability: read
+  reason: Know self-adjoint operators.
+- atom: ana.hilbert.compact
+  capability: read
+  reason: Know compact operators.
+relations:
+- relation: generalises
+  target: ana.hilbert.spectral
+  reason: The inverse operators are compact here, not the operator itself.

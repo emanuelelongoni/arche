@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  No eigenvalue and no root of a polynomial occurs in this proof. Carried out step by step, always with the largest entry off the diagonal, it is Jacobi's method for computing eigenvalues. Then $\omega$ is multiplied in each step by at most $1-\frac2{n(n-1)}$.
+  No eigenvalue and no root of a polynomial occurs in this proof. Carried out step by step, always with an entry off the diagonal whose absolute value is largest, it is Jacobi's method for computing eigenvalues. For $n\ge2$ the square of this entry is at least $\frac{\omega}{n(n-1)}$, and a step removes it twice. So $\omega$ is multiplied in each step by at most $1-\frac2{n(n-1)}$. For $n\le1$ there is nothing to do.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -48,3 +48,13 @@ steps:
   title: A rotation
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LinearSecond/Rotations.lean
+  declaration: Arche.Lessons.LinearSecond.Rotations.spectral
+  scope: 'Both forms of the statement: an orthonormal basis of eigenvectors for every self-adjoint operator on a
+    real inner product space of finite dimension, and QᵀQ=I with QᵀAQ diagonal for every real symmetric matrix.
+    As in the text, ω has a least value on the compact set of orthogonal matrices; an entry off the diagonal is
+    made 0 by a rotation in the plane of two coordinates (the formula for the new entry and the intermediate value
+    theorem), and ω falls by exactly twice its square, computed pair by pair. The operator form is derived from
+    the matrix form through the matrix of T in an orthonormal basis, with the columns of Q as coordinates of the
+    eigenvectors. The remark on the speed of Jacobi''s method is not formalised.'

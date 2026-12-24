@@ -1,0 +1,27 @@
+id: x.nt.adeles.sl2-mod
+kind: problem
+cluster: nt-adeles
+status: draft
+title: Matrices modulo a number
+gist: Can a matrix of determinant one modulo N be lifted to an integer matrix of determinant one?
+body: |-
+  Let $N\ge1$ be an integer.
+
+  (a) Show that reduction modulo $N$ maps $\mathrm{SL}_2(\mathbb Z)$ onto $\mathrm{SL}_2(\mathbb Z/N\mathbb Z)$.
+
+  (b) Does reduction modulo $5$ map $\mathrm{GL}_2(\mathbb Z)$ onto $\mathrm{GL}_2(\mathbb Z/5\mathbb Z)$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.strong-approximation
+  capability: apply
+  reason: Approximate matrices at finitely many primes by one rational matrix.
+exercises:
+- atom: nt.adeles.strong-approximation
+  capability: apply
+cue: named
+difficulty:
+- idea
+- length

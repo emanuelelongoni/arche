@@ -1,0 +1,78 @@
+id: ana.plane-flows.index.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: The direction turns once around
+gist: Along a closed orbit the field is the tangent vector, which turns once, but a field without zeros on the inside
+  could not turn at all.
+body: |-
+  *The idea*
+
+  The change of the angle of $f$ along $\gamma$ is a line integral. If $f$ has no zeros inside, the integrand has no curl there, and the integral is $0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Along the orbit $f(x(t))=x'(t)\ne0$. The curve $x:[0,P]\to\mathbb R^2$ is closed and injective on $[0,P)$, and $x'(P)=x'(0)$. With the arc length as parameter the direction of the tangent does not change. By [[geo.curves.rotation-index]] the angle of the tangent changes by $2\pi$ or $-2\pi$.
+
+  *Step 2.* If $f$ has no zero in $D$, then there is a field $g=(g_1,g_2)$ whose components are polynomials, without zeros on $D\cup\gamma$, whose angle along $\gamma$ changes by the same amount as the angle of $f$. The set $D\cup\gamma$ is compact, and $f$ has no zero on it. Let $m>0$ be the minimum of $|f|$ there. The polynomials in $x_1,x_2$ with real coefficients contain the constants and separate the points of $D\cup\gamma$. By (a) of [[top.compact.stone-weierstrass]] there are polynomials $g_1,g_2$ with $|g_j-f_j|\le\frac m3$ on $D\cup\gamma$, so $|g-f|<m$ there. Then $\langle g,f\rangle>0$ on this set, since $|g-f|^2<|f|^2$. So $g$ has no zero there. Let $\theta$ and $\theta_1$ be continuous angles of $f$ and $g$ along $\gamma$. We can choose them with $|\theta-\theta_1|<\frac\pi2$ at $t=0$, and then this holds for all $t$. The difference of the two changes is a multiple of $2\pi$ of absolute value less than $\pi$, so it is $0$.
+
+  *Step 3.* The angle of $g$ along $\gamma$ changes by $0$. On an open set that contains $D\cup\gamma$ let
+  $$\alpha_j=\frac1{|g|^2}\Bigl(g_1\frac{\partial g_2}{\partial x_j}-g_2\frac{\partial g_1}{\partial x_j}\Bigr)\qquad(j=1,2).$$
+  Then $\theta_1'(t)=\alpha_1x_1'+\alpha_2x_2'$. Near each point $g$ has a smooth angle, and $\alpha_j$ is its derivative with respect to $x_j$. So $\frac{\partial\alpha_2}{\partial x_1}=\frac{\partial\alpha_1}{\partial x_2}$. Apply (b) of [[ana.plane-flows.inside]] to $F=(\alpha_2,-\alpha_1)$. The left side is $\int_0^P\theta_1'\,dt$, and the divergence of $F$ is $\frac{\partial\alpha_2}{\partial x_1}-\frac{\partial\alpha_1}{\partial x_2}=0$.
+
+  *Step 4.* Part (b) holds. If $f$ had no zero in $D$, its angle along $\gamma$ would change by $0$ by Steps 2 and 3. This contradicts Step 1. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.index
+requires:
+- atom: geo.curves.rotation-index
+  capability: apply
+  reason: Compute how often the tangent of a simple closed curve turns.
+- atom: ana.plane-flows.inside
+  capability: apply
+  reason: Turn a line integral into an integral over the inside.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous functions on a compact set of the plane by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The tangent turns once
+- id: s2
+  output: If $f$ has no zero in $D$, then there is a field $g=(g_1,g_2)$ whose components are polynomials, without
+    zeros on $D\cup\gamma$, whose angle along $\gamma$ changes by the same amount as the angle of $f$.
+  title: A smooth field without zeros
+- id: s3
+  output: The angle of $g$ along $\gamma$ changes by $0$.
+  title: No turning
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: the inside of the orbit is contained in U
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Index.lean
+  declaration: Arche.Lessons.PlaneFlows.Index.index
+  scope: 'Parts (a) and (b) for every open U in the plane, every continuously differentiable f and every closed
+    orbit with its inside contained in U, and the consequence that a field without zeros on the whole plane has
+    no closed orbits. Also that a continuous angle along the orbit exists. The proof is that of the text: (a) is
+    the rotation index of simple closed curves, taken from Arche.Lessons.Curves.RotationIndex after a change to
+    the arc length; for (b) the field is approximated by polynomials with the Stone–Weierstrass theorem of Mathlib,
+    and part (b) of the certificate of the statement on the inside gives that the angle does not change. The inside
+    is the set of points off the orbit with a winding number that is not zero.'

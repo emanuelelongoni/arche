@@ -45,3 +45,14 @@ relations:
   target: grp.permutations.conjugacy-is-cycle-type
   reason: In both a normal form labels the classes, the cycle type there and the characteristic polynomial
     together with scalar or not here.
+lean:
+  path: lean/Arche/Lessons/Linear/ConjugacyClassesOfGL2.lean
+  declaration: Arche.Lessons.Linear.ConjugacyClassesOfGL2.conjugacyClasses
+  scope: 'For a finite field F with q = Nat.card F elements and G = GL₂(F): each non-zero scalar matrix is a class
+    by itself with centraliser G of order q(q − 1)(q² − 1), and there are q − 1 such classes; two non-scalar elements
+    are conjugate exactly when they have the same trace and determinant, and every pair (s, δ) with δ ≠ 0 is realised
+    by the matrix with rows (0, −δ), (1, s) (part 1); the classes of non-scalar elements number q(q − 1), of which
+    (q − 1)(q − 2)/2, q − 1 and q(q − 1)/2 have two, one and no root of the characteristic polynomial in F (the
+    first and last stated doubled), with the representatives of the table, the class sizes and centraliser orders,
+    and the fact that a non-scalar element with one eigenvalue is not conjugate to a diagonal matrix (part 2); and
+    G has q² − 1 classes (part 3). The identity adding up the class sizes is not formalised.'

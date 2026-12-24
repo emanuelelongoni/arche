@@ -119,3 +119,17 @@ source:
   path: library/migration/source/blueprint/grp.pgroups.yaml
   first: 660
   last: 660
+lean:
+  path: lean/Arche/Lessons/PGroups/Order16List.lean
+  declaration: Arche.Lessons.PGroups.Order16List.byLargestElementOrder
+  scope: 'All four steps, with no hypothesis beyond Nat.card G = 16. Step 1: Mathlib''s CommGroup.equiv_prod_multiplicative_zmod_of_finite
+    gives the product of cyclic groups; Factors.split, tailOne, tailTwo, tailOnes and partitions match it with the
+    five partitions of 4; counts, torsionCongr and partitionUnique distinguish the five products by counting solutions
+    of x^2 = 1 and x^4 = 1, the count on which the uniqueness part of the structure theorem rests. Step 2: grp.pgroups.cyclic-maximal-subgroup
+    has no certificate of its own, so its case p = 2, n = 4 is proved in the file as cyclicMaximal16, along the
+    argument of its proof by the action on the cyclic subgroup: indexTwo and admissible give the cyclic subgroup
+    of index 2 and the data (r, s), correct and reduceData replace the outside element y by x^c y to reach the four
+    listed pairs, and collectXY and recognizeXY build the isomorphism on normal forms. Step 3: noElementOfOrder8
+    applies the certificate of grp.pgroups.order-16-without-element-of-order-8. Step 4: cyclicIfSixteen excludes
+    an element of order 16 in a non-commutative group, separate distinguishes commutative from non-commutative labels,
+    and the certificate of grp.pgroups.order-16-invariants separates the nine non-commutative models.'

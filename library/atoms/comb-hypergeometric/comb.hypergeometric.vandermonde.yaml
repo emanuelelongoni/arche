@@ -1,0 +1,25 @@
+id: comb.hypergeometric.vandermonde
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: The identity of Chu and Vandermonde as a hypergeometric sum
+gist: A finite hypergeometric series with two upper parameters and one lower parameter is a quotient of two products.
+body: |-
+  Let $K$ be a field of characteristic $0$, $m\ge0$ an integer and $b,c\in K$.
+
+  (a) $\displaystyle\sum_{k=0}^m(-1)^k\binom mk(b)_k\,(c+k)_{m-k}=(c-b)_m$.
+
+  (b) If $c$ is none of the numbers $0,-1,\ldots,-(m-1)$, then
+  $$\sum_{k=0}^m\frac{(-m)_k(b)_k}{(c)_k\,k!}=\frac{(c-b)_m}{(c)_m}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know rising products and hypergeometric series.
+relations:
+- relation: same-idea-as
+  target: comb.count.vandermonde
+  reason: It is the same identity in the notation of hypergeometric series.

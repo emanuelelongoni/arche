@@ -3,7 +3,7 @@ kind: proof
 cluster: grp-modular-representations
 status: draft
 title: Move the highest power
-gist: Every submodule contains the power of the first variable, and its images span all forms.
+gist: Every nonzero submodule contains the power of the first variable, and its images span all forms.
 body: |-
   *The idea*
 
@@ -50,8 +50,14 @@ hypotheses:
 - hypothesis: the degree is less than p
   used_in:
   - s1
-- hypothesis: K is algebraically closed of characteristic p
+- hypothesis: K has characteristic p
   used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: K is algebraically closed
+  used_in:
+  - s2
   - s3
 lean:
   path: lean/Arche/Lessons/ModularRepresentations/SlTwo.lean

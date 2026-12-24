@@ -5,7 +5,11 @@ status: draft
 title: The integral of Brownian motion against itself
 gist: The integral of B with respect to B is not half the square, but half the square minus half the time.
 body: |-
-  Let $t_i=\frac{iT}n$. The process $B$ is in $\mathcal H$, because the simple processes with the values $B_{t_i}$, cut off at $\pm n$, converge to it in $L^2$: we have $E((B_t-B_{t_i})^2)=t-t_i\le\frac Tn$, and $E(B_t^21_{\{|B_t|>n\}})\to0$ uniformly for $t\le T$. So the sums $\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})$ converge to $\int_0^TB\,dB$ in $L^2$. From $ab-a^2=\frac12\bigl(b^2-a^2-(b-a)^2\bigr)$ we get
+  Let $t_i=\frac{iT}n$. The process $B$ is in $\mathcal H$, because the simple processes with the values $B_{t_i}$, cut off at $\pm n$, converge to it in $L^2$. Here a value $x$ with $|x|>n$ is replaced by $0$. We have $E((B_t-B_{t_i})^2)=t-t_i\le\frac Tn$, and $E(B_t^21_{\{|B_t|>n\}})\le\frac{E(B_t^4)}{n^2}\le\frac{3T^2}{n^2}$ for $t\le T$. So the integrals of these simple processes converge to $\int_0^TB\,dB$ in $L^2$.
+
+  The sums $\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})$ without the cut have the same limit. Let $r_i=B_{t_i}1_{\{|B_{t_i}|>n\}}$ be the part that is cut off. The difference of the two sums is $D=\sum_ir_i(B_{t_{i+1}}-B_{t_i})$. For $i<j$ the increment $B_{t_{j+1}}-B_{t_j}$ has the mean $0$ and is independent of $\mathcal F_{t_j}$, and the other factors $r_i$, $B_{t_{i+1}}-B_{t_i}$ and $r_j$ are measurable for $\mathcal F_{t_j}$. So the mixed terms of $E(D^2)$ are $0$, and
+  $$E(D^2)=\sum_iE(r_i^2)(t_{i+1}-t_i)\le T\cdot\frac{3T^2}{n^2}\to0.$$
+  From $ab-a^2=\frac12\bigl(b^2-a^2-(b-a)^2\bigr)$ we get
   $$\sum_iB_{t_i}(B_{t_{i+1}}-B_{t_i})=\frac12B_T^2-\frac12\sum_i(B_{t_{i+1}}-B_{t_i})^2.$$
   The last sum has the mean $T$ and the variance $\frac{2T^2}n$. So
   $$\int_0^TB\,dB=\frac12B_T^2-\frac12T.$$
@@ -19,3 +23,14 @@ requires:
 - atom: prob.processes.ito
   capability: read
   reason: Compute an integral from its definition.
+lean:
+  path: lean/Arche/Lessons/Examples/Ito.lean
+  declaration: Arche.Lessons.Examples.Ito.ito
+  scope: 'For any Brownian motion in Mathlib''s sense with measurable B_t (its existence is not proved), with the
+    σ-algebras F_t, the simple processes, their closure 𝓗 in L²([0,T]×Ω) and the integral defined as in the atom
+    on the Itô integral: I = ∫H dB means that simple processes converge to H and their integrals to I in L². The
+    isometry for simple processes over different partitions is proved, and with it that each H in 𝓗 has exactly
+    one integral, with E(I²) = E∫H². Then as in the text: the estimates for B_t − B_{tᵢ} and for the values cut
+    off at ±n, B ∈ 𝓗, the convergence of the sums, the mean T and the variance 2T²/n of the sum of squares, ∫B dB
+    = ½B_T² − ½T with mean 0, and the limit ½B_T² + ½T for the right ends. That the integral is linear in H is not
+    stated.'

@@ -1,0 +1,28 @@
+id: top.bundles.bundle
+kind: definition
+cluster: top-bundles
+status: draft
+title: Vector bundles
+gist: A family of vector spaces over a space that looks like a product near each point.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, and let $X$ be a topological space. A *vector bundle* over $X$ is a space $E$ with a continuous map $\pi:E\to X$ and the structure of a $K$-vector space of finite dimension on each fibre $E_x=\pi^{-1}(x)$, such that $X$ is covered by open sets $U$ with *frames*. A frame over $U$ is a homeomorphism $\varphi:U\times K^k\to\pi^{-1}(U)$ for some $k\ge0$ that maps $\{x\}\times K^k$ linearly onto $E_x$ for each $x\in U$. The number $k=\dim E_x$ is the *rank* at $x$. It is constant on $U$. If it is $k$ everywhere, we say that $E$ has the rank $k$.
+
+  - A *bundle map* $E\to F$ is a continuous map that sends $E_x$ linearly to $F_x$ for each $x\in X$. It is an *isomorphism* if it is bijective and its inverse is continuous. We write $E\cong F$.
+  - The *trivial* bundle $X\times K^k$ is written as $k$. A bundle is trivial if it is isomorphic to one of these.
+  - A *section* of $E$ is a continuous map $s:X\to E$ with $s(x)\in E_x$ for all $x$.
+  - The *sum* $E\oplus F$ consists of all pairs $(e,f)$ with $\pi(e)=\pi(f)$, and its fibres are $E_x\oplus F_x$.
+  - For a continuous map $h:Y\to X$ the *pullback* $h^*E$ consists of all $(y,e)\in Y\times E$ with $h(y)=\pi(e)$, and its fibre at $y$ is $E_{h(y)}$. If $Y$ is a subset of $X$ and $h$ the inclusion, we write $E|_Y$.
+
+  Frames of $E$ and $F$ over $U$ give frames of $E\oplus F$ over $U$ and of $h^*E$ over $h^{-1}(U)$. So these are vector bundles. We have $(h\circ g)^*E\cong g^*(h^*E)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.sheaves.line-bundles
+  capability: read
+  reason: Know line bundles, which are the case of dimension one.
+relations:
+- relation: generalises
+  target: top.sheaves.line-bundles
+  reason: There the fibres have the dimension one.

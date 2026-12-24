@@ -201,3 +201,19 @@ source:
   first: 671
   last: 671
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductD4C4.lean
+  declaration: Arche.Lessons.Products.CentralProductD4C4.replaceTheReflection
+  scope: 'Formalises all four steps in order, for Mathlib''s DihedralGroup 4, QuaternionGroup 2 and Multiplicative
+    (ZMod 4). Step 1: glued, zz and relations prove the identified squares, the fourth powers, the conjugation identity
+    and that w is central. Step 2: quaternionLift (the mapping property of the presentation of the quaternion group,
+    proved in the same file, standing for the quoted presentation and von Dyck''s theorem) gives the map from the
+    quaternion group, cyclicLift the map from the cyclic group from w^4 = 1, MonoidHom.noncommCoprod combines them,
+    and the block onto recovers the reflection as t times the inverse of w and proves surjectivity from the generators.
+    Step 3: quotientKerEquivOfSurjective and the orders 32 and 16 give a kernel of order two, minus and kerEq identify
+    it with the subgroup divided out, and the induced isomorphism has the three prescribed values. Step 4: dTable,
+    cyclicTable, matching, matchCount, twice and halve count 12 + 4 pairs and halve, removeOne, fourth and remaining
+    give the exact orders, and transfer carries the counts across the isomorphism. No step is left out. The direct
+    recount in the quaternion product and the remark on internal central products are outside the certificate. The
+    counting lemmas that both files on central products need (twice, splitCount, matchCount, matching, removeOne,
+    halve, fourth, remaining and dTable) stand in CentralProductShared.lean.'

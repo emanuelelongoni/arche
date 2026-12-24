@@ -1,0 +1,31 @@
+id: lin.spaces.sum
+kind: statement
+cluster: lin-spaces
+status: draft
+title: The sum of two subspaces
+gist: Two subspaces reach together exactly the sums, and a sum shows its two parts if the subspaces share only zero.
+body: |-
+  Let $U$ and $W$ be subspaces of a vector space $V$ over a field, and let $U+W=\{u+w:u\in U,\ w\in W\}$.
+
+  (a) $U+W$ is a subspace. It is the smallest subspace that contains $U$ and $W$, so $U+W=\langle U\cup W\rangle$.
+
+  (b) The following are equivalent.
+
+  (i) $U\cap W=\{0\}$.
+
+  (ii) If $u\in U$, $w\in W$ and $u+w=0$, then $u=w=0$.
+
+  (iii) If $u+w=u'+w'$ with $u,u'\in U$ and $w,w'\in W$, then $u=u'$ and $w=w'$.
+
+  If these hold, the sum is called *direct* and is written $U\oplus W$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know what a subspace is.
+- atom: grp.linear.linear-span
+  capability: read
+  reason: Compare the sum with the span of the union.

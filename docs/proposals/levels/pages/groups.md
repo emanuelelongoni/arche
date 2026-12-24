@@ -316,7 +316,7 @@ Because one subgroup moves each fibre about, freely and leaving nothing out. Thi
    - *Needs* [How large is a product of two subgroups?](#fibres): The matching is the first half of the proof given there.
    - *Helped by* [How many ways can an element of $HK$ be written?](#fibres): The fibres are matched there, and that proof never counts.
    - *Leads to* [How do indices multiply and intersect?](#index): The bound is applied again and again, to several subgroups at once.
-6. **What is left of a group when its identity is forgotten?** *(bridge)* **Exists:** `dev.grp.actions.torsors.fibre-of-multiplication`. 6 atoms.
+6. **What is left of a group if we keep only how it moves itself?** *(bridge)* **Exists:** `dev.grp.actions.torsors.fibre-of-multiplication`. 6 atoms.
    - *Answer:* Forget the multiplication and keep only how the group moves its own elements. What is left is a set that is not empty, on which the group acts so that exactly one element carries any point to any other. Such a set is called a torsor. Choose any point as origin and it becomes the group. Two choices differ by one element. Differences make sense before any choice, positions do not.
    - *Opening:* The ways of writing $g$ as $hk$ are as many as the elements of $H \cap K$, and look alike from each of themselves. Is this set a coset of some subgroup of $H \times K$?
    - *Afterwards the reader can* recognise a torsor among cosets, transporters, solutions of a linear equation and ordered bases
@@ -399,7 +399,7 @@ Through $G/H$ one sees $G$ modulo the core of $H$, and nothing else is transitiv
    - *Afterwards the reader can* prove that a permutation commuting with all left translations is a right translation
    - *Needs* [What does the action on cosets forget?](#coset-actions): Cayley's theorem is proved there.
    - *Helped by* [Which maps respect the action?](#coset-actions): The right translations are the automorphisms of the action, computed there in general.
-   - *Leads to* [What is left of a group when its identity is forgotten?](#fibres): A regular action is a torsor, looked at from inside the permutations.
+   - *Leads to* [What is left of a group if we keep only how it moves itself?](#fibres): A regular action is a torsor, looked at from inside the permutations.
 6. **What is an arbitrary action made of?** *(tangent)* 2 atoms.
    - *Answer:* Of coset spaces side by side, one for each orbit. Two actions are the same exactly when each class of conjugate subgroups occurs equally often among the stabilisers, one orbit counted once.
    - *Opening:* In how many ways can $S_3$ act on four points, if one does not care how the points are named? There are only four transitive actions to build with, of sizes $1$, $2$, $3$ and $6$.

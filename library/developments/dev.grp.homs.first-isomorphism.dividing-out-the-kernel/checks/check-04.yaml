@@ -15,9 +15,7 @@ choice:
   - 'It is a map, and for some such $f$ and $N$ it is not a homomorphism.'
   answer: [1]
 explanation: |-
-  Since $N \subseteq \ker f$, part 1 of the theorem says that the rule is a map. Part 2 says that it is a homomorphism, for every such $f$ and $N$, and that it is injective if and only if $N = \ker f$. Here $N \ne \ker f$, so it is not injective.
-
-  Directly: choose $k \in \ker f$ with $k \notin N$. The cosets $kN$ and $eN$ are different, and both are sent to $e$.
+  Since $N \subseteq \ker f$, the rule is a map, and then it is a homomorphism, for every such $f$ and $N$. It is not injective: choose $k \in \ker f$ with $k \notin N$. The cosets $kN$ and $eN$ are different, and both are sent to $e$.
 lean:
   path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check04.lean
   declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check04.certificate

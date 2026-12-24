@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as Press } from "react";
+import dynamic from "next/dynamic";
+import { useMemo, useRef, useState, type PointerEvent as Press } from "react";
 import { outline } from "../../lib/study/ink";
 import type { Hand, Pt, Written } from "../../lib/study/store";
-import { asTyped, hasMath, wordsToHtml } from "../../lib/study/words";
+import { COMMON, FORMS, KEYBOARD, pieceToHtml, typedAs } from "../../lib/study/words";
+import type { TypedHandle } from "./Typed";
 
-const SIGNS = ["∈", "⊆", "∩", "⁻¹", "·", "≤", "≅", "→", "↦", "⇔", "∀", "∃", "⟨", "⟩"];
+const Typed = dynamic(() => import("./Typed"), { ssr: false, loading: () => <div className="typed typed--wait" /> });
 const BLANK: Hand = { strokes: [], width: 640, height: 220 };
 
 /** Ruled paper to write on by hand. It grows as it fills. */
@@ -78,80 +80,81 @@ export function HandView({ hand }: { hand: Hand }) {
   );
 }
 
-/** Words and mathematics, typed or by hand. */
-export function MathField({ value, onChange, placeholder, focus, small, onDone }: { value: Written; onChange: (w: Written) => void; placeholder?: string; focus?: boolean; small?: boolean; onDone?: () => void }) {
-  const area = useRef<HTMLTextAreaElement>(null);
-  const [byHand, setByHand] = useState(!value.source && !!value.hand);
-  useEffect(() => {
-    if (focus) area.current?.focus({ preventScroll: true });
-  }, [focus]);
-  // The box is as tall as what is in it.
-  useEffect(() => {
-    const a = area.current;
-    if (!a) return;
-    a.style.height = "0";
-    a.style.height = `${a.scrollHeight + 2}px`;
-  }, [value.source, byHand]);
+/** How much room an answer is given: a line, a few sentences, or a whole proof. */
+export type Size = "line" | "short" | "proof";
+const LINES = { line: 1, short: 3, proof: 6 };
 
-  const wanted = useRef<number | null>(null);
-  useLayoutEffect(() => {
-    if (wanted.current === null) return;
-    area.current?.focus({ preventScroll: true });
-    area.current?.setSelectionRange(wanted.current, wanted.current);
-    wanted.current = null;
-  }, [value.source]);
-  const put = (text: string, caret: number) => {
-    wanted.current = caret;
-    onChange({ ...value, source: text });
-  };
-  const insert = (sign: string) => {
-    const a = area.current!;
-    const start = a.selectionStart;
-    put(value.source.slice(0, start) + sign + value.source.slice(a.selectionEnd), start + sign.length);
-  };
-  const shown = useMemo(() => (hasMath(value.source) ? wordsToHtml(value.source) : ""), [value.source]);
+const setForm = (tex: string) => ({ __html: pieceToHtml({ tex, display: false }) ?? "" });
+
+/** The one field for words and mathematics, typed or by hand: under a problem, in a note, wherever something is asked. */
+export function MathField({
+  value,
+  onChange,
+  size = "short",
+  signs = [],
+  placeholder,
+  label = "Your words. Mathematics may be typed as LaTeX or with symbols.",
+  focus,
+  small,
+  onDone,
+}: {
+  value: Written;
+  onChange: (w: Written) => void;
+  size?: Size;
+  /** The signs the question uses, which stand first on the keyboard. */
+  signs?: string[];
+  placeholder?: string;
+  label?: string;
+  focus?: boolean;
+  small?: boolean;
+  onDone?: () => void;
+}) {
+  const [byHand, setByHand] = useState(!value.source && !!value.hand);
+  const [more, setMore] = useState(false);
+  const typed = useRef<TypedHandle | null>(null);
+  const first = useMemo(() => [...new Set([...signs, ...COMMON])].slice(0, small ? 11 : 16), [signs, small]);
+  const key = (s: string) => (
+    // The field keeps the caret while a sign is pressed.
+    <button key={s} type="button" title={typedAs(s) ? `${s}  or type ${typedAs(s)}` : s} onPointerDown={(e) => e.preventDefault()} onClick={() => typed.current?.sign(s)}>
+      {s}
+    </button>
+  );
+  const some = { typed: !!value.source.trim(), hand: !!value.hand?.strokes.length };
   return (
     <div className="mathfield" data-small={small || undefined}>
       <div className="mathfield__ways" role="group" aria-label="How to write">
         <button type="button" aria-pressed={!byHand} onClick={() => setByHand(false)}>
-          Type
+          Type{byHand && some.typed && <i title="Something is typed too"> ·</i>}
         </button>
         <button type="button" aria-pressed={byHand} onClick={() => setByHand(true)}>
-          By hand
+          By hand{!byHand && some.hand && <i title="Something is written by hand too"> ·</i>}
         </button>
       </div>
       {byHand ? (
         <Pad hand={value.hand} onChange={(hand) => onChange({ ...value, hand })} />
       ) : (
         <>
-          <textarea
-            ref={area}
-            rows={small ? 1 : 3}
-            value={value.source}
-            placeholder={placeholder ?? "If h ∈ H and h^-1 k ∈ K, then …"}
-            aria-label="Your words. Mathematics may be typed as LaTeX or with symbols."
-            spellCheck={false}
-            onChange={(e) => {
-              const turned = asTyped(e.target.value, e.target.selectionStart);
-              if (turned) put(turned.text, turned.caret);
-              else onChange({ ...value, source: e.target.value });
-            }}
-            onKeyDown={(e) => {
-              if (onDone && (e.key === "Escape" || (e.key === "Enter" && (e.metaKey || e.ctrlKey)))) {
-                e.preventDefault();
-                e.stopPropagation();
-                onDone();
-              }
-            }}
-          />
+          <Typed value={value.source} onChange={(source) => onChange({ ...value, source })} onDone={onDone} placeholder={placeholder ?? "Words, and mathematics as $x \\in G$ or x ∈ G"} label={label} focus={focus} lines={LINES[small ? "line" : size]} hold={typed} />
           <div className="mathfield__signs" role="group" aria-label="Symbols">
-            {SIGNS.map((s) => (
-              <button key={s} type="button" onPointerDown={(e) => e.preventDefault()} onClick={() => insert(s)}>
-                {s}
-              </button>
-            ))}
+            {first.map(key)}
+            <button type="button" className="mathfield__more" aria-expanded={more} onPointerDown={(e) => e.preventDefault()} onClick={() => setMore(!more)}>
+              {more ? "Fewer" : "More"}
+            </button>
           </div>
-          {shown && <div className="mathfield__shown" aria-hidden="true" dangerouslySetInnerHTML={{ __html: shown }} />}
+          {more && (
+            <div className="mathfield__board" onPointerDown={(e) => e.preventDefault()}>
+              <div role="group" aria-label="Forms">
+                {FORMS.map((f) => (
+                  <button key={f.name} type="button" aria-label={f.name} title={f.name} onClick={() => typed.current?.form(f.tex)} dangerouslySetInnerHTML={setForm(f.show)} />
+                ))}
+              </div>
+              {KEYBOARD.map(([name, list]) => (
+                <div key={name} role="group" aria-label={name} title={name}>
+                  {list.map(key)}
+                </div>
+              ))}
+            </div>
+          )}
         </>
       )}
     </div>

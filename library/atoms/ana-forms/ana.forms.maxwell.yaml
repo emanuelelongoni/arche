@@ -1,0 +1,36 @@
+id: ana.forms.maxwell
+kind: statement
+cluster: ana-forms
+status: draft
+title: Maxwell's equations as two equations for a form
+gist: The electric and the magnetic field together are one form of degree two, and the four equations of Maxwell
+  say what its derivative and the derivative of its dual are.
+body: |-
+  Let $E=(E_1,E_2,E_3)$, $B=(B_1,B_2,B_3)$ and $j=(j_1,j_2,j_3)$ be smooth functions $\mathbb R^4\to\mathbb R^3$ of $(t,x,y,z)$, and $\rho:\mathbb R^4\to\mathbb R$ a smooth function: the electric field, the magnetic field, the density of the current and that of the charge, in units in which all constants are $1$. Let
+  $$F=E_1\,dx\wedge dt+E_2\,dy\wedge dt+E_3\,dz\wedge dt+B_1\,dy\wedge dz+B_2\,dz\wedge dx+B_3\,dx\wedge dy,$$
+  $$J=\rho\,dx\wedge dy\wedge dz-j_1\,dt\wedge dy\wedge dz-j_2\,dt\wedge dz\wedge dx-j_3\,dt\wedge dx\wedge dy.$$
+  Let $\star$ be the linear map on forms of degree $2$, linear also over functions, with
+  $$\star(dx\wedge dt)=dy\wedge dz,\qquad\star(dy\wedge dz)=-dx\wedge dt$$
+  and the same with $x,y,z$ replaced by $y,z,x$ and by $z,x,y$. The curl and the divergence are taken for the variables $x,y,z$.
+
+  (a) $dF=0$ if and only if $\operatorname{div}B=0$ and $\operatorname{curl}E=-\dfrac{\partial B}{\partial t}$.
+
+  (b) $d{\star}F=J$ if and only if $\operatorname{div}E=\rho$ and $\operatorname{curl}B=j+\dfrac{\partial E}{\partial t}$.
+
+  (c) If $d{\star}F=J$, then charge is conserved: $\dfrac{\partial\rho}{\partial t}+\operatorname{div}j=0$.
+
+  (d) If $dF=0$, there is a form $A$ of degree $1$ with $dA=F$, and the others with this property are the forms $A+d\chi$ with smooth functions $\chi$. For such an $A$ the connection $\nabla s=ds+iAs$ for functions $s:\mathbb R^4\to\mathbb C$ has the curvature $iF$. If $A$ is replaced by $A+d\chi$, this is the same connection in the bases that are changed by the factor $e^{i\chi}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.derivative
+  capability: apply
+  reason: Compute with derivatives of forms.
+- atom: ana.forms.curvature
+  capability: read
+  reason: Recognise the field as the curvature of a connection with one complex dimension.
+- atom: geo.spacetime.lorentz
+  capability: read
+  reason: Know the form of signature one and three on the space of events.

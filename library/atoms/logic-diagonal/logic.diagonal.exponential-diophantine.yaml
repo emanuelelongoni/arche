@@ -1,0 +1,21 @@
+id: logic.diagonal.exponential-diophantine
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: The powers form a Diophantine set
+gist: The relation z = x^y can be expressed by polynomial equations, because the solutions of Pell's equation grow
+  like powers.
+body: |-
+  (Matiyasevich) The set of all $(x,y,z)\in\mathbb N^3$ with $z=x^y$ is Diophantine. Here $0^0=1$.
+
+  More precisely, for integers $a\ge2$ and $n\ge0$ let $x_n(a),y_n(a)\in\mathbb N$ be given by
+  $$x_n(a)+y_n(a)\sqrt{a^2-1}=\bigl(a+\sqrt{a^2-1}\bigr)^n.$$
+  Then the relations $x=x_n(a)$ and $y=y_n(a)$ between $x$ or $y$, $a\ge2$ and $n$ are Diophantine.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.diophantine
+  capability: read
+  reason: Use Diophantine sets and the rules for combining them.

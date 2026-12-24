@@ -1,0 +1,29 @@
+id: geo.spacetime.velocities
+kind: statement
+cluster: geo-spacetime
+status: draft
+title: Velocities, clocks and the reversed triangle inequality
+gist: If light has the same speed for everyone, velocities do not simply add, a moving clock is slow, and the straight
+  path between two events takes the longest time.
+body: |-
+  Units are chosen such that light has the speed $1$. For $v=(t,x)$ and $v'=(t',x')$ with $t,t'\in\mathbb R$ and $x,x'\in\mathbb R^3$ let $\langle v,v'\rangle=tt'-x\cdot x'$. Call $v$ *timelike and directed to the future* if $t>|x|$. Then $\langle v,v\rangle>0$, and $\tau(v)=\sqrt{\langle v,v\rangle}$ is the time that passes on a clock that moves uniformly from the event $0$ to the event $v$. This is the physical meaning of the form.
+
+  (a) Let $v$ and $v'$ be timelike and directed to the future. Then so is $v+v'$, and
+  $$\langle v,v'\rangle\ge\tau(v)\tau(v'),\qquad\tau(v+v')\ge\tau(v)+\tau(v').$$
+  In each inequality equality holds exactly if $v'=cv$ for some $c>0$.
+
+  (b) (Time dilation) A clock that moves with the constant velocity $w\in\mathbb R^3$, $|w|<1$, shows the time $\sqrt{1-|w|^2}\;t$ between two events whose time coordinates differ by $t>0$. This is less than $t$ if $w\ne0$.
+
+  (c) (Addition of velocities) For $|a|<1$ let $B(a)$ be the linear map of the plane of the pairs $(t,z)$ with
+  $$B(a)(t,z)=\frac{(t+az,\ z+at)}{\sqrt{1-a^2}}.$$
+  It keeps $t^2-z^2$ and maps the line of a point at rest, $z=0$, to the line $z=at$ of a point with the velocity $a$. For $|a|,|b|<1$
+  $$B(a)B(b)=B\Bigl(\frac{a+b}{1+ab}\Bigr),\qquad\Bigl|\frac{a+b}{1+ab}\Bigr|<1.$$
+  A point with the velocity $1$ or $-1$ keeps this velocity under every $B(a)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: geo.spacetime.lorentz
+  capability: read
+  reason: Know the form of signature one and three, and the boosts among its isometries.

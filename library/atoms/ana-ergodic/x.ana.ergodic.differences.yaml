@@ -1,0 +1,28 @@
+id: x.ana.ergodic.differences
+kind: problem
+cluster: ana-ergodic
+status: draft
+title: Differences of a dense set
+gist: Show that the differences of a set of positive upper density leave no long gaps.
+body: |-
+  Let $S\subseteq\mathbb N$ have the upper density $\overline d(S)=\delta>0$, and let $D=\{n\ge1:n=s-s'\text{ for some }s,s'\in S\}$.
+
+  (a) Show that among any integers $0\le m_1<m_2<\cdots<m_r$ with $r>\frac1\delta$ there are two whose difference belongs to $D$.
+
+  (b) Show that there is $g$ such that among any $g$ consecutive positive integers there is one that belongs to $D$.
+
+  Use the correspondence principle for (a). For (b) look at a longest list of integers that contradicts the conclusion of (a).
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.correspondence
+  capability: apply
+  reason: Turn the question about integers into one about sets of positive measure.
+exercises:
+- atom: ana.ergodic.correspondence
+  capability: apply
+cue: hinted
+difficulty:
+- idea

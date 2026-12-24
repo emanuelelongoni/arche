@@ -1,0 +1,105 @@
+id: logic.proof-theory.gentzen.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: Replace induction by infinitely many premises and remove the cuts
+gist: Induction becomes a chain of cuts of growing length, and each round of removing the largest cuts raises the
+  height to a power of ω.
+body: |-
+  *The idea*
+
+  In a proof in arithmetic one does not see from the last line which formulas occur before, because of cuts. For the logic alone cuts can be removed, but induction stops the process. If we allow a rule with infinitely many premises, one for each number, induction is no longer needed as an axiom. Then all cuts can be removed. The trees become infinite, and ordinals measure their height.
+
+  *The argument*
+
+  *Step 1.* If $\vdash^\alpha_r\Gamma$, $\Gamma\subseteq\Delta$, $\alpha\le\beta$ and $r\le s$, then $\vdash^\beta_s\Delta$. If $L$ is a false equation or a false negated equation and $\vdash^\alpha_r\Gamma,L$, then $\vdash^\alpha_r\Gamma$. Both claims follow by induction on $\alpha$: the same case of the definition applies to the new set. For the second one note that no case uses $L$.
+
+  *Step 2.* If $A$ has the rank $k$, then $\vdash^{2k}_0\Gamma,A,\neg A$. For $k=0$ one of $A,\neg A$ is true. Let $A=\forall x\,B(x)$. For each $n$ we have $\vdash^{2k-2}_0B(\overline n),\neg B(\overline n)$ by induction, so $\vdash^{2k-1}_0B(\overline n),\exists x\,\neg B(x)$, and so $\vdash^{2k}_0\forall x\,B(x),\exists x\,\neg B(x)$. For $B\land C$ and $\neg B\lor\neg C$ the reasoning is the same with two premises. The other forms arise by exchanging $A$ and $\neg A$. Add $\Gamma$ by the first step.
+
+  *Step 3.* Part (a) holds. If $\mathrm{PA}\vdash A$, finitely many axioms $E_1,\ldots,E_l$ are enough, and the sequent $\neg E_1,\ldots,\neg E_l,A$ has a derivation in the calculus of [[logic.proof-theory.calculus]], where equality is treated as a relation with its axioms among the $E_i$. In such a derivation parameters occur. We claim: if a sequent $\Gamma$ with the parameters $c_1,\ldots,c_k$ has a derivation with $h$ lines in this calculus, without cuts, then $\vdash^{2h}_0\Gamma'$ for each $\Gamma'$ that arises from $\Gamma$ by replacing the parameters by numerals. This follows by induction on $h$. In the first line $P,\neg P$ one of the two formulas is true after the replacement. In the rule for $\forall$ the premise $\Gamma,A(c)$ gives $\Gamma',A'(\overline n)$ for every $n$. In the rule for $\exists$ the term $t$ has a value $n$ after the replacement, where parameters that do not occur below are replaced by $0$. For $\lor$ the premise $\Gamma,A,B$ gives first $\Gamma,A\lor B,B$ and then $\Gamma,A\lor B$. This takes two steps, which is why the height is $2h$ and not $h$.
+
+  It remains to derive the axioms $E_i$ and to remove the $\neg E_i$ by cuts. An axiom that is not an induction axiom is a formula without quantifiers with $\forall$ in front that is true for all numbers. A true formula without quantifiers of the rank $k$ has a derivation of height $k$ without cuts, and each $\forall$ adds $1$. For an induction axiom replace the free variables by numerals. Let $k$ be the rank of $A(x)$, and let $\Delta$ consist of $\neg A(0)$ and $\exists x\,(A(x)\land\neg A(Sx))$. We show $\vdash^{2k+2n}_0\Delta,A(\overline n)$ by induction on $n$. For $n=0$ this is the second step. If it holds for $n$, then with $\vdash^{2k}_0\Delta,\neg A(S\overline n),A(S\overline n)$ we get
+  $$\vdash^{2k+2n+1}_0\Delta,\ A(\overline n)\land\neg A(S\overline n),\ A(S\overline n),$$
+  and then $\vdash^{2k+2n+2}_0\Delta,A(S\overline n)$. So $\vdash^\omega_0\Delta,\forall x\,A(x)$. By finitely many further steps for $\lor$ and $\forall$ we get the axiom with a height $\omega+m'$. Now $l$ cuts give (a), where $r$ is greater than the ranks of the $E_i$.
+
+  *Step 4.* If $\vdash^\alpha_r\Gamma,A\land B$, then $\vdash^\alpha_r\Gamma,A$ and $\vdash^\alpha_r\Gamma,B$. If $\vdash^\alpha_r\Gamma,\forall x\,A(x)$, then $\vdash^\alpha_r\Gamma,A(\overline n)$ for each $n$. We show the second claim by induction on $\alpha$. We may assume that $\forall x\,A(x)\notin\Gamma$. If the last case of the derivation concerns another formula, or is a cut, apply the induction hypothesis to the premises. If it concerns $\forall x\,A(x)$, there is a premise $\vdash^\beta_r\Gamma,\forall x\,A(x),A(\overline n)$ with $\beta<\alpha$. By the induction hypothesis $\vdash^\beta_r\Gamma,A(\overline n)$. The first claim is shown in the same way.
+
+  *Step 5.* If $C$ is a formula of rank $r$ that is an equation, a negated equation, or of the form $A\lor B$ or $\exists x\,A(x)$, and if $\vdash^\alpha_r\Gamma,C$ and $\vdash^\beta_r\Gamma,\neg C$, then $\vdash^{\beta+\alpha}_r\Gamma$. If $C$ is an equation or a negated equation, then $C$ or $\neg C$ is false, and the claim follows from the first step. Otherwise we use induction on $\alpha$ for all $\Gamma$. If $\vdash^\alpha_r\Gamma,C$ holds because $\Gamma,C$ contains a true equation or negated equation, this one belongs to $\Gamma$. If the last case concerns a formula of $\Gamma$ or is a cut, its premises have the form $\vdash^{\alpha'}_r\Gamma',C$ with $\alpha'<\alpha$ and $\Gamma\subseteq\Gamma'$. By the induction hypothesis $\vdash^{\beta+\alpha'}_r\Gamma'$, and the same case gives $\vdash^{\beta+\alpha}_r\Gamma$, since $\beta+\alpha'<\beta+\alpha$. Let the last case concern $C=\exists x\,A(x)$. Then $\vdash^{\alpha'}_r\Gamma,C,A(\overline n)$ for some $n$ and $\alpha'<\alpha$. The induction hypothesis gives $\vdash^{\beta+\alpha'}_r\Gamma,A(\overline n)$. As $\neg C=\forall x\,\neg A(x)$, the fourth step gives $\vdash^\beta_r\Gamma,\neg A(\overline n)$. The rank of $A(\overline n)$ is smaller than $r$, and $\beta$ and $\beta+\alpha'$ are smaller than $\beta+\alpha$. So a cut gives $\vdash^{\beta+\alpha}_r\Gamma$. For $C=A\lor B$ the reasoning is the same.
+
+  *Step 6.* Part (b) holds. We use induction on $\alpha$. If the last case is not a cut with a formula of rank $r$, apply the induction hypothesis to the premises, and note that $\omega^\beta<\omega^\alpha$ for $\beta<\alpha$. Let it be a cut with $C$ of rank $r$ and premises of the heights $\beta,\gamma<\alpha$. One of $C$ and $\neg C$ has the form required in the fifth step. By the induction hypothesis and the fifth step $\vdash^\delta_r\Gamma$ with $\delta=\omega^\gamma+\omega^\beta$ or $\delta=\omega^\beta+\omega^\gamma$. Let $\mu$ be the larger one of $\beta,\gamma$. Then $\delta\le\omega^\mu\cdot2<\omega^{\mu+1}\le\omega^\alpha$.
+
+  *Step 7.* Part (c) holds. Let $\mathrm{PA}\vdash A$. By (a) and by (b), applied $r$ times, $\vdash^\alpha_0\{A\}$ with $\alpha=\omega_r(\omega+m)<\varepsilon_0$. If $\mathrm{PA}\vdash0=S0$, then $\vdash^\alpha_0\{0=S0\}$, and by the first step $\vdash^\alpha_0\varnothing$. But each case of the definition except the cut needs an element of the set, and there are no cuts for $r=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.proof-theory.gentzen
+requires:
+- atom: logic.proof-theory.calculus
+  capability: apply
+  reason: Start from a derivation in the finite calculus with cuts.
+- atom: logic.sets.arithmetic
+  capability: apply
+  reason: Compare sums and powers of ordinals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\vdash^\alpha_r\Gamma$, $\Gamma\subseteq\Delta$, $\alpha\le\beta$ and $r\le s$, then $\vdash^\beta_s\Delta$.
+  title: Simple facts
+- id: s2
+  output: If $A$ has the rank $k$, then $\vdash^{2k}_0\Gamma,A,\neg A$.
+  title: A formula or its negation
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $\vdash^\alpha_r\Gamma,A\land B$, then $\vdash^\alpha_r\Gamma,A$ and $\vdash^\alpha_r\Gamma,B$.
+  title: Reading a rule backwards
+  after:
+  - s1
+- id: s5
+  output: If $C$ is a formula of rank $r$ that is an equation, a negated equation, or of the form $A\lor B$ or $\exists
+    x\,A(x)$, and if $\vdash^\alpha_r\Gamma,C$ and $\vdash^\beta_r\Gamma,\neg C$, then $\vdash^{\beta+\alpha}_r\Gamma$.
+  title: Removing one cut
+  after:
+  - s1
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s5
+- id: s7
+  output: Part (c) holds.
+  title: Part (c)
+  after:
+  - s3
+  - s6
+hypotheses:
+- hypothesis: A is provable in PA
+  used_in:
+  - s3
+  - s7
+- hypothesis: the cut formulas have ranks at most r
+  used_in:
+  - s5
+  - s6
+lean:
+  path: lean/Arche/Lessons/OrdinalsAndArithmetic/Gentzen.lean
+  declaration: Arche.Lessons.OrdinalsAndArithmetic.Gentzen.gentzen
+  scope: 'Parts (a), (b), (c) and the description of ε₀, with PA defined as in logic.proof-theory.arithmetic (a
+    symbol for each primitive recursive construction, all axioms, the finite sequent calculus). D_iff states the
+    recursive definition of the infinite derivations; formulas are taken modulo closed terms of equal value. Steps
+    1 to 5 are in Derivations.lean and Translation.lean, with a parameter for side conditions that is trivial here.
+    Different from the prose: the finite derivation may contain cuts, which are translated as cuts, so cut elimination
+    for the finite calculus is not used; sets of formulas need not be finite. The section on the means of proof
+    (quoted results) is not formalised.'

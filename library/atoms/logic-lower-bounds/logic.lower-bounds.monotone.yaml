@@ -1,0 +1,26 @@
+id: logic.lower-bounds.monotone
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: The depth of a formula is the cost of a conversation
+gist: A formula of small depth for a function is the same as a short protocol that finds a place where two inputs
+  differ.
+body: |-
+  (Karchmer and Wigderson) Let $n\ge1$, and let $f:\{0,1\}^n\to\{0,1\}$ take both values. Alice has $x$ with $f(x)=1$, and Bob has $y$ with $f(y)=0$.
+
+  (a) The least depth of a formula for $f$ is equal to the least cost of a protocol that finds a place $i$ with $x_i\ne y_i$.
+
+  (b) Let $f$ be monotone, which means that $f(x)\le f(x')$ if $x_i\le x'_i$ for all $i$. The least depth of a monotone formula for $f$ is equal to the least cost of a protocol that finds a place $i$ with $x_i=1$ and $y_i=0$.
+
+  In other words, the protocols in (a) solve the relation $\{(x,y,i):x_i\ne y_i\}$ on $f^{-1}(1)\times f^{-1}(0)$, and those in (b) solve the relation $\{(x,y,i):x_i=1,\ y_i=0\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.de-morgan
+  capability: read
+  reason: Know the depth of a formula and monotone formulas.
+- atom: logic.lower-bounds.protocol
+  capability: read
+  reason: Know what it means to solve a relation.

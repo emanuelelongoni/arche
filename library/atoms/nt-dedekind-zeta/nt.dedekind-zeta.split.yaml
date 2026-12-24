@@ -1,0 +1,30 @@
+id: nt.dedekind-zeta.split
+kind: statement
+cluster: nt-dedekind-zeta
+status: draft
+title: A Galois extension is known from the primes that split
+gist: Two Galois extensions of the same field are equal if the same primes split completely in both, up to finitely
+  many.
+body: |-
+  Let $K$ be a number field. For a finite extension $L$ of $K$ a prime ideal $P$ of $K$ *splits completely* in $L$ if it is contained in $[L:K]$ different prime ideals of $L$. Let $\operatorname{Spl}(L)$ be the set of these $P$.
+
+  (a) If $L$ is a Galois extension of $K$, then $\operatorname{Spl}(L)$ has the density $\frac1{[L:K]}$.
+
+  (b) (Bauer) Let $L$ and $M$ be finite Galois extensions of $K$ inside of a common algebraic closure of $K$. Then $L\subseteq M$ if and only if all but finitely many elements of $\operatorname{Spl}(M)$ belong to $\operatorname{Spl}(L)$.
+
+  So $L=M$ if and only if $\operatorname{Spl}(L)$ and $\operatorname{Spl}(M)$ differ only by finitely many prime ideals. In particular, if all but finitely many prime ideals of $K$ split completely in $L$, then $L=K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.dedekind-zeta.density
+  capability: read
+  reason: Know the density of a set of prime ideals.
+- atom: ring.valuations.galois
+  capability: read
+  reason: Know how a prime ideal factors in a Galois extension.
+relations:
+- relation: generalises
+  target: nt.frobenius.density
+  reason: There the density of the primes that split completely is found for subfields of cyclotomic fields.

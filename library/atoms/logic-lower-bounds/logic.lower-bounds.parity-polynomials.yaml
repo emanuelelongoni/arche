@@ -1,0 +1,20 @@
+id: logic.lower-bounds.parity-polynomials
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Few layers cannot compute the parity
+gist: With a fixed number of layers a circuit for the parity needs more gates than any polynomial in the number
+  of bits.
+body: |-
+  (Furst, Saxe, Sipser and Ajtai; this proof is by Razborov and Smolensky) Let $n\ge16$ and $d\ge1$. Every wide circuit with a depth of at most $d$ that computes the parity of $x_1,\ldots,x_n$ has a size of more than
+  $$\frac18\cdot2^{\frac12\left(\frac{\sqrt n}8\right)^{1/d}}.$$
+
+  For fixed $d$ this grows faster than every power of $n$. So the parity does not belong to $AC^0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.wide-circuit
+  capability: read
+  reason: Know wide circuits and the class $AC^0$.

@@ -1,0 +1,24 @@
+id: ring.differentials.jacobian
+kind: statement
+cluster: ring-differentials
+status: draft
+title: The Jacobian criterion
+gist: At a point with a separable residue field, regularity can be read off from the rank of the matrix of partial
+  derivatives.
+body: |-
+  Let $K$ be a field, $A=K[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$, and let $M$ be a maximal ideal of $A$ with the field $L=A/M$. Let $\rho$ be the rank of the matrix of the classes of $\partial_if_j$ in $L$. Suppose that all elements of $L$ are separable over $K$. Then
+  $$\dim_LM/M^2=n-\rho.$$
+  So $\rho\le n-\dim A_M$, and the local ring $A_M$ is regular if and only if $\rho=n-\dim A_M$.
+
+  If $K$ is *perfect*, that is, if every element of every finite extension of $K$ is separable over $K$, then this holds for all maximal ideals of $A$. For a point $a\in K^n$ at which all $f_j$ vanish one has $L=K$, and $\rho$ is the rank of the matrix $(\partial_if_j(a))$, for every field $K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.regular
+  capability: read
+  reason: Know the cotangent space of a local ring and regularity.
+- atom: ring.comm.fraction-ideals
+  capability: read
+  reason: Know the local ring at a prime ideal.

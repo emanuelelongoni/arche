@@ -1,0 +1,34 @@
+id: ring.differentials.false-perfect.witness
+kind: witness
+cluster: ring-differentials
+status: draft
+title: An inseparable point on a line
+gist: A field is a regular ring, but the equation of an inseparable element has derivative zero.
+body: |-
+  Let $p$ be a prime, $K=\mathbb F_p(t)$ and $A=K[x]/(x^p-t)$. In an extension of $K$ let $a$ be a root of $x^p-t$. Then $x^p-t=(x-a)^p$. If $t=(u/v)^p$ with polynomials $u,v\in\mathbb F_p[t]$, then $tv^p=u^p$, and the degrees $1+p\deg v$ and $p\deg u$ would be equal. So $a\notin K$. A monic factor of $x^p-t$ over $K$ is $(x-a)^i$. For $0<i<p$ its coefficient $-ia$ would lie in $K$, and so would $a$. So $x^p-t$ is irreducible, and $A$ is a field.
+
+  The only maximal ideal of $A$ is $M=0$, and $A_M=A$ is regular of dimension $0$. But the matrix has the single entry $px^{p-1}=0$. Its rank is $0$, and $n-\dim A_M=1$.
+
+  *What is true*
+
+  If the residue field is separable over $K$, the claim holds [[ring.differentials.jacobian]]. Over every field, $c$ equations with a matrix of rank $c$ give regular points [[ring.differentials.smooth-regular]].
+
+  The rank does not change when the field is enlarged, but regularity does. Over $K'=K(a)$ the same equation gives $K'[x]/((x-a)^p)$. This ring has dimension $0$, and its maximal ideal is not $0$. So it is not regular. The rank $0$ had announced this.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.differentials.false-perfect
+requires:
+- atom: ring.differentials.false-perfect
+  capability: read
+  reason: One variable and one equation are enough.
+- atom: ring.differentials.smooth-regular
+  capability: read
+  reason: It gives the direction that holds over every field.
+- atom: ring.differentials.jacobian
+  capability: read
+  reason: It gives the criterion for separable residue fields.
+parts:
+- id: what-is-true
+  title: What is true

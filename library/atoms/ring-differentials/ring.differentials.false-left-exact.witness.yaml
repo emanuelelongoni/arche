@@ -1,0 +1,37 @@
+id: ring.differentials.false-left-exact.witness
+kind: witness
+cluster: ring-differentials
+status: draft
+title: A point and a double point on a line
+gist: Restricted to a point the line has a direction but the point has none, and for a double point an equation
+  loses its differential.
+body: |-
+  Let $K$ be a field and $B=K[x]$. Then $\Omega_{B/K}$ is free with the basis $dx$.
+
+  *The first map.* Let $A=K$ and $C=K[x]/(x)=K$. Then $C\otimes_B\Omega_{B/K}$ is a vector space over $K$ with the basis $1\otimes dx$. But $\Omega_{C/K}=\Omega_{K/K}=0$. So the map is not injective.
+
+  *The second map.* Let $I=(x^2)$ and $C=K[x]/(x^2)$. The class of $x^3$ in $I/I^2$ is not $0$, since $x^3\notin(x^4)$. But
+  $$\delta(x^3)=1\otimes d(x^3)=3x^2\otimes dx=0,$$
+  because $x^2=0$ in $C$.
+
+  *What is true*
+
+  The sequences are exact at the other places. The second map has a left inverse, and so is injective, exactly if $B/I^2\to B/I$ has a section that is a homomorphism of $A$-algebras [[ring.differentials.sequences]]. In the example there is none. For $C=K[x]/(x)$ there is one, the inclusion of $K$, and there $\delta$ is injective.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.differentials.false-left-exact
+requires:
+- atom: ring.differentials.false-left-exact
+  capability: read
+  reason: Both halves of the claim fail already for polynomials in one variable.
+- atom: ring.differentials.kaehler
+  capability: apply
+  reason: Compute differentials of polynomial rings and their quotients.
+- atom: ring.differentials.sequences
+  capability: apply
+  reason: Its part on sections says when the second map has a left inverse.
+parts:
+- id: what-is-true
+  title: What is true

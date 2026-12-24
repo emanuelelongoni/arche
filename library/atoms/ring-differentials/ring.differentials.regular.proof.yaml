@@ -1,0 +1,49 @@
+id: ring.differentials.regular.proof
+kind: proof
+cluster: ring-differentials
+status: draft
+title: Generators modulo the square
+gist: By Nakayama's lemma it is enough to generate the maximal ideal up to its square.
+body: |-
+  *The idea*
+
+  A question about generators of an ideal becomes a question about a finite-dimensional vector space.
+
+  *The argument*
+
+  *Step 1.* Elements $x_1,\ldots,x_r\in\mathfrak m$ generate $\mathfrak m$ exactly if their classes generate the vector space $\mathfrak m/\mathfrak m^2$, and the smallest possible $r$ is its dimension. If the elements generate $\mathfrak m$, their classes generate the quotient. Conversely let the classes generate it, and let $N=(x_1,\ldots,x_r)$. Then $N+\mathfrak m\cdot\mathfrak m=\mathfrak m$. The module $\mathfrak m$ is finitely generated, and $\mathfrak m$ is contained in every maximal ideal. So $N=\mathfrak m$ by part (b) of [[ring.comm.nakayama]]. A generating set of the vector space has at least $\dim_k\mathfrak m/\mathfrak m^2$ members, and a basis has exactly so many.
+
+  *Step 2.* We have $\dim_k\mathfrak m/\mathfrak m^2\ge\dim R$, with equality exactly if $R$ is regular. Every prime ideal is contained in $\mathfrak m$, so $\dim R$ is the height of $\mathfrak m$. Let $r=\dim_k\mathfrak m/\mathfrak m^2$. By the first step $\mathfrak m$ has $r$ generators. It is minimal over itself, so by [[ring.dimension.height]] its height is at most $r$. The ring is regular if $\mathfrak m$ has $\dim R$ generators. By the first step this holds exactly if $r\le\dim R$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.differentials.regular
+requires:
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: A submodule that gives everything modulo the square of the maximal ideal is everything.
+- atom: ring.dimension.height
+  capability: apply
+  reason: An ideal with r generators has minimal primes of height at most r.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Elements $x_1,\ldots,x_r\in\mathfrak m$ generate $\mathfrak m$ exactly if their classes generate the vector
+    space $\mathfrak m/\mathfrak m^2$, and the smallest possible $r$ is its dimension.
+  title: Generators
+- id: s2
+  output: We have $\dim_k\mathfrak m/\mathfrak m^2\ge\dim R$, with equality exactly if $R$ is regular.
+  title: The dimension
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ is Noetherian
+  used_in:
+  - s1
+  - s2
+  note: So $\mathfrak m$ is finitely generated and the dimension is finite.

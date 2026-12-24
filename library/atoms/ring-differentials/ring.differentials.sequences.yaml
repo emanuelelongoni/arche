@@ -1,0 +1,28 @@
+id: ring.differentials.sequences
+kind: statement
+cluster: ring-differentials
+status: draft
+title: The two exact sequences
+gist: Differentials of a composition and of a quotient are computed by exact sequences that need not begin with
+  zero.
+body: |-
+  (a) Let $A\to B\xrightarrow gC$ be homomorphisms of rings. The sequence of $C$-modules
+  $$C\otimes_B\Omega_{B/A}\to\Omega_{C/A}\to\Omega_{C/B}\to0,\qquad c\otimes db\mapsto c\,d(g(b)),\quad dc\mapsto dc,$$
+  is exact.
+
+  (b) Let $B$ be an $A$-algebra, $I\subseteq B$ an ideal and $C=B/I$. The sequence of $C$-modules
+  $$I/I^2\xrightarrow{\ \delta\ }C\otimes_B\Omega_{B/A}\to\Omega_{C/A}\to0,\qquad\delta(f\bmod I^2)=1\otimes df,$$
+  is exact.
+
+  (c) In (b) the map $\delta$ has a $C$-linear left inverse if and only if there is a homomorphism of $A$-algebras $s:C\to B/I^2$ whose composition with $B/I^2\to C$ is the identity.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.kaehler
+  capability: read
+  reason: Know the module of differentials and its universal property.
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know exact sequences.

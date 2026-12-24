@@ -1,0 +1,24 @@
+id: ring.differentials.smooth-lifting
+kind: statement
+cluster: ring-differentials
+status: draft
+title: When every homomorphism can be lifted
+gist: Liftings along ideals of square zero exist exactly if the equations are independent to first order, and minors
+  of the Jacobian matrix can show this.
+body: |-
+  Let $R$ be a ring, $P=R[x_1,\ldots,x_n]$, $I\subseteq P$ an ideal and $B=P/I$. Let $\delta:I/I^2\to\bigoplus_iB\,dx_i$ be the $B$-linear map with $\delta(f)=\sum_i\partial_if\,dx_i$.
+
+  (a) $B$ is formally smooth over $R$ if and only if $\delta$ has a $B$-linear left inverse. In this case $\Omega_{B/R}$ is a projective $B$-module.
+
+  (b) Let $I=(f_1,\ldots,f_c)$, and suppose that the $c$ by $c$ minors of the matrix $(\partial_if_j)$ generate the ideal $B$ of $B$. Then $B$ is formally smooth over $R$, and since it is finitely presented, it is smooth.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.derivation
+  capability: read
+  reason: Know liftings and formally smooth algebras.
+- atom: ring.differentials.sequences
+  capability: read
+  reason: Know the map from an ideal modulo its square to the differentials.

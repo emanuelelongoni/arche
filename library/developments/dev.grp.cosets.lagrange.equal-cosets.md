@@ -79,7 +79,7 @@ Whatever is special about subgroups must be in the other half: that the pieces d
 
 ## When are two cosets the same?
 
-The trouble with cosets is that each has many names. In $S_3$ we found that $(2\,3)H$ and $(1\,3\,2)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
+The trouble with cosets is that one coset can have many names. In $S_3$ we found that $(2\,3)H$ and $(1\,3\,2)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
 
 Suppose $aH = bH$. Then $b$, which lies in $bH$, lies in $aH$. So $b = ah$ for some $h$ in $H$. Is that enough? If $b = ah$, then
 
@@ -103,7 +103,7 @@ In other words, a coset can be named by any one of its elements, and by nothing 
 Until now all we had asked of $H$ was that it contain $e$. Here, for the first time, it had to be closed under products and inverses.
 
 :::pause
-Could some other set do as well? Let $S$ be a subset of a group that contains $e$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
+Could some other set do as well? Let $G$ be a group and $e \in S \subseteq G$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
 +++
 It must. Let $s \in S$. The translate $s^{-1}S$ contains $s^{-1}s = e$, and so does $S$. They overlap, so they are the same set: $s^{-1}S = S$. This says that $s^{-1}t \in S$ for all $s$ and $t$ in $S$, which is enough for a subgroup.
 
@@ -220,7 +220,7 @@ Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a s
 
 ## When the group is infinite
 
-The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are three infinite sets, and there is nothing to multiply. But we never needed to count in order to cut, or to pair $H$ with $gH$. What do those two facts say before anyone counts?
+The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are three infinite sets, and their sizes are not whole numbers that one could multiply or divide. But we never needed to count in order to cut, or to pair $H$ with $gH$. What do those two facts say before anyone counts?
 
 They say that an element can be found by two pieces of information: which coset it is in, and where in that coset. To say *where*, choose one element $t$ in each coset, to measure from. A set $T$ of such choices, one from each left coset, is called a [left transversal][^choice].
 
@@ -254,6 +254,8 @@ They cannot. The subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have the same size, a
 Suppose there is a smaller subgroup inside $H$, say $K \le H \le G$. The cosets of $H$ cut $G$ into pieces, and the cosets of $K$ cut it more finely. How are the two cuts related?
 
 Inside $H$, the cosets of $K$ make $[H:K]$ pieces. Any other coset $gH$ is a copy of $H$, and multiplying by $g$ carries the cut along with it: the piece $hK$ of $H$ goes to the piece $ghK$ of $gH$. So [each large piece is cut into the same number of small ones][^tower].
+
+This works for infinitely many pieces too. Choose one element $t_C$ in each coset $C$ of $H$, as before. Then every coset of $K$ in $G$ is $t_C hK$ for exactly one pair of a coset $C$ and a coset $hK$ in $H$.
 
 [^tower]: ![tower]
   Three cosets of $H$, each cut into two cosets of $K$: six in all.

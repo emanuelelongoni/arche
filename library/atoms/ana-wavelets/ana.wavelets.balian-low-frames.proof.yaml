@@ -60,6 +60,13 @@ requires:
 - atom: ana.lebesgue.absolutely-continuous
   capability: apply
   reason: Integrals of integrable functions can be integrated by parts.
+relations:
+- relation: generalises
+  target: ana.wavelets.balian-low.proof
+  reason: There the basis is its own dual, so one window is enough.
+- relation: illuminates
+  target: ana.wavelets.balian-low
+  reason: It shows which part of the theorem needs only a frame.
 parts:
 - id: idea
   title: The idea
@@ -81,7 +88,22 @@ steps:
   - s1
   - s2
 hypotheses:
+- hypothesis: The functions are a frame, with an upper bound
+  used_in:
+  - s2
+  - s3
+  note: It gives the frame operator and the expansions in the frame and in the dual frame.
 - hypothesis: The lower bound $A>0$ of the frame
   used_in:
   - s1
   note: For the Gauss function the shifts are complete, but there is no lower bound, and both integrals are finite.
+lean:
+  path: lean/Arche/Lessons/Wavelets/BalianLowFrames.lean
+  declaration: Arche.Lessons.Wavelets.BalianLowFrames.balianLowFrames
+  scope: 'The whole statement, for a frame in the sense of Frames.lean with any bounds: x g and ξ ĝ are not both
+    square integrable, and one of the two lower integrals is infinite. Step 1 is in DualSection.lean (one place
+    x: the continuous sum of the series, its derivative in L²([0,1]), the reciprocal, integration by parts, the
+    factor A^{-2}) and DualWindow.lean (integration over x, with k² and (x+k)² compared up to the factor 4 instead
+    of the 2 of the text), which also has step 2 with the frame operator F S F^{-1} of the transformed shifts. Step
+    3 follows the text with the frame and the dual frame side by side; the theorem for orthonormal bases is not
+    used.'

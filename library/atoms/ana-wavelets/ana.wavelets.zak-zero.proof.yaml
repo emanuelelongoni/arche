@@ -45,3 +45,15 @@ hypotheses:
   used_in:
   - s1
   note: The window that is $1$ on $[0,1)$ and $0$ elsewhere has a transform with the absolute value $1$ everywhere.
+- hypothesis: The window is continuous and decays
+  used_in:
+  - s2
+  note: The same window that is $1$ on $[0,1)$ gives even an orthonormal basis.
+lean:
+  path: lean/Arche/Lessons/Wavelets/ZakZero.lean
+  declaration: Arche.Lessons.Wavelets.ZakZero.zakZero
+  scope: Parts (a) and (b); in (b) for all bounds, with the definition of a frame in Frames.lean, and square integrability
+    of the window is proved from its decay. As in the text the angle is lifted by the certified theorem on homotopy
+    lifting, first along one side and then across the square (through the covering t ↦ e^{it}, then divided by 2π);
+    two continuous functions with integer values are constant, and the corners contradict each other. In (b) the
+    two rules hold everywhere by continuity, and a neighbourhood of the zero excludes a lower bound.

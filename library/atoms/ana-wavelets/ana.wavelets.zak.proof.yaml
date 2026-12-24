@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* The series converges in $L^2(Q)$ in every order, and $\|Zf\|=\|f\|$. Let $u_k(x,\xi)=f(x+k)e^{-2\pi ik\xi}$. For $k\ne l$ the integral of $u_k\overline{u_l}$ over $\xi$ is $0$ for every $x$ with finite $f(x+k),f(x+l)$. So the $u_k$ are perpendicular to each other in $L^2(Q)$. We have $\|u_k\|^2=\int_k^{k+1}|f|^2$, and the sum of these numbers is $\|f\|^2$. As $L^2(Q)$ is complete, the series converges in every order, and the square of the norm of its sum is $\|f\|^2$.
 
-  *Step 2.* $Z$ is linear and bijective. It is linear, and it is injective by the first step. Let $F\in L^2(Q)$. For almost all $x\in[0,1]$ the function $F(x,\cdot)$ is square integrable. Let $c_k(x)=\int_0^1F(x,\xi)e^{2\pi ik\xi}d\xi$ and $f(x+k)=c_k(x)$ for $0\le x<1$ and $k\in\mathbb Z$. The waves $e^{-2\pi ik\xi}$ are an orthonormal basis of $L^2([0,1])$ by [[ana.measure.continuous-dense]] and [[ana.hilbert.orthonormal]]. So $\sum_k|c_k(x)|^2=\int_0^1|F(x,\xi)|^2d\xi$, and integration over $x$ gives $\|f\|^2=\|F\|^2<\infty$. For almost all $x$ the partial sums of $\sum c_k(x)e^{-2\pi ik\xi}$ converge to $F(x,\cdot)$ in $L^2([0,1])$. The square of their distance from $F(x,\cdot)$ is at most $\int_0^1|F(x,\xi)|^2d\xi$, so by dominated convergence they converge to $F$ in $L^2(Q)$. So $Zf=F$.
+  *Step 2.* $Z$ is linear and bijective. It is linear, and it is injective by the first step. Let $F\in L^2(Q)$. For almost all $x\in[0,1]$ the function $F(x,\cdot)$ is square integrable. Let $c_k(x)=\int_0^1F(x,\xi)e^{2\pi ik\xi}d\xi$ and $f(x+k)=c_k(x)$ for $0\le x<1$ and $k\in\mathbb Z$. The waves $e^{-2\pi ik\xi}$ are an orthonormal basis of $L^2([0,1])$ by [[ana.measure.continuous-dense]] and [[ana.hilbert.orthonormal]]. So $\sum_k|c_k(x)|^2=\int_0^1|F(x,\xi)|^2d\xi$, and integration over $x$ gives $\|f\|^2=\|F\|^2<\infty$. For almost all $x$ the partial sums of $\sum c_k(x)e^{-2\pi ik\xi}$ converge to $F(x,\cdot)$ in $L^2([0,1])$. The square of their distance from $F(x,\cdot)$ is at most $\int_0^1|F(x,\xi)|^2d\xi$, so by dominated convergence, [[ana.measure.dominated]], they converge to $F$ in $L^2(Q)$. So $Zf=F$.
 
   *Step 3.* Parts (b) and (c) hold. For integers $a$ and $b$ the first step on the square $[a,a+1]\times[b,b+1]$ is the same with $f(x+a)$ in place of $f$. So the series converges in $L^2$ on every bounded part of the plane. The second equation in (b) is clear, since each term has the period $1$ in $\xi$. For the first one write $f(x+1+k)e^{-2\pi ik\xi}=e^{2\pi i\xi}f(x+k+1)e^{-2\pi i(k+1)\xi}$ and sum over $k$. For (c) we have $f_{m,n}(x+k)e^{-2\pi ik\xi}=e^{2\pi imx}e^{-2\pi in\xi}\,f(x+k-n)e^{-2\pi i(k-n)\xi}$. Sum over $k$.
 
@@ -33,6 +33,9 @@ requires:
 - atom: ana.hilbert.orthonormal
   capability: apply
   reason: A square integrable function on the circle is the sum of its Fourier series.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: The partial sums converge for almost every place and stay below a fixed integrable function.
 parts:
 - id: argument
   title: The argument
@@ -53,3 +56,23 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: Continuity
+hypotheses:
+- hypothesis: $f\in L^2(\mathbb R)$
+  used_in:
+  - s1
+  - s3
+  note: For the constant function $1$ the sizes of the terms do not tend to zero.
+- hypothesis: $f$ is continuous and decays
+  used_in:
+  - s4
+  note: For the function that is $1$ on $[0,1)$ and $0$ elsewhere the transform is $1$ for $0\le x<1$ and $e^{2\pi
+    i\xi}$ for $1\le x<2$, so it jumps at $x=1$.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Zak.lean
+  declaration: Arche.Lessons.Wavelets.Zak.zakTransform
+  scope: 'Parts (a) to (d), with Z a linear isometry equivalence from L²(ℝ) onto L²([0,1]²) and unconditional convergence
+    of the series in L². Steps 1 and 2 are in ZakIsometry.lean and follow the text: perpendicular terms by Fubini,
+    sizes that add up, completeness, and for the inverse the Fourier coefficients in ξ with dominated convergence
+    in x; completeness of the waves comes from the certified theorems on the circle. The sum on the whole plane
+    is glued from the first step on unit squares, and (b) and (c) are the substitutions of the text; the bound 4C(1+|k|)^{-2}
+    gives (d).'

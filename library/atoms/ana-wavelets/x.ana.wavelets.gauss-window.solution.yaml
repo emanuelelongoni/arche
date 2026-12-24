@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* We have $Zg\ne0$ almost everywhere, and the span of the $g_{m,n}$ is dense. With $z=x+i\xi$
   $$Zg(x,\xi)=\sum_ke^{-\pi(x+k)^2}e^{-2\pi ik\xi}=e^{-\pi x^2}\,\vartheta(z),\qquad\vartheta(z)=\sum_ke^{-\pi k^2-2\pi kz}.$$
-  The series converges uniformly on bounded sets, so $\vartheta$ is an entire function. For real $z$ all its terms are positive, so it is not the function $0$. By [[ana.complex.identity]] its zeros have no limit point, so there are at most countably many. So they have the measure $0$. Use part (c) of [[ana.wavelets.zak-frames]]. $\blacksquare$
+  The series converges uniformly on bounded sets, so $\vartheta$ is an entire function by [[ana.complex.morera]]. For real $z$ all its terms are positive, so it is not the function $0$. By [[ana.complex.identity]] its zeros have no limit point, so there are at most countably many. So they have the measure $0$. Use part (c) of [[ana.wavelets.zak-frames]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -33,6 +33,9 @@ requires:
 - atom: ana.complex.identity
   capability: apply
   reason: The zeros of an entire function that is not zero have no limit point.
+- atom: ana.complex.morera
+  capability: apply
+  reason: A uniform limit of holomorphic functions is holomorphic.
 parts:
 - id: answer
   title: The answer
@@ -45,3 +48,10 @@ steps:
 - id: s2
   output: We have $Zg\ne0$ almost everywhere, and the span of the $g_{m,n}$ is dense.
   title: The zeros are rare
+lean:
+  path: lean/Arche/Lessons/Wavelets/GaussWindow.lean
+  declaration: Arche.Lessons.Wavelets.GaussWindow.gaussWindow
+  scope: 'All claims: dense span, no frame for any bounds, and the zero at (1/2,1/2) of the sum of the series, which
+    is continuous and represents Zg. As in the text the terms for k and -1-k cancel, and Zg(x,ξ) = e^{-πx²} ϑ(x+iξ)
+    with an entire function ϑ, whose zeros are countable by the certified identity theorem. The neighbourhood argument
+    for the missing lower bound is the lemma no_frame of ZakZero.lean.'

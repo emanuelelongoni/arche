@@ -10,7 +10,7 @@ body: |-
   By [[ana.wavelets.zak]] $Z$ preserves inner products, and $Z(g_{m,n})=E_{m,n}G$. So for all $f\in L^2(\mathbb R)$
   $$\langle f,g_{m,n}\rangle=\int_QH\,\overline{E_{m,n}}\qquad\text{with }H=Zf\cdot\overline G\in L^1(Q).\tag{1}$$
 
-  *Step 1.* If $H\in L^1(Q)$ and $\int_QH\overline{E_{m,n}}=0$ for all $m,n$, then $H=0$ almost everywhere; and the $E_{m,n}$ are an orthonormal basis of $L^2(Q)$. By the assumption $\int_QH(x,\xi)p(x)q(\xi)=0$ for all finite sums $p,q$ of waves with integer frequencies. By [[ana.fourier.fejer]] this holds for all continuous $p,q$ with the period $1$. The function that is $1$ on an interval $I\subseteq(0,1)$ and $0$ elsewhere is a limit at every point of such continuous functions with values in $[0,1]$. So by dominated convergence the integral of $H$ over each rectangle in $Q$ is $0$. The same holds for the real part $h$ of $H$. So the measures with the densities $\max(h,0)$ and $\max(-h,0)$ agree on rectangles, and by [[ana.measure.generator]] they are equal. So $h=0$ almost everywhere, and the imaginary part is $0$ for the same reason. The $E_{m,n}$ are orthonormal. As $L^2(Q)\subseteq L^1(Q)$, only $0$ is perpendicular to all of them, and [[ana.hilbert.orthonormal]] gives the second claim.
+  *Step 1.* If $H\in L^1(Q)$ and $\int_QH\overline{E_{m,n}}=0$ for all $m,n$, then $H=0$ almost everywhere; and the $E_{m,n}$ are an orthonormal basis of $L^2(Q)$. By the assumption $\int_QH(x,\xi)p(x)q(\xi)=0$ for all finite sums $p,q$ of waves with integer frequencies. By [[ana.fourier.fejer]] this holds for all continuous $p,q$ with the period $1$. The function that is $1$ on an interval $I\subseteq(0,1)$ and $0$ elsewhere is a limit at every point of such continuous functions with values in $[0,1]$. So by [[ana.measure.dominated]] the integral of $H$ over each rectangle in $Q$ is $0$. The same holds for the real part $h$ of $H$. So the measures with the densities $\max(h,0)$ and $\max(-h,0)$ agree on rectangles, and by [[ana.measure.generator]] they are equal. So $h=0$ almost everywhere, and the imaginary part is $0$ for the same reason. The $E_{m,n}$ are orthonormal. As $L^2(Q)\subseteq L^1(Q)$, only $0$ is perpendicular to all of them, and [[ana.hilbert.orthonormal]] gives the second claim.
 
   *Step 2.* Parts (a) and (b) hold. Part (a) follows from (1) and the first step. Let $A\le|G|^2\le B$ almost everywhere. Then $Zf\cdot\overline G\in L^2(Q)$ for all $f$, and (a) gives the bounds of a frame, since $\int_Q|Zf|^2=\|f\|^2$. Conversely let the $g_{m,n}$ be a frame with the bounds $A$ and $B$. Let $M>0$, and let $P\subseteq Q$ be a measurable set on which $|G|\le M$. By [[ana.wavelets.zak]] there is $f$ for which $Zf$ is $1$ on $P$ and $0$ elsewhere. From (a) we get $A|P|\le\int_P|G|^2\le B|P|$. Take for $P$ the set where $|G|\le M$ and $|G|^2>B$, and the one where $|G|^2<A$. Both have the measure $0$, for all $M$. This is the first claim in (b). If $|G|=1$ almost everywhere, the $g_{m,n}$ are a frame with the bounds $1$ and $1$, and $\|g_{m,n}\|=\|g\|=\|G\|=1$. So they are an orthonormal basis by part (d) of [[ana.wavelets.frames]]. Conversely an orthonormal basis is a frame with the bounds $1$ and $1$.
 
@@ -40,6 +40,9 @@ requires:
 - atom: ana.hilbert.orthonormal
   capability: apply
   reason: For an orthonormal basis the squares of the coefficients add up to the square of the norm.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Replace continuous periodic functions by the function that is one on an interval.
 parts:
 - id: argument
   title: The argument
@@ -63,3 +66,22 @@ steps:
   title: The dual frame
   after:
   - s2
+hypotheses:
+- hypothesis: The lower bound $A$ is positive
+  used_in:
+  - s4
+  note: Without it $1/\overline G$ need not be square integrable, and there may be no dual window.
+- hypothesis: The shifts and the frequencies are all integers
+  used_in:
+  - s1
+  note: For $n$ only even the products with the waves do not determine a function on the square, and the span is
+    never dense.
+lean:
+  path: lean/Arche/Lessons/Wavelets/ZakFrames.lean
+  declaration: Arche.Lessons.Wavelets.ZakFrames.zakFrames
+  scope: 'Parts (a) to (d) for the certified transform Z of ZakIsometry.lean, frames and frame operator S of Frames.lean,
+    and the family indexed by pairs of integers. Step 1 is in ZakWaves.lean and follows the text: Fejér''s theorem
+    in each variable, functions on the circle that tend to the function that is one on an interval, rectangles,
+    and two measures that agree on a generating system. Steps 2 to 4 test (a) on the functions with Zf = 1 on P
+    and 0 elsewhere, and compute Z(Sf) = |G|² Zf. In (d) the dual frame is stated as S applied to the shifts of
+    the dual window giving the shifts of g.'

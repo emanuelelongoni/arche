@@ -1,7 +1,6 @@
 id: logic
 title: Logic and sets
-shape: 'A grove beside a ladder: what can be said, what can be proved, what can be computed, and how large things
-  are.'
+shape: 'A grove beside a ladder: what can be said, what can be proved, what can be computed, and how large things are.'
 treatises:
   - id: languages
     title: Languages and structures
@@ -9,8 +8,6 @@ treatises:
     inquiries:
       - id: truth
         question: Why does everything that is true in every structure have a proof?
-        with:
-          - categorical
         readings:
           - id: what-rules-proof
             question: What are the rules of proof?
@@ -27,10 +24,6 @@ treatises:
               - logic.models.vaught
       - id: compactness
         question: What does the finiteness of proofs force on infinite structures?
-        after:
-          - nullstellensatz
-          - opens
-          - truth
         readings:
           - id: what-compactness-what-build
             question: What is compactness, and what does it build?
@@ -81,9 +74,6 @@ treatises:
               - fld.infinite-galois.profinite
       - id: categorical
         question: When does a theory have just one model of a given size?
-        after:
-          - compactness
-          - recognise
         readings:
           - id: how-one-go-back-forth
             question: How does one go back and forth?
@@ -113,16 +103,17 @@ treatises:
             role: tangent
             atoms:
               - logic.types.indiscernibles
+          - id: when-one-large-size-decides
+            question: When does one uncountable size decide all the others?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for
-                  strongly minimal theories)
+                what: Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for strongly
+                  minimal theories)
                 why: The question continues past the countable case and the library stops.
       - id: definable
         question: What can be defined once the language is fixed?
-        after:
-          - compactness
-          - ordered
         readings:
           - id: which-properties-finite-graphs-have
             question: Which properties of finite graphs have a probability of zero or one?
@@ -161,14 +152,16 @@ treatises:
               - logic.real.positivstellensatz
               - logic.real.seventeen
               - geo.convex.farkas
+          - id: what-inequalities-draw
+            question: What can finitely many inequalities draw?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: Cell decomposition for semialgebraic sets, and finiteness of the number of components
                 why: The inquiry "wild sets" needs the tame picture in more than one dimension.
       - id: modal
         question: What does a box know about other worlds?
-        after:
-          - cut
         readings:
           - id: what-true-all-frames
             question: What is true in all frames?
@@ -194,8 +187,6 @@ treatises:
               - logic.modal.translation
       - id: nonstandard
         question: What would infinitesimals be?
-        after:
-          - measure
         readings:
           - id: how-one-calculate-with-them
             question: How does one calculate with them?
@@ -216,9 +207,6 @@ treatises:
     inquiries:
       - id: cut
         question: What does a proof contain besides its theorem?
-        after:
-          - compactness
-          - proofs-programs
         readings:
           - id: can-every-detour-removed
             question: Can every detour be removed?
@@ -237,8 +225,6 @@ treatises:
               - logic.proof-theory.negative
       - id: proofs-programs
         question: In what sense is a proof a program?
-        after:
-          - one-argument
         readings:
           - id: what-term-compute
             question: What does a term compute?
@@ -256,19 +242,21 @@ treatises:
               - logic.lambda.normalisation
               - logic.lambda.system-t
               - logic.lambda.curry-howard
+          - id: what-proof-checker-checks
+            question: What does a proof checker check?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an
-                  inductive type'
-                why: The question "when are two things equal?" and "what must one trust when a machine accepts a
-                  proof?" need them; every certificate of the library rests on them.
+                what: 'Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an inductive
+                  type'
+                why: The question "when are two things equal?" and "what must one trust when a machine accepts a proof?" need
+                  them; every certificate of the library rests on them.
               - kind: explanation
                 what: What the Lean kernel checks, and what a certificate of an atom does and does not establish
                 why: Joins the subject to the way this library is verified.
       - id: strength
         question: How is the strength of a theory measured?
-        after:
-          - ordinals
         readings:
           - id: which-processes-end-for-reason
             question: Which processes end for a reason that arithmetic cannot give?
@@ -279,6 +267,14 @@ treatises:
               - logic.sets.normal-form
               - logic.termination.hierarchy
               - logic.termination.primitive
+            missing:
+              - kind: statement
+                what: Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$
+                why: The library measures functions by ordinals; the theory itself is not measured.
+              - kind: proof
+                what: Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function)
+                why: logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion is
+                  not.
           - id: which-orders-have-no-infinite
             question: Which orders have no infinite bad sequence?
             role: spine
@@ -288,14 +284,6 @@ treatises:
               - logic.termination.kruskal
               - logic.termination.rewriting
               - logic.automata.higman
-            missing:
-              - kind: statement
-                what: Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$
-                why: The library measures functions by ordinals; the theory itself is not measured.
-              - kind: proof
-                what: Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function)
-                why: logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion
-                  is not.
   - id: computability
     title: What can be computed at all
     about: Programs, and the sets out of their reach.
@@ -334,8 +322,6 @@ treatises:
                 why: Löb's theorem is held in modal form; the arithmetic is missing.
       - id: degrees
         question: When is one unsolvable problem harder than another?
-        after:
-          - one-argument
         readings:
           - id: what-oracle-add
             question: What does an oracle add?
@@ -374,9 +360,6 @@ treatises:
     inquiries:
       - id: sizes
         question: When do two infinite sets have the same size?
-        with:
-          - choice
-          - functions-objects
         readings:
           - id: what-fits-into-list
             question: What fits into a list?
@@ -409,8 +392,6 @@ treatises:
               - cat.transpose.cantor
       - id: choice
         question: What does it cost to choose?
-        after:
-          - sizes
         readings:
           - id: how-many-forms-choice-appear
             question: In how many forms does choice appear?
@@ -453,8 +434,6 @@ treatises:
               - grp.order.product-empty-cases
       - id: order-laws
         question: What can be said when things are only compared?
-        with:
-          - lattices
         readings:
           - id: what-every-closed-family-sets
             question: What does every closed family of sets share?
@@ -491,9 +470,6 @@ treatises:
               - grp.order.isomorphism-invariants
       - id: ordinals
         question: How does one count beyond the finite?
-        after:
-          - sizes
-          - holomorphic
         readings:
           - id: what-ordinal
             question: What is an ordinal?
@@ -525,8 +501,6 @@ treatises:
               - logic.sets.wetzel
       - id: real-sets
         question: Which sets of real numbers behave well, and why?
-        after:
-          - sizes
         readings:
           - id: how-borel-sets-made
             question: How are Borel sets made?
@@ -553,9 +527,6 @@ treatises:
               - comb.games.open-games
       - id: forcing
         question: How can a new set be added to a universe?
-        after:
-          - measure
-          - choice
         readings:
           - id: what-dense-sets-ask-filter
             question: What do dense sets ask of a filter?
@@ -581,9 +552,14 @@ treatises:
               - logic.forcing.truth
             missing:
               - kind: statement
-                what: The forcing theorem over a countable transitive model, and the consistency of the failure
-                  of the continuum hypothesis
+                what: The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum
+                  hypothesis
                 why: The library has forcing without models; the result everyone comes for is absent.
+          - id: which-universe-is-smallest
+            question: Which universe holds nothing that it need not hold?
+            role: spine
+            atoms: []
+            missing:
               - kind: statement
                 what: Gödel's constructible universe satisfies choice and the continuum hypothesis
                 why: The atlas's "smallest universe".

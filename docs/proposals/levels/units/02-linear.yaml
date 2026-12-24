@@ -1,7 +1,7 @@
 id: linear
 title: Linear algebra
-shape: 'A wheel. The hub is one map between two spaces; each spoke changes what one may choose: both bases, one
-  basis, a length, a sign, an order.'
+shape: 'A wheel. The hub is one map between two spaces; each spoke changes what one may choose: both bases, one basis, a length,
+  a sign, an order.'
 treatises:
   - id: spaces
     title: Spaces and maps
@@ -9,8 +9,6 @@ treatises:
     inquiries:
       - id: basis
         question: What does a choice of basis let one say, and what does it hide?
-        after:
-          - determinant
         readings:
           - id: when-family-give-every-vector
             question: When does a family give every vector exactly one name?
@@ -56,8 +54,6 @@ treatises:
               - lin.exterior.surjective-injective
       - id: dimension
         question: Why do all bases have the same size?
-        after:
-          - order-laws
         readings:
           - id: how-one-basis-exchanged-for
             question: How is one basis exchanged for another?
@@ -85,8 +81,6 @@ treatises:
                 why: coordinates and s/47 cover the finite case.
       - id: dual
         question: What do the linear measurements of a space know about it?
-        after:
-          - basis
         readings:
           - id: which-basis-measures-basis
             question: Which basis measures a basis?
@@ -116,8 +110,8 @@ treatises:
               - mod.free.dual-sum
             missing:
               - kind: statement
-                what: 'Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap
-                  W)^0 = U^0 + W^0$, $U^{00} = U$ in finite dimension'
+                what: 'Annihilators: $U \mapsto U^0$ reverses inclusion, $\dim U^0 = \dim V - \dim U$, $(U \cap W)^0 = U^0
+                  + W^0$, $U^{00} = U$ in finite dimension'
                 why: The reading's main theorem. The library has the kernel of the dual map only.
               - kind: refuted-claim
                 what: Every infinite-dimensional space is isomorphic to its double dual by evaluation
@@ -128,8 +122,6 @@ treatises:
     inquiries:
       - id: elimination
         question: What does elimination decide?
-        after:
-          - gl
         readings:
           - id: how-many-solutions-system-linear
             question: How many solutions does a system of linear equations have?
@@ -173,9 +165,6 @@ treatises:
               - grp.linear.row-reduction-in-gl
       - id: rank
         question: What is left of a map when both bases may be chosen?
-        after:
-          - dimension
-          - elimination
         readings:
           - id: why-row-rank-column-rank
             question: Why is the row rank the column rank?
@@ -241,8 +230,6 @@ treatises:
     inquiries:
       - id: invariant
         question: Which lines and subspaces does an operator keep?
-        after:
-          - determinant
         readings:
           - id: what-eigenvalue-depend-on
             question: What does an eigenvalue depend on?
@@ -272,8 +259,6 @@ treatises:
               - grp.extensions.commutators-depend-on-cosets
       - id: annihilate
         question: Which polynomial equations does an operator satisfy?
-        after:
-          - dimension
         readings:
           - id: why-operator-satisfy-own-polynomial
             question: Why does an operator satisfy its own polynomial?
@@ -305,13 +290,6 @@ treatises:
               - lin.operator.commutant
       - id: canonical
         question: When are two operators the same up to a change of basis?
-        after:
-          - annihilate
-          - invariant
-          - order-laws
-          - pid-modules
-        with:
-          - spectral
         readings:
           - id: how-factors-polynomial-split-space
             question: How do the factors of a polynomial split a space?
@@ -355,8 +333,6 @@ treatises:
               - lin.second.transpose
       - id: several
         question: When can several operators be made simple at once?
-        after:
-          - spectral
         readings:
           - id: what-commuting-operators-share
             question: What do commuting operators share?
@@ -373,14 +349,11 @@ treatises:
               - lin.operator.commutant
             missing:
               - kind: statement
-                what: 'Schur''s bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor
-                  n^2/4 \rfloor + 1$'
+                what: 'Schur''s bound: a commutative algebra of $n \times n$ matrices has dimension at most $\lfloor n^2/4
+                  \rfloor + 1$'
                 why: The tangent asks for this number.
       - id: exponential
         question: What does it mean to take the exponential of an operator?
-        after:
-          - canonical
-          - contraction
         readings:
           - id: how-linear-law-change-solved
             question: How is a linear law of change solved?
@@ -392,6 +365,10 @@ treatises:
               - ana.ode.variation
             nearby:
               - ana.ode.logarithm
+            missing:
+              - kind: statement
+                what: The Jordan–Chevalley parts of an operator and of its exponential correspond
+                why: Joins the exponential to normal forms.
           - id: what-powers-matrix-long-run
             question: What do the powers of a matrix do in the long run?
             role: spine
@@ -399,21 +376,12 @@ treatises:
               - lin.positive.powers-vanish
               - ana.ode.stability
               - ana.ode.linearise
-            missing:
-              - kind: statement
-                what: The Jordan–Chevalley parts of an operator and of its exponential correspond
-                why: Joins the exponential to normal forms.
   - id: lengths
     title: Lengths and angles
     about: 'What an inner product adds: a nearest point, an adjoint, a spectrum.'
     inquiries:
       - id: nearest
         question: What is the nearest point of a subspace?
-        after:
-          - determinant
-          - dimension
-        with:
-          - spectral
         readings:
           - id: how-shadow-vector-computed
             question: How is the shadow of a vector computed?
@@ -442,12 +410,6 @@ treatises:
               - lin.svd.pseudo-inverse
       - id: spectral
         question: Which operators have perpendicular eigenvectors?
-        after:
-          - nearest
-          - order-laws
-          - canonical
-          - choice
-          - dimension
         readings:
           - id: what-adjoint-operator
             question: What is the adjoint of an operator?
@@ -495,10 +457,6 @@ treatises:
               - lin.inequalities.root-monotone
       - id: svd
         question: What does a linear map do to the unit sphere?
-        after:
-          - banach
-          - dimension
-          - spectral
         readings:
           - id: which-axes-map-prefer
             question: Which axes does a map prefer?
@@ -524,10 +482,6 @@ treatises:
               - lin.singular.tensor
       - id: perturb
         question: How far can eigenvalues move when a matrix moves?
-        after:
-          - nearest
-          - spectral
-          - positive-matrices
         readings:
           - id: how-extremal-principle-find-eigenvalue
             question: How does an extremal principle find an eigenvalue?
@@ -558,8 +512,6 @@ treatises:
     inquiries:
       - id: quadratic
         question: When are two quadratic forms the same?
-        after:
-          - dimension
         readings:
           - id: how-form-made-diagonal
             question: How is a form made diagonal?
@@ -583,8 +535,6 @@ treatises:
               - lin.forms.conic-count
       - id: witt
         question: What remains of a form when its trivial planes are removed?
-        after:
-          - quadratic
         readings:
           - id: when-may-part-cancelled
             question: When may a part be cancelled?
@@ -599,14 +549,11 @@ treatises:
                 what: The Witt ring of a field
                 why: What is left becomes a ring, and the inquiry on fields needs it.
               - kind: statement
-                what: 'Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is
-                  a sum of hyperbolic planes and an anisotropic form, unique up to isometry'
+                what: 'Witt decomposition in characteristic other than $2$: every nondegenerate quadratic form is a sum of
+                  hyperbolic planes and an anisotropic form, unique up to isometry'
                 why: Cancellation is in the library; the decomposition itself is not stated.
       - id: symplectic
         question: How does an alternating form pair off the vectors?
-        after:
-          - canonical
-          - quadratic
         readings:
           - id: why-there-only-even-dimensions
             question: Why are there only even dimensions?
@@ -622,9 +569,6 @@ treatises:
               - geo.mechanics.symplectic-determinant
       - id: form-symmetries
         question: What are the symmetries of a form made of?
-        after:
-          - quadratic
-          - witt
         readings:
           - id: how-many-mirrors-symmetry-need
             question: How many mirrors does a symmetry need?
@@ -635,7 +579,7 @@ treatises:
               - grp.reflections.at-most-n
               - grp.linear.reflections-generate-orthogonal-groups
           - id: what-algebra-quadratic-form-generate
-            question: What algebra does a quadratic form generate?
+            question: In which algebra does a vector square to its own length?
             role: bridge
             joins:
               - clifford
@@ -652,8 +596,6 @@ treatises:
     inquiries:
       - id: tensors
         question: What does a bilinear map become when it is made linear?
-        after:
-          - homs
         readings:
           - id: what-tensor
             question: What is a tensor?
@@ -667,17 +609,15 @@ treatises:
               - lin.singular.tensor
             missing:
               - kind: statement
-                what: A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^*
-                  \otimes W$ in finite dimension
+                what: A basis of $V \otimes W$ from bases of the factors, and $\operatorname{Hom}(V, W) \cong V^* \otimes
+                  W$ in finite dimension
                 why: tensor/1,2 span and separate; the basis is not stated.
               - kind: example
-                what: A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor
-                  of $2\times2$ matrices is at most $7$
+                what: A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$
+                  matrices is at most $7$
                 why: Joins tensors to Strassen's algorithm.
       - id: grassmann
         question: How can a whole subspace be written as one vector?
-        after:
-          - determinant
         readings:
           - id: what-product-vectors-remember
             question: What does a product of vectors remember?
@@ -707,8 +647,8 @@ treatises:
               - comb.tableaux.schur
             missing:
               - kind: construction
-                what: 'Schur functors in characteristic $0$: from a partition and a vector space to a vector space,
-                  with dimensions by semistandard tableaux'
+                what: 'Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions
+                  by semistandard tableaux'
                 why: The bridge uses them without a name.
   - id: order-positivity
     title: Inequalities and positivity
@@ -751,8 +691,6 @@ treatises:
               - comb.cooperation.core
       - id: positive-matrices
         question: What does a matrix with positive entries do in the long run?
-        after:
-          - canonical
         readings:
           - id: why-there-one-dominant-direction
             question: Why is there one dominant direction?
@@ -793,9 +731,6 @@ treatises:
               - top.loops.perron
       - id: numerics
         question: What does rounding do to an answer?
-        after:
-          - optimise
-          - svd
         readings:
           - id: how-errors-enlarged
             question: How are errors enlarged?
@@ -808,6 +743,13 @@ treatises:
             role: spine
             atoms:
               - ana.approx.power-iteration
+            missing:
+              - kind: statement
+                what: 'The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute
+                  values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below
+                  the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep
+                  changing phase'
+                why: The library has the power method only.
           - id: how-large-system-solved-by
             question: How is a large system solved by walking downhill?
             role: spine
@@ -815,8 +757,3 @@ treatises:
               - ana.optimisation.conjugate
               - ana.optimisation.gradient
               - ana.optimisation.lower-bound
-            missing:
-              - kind: statement
-                what: The QR iteration converges to triangular form for a matrix with eigenvalues of distinct absolute
-                  value
-                why: The library has the power method only.

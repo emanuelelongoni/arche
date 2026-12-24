@@ -8,11 +8,6 @@ treatises:
     inquiries:
       - id: adjoin
         question: What does it cost to give a polynomial a root?
-        after:
-          - polynomials
-          - kill
-          - unique-factorisation
-          - basis
         readings:
           - id: how-degrees-multiply
             question: How do degrees multiply?
@@ -73,8 +68,6 @@ treatises:
               - ana.complex.fundamental-algebra
       - id: constructible
         question: What can be drawn with a ruler and a compass?
-        after:
-          - adjoin
         readings:
           - id: what-each-stroke-pencil-solve
             question: What does each stroke of the pencil solve?
@@ -125,9 +118,6 @@ treatises:
               - geo.inversion.mohr-mascheroni
       - id: separable
         question: How can an irreducible polynomial have a repeated root?
-        after:
-          - polynomials
-          - first-rings
         readings:
           - id: what-derivative-detect
             question: What does the derivative detect?
@@ -156,8 +146,8 @@ treatises:
               - ring.differentials.separable
             missing:
               - kind: statement
-                what: Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields
-                  and restricted Lie subalgebras of derivations
+                what: Jacobson's correspondence for purely inseparable extensions of exponent one, between subfields and restricted
+                  Lie subalgebras of derivations
                 why: The tangent's question. The library has derivations of fields and no correspondence.
   - id: correspondence
     title: Fields and groups
@@ -165,8 +155,6 @@ treatises:
     inquiries:
       - id: galois
         question: How do the fields in between match the subgroups?
-        after:
-          - adjoin
         readings:
           - id: what-group-automorphisms-fix
             question: What does a group of automorphisms fix?
@@ -219,19 +207,11 @@ treatises:
               - cat.adjunction.posets
             missing:
               - kind: proof
-                what: The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite
-                  sets on which the group acts (Grothendieck's form)
-                why: The atlas asks what a field looks like as a set on which a group acts. A second, conceptual
-                  proof.
+                what: The Galois correspondence from the equivalence between $k$-algebras split by $E$ and finite sets on
+                  which the group acts (Grothendieck's form)
+                why: The atlas asks what a field looks like as a set on which a group acts. A second, conceptual proof.
       - id: group-of-equation
         question: What does the group of an equation do to its roots?
-        after:
-          - adjoin
-          - galois
-          - separable
-          - cycles
-          - homs
-          - fibres
         readings:
           - id: what-cubic-show
             question: What does the cubic show?
@@ -267,11 +247,6 @@ treatises:
               - fld.transcendental.symmetric
       - id: radicals
         question: Which equations can be solved by radicals?
-        after:
-          - galois
-          - solvable
-          - homs
-          - group-of-equation
         readings:
           - id: what-radical-step-look-like
             question: What does a radical step look like in the group?
@@ -307,22 +282,20 @@ treatises:
             atoms:
               - fld.inverse-galois.affine-group
               - fld.inverse-galois.prime-degree
+          - id: what-roots-do-round-loop
+            question: What do the roots do when the coefficients go round a loop?
+            role: spine
+            atoms: []
             missing:
               - kind: refuted-claim
-                what: There is a formula for the roots of a quintic using radicals and also continuous single-valued
-                  functions
-                why: Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients.
-                  New and independent of fields.
+                what: There is a formula for the roots of a quintic using radicals and also continuous single-valued functions
+                why: Arnold's topological argument gives a second proof of Abel's theorem through loops of coefficients. New
+                  and independent of fields.
               - kind: proof
                 what: Abel–Ruffini by the monodromy of the coefficients (Arnold)
                 why: See the line before; joins fields to coverings.
       - id: kummer
         question: What does a field that contains the roots of unity know about its $n$th roots?
-        after:
-          - infinite-galois
-          - galois
-          - polynomials
-          - radicals
         readings:
           - id: which-extensions-made-nth-roots
             question: Which extensions are made of $n$th roots?
@@ -354,14 +327,10 @@ treatises:
             missing:
               - kind: proof
                 what: The theorem of Kronecker and Weber in general (local proof through Lubin–Tate, then globalised)
-                why: nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions
-                  are proved; the last steps are missing.
+                why: nt.frobenius.quadratic states it without proof. The quadratic case and the Lubin–Tate extensions are
+                  proved; the last steps are missing.
       - id: inverse-galois
         question: Which finite groups are Galois groups over $\mathbb{Q}$?
-        after:
-          - galois
-          - homs
-          - group-of-equation
         readings:
           - id: which-groups-come-easily
             question: Which groups come easily?
@@ -374,11 +343,10 @@ treatises:
             missing:
               - kind: statement
                 what: Hilbert's irreducibility theorem over $\mathbb{Q}$
-                why: The atlas's question "how can a parameter be given a value without losing the group?" has no
-                  atom.
+                why: The atlas's question "how can a parameter be given a value without losing the group?" has no atom.
               - kind: statement
-                what: Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois
-                  group over $\mathbb{C}(t)$
+                what: Riemann's existence theorem (quoted) and the consequence that every finite group is a Galois group over
+                  $\mathbb{C}(t)$
                 why: Uses the coverings of the topology tree.
   - id: finite-and-infinite
     title: Finite fields and infinite extensions
@@ -386,12 +354,6 @@ treatises:
     inquiries:
       - id: finite-fields
         question: Which finite fields are there, and how do they sit inside one another?
-        after:
-          - first-rings
-          - adjoin
-          - group-laws
-          - subgroups
-          - order-of-element
         readings:
           - id: why-there-one-field-for
             question: Why is there one field for every prime power?
@@ -454,13 +416,6 @@ treatises:
               - ring.witt.square
       - id: infinite-galois
         question: What does an infinite extension know that its finite parts do not?
-        after:
-          - finite-fields
-          - galois
-          - compact
-          - duality-ab
-          - gluing-spaces
-          - group-laws
         readings:
           - id: why-topology-needed
             question: Why is a topology needed?
@@ -522,11 +477,6 @@ treatises:
     inquiries:
       - id: transcendence
         question: How many free parameters does a field have?
-        after:
-          - sizes
-          - polynomials
-          - choice
-          - adjoin
         readings:
           - id: what-algebraic-independence
             question: What is algebraic independence?
@@ -580,10 +530,6 @@ treatises:
                 why: The first use.
       - id: ordered
         question: When can a field be ordered?
-        after:
-          - choice
-        with:
-          - definable
         readings:
           - id: what-prevents-order
             question: What prevents an order?
@@ -612,8 +558,6 @@ treatises:
     inquiries:
       - id: brauer
         question: Which division rings have a given centre?
-        after:
-          - semisimple
         readings:
           - id: what-central-simple-algebra
             question: What is a central simple algebra?
@@ -632,6 +576,13 @@ treatises:
               - ring.simple-algebras.brauer
               - ring.simple-algebras.exponent
               - ring.simple-algebras.norm
+            missing:
+              - kind: statement
+                what: The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable closure
+                why: The library has crossed products and cocycles in different trees; this statement joins them.
+              - kind: statement
+                what: The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$
+                why: Uses unramified extensions, now in the library.
           - id: how-one-built-from-cyclic
             question: How is one built from a cyclic extension?
             role: spine
@@ -645,18 +596,8 @@ treatises:
             atoms:
               - ring.noncomm.frobenius
               - geo.quaternions.algebra
-            missing:
-              - kind: statement
-                what: The Brauer group is $H^2$ of the absolute Galois group with values in the units of a separable
-                  closure
-                why: The library has crossed products and cocycles in different trees; this statement joins them.
-              - kind: statement
-                what: The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$
-                why: Uses unramified extensions, now in the library.
       - id: descent
         question: Which objects become the same over a larger field?
-        after:
-          - brauer
         readings:
           - id: what-form-object-look-like
             question: What does a form of an object look like?
@@ -667,8 +608,8 @@ treatises:
             missing:
               - kind: statement
                 what: 'Galois descent for vector spaces: semilinear actions and forms correspond'
-                why: The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on
-                  either side of it.
+                why: The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side
+                  of it.
               - kind: statement
                 what: Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms
                 why: The general statement behind quaternions, conics and quadratic forms.

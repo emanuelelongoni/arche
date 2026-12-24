@@ -1,7 +1,7 @@
 id: rings
 title: Rings
-shape: A tree whose trunk divides where commutativity is given up. A ring is known through its ideals first, then
-  through its modules.
+shape: A tree whose trunk divides where commutativity is given up. A ring is known through its ideals first, then through
+  its modules.
 treatises:
   - id: arithmetic-of-rings
     title: Making, splitting, factoring
@@ -9,13 +9,6 @@ treatises:
     inquiries:
       - id: first-rings
         question: What may go wrong when one adds and multiplies?
-        after:
-          - group-laws
-          - cyclic
-          - homs
-          - order-laws
-        with:
-          - kill
         readings:
           - id: which-laws-survive-matrices-functions
             question: Which laws survive in matrices, functions and residues?
@@ -135,15 +128,8 @@ treatises:
               - ring.divisors.single
               - ring.witt.units
       - id: kill
-        question: When an equation is imposed on a ring, which universal solution does it have, and what survives
-          of the old ring?
-        after:
-          - homs
-          - first-rings
-          - order-laws
-        with:
-          - polynomials
-          - unique-factorisation
+        question: When an equation is imposed on a ring, which universal solution does it have, and what survives of the old
+          ring?
         readings:
           - id: what-else-becomes-zero
             question: What else becomes zero?
@@ -235,12 +221,6 @@ treatises:
               - ring.ideals.field-iff-simple
       - id: split-ring
         question: When does a ring come apart as a product, and how can one tell from inside?
-        after:
-          - spectrum
-          - kill
-          - homs
-        with:
-          - noetherian
         readings:
           - id: which-pairs-remainders-occur
             question: Which pairs of remainders occur?
@@ -324,14 +304,6 @@ treatises:
               - ring.ideals.degree-norm
       - id: unique-factorisation
         question: What does it take for factorisation to be unique, and what can be done when it is not?
-        after:
-          - first-rings
-          - kill
-          - cyclic
-        with:
-          - gaussian
-          - noetherian
-          - polynomials
         readings:
           - id: what-mean-one-element-divides
             question: What does it mean that one element divides another?
@@ -512,13 +484,6 @@ treatises:
               - ring.factors.clear
       - id: polynomials
         question: How does one tell whether a polynomial factors?
-        after:
-          - kill
-          - unique-factorisation
-          - first-rings
-          - ordinals
-        with:
-          - separable
         readings:
           - id: what-content-polynomial-carry
             question: What does the content of a polynomial carry?
@@ -667,11 +632,6 @@ treatises:
               - ring.multiple.square-depth
       - id: gaussian
         question: What becomes of the prime numbers among the Gaussian integers?
-        after:
-          - unique-factorisation
-          - first-rings
-          - polynomials
-          - kill
         readings:
           - id: which-primes-stay-prime
             question: Which primes stay prime?
@@ -713,11 +673,6 @@ treatises:
     inquiries:
       - id: spectrum
         question: What shape do the prime ideals of a ring make?
-        after:
-          - first-rings
-          - choice
-        with:
-          - split-ring
         readings:
           - id: what-seen-at-prime
             question: What is seen at a prime?
@@ -758,10 +713,8 @@ treatises:
               - ring.maximal.separation
             missing:
               - kind: statement
-                what: The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed
-                  subsets
-                why: The atlas's turn from ring to space. The library gives axioms and functions but not these three
-                  facts.
+                what: The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets
+                why: The atlas's turn from ring to space. The library gives axioms and functions but not these three facts.
               - kind: example
                 what: The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number
                 why: The picture a reader needs and cannot find.
@@ -781,10 +734,6 @@ treatises:
               - ring.spec.readers
       - id: local
         question: What does a single point know about its surroundings?
-        after:
-          - spectrum
-          - first-rings
-          - kill
         readings:
           - id: what-fraction
             question: What is a fraction?
@@ -840,13 +789,6 @@ treatises:
               - ring.jacobson.strong
       - id: noetherian
         question: What can be proved about a ring whose ideals cannot climb for ever?
-        after:
-          - kill
-          - spectrum
-          - order-laws
-          - split-ring
-          - first-rings
-          - unique-factorisation
         readings:
           - id: what-finite-generation-give
             question: What does finite generation give?
@@ -892,8 +834,8 @@ treatises:
               - ring.chains.rank-example
             missing:
               - kind: proof
-                what: 'The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals
-                  has the ascending one'
+                what: 'The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has
+                  the ascending one'
                 why: '`ring.chains.hopkins` states it and quotes the proof.'
           - id: what-replaces-prime-factorisation-for
             question: What replaces prime factorisation for an ideal that is not a product of primes?
@@ -903,8 +845,8 @@ treatises:
               - ring.comm.avoidance
             missing:
               - kind: statement
-                what: 'Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated
-                  primes and isolated components'
+                what: 'Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes
+                  and isolated components'
                 why: The reading's theorem. Only associated primes are in the library.
               - kind: example
                 what: An ideal with two different minimal primary decompositions, $(x^2, xy)$
@@ -944,8 +886,6 @@ treatises:
               - ring.artinian.unit
       - id: integral
         question: What happens to the primes when the ring is enlarged?
-        after:
-          - local
         readings:
           - id: what-integral-element
             question: What is an integral element?
@@ -964,9 +904,6 @@ treatises:
               - ring.valuations.galois
       - id: nullstellensatz
         question: When does a system of polynomial equations have a solution?
-        after:
-          - integral
-          - noetherian
         readings:
           - id: what-points-say-about-polynomials
             question: What do points say about polynomials?
@@ -996,13 +933,6 @@ treatises:
               - ring.spec.axes
       - id: dimension-ring
         question: How many equations does it take to cut a space down to a point?
-        after:
-          - local
-          - separable
-          - nullstellensatz
-          - noetherian
-          - groebner
-          - integral
         readings:
           - id: what-one-equation
             question: What does one equation do?
@@ -1040,13 +970,6 @@ treatises:
               - ring.differentials.unramified
       - id: completion
         question: What can be solved in power series that could not be solved before?
-        after:
-          - noetherian
-          - polynomials
-          - local
-          - first-rings
-          - residues
-          - spectrum
         readings:
           - id: what-completion
             question: What is a completion?
@@ -1089,13 +1012,6 @@ treatises:
               - ring.completion.coefficient-field
       - id: depth
         question: How long can independent equations continue?
-        after:
-          - syzygies
-          - noetherian
-          - dimension-ring
-          - extensions-modules
-          - local
-          - exact
         readings:
           - id: what-regular-sequence
             question: What is a regular sequence?
@@ -1129,9 +1045,6 @@ treatises:
     inquiries:
       - id: dedekind
         question: When is every ideal a product of primes?
-        after:
-          - local
-          - ideals
         readings:
           - id: which-rings-have-this-property
             question: Which rings have this property?
@@ -1156,8 +1069,6 @@ treatises:
               - nt.ideals.split
       - id: valuations
         question: What can be seen of a field through its valuations?
-        after:
-          - integral
         readings:
           - id: when-divisibility-total-order
             question: When is divisibility a total order?
@@ -1174,10 +1085,6 @@ treatises:
               - geo.tropical.valuations
       - id: k0
         question: When is a projective module free, and what does $K_0$ see of the difference?
-        after:
-          - exact
-        with:
-          - bundles
         readings:
           - id: which-projective-modules-not-free
             question: Which projective modules are not free?
@@ -1192,6 +1099,10 @@ treatises:
             atoms:
               - top.bundles.swan
               - top.bundles.projections
+          - id: what-measures-failure-to-be-free
+            question: What measures the failure to be free?
+            role: spine
+            atoms: []
             missing:
               - kind: definition
                 what: The Grothendieck group $K_0$ of a ring
@@ -1200,8 +1111,8 @@ treatises:
                 what: $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$
                 why: Joins this inquiry to class groups.
               - kind: statement
-                what: The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal
-                  domain by patching)
+                what: The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain
+                  by patching)
                 why: Says which projective modules must be free.
   - id: machine
     title: Ideals by machine
@@ -1209,8 +1120,6 @@ treatises:
     inquiries:
       - id: groebner
         question: How can a machine decide whether a polynomial lies in an ideal?
-        after:
-          - polynomials
         readings:
           - id: what-division-by-several-polynomials
             question: What is division by several polynomials?
@@ -1236,11 +1145,9 @@ treatises:
               - ring.roots.resultant
       - id: syzygies
         question: What relations hold among the relations?
-        after:
-          - extensions-modules
         readings:
           - id: how-long-must-resolution
-            question: How long must a resolution be?
+            question: When does the chain of relations among relations stop?
             role: spine
             atoms:
               - mod.homological.syzygy
@@ -1250,9 +1157,6 @@ treatises:
               - ring.depth.hilbert-burch
       - id: invariants
         question: When do finitely many invariants suffice?
-        after:
-          - dimension-ring
-          - noetherian
         readings:
           - id: which-polynomials-survive-every-permutation
             question: Which polynomials survive every permutation?
@@ -1312,9 +1216,6 @@ treatises:
     inquiries:
       - id: modules-first
         question: What can a ring act on, and what do its actions say about it?
-        after:
-          - homs
-          - quotient-group
         readings:
           - id: what-maps-quotients-modules
             question: What are the maps and quotients of modules?
@@ -1343,10 +1244,6 @@ treatises:
               - mod.tor.trace
       - id: pid-modules
         question: What does linear algebra become when division is not allowed?
-        after:
-          - fg-abelian
-        with:
-          - infinite-abelian
         readings:
           - id: which-matrices-equivalent-over-integers
             question: Which matrices are equivalent over the integers?
@@ -1380,8 +1277,6 @@ treatises:
     inquiries:
       - id: semisimple
         question: When does every module fall into simple ones?
-        after:
-          - kill
         readings:
           - id: what-schur-s-lemma-say
             question: What does Schur's lemma say of a ring?
@@ -1409,8 +1304,6 @@ treatises:
               - ring.hopf.maschke
       - id: radical
         question: What is left of a ring when its simple modules see nothing?
-        after:
-          - semisimple
         readings:
           - id: what-jacobson-radical
             question: What is the Jacobson radical?
@@ -1440,19 +1333,19 @@ treatises:
               - lin.charpoly.commutator
             missing:
               - kind: statement
-                what: Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian
-                  and is not Artinian
+                what: Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and
+                  is not Artinian
                 why: ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent.
               - kind: statement
-                what: 'Bernstein''s inequality in characteristic $0$: a nonzero finitely generated module over the
-                  $n$th Weyl algebra has dimension at least $n$'
+                what: 'Bernstein''s inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl
+                  algebra has dimension at least $n$'
                 why: First theorem about its modules.
       - id: ore
         question: When can fractions be formed without commutativity?
         missing:
           - kind: statement
-            what: 'The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero
-              left ideals meet'
+            what: 'The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left
+              ideals meet'
             why: Nothing in the library touches this inquiry.
           - kind: example
             what: The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it

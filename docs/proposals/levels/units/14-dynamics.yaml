@@ -8,9 +8,6 @@ treatises:
     inquiries:
       - id: fixed
         question: What happens near a point that stays put?
-        after:
-          - exponential
-          - holomorphic
         readings:
           - id: what-eigenvalues-promise
             question: What do the eigenvalues promise?
@@ -33,8 +30,6 @@ treatises:
               - ana.complex-dynamics.boettcher
       - id: circle
         question: When is a map of the circle a rotation in disguise?
-        after:
-          - spread
         readings:
           - id: where-irrational-rotation-send-point
             question: Where does an irrational rotation send a point?
@@ -85,11 +80,6 @@ treatises:
                 why: Links intervals to symbols.
       - id: plane-flow
         question: What can happen on a plane?
-        after:
-          - contraction
-          - cohomology
-          - fixed
-          - implicit
         readings:
           - id: where-bounded-solution-end-up
             question: Where does a bounded solution end up?
@@ -151,10 +141,6 @@ treatises:
                 why: The bridge between dense sets of integers and measure-preserving systems.
       - id: ergodic
         question: When does the average over time equal the average over space?
-        after:
-          - banach
-          - limit-integral
-          - measure
         readings:
           - id: which-averages-along-orbit-converge
             question: Which averages along an orbit converge?
@@ -186,8 +172,6 @@ treatises:
     inquiries:
       - id: symbols
         question: How can a motion be written as a sequence of symbols?
-        after:
-          - positive-matrices
         readings:
           - id: what-subshift
             question: What is a subshift?
@@ -215,8 +199,6 @@ treatises:
               - top.symbolic.perron
       - id: entropy-dyn
         question: How is disorder measured?
-        after:
-          - ergodic
         readings:
           - id: how-fast-orbits-separate
             question: How fast do orbits separate?
@@ -233,11 +215,6 @@ treatises:
                 why: Both entropies are held and never compared.
       - id: hyperbolic-dyn
         question: What must happen when a map stretches and folds?
-        after:
-          - fixed
-          - contraction
-          - ergodic
-          - symbols
         readings:
           - id: what-horseshoe-contain
             question: What does a horseshoe contain?
@@ -257,9 +234,6 @@ treatises:
               - top.hyperbolic-dynamics.zeta
       - id: complex-dyn
         question: What does iterating a quadratic polynomial draw?
-        after:
-          - conformal
-          - holomorphic
         readings:
           - id: what-julia-set
             question: What is the Julia set?
@@ -282,6 +256,10 @@ treatises:
             role: tangent
             atoms:
               - ana.complex-dynamics.newton
+          - id: which-parameters-connected
+            question: What does the map of all the parameters look like?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: The Mandelbrot set is connected (Douady and Hubbard)
@@ -326,8 +304,8 @@ treatises:
         question: What survives when a regular motion is disturbed?
         missing:
           - kind: statement
-            what: Siegel's theorem on linearisation near an irrationally indifferent fixed point, for Diophantine
-              rotation numbers
+            what: Siegel's theorem on linearisation near an irrationally indifferent fixed point, for Diophantine rotation
+              numbers
             why: No atom on small divisors. This is the simplest complete case.
           - kind: statement
             what: The theorem of Kolmogorov, Arnold and Moser (statement for the standard map, quoted)

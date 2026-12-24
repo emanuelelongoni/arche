@@ -1,7 +1,7 @@
 id: numbers
 title: Numbers
-shape: 'A delta fed by all the others: congruences, squares, sizes of primes, ideals, and the places where a number
-  can be looked at.'
+shape: 'A delta fed by all the others: congruences, squares, sizes of primes, ideals, and the places where a number can be
+  looked at.'
 treatises:
   - id: congruences
     title: Remainders
@@ -9,12 +9,6 @@ treatises:
     inquiries:
       - id: remainders
         question: What do remainders know about an equation?
-        after:
-          - kill
-          - cyclic
-          - group-laws
-        with:
-          - gauss-sums
         readings:
           - id: what-powers-modulo-n
             question: What do powers do modulo $n$?
@@ -50,10 +44,6 @@ treatises:
               - nt.modular.lucas
       - id: reciprocity
         question: Why do two primes know about each other?
-        after:
-          - cycles
-          - group-laws
-          - order-of-element
         readings:
           - id: which-numbers-squares
             question: Which numbers are squares?
@@ -84,9 +74,6 @@ treatises:
               - nt.functions.liouville-square
       - id: gauss-sums
         question: What do sums of roots of unity count?
-        after:
-          - arithmetic-functions
-          - reciprocity
         readings:
           - id: what-gauss-jacobi-sums
             question: What are Gauss and Jacobi sums?
@@ -113,8 +100,6 @@ treatises:
     inquiries:
       - id: diophantine
         question: What can be done with an equation in integers?
-        after:
-          - arithmetic-functions
         readings:
           - id: which-triples-pythagorean
             question: Which triples are Pythagorean?
@@ -144,12 +129,6 @@ treatises:
               - nt.functions.cubes
       - id: hasse
         question: When does an equation of degree two have a rational solution?
-        after:
-          - reciprocity
-          - completion
-          - quadratic
-          - remainders
-          - witt
         readings:
           - id: what-p-adic-number
             question: What is a $p$-adic number?
@@ -193,10 +172,6 @@ treatises:
               - fld.galois.theorem-90
       - id: sums-squares
         question: Which numbers are sums of squares?
-        after:
-          - hasse
-          - partitions-q
-          - gl
         readings:
           - id: when-prime-sum-two-squares
             question: When is a prime a sum of two squares?
@@ -231,10 +206,6 @@ treatises:
               - nt.modforms.four-squares
       - id: binary-forms
         question: Which numbers does a binary quadratic form represent?
-        after:
-          - reciprocity
-          - ideals
-          - sums-squares
         readings:
           - id: what-first-cases
             question: What are the first cases?
@@ -260,10 +231,6 @@ treatises:
     inquiries:
       - id: continued
         question: How well can a fraction imitate an irrational number?
-        after:
-          - ideals
-        with:
-          - irrational
         readings:
           - id: what-continued-fraction-give
             question: What does a continued fraction give?
@@ -300,9 +267,6 @@ treatises:
               - nt.continued-fractions.e
       - id: irrational
         question: How does one prove that a number is irrational?
-        after:
-          - constructible
-          - series
         readings:
           - id: why-root-integer-or-irrational
             question: Why is a root an integer or irrational?
@@ -345,8 +309,6 @@ treatises:
                 why: The library has the recurrence and the growth of the numbers and not the conclusion.
       - id: thue
         question: When does good approximation bound the number of solutions?
-        after:
-          - irrational
         readings:
           - id: how-polynomial-made-vanish
             question: How is a polynomial made to vanish?
@@ -367,8 +329,6 @@ treatises:
               - nt.diophantine.thue
       - id: spread
         question: Where do the multiples of an irrational number fall?
-        after:
-          - fourier-series
         readings:
           - id: they-come-near-every-place
             question: Do they come near every place?
@@ -400,14 +360,6 @@ treatises:
     inquiries:
       - id: primes-first
         question: How are the primes spread among the numbers?
-        after:
-          - group-laws
-          - order-of-element
-          - series
-          - cyclic
-          - jordan-holder
-        with:
-          - arithmetic-functions
         readings:
           - id: why-they-never-end
             question: Why do they never end?
@@ -454,9 +406,6 @@ treatises:
               - nt.primes.no-polynomial
       - id: arithmetic-functions
         question: What is the average of something irregular?
-        after:
-          - primes-first
-          - unique-factorisation
         readings:
           - id: what-mobius-undo
             question: What does Möbius undo?
@@ -482,10 +431,6 @@ treatises:
               - nt.elementary-primes.hardy-ramanujan
       - id: pnt
         question: Why is the prime number theorem true?
-        after:
-          - arithmetic-functions
-          - primes-first
-          - holomorphic
         readings:
           - id: what-zeta-function-know
             question: What does the zeta function know?
@@ -516,15 +461,11 @@ treatises:
               - nt.elementary-primes.remainder
             missing:
               - kind: statement
-                what: The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the
-                  error $O(\sqrt{x}\log^2 x)$
+                what: The explicit formula of von Mangoldt, and the equivalence of the Riemann hypothesis with the error $O(\sqrt{x}\log^2
+                  x)$
                 why: The zeros are named in the reading and nothing links them to the count.
       - id: progressions
         question: How are the primes shared among the classes?
-        after:
-          - holomorphic
-          - duality-ab
-          - pnt
         readings:
           - id: what-character-for
             question: What is a character for?
@@ -542,10 +483,6 @@ treatises:
               - nt.analytic.mertens
       - id: sieves
         question: How much can one count by striking out?
-        after:
-          - inequalities-ana
-          - progressions
-          - primes-first
         readings:
           - id: what-simplest-sieve-give
             question: What does the simplest sieve give?
@@ -572,9 +509,6 @@ treatises:
               - nt.sieves.linnik
       - id: additive
         question: What must a dense set contain?
-        after:
-          - continued
-          - duality-ab
         readings:
           - id: how-one-find-three-row
             question: How does one find three in a row?
@@ -621,11 +555,6 @@ treatises:
     inquiries:
       - id: ideals
         question: How do primes behave in larger rings of numbers?
-        after:
-          - integral
-          - lattice-points
-        with:
-          - dedekind
         readings:
           - id: what-integers-field
             question: What are the integers of a field?
@@ -661,9 +590,6 @@ treatises:
               - nt.units.pell-fraction
       - id: cyclotomic
         question: What do the roots of unity teach?
-        after:
-          - ideals
-          - kummer
         readings:
           - id: what-integers-cyclotomic-field
             question: What are the integers of a cyclotomic field?
@@ -682,11 +608,6 @@ treatises:
               - nt.diophantine.three
       - id: frobenius
         question: How often does a prime split completely?
-        after:
-          - ideals
-          - integral
-        with:
-          - zeta-fields
         readings:
           - id: what-frobenius-element-prime
             question: What is the Frobenius element of a prime?
@@ -703,20 +624,16 @@ treatises:
               - nt.dedekind-zeta.primes
               - nt.dedekind-zeta.split
               - nt.frobenius.hermite
+          - id: how-often-each-symmetry
+            question: How often does each symmetry occur as a Frobenius element?
+            role: spine
+            atoms: []
             missing:
               - kind: proof
-                what: Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic
-                  ones
+                what: Chebotarev's density theorem for every Galois extension, by reduction to cyclic and cyclotomic ones
                 why: nt.frobenius.density states it without proof; the cyclotomic case is proved.
       - id: zeta-fields
         question: What does the zeta function of a field count?
-        after:
-          - ideals
-          - dedekind
-          - progressions
-          - cyclotomic
-          - holomorphic
-          - measure
         readings:
           - id: how-many-ideals-have-given
             question: How many ideals have a given norm?
@@ -738,12 +655,6 @@ treatises:
               - nt.units.class-number-formula
       - id: adeles
         question: What is gained by looking at all places at once?
-        after:
-          - ideals
-          - dedekind
-          - hasse
-          - compact
-          - lattice-points
         readings:
           - id: what-adele
             question: What is an adele?
@@ -773,8 +684,6 @@ treatises:
                 why: The family's natural summit; self-duality is held.
       - id: padic-analysis
         question: What is analysis when large powers of $p$ are small?
-        after:
-          - hasse
         readings:
           - id: what-take-for-series-p
             question: What does it take for a series of $p$-adic numbers to converge?
@@ -802,13 +711,6 @@ treatises:
               - nt.padic.harmonic
       - id: local-global
         question: Can the abelian extensions of a local field be listed from within?
-        after:
-          - cyclic
-          - finite-fields
-          - first-rings
-          - galois
-          - hasse
-          - integral
         readings:
           - id: what-all-local-fields
             question: What are all local fields?
@@ -842,8 +744,7 @@ treatises:
               - nt.local-fields.lubin-tate-series
             missing:
               - kind: statement
-                what: 'Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate
-                  extensions)'
+                what: 'Local class field theory: the reciprocity map and the existence theorem (through Lubin–Tate extensions)'
                 why: The question itself.
   - id: elliptic
     title: Curves and forms
@@ -851,8 +752,6 @@ treatises:
     inquiries:
       - id: elliptic-curves
         question: How many rational points does a curve have?
-        after:
-          - cubic-group
         readings:
           - id: what-group-cubic
             question: What is the group of a cubic?
@@ -877,20 +776,19 @@ treatises:
               - nt.elliptic.height
               - nt.elliptic.mordell
             missing:
-              - kind: statement
-                what: Hasse's bound $|\#E(\mathbb{F}_p) - p - 1|\le 2\sqrt p$ for every elliptic curve
-                why: The library counts points for special curves; the general bound is what cryptography and modularity
-                  use.
               - kind: example
                 what: 'The rank of three curves computed by descent: $0$, $1$ and $2$'
                 why: The second and third reading prove finiteness and never compute a group.
+          - id: how-many-points-modulo-prime
+            question: How many points are there modulo a prime?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: Hasse's bound $|\#E(\mathbb{F}_p) - p - 1|\le 2\sqrt p$ for every elliptic curve
+                why: The library counts points for special curves; the general bound is what cryptography and modularity use.
       - id: modular-forms
         question: What do the coefficients of a modular form count?
-        after:
-          - continuation
-          - holomorphic
-          - integer-matrices
-          - elliptic-functions
         readings:
           - id: what-all-modular-forms
             question: What are all modular forms?
@@ -916,17 +814,18 @@ treatises:
               - nt.modforms.theta-lattices
               - nt.modforms.e8
               - nt.modforms.j
+          - id: which-forms-multiplicative
+            question: Which forms have multiplicative coefficients?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint,
-                  so there is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform
-                  is a product over the primes
+                what: On cusp forms for $\mathrm{SL}_2(\mathbb{Z})$ the Hecke operators commute and are self-adjoint, so there
+                  is a basis of eigenforms, and the series $\sum a_n n^{-s}$ of a normalised eigenform is a product over the
+                  primes
                 why: nt.modforms.hecke defines $T_p$ and proves the case of $\Delta$; the general theorem is absent.
       - id: partitions-q
         question: What does a product over all powers know?
-        after:
-          - partitions
-          - series
         readings:
           - id: how-product-turned-into-sum
             question: How is a product turned into a sum?

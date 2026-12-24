@@ -1,7 +1,7 @@
 id: geometry
 title: Geometry
-shape: A wheel whose hub is the geometries governed by a group. The spokes are the plane, curves, curvature, convexity
-  and equations.
+shape: A wheel whose hub is the geometries governed by a group. The spokes are the plane, curves, curvature, convexity and
+  equations.
 treatises:
   - id: plane
     title: The plane
@@ -9,8 +9,6 @@ treatises:
     inquiries:
       - id: plane-motions
         question: What can be done to the plane without changing any distance?
-        after:
-          - rotations
         readings:
           - id: which-maps-keep-distances
             question: Which maps keep distances?
@@ -77,9 +75,6 @@ treatises:
               - geo.triangles.steiner-lehmus
       - id: circles
         question: What survives when circles may become lines?
-        after:
-          - gl
-          - multiply
         readings:
           - id: what-inversion-keep
             question: What does inversion keep?
@@ -108,10 +103,6 @@ treatises:
               - grp.linear.mobius-fixed-points-from-eigenlines
       - id: incidence
         question: What does a set of points force on its lines?
-        after:
-          - algebra-counts
-          - lattice-points
-          - inequalities-ana
         readings:
           - id: there-line-through-exactly-two
             question: Is there a line through exactly two points?
@@ -141,8 +132,6 @@ treatises:
     inquiries:
       - id: projective
         question: What survives when only straight lines are kept?
-        after:
-          - sums-squares
         readings:
           - id: what-point-at-infinity
             question: What is a point at infinity?
@@ -175,10 +164,6 @@ treatises:
                 why: geo.plane.pappus starts from coordinates; the question asks where they come from.
       - id: conics
         question: What is a conic?
-        after:
-          - quadratic
-          - bezout
-          - projective
         readings:
           - id: why-distances-cones-equations-give
             question: Why do distances, cones and equations give the same curves?
@@ -223,10 +208,6 @@ treatises:
     inquiries:
       - id: curves
         question: What does bending say about a curve?
-        after:
-          - degree
-          - limit-integral
-          - loops-first
         readings:
           - id: curvature-determine-curve
             question: Does curvature determine a curve?
@@ -257,8 +238,6 @@ treatises:
               - geo.curves.crofton
       - id: inside-surface
         question: How can someone inside a surface know that it is curved?
-        with:
-          - riemannian
         readings:
           - id: how-bending-measured
             question: How is bending measured?
@@ -291,10 +270,6 @@ treatises:
               - top.intersections.gauss-map
       - id: riemannian
         question: What does a bound on curvature forbid?
-        after:
-          - inside-surface
-          - coverings
-          - contraction
         readings:
           - id: what-carrying-direction-round-loop
             question: What does carrying a direction round a loop do to it?
@@ -337,13 +312,10 @@ treatises:
                 what: Weyl's law for the number of eigenvalues of the Laplacian of a plane domain
                 why: The tangent has a rectangle only.
               - kind: refuted-claim
-                what: Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert,
-                  by transplantation)
+                what: Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation)
                 why: comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held.
       - id: hyperbolic
         question: What if there is more than one parallel?
-        after:
-          - trees
         readings:
           - id: what-hyperbolic-plane-look-like
             question: What does the hyperbolic plane look like from inside?
@@ -378,8 +350,8 @@ treatises:
               - top.surfaces.symmetries
             missing:
               - kind: statement
-                what: 'Poincaré''s polygon theorem for triangles: the reflections in a triangle with angles $\pi/p,
-                  \pi/q, \pi/r$ tile the plane, sphere or hyperbolic plane'
+                what: 'Poincaré''s polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q,
+                  \pi/r$ tile the plane, sphere or hyperbolic plane'
                 why: The tangent's theorem; the library has the groups and not the tilings.
   - id: convex-t
     title: Convexity
@@ -408,9 +380,6 @@ treatises:
               - geo.convex.cone-closed
       - id: lattice-points
         question: When must a convex body contain a lattice point?
-        after:
-          - count-first
-          - arithmetic-functions
         readings:
           - id: what-volume-force
             question: What does volume force?
@@ -451,14 +420,12 @@ treatises:
             missing:
               - kind: construction
                 what: The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time
-                why: Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand
-                  for it.
+                why: Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it.
               - kind: statement
                 what: Minkowski's second theorem on successive minima
                 why: Part of ticket 1004.
               - kind: statement
-                what: Babai's nearest plane algorithm and its error; an integer relation or a small root found by
-                  reduction
+                what: Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction
                 why: Part of ticket 1004.
           - id: why-convex-body-bound-class
             question: Why does a convex body bound a class number?
@@ -475,8 +442,6 @@ treatises:
               - nt.ideals.class-finite
       - id: polytopes
         question: How many faces can a polytope have?
-        after:
-          - helly
         readings:
           - id: what-face
             question: What is a face?
@@ -499,9 +464,6 @@ treatises:
               - geo.polytopes.kalai
       - id: cut-and-paste
         question: When can one solid be cut up and made into another?
-        after:
-          - polytopes
-          - rank
         readings:
           - id: equal-area-enough
             question: Is equal area enough?
@@ -530,11 +492,6 @@ treatises:
                   but not the theorem between them.
       - id: isoperimetric
         question: Which shape encloses the most?
-        after:
-          - limit-integral
-          - fourier-series
-          - measure
-          - helly
         readings:
           - id: why-circle
             question: Why the circle?
@@ -569,9 +526,6 @@ treatises:
               - geo.integral.sylvester
       - id: high-dim
         question: What is strange about convex bodies in many dimensions?
-        after:
-          - helly
-          - isoperimetric
         readings:
           - id: how-far-norm-from-euclidean
             question: How far is a norm from a Euclidean one?
@@ -592,9 +546,6 @@ treatises:
               - geo.convex-bodies.khinchin
       - id: packing
         question: How tightly can balls be packed?
-        after:
-          - modular-forms
-          - lattice-points
         readings:
           - id: how-packing-bounded-from-above
             question: How is a packing bounded from above?
@@ -619,9 +570,6 @@ treatises:
     inquiries:
       - id: varieties-dict
         question: What do equations know about their solutions, and solutions about their equations?
-        after:
-          - dimension-ring
-          - nullstellensatz
         readings:
           - id: what-variety
             question: What is a variety?
@@ -693,9 +641,6 @@ treatises:
                 why: The question's natural end.
       - id: cubic-group
         question: Why can the points of a cubic be added?
-        after:
-          - elliptic-functions
-          - bezout
         readings:
           - id: why-addition-associative
             question: Why is the addition associative?
@@ -724,11 +669,6 @@ treatises:
               - fld.transcendental.lueroth
       - id: riemann-surfaces
         question: How many functions have only the poles one allows?
-        after:
-          - coverings
-          - holomorphic
-          - residues
-          - surfaces
         readings:
           - id: what-one-complex-coordinate-force
             question: What does one complex coordinate force on a surface?
@@ -747,6 +687,10 @@ treatises:
               - geo.riemann-surfaces.punctures
               - geo.riemann-surfaces.torus
               - geo.riemann-surfaces.canonical
+          - id: what-corrects-count
+            question: What corrects the first count of functions with given poles?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: The theorem of Riemann and Roch for compact Riemann surfaces
@@ -754,15 +698,16 @@ treatises:
               - kind: statement
                 what: Serre duality on a compact Riemann surface
                 why: Its other half.
+          - id: which-points-are-zeros-and-poles
+            question: Which points can be the zeros and poles of one function?
+            role: spine
+            atoms: []
+            missing:
               - kind: statement
                 what: Abel's theorem and the Jacobian
                 why: What the cubic becomes in higher genus.
       - id: schemes
         question: What is gained by treating every ring as a space of functions?
-        after:
-          - spectrum
-          - integral
-          - sheaves
         readings:
           - id: what-affine-scheme
             question: What is an affine scheme?

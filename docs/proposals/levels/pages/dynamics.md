@@ -12,27 +12,30 @@ Points, circles and intervals.
 
 ### What happens near a point that stays put?
 
-After: [What does it mean to take the exponential of an operator?](linear.md#exponential) · [Why does one complex derivative on an open set give all the others?](analysis.md#holomorphic)
-
 1. **What do the eigenvalues promise?** 6 atoms.
+   - *Needs, traced:* [How is a linear law of change solved?](linear.md#exponential)
 2. **When is a map the same as its linear part?** 5 atoms.
+   - *Needs, traced:* [What does a circle know about its inside?](analysis.md#holomorphic)
 
 <a id="circle"></a>
 
 ### When is a map of the circle a rotation in disguise?
 
-After: [Where do the multiples of an irrational number fall?](numbers.md#spread)
-
 1. **Where does an irrational rotation send a point?** 4 atoms.
+   - *Needs, traced:* [What does a continued fraction give?](numbers.md#continued) · [May one integrate in either order?](analysis.md#limit-integral)
 2. **What is a rotation number?** 3 atoms.
+   - *Needs, traced:* [Where does an irrational rotation send a point?](#circle)
 3. **When is there a change of coordinates?** 3 atoms.
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Where does an irrational rotation send a point?](#circle)
 4. **What do families of circle maps do?** *(tangent)* 3 atoms.
+   - *Needs, traced:* [What is a rotation number?](#circle) · [Why is no value skipped?](analysis.md#continuity) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [How rigid is such a function?](analysis.md#holomorphic)
 
 <a id="interval"></a>
 
 ### How does a simple family of maps pass from order to chaos?
 
 1. **What does period three imply?** 4 atoms.
+   - *Needs, traced:* [Why is no value skipped?](analysis.md#continuity)
    - *Missing, statement:* Period doubling in a one-parameter family of interval maps (the bifurcation theorem). The library has the start and the end of the passage.
    - *Missing, statement:* The kneading sequence decides the order of the quadratic family (statement, first cases). Links intervals to symbols.
 
@@ -40,9 +43,8 @@ After: [Where do the multiples of an irrational number fall?](numbers.md#spread)
 
 ### What can happen on a plane?
 
-After: [When does repeating a step lead to a solution?](analysis.md#contraction) · [What is gained by measuring cycles instead of counting them?](topology.md#cohomology) · [What happens near a point that stays put?](#fixed) · [When can an equation be solved for some of its variables?](analysis.md#implicit)
-
 1. **Where does a bounded solution end up?** 6 atoms.
+   - *Needs, traced:* [What can integrals of differential forms detect?](topology.md#cohomology)
 2. **When does a system oscillate for ever?** 6 atoms.
 
 ## Coming back
@@ -54,8 +56,11 @@ Measure and time.
 ### Must a system come back to where it started?
 
 1. **Why does almost every point return?** 4 atoms.
+   - *Needs, traced:* [What does it look like backwards?](probability.md#chains) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [When does a chain settle?](linear.md#positive-matrices)
 2. **When must patterns repeat?** 4 atoms.
+   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [Which patterns survive every colouring?](combinatorics.md#ramsey) · [Why does almost every point return?](#return)
 3. **What does Furstenberg's idea say about numbers?** *(bridge)* 3 atoms.
+   - *Needs, traced:* [How do local facts become finite ones?](topology.md#compact) · [Which averages along an orbit converge?](#ergodic) · [When must patterns repeat?](#return) · [Why does almost every point return?](#return) · [What does every large graph look like from afar?](combinatorics.md#turan)
    - Joins: [What must a dense set contain?](numbers.md#additive)
    - *Missing, statement:* Furstenberg's correspondence principle. The bridge between dense sets of integers and measure-preserving systems.
 
@@ -63,11 +68,11 @@ Measure and time.
 
 ### When does the average over time equal the average over space?
 
-After: [What goes wrong in infinitely many dimensions?](analysis.md#banach) · [When may a limit pass through an integral?](analysis.md#limit-integral) · [What can be measured, and what cannot?](analysis.md#measure)
-
 1. **Which averages along an orbit converge?** 6 atoms.
 2. **Which digits are typical?** 4 atoms.
+   - *Needs, traced:* [Why does the average of coins converge?](probability.md#averages-settle) · [What does a continued fraction give?](numbers.md#continued) · [Which averages along an orbit converge?](#ergodic) · [What is length for a complicated set?](analysis.md#measure)
 3. **What is stronger than ergodic?** 2 atoms.
+   - *Needs, traced:* [May one integrate in either order?](analysis.md#limit-integral) · [What is length for a complicated set?](analysis.md#measure)
 
 ## Disorder
 
@@ -77,39 +82,37 @@ Symbols, entropy, stretching.
 
 ### How can a motion be written as a sequence of symbols?
 
-After: [What does a matrix with positive entries do in the long run?](linear.md#positive-matrices)
-
 1. **What is a subshift?** 5 atoms.
 2. **How complicated must a sequence be?** 5 atoms.
 3. **When are two shifts the same?** 2 atoms.
+   - *Needs, traced:* [Why is there one dominant direction?](linear.md#positive-matrices)
 
 <a id="entropy-dyn"></a>
 
 ### How is disorder measured?
 
-After: [When does the average over time equal the average over space?](#ergodic)
-
 1. **How fast do orbits separate?** 3 atoms.
+   - *Needs, traced:* [Are there enough continuous linear measurements?](analysis.md#banach) · [How do local facts become finite ones?](topology.md#compact) · [How is uncertainty measured?](probability.md#entropy) · [Why is there one dominant direction?](linear.md#positive-matrices)
    - *Missing, statement:* The variational principle: topological entropy is the supremum of the measure entropies. Both entropies are held and never compared.
 
 <a id="hyperbolic-dyn"></a>
 
 ### What must happen when a map stretches and folds?
 
-After: [What happens near a point that stays put?](#fixed) · [When does repeating a step lead to a solution?](analysis.md#contraction) · [When does the average over time equal the average over space?](#ergodic) · [How can a motion be written as a sequence of symbols?](#symbols)
-
 1. **What does a horseshoe contain?** 3 atoms.
+   - *Needs, traced:* [Why has a contraction a fixed point?](analysis.md#contraction) · [When is a map the same as its linear part?](#fixed) · [What does an invertible derivative give?](analysis.md#implicit)
 2. **Why does chaos survive small changes?** 5 atoms.
 
 <a id="complex-dyn"></a>
 
 ### What does iterating a quadratic polynomial draw?
 
-After: [When can one region be carried onto another without changing angles?](analysis.md#conformal) · [Why does one complex derivative on an open set give all the others?](analysis.md#holomorphic)
-
 1. **What is the Julia set?** 4 atoms.
+   - *Needs, traced:* [Is there a field where nothing is missing?](fields.md#adjoin) · [What can a function omit?](analysis.md#conformal) · [When do families of functions have limits?](analysis.md#conformal) · [How rigid is such a function?](analysis.md#holomorphic) · [How does an integral count zeros?](analysis.md#residues)
 2. **What does the critical point decide?** 4 atoms.
+   - *Needs, traced:* [What is the Julia set?](#complex-dyn) · [When do families of functions have limits?](analysis.md#conformal) · [When is a map the same as its linear part?](#fixed) · [What does self-similarity give?](#fractals) · [How rigid is such a function?](analysis.md#holomorphic) · [What does a circle know about its inside?](analysis.md#holomorphic)
 3. **Which starting point finds which root?** *(tangent)* 1 atoms.
+4. **What does the map of all the parameters look like?** 0 atoms.
    - *Missing, statement:* The Mandelbrot set is connected (Douady and Hubbard). The family has the dichotomy and the definition; this is the theorem of the picture.
 
 <a id="fractals"></a>
@@ -118,12 +121,14 @@ After: [When can one region be carried onto another without changing angles?](an
 
 1. **How are boxes counted?** 3 atoms.
 2. **What does self-similarity give?** 4 atoms.
+   - *Needs, traced:* [What does compactness mean for a distance?](topology.md#compact) · [How are boxes counted?](#fractals) · [What is length for a complicated set?](analysis.md#measure)
 
 <a id="lattices-flow"></a>
 
 ### What can a flow on a space of lattices say about numbers?
 
 1. **What is the space of lattices?** 4 atoms.
+   - *Needs, traced:* [What do angles determine?](geometry.md#hyperbolic)
    - *Missing, statement:* Mahler's compactness criterion. The first theorem on the space of lattices.
    - *Missing, statement:* Dani's correspondence: a number is badly approximable exactly when an orbit is bounded. The answer to the question; nt-continued-fractions/2 is the other side.
 

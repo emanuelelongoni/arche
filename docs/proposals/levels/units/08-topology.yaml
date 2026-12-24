@@ -8,8 +8,6 @@ treatises:
     inquiries:
       - id: opens
         question: What is left of distance when only the open sets are kept?
-        after:
-          - sizes
         readings:
           - id: what-maps-two-points-say
             question: What do maps to two points say?
@@ -74,8 +72,6 @@ treatises:
               - top.family.shrink
       - id: gluing-spaces
         question: What is a glued space, and what are the continuous maps out of it?
-        with:
-          - gluing-cats
         readings:
           - id: what-topology-construction-deserve
             question: What topology does a construction deserve?
@@ -107,8 +103,6 @@ treatises:
               - top.limits.pushout.test
       - id: compact
         question: What does compactness let one do?
-        after:
-          - opens
         readings:
           - id: how-local-facts-become-finite
             question: How do local facts become finite ones?
@@ -190,10 +184,6 @@ treatises:
               - top.infinity.dark
       - id: connected
         question: When is a space in one piece, and when can one walk across it?
-        after:
-          - gluing-spaces
-          - opens
-          - functions-objects
         readings:
           - id: what-map-two-colours-detect
             question: What does a map to two colours detect?
@@ -252,9 +242,6 @@ treatises:
               - top.trace.escape
       - id: functions-enough
         question: When are there enough continuous functions to tell points apart?
-        after:
-          - opens
-          - compact
         readings:
           - id: how-function-made-from-open
             question: How is a function made from open sets only?
@@ -317,9 +304,6 @@ treatises:
               - top.metrisation.polish
       - id: function-spaces
         question: When do the maps between two spaces form a space?
-        after:
-          - functions-objects
-          - gluing-spaces
         readings:
           - id: what-mean-for-family-maps
             question: What does it mean for a family of maps to vary continuously?
@@ -345,9 +329,6 @@ treatises:
               - top.compact.dini
       - id: baire
         question: What does completeness force to exist?
-        after:
-          - line-gaps
-          - opens
         readings:
           - id: why-can-small-sets-not
             question: Why can small sets not fill a complete space?
@@ -376,10 +357,6 @@ treatises:
               - ana.deriv.nowhere
       - id: recognise
         question: How is a familiar space recognised among strangers?
-        after:
-          - compact
-          - connected
-          - functions-enough
         readings:
           - id: what-cantor-space
             question: What is the Cantor space?
@@ -409,11 +386,6 @@ treatises:
               - top.metrisation.small-paths
       - id: dimension-top
         question: What is the dimension of a space?
-        after:
-          - compact
-          - functions-enough
-          - homology
-          - opens
         readings:
           - id: why-cube-not-square
             question: Why is a cube not a square?
@@ -452,8 +424,6 @@ treatises:
     inquiries:
       - id: loops-first
         question: What does a loop remember after it is deformed?
-        after:
-          - compact
         readings:
           - id: why-loops-form-group
             question: Why do loops form a group?
@@ -486,10 +456,6 @@ treatises:
               - ana.complex.fundamental-algebra
       - id: van-kampen
         question: How do the loops of the pieces determine the loops of the whole?
-        after:
-          - gluing-spaces
-          - homs
-          - loops-first
         readings:
           - id: what-group-union
             question: What is the group of a union?
@@ -514,9 +480,6 @@ treatises:
               - top.loops.turn
       - id: coverings
         question: Which spaces lie evenly over a given one?
-        after:
-          - surfaces
-          - loops-first
         readings:
           - id: what-can-lifted
             question: What can be lifted?
@@ -568,8 +531,8 @@ treatises:
               - fld.infinite-galois.krull
             missing:
               - kind: statement
-                what: The category of coverings of a connected, locally simply connected space is equivalent to
-                  the category of sets with an action of its fundamental group
+                what: The category of coverings of a connected, locally simply connected space is equivalent to the category
+                  of sets with an action of its fundamental group
                 why: The bridge's exact content, stated as an equivalence of categories.
           - id: what-coverings-for-curved-spaces
             question: What do coverings do for curved spaces and for complex curves?
@@ -586,10 +549,6 @@ treatises:
               - geo.riemann-surfaces.punctures
       - id: interchange
         question: Why do higher loops commute?
-        after:
-          - function-spaces
-          - gluing-spaces
-          - homs
         readings:
           - id: what-happens-when-two-compositions
             question: What happens when two compositions share a unit?
@@ -617,8 +576,6 @@ treatises:
     inquiries:
       - id: homology
         question: How can algebra count holes?
-        after:
-          - extensions-modules
         readings:
           - id: why-has-boundary-no-boundary
             question: Why has a boundary no boundary?
@@ -646,20 +603,20 @@ treatises:
               - top.simplicial.sperner
               - top.loops.three-colours
               - top.degree.invariance
+          - id: why-count-ignores-triangles
+            question: Why does the count not depend on the triangles?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: Homology is a homotopy invariant (chain homotopy from the prism), and simplicial and singular
-                  homology agree
-                why: The library works with simplicial complexes and quotes invariance; every later use depends
-                  on it.
+                what: Homology is a homotopy invariant (chain homotopy from the prism), and simplicial and singular homology
+                  agree
+                why: The library works with simplicial complexes and quotes invariance; every later use depends on it.
               - kind: statement
                 what: Singular homology of a pair, excision, and the long exact sequence
                 why: The standard tools are held only in simplicial form.
       - id: euler
         question: What does an alternating sum know about a space?
-        after:
-          - cycles
-          - homology
         readings:
           - id: why-count-not-depend-on
             question: Why does the count not depend on the cutting?
@@ -695,9 +652,6 @@ treatises:
               - nt.finite-equations.zeta
       - id: cohomology
         question: What is gained by measuring cycles instead of counting them?
-        after:
-          - homology
-          - loops-first
         readings:
           - id: what-can-multiplied
             question: What can be multiplied?
@@ -715,7 +669,8 @@ treatises:
               - top.cohomology.alexander
             missing:
               - kind: statement
-                what: Poincaré duality for closed triangulated manifolds of every dimension
+                what: 'Poincaré duality for closed triangulated manifolds of every dimension: with integer coefficients when
+                  the manifold is oriented, and with coefficients modulo 2 always'
                 why: The library proves it for surfaces only.
           - id: what-can-integrals-differential-forms
             question: What can integrals of differential forms detect?
@@ -758,11 +713,6 @@ treatises:
               - top.sheaves.nerve
       - id: degree
         question: How often must two things meet?
-        after:
-          - manifolds
-          - implicit
-          - measure
-          - morse
         readings:
           - id: how-often-map-cover-sphere
             question: How often does a map cover a sphere?
@@ -809,9 +759,6 @@ treatises:
               - geo.discrete.necklace
       - id: fixed-hex
         question: Why can a game not end in a draw?
-        after:
-          - homology
-          - loops-first
         readings:
           - id: what-has-hex-with-fixed
             question: What has Hex to do with fixed points?
@@ -845,8 +792,6 @@ treatises:
     inquiries:
       - id: surfaces
         question: Which closed surfaces are there?
-        after:
-          - euler
         readings:
           - id: how-surface-cut-open-sewn
             question: How is a surface cut open and sewn up?
@@ -865,12 +810,6 @@ treatises:
               - top.surfaces.symmetries
       - id: morse
         question: What do the critical points of a function say about its domain?
-        after:
-          - extensions-modules
-          - euler
-          - homology
-          - implicit
-          - measure
         readings:
           - id: what-pass-look-like
             question: What does a pass look like?
@@ -890,15 +829,18 @@ treatises:
               - top.morse.surfaces
             nearby:
               - top.simplicial.collapse
+          - id: what-happens-when-height-passed
+            question: What happens to the shape when a critical height is passed?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: A manifold is built by attaching one cell for each critical point
+                what: For a Morse function on a compact manifold, passing a critical point of index $k$ attaches a cell of
+                  dimension $k$, up to homotopy equivalence, so the manifold has the homotopy type of a complex with one cell
+                  for each critical point
                 why: The library has the discrete theorem and the inequalities; the smooth theorem is the picture.
       - id: manifolds
         question: What is a smooth space?
-        after:
-          - contraction
-          - functions-enough
         readings:
           - id: what-charts-for
             question: What are the charts for?
@@ -928,6 +870,10 @@ treatises:
               - geo.manifolds.transversal
               - geo.manifolds.ehresmann
               - geo.manifolds.records
+          - id: what-can-be-integrated
+            question: What can be integrated over a smooth space?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: The tangent bundle and cotangent bundle as manifolds, and the exterior derivative on a manifold
@@ -937,8 +883,6 @@ treatises:
                 why: Same reason.
       - id: bundles
         question: How twisted can a family of vector spaces be?
-        after:
-          - k0
         readings:
           - id: what-clutching-map-glue
             question: What does a clutching map glue?
@@ -957,19 +901,20 @@ treatises:
               - top.bundles.projections
               - top.bundles.stiefel-whitney
               - top.bundles.swan
+          - id: how-twist-measured
+            question: How is a twist measured?
+            role: spine
+            atoms: []
             missing:
               - kind: construction
-                what: Stiefel–Whitney classes and the first Chern class, constructed (from the projective bundle
-                  or from the clutching map), with their axioms proved
+                what: Stiefel–Whitney classes and the first Chern class, constructed (from the projective bundle or from the
+                  clutching map), with their axioms proved
                 why: top.bundles.stiefel-whitney quotes the axioms and uses them once.
               - kind: statement
                 what: Bott periodicity for complex $K$-theory (statement, and the computation for spheres)
                 why: Joins bundles, Clifford algebras and Fredholm operators, all held.
       - id: fibrations
         question: How does a map come apart into a base and a fibre?
-        after:
-          - degree
-          - rotations
         readings:
           - id: what-hopf-map-show
             question: What does the Hopf map show?
@@ -994,10 +939,15 @@ treatises:
             atoms:
               - top.fibrations.low-spheres
               - top.fibrations.pi-n
+          - id: what-homotopy-groups-know
+            question: What do all the homotopy groups together know about a space?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'Whitehead''s theorem: a map of CW complexes inducing isomorphisms on homotopy groups is a
-                  homotopy equivalence'
+                what: 'Whitehead''s theorem: a map of connected CW complexes inducing isomorphisms on all homotopy groups
+                  is a homotopy equivalence (without connectedness, a bijection on components and isomorphisms at every base
+                  point)'
                 why: The atlas's "when are two spaces the same up to deformation?".
               - kind: definition
                 what: A CW complex, with cellular homology
@@ -1007,9 +957,6 @@ treatises:
                 why: Joins loops to holes.
       - id: knots
         question: How does one prove that a knot cannot be undone?
-        after:
-          - presentations
-          - homs
         readings:
           - id: what-colouring-diagram-prove
             question: What does colouring a diagram prove?

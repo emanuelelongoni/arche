@@ -1,7 +1,7 @@
 id: analysis
 title: Analysis
-shape: 'A river: one source, the line without gaps; three channels, the derivative, the integral and the complex
-  variable; and a delta where the equations are.'
+shape: 'A river: one source, the line without gaps; three channels, the derivative, the integral and the complex variable;
+  and a delta where the equations are.'
 treatises:
   - id: line
     title: The line and its limits
@@ -32,10 +32,6 @@ treatises:
               - ana.line.unique
       - id: series
         question: When does an infinite sum have a value, and may its terms be moved?
-        after:
-          - line-gaps
-        with:
-          - function-limits
         readings:
           - id: which-tests-decide
             question: Which tests decide?
@@ -91,8 +87,6 @@ treatises:
               - ana.tauberian.karamata
       - id: continuity
         question: What does continuity force?
-        after:
-          - line-gaps
         readings:
           - id: why-no-value-skipped
             question: Why is no value skipped?
@@ -120,9 +114,6 @@ treatises:
               - ana.second-proofs.nowhere
       - id: function-limits
         question: What survives when functions converge, and what is lost?
-        after:
-          - riemann-integral
-          - series
         readings:
           - id: why-uniform-convergence-right-notion
             question: Why is uniform convergence the right notion?
@@ -142,10 +133,6 @@ treatises:
               - ana.approx.jackson
       - id: contraction
         question: When does repeating a step lead to a solution?
-        after:
-          - riemann-integral
-          - derivative-first
-          - function-spaces
         readings:
           - id: why-has-contraction-fixed-point
             question: Why has a contraction a fixed point?
@@ -193,10 +180,6 @@ treatises:
     inquiries:
       - id: derivative-first
         question: What does the derivative know about the function?
-        after:
-          - continuity
-        with:
-          - riemann-integral
         readings:
           - id: what-rules
             question: What are the rules?
@@ -225,8 +208,6 @@ treatises:
               - ana.second-proofs.bernstein
       - id: implicit
         question: When can an equation be solved for some of its variables?
-        after:
-          - contraction
         readings:
           - id: what-invertible-derivative-give
             question: What does an invertible derivative give?
@@ -244,10 +225,6 @@ treatises:
               - ana.optimisation.kkt
       - id: inequalities-ana
         question: Which inequalities are worth knowing by heart?
-        after:
-          - series
-          - limit-integral
-          - derivative-first
         readings:
           - id: what-convexity-give-for-nothing
             question: What does convexity give for nothing?
@@ -301,10 +278,6 @@ treatises:
     inquiries:
       - id: riemann-integral
         question: What does an integral add up?
-        after:
-          - continuity
-          - derivative-first
-          - line-gaps
         readings:
           - id: why-area-slope-inverse-each
             question: Why are area and slope inverse to each other?
@@ -337,8 +310,6 @@ treatises:
               - ana.series.wallis
       - id: measure
         question: What can be measured, and what cannot?
-        with:
-          - limit-integral
         readings:
           - id: what-length-for-complicated-set
             question: What is length for a complicated set?
@@ -378,8 +349,6 @@ treatises:
               - ana.fractals.projections
       - id: limit-integral
         question: When may a limit pass through an integral?
-        after:
-          - measure
         readings:
           - id: what-three-theorems
             question: What are the three theorems?
@@ -407,9 +376,6 @@ treatises:
               - ana.measure.radon-nikodym
       - id: averages
         question: When is a function recovered from its averages?
-        after:
-          - limit-integral
-          - measure
         readings:
           - id: what-small-averages-say
             question: What do small averages say?
@@ -431,9 +397,6 @@ treatises:
     inquiries:
       - id: holomorphic
         question: Why does one complex derivative on an open set give all the others?
-        after:
-          - function-limits
-          - series
         readings:
           - id: what-complex-differentiability-say-about
             question: What does complex differentiability say about directions?
@@ -463,10 +426,6 @@ treatises:
               - ana.complex.disc-automorphisms
       - id: residues
         question: What does an integral round a loop pick up?
-        after:
-          - holomorphic
-        with:
-          - continuation
         readings:
           - id: what-happens-near-hole
             question: What happens near a hole?
@@ -489,18 +448,10 @@ treatises:
               - ana.complex.residue
             missing:
               - kind: example
-                what: 'Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over
-                  integers'
+                what: 'Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers'
                 why: The reading exists to teach a method and has no worked cases.
       - id: continuation
         question: How far can a function be continued beyond its power series?
-        after:
-          - holomorphic
-          - riemann-integral
-          - fourier-series
-          - function-limits
-          - limit-integral
-          - residues
         readings:
           - id: what-functions-with-given-zeros
             question: What do functions with given zeros and poles look like?
@@ -533,18 +484,16 @@ treatises:
             role: tangent
             atoms:
               - ana.conformal.runge
+          - id: when-two-paths-agree
+            question: When do two paths continue a function to the same value?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: The monodromy theorem for analytic continuation along paths
                 why: The word "continued" in the question has no theorem.
       - id: conformal
         question: When can one region be carried onto another without changing angles?
-        after:
-          - holomorphic
-          - residues
-          - continuation
-          - contraction
-          - measure
         readings:
           - id: when-families-functions-have-limits
             question: When do families of functions have limits?
@@ -588,12 +537,6 @@ treatises:
               - ana.univalent.loewner
       - id: zeros
         question: What do the zeros of a function say about it as a whole?
-        after:
-          - continuation
-          - holomorphic
-          - limit-integral
-          - banach
-          - spectral
         readings:
           - id: how-many-zeros-can-bounded
             question: How many zeros can a bounded function have?
@@ -622,14 +565,16 @@ treatises:
               - ana.hardy.riesz
               - ana.hardy.szego
               - ana.conformal.three-lines
+          - id: what-growth-and-zeros-decide
+            question: How much of an entire function do its zeros and its growth decide?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: Hadamard's factorisation of entire functions of finite order
                 why: Needed for the zeta function and for the sine; the library has Weierstrass products only.
       - id: several-complex
         question: What changes with a second complex variable?
-        after:
-          - holomorphic
         readings:
           - id: why-holes-filled-automatically
             question: Why are holes filled automatically?
@@ -646,9 +591,6 @@ treatises:
               - ana.several-complex.preparation
       - id: elliptic-functions
         question: Which functions repeat in two directions?
-        after:
-          - continuation
-          - holomorphic
         readings:
           - id: what-double-periodicity-force
             question: What does double periodicity force?
@@ -670,9 +612,6 @@ treatises:
     inquiries:
       - id: fourier-series
         question: Of which pure waves is a function made?
-        after:
-          - continuity
-          - function-limits
         readings:
           - id: why-coefficients-determine-function
             question: Why do the coefficients determine the function?
@@ -701,9 +640,6 @@ treatises:
               - ana.fourier.weyl
       - id: fourier-converge
         question: When does a Fourier series give the function back?
-        after:
-          - fourier-series
-          - limit-integral
         readings:
           - id: what-partial-sum-see
             question: What does the partial sum see?
@@ -730,15 +666,16 @@ treatises:
               - ana.fourier-pointwise.lacunary
               - ana.fourier-pointwise.riesz-products
               - ana.tauberian.gaps
+          - id: does-it-converge-almost-everywhere
+            question: Does the series converge at almost every point?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved)
                 why: The question's answer in the mean; the Hilbert transform is held.
       - id: fourier-transform
         question: What becomes of the waves on the whole line?
-        after:
-          - limit-integral
-          - fourier-series
         readings:
           - id: how-function-recovered-from-transform
             question: How is a function recovered from its transform?
@@ -780,11 +717,6 @@ treatises:
               - top.haar.faithful
       - id: uncertainty
         question: Why can a function and its frequencies not both be concentrated?
-        after:
-          - fourier-transform
-          - averages
-        with:
-          - wavelets
         readings:
           - id: what-cost-narrow
             question: What does it cost to be narrow?
@@ -806,10 +738,6 @@ treatises:
               - ana.finfourier.convolution
       - id: wavelets
         question: Is there a better alphabet than waves?
-        after:
-          - compact-operators
-          - fourier-transform
-          - uncertainty
         readings:
           - id: what-wavelet
             question: What does a wavelet do?
@@ -830,13 +758,6 @@ treatises:
               - ana.wavelets.frames
       - id: multipliers
         question: Which operations on frequencies are bounded?
-        after:
-          - limit-integral
-          - averages
-          - inequalities-ana
-          - fourier-transform
-          - measure
-          - distributions
         readings:
           - id: how-one-operator-bound-follow
             question: How does one operator bound follow from two others?
@@ -866,16 +787,16 @@ treatises:
               - ana.interpolation.lorentz
               - ana.interpolation.schur-test
               - ana.interpolation.young
+          - id: how-rough-may-multiplier-be
+            question: How rough may a multiplier be?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: The multiplier theorem of Mikhlin and Hörmander
                 why: The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition.
       - id: oscillation
         question: What does curvature do to a wave?
-        after:
-          - limit-integral
-          - riemann-integral
-          - holomorphic
         readings:
           - id: what-remains-when-everything-else
             question: What remains when everything else cancels?
@@ -893,6 +814,10 @@ treatises:
               - ana.asymptotics.large-powers
               - ana.asymptotics.involutions
               - comb.partitions.growth
+          - id: can-transform-be-restricted
+            question: Can a Fourier transform be restricted to a sphere?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: The restriction theorem of Stein and Tomas for the circle or sphere
@@ -903,8 +828,6 @@ treatises:
     inquiries:
       - id: banach
         question: What goes wrong in infinitely many dimensions?
-        after:
-          - limit-integral
         readings:
           - id: what-no-longer-compact
             question: What is no longer compact?
@@ -943,10 +866,6 @@ treatises:
               - ana.duality.schauder
       - id: compact-operators
         question: Which operators on a Hilbert space have enough eigenvectors?
-        after:
-          - banach
-          - implicit
-          - limit-integral
         readings:
           - id: which-operators-almost-finite
             question: Which operators are almost finite?
@@ -977,12 +896,6 @@ treatises:
               - ana.fredholm.trace
       - id: spectral-ana
         question: What replaces eigenvectors when there are none?
-        after:
-          - banach
-          - compact-operators
-          - holomorphic
-          - implicit
-          - limit-integral
         readings:
           - id: why-spectrum-never-empty
             question: Why is a spectrum never empty?
@@ -1020,11 +933,6 @@ treatises:
               - ana.hilbert.von-neumann
       - id: operator-algebras
         question: When does an algebra of operators come from a space?
-        after:
-          - spectral-ana
-          - compact-operators
-          - semisimple
-          - spectral
         readings:
           - id: when-algebra-come-from-functions
             question: When does an algebra come from functions?
@@ -1066,9 +974,6 @@ treatises:
     inquiries:
       - id: heat-wave
         question: How does heat forget, and how does a wave remember?
-        after:
-          - limit-integral
-          - riemann-integral
         readings:
           - id: what-boundary-know-about-inside
             question: What does the boundary know about the inside?
@@ -1099,6 +1004,10 @@ treatises:
             role: spine
             atoms:
               - ana.pde.burgers
+            missing:
+              - kind: statement
+                what: 'Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed'
+                why: The last reading ends at the breaking and cannot go on.
           - id: what-charge-want
             question: What does a charge want?
             role: tangent
@@ -1114,15 +1023,8 @@ treatises:
               - ana.potential.convergence
               - ana.potential.maximum
               - ana.potential.smoothing
-            missing:
-              - kind: statement
-                what: 'Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition
-                  is needed'
-                why: The last reading ends at the breaking and cannot go on.
       - id: distributions
         question: What can it mean to solve an equation without differentiating?
-        after:
-          - inequalities-ana
         readings:
           - id: what-distribution
             question: What is a distribution?
@@ -1169,8 +1071,6 @@ treatises:
                 why: The last reading has the harmonic case only.
       - id: evolution
         question: When does an operator generate a motion?
-        after:
-          - banach
         readings:
           - id: what-exponential-unbounded-operator
             question: What is the exponential of an unbounded operator?
@@ -1195,9 +1095,6 @@ treatises:
               - ana.semigroups.stone
       - id: best-function
         question: When is there a best function?
-        after:
-          - contraction
-          - riemann-integral
         readings:
           - id: what-equation-must-best-function
             question: What equation must a best function satisfy?
@@ -1227,11 +1124,6 @@ treatises:
               - geo.mechanics.poisson
       - id: control
         question: How does one steer a system?
-        after:
-          - exponential
-          - banach
-          - annihilate
-          - contraction
         readings:
           - id: what-can-reached-what-can
             question: What can be reached and what can be seen?
@@ -1259,8 +1151,6 @@ treatises:
               - ana.control.rocket
       - id: optimise
         question: How fast can one walk downhill?
-        after:
-          - series
         readings:
           - id: what-slope-promise
             question: What does the slope promise?
@@ -1278,11 +1168,6 @@ treatises:
               - ana.optimisation.weights
       - id: orthogonal-polys
         question: Which polynomials belong to a weight?
-        after:
-          - bell
-          - polynomials
-          - riemann-integral
-          - spectral
         readings:
           - id: how-orthogonality-make-recursion
             question: How does orthogonality make a recursion?

@@ -146,10 +146,6 @@ treatises:
               - logic.lower-bounds.sensitivity
       - id: coins-help
         question: Does tossing coins help a machine?
-        after:
-          - inequalities-ana
-          - remainders
-          - series
         readings:
           - id: how-can-one-test-with
             question: How can one test with chance?
@@ -175,10 +171,14 @@ treatises:
               - comb.boolean.junta
               - comb.boolean.kkl
               - comb.boolean.small-influences
+          - id: can-coins-be-replaced
+            question: Can the coins be replaced?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial
-                  hierarchy (Sipser, Gács, Lautemann)
+                what: The class BPP has polynomial circuits (Adleman) and lies in the second level of the polynomial hierarchy
+                  (Sipser, Gács, Lautemann)
                 why: The question of the title.
       - id: nearly-best
         question: How near can one come to a best answer that is too hard to find?
@@ -206,13 +206,6 @@ treatises:
     inquiries:
       - id: share-secret
         question: How can two strangers share a secret?
-        after:
-          - polynomials
-          - coins-help
-          - cyclic
-          - order-of-element
-          - reciprocity
-          - remainders
         readings:
           - id: why-decryption-give-message-back
             question: Why does decryption give the message back?
@@ -244,8 +237,8 @@ treatises:
               - nt.computation.square-roots
             missing:
               - kind: statement
-                what: The group of an elliptic curve in key exchange, and why the generic square-root methods are
-                  the best generic ones (Shoup)
+                what: The group of an elliptic curve in key exchange, and why the generic square-root methods are the best
+                  generic ones (Shoup)
                 why: The library has the methods and the curve; the bound that gives trust is missing.
       - id: convince
         question: How can one be convinced without being shown why?
@@ -257,8 +250,7 @@ treatises:
               - logic.lower-bounds.equality
             missing:
               - kind: definition
-                what: An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism
-                  and three-colouring
+                what: An interactive proof and a zero-knowledge proof, with the protocols for graph non-isomorphism and three-colouring
                 why: No atom on the inquiry.
               - kind: statement
                 what: The sum-check protocol
@@ -274,7 +266,6 @@ treatises:
               - ana.quantum.grover
             missing:
               - kind: statement
-                what: 'Shor''s algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction
-                  from factoring'
-                why: The finite Fourier transform and continued fractions are held; the algorithm everyone asks
-                  for is absent.
+                what: 'Shor''s algorithm: period finding by the Fourier transform on $\mathbb{Z}/N$ and the reduction from
+                  factoring'
+                why: The finite Fourier transform and continued fractions are held; the algorithm everyone asks for is absent.

@@ -1,7 +1,7 @@
 id: groups
 title: Groups
-shape: 'A tree whose root is the action. Everything above the root is an answer to one of two questions: what does
-  a group look like through what it acts on, and how is it put together from smaller ones.'
+shape: 'A tree whose root is the action. Everything above the root is an answer to one of two questions: what does a group
+  look like through what it acts on, and how is it put together from smaller ones.'
 treatises:
   - id: first-words
     title: First words
@@ -9,8 +9,6 @@ treatises:
     inquiries:
       - id: group-laws
         question: What do the laws of a group already force?
-        with:
-          - order-of-element
         readings:
           - id: why-one-cancellation-law-shape
             question: Why does one cancellation law shape the whole table?
@@ -85,11 +83,6 @@ treatises:
               - grp.foundations.every-nonempty-set-a-monoid
       - id: order-of-element
         question: What does the order of one element know?
-        after:
-          - group-laws
-        with:
-          - subgroups
-          - cyclic
         readings:
           - id: when-powers-element-come-back
             question: When do the powers of an element come back?
@@ -151,13 +144,6 @@ treatises:
               - grp.permutations.order-twice-odd
       - id: cyclic
         question: What are the subgroups of a group with one generator?
-        after:
-          - order-of-element
-          - group-laws
-        with:
-          - subgroups
-          - homs
-          - direct
         readings:
           - id: what-subgroups-integers
             question: What are the subgroups of the integers?
@@ -243,16 +229,6 @@ treatises:
               - grp.foundations.totient-multiplicative
       - id: subgroups
         question: How do subgroups sit together?
-        after:
-          - cyclic
-          - group-laws
-          - order-laws
-          - fibres
-          - order-of-element
-        with:
-          - homs
-          - coset-actions
-          - lattices
         readings:
           - id: how-one-test-for-subgroup
             question: How does one test for a subgroup?
@@ -335,8 +311,7 @@ treatises:
               - grp.order.subgroups-of-cyclic-as-divisors
             missing:
               - kind: example
-                what: Two non-isomorphic groups with isomorphic subgroup lattices, with the lattice isomorphism
-                  written out
+                what: Two non-isomorphic groups with isomorphic subgroup lattices, with the lattice isomorphism written out
                 why: The reading asks what is remembered and needs one thing that is forgotten.
           - id: which-laws-hold-every-lattice
             question: Which laws hold in every lattice of subgroups?
@@ -356,134 +331,12 @@ treatises:
               - grp.order.subgroup-diamond-isomorphism
   - id: uniform-fibres
     title: The same number over every point
-    about: 'Cosets, orbits and fixed points: one map with equal fibres, met again and again. The first inquiry of
-      the library lives here.'
+    about: 'Cosets, orbits and fixed points: one map with equal fibres, met again and again. The first inquiry of the library
+      lives here.'
     inquiries:
       - id: fibres
-        question: Why is something counted the same number of times over every point?
-        after:
-          - group-laws
-        with:
-          - quotient-group
-          - subgroups
-          - coset-actions
-        readings:
-          - id: why-all-cosets-subgroup-have
-            question: Why do all the cosets of a subgroup have the same size?
-            role: spine
-            exists: dev.grp.cosets.lagrange.equal-cosets
-            atoms:
-              - grp.cosets.coset-equality
-              - grp.cosets.cosets-characterised
-              - grp.cosets.cosets-same-size
-              - grp.cosets.lagrange
-              - grp.cosets.left-cosets-partition
-              - grp.cosets.right-cosets-partition
-              - grp.cosets.left-right-bijection
-              - grp.order.uniform-fibres
-            nearby:
-              - grp.actions.stabiliser-of-subset-under-translation
-              - grp.extensions.equivalence-is-isomorphism-finite
-              - grp.nilpotent.powers-land-in-subgroups-of-finite-index
-              - grp.order.abelian-maximal-subgroup-criterion
-              - grp.order.coprime-product-subgroups-split
-              - grp.permutations.coherent-table-is-coset
-              - grp.pgroups.c-p-squared-by-c-p-recognition
-              - grp.slips.piles
-              - grp.slips.size
-              - grp.solvable.normal-hall-subgroup-unique
-          - id: how-many-ways-can-element
-            question: How many ways can an element of $HK$ be written?
-            role: spine
-            exists: dev.grp.cosets.product-formula.ambiguity
-            atoms:
-              - grp.cosets.product-fibre-inverse
-              - grp.cosets.product-fibres
-              - grp.cosets.product-formula
-              - grp.cosets.finite-subgroup-product-cardinality
-            nearby:
-              - grp.permutations.finite-normal-subgroup-contains-coprime-order-elements
-          - id: how-large-product-two-subgroups
-            question: How large is a product of two subgroups?
-            role: spine
-            exists: dev.grp.cosets.product-formula.size
-            atoms:
-              - grp.cosets.product-formula
-              - grp.cosets.product-is-subgroup
-              - grp.cosets.trivial-intersection-product-size
-              - grp.cosets.factorisation-iff-count
-              - grp.cosets.index-of-intersection-divides
-              - grp.cosets.index-of-intersection-product-cardinal
-          - id: what-survives-product-formula-without
-            question: What survives of the product formula without finiteness?
-            role: spine
-            exists: dev.grp.cosets.product-formula.without-finiteness
-            atoms:
-              - grp.cosets.index-of-intersection
-              - grp.cosets.index-of-intersection-equality
-              - grp.cosets.index-of-intersection-onto
-              - grp.cosets.index-of-intersection-product-cardinal
-              - grp.cosets.index-multiplicative
-            nearby:
-              - grp.order.conjugates-same-size-or-index
-          - id: why-fibres-orbit-map-cosets
-            question: Why are the fibres of an orbit map cosets?
-            role: spine
-            exists: dev.grp.actions.orbit-map.fibres-are-cosets
-            atoms:
-              - grp.actions.orbit-stabiliser-bijection
-              - grp.actions.transporter-is-coset
-              - grp.actions.transporter-is-right-coset
-              - grp.actions.conjugator-fibre
-              - grp.actions.orbit-map-through-transporters
-          - id: what-set-on-which-group
-            question: What is a set on which a group acts without an origin?
-            role: bridge
-            exists: dev.grp.actions.torsors.fibre-of-multiplication
-            atoms:
-              - grp.actions.product-fibre-is-a-coset-iff-abelian-overlap
-              - grp.actions.torsor-choice-of-origin
-              - grp.actions.torsor-difference-laws
-              - grp.actions.equivariant-automorphisms-act-regularly
-              - grp.actions.sections-of-a-family-of-torsors
-              - grp.linear.ordered-bases-are-a-torsor
-          - id: when-two-subgroups-permute
-            question: When do two subgroups permute?
-            role: tangent
-            atoms:
-              - grp.cosets.permutable-subgroups
-              - grp.cosets.dedekind-law
-              - grp.cosets.dedekind-law-for-subgroups
-              - grp.cosets.modular-identity-for-permuting-subgroups
-              - grp.cosets.dedekind-cancellation-finite
-              - grp.cosets.join-of-permuting-family
-              - grp.cosets.dedekind-cancellation
-              - grp.cosets.dedekind-intermediate
-              - grp.cosets.maximal-permutable-normal
-            nearby:
-              - grp.cosets.set-product-laws
-          - id: what-cosets-when-they-cut
-            question: What do cosets do when they are cut and carried over?
-            role: tangent
-            atoms:
-              - grp.cosets.intersection-of-cosets
-              - grp.cosets.coset-map-through-a-subgroup
-              - grp.cosets.conjugate-of-coset
-              - grp.cosets.transversal-unique-factorisation
-              - grp.cosets.transversal-product
-              - grp.cosets.product-through-transversals
-              - grp.cosets.factorisation-reverses
-              - grp.order.transversal-section-correspondence
       - id: coset-actions
         question: What does a group look like through its action on the cosets of a subgroup?
-        after:
-          - fibres
-          - group-laws
-          - homs
-          - subgroups
-          - quotient-group
-        with:
-          - orbit-counting
         readings:
           - id: every-transitive-action-action-on
             question: Is every transitive action an action on cosets?
@@ -560,34 +413,7 @@ treatises:
               - grp.actions.stabiliser-is-subgroup
       - id: orbit-counting
         question: How does one count things that a group confuses?
-        after:
-          - fibres
-          - group-laws
-          - coset-actions
-          - quotient-group
-          - order-of-element
-          - homs
-        with:
-          - fixed-points
         readings:
-          - id: how-sizes-orbits-add-up
-            question: How do the sizes of the orbits add up?
-            role: spine
-            exists: dev.grp.actions.orbit-equation.size-and-orbits
-            atoms:
-              - grp.actions.orbits-partition
-              - grp.actions.orbit-equation
-              - grp.actions.orbit-stabiliser-finite-count
-              - grp.actions.orbit-stabiliser-index
-              - grp.actions.orbit-size-divides-group-order
-              - grp.actions.decomposition-into-orbits
-            nearby:
-              - grp.actions.complement-of-index-two-is-one-class
-              - grp.actions.free-orbits
-              - grp.actions.transitive-subgroup-factorisation-finite
-              - grp.actions.translation-stabiliser-size-divides-subset-size
-              - grp.order.equivalence-and-partition
-              - grp.zoo.s5-class-sizes-by-cycle-type
           - id: how-you-count-orbits-when
             question: How do you count orbits when the stabilisers differ?
             role: spine
@@ -652,15 +478,6 @@ treatises:
               - grp.actions.self-inverse-classes
       - id: index
         question: What does the index of a subgroup control?
-        after:
-          - fibres
-          - coset-actions
-          - quotient-group
-          - homs
-          - group-laws
-          - orbit-counting
-        with:
-          - cycles
         readings:
           - id: how-indices-multiply-intersect
             question: How do indices multiply and intersect?
@@ -738,19 +555,18 @@ treatises:
               - grp.cosets.coprime-order-intersection
       - id: fixed-points
         question: When, and why, does a number prove that a thing is there?
-        after:
-          - orbit-counting
-          - group-laws
-          - fibres
-          - order-of-element
-          - cyclic
-          - quotient-group
         readings:
           - id: why-group-prime-power-order
-            question: Why does a group of prime power order leave a point fixed?
+            question: What does a prime see of a group action?
             role: spine
             exists: dev.grp.actions.fixed-point-congruence.modulo-p
             atoms:
+              - grp.actions.orbits-partition
+              - grp.actions.orbit-equation
+              - grp.actions.orbit-stabiliser-finite-count
+              - grp.actions.orbit-stabiliser-index
+              - grp.actions.orbit-size-divides-group-order
+              - grp.actions.decomposition-into-orbits
               - grp.actions.fixed-point-congruence
               - grp.actions.fixed-point-exists
               - grp.actions.p-group-fixed-point-congruence
@@ -758,7 +574,13 @@ treatises:
               - grp.actions.fixed-points-divisibility
               - grp.actions.orbit-of-size-prime-to-p
             nearby:
+              - grp.actions.complement-of-index-two-is-one-class
+              - grp.actions.free-orbits
+              - grp.actions.transitive-subgroup-factorisation-finite
+              - grp.actions.translation-stabiliser-size-divides-subset-size
+              - grp.order.equivalence-and-partition
               - grp.pgroups.p-group-iff-prime-power-order
+              - grp.zoo.s5-class-sizes-by-cycle-type
           - id: how-turning-word-round-prove
             question: How does turning a word round prove Cauchy's theorem?
             role: spine
@@ -772,7 +594,7 @@ treatises:
             nearby:
               - grp.actions.cauchy-abelian
           - id: what-happens-when-group-conjugates
-            question: What happens when a group conjugates itself?
+            question: What does a group learn by conjugating itself?
             role: spine
             exists: dev.grp.actions.class-equation.conjugating-itself
             atoms:
@@ -783,27 +605,21 @@ treatises:
               - grp.actions.conjugation-action-properties
               - grp.actions.normal-subgroup-is-union-of-classes
               - grp.actions.fixed-points-constant-on-classes
-            nearby:
-              - grp.actions.index-two-complement-class-from-centralisers
-              - grp.products.affine-group-classes
-              - grp.slips.formula
-          - id: why-has-group-prime-power
-            question: Why has a group of prime power order a centre?
-            role: spine
-            exists: dev.grp.pgroups.centre.fixed-by-conjugation
-            atoms:
               - grp.pgroups.centre-nontrivial
               - grp.pgroups.normal-meets-centre
               - grp.pgroups.class-number-congruence
               - grp.pgroups.class-sizes-powers-of-p
               - grp.pgroups.central-chain
             nearby:
+              - grp.actions.index-two-complement-class-from-centralisers
               - grp.pgroups.every-abelian-subgroup-cyclic
               - grp.pgroups.minimal-normal-order-p
               - grp.pgroups.normal-of-order-p-central
               - grp.pgroups.normal-subgroups-around-a-normal-subgroup
+              - grp.products.affine-group-classes
+              - grp.slips.formula
           - id: which-congruences-for-binomial-coefficients
-            question: Which congruences for binomial coefficients come from actions?
+            question: What do rings of beads know about prime numbers?
             role: tangent
             atoms:
               - grp.actions.fermat-congruence-by-rotating-words
@@ -811,20 +627,13 @@ treatises:
               - grp.sylow.binomial-congruence
               - grp.sylow.binomial-full-prime-power-mod-prime
               - nt.modular.lucas
+            exists: dev.grp.actions.lucas-congruence.rings-of-beads
   - id: quotients
     title: What may be set equal to one
     about: Homomorphisms, normal subgroups and the maps that a quotient forces.
     inquiries:
       - id: quotient-group
         question: When can the fibres themselves be multiplied, so that they form a group?
-        after:
-          - group-laws
-          - fibres
-          - subgroups
-          - cyclic
-        with:
-          - coset-actions
-          - homs
         readings:
           - id: when-blocks-multiply
             question: When do blocks multiply?
@@ -896,13 +705,6 @@ treatises:
               - grp.cosets.maximal-abelian-self-centralising
       - id: homs
         question: What does a homomorphism forget, and what does it keep?
-        after:
-          - fibres
-          - quotient-group
-          - group-laws
-          - subgroups
-          - order-laws
-          - order-of-element
         readings:
           - id: what-isomorphism-keep
             question: What does an isomorphism keep?
@@ -1015,15 +817,6 @@ treatises:
               - grp.homs.cyclic-hom-generator-images-subgroup
       - id: aut
         question: What are the symmetries of a group itself?
-        after:
-          - homs
-          - fibres
-          - group-laws
-          - cyclic
-          - quotient-group
-          - subgroups
-        with:
-          - small-specimens
         readings:
           - id: what-conjugations-contribute
             question: What do conjugations contribute?
@@ -1084,16 +877,6 @@ treatises:
     inquiries:
       - id: direct
         question: When is a group a product of two of its subgroups?
-        after:
-          - homs
-          - quotient-group
-          - subgroups
-          - order-of-element
-          - group-laws
-          - blocks
-        with:
-          - small-specimens
-          - p-groups
         readings:
           - id: how-one-recognise-direct-product
             question: How does one recognise a direct product from inside?
@@ -1192,16 +975,6 @@ treatises:
               - grp.products.commuting-subgroups-product
       - id: complements
         question: When does a subgroup map isomorphically onto the quotient?
-        after:
-          - homs
-          - fibres
-          - aut
-          - cyclic
-          - quotient-group
-          - direct
-        with:
-          - small-groups
-          - small-specimens
         readings:
           - id: what-complement
             question: What is a complement?
@@ -1314,13 +1087,6 @@ treatises:
               - grp.permutations.order-of-sn
       - id: wreath
         question: What does a group acting on copies of another group look like?
-        after:
-          - homs
-          - coset-actions
-          - aut
-          - complements
-          - cycles
-          - direct
         readings:
           - id: what-symmetries-set-blocks
             question: What are the symmetries of a set in blocks?
@@ -1346,28 +1112,22 @@ treatises:
               - grp.permutations.cayley
               - grp.products.left-and-right-translations
               - grp.products.translation-centralisers
+          - id: which-group-holds-every-extension
+            question: Which group holds every extension of one group by another?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$
-                  embeds in the wreath product of $N$ by $Q$'
-                why: It is what makes the wreath product the home of all extensions; nothing in the library states
-                  it.
+                what: 'The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in
+                  the wreath product of $N$ by $Q$'
+                why: It is what makes the wreath product the home of all extensions; nothing in the library states it.
               - kind: statement
-                what: A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented
-                  and $Q$ is finite (Baumslag), with the lamplighter group as the first case
-                why: The centre is held as a witness; the lamplighter group, which two readings on groups from afar
-                  need, is not.
+                what: A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and
+                  $Q$ is finite (Baumslag), with the lamplighter group as the first case
+                why: The centre is held as a witness; the lamplighter group, which two readings on groups from afar need,
+                  is not.
       - id: cocycle
         question: What does a choice of representatives leave behind when it is not a homomorphism?
-        after:
-          - homs
-          - fibres
-          - aut
-          - solvable
-          - sylow
-          - fusion
-        with:
-          - complete-reducibility
         readings:
           - id: what-section-fail-by
             question: What does a section fail by?
@@ -1444,8 +1204,7 @@ treatises:
               - grp.extensions.retraction-gives-direct-product
             missing:
               - kind: statement
-                what: Universal central extensions exist exactly for perfect groups, and the kernel is the Schur
-                  multiplier
+                what: Universal central extensions exist exactly for perfect groups, and the kernel is the Schur multiplier
                 why: The last reading stops at examples without it.
               - kind: statement
                 what: The formula of Hopf for the second homology of a group given by a presentation
@@ -1456,16 +1215,6 @@ treatises:
     inquiries:
       - id: jordan-holder
         question: What is left when a group has been taken apart as far as it will go?
-        after:
-          - homs
-          - quotient-group
-          - fibres
-          - order-of-element
-          - cyclic
-          - subgroups
-        with:
-          - minimal-normal
-          - indecomposables
         readings:
           - id: two-complete-dismantlings-give-same
             question: Do two complete dismantlings give the same pieces?
@@ -1564,18 +1313,11 @@ treatises:
               - grp.series.characteristic-series
             missing:
               - kind: comparison
-                what: 'Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement,
-                  with what each instance adds'
+                what: 'Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement, with what
+                  each instance adds'
                 why: The bridge reading would otherwise invent the comparison in prose.
       - id: indecomposables
         question: Is a decomposition into indecomposable factors unique?
-        after:
-          - homs
-          - direct
-          - quotient-group
-          - small-specimens
-          - blocks
-          - subgroups
         readings:
           - id: what-endomorphism-long-run
             question: What does an endomorphism do in the long run?
@@ -1634,16 +1376,6 @@ treatises:
               - grp.series.finite-cancellation-and-roots
       - id: minimal-normal
         question: What are the smallest normal subgroups made of?
-        after:
-          - homs
-          - quotient-group
-          - direct
-          - indecomposables
-          - aut
-          - fibres
-        with:
-          - nilpotent
-          - solvable
         readings:
           - id: why-minimal-normal-subgroup-power
             question: Why is a minimal normal subgroup a power of a simple group?
@@ -1694,16 +1426,6 @@ treatises:
               - grp.series.composition-length-bounds-subnormal-chains
       - id: solvable
         question: What controls a soluble group from within?
-        after:
-          - homs
-          - fibres
-          - minimal-normal
-          - aut
-          - cyclic
-          - order-of-element
-        with:
-          - cocycle
-          - dimension-subgroups
         readings:
           - id: what-commutators-measure
             question: What do commutators measure?
@@ -1783,15 +1505,6 @@ treatises:
                 why: '`grp.solvable.huppert-converse` proves two steps and leaves the last case.'
       - id: nilpotent
         question: How far is a group from commuting, and how is the distance measured?
-        after:
-          - homs
-          - quotient-group
-          - fibres
-          - aut
-          - fixed-points
-          - subgroups
-        with:
-          - p-groups
         readings:
           - id: what-two-central-series-count
             question: What do the two central series count?
@@ -1945,16 +1658,6 @@ treatises:
     inquiries:
       - id: fg-abelian
         question: What is an abelian group made of, and where does the description stop?
-        after:
-          - homs
-          - fibres
-          - quotient-group
-          - order-of-element
-          - direct
-          - subgroups
-        with:
-          - infinite-abelian
-          - duality-ab
         readings:
           - id: how-matrix-describe-abelian-group
             question: How does a matrix describe an abelian group?
@@ -2050,23 +1753,14 @@ treatises:
               - grp.linear.counting-subspaces
             missing:
               - kind: definition
-                what: 'The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in
-                  a finite abelian $p$-group of type $\lambda$'
+                what: 'The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite
+                  abelian $p$-group of type $\lambda$'
                 why: The bridge to symmetric functions; the library counts subgroups case by case.
               - kind: statement
                 what: 'Hall''s algebra: the products of types under Hall polynomials are associative and commutative'
                 why: Carries the bridge from abelian groups to partitions and tableaux.
       - id: infinite-abelian
         question: What can happen in an abelian group without finitely many generators?
-        after:
-          - homs
-          - direct
-          - cyclic
-          - fibres
-          - subgroups
-          - fg-abelian
-        with:
-          - rotations
         readings:
           - id: which-abelian-groups-can-always
             question: Which abelian groups can always be divided?
@@ -2126,8 +1820,7 @@ treatises:
               - grp.abelian.properties-of-sums-of-cyclics
             missing:
               - kind: statement
-                what: Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of
-                  finite length)
+                what: Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of finite length)
                 why: Says how far the description does reach; without it the inquiry has no end.
           - id: what-elements-finite-order-form
             question: What do the elements of finite order form?
@@ -2145,13 +1838,6 @@ treatises:
               - grp.abelian.coprime-splitting-finite
       - id: duality-ab
         question: What do its maps to the circle know about an abelian group?
-        after:
-          - homs
-          - infinite-abelian
-          - direct
-          - fibres
-          - quotient-group
-          - subgroups
         readings:
           - id: how-many-characters-has-finite
             question: How many characters has a finite abelian group?
@@ -2186,17 +1872,6 @@ treatises:
     inquiries:
       - id: sylow
         question: How much of a finite group can be read off at one prime?
-        after:
-          - fibres
-          - homs
-          - fixed-points
-          - orbit-counting
-          - coset-actions
-          - cycles
-        with:
-          - gl
-          - p-groups
-          - flags
         readings:
           - id: why-there-subgroup-full-power
             question: Why is there a subgroup of the full power of $p$?
@@ -2280,15 +1955,6 @@ treatises:
               - grp.linear.unitriangular-normal-in-triangular
       - id: fusion
         question: What does a prime see of conjugacy in the whole group?
-        after:
-          - solvable
-          - aut
-          - fibres
-          - homs
-          - sylow
-          - cyclic
-        with:
-          - cocycle
         readings:
           - id: when-normal-complement-at-prime
             question: When does a normal complement at a prime exist?
@@ -2299,6 +1965,10 @@ treatises:
               - grp.extensions.normal-p-complement-structure-and-uniqueness
               - grp.extensions.cyclic-sylow-smallest-prime
               - grp.extensions.normal-two-complement-for-cyclic-sylow
+            missing:
+              - kind: statement
+                what: Frobenius's criterion for a normal $p$-complement
+                why: The library has Burnside's; the reading compares them.
           - id: what-transfer-map-compute
             question: What does the transfer map compute?
             role: spine
@@ -2321,29 +1991,21 @@ treatises:
               - grp.extensions.coprime-automorphism-of-cyclic-p-group
             nearby:
               - grp.solvable.derived-subgroup-functorial
+          - id: where-is-conjugacy-decided
+            question: Where is the conjugacy of $p$-elements decided?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'Alperin''s fusion theorem: conjugation of subsets of a Sylow subgroup is a chain of conjugations
-                  in normalisers of its subgroups'
-                why: The atlas asks whether the pattern can be studied without the group. This is the first theorem
-                  of that study.
-              - kind: statement
-                what: Frobenius's criterion for a normal $p$-complement
-                why: The library has Burnside's; the reading compares them.
+                what: 'Alperin''s fusion theorem: conjugation of subsets of a Sylow subgroup is a chain of conjugations in
+                  normalisers of its subgroups'
+                why: The atlas asks whether the pattern can be studied without the group. This is the first theorem of that
+                  study.
               - kind: definition
                 what: A fusion system on a finite $p$-group, with the fusion system of a group
                 why: Needed to state the question of the inquiry at all.
       - id: dimension-subgroups
         question: What does linear algebra see of a group of prime power order?
-        after:
-          - homs
-          - nilpotent
-          - direct
-          - group-laws
-          - subgroups
-        with:
-          - p-groups
-          - gl
         readings:
           - id: when-p-group-vector-space
             question: When is a $p$-group a vector space?
@@ -2386,26 +2048,25 @@ treatises:
               - grp.pgroups.frattini-equals-squares
               - grp.nilpotent.power-map-in-class-two
               - grp.nilpotent.class-two-product-powers
+          - id: what-bracket-commutators-leave
+            question: What bracket do commutators leave on the layers?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'The Lie ring attached to a central series: the commutator induces a bracket on the sum of
-                  the factors'
+                what: 'The Lie ring attached to a central series: the commutator induces a bracket on the sum of the factors'
                 why: Carries "linear algebra sees" beyond elementary abelian groups; also the bridge to Lie algebras.
+          - id: how-long-can-series-be
+            question: How slowly can a central series descend?
+            role: spine
+            atoms: []
+            missing:
               - kind: statement
-                what: A $p$-group of maximal class of order $p^n$ is generated by two elements and has exactly one
-                  normal subgroup of each index $p^k$ with $2 \le k \le n$
+                what: A $p$-group of maximal class of order $p^n$ is generated by two elements and has exactly one normal
+                  subgroup of each index $p^k$ with $2 \le k \le n$
                 why: A place to see that the sorting never becomes a list.
       - id: p-groups
         question: Can the groups of prime power order be sorted at all?
-        after:
-          - homs
-          - fixed-points
-          - dimension-subgroups
-          - fibres
-          - order-of-element
-          - cyclic
-        with:
-          - small-groups
         readings:
           - id: what-maximal-subgroups-p-group
             question: What do the maximal subgroups of a $p$-group meet in?
@@ -2519,8 +2180,8 @@ treatises:
               - grp.pgroups.elementary-abelian-automorphisms
             missing:
               - kind: proof
-                what: 'Gaschütz: a finite $p$-group of order at least $p^2$ has an outer automorphism of order a
-                  power of $p$'
+                what: 'Gaschütz: a finite $p$-group of order at least $p^2$ has an outer automorphism of order a power of
+                  $p$'
                 why: '`grp.pgroups.outer-automorphism-of-p-power-order` proves the abelian case only.'
           - id: what-symmetries-small-p-group
             question: What are the symmetries of a small $p$-group?
@@ -2540,14 +2201,6 @@ treatises:
     inquiries:
       - id: cycles
         question: What does the shape of a permutation decide?
-        after:
-          - subgroups
-          - fibres
-          - fixed-points
-          - homs
-          - index
-        with:
-          - alternating
         readings:
           - id: how-permutation-cut-into-cycles
             question: How is a permutation cut into cycles?
@@ -2624,15 +2277,6 @@ treatises:
               - prob.finite.fixed-points
       - id: alternating
         question: Why is the alternating group simple?
-        after:
-          - cycles
-          - homs
-          - fibres
-          - coset-actions
-          - fixed-points
-          - quotient-group
-        with:
-          - outer-six
         readings:
           - id: how-one-three-cycle-bring
             question: How does one three-cycle bring all the others?
@@ -2696,10 +2340,6 @@ treatises:
               - grp.permutations.finitary-sign
       - id: blocks
         question: When can the points be divided into blocks that the group respects?
-        after:
-          - homs
-        with:
-          - direct
         readings:
           - id: what-block-know-about-stabiliser
             question: What does a block know about a stabiliser?
@@ -2720,13 +2360,6 @@ treatises:
               - grp.products.centraliser-as-wreath
       - id: primitive
         question: What are the actions without blocks made of?
-        after:
-          - cycles
-          - fixed-points
-          - dimension-subgroups
-          - orbit-counting
-          - blocks
-          - group-laws
         readings:
           - id: what-normal-subgroup-primitive-group
             question: What does a normal subgroup do in a primitive group?
@@ -2768,17 +2401,9 @@ treatises:
             missing:
               - kind: statement
                 what: 'The theorem of O''Nan and Scott: the types of finite primitive groups by their socle'
-                why: The answer to the inquiry's question. The library has the affine case and the product action
-                  only.
+                why: The answer to the inquiry's question. The library has the affine case and the product action only.
       - id: multiply
         question: How many points can a group send wherever it likes?
-        after:
-          - orbit-counting
-          - coset-actions
-          - homs
-        with:
-          - gl
-          - rotations
         readings:
           - id: what-two-fold-transitivity-force
             question: What does two-fold transitivity force?
@@ -2821,13 +2446,6 @@ treatises:
                 why: The library has the examples and Frobenius groups, not the reason the examples are all.
       - id: outer-six
         question: Why has the symmetric group on six points one symmetry too many?
-        after:
-          - cycles
-          - alternating
-          - aut
-          - multiply
-          - coset-actions
-          - homs
         readings:
           - id: when-automorphism-conjugation-by-permutation
             question: When is an automorphism conjugation by a permutation?
@@ -2859,8 +2477,6 @@ treatises:
               - grp.linear.mobius-fixed-points-in-coordinates
       - id: perm-machine
         question: How can a machine know a huge group from two permutations?
-        after:
-          - coset-actions
         readings:
           - id: what-base-with-stabilisers-say
             question: What does a base with stabilisers say about the order?
@@ -2870,10 +2486,9 @@ treatises:
               - grp.actions.orbits-on-cosets-are-double-cosets
             missing:
               - kind: statement
-                what: Schreier's lemma turned into the algorithm of Schreier and Sims, with its invariant and its
-                  proof of termination
-                why: The reading is about this algorithm and it is not in the library (only fr/135 and the base
-                  bound).
+                what: Schreier's lemma turned into the algorithm of Schreier and Sims, with its invariant and its proof of
+                  termination
+                why: The reading is about this algorithm and it is not in the library (only fr/135 and the base bound).
               - kind: example
                 what: The Schreier–Sims run for the group of the $2\times2\times2$ cube
                 why: One worked case the reader can follow by hand.
@@ -2883,16 +2498,6 @@ treatises:
     inquiries:
       - id: gl
         question: What does a group of matrices do to projective space?
-        after:
-          - order-laws
-          - choice
-          - cyclic
-          - multiply
-          - dimension
-          - group-laws
-        with:
-          - simplicity
-          - rotations
         readings:
           - id: how-many-invertible-matrices-there
             question: How many invertible matrices are there?
@@ -2967,13 +2572,6 @@ treatises:
               - grp.zoo.gl2-f2-on-three-vectors
       - id: flags
         question: How do flags organise all invertible matrices?
-        after:
-          - gl
-          - homs
-          - order-laws
-          - complements
-          - choice
-          - coset-actions
         readings:
           - id: what-stabilises-flag
             question: What stabilises a flag?
@@ -3017,18 +2615,11 @@ treatises:
                 what: A building as a set of chambers with a distance in a Coxeter group
                 why: The question of the atlas "of which geometry is it the shadow" cannot be stated without it.
               - kind: statement
-                what: A group with a BN-pair acts strongly transitively on a building, and a strongly transitive
-                  action on a thick building gives a BN-pair
+                what: A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on
+                  a thick building gives a BN-pair
                 why: The answer.
       - id: rotations
         question: Which groups can be the symmetries of a pattern or a solid?
-        after:
-          - homs
-          - cyclic
-          - fibres
-          - larger-specimens
-          - gl
-          - orbit-counting
         readings:
           - id: what-motions-space
             question: What are the motions of a space?
@@ -3072,7 +2663,7 @@ treatises:
               - grp.linear.finite-subgroups-of-integer-matrices
               - grp.reflections.crystal
           - id: why-must-full-turn-sometimes
-            question: Why must a full turn sometimes be made twice?
+            question: Which matrices turn a sphere, and why two for each turn?
             role: spine
             atoms:
               - grp.linear.su2-covers-so3
@@ -3080,15 +2671,6 @@ treatises:
               - grp.linear.quaternion-subgroup-of-sl2
               - grp.linear.binary-tetrahedral-group-is-sl2-f3
               - geo.quaternions.rotation
-            missing:
-              - kind: statement
-                what: The seventeen plane crystallographic groups up to isomorphism (with the point groups and the
-                  lattice types; classification proved for one point group in full)
-                why: The library stops at the possible rotations.
-              - kind: statement
-                what: 'Bieberbach''s first theorem: a crystallographic group contains a lattice of translations
-                  of finite index'
-                why: Turns a pattern into an extension; joins this inquiry to cocycles.
           - id: which-finite-groups-lie-on
             question: Which finite groups lie on a circle?
             role: tangent
@@ -3103,6 +2685,19 @@ treatises:
               - grp.linear.right-angle-by-distance
             nearby:
               - grp.zoo.circle-chord-group
+          - id: how-many-patterns-fill-plane
+            question: How many patterns can fill the plane?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The seventeen plane crystallographic groups up to isomorphism (with the point groups and the lattice
+                  types; classification proved for one point group in full)
+                why: The library stops at the possible rotations.
+              - kind: statement
+                what: 'Bieberbach''s first theorem: a crystallographic group contains a lattice of translations of finite
+                  index'
+                why: Turns a pattern into an extension; joins this inquiry to cocycles.
       - id: reflections
         question: What does a group generated by mirrors remember of its mirrors?
         readings:
@@ -3138,11 +2733,6 @@ treatises:
                 why: The library proves the relations for finite groups; the infinite ones need this.
       - id: integer-matrices
         question: What does a group of integer matrices inherit from the real matrices around it?
-        after:
-          - homs
-          - quotient-group
-          - trees
-          - free
         readings:
           - id: what-integer-matrices-determinant-one
             question: What are the integer matrices of determinant one made of?
@@ -3164,14 +2754,17 @@ treatises:
               - grp.free.mobius-action-on-irrationals
             nearby:
               - grp.free.conjugates-free-of-infinite-rank
+          - id: does-congruence-see-every-subgroup
+            question: Does some congruence see every subgroup of finite index?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$
-                  is onto'
+                what: 'Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$ is onto'
                 why: Needed for every statement about finite quotients of integer matrices.
               - kind: statement
-                what: The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite
-                  index that is not a congruence subgroup)
+                what: The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite index that
+                  is not a congruence subgroup)
                 why: The surprise on which the inquiry turns; holds from free quotients already in the library.
   - id: simple
     title: Simple groups
@@ -3179,15 +2772,6 @@ treatises:
     inquiries:
       - id: simplicity
         question: How does one show that no normal subgroup is hidden?
-        after:
-          - gl
-          - multiply
-          - cycles
-          - homs
-          - dimension
-          - solvable
-        with:
-          - no-simple-order
         readings:
           - id: what-action-with-good-stabiliser
             question: What does an action with a good stabiliser prove?
@@ -3244,15 +2828,6 @@ treatises:
               - comb.designs.golay
       - id: small-groups
         question: How many groups have a given number of elements?
-        after:
-          - sylow
-          - fibres
-          - cyclic
-          - complements
-          - aut
-          - order-of-element
-        with:
-          - no-simple-order
         readings:
           - id: how-many-groups-have-order
             question: How many groups have order $pq$?
@@ -3345,13 +2920,6 @@ treatises:
               - grp.zoo.f20-dic5-involutions-distinguish
       - id: no-simple-order
         question: How does an order betray that a group is not simple?
-        after:
-          - sylow
-          - fibres
-          - homs
-          - fixed-points
-          - small-groups
-          - solvable
         readings:
           - id: what-number-forbid
             question: What does a number forbid?
@@ -3407,6 +2975,10 @@ treatises:
             nearby:
               - grp.extensions.prime-power-class
               - grp.solvable.p-groups-solvable
+          - id: what-one-involution-knows
+            question: What does one involution know about a simple group?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: 'Brauer and Fowler: finitely many finite simple groups have an involution with a given centraliser'
@@ -3417,16 +2989,6 @@ treatises:
     inquiries:
       - id: free
         question: Why is every subgroup of a free group free?
-        after:
-          - homs
-          - subgroups
-          - group-laws
-          - cyclic
-          - choice
-          - coverings
-        with:
-          - trees
-          - folding
         readings:
           - id: what-word-cannot-shortened
             question: What is a word that cannot be shortened?
@@ -3519,12 +3081,6 @@ treatises:
               - grp.free.kernel-of-free-product-to-direct-product
       - id: folding
         question: What can a finite graph say about a subgroup of a free group?
-        after:
-          - free
-          - homs
-          - subgroups
-          - coset-actions
-          - quotient-group
         readings:
           - id: how-graph-folded-until-tells
             question: How is a graph folded until it tells the truth?
@@ -3557,13 +3113,6 @@ treatises:
               - grp.free.residually-finite
       - id: presentations
         question: What does a list of relations know about its group?
-        after:
-          - homs
-          - subgroups
-          - free
-          - group-laws
-          - quotient-group
-          - aut
         readings:
           - id: what-largest-group-obeys-given
             question: What is the largest group that obeys given relations?
@@ -3658,9 +3207,6 @@ treatises:
               - grp.free.normal-forms-bound-order
       - id: burnside
         question: When do bounds on the orders of elements make a group finite?
-        after:
-          - folding
-          - free
         readings:
           - id: which-small-exponents-safe
             question: Which small exponents are safe?
@@ -3688,10 +3234,6 @@ treatises:
               - grp.presentations.relations
       - id: undecidable-words
         question: What can no procedure decide about a presentation?
-        after:
-          - folding
-          - free
-          - homs
         readings:
           - id: when-finite-quotients-decide-equality
             question: When do finite quotients decide equality of words?
@@ -3704,8 +3246,8 @@ treatises:
               - grp.presentations.maltsev
             missing:
               - kind: statement
-                what: A finitely presented group with unsolvable word problem exists (Novikov–Boone), with the embedding
-                  steps from a machine to HNN extensions
+                what: A finitely presented group with unsolvable word problem exists (Novikov–Boone), with the embedding steps
+                  from a machine to HNN extensions
                 why: The library has HNN extensions and halting, and nothing that joins them.
               - kind: statement
                 what: 'The theorem of Adian and Rabin: no procedure decides a Markov property'
@@ -3716,12 +3258,6 @@ treatises:
     inquiries:
       - id: trees
         question: What does a group look like from the tree it acts on?
-        after:
-          - free
-          - homs
-          - presentations
-          - group-laws
-          - quotient-group
         readings:
           - id: which-groups-act-freely-on
             question: Which groups act freely on a tree?
@@ -3768,19 +3304,20 @@ treatises:
               - grp.free.infinite-dihedral-as-free-product
               - grp.free.two-involutions-free-product-is-infinite-dihedral
               - geo.lattice.half-plane
+          - id: how-group-read-from-tree
+            question: How is a group read off from any tree it acts on?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
-                what: 'The structure theorem of Bass and Serre: a group acting on a tree is the fundamental group
-                  of a graph of groups'
+                what: 'The structure theorem of Bass and Serre: a group acting on a tree is the fundamental group of a graph
+                  of groups'
                 why: The library has the two one-edge cases only.
               - kind: statement
                 what: Kurosh's theorem on subgroups of free products
                 why: The natural first use of the structure theorem.
       - id: shape
         question: What does a group look like from far away?
-        after:
-          - free
-          - subgroups
         readings:
           - id: generators-matter
             question: Do the generators matter?
@@ -3799,9 +3336,14 @@ treatises:
               - grp.amenable.intermediate
             missing:
               - kind: statement
-                what: Gromov's theorem on polynomial growth (quoted), with the theorem of Milnor and Wolf for solvable
-                  groups proved
+                what: Gromov's theorem on polynomial growth (quoted), with the theorem of Milnor and Wolf for solvable groups
+                  proved
                 why: Two readings already speak of growth types and cannot say which groups grow polynomially.
+          - id: how-many-ways-lead-to-infinity
+            question: How many ways lead to infinity?
+            role: spine
+            atoms: []
+            missing:
               - kind: definition
                 what: The number of ends of a finitely generated group, with $0, 1, 2$ or infinitely many
                 why: The atlas asks what can be seen at infinity.
@@ -3810,10 +3352,6 @@ treatises:
                 why: First theorem about ends.
       - id: negative
         question: What does negative curvature force on a group?
-        after:
-          - free
-          - shape
-          - hyperbolic
         readings:
           - id: why-all-triangles-thin
             question: Why are all triangles thin?
@@ -3846,9 +3384,6 @@ treatises:
               - grp.hyperbolic.plane
       - id: amenable
         question: Which infinite groups can be averaged over?
-        after:
-          - free
-          - shape
         readings:
           - id: how-can-ball-cut-into
             question: How can a ball be cut into two balls?
@@ -3878,18 +3413,20 @@ treatises:
             atoms:
               - grp.amenable.grigorchuk
               - grp.amenable.intermediate
+          - id: which-groups-refuse
+            question: Which groups refuse to be averaged over?
+            role: spine
+            atoms: []
             missing:
               - kind: definition
                 what: Kazhdan's property (T)
                 why: The atlas's opposite of amenability; nothing in the library.
               - kind: statement
-                what: A discrete amenable group with property (T) is finite; $\mathrm{SL}_3(\mathbb{Z})$ has property
-                  (T) (the second part quoted)
+                what: A discrete amenable group with property (T) is finite; $\mathrm{SL}_3(\mathbb{Z})$ has property (T)
+                  (the second part quoted)
                 why: Gives the opposite its content and a bridge to expanders.
       - id: braids
         question: What do strands know that permutations forget?
-        after:
-          - knots
         readings:
           - id: what-relations-between-crossings
             question: What are the relations between crossings?
@@ -3928,13 +3465,6 @@ treatises:
     inquiries:
       - id: complete-reducibility
         question: When does a linear action fall into pieces?
-        after:
-          - order-laws
-          - choice
-          - semisimple
-          - cocycle
-        with:
-          - characters
         readings:
           - id: what-averaging-buy
             question: What does averaging buy?
@@ -3986,8 +3516,6 @@ treatises:
               - ana.ergodic.invariant-mean
       - id: characters
         question: Why does the trace remember the whole representation?
-        after:
-          - complete-reducibility
         readings:
           - id: why-characters-orthogonal
             question: Why are characters orthogonal?
@@ -4026,8 +3554,6 @@ treatises:
               - grp.induction.real
       - id: induction
         question: How do the representations of a subgroup produce those of the group?
-        after:
-          - complete-reducibility
         readings:
           - id: what-adjoint-restriction
             question: What is adjoint to restriction?
@@ -4061,9 +3587,6 @@ treatises:
               - grp.solvable.burnside-paqb
       - id: symmetric-reps
         question: What do the representations of the symmetric groups count?
-        after:
-          - complete-reducibility
-          - semisimple
         readings:
           - id: where-irreducible-ones-live
             question: Where do the irreducible ones live?
@@ -4091,11 +3614,6 @@ treatises:
               - ring.lie-representations.powers
       - id: finite-lie-reps
         question: What are the representations of the two by two matrices over a finite field?
-        after:
-          - characters
-          - induction
-          - gl
-          - duality-ab
         readings:
           - id: which-come-from-triangular-matrices
             question: Which come from the triangular matrices?
@@ -4114,16 +3632,11 @@ treatises:
               - grp.finite-linear.psl
             missing:
               - kind: statement
-                what: 'The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible
-                  lies in the induction of a cuspidal of a Levi subgroup'
+                what: 'The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies
+                  in the induction of a cuspidal of a Levi subgroup'
                 why: Says what of the $2\times2$ case is general.
       - id: modular-reps
         question: What goes wrong when the characteristic divides the order?
-        after:
-          - complete-reducibility
-          - radical
-          - characters
-          - semisimple
         readings:
           - id: what-left-simplicity
             question: What is left of simplicity?
@@ -4153,6 +3666,10 @@ treatises:
             role: spine
             atoms:
               - grp.modular-representations.finite-type
+          - id: how-modules-fall-into-blocks
+            question: How do the modules fall into blocks?
+            role: spine
+            atoms: []
             missing:
               - kind: definition
                 what: Blocks of a group algebra and the defect group
@@ -4166,15 +3683,6 @@ treatises:
     inquiries:
       - id: small-specimens
         question: What can one group show?
-        after:
-          - homs
-          - complements
-          - quotient-group
-          - presentations
-          - index
-          - orbit-counting
-        with:
-          - small-groups
         readings:
           - id: what-triangle-show
             question: What does the triangle show?
@@ -4271,13 +3779,6 @@ treatises:
               - grp.zoo.generalised-quaternion-groups
       - id: larger-specimens
         question: What do the groups of the solids show?
-        after:
-          - cycles
-          - homs
-          - orbit-counting
-          - fibres
-          - index
-          - fixed-points
         readings:
           - id: what-tetrahedron-show
             question: What does the tetrahedron show?

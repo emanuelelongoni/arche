@@ -8,11 +8,6 @@ treatises:
     inquiries:
       - id: arrows-first
         question: Is an object anything more than the arrows into it?
-        after:
-          - homs
-        with:
-          - forgetting
-          - uniqueness
         readings:
           - id: what-arrows-allowed
             question: What are arrows allowed to be?
@@ -85,9 +80,6 @@ treatises:
               - cat.yoneda.singleton
       - id: forgetting
         question: What does a category forget about its objects?
-        after:
-          - arrows-first
-          - order-laws
         readings:
           - id: when-two-objects-same
             question: When are two objects the same?
@@ -144,8 +136,6 @@ treatises:
               - cat.square.twice
       - id: size
         question: How large may a category be?
-        after:
-          - uniqueness
         readings:
           - id: which-collections-too-large-sets
             question: Which collections are too large to be sets?
@@ -165,8 +155,6 @@ treatises:
                 why: cat.size proves the obstructions; the choice of convention is explained nowhere.
       - id: build-cats
         question: How are new categories made from old ones?
-        after:
-          - forgetting
         readings:
           - id: what-slices-products-quotients-categories
             question: What are slices, products and quotients of categories?
@@ -190,10 +178,6 @@ treatises:
     inquiries:
       - id: uniqueness
         question: Why does a universal property leave nothing to choose?
-        after:
-          - arrows-first
-          - forgetting
-          - homs
         readings:
           - id: what-end-category
             question: What is an end of a category?
@@ -271,10 +255,6 @@ treatises:
               - cat.size.graph-codes
       - id: matching
         question: From which few constructions do all limits come?
-        after:
-          - uniqueness
-          - arrows-first
-          - homs
         readings:
           - id: where-two-maps-agree
             question: Where do two maps agree?
@@ -351,13 +331,6 @@ treatises:
               - fld.finite.quoted-divides-power
       - id: gluing-cats
         question: How is something made by setting things equal?
-        after:
-          - matching
-          - forgetting
-          - quotient-group
-          - arrows-first
-          - homs
-          - gluing-spaces
         readings:
           - id: what-cost-force-agreement
             question: What does it cost to force an agreement?
@@ -408,11 +381,6 @@ treatises:
               - cat.limits.copy
       - id: factorise
         question: When is a map a quotient followed by an inclusion?
-        after:
-          - matching
-          - arrows-first
-          - gluing-cats
-          - forgetting
         readings:
           - id: what-image-without-elements
             question: What is an image without elements?
@@ -438,6 +406,10 @@ treatises:
               - cat.abelian.five
               - cat.abelian.snake
               - cat.biproduct.comparison
+            missing:
+              - kind: statement
+                what: The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what it allows)
+                why: The question "what does chasing a diagram really prove?" ends here.
           - id: what-can-ignored
             question: What can be ignored?
             role: spine
@@ -452,19 +424,12 @@ treatises:
               - cat.abelian.injectives
               - mod.exact.baer
               - mod.exact.enough-injectives
-            missing:
-              - kind: statement
-                what: The embedding theorem of Freyd and Mitchell for small abelian categories (quoted, with what
-                  it allows)
-                why: The question "what does chasing a diagram really prove?" ends here.
   - id: adjunction
     title: Adjunction
     about: The one pattern behind free groups, closures and function spaces.
     inquiries:
       - id: adjoint-order
         question: What does an adjunction look like when there is at most one arrow each way?
-        after:
-          - order-laws
         readings:
           - id: what-any-relation-between-two
             question: What does any relation between two sets give?
@@ -499,8 +464,6 @@ treatises:
               - fld.return.triple
       - id: free-forget
         question: What do free groups, discrete spaces and function sets have in common?
-        after:
-          - arrows-first
         readings:
           - id: what-mean-free-on-something
             question: What does it mean to be free on something?
@@ -527,8 +490,6 @@ treatises:
               - cat.adjunction.initial
       - id: monads
         question: What does a round trip leave behind?
-        after:
-          - free-forget
         readings:
           - id: what-algebra-for-monad
             question: What is an algebra for a monad?
@@ -556,8 +517,6 @@ treatises:
               - cat.monads.idempotent
       - id: yoneda-density
         question: How is every set-valued functor glued from representable ones?
-        after:
-          - free-forget
         readings:
           - id: what-presheaves-for
             question: What are presheaves for?
@@ -573,27 +532,21 @@ treatises:
             atoms:
               - cat.adjunction.kan
               - grp.chars.frobenius
+            missing:
+              - kind: statement
+                what: Kan extensions as adjoints, and induction, coinduction and geometric realisation as three examples
+                why: The library has the pointwise formula only, and three trees need the examples.
           - id: which-limits-commute-with-which
             question: Which limits commute with which colimits?
             role: spine
             atoms:
               - cat.adjunction.filtered
-            missing:
-              - kind: statement
-                what: Kan extensions as adjoints, and induction, coinduction and geometric realisation as three
-                  examples
-                why: The library has the pointwise formula only, and three trees need the examples.
   - id: cats-as-worlds
     title: Categories as places to do mathematics
     about: What sets supply, and which categories supply it.
     inquiries:
       - id: functions-objects
         question: When can functions themselves be an object?
-        after:
-          - uniqueness
-          - forgetting
-          - opens
-          - arrows-first
         readings:
           - id: what-take-name-function
             question: What does it take to name a function?
@@ -663,13 +616,6 @@ treatises:
               - cat.size.russell
       - id: toposes
         question: What must a category have to do the work of sets?
-        after:
-          - matching
-          - arrows-first
-          - uniqueness
-          - factorise
-          - forgetting
-          - functions-objects
         readings:
           - id: what-part-object
             question: What is a part of an object?
@@ -748,13 +694,6 @@ treatises:
                 why: First theorem about them.
       - id: numbers-cat
         question: Can the numbers be defined by what one can do with them?
-        after:
-          - uniqueness
-          - arrows-first
-          - matching
-          - gluing-cats
-          - toposes
-          - functions-objects
         readings:
           - id: what-natural-numbers-object
             question: What is a natural numbers object?
@@ -787,9 +726,6 @@ treatises:
               - cat.subobjects.least
       - id: internal
         question: Can a group be made of something other than elements?
-        after:
-          - gluing-spaces
-          - interchange
         readings:
           - id: what-group-inside-category
             question: What is a group inside a category?
@@ -822,8 +758,6 @@ treatises:
     inquiries:
       - id: monoidal
         question: Why may brackets be ignored?
-        after:
-          - arrows-first
         readings:
           - id: what-coherence-say
             question: What does coherence say?
@@ -848,9 +782,6 @@ treatises:
               - cat.monoidal.day
       - id: simplicial-cats
         question: How does a category become a space?
-        after:
-          - forgetting
-          - free-forget
         readings:
           - id: what-simplicial-set
             question: What is a simplicial set?
@@ -865,15 +796,24 @@ treatises:
             atoms:
               - cat.simplicial.groups
               - cat.simplicial.dold-kan
+          - id: when-two-worlds-same-homotopy
+            question: When do two worlds have the same homotopy theory?
+            role: spine
+            atoms: []
             missing:
               - kind: definition
                 what: A model category, and the homotopy category of simplicial sets
                 why: The atlas's "what survives when some arrows are declared invertible?".
               - kind: statement
-                what: Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors
-                  with their unit)
+                what: Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with
+                  their unit)
                 why: cat-simplicial/5 has the adjunction.
+          - id: what-lies-between-functors
+            question: What lies between two functors?
+            role: spine
+            atoms: []
+            missing:
               - kind: definition
-                what: A two-category, with categories, functors and natural transformations as the example, and
-                  the interchange law
+                what: A two-category, with categories, functors and natural transformations as the example, and the interchange
+                  law
                 why: Several atoms use the law; none states the structure.

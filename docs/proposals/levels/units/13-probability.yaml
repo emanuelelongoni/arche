@@ -8,8 +8,6 @@ treatises:
     inquiries:
       - id: independence
         question: What does it mean that two events know nothing of each other?
-        after:
-          - continuation
         readings:
           - id: what-new-information-chance
             question: What does new information do to a chance?
@@ -34,9 +32,6 @@ treatises:
               - prob.finite.ruin
       - id: averages-settle
         question: When do averages settle down?
-        after:
-          - fair-games
-          - independence
         readings:
           - id: what-variance-promise
             question: What does a variance promise?
@@ -60,8 +55,6 @@ treatises:
               - prob.limits.random-signs
       - id: bell
         question: Why does the bell curve appear?
-        after:
-          - limit-integral
         readings:
           - id: what-convergence-laws-mean
             question: What does convergence of laws mean?
@@ -88,11 +81,6 @@ treatises:
               - prob.limits.poisson
       - id: rare
         question: How rare is a rare event?
-        after:
-          - entropy
-          - limit-integral
-          - derivative-first
-          - independence
         readings:
           - id: how-fast-chances-coin-decay
             question: How fast do the chances of a coin decay?
@@ -125,8 +113,6 @@ treatises:
     inquiries:
       - id: walks
         question: Does a random walk return?
-        with:
-          - brownian
         readings:
           - id: depend-on-dimension
             question: Does it depend on the dimension?
@@ -142,10 +128,6 @@ treatises:
               - prob.brownian.reflection
       - id: chains
         question: When does a random walk forget where it began?
-        after:
-          - positive-matrices
-          - independence
-          - spectra
         readings:
           - id: what-chain
             question: What is a chain?
@@ -189,8 +171,6 @@ treatises:
               - prob.mixing.hypercube
       - id: fair-games
         question: Can a fair game be beaten?
-        after:
-          - limit-integral
         readings:
           - id: what-martingale
             question: What is a martingale?
@@ -217,10 +197,6 @@ treatises:
               - prob.processes.critical-branching
       - id: brownian
         question: What does a random walk look like from far away?
-        after:
-          - limit-integral
-          - heat-wave
-          - walks
         readings:
           - id: such-motion-exist
             question: Does such a motion exist?
@@ -254,14 +230,16 @@ treatises:
               - prob.processes.ito
               - prob.processes.ito-formula
               - prob.processes.girsanov
+          - id: why-every-walk-same-limit
+            question: Why do all walks have the same limit?
+            role: spine
+            atoms: []
             missing:
               - kind: statement
                 what: 'Donsker''s theorem: rescaled random walks converge to Brownian motion'
                 why: The question of the inquiry is this theorem.
       - id: jumps
         question: What if chance waits before it acts?
-        after:
-          - averages-settle
         readings:
           - id: what-independent-increments
             question: What are independent increments?
@@ -282,11 +260,6 @@ treatises:
     inquiries:
       - id: gaussian-vectors
         question: What is a Gaussian vector?
-        after:
-          - limit-integral
-          - bell
-          - brownian
-          - spectral
         readings:
           - id: what-characterises
             question: What characterises it?
@@ -310,12 +283,6 @@ treatises:
               - prob.gaussian.isserlis-graph
       - id: concentration
         question: Why is a function of many chances almost constant?
-        after:
-          - limit-integral
-          - rare
-          - brownian
-          - fair-games
-          - gaussian-vectors
         readings:
           - id: how-single-changes-bounded
             question: How are single changes bounded?
@@ -344,11 +311,6 @@ treatises:
               - prob.concentration.wigner-moments
       - id: thresholds
         question: When does a small local chance change the whole?
-        after:
-          - averages-settle
-          - fair-games
-          - bell
-          - ramsey
         readings:
           - id: when-random-graph-hold-together
             question: When does a random graph hold together?
@@ -385,9 +347,6 @@ treatises:
               - prob.graphs.ramsey
       - id: spins
         question: Why does a small change of temperature change everything?
-        after:
-          - measure
-          - thresholds
         readings:
           - id: what-spin-model-describe
             question: What does a spin model describe?
@@ -426,8 +385,6 @@ treatises:
     inquiries:
       - id: entropy
         question: How far can a message be squeezed?
-        after:
-          - chance-exists
         readings:
           - id: how-uncertainty-measured
             question: How is uncertainty measured?
@@ -457,9 +414,6 @@ treatises:
               - prob.finite.shearer
       - id: noisy
         question: How can a message survive errors?
-        after:
-          - duality-ab
-          - entropy
         readings:
           - id: what-limits-code
             question: What limits a code?
@@ -485,11 +439,6 @@ treatises:
               - prob.codes.secrecy
       - id: statistics
         question: What does a sample say about the law it came from?
-        after:
-          - limit-integral
-          - bell
-          - averages-settle
-          - independence
         readings:
           - id: how-well-can-parameter-estimated
             question: How well can a parameter be estimated?
@@ -523,11 +472,6 @@ treatises:
               - prob.statistics.stein-paradox
       - id: learning
         question: When does an example teach a rule?
-        after:
-          - independence
-          - limit-integral
-          - derivative-first
-          - series
         readings:
           - id: what-class-finite-dimension-allow
             question: What does a class of finite dimension allow?
@@ -549,11 +493,6 @@ treatises:
               - prob.learning.rademacher
       - id: sparse
         question: How few measurements determine a sparse signal?
-        after:
-          - concentration
-          - dimension
-          - inequalities-ana
-          - spectral
         readings:
           - id: when-sparse-solution-only-one
             question: When is the sparse solution the only one?

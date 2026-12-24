@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The ways to pay $n+15$ with at least three coins of value $5$ are as many as the ways to pay $n$. Taking away three coins of value $5$ turns one into the other, and adding them reverses this.
 
-  *Step 3.* There is exactly one way to pay $n+15$ with at most two coins of value $5$. The number $y$ of these coins must satisfy $5y\equiv n+15\pmod3$, because the rest is paid with coins of value $3$. Since $5$ and $3$ are coprime, the solutions $y$ form one class modulo $3$ by [[nt.division.linear-congruence]]. So exactly one of $y=0,1,2$ is a solution. For it $n+15-5y\ge5>0$, so the rest can be paid with $x=\frac{n+15-5y}3$ coins of value $3$.
+  *Step 3.* There is exactly one way to pay $n+15$ with at most two coins of value $5$. Since $3$ and $5$ are coprime, the equation $3x+5y=n+15$ has integer solutions, and by [[nt.division.linear-equation]] their second numbers are $y_0-3k$ with $k\in\mathbb Z$. Exactly one of these is $0$, $1$ or $2$. For it $3x=n+15-5y\ge5>0$, so $x$ is positive, and the solution is a way to pay.
 
   *Step 4.* There is exactly one way more to pay $n+15$ than to pay $n$. Every way to pay $n+15$ uses at least three or at most two coins of value $5$. The second step counts the first kind, and the third step the second kind. This proves (b). $\blacksquare$
 source:
@@ -28,9 +28,6 @@ requires:
 - atom: nt.division.linear-equation
   capability: apply
   reason: Find all integer solutions from one of them.
-- atom: nt.division.linear-congruence
-  capability: apply
-  reason: Exactly one of three consecutive values of y gives the required remainder modulo 3.
 parts:
 - id: answer
   title: The answer
@@ -55,6 +52,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/First/W8Division/Coins.lean
   declaration: Arche.Lessons.First.W8Division.Coins.hundred
-  scope: Both parts, by the four steps of the prose; a way to pay is a pair of integers that are not negative. The
-    congruence in Step 3 is solved directly from Bézout's identity and Euclid's lemma instead of by citing the atom
-    on linear congruences.
+  scope: Both parts, by the four steps of the prose; a way to pay is a pair of integers that are not negative. In
+    Step 3 the one value of y among 0, 1, 2 is found from Bézout's identity and Euclid's lemma directly instead
+    of from the list of all solutions.

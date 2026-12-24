@@ -15,7 +15,7 @@ readings:
       With steps of $a$ and $b$ in both directions, exactly the multiples of $\gcd(a,b)$. Euclid's algorithm finds this number without factorising anything, and going back through it one finds the steps.
       All ways to reach a number differ by the ways to return to 0. If one may only step forwards, some small numbers are missing, and for coprime $a$ and $b$ exactly half of those below a bound.
     opening: >-
-      You have many coins of value 3 and 5, and nobody gives change. You cannot pay 1, 2, 4 or 7. Which other amounts can you not pay? None. And if the values are 97 and 101?
+      You have many coins of value 3 and 5, and nobody gives change. You cannot pay 1, 2, 4 or 7. Which other amounts can you not pay? None. And if the values are 97 and 101? Then 4800 amounts cannot be paid, and the largest is 9599. How can one know this without a list?
     able:
       - find a greatest common divisor by division, and write it as a combination of the two numbers
       - decide whether $ax + by = c$ has integer solutions, and list all of them from one
@@ -24,7 +24,7 @@ readings:
     atoms: [ring.euclid.integer-division, nt.division.euclid, nt.division.coprime-divisor, nt.division.linear-equation, nt.division.coins]
     shows:
       terms: [nt.division.divides, grp.actions.torsor]
-      proofs: [nt.division.euclid.proof, nt.division.coprime-divisor.proof, nt.division.linear-equation.proof, nt.division.coins.proof]
+      proofs: [ring.euclid.integer-division.proof, nt.division.euclid.proof, nt.division.coprime-divisor.proof, nt.division.linear-equation.proof, nt.division.coins.proof]
       examples: [nt.division.eg-euclid]
     leaves:
       ring.divisibility.combinations: The same for a list of integers, by repeating the case of two.
@@ -36,7 +36,7 @@ readings:
       affine/averages-need-no-origin: Solutions form a torsor there too. In both places a group of shifts carries any solution to any other, and the same theorem on torsors applies.
       approximations/what-euclid-writes-down: The quotients, which are thrown away here, are the subject there.
     note: >-
-      The torsor is met here for the first time by a reader who begins with numbers. Say in one paragraph what the group is (the solutions with right side 0), what it does (it shifts solutions) and what
+      The torsor is met here for the first time by a reader who begins with numbers. Do not send the reader to the general definition, which speaks of actions. Say in one paragraph what the group is (the solutions with right side 0), what it does (it shifts solutions) and what
       "exactly one" means. The picture is the grid of integer points with the parallel lines $3x + 5y = c$: each line meets the grid in equally spaced points, and the coins are the part in the first quadrant.
       A second picture is the rectangle of 1071 by 462 cut into squares. Problem: x.nt.division.hundred. The proof on coins is the hardest of the page and may stand behind the picture, in which the symmetry is a half turn.
 
@@ -57,7 +57,7 @@ readings:
       - decide questions on powers and roots by comparing exponents
     needs:
       division/reached-from-two: The equation $dx + ay = 1$ for coprime numbers, and what follows for a divisor of a product.
-    atoms: [nt.primes.prime-divisor, grp.series.arithmetic-from-jordan-holder, nt.division.exponents]
+    atoms: [nt.primes.prime-divisor, grp.series.arithmetic-from-jordan-holder, nt.division.exponents, nt.approx.root-n]
     shows:
       terms: [nt.division.exponent]
       proofs: [nt.primes.prime-divisor.proof, grp.series.arithmetic-from-jordan-holder.proof-by-euclids-lemma, grp.series.arithmetic-from-jordan-holder.proof-by-the-least-counterexample, nt.division.exponents.proof]
@@ -73,7 +73,7 @@ readings:
       whole-numbers/what-becomes-of-a-prime: The primes themselves may split when more numbers are admitted, and unique factorisation must be asked for again.
     note: >-
       The comparison mentions a third proof, from the theorem of Jordan and Hölder. One sentence is enough here: a number read as a group of that order has the primes as its pieces. Rings are not needed; say only
-      that the first proof is the one that survives in other systems of numbers. The picture: the divisors of $360 = 2^3 \cdot 3^2 \cdot 5$ as the points of a box with $4 \cdot 3 \cdot 2$ points, where
+      that the first proof is the one that survives in other systems of numbers. For the proof with the least counterexample write $m$ out once with chosen primes. Show the irrationality of $\sqrt n$ by exponents. The picture: the divisors of $360 = 2^3 \cdot 3^2 \cdot 5$ as the points of a box with $4 \cdot 3 \cdot 2$ points, where
       dividing means going down along the edges, and gcd and lcm are the opposite corners of the box that two points span. Problem: x.nt.division.square-cube.
 
   - id: what-remainders-keep
@@ -81,14 +81,14 @@ readings:
     role: spine
     answer: >-
       Add, subtract and multiply, because the remainder of a result depends only on the remainders of what went in. One can divide by $c$ exactly when $c$ and the modulus are coprime. Otherwise a
-      factor can be cancelled only at the price of a smaller modulus. Two remainders for coprime moduli can be prescribed at will. An exponent is not a member of this arithmetic: it counts factors.
+      factor can be cancelled only at the price of a smaller modulus. Two remainders for coprime moduli can be prescribed at will. Exponents follow another rule, which the next page finds.
     opening: >-
       Is $4271 \cdot 386 = 1648660$? You can see that it is not without multiplying: the alternating sums of the digits do not fit. Why does this work, and why does the sum of the digits not find the mistake?
     able:
-      - replace numbers by congruent ones in sums and products, and say why this fails for exponents
+      - replace numbers by congruent ones in sums and products
       - solve $cx \equiv b$ modulo $m$, and count the classes of solutions before finding them
       - put remainders for coprime moduli together
-      - show that an equation has no integer solution by choosing a modulus
+      - show that $x^2 = 4y + 3$ and similar equations have no integer solution, by trying the few classes of a modulus that one can read off
     needs:
       division/reached-from-two: Linear equations in integers, and Euclid's lemma.
     helps:
@@ -97,8 +97,8 @@ readings:
     shows:
       terms: [nt.division.congruence]
       proofs: [ring.residues.classes.proof, nt.division.cancel.proof, nt.division.linear-congruence.proof, grp.products.crt-congruences.proof-induction-on-moduli]
-      refutes: [nt.division.false-cancel, nt.division.false-exponents]
-      examples: [nt.division.eg-nines, nt.division.false-cancel.witness, nt.division.false-exponents.witness]
+      refutes: [nt.division.false-cancel]
+      examples: [nt.division.eg-nines, nt.division.false-cancel.witness]
     leaves:
       ring.crt.integer-congruence: The same relation said with ideals.
       ring.crt.image: Moduli with a common divisor. Two remainders then fit exactly if they agree modulo the greatest common divisor.
@@ -110,21 +110,22 @@ readings:
       remainders/what-powers-modulo-n: Equations of higher degree, looked at modulo $n$.
     note: >-
       The quotient is met here for a beginner in numbers: say that a class is a new object, and that a rule given by representatives must be checked once. The picture is the clock with $m$ points and the map $x \mapsto cx$ drawn as
-      arrows: for $m = 15$ and $c = 6$ three arrows end at each point that is reached. The chosen proof of the Chinese remainder theorem calls the case of two moduli Theorem 1 and a fact on coprime numbers (E1): write both out, by Euclid's lemma. Problem: x.nt.division.endings, which prepares the ten-adic numbers.
+      arrows: for $m = 15$ and $c = 6$ three arrows end at each point that is reached. The chosen proof of the Chinese remainder theorem calls the case of two moduli Theorem 1 and a fact on coprime numbers (E1): replace them by this: $x = x' + M't$ solves the last congruence exactly if $M't \equiv a_r - x'$ modulo $m_r$, and since $M'$ and $m_r$ are coprime, $t$ exists and is unique modulo $m_r$. Do the opening with numbers at once: the alternating sums give $3 \cdot 1$ on one side and 2 on the other, modulo 11. Problem: x.nt.division.endings, which prepares the ten-adic numbers.
 
   - id: what-powers-do
     question: When does a power return to 1?
     role: spine
     answer: >-
       If the base is coprime to the modulus $m$, at the latest after $\varphi(m)$ steps, where $\varphi(m)$ is the number of classes that have an inverse. For a prime modulus this number is $p - 1$, and the
-      product of all those classes is $-1$. The number $\varphi(m)$ follows from the prime factors of $m$. If the base shares a prime with the modulus, no power returns to 1.
+      product of all those classes is $-1$. The number $\varphi(m)$ follows from the prime factors of $m$. If the base shares a prime with the modulus, no power with a positive exponent is 1.
     opening: >-
-      What are the last two digits of $7^{2027}$? The number has 1714 digits, and the answer takes one line: 43.
+      What are the last two digits of $7^{2027}$? The number has 1714 digits, and two small divisions are enough to find them.
     able:
       - calculate $\varphi(m)$ and explain why it is multiplicative for coprime factors
       - find a large power modulo $m$, also when the base and the modulus share a prime
       - prove the theorems of Euler and Wilson by permuting and by pairing classes
-      - explain why the converse of Fermat's theorem fails, and what it can still be used for
+      - say which exponents may be exchanged for one another, and why the modulus itself is the wrong one
+      - explain why the converse of Fermat's theorem fails, and why a failed test still proves that a number is composite
     needs:
       division/what-remainders-keep: Which classes have an inverse, and how remainders for coprime moduli are put together.
       division/why-one-factorisation: The value of $\varphi$ is calculated from the prime factors.
@@ -132,8 +133,8 @@ readings:
     shows:
       terms: [grp.foundations.totient]
       proofs: [grp.foundations.units-mod-n-form-a-group.proof-bezout, grp.foundations.totient-multiplicative.proof-residue-pairs, grp.cosets.fermat-euler.proof-multiply-all-units, grp.foundations.wilson-theorem.proof-pair-residues-with-inverses]
-      refutes: [grp.cosets.false-converse-of-fermat, grp.foundations.false-wilson-for-composite]
-      examples: [nt.division.eg-last-digits]
+      refutes: [nt.division.false-exponents, grp.cosets.false-converse-of-fermat, grp.foundations.false-wilson-for-composite]
+      examples: [nt.division.eg-last-digits, nt.division.false-exponents.witness, grp.cosets.false-converse-of-fermat.witness, grp.foundations.false-wilson-for-composite.witness]
     leaves:
       grp.foundations.totient-sum: Its natural place is the count of elements by their order in a cyclic group.
       nt.modular.korselt: Which composite numbers pass Fermat's test for every base. The unit on remainders treats it.
@@ -142,4 +143,5 @@ readings:
       cyclic/units-prime: For a prime modulus one class has all others as its powers.
       reciprocity/which-numbers-squares: Halfway to $p - 1$ the power is 1 or $-1$, and this tells squares from nonsquares.
     note: >-
-      The word group may be used but nothing about groups is needed: the first proof only permutes the invertible classes. The proof of Wilson's theorem quotes a fact on finite abelian groups. On the page the pairs of a class and its inverse say the same in one line. The picture is the clock modulo 7 with the arrows $x \mapsto 3x$: one cycle through all six classes, and three cycles of length two for $x \mapsto 6x$.
+      The ideas need no groups, but the older atoms are written in that language, so the page tells them again. Products of invertible classes are invertible, with the product of the inverses. If $a^k \equiv 1$ with $k \ge 1$, then $a^{k-1}$ is an inverse of $a$, so $a$ is coprime to the modulus.
+      For Fermat's theorem multiply by $a$ to include the multiples of $p$. For Wilson's theorem every class except 1 and $-1$ differs from its inverse, the pairs multiply to 1, and $1 \cdot (-1)$ remains. The method for a base that shares a prime with the modulus: split the modulus, and note that one part gives 0 for large exponents. The picture is the clock modulo 7 with the arrows $x \mapsto 3x$: one cycle through all six classes, and three cycles of length two for $x \mapsto 6x$.

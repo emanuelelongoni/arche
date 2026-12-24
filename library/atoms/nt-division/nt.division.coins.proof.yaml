@@ -8,13 +8,13 @@ gist: Each integer has one standard representation in which only the sign of one
 body: |-
   *The idea*
 
-  If change could be given, every amount could be paid, because $a$ and $b$ are coprime. So write $n=ax+by$ with any integers and ask whether both can be made nonnegative. After $x$ has been brought into the range $0\le x<b$, nothing can be moved any more, and the sign of $y$ gives the answer.
+  If change could be given, every amount could be paid, because $a$ and $b$ are coprime. So write $n=ax+by$ with any integers and ask whether both can be made nonnegative. If $x$ is brought into the range $0\le x<b$, then $x$ is determined by $n$, and so is $y$. The sign of $y$ gives the answer.
 
   *The argument*
 
   *Step 1.* Every integer $n$ has exactly one representation $n=ax+by$ with integers $x,y$ and $0\le x<b$. Since $\gcd(a,b)=1$, there is a representation by [[nt.division.linear-equation]], and all representations are $(x+kb,y-ka)$. By division with remainder exactly one $k$ brings the first number into the range from $0$ to $b-1$. We call it the standard representation of $n$.
 
-  *Step 2.* The integer $n$ is payable if and only if $y\ge0$ in its standard representation. If $y\ge0$, then $n$ is payable. Conversely let $n=ax'+by'$ with $x',y'\ge0$. Division with remainder gives $x'=x+kb$ with $0\le x<b$ and $k\ge0$. Then $n=ax+b(y'+ka)$ is the standard representation, and $y'+ka\ge0$.
+  *Step 2.* The integer $n$ is payable if and only if $y\ge0$ in its standard representation. If $y\ge0$, then $n$ is payable. Conversely let $n=ax'+by'$ with $x',y'\ge0$. Division with remainder gives $x'=x+kb$ with $0\le x<b$, and $k\ge0$ because $x'\ge0$. Then $n=ax+b(y'+ka)$ is the standard representation, and $y'+ka\ge0$.
 
   *Step 3.* Exactly one of $n$ and $ab-a-b-n$ is payable. Let $n=ax+by$ be the standard representation. Then
   $$ab-a-b-n=a(b-1-x)+b(-1-y),$$

@@ -62,7 +62,7 @@ Let $p$ be a prime, and let $a \ge b \ge 0$ be whole numbers. Then
 $$\binom{pa}{pb} \equiv \binom{a}{b} \pmod p .$$
 :::
 
-So a common factor $p$ can be struck out above and below, as long as one only asks for the remainder modulo $p$. And one can do it again. If $m$ is any positive whole number, then striking out $p$ for $n$ times gives
+So a common factor $p$ can be struck out above and below, as long as one only asks for the remainder modulo $p$. And one can do it again. If $m$ is any positive whole number, then striking out $p$ a total of $n$ times gives
 
 $$\binom{p^n m}{p^n} \equiv \binom{p^{n-1} m}{p^{n-1}} \equiv \cdots \equiv \binom{m}{1} = m \pmod p .$$
 
@@ -79,7 +79,7 @@ Turn the circle by one place. Every tour becomes a tour. [Which ones come out th
 [^stars]: ![stars]
   Tours of five points. The first two are unchanged by the turn, and so are the same two run backwards. The third moves, and it has five positions.
 
-If a tour does not change when the circle is turned, then all its steps are alike. If the first step goes $k$ places round, so does the next, and the next. So the tour is fixed by the number $k$, which is one of $1, 2, \dots, p-1$. And each of these does give a tour, because $p$ is a prime: steps of $k$ places come back to the start only after they have been everywhere. For five points these are the pentagon and the star, each in two directions.
+If a tour does not change when the circle is turned, then all its steps are alike. If the first step goes $k$ places round, so does the next, and the next. So the tour is determined by the number $k$, which is one of $1, 2, \dots, p-1$. And each of these does give a tour, because $p$ is a prime: steps of $k$ places come back to the start only after they have been everywhere. For five points these are the pentagon and the star, each in two directions.
 
 So there are $(p-1)!$ tours, and $p - 1$ of them stay.
 

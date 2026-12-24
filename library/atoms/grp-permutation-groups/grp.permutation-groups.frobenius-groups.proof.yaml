@@ -1,0 +1,75 @@
+id: grp.permutation-groups.frobenius-groups.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: The count and Frobenius' theorem
+gist: The number of elements is found by counting fixed points, and the theorem of Frobenius says that they form
+  a subgroup.
+body: |-
+  *The idea*
+
+  Counting gives the size of $N$ and nothing about products. That $N$ is closed under multiplication is the theorem of Frobenius, for which characters are used.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By (c) of [[grp.permutation-groups.derangements]] exactly $n-1$ elements fix no point. So $|N|=n$. For $y\ne x$ only $1$ fixes $x$ and $y$. So each orbit of $G_x$ on the $n-1$ points of $X\setminus\{x\}$ has $|G_x|$ elements, and $|G_x|$ divides $n-1$.
+
+  *Step 2.* Part (b) holds. Let $H=G_x$. Then $H\ne1$, and $H\ne G$ because $G$ is transitive and $n\ge2$. For $g\notin H$ the group $gHg^{-1}$ is the stabiliser of $gx\ne x$, so $H\cap gHg^{-1}=1$. An element fixes a point exactly if it lies in some $gHg^{-1}$. So $N$ is the set in [[grp.induction.frobenius-kernel]], and this theorem says that $N$ is a normal subgroup with $G=NH$ and $N\cap H=1$. From $G=NH$ we get $Nx=Gx=X$, so $N$ is transitive. No element of $N$ other than $1$ fixes a point. So $N$ is regular.
+
+  *Step 3.* Part (c) holds. By Step 2 $N$ is a regular normal subgroup, so (a) of [[grp.permutation-groups.multiply]] applies. The group $G_x$ is transitive on $X\setminus\{x\}$, and only $1$ in it fixes a further point. So $|G_x|=n-1$ and $|G|=n(n-1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.frobenius-groups
+requires:
+- atom: grp.permutation-groups.derangements
+  capability: apply
+  reason: Count the elements without fixed points.
+- atom: grp.induction.frobenius-kernel
+  capability: apply
+  reason: Conclude that the elements without fixed points form a normal subgroup.
+- atom: grp.permutation-groups.multiply
+  capability: apply
+  reason: Determine the structure of a regular normal subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The order of N
+- id: s2
+  output: Part (b) holds.
+  title: The subgroup
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Two points
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is transitive and X has at least two points
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: only 1 fixes two points
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: the stabiliser is not trivial
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/FrobeniusGroups.lean
+  declaration: Arche.Lessons.PermutationGroups.FrobeniusGroups.frobenius
+  scope: Parts (a), (b), (c) for a finite group acting transitively on n ≥ 2 points such that only 1 fixes two points;
+    N is the set of 1 and the elements without fixed points. As in the prose, |N| = n comes from the case of equality
+    in the certificate on derangements, normality from the certificate of the theorem of Frobenius applied to a
+    point stabiliser, and part (c) from the certificate on regular normal subgroups. The hypothesis that the stabiliser
+    is not trivial is carried but is not needed. The example of the maps av+b is not formalised.

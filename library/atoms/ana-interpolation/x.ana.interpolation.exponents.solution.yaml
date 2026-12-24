@@ -1,0 +1,61 @@
+id: x.ana.interpolation.exponents.solution
+kind: solution
+cluster: ana-interpolation
+status: draft
+title: Look at very large and very small scales
+gist: Both sides are multiplied by powers of the scale, and an inequality for all scales needs equal powers.
+body: |-
+  *The answer*
+
+  (b) $\dfrac1q=\dfrac1p-\dfrac\alpha n$.
+
+  *The argument*
+
+  Let $f_s(x)=f(sx)$ for $s>0$.
+
+  *Step 1.* We have $\|f_s\|_p=s^{-n/p}\|f\|_p$. This follows by the substitution $y=sx$ in $\int|f(sx)|^p\,dx$.
+
+  *Step 2.* The equation in (a) holds. By the same substitution $(f_s*g_s)(x)=s^{-n}(f*g)(sx)$, so $\|f_s*g_s\|_r=s^{-n-n/r}\|f*g\|_r$. Take $f=g=1_Q$ for the cube $Q=[0,1]^n$. Then $f*g$ is bounded, it is $0$ outside of a bounded set, and it is positive on the interior of $[0,2]^n$. So $0<\|f*g\|_r<\infty$. The assumption gives
+  $$s^{-n-n/r}\,\|f*g\|_r\le C\,s^{-n/p-n/q}\qquad\text{for all }s>0.$$
+  So $s^{\,n/p+n/q-n-n/r}$ is bounded for $0<s<\infty$. This is possible only if the exponent is $0$.
+
+  *Step 3.* The equation in (b) is $\frac1q=\frac1p-\frac\alpha n$. Let $I(x)=\int f(y)|x-y|^{\alpha-n}\,dy$ for $f=1_Q$. For $f_s$ the substitution $z=sy$ gives
+  $$\int\frac{f(sy)}{|x-y|^{n-\alpha}}\,dy=s^{-n}\int\frac{f(z)\,s^{n-\alpha}}{|sx-z|^{n-\alpha}}\,dz=s^{-\alpha}I(sx).$$
+  The norm of this function of $x$ is $s^{-\alpha-n/q}\|I\|_q$. The function $I$ is positive, and by the assumption for $s=1$ its norm is finite. So $s^{-\alpha-n/q}\|I\|_q\le Cs^{-n/p}$ for all $s>0$. As before the exponents are equal: $\alpha+\frac nq=\frac np$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.interpolation.exponents
+requires:
+- atom: ana.interpolation.young
+  capability: recognise
+  reason: See that the equation is also sufficient.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|f_s\|_p=s^{-n/p}\|f\|_p$.
+  title: The norm of a scaled function
+- id: s2
+  output: The equation in (a) holds.
+  title: Convolutions
+  after:
+  - s1
+- id: s3
+  output: The equation in (b) is $\frac1q=\frac1p-\frac\alpha n$.
+  title: The kernel
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Interpolation/Exponents.lean
+  declaration: Arche.Lessons.Interpolation.Exponents.certificate
+  scope: 'Both parts on real n-space with n >= 1: a bound for all bounded measurable nonnegative functions with
+    bounded support forces 1/p+1/q = 1+1/r for convolutions, and 1/q = 1/p - alpha/n for the potential, whose inner
+    integral has values in [0,infinity]. The test function is the indicator of the unit cube and its scaled copies,
+    as in the text; the convolution is positive on the open doubled cube, and the exponents are compared at one
+    suitable scale. That the norm of the convolution is finite comes from the assumed bound, not from boundedness
+    and bounded support.'

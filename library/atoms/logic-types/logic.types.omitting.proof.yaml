@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Let $\varphi$ isolate $p$. As $\varphi$ is consistent with $T$ and $T$ is complete, $\exists x_1\ldots\exists x_n\,\varphi$ follows from $T$. In each model an element for which $\varphi$ is true realises $p$.
 
-  *Step 2.* Let $C=\{c_0,c_1,\ldots\}$ be new constants, and let $\theta$ be a sentence with constants from $C$ such that $T\cup\{\theta\}$ has a model. Let $p$ be one of the types and $d=(d_1,\ldots,d_n)$ a tuple from $C$. Then there is $\psi\in p$ such that $T\cup\{\theta\wedge\neg\psi(d)\}$ has a model. Let $e$ be the other constants in $\theta$, and write $\theta=\theta'(d,e)$. Let $\varphi(x)$ be the formula $\exists y\,\theta'(x,y)$, together with $x_i=x_j$ whenever $d_i=d_j$. It is consistent with $T$. As $\varphi$ does not isolate $p$, there are $\psi\in p$, a model of $T$ and $a$ in it with $\varphi(a)$ and $\neg\psi(a)$. Interpret $d$ by $a$ and $e$ by suitable elements.
+  *Step 2.* If $C=\{c_0,c_1,\ldots\}$ are new constants, $\theta$ is a sentence with constants from $C$ such that $T\cup\{\theta\}$ has a model, $p$ is one of the types and $d=(d_1,\ldots,d_n)$ is a tuple from $C$, then there is $\psi\in p$ such that $T\cup\{\theta\wedge\neg\psi(d)\}$ has a model. Let $e$ be the other constants in $\theta$, and write $\theta=\theta'(d,e)$. Let $\varphi(x)$ be the formula $\exists y\,\theta'(x,y)$, together with $x_i=x_j$ whenever $d_i=d_j$. It is consistent with $T$. As $\varphi$ does not isolate $p$, there are $\psi\in p$, a model of $T$ and $a$ in it with $\varphi(a)$ and $\neg\psi(a)$. Interpret $d$ by $a$ and $e$ by suitable elements.
 
   *Step 3.* There is a sequence of sentences $\theta_0,\theta_1,\ldots$ with constants from $C$, each of which implies the earlier ones, such that every $T\cup\{\theta_k\}$ has a model, and such that:
 
@@ -22,7 +22,7 @@ body: |-
   - if some $\theta_k$ implies $\exists x\,\chi(x)$, then some $\theta_m$ implies $\chi(c)$ for some $c\in C$;
   - for each $j$ and each tuple $d$ from $C$ there is $\psi\in p_j$ such that some $\theta_k$ implies $\neg\psi(d)$.
 
-  These are countably many requirements. Treat them one after the other. For the first kind add $\sigma$ or $\neg\sigma$. For the second kind add $\chi(c)$ with a constant $c$ that has not been used. For the third kind use the second step.
+  These are countably many requirements. Treat them one after the other. For the first kind add $\sigma$ or $\neg\sigma$. For the second kind treat every formula $\chi(x)$ once, and let $\theta$ be the sentence reached so far. If $T\cup\{\theta\wedge\exists x\,\chi(x)\}$ has a model, add $\chi(c)$ with a constant $c$ that occurs neither in $\theta$ nor in $\chi$. This has a model, since $c$ can be interpreted by a witness. Otherwise $T\cup\{\theta\}$ implies $\neg\exists x\,\chi(x)$. Add this sentence. Then no later sentence implies $\exists x\,\chi(x)$, since each of them has a model together with $T$. For the third kind use the second step.
 
   *Step 4.* Part (b) holds. By [[logic.models.compactness]] $T\cup\{\theta_0,\theta_1,\ldots\}$ has a model $N$. Let $M\subseteq N$ be the set of the values of the constants in $C$. If a sentence $\exists x\,\chi(x)$ with constants from $C$ is true in $N$, some $\theta_k$ implies it by the first kind of requirement, and by the second kind there is a witness in $M$. In particular $M$ is closed under the functions, by $\exists x\,(x=f(c,\ldots))$, and by induction on formulas $M$ is an elementary substructure of $N$. So $M$ is a model of $T$. By the third kind no tuple in $M$ realises any $p_j$. $\blacksquare$
 source:
@@ -44,8 +44,9 @@ steps:
   output: Part (a) holds.
   title: Isolated types
 - id: s2
-  output: Let $C=\{c_0,c_1,\ldots\}$ be new constants, and let $\theta$ be a sentence with constants from $C$ such
-    that $T\cup\{\theta\}$ has a model.
+  output: If $C=\{c_0,c_1,\ldots\}$ are new constants, $\theta$ is a sentence with constants from $C$ such that $T\cup\{\theta\}$
+    has a model, $p$ is one of the types and $d=(d_1,\ldots,d_n)$ is a tuple from $C$, then there is $\psi\in p$ such
+    that $T\cup\{\theta\wedge\neg\psi(d)\}$ has a model.
   title: One more requirement
 - id: s3
   output: 'There is a sequence of sentences $\theta_0,\theta_1,\ldots$ with constants from $C$, each of which implies
@@ -58,3 +59,13 @@ steps:
   title: The model
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/Omitting.lean
+  declaration: Arche.Lessons.TypesOfModels.Omitting.certificate
+  scope: Part (a) for every model of any size, and part (b) for a finite or countable family of sets of formulas,
+    none of them isolated (that they are types is not needed); no omitting types theorem of a library is used. A
+    sentence with constants c_0, c_1, ... is written as a formula in variables indexed by the natural numbers, and
+    a model with values of the constants as an assignment. Step 2 is the lemma `oneMore`, whose formula says that
+    some values of the constants satisfy the sentence and have x as the values of d; `sequence` is step 3 with its
+    three kinds of requirements, met one after the other; the model is the set of the values of the constants, found
+    elementary by the witnesses and Mathlib's Tarski-Vaught test, which stands for the induction on formulas.

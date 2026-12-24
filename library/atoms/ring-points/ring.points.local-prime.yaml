@@ -1,0 +1,36 @@
+id: ring.points.local-prime
+kind: statement
+cluster: ring-points
+status: draft
+title: What a ring looks like near a prime ideal
+gist: If everything outside a prime ideal becomes invertible, one maximal ideal remains, and dividing by it gives
+  the field to which the prime ideal belongs.
+body: |-
+  Let $R$ be a commutative ring with $1$ and $P$ a prime ideal. Then $S=R\setminus P$ is a multiplicative set. Write $R_P=S^{-1}R$, and $\mathfrak m=\{\frac as:a\in P,\ s\in S\}$.
+
+  (a) The elements of $R_P$ that are not invertible are the elements of $\mathfrak m$. So $\mathfrak m$ is the only maximal ideal of $R_P$, which is therefore a local ring.
+
+  (b) The field $R_P/\mathfrak m$ is isomorphic to the field of fractions of $R/P$, by sending the class of $\frac as$ to $\frac{a+P}{s+P}$. It is called the *residue field* of $P$.
+
+  (c) The prime ideals of $R_P$ correspond, by inverse images in $R$, to the prime ideals of $R$ that are contained in $P$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: state
+  reason: The elements outside a prime ideal form a multiplicative set.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Compute in a ring of fractions.
+- atom: ring.fractions.field
+  capability: read
+  reason: Know the field of fractions of a domain.
+- atom: ring.local
+  capability: state
+  reason: A local ring has exactly one maximal ideal.
+relations:
+- relation: generalises
+  target: ring.localisation.prime
+  reason: There the ring is a domain, and the fractions lie in its field of fractions.

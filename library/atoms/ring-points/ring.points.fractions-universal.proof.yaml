@@ -1,0 +1,61 @@
+id: ring.points.fractions-universal.proof
+kind: proof
+cluster: ring-points
+status: draft
+title: The value of a fraction is forced
+gist: The fraction a/s times s is a, and this equation determines its image.
+body: |-
+  *The argument*
+
+  *Step 1.* If $F$ exists, then $f(s)$ is invertible for each $s\in S$ and $F(\frac as)=f(a)f(s)^{-1}$. The element $\frac s1$ is invertible in $S^{-1}R$, and a homomorphism sends invertible elements to invertible ones. From $\frac as\cdot\frac s1=\frac a1$ we get $F(\frac as)f(s)=f(a)$.
+
+  *Step 2.* If all $f(s)$ are invertible, then $F(\frac as)=f(a)f(s)^{-1}$ defines a ring homomorphism with $F\circ j=f$. If $\frac as=\frac bt$, then $u(at-bs)=0$ for some $u\in S$. So $f(u)\bigl(f(a)f(t)-f(b)f(s)\bigr)=0$. Since $f(u)$ is invertible, $f(a)f(t)=f(b)f(s)$, and hence $f(a)f(s)^{-1}=f(b)f(t)^{-1}$. So $F$ is well defined. It respects products and $1$. For sums,
+  $$F\Bigl(\frac as+\frac bt\Bigr)=\bigl(f(a)f(t)+f(b)f(s)\bigr)f(s)^{-1}f(t)^{-1}=F\Bigl(\frac as\Bigr)+F\Bigl(\frac bt\Bigr).$$
+  Finally $F(\frac a1)=f(a)$.
+
+  *Step 3.* If all $f(s)$ are invertible, then $F$ is injective exactly under the second condition of (b), and surjective exactly under the third. We have $F(\frac as)=0$ exactly if $f(a)=0$. On the other hand $\frac as=\frac01$ exactly if $ua=0$ for some $u\in S$. So $F$ is injective exactly if $f(a)=0$ implies that some $u\in S$ kills $a$. The image of $F$ consists of the $f(a)f(s)^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ring.points.fractions-universal
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Two fractions are equal if some denominator kills the difference of the cross products.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Add and multiply fractions.
+- atom: ring.localisation.units
+  capability: apply
+  reason: The denominators are invertible in the ring of fractions.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $F$ exists, then $f(s)$ is invertible for each $s\in S$ and $F(\frac as)=f(a)f(s)^{-1}$.
+  title: Necessity and uniqueness
+- id: s2
+  output: If all $f(s)$ are invertible, then $F(\frac as)=f(a)f(s)^{-1}$ defines a ring homomorphism with $F\circ
+    j=f$.
+  title: Existence
+- id: s3
+  output: If all $f(s)$ are invertible, then $F$ is injective exactly under the second condition of (b), and surjective
+    exactly under the third.
+  title: When it is an isomorphism
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f(s)$ is invertible for all $s\in S$
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/First/W6Points/Fractions.lean
+  declaration: Arche.Lessons.First.W6Points.Fractions.fractions_universal
+  scope: 'Parts (a) and (b) for every multiplicative set, with Mathlib''s ring of classes of pairs `Localization
+    S` and the inverse of a unit written `Ring.inverse`. The three steps of the prose: the value is forced by F(a/s)f(s)
+    = f(a), the formula is well defined and respects sums and products, and the kernel and the image are read off.
+    From Mathlib come only the equality of two classes and the arithmetic of fractions, not the universal property.'

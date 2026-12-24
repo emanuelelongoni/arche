@@ -1,0 +1,60 @@
+id: x.comb.genfun.bell-triangle.solution
+kind: solution
+cluster: comb-genfun
+status: draft
+title: Differences of the Bell numbers, turned round
+gist: Each entry is a sum of Bell numbers with binomial coefficients, and the ends of the rows are the two known
+  cases.
+body: |-
+  *The answer*
+
+  The number at place $k$ of row $n$ is $\displaystyle t(n,k)=\sum_{j=0}^k\binom kjB_{n-k+j}$. For $k=0$ this is $B_n$, and for $k=n$ it is $B_{n+1}$.
+
+  *The argument*
+
+  Let $t(n,k)$ be defined by this formula for $0\le k\le n$.
+
+  *Step 1.* For $0\le k<n$ we have $t(n,k+1)=t(n,k)+t(n-1,k)$. By [[comb.count.pascal]] we have $\binom{k+1}j=\binom kj+\binom k{j-1}$, where $\binom k{-1}=0$. So
+  $$t(n,k+1)=\sum_{j=0}^{k+1}\binom{k+1}jB_{n-k-1+j}=\sum_{j=0}^k\binom kjB_{n-1-k+j}+\sum_{j=0}^k\binom kjB_{n-k+j},$$
+  where $j$ was replaced by $j+1$ in the second sum. The two sums are $t(n-1,k)$ and $t(n,k)$.
+
+  *Step 2.* For $n\ge0$ we have $t(n+1,0)=B_{n+1}=t(n,n)$. The first equation is the formula for $k=0$. The second is the recursion $B_{n+1}=\sum_j\binom njB_j$ of [[comb.genfun.bell-recursion]].
+
+  *Step 3.* The table contains the numbers $t(n,k)$. It begins with $1=t(0,0)$. The rule of the table determines all other entries one after another, and by the first two steps the numbers $t(n,k)$ obey this rule. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.genfun.bell-triangle
+requires:
+- atom: comb.genfun.bell-recursion
+  capability: apply
+  reason: It identifies the last entry of a row.
+- atom: comb.count.pascal
+  capability: apply
+  reason: It shows that the formula obeys the rule of the table.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le k<n$ we have $t(n,k+1)=t(n,k)+t(n-1,k)$.
+  title: The formula obeys the rule inside a row
+- id: s2
+  output: For $n\ge0$ we have $t(n+1,0)=B_{n+1}=t(n,n)$.
+  title: The formula obeys the rule from row to row
+- id: s3
+  output: The table contains the numbers $t(n,k)$.
+  title: The table is the formula
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W9Series/BellTriangle.lean
+  declaration: Arche.Lessons.First.W9Series.BellTriangle.bell_triangle
+  scope: The table is defined by its rule on the places 0 ≤ k ≤ n. Every table with this rule has the entry ∑_j
+    (k choose j) B_{n−k+j} at place k of row n, the first entry B_n and the last entry B_{n+1}; the four displayed
+    rows are computed. As in the text, the formula obeys the rule by Pascal's rule and the Bell recursion, and the
+    rule determines the entries.

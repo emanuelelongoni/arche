@@ -1,0 +1,49 @@
+id: x.comb.genfun.push.solution
+kind: solution
+cluster: comb-genfun
+status: draft
+title: Shift the origin
+gist: Measured from a constant solution, the recurrence has no right side.
+body: |-
+  *The answer*
+
+  (a) $a_n=2^n-1$. (b) $a_n=1-5\cdot2^n+4\cdot3^n$. (c) Exactly for $c=1$ and $d\ne0$.
+
+  *The argument*
+
+  *Step 1.* In (a) we have $a_n=2^n-1$. A constant solution $p$ satisfies $p=2p+1$, so $p=-1$. The difference $h_n=a_n+1$ satisfies $h_n=2h_{n-1}$ and $h_0=1$. So $h_n=2^n$.
+
+  *Step 2.* In (b) we have $a_n=1-5\cdot2^n+4\cdot3^n$. A constant solution $p$ satisfies $p=5p-6p+2$, so $p=1$. The difference $h_n=a_n-1$ is homogeneous with $h_0=-1$ and $h_1=2$. The characteristic polynomial $T^2-5T+6=(T-2)(T-3)$ has the roots $2$ and $3$, so $h_n=u2^n+v3^n$ with $u+v=-1$ and $2u+3v=2$. This gives $v=4$ and $u=-5$.
+
+  *Step 3.* In (c) there is no constant solution exactly if $c=1$ and $d\ne0$. The equation $p=cp+d$ says $(1-c)p=d$. For $c\ne1$ it has the solution $\frac d{1-c}$. For $c=1$ it says $0=d$. In the case $c=1$ the solutions are $a_n=a_0+nd$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.comb.genfun.push
+requires:
+- atom: comb.genfun.solutions
+  capability: apply
+  reason: The difference to one solution is homogeneous, and its form is known.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) we have $a_n=2^n-1$.
+  title: The first recurrence
+- id: s2
+  output: In (b) we have $a_n=1-5\cdot2^n+4\cdot3^n$.
+  title: The second recurrence
+- id: s3
+  output: In (c) there is no constant solution exactly if $c=1$ and $d\ne0$.
+  title: No constant solution
+lean:
+  path: lean/Arche/Lessons/First/W9Series/Push.lean
+  declaration: Arche.Lessons.First.W9Series.Push.push
+  scope: 'All of (a), (b) and (c) over the real numbers, by the steps of the text: the constant solutions −1 and
+    1, the homogeneous difference, and in (b) the roots 2 and 3 with part (c) of comb.genfun.solutions. The formulas
+    in (a) and (b) are also checked to be solutions. In (c) the constant solution d/(1−c) for c ≠ 1 is the only
+    one, and for c = 1 the solutions are exactly a_0 + nd.'

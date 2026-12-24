@@ -35,6 +35,8 @@ records of their proofs stale. No Lean source changed. Each new text was compare
 
 - `tests/quarter_turn.lean`: compiled at `c91eb9982` with the modules that its records name in place of
   `import Arche` and without the imports from TauCeti, which it does not use. Exit code 0. Four records renewed.
+- `tests/rail.lean`: compiled in the same way when the definitions of an inner product, of length and of orthogonal
+  vectors were written out. Exit code 0. One record renewed.
 
 Run by Opus 5.6.
 

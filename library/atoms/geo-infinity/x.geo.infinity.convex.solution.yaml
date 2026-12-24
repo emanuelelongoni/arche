@@ -1,0 +1,79 @@
+id: x.geo.infinity.convex.solution
+kind: solution
+cluster: geo-infinity
+status: draft
+title: The denominator does not change its sign
+gist: The points that go to infinity form a hyperplane, and a convex set that avoids it lies on one side.
+body: |-
+  *The answer*
+
+  (a) An average with weights at least $0$ goes to an average with other weights, and these are at least $0$ as well.
+
+  (b) The map $x\mapsto\frac1x$ of the line sends the segment $[-1,1]$, without $0$, to the points outside the segment between $-1$ and $1$, together with $-1$ and $1$.
+
+  *The argument*
+
+  *Step 1.* Choose origins, so that $f$ is given by a linear bijection $T$. Let $l(P)$ be the height of $T(1,P-O)$ and $m(P)$ its second component, so that $T(1,P-O)=(l(P),m(P))$. Then $l$ is an affine function on $X$ and $m$ is an affine map. A point $P$ is sent to infinity exactly if $l(P)=0$. If $l$ is constant, it has one sign. Otherwise it has no zero on $C$, and by [[geo.between.crossing]] two points of $C$ lie on the same side of $\{l=0\}$. So all $l(P)$ with $P\in C$ have the same sign.
+
+  *Step 2.* Let $R=(1-t)P+tQ$ with $P,Q\in C$ and $0\le t\le1$. By [[geo.affine.map-averages]] $l(R)=(1-t)l(P)+tl(Q)$, and the same holds for $m$. The point $f(R)$ is $O'+\frac{m(R)}{l(R)}$. So
+  $$f(R)=(1-s)f(P)+sf(Q),\qquad s=\frac{t\,l(Q)}{(1-t)l(P)+t\,l(Q)}.$$
+  Since $l(P)$ and $l(Q)$ have the same sign, $0\le s\le1$.
+
+  *Step 3.* Every $s$ with $0\le s\le1$ occurs. The equation for $s$ is solved by $t=\frac{s\,l(P)}{(1-s)l(Q)+s\,l(P)}$, and this lies between $0$ and $1$. So $f([P,Q])=[f(P),f(Q)]$, and this segment lies in $f(C)$.
+
+  *Step 4.* The map $x\mapsto\frac1x$ of the line is projective: it is given by $(t,x)\mapsto(x,t)$, since the point $x$ belongs to the vector $(1,x)$. It fixes $1$ and $-1$ and sends $0$ to infinity. The point $\frac12$ lies between $-1$ and $1$, and its image $2$ does not. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.geo.infinity.convex
+requires:
+- atom: geo.between.crossing
+  capability: apply
+  reason: A segment that does not meet a hyperplane stays on one side.
+- atom: geo.infinity.map
+  capability: apply
+  reason: Write the map as a quotient with an affine denominator.
+- atom: geo.affine.map-averages
+  capability: apply
+  reason: Affine functions respect averages.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Choose origins, so that $f$ is given by a linear bijection $T$.
+  title: The denominator has one sign on C
+- id: s2
+  output: Let $R=(1-t)P+tQ$ with $P,Q\in C$ and $0\le t\le1$.
+  title: The weights change, but not their signs
+  after:
+  - s1
+- id: s3
+  output: Every $s$ with $0\le s\le1$ occurs.
+  title: Every point of the image segment is reached
+  after:
+  - s2
+- id: s4
+  output: 'The map $x\mapsto\frac1x$ of the line is projective: it is given by $(t,x)\mapsto(x,t)$, since the point
+    $x$ belongs to the vector $(1,x)$.'
+  title: A map that turns a segment inside out
+hypotheses:
+- hypothesis: No point of $C$ is sent to infinity.
+  used_in:
+  - s1
+- hypothesis: $C$ is convex.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/G1Infinity/Convex.lean
+  declaration: Arche.Lessons.First.G1Infinity.Convex.certificate
+  scope: Both parts over any linearly ordered field, for affine spaces of any dimension, any choice of the origins
+    and any linear bijection T; the completion is the projective space of K x V. Part (a) follows Steps 1 to 3 with
+    the same weights s and t, and the sign of the height is proved by the crossing argument without treating a constant
+    height separately. For part (b) the certificate states that a point of a segment goes outside the segment of
+    the images; the theorem part_b in the same file gives the map 1/x, the points -1, 1, 1/2 and 0, and the image
+    of the segment from -1 to 1 without 0.

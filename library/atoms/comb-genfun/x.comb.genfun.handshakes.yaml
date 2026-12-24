@@ -1,0 +1,24 @@
+id: x.comb.genfun.handshakes
+kind: problem
+cluster: comb-genfun
+status: draft
+title: Handshakes that do not cross
+gist: People at a round table shake hands in pairs, and no two pairs of arms may cross.
+body: An even number $2n$ of people sit at a round table, with $n\ge0$. Everybody shakes hands with exactly one
+  other person, all at the same time, and no arms cross. That is, there are no four people $a,b,c,d$, in this order
+  around the table, such that $a$ shakes hands with $c$ and $b$ with $d$. In how many ways is this possible? How
+  many ways are there for ten people?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: The answer is to be compared with known numbers.
+exercises:
+- atom: comb.count.catalan
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

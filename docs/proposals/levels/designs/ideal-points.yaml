@@ -1,0 +1,135 @@
+title: Ideals as points
+question: Which ideals behave like points?
+answer: >-
+  The prime ideals. An element of a commutative ring has a value at a prime ideal $P$, its class in the smallest field that contains $R/P$, the field of fractions, and $P$ consists of the elements with the value $0$. For functions on a finite set with values in a field, and for
+  continuous real functions on a closed bounded interval, the maximal ideals are exactly the points of the space. Making elements invertible removes the points at which they are zero, and if everything outside $P$ is made invertible, one
+  sees the ring near $P$.
+belongs: >-
+  A reading belongs if it treats elements of a commutative ring as functions and prime ideals as places. The topology on the prime ideals, and the points of a system of equations, come later in this tree.
+  Ideals as equations belong with imposed equations, and prime elements with factorisation.
+readings:
+  - id: what-is-a-value
+    question: What is the value of a ring element at a point?
+    role: spine
+    answer: >-
+      Its image in a field, which may be a different field at each point. The elements that a homomorphism from a commutative ring to a field sends to zero form a prime ideal, and every prime ideal arises in this way. If the map is surjective, the ideal is maximal. Different maps with the same kernel give the same information, as
+      the evaluations of real polynomials at a complex number and at its conjugate show.
+    opening: >-
+      Let the number $60$ be a function whose value at the prime $p$ is $60$ modulo $p$. It is zero at $2$, $3$ and $5$ and nowhere else. Two integers whose values agree at infinitely many primes are equal, just as two polynomials over a field are equal if they agree at infinitely many elements.
+    able:
+      - decide whether an ideal is prime or maximal by looking at the quotient, and by finding a map to a field
+      - compute the kernel of an evaluation and recognise when two evaluations have the same kernel
+      - explain why prime ideals, and not only maximal ones, are taken as points
+    needs:
+      ring-actions/what-one-element-generates: Ideals, quotient rings and kernels.
+      polynomial-choices/what-can-replace-x: Evaluation as a homomorphism.
+    helps:
+      polynomial-choices/when-do-values-decide: Values of polynomials, and linear factors.
+    atoms: [ring.spec.quotient-domain, ring.maximal.field, ring.points.kernels, ring.spec.maximal, ring.spec.integers, ring.fractions.field, ring.fractions.inclusion]
+    shows:
+      terms: [ring.spec.prime, ring.maximal.definition, ring.forced.domain, ring.forced.kernel]
+      proofs: [ring.spec.quotient-domain.proof, ring.maximal.field.proof, ring.points.kernels.proof]
+      refutes: [ring.points.false-pullback]
+    leads:
+      nullstellensatz/why-maximal-ideals-points: For polynomials over the complex numbers the maximal ideals are the points of the space, by a theorem.
+      unique-factorisation/what-prime-what-only-irreducible: The prime elements are the generators of those nonzero prime ideals that have a single generator.
+      gaussian/which-primes-stay-prime: The points of $\mathbb Z[i]$ over a prime number are found by counting the kernels of maps to fields.
+    note: >-
+      The fraction field is met here as the field to which a domain belongs, and it is constructed two readings later in greater generality, so show its two statements and their use only, and say that $\frac ab=\frac cd$ means $ad=bc$. Say in one line that every ideal of $\mathbb Z$ consists of the multiples of one number, so that the picture shows all prime ideals. The picture is the line of primes with the graph of $60$ above it, zero over $2$, $3$ and $5$, with one more point for the ideal $\{0\}$ whose
+      field is $\mathbb Q$. The problem x.ring.points.real-polynomials closes the page. Its picture is the complex plane folded along the real axis.
+
+  - id: when-are-ideals-points
+    question: Can a space be found again in its ring of functions?
+    role: spine
+    answer: >-
+      In two cases its points are exactly the maximal ideals, for all functions from a finite set to a field, and for the continuous real functions on a closed bounded interval. In the first case an ideal is the set of functions that vanish on some set of points. In the second an ideal without a common zero contains a sum of squares that is positive
+      everywhere, and compactness makes the sum finite. For all functions from an infinite set to a field there are maximal ideals that are not points.
+    opening: >-
+      Someone has the ring of continuous real functions on a closed bounded interval, only its elements, sums and products, and not the interval. Can they find the points again? They can, and an algebraic word, maximal, is all they need.
+    able:
+      - find all ideals of the ring of functions from a finite set to a field
+      - use compactness to pass from no common zero to an equation $\sum g_if_i=1$
+      - find an ideal without a common zero when finiteness or compactness is missing
+    needs:
+      ideal-points/what-is-a-value: Maximal ideals as kernels of maps onto fields.
+      compact/how-local-facts-become-finite: From a cover by open sets finitely many suffice.
+    helps:
+      split-ring/idempotent: The functions that are $1$ at one point and $0$ elsewhere.
+    atoms: [ring.points.finite-functions, ring.points.continuous, ana.line.heine-borel, ring.maximal.above]
+    shows:
+      proofs: [ring.points.finite-functions.proof, ring.points.continuous.proof]
+      refutes: [ring.points.false-only-points]
+    leads:
+      operator-algebras/when-algebra-come-from-functions: Gelfand's theorem finds a compact space in every commutative algebra of a certain kind. The case of the interval is the first instance.
+      compactness/how-ultraproduct-prove-again: The maximal ideals that are no points are the ultrafilters which are not given by one element.
+      spectrum/what-open-sets-mean: The same idea for every commutative ring.
+    note: >-
+      Name the duality between spaces and rings of functions. Compactness is the statement of ana.line.heine-borel, that finitely many of the open sets that cover the interval suffice. A continuous map between spaces gives a ring homomorphism in the other direction, and this can be said in one sentence. Compactness is the passage from local to global, so say what is local here, one function for each point, and what is global, one
+      equation. The existence of a maximal ideal above a given ideal is quoted (ring.maximal.above, by Zorn's lemma). The picture is three graphs over an interval without a common zero and the positive sum of their squares.
+
+  - id: what-does-a-fraction-need
+    question: What may stand in a denominator?
+    role: spine
+    answer: >-
+      Any set of elements that contains $1$ and all products of its members. The ring of fractions is the most general commutative ring over the given one in which these elements become invertible, and whatever they kill becomes zero. If $0$ is among them, everything becomes zero. With one denominator $s$ and its powers, the same ring arises from the polynomials by the
+      equation $sX=1$.
+    opening: >-
+      What is one half modulo $6$? If $2$ has an inverse, then $3=\frac12\cdot2\cdot3=0$. So the question has an answer, but in the numbers modulo $3$. There one half is $2$.
+    able:
+      - define a homomorphism out of a ring of fractions
+      - recognise a ring of fractions by three conditions
+      - explain the additional factor in the definition of equal fractions by an example
+      - describe all rings between the integers and the rational numbers
+    needs:
+      polynomial-choices/what-can-replace-x: A universal property for polynomials, used for the equation $sX=1$.
+      ring-actions/what-one-element-generates: Quotient rings.
+    helps:
+      kill/maps-out: Another ring described by the maps out of it.
+      ideal-points/what-is-a-value: Domains and their fields of fractions.
+    atoms: [ring.localisation.relation, ring.localisation.arithmetic, ring.localisation.embedding, ring.localisation.units, ring.points.fractions-universal, ring.points.adjoin-inverse]
+    shows:
+      terms: [ring.spec.multiplicative]
+      proofs: [ring.localisation.relation.proof, ring.localisation.arithmetic.proof, ring.points.fractions-universal.proof, ring.points.adjoin-inverse.proof]
+      examples: [ring.points.eg-six]
+      refutes: [ring.points.false-cross]
+    leaves:
+      ring.localisation.collapse: A case of the kernel, a line in the text.
+      ring.fractions.smallest: The case of a domain.
+    leads:
+      ore/when-every-element-fraction: Fractions in rings that do not commute, where even the sum of two fractions needs a condition.
+      free-forget/when-functor-have-adjoint: The most general solution of a problem, as a subject of its own.
+      kill/adjoin-root: The equation $sX=1$ is one of many that one can impose.
+    note: >-
+      Name the universal property, known from free modules and polynomials. The older statements call the set of denominators $M$ and the new ones $S$, so use $S$ throughout. The picture is $\mathbb Z/6$ as functions on two points, one of which disappears when $2$ becomes invertible. The problem x.ring.points.between closes the page.
+      The construction of the rational numbers from the integers is the case that everybody knows, and the page can begin its text with it.
+
+  - id: what-is-seen-near-a-point
+    question: What is left if one looks only near a prime ideal?
+    role: spine
+    answer: >-
+      A ring with one maximal ideal, whose prime ideals are the prime ideals inside the chosen one. Its quotient by the maximal ideal is the field in which the elements take their values. An element is zero if it is zero near every maximal ideal $P$, that is, if some element outside $P$ kills it. But a statement with an "or", such as
+      "$a=0$ or $b=0$ whenever $ab=0$", may hold near every point and fail for the ring, since the choice may change from point to point.
+    opening: >-
+      Which fractions have a value modulo $5$? All those whose denominator in lowest terms is not divisible by $5$. The value of $\frac12$ is $3$, since $2\cdot3=6$. They form a ring in which $5$ is the only prime number that is left, and $2$, $3$ and $7$ have become invertible.
+    able:
+      - find the prime ideals of a ring of fractions
+      - show that a given ring of fractions has one maximal ideal, and compute its residue field
+      - prove that an element is zero by looking at each maximal ideal
+      - decide whether a property can be checked locally, or find a counterexample
+    needs:
+      ideal-points/what-does-a-fraction-need: Rings of fractions and maps out of them.
+      ideal-points/what-is-a-value: Prime ideals and the fields that belong to them.
+    helps:
+      ideal-points/when-are-ideals-points: Functions that do not vanish at a point.
+    atoms: [ring.points.primes, ring.points.local-prime, ring.comm.local-zero]
+    shows:
+      terms: [ring.local, ring.comm.fractions]
+      proofs: [ring.points.primes.proof, ring.points.local-prime.proof, ring.comm.local-zero.proof]
+      refutes: [ring.points.false-local-domain]
+    leads:
+      local/which-properties-can-checked-at: The method carried to modules and exact sequences.
+      degree/what-zeros-vector-field-add: Local numbers that add up to a global one. This is only alike, since no theorem is shared.
+      dedekind/which-rings-have-this-property: Rings in which each prime ideal other than $\{0\}$ looks like the prime $5$ among the integers.
+    note: >-
+      Name the passage from local to global, now for all prime ideals at once. In ring.comm.local-zero read the case $M=R$ of part (a) first. Step 1 of the proof is all it needs, and the other steps can be left to a fold. The picture is a magnifying glass over one point of the line of primes. The other primes leave the field of view, and the
+      point of the ideal $\{0\}$ stays, because it is contained in $(5)$.

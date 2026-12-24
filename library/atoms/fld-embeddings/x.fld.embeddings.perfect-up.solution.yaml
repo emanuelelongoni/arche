@@ -1,0 +1,59 @@
+id: x.fld.embeddings.perfect-up.solution
+kind: solution
+cluster: fld-embeddings
+status: draft
+title: Up along algebraic extensions, not down
+gist: Algebraic extensions of the larger field are algebraic over the smaller one, and every field of characteristic
+  p lies in a perfect one.
+body: |-
+  *Answer*
+
+  (a) Yes, because an algebraic extension of $L$ is one of $K$.
+
+  (b) No. An algebraic closure of $\mathbb F_p(t)$ is perfect, and $\mathbb F_p(t)$ is not.
+
+  *The argument*
+
+  *Step 1.* If $K$ is perfect and $L/K$ is algebraic, then $L$ is perfect. Let $E/L$ be algebraic. Then $E/K$ is algebraic by [[fld.extensions.transitive]], so it is separable, because $K$ is perfect. By [[fld.embeddings.separable-tower]] $E/L$ is separable.
+
+  *Step 2.* The field $K=\mathbb F_p(t)$ is not perfect, but it lies in a perfect field. It is not perfect, because $t$ is not a $p$th power in it [[fld.embeddings.perfect]]. Let $\Omega$ be an algebraic closure of $K$. It has characteristic $p$, and for every $c\in\Omega$ the polynomial $X^p-c$ has a root in $\Omega$, because every nonconstant polynomial over an algebraically closed field has a root there. So every element of $\Omega$ is a $p$th power, and $\Omega$ is perfect. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.embeddings.perfect-up
+requires:
+- atom: fld.embeddings.separable-tower
+  capability: apply
+  reason: The upper step of a separable tower is separable.
+- atom: fld.extensions.transitive
+  capability: apply
+  reason: Algebraic over algebraic is algebraic.
+- atom: fld.embeddings.perfect
+  capability: apply
+  reason: Test perfection by $p$th powers.
+- atom: fld.choices.splitting
+  capability: read
+  reason: An algebraically closed field contains a root of every nonconstant polynomial over it.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $K$ is perfect and $L/K$ is algebraic, then $L$ is perfect.
+  title: Algebraic extensions of perfect fields
+- id: s2
+  output: The field $K=\mathbb F_p(t)$ is not perfect, but it lies in a perfect field.
+  title: A subfield that is not perfect
+hypotheses:
+- hypothesis: $K$ is perfect and $L/K$ is algebraic.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/First/W7Embeddings/PerfectUp.lean
+  declaration: Arche.Lessons.First.W7Embeddings.PerfectUp.perfect_up
+  scope: 'Part (a) for K and L in one universe, by the upper step of a separable tower as in the prose. For part
+    (b), for every prime p: 𝔽_p(t) is not perfect, its algebraic closure is, the copy of 𝔽_p(t) in the closure is
+    a subfield that is not perfect, and hence the general statement on subfields is false.'

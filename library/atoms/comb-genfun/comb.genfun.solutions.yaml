@@ -1,0 +1,31 @@
+id: comb.genfun.solutions
+kind: statement
+cluster: comb-genfun
+status: draft
+title: All solutions of a linear recurrence
+gist: The first few terms are free coordinates, and geometric sequences are a good basis if there are enough of
+  them.
+body: |-
+  Let $R$ be a commutative ring. Consider a linear recurrence of order $r\ge1$ with the coefficients $c_1,\ldots,c_r\in R$ and a right side $d$.
+
+  (a) For all $b_0,\ldots,b_{r-1}\in R$ there is exactly one solution with these initial values.
+
+  (b) Sums and multiples of solutions of the homogeneous recurrence are again such solutions. If $p$ is one solution with the right side $d$, then the solutions with the right side $d$ are exactly the sequences $p+h$, where $h$ is a solution of the homogeneous recurrence. Each of them has this form for exactly one $h$.
+
+  (c) Let $R$ be a field, and suppose that the characteristic polynomial has $r$ different roots $\lambda_1,\ldots,\lambda_r$ in $R$. Then for every solution $a$ of the homogeneous recurrence there are unique $u_1,\ldots,u_r\in R$ with
+  $$a_n=u_1\lambda_1^n+u_2\lambda_2^n+\cdots+u_r\lambda_r^n\qquad\text{for all }n\ge0,$$
+  where $\lambda^0=1$ also for $\lambda=0$. Conversely every such sequence is a solution.
+
+  In other words, the solutions with a right side form a torsor under the additive group of the homogeneous solutions. No solution is singled out, but the difference of two is always homogeneous.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.genfun.recurrence
+  capability: read
+  reason: It defines recurrences with and without right side, initial values and the characteristic polynomial.
+relations:
+- relation: illuminates
+  target: comb.partitions.recurrence
+  reason: There the same solutions are found as fractions of polynomials, also when roots coincide.

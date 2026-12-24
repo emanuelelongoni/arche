@@ -1,0 +1,21 @@
+id: lin.nearest.false-complement
+kind: refuted-claim
+cluster: lin-nearest
+status: draft
+title: Is a space the sum of a subspace and its perpendicular space?
+gist: If nothing but zero is perpendicular to everything, it still can happen that a vector is perpendicular to
+  itself.
+body: Let $b$ be a nondegenerate symmetric bilinear form on a vector space $V$ of finite dimension over a field.
+  Then $V=U\oplus U^\perp$ for every subspace $U$ of $V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.nearest.form
+  capability: read
+  reason: Know the perpendicular space of a subspace.
+relations:
+- relation: contrasts-with
+  target: lin.nearest.perp
+  reason: There the condition is asked of the subspace, and here only of the whole space.

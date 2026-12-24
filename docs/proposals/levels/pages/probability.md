@@ -123,7 +123,7 @@ Order from large numbers.
 2. **How are two of them compared?** 2 atoms.
    - *Needs, traced:* [What characterises it?](#gaussian-vectors) · [What are the three theorems?](analysis.md#limit-integral)
 3. **What do its moments count?** *(tangent)* 2 atoms.
-   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [What do words that never go below zero count?](combinatorics.md#count-first) · [Why does the count not depend on the cutting?](topology.md#euler) · [What characterises it?](#gaussian-vectors)
+   - *Needs, traced:* [What does a large random matrix look like?](#concentration) · [Why does the count not depend on the cutting?](topology.md#euler) · [What characterises it?](#gaussian-vectors) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 
 <a id="concentration"></a>
 
@@ -134,7 +134,7 @@ Order from large numbers.
 2. **What is special about the Gaussian case?** 6 atoms.
    - *Needs, traced:* [What are the three theorems?](analysis.md#limit-integral)
 3. **What does a large random matrix look like?** 3 atoms.
-   - *Needs, traced:* [How are single changes bounded?](#concentration) · [What do words that never go below zero count?](combinatorics.md#count-first) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why may expectations always be added?](#independence) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral)
+   - *Needs, traced:* [How are single changes bounded?](#concentration) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why may expectations always be added?](#independence) · [How close is almost everywhere to everywhere?](analysis.md#limit-integral) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
 
 <a id="thresholds"></a>
 

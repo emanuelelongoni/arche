@@ -9,6 +9,10 @@ body: |-
 
   The larger sieve with all primes up to $y$ gives the bound. A single prime $p\le y$ says only that $A$ lies in $\sqrt p$ classes, and each class contains about $\frac Np$ numbers up to $N$. This gives $|A|\le\sqrt p\bigl(\frac Np+1\bigr)$, which is at least $\frac N{\sqrt y}=\frac N{48\ln N}$ and so far larger than a multiple of $\ln N$.
 
+  No better argument with one prime $p\le y$ can help. Let $p\le N$, and let $A$ consist of the numbers of $\lfloor\sqrt p\rfloor$ classes modulo $p$ in the $\lfloor\frac Np\rfloor$ full blocks of $p$ consecutive numbers $1,\ldots,p$ and so on up to $N$. The condition at $p$ holds, and
+  $$|A|=\lfloor\sqrt p\rfloor\Bigl\lfloor\frac Np\Bigr\rfloor\ge\frac{\sqrt p}2\cdot\frac N{2p}=\frac N{4\sqrt p}\ge\frac N{192\ln N}.$$
+  For large $N$ we have $y\le N$, so this applies to every prime $p\le y$.
+
   *The argument*
 
   *Step 1.* For all large $y$ the number $\theta=\sum_{p\le y}\ln p$ satisfies $\frac y{24}\le\theta\le5y$. By [[nt.functions.chebyshev-order]] $\theta\le\pi(y)\ln y\le5y$. The primes between $\sqrt y$ and $y$ give $\theta\ge\frac12\ln y\,\bigl(\pi(y)-\sqrt y\bigr)\ge\frac y{12}-\frac12\sqrt y\ln y$, which is at least $\frac y{24}$ for large $y$.

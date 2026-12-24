@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is injective, then $m\le n$. Use induction on $n$. For $n=0$ there is no map from a nonempty set to the empty set, so $m=0$. Let $n\ge1$. If $m=0$, nothing is to be shown. Otherwise let $t$ be the bijection of $\{1,\ldots,n\}$ that exchanges $f(m)$ and $n$ and leaves all other numbers alone; if $f(m)=n$, it is the identity. Then $g=t\circ f$ is injective and $g(m)=n$. So $g$ sends the numbers $1,\ldots,m-1$ to different numbers that are not $n$. This is an injective map $\{1,\ldots,m-1\}\to\{1,\ldots,n-1\}$, and by induction $m-1\le n-1$.
+  *Step 1.* If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is injective, then $m\le n$. Use induction on $n$, for all $m$ at once. For $n=0$ there is no map from a nonempty set to the empty set, so $m=0$. Let $n\ge1$. If $m=0$, nothing is to be shown. Otherwise let $t$ be the bijection of $\{1,\ldots,n\}$ that exchanges $f(m)$ and $n$ and leaves all other numbers alone; if $f(m)=n$, it is the identity. Then $g=t\circ f$ is injective and $g(m)=n$. So $g$ sends the numbers $1,\ldots,m-1$ to different numbers that are not $n$. This is an injective map $\{1,\ldots,m-1\}\to\{1,\ldots,n-1\}$, and by induction $m-1\le n-1$.
 
   *Step 2.* If $f:\{1,\ldots,m\}\to\{1,\ldots,n\}$ is surjective, then $m\ge n$. For $y\in\{1,\ldots,n\}$ let $h(y)$ be the least $x$ with $f(x)=y$. Since $f(h(y))=y$, different $y$ have different $h(y)$. So $h$ is an injective map in the other direction, and the first step gives $n\le m$.
 

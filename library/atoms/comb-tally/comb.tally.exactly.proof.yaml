@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (a) holds. By the first step it is enough to show that for every $d$ with $0\le d\le n$ the number
   $$\sum_{j=m}^n(-1)^{j-m}\binom jm\binom dj$$
-  is $1$ for $d=m$ and $0$ otherwise. If $d<m$, all $\binom dj$ are $0$. Let $d\ge m$. Then $\binom dj\binom jm=\binom dm\binom{d-m}{j-m}$ for $j\ge m$: both sides count the pairs of a set of $j$ elements in a set with $d$ elements and a subset of it with $m$ elements, where on the right the smaller set is chosen first. So the sum is $\binom dm\sum_{i\ge0}(-1)^i\binom{d-m}i$. By [[comb.count.even-odd]] this is $0$ for $d>m$, and for $d=m$ it is $1$.
+  is $1$ for $d=m$ and $0$ otherwise. If $d<m$, all $\binom dj$ are $0$. Let $d\ge m$. Then $\binom dj\binom jm=\binom dm\binom{d-m}{j-m}$ for $j\ge m$: both sides count the pairs of a set of $j$ elements in a set with $d$ elements and a subset of it with $m$ elements, where on the right the smaller set is chosen first, and then the other $j-m$ elements among the remaining $d-m$. Put $i=j-m$. So the sum is $\binom dm\sum_{i\ge0}(-1)^i\binom{d-m}i$. By [[comb.count.even-odd]] this is $0$ for $d>m$, and for $d=m$ it is $1$.
 
   *Step 3.* For $d\ge1$ and $r\ge0$ we have $\sum_{j=0}^r(-1)^j\binom dj=(-1)^r\binom{d-1}r$. For $r=0$ both sides are $1$. In the step from $r$ to $r+1$ the left side changes by $(-1)^{r+1}\binom d{r+1}$. By [[comb.count.pascal]] this is $(-1)^{r+1}\bigl(\binom{d-1}r+\binom{d-1}{r+1}\bigr)$, and adding it to $(-1)^r\binom{d-1}r$ leaves $(-1)^{r+1}\binom{d-1}{r+1}$.
 

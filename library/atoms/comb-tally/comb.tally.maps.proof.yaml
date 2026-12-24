@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* There are $n^{\underline k}$ arrangements of $k$ elements. For $k=0$ there is one. For $k\ge1$ forget the last letter again. An arrangement of $k-1$ letters can exist only if $k-1\le n$. It is then continued by one of the $n-(k-1)$ elements that it does not contain. So the number is multiplied by $n-k+1$. If $k-1>n$, there are no arrangements of $k-1$ or of $k$ elements, and $n^{\underline k}=0$.
 
-  *Step 3.* There are $n!$ permutations of $X$. An injective map from $\{1,\ldots,n\}$ to $X$ is bijective by [[grp.order.finite-injective-iff-surjective]], since both sets have $n$ elements. So by the second step there are $n!$ bijections $\{1,\ldots,n\}\to X$. Fix one of them, $c$. Then $s\mapsto s\circ c$ is a bijection from the permutations $s$ of $X$ to these maps.
+  *Step 3.* There are $n!$ permutations of $X$. An injective map from $\{1,\ldots,n\}$ to $X$ is bijective by [[grp.order.finite-injective-iff-surjective]], since both sets have $n$ elements: its image is a part of $X$ with $n$ elements, and so all of $X$. So by the second step there are $n!$ bijections $\{1,\ldots,n\}\to X$. Fix one of them, $c$. Then $s\mapsto s\circ c$ is a bijection from the permutations $s$ of $X$ to these maps, and its inverse is $f\mapsto f\circ c^{-1}$.
 
   *Step 4.* Part (c) holds. Let $c$ be a count of $X$. Assign to a subset $A$ the word of length $n$ with the letters $0$ and $1$ whose $i$-th letter is $1$ exactly if $c(i)\in A$. This is a bijection from the subsets to the words, and by the first step there are $2^n$ of them. $\blacksquare$
 source:

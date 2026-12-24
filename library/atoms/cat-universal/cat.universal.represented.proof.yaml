@@ -1,0 +1,41 @@
+id: cat.universal.represented.proof
+kind: proof
+cluster: cat-universal
+status: draft
+title: Follow the identity
+gist: Every arrow out of X is the identity of X followed by that arrow, so the value at the identity decides everything.
+body: |-
+  *Step 1.* The maps $\theta^x_B$ are natural in $B$. For $k:B\to B'$ and $h:X\to B$ we have $\theta^x_{B'}(k\circ h)=F(k\circ h)(x)=F(k)(F(h)(x))=F(k)(\theta^x_B(h))$.
+
+  *Step 2.* All $\theta^x_B$ are bijective if and only if $(X,x)$ is a universal element. That $\theta^x_B$ is bijective says that for each $b\in F(B)$ there is exactly one $h:X\to B$ with $F(h)(x)=b$. A natural transformation between functors to sets is a natural isomorphism exactly if its components are bijective. This proves (a).
+
+  *Step 3.* If $\theta:\mathcal D(X,-)\Rightarrow F$ is natural and $x=\theta_X(1_X)$, then $\theta=\theta^x$. For $h:X\to B$ naturality gives
+  $$\theta_B(h)=\theta_B(h\circ1_X)=F(h)(\theta_X(1_X))=F(h)(x).$$
+  And $x$ is determined by $\theta^x$, because $\theta^x_X(1_X)=F(1_X)(x)=x$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.universal.represented
+requires:
+- atom: cat.universal.element
+  capability: apply
+  reason: Exactly one arrow for each element means bijective components.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Use naturality for an arrow out of $X$.
+steps:
+- id: s1
+  output: The maps $\theta^x_B$ are natural in $B$.
+  title: The maps are natural
+- id: s2
+  output: All $\theta^x_B$ are bijective if and only if $(X,x)$ is a universal element.
+  title: Bijective components
+- id: s3
+  output: If $\theta:\mathcal D(X,-)\Rightarrow F$ is natural and $x=\theta_X(1_X)$, then $\theta=\theta^x$.
+  title: The value at the identity
+hypotheses:
+- hypothesis: $F$ keeps identities and composites.
+  used_in:
+  - s1
+  - s3

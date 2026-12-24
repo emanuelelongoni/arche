@@ -1,0 +1,22 @@
+id: cat.universal.false-rigid.witness
+kind: witness
+cluster: cat-universal
+status: draft
+title: Turn the integers round
+gist: The integers are the best group with one chosen element, and one and minus one are both good choices.
+body: |-
+  Let $G$ be the functor that sends a group to its set of elements, let $A=\{\ast\}$ be a set with one element, and let $u:A\to\mathbb Z$ have the value $1$. For every group $B$ and every element $b\in B$ there is exactly one homomorphism $h:\mathbb Z\to B$ with $h(1)=b$, namely $n\mapsto b^n$. So $(\mathbb Z,u)$ is a universal arrow from $A$ to $G$.
+
+  The map $n\mapsto-n$ is an isomorphism from $\mathbb Z$ to $\mathbb Z$, and it is not the identity. It does not contradict the uniqueness, because it does not keep $u$: it sends $1$ to $-1$. The pair of $\mathbb Z$ and the element $-1$ is another universal arrow.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.universal.false-rigid
+requires:
+- atom: cat.universal.arrow
+  capability: apply
+  reason: Test the property for a set with one element.
+- atom: grp.free.pair-maps-out-of-z-and-z-squared
+  capability: apply
+  reason: A homomorphism from the integers is given by any choice of the image of the number one.

@@ -1,0 +1,34 @@
+id: x.cat.universal.closure-operators.solution
+kind: solution
+cluster: cat-universal
+status: draft
+title: The closed sets are the sets that do not change
+gist: The family is found back as the family of all sets that are equal to their closure.
+body: |-
+  *Step 1.* In (a) the three rules hold. By definition $M\subseteq\overline M$. If $M\subseteq L$, then $\overline L$ is a member of $\mathcal K$ that contains $M$, so $\overline M\subseteq\overline L$. And $\overline M$ is itself the smallest member that contains $\overline M$, so $\overline{\overline M}=\overline M$.
+
+  *Step 2.* For a closure operator let $\mathcal K$ be the family of all $K$ with $\overline K=K$. It contains $S$ and the intersections of its members. We have $S\subseteq\overline S\subseteq S$. Let $K$ be the intersection of a non-empty collection of members $K_j$. Then $\overline K\subseteq\overline{K_j}=K_j$ for every $j$, so $\overline K\subseteq K$, and $K\subseteq\overline K$ always holds.
+
+  *Step 3.* This family gives the operator back, and no other family does. The set $\overline M$ is a member of $\mathcal K$ by the third rule, and it contains $M$. If $K$ is a member that contains $M$, then $\overline M\subseteq\overline K=K$. So $\overline M$ is the smallest member that contains $M$. Conversely, if a family $\mathcal K'$ gives the operator, then its members are exactly the sets $K$ with $\overline K=K$: a member is the smallest member that contains itself, and $\overline K$ is always a member. So $\mathcal K'=\mathcal K$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.universal.closure-operators
+requires:
+- atom: cat.universal.closure
+  capability: apply
+  reason: The smallest member that contains a set exists.
+steps:
+- id: s1
+  output: In (a) the three rules hold.
+  title: From a family to an operator
+- id: s2
+  output: For a closure operator let $\mathcal K$ be the family of all $K$ with $\overline K=K$.
+  title: The family of an operator
+- id: s3
+  output: This family gives the operator back, and no other family does.
+  title: Both ways fit together
+  after:
+  - s1
+  - s2

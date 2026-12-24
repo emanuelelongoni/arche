@@ -1,0 +1,32 @@
+id: cat.universal.initial.proof
+kind: proof
+cluster: cat-universal
+status: draft
+title: Read the definition twice
+gist: The same sentence is said once with arrows of the functor and once with arrows of the category of solutions.
+body: |-
+  *Step 1.* $(X,u)$ is initial in $A\downarrow G$ if and only if it is universal. An object of $A\downarrow G$ is a pair $(B,f)$ with $f:A\to G(B)$. An arrow $(X,u)\to(B,f)$ is an arrow $h:X\to B$ with $G(h)\circ u=f$. That there is exactly one for every $(B,f)$ is the definition of a universal arrow.
+
+  *Step 2.* $X$ is initial in $\mathcal D$ if and only if $(X,1_\ast)$ is universal. For every $B$ the only arrow $\ast\to G(B)=\ast$ is $1_\ast$, and every $h:X\to B$ satisfies $G(h)\circ1_\ast=1_\ast$. So the property says that there is exactly one arrow $X\to B$ for every $B$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.universal.initial
+requires:
+- atom: cat.universal.comma
+  capability: apply
+  reason: Write out the arrows of the comma category.
+- atom: cat.universal.arrow
+  capability: apply
+  reason: Write out the property of a universal arrow.
+- atom: cat.cancel.initial
+  capability: apply
+  reason: Exactly one arrow to every object.
+steps:
+- id: s1
+  output: $(X,u)$ is initial in $A\downarrow G$ if and only if it is universal.
+  title: Universal arrows are initial solutions
+- id: s2
+  output: $X$ is initial in $\mathcal D$ if and only if $(X,1_\ast)$ is universal.
+  title: Initial objects are universal arrows

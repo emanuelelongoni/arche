@@ -1,0 +1,42 @@
+id: cat.universal.comma
+kind: definition
+cluster: cat-universal
+status: draft
+title: The category of solutions
+gist: The solutions of a universal problem are the objects of a category of their own.
+body: |-
+  *The definition*
+
+  Let $G:\mathcal D\to\mathcal C$ be a functor and $A$ an object of $\mathcal C$. The *comma category* $A\downarrow G$ has as objects the pairs $(B,f)$ of an object $B$ of $\mathcal D$ and an arrow $f:A\to G(B)$. An arrow $(B,f)\to(B',f')$ is an arrow $h:B\to B'$ of $\mathcal D$ with
+  $$G(h)\circ f=f'.$$
+  Arrows are composed as in $\mathcal D$. If $G(h)\circ f=f'$ and $G(h')\circ f'=f''$, then $G(h'\circ h)\circ f=f''$, and $G(1_B)\circ f=f$. So this is a category.
+
+  *What it is for*
+
+  It turns the word *best* into a statement about one category. The objects are all solutions, and an arrow shows how one solution is obtained from another.
+
+  *An example*
+
+  Let $G$ send a group to its set of elements, and let $A$ be a set with two elements. The objects of $A\downarrow G$ are the groups with two chosen elements, first and second. The arrows are the homomorphisms that send the first chosen element to the first and the second to the second.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: cat.universal.arrow
+  capability: read
+  reason: Know the arrows $A\to G(B)$ that are to be compared.
+- atom: cat.products.arrows
+  capability: read
+  reason: Check that the solutions form a category.
+relations:
+- relation: illuminates
+  target: cat.slices.slice-laws
+  reason: Categories of arrows into or out of one object are the case of an identity functor.
+parts:
+- id: the-definition
+  title: The definition
+- id: what-it-is-for
+  title: What it is for
+- id: an-example
+  title: An example

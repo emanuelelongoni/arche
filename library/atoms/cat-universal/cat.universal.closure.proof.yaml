@@ -1,0 +1,44 @@
+id: cat.universal.closure.proof
+kind: proof
+cluster: cat-universal
+status: draft
+title: Uniqueness costs nothing in an ordered set
+gist: Between two elements there is at most one arrow, so only the existence of comparisons is left.
+body: |-
+  *Step 1.* In (a) the two conditions say the same. An arrow $u:p\to G(c)$ exists exactly if $p\le c$, and then there is only one. The pair is universal if for every $x\in C$ with $p\le x$ there is exactly one arrow $c\to x$ whose image composed with $u$ is the arrow $p\to x$. Since any two arrows with the same ends are equal, this says that $c\le x$. So the condition is $p\le c$, and $c\le x$ for all $x\in C$ with $p\le x$.
+
+  *Step 2.* In (b) let $K$ be the intersection of all members of $\mathcal K$ that contain $M$. There is at least one, namely $S$. So $K$ belongs to $\mathcal K$. It contains $M$, and it is contained in each member of $\mathcal K$ that contains $M$. $\blacksquare$
+
+  *Remarks*
+
+  The intersection of any non-empty collection of subgroups is a subgroup, and the intersection of any non-empty collection of closed sets is closed. This gives the two examples.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.universal.closure
+requires:
+- atom: cat.universal.arrow
+  capability: apply
+  reason: Write out the definition for an inclusion of ordered sets.
+- atom: cat.order.thin
+  capability: apply
+  reason: There is an arrow from $x$ to $y$ exactly if $x\le y$, and then only one.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In (a) the two conditions say the same.
+  title: Ordered sets
+- id: s2
+  output: In (b) let $K$ be the intersection of all members of $\mathcal K$ that contain $M$.
+  title: Families of subsets
+hypotheses:
+- hypothesis: $\mathcal K$ contains $S$.
+  used_in:
+  - s2
+  note: So at least one member contains $M$.
+- hypothesis: $\mathcal K$ contains the intersections of its members.
+  used_in:
+  - s2

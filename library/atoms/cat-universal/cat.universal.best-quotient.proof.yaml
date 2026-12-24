@@ -1,0 +1,75 @@
+id: cat.universal.best-quotient.proof
+kind: proof
+cluster: cat-universal
+status: draft
+title: Put all quotients into one product
+gist: The smallest kernel is the kernel of the map into the product of all quotients in the class.
+body: |-
+  *Step 1.* In (a) the group $G/N$ belongs to $\mathcal P$. Let $\mathcal M$ be the set of all normal subgroups $M$ of $G$ with $G/M\in\mathcal P$. The projections give a homomorphism from $G$ to the product of all $G/M$ with $M\in\mathcal M$. Its kernel is $N$, so $G/N$ is isomorphic to a subgroup of this product. The set $\mathcal M$ is not empty. The group with one element belongs to $\mathcal P$ as the empty product, so $G\in\mathcal M$.
+
+  *Step 2.* In (a) every homomorphism $f:G\to B$ with $B\in\mathcal P$ factors through $G/N$ in exactly one way. The group $G/\ker f$ is isomorphic to a subgroup of $B$, so it belongs to $\mathcal P$. Hence $\ker f\in\mathcal M$ and $N\subseteq\ker f$. Now use [[grp.homs.quotient-universal-property]]. This proves (a).
+
+  *Step 3.* In (b) let $H$ be a subgroup of $B\in\mathcal P$, with inclusion $i:H\to B$, and let $u:H\to Q$ be a surjective universal arrow. Then $u$ is an isomorphism. There is a homomorphism $h:Q\to B$ with $i=h\circ u$. Since $i$ is injective, so is $u$. So $H\cong Q$ belongs to $\mathcal P$.
+
+  *Step 4.* In (b) let $B$ be the product of a family of groups $B_j\in\mathcal P$, with projections $p_j:B\to B_j$, and let $u:B\to Q$ be a surjective universal arrow. Then $u$ is an isomorphism. For every $j$ there is a homomorphism $h_j:Q\to B_j$ with $p_j=h_j\circ u$. If $u(b)=e$, then $p_j(b)=e$ for all $j$, so $b=e$. Hence $u$ is injective and $B\cong Q$ belongs to $\mathcal P$. This proves (b).
+
+  *Step 5.* In (c) let $u:G\to X$ be universal. Then $u$ is surjective. The image $Y$ of $u$ belongs to $\mathcal P$. Let $u':G\to Y$ be the same map with target $Y$, and $i:Y\to X$ the inclusion. There is $h:X\to Y$ with $h\circ u=u'$. Then $i\circ h\circ u=i\circ u'=u$, so $i\circ h=1_X$, because only one arrow $X\to X$ keeps $u$. So $i$ is surjective, that is, $Y=X$. $\blacksquare$
+
+  *Remarks*
+
+  By (a), (b) and (c), for a class that contains the subgroups of its members the following is true: every group has a universal arrow to it if and only if the class contains all products of its members. Classes with both properties are the abelian groups, the groups in which $x^n=e$ for all $x$ with a fixed $n$, and the groups without elements of finite order other than $e$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.universal.best-quotient
+requires:
+- atom: cat.universal.arrow
+  capability: apply
+  reason: Use existence and uniqueness of the factorisation.
+- atom: grp.homs.quotient-universal-property
+  capability: apply
+  reason: A homomorphism factors through $G/N$ exactly if $N$ lies in its kernel, and in only one way.
+- atom: grp.homs.first-isomorphism
+  capability: apply
+  reason: A quotient by the kernel is isomorphic to the image.
+- atom: grp.products.product-universal-property-family
+  capability: apply
+  reason: Homomorphisms into the factors give one into the product.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: In (a) the group $G/N$ belongs to $\mathcal P$.
+  title: The quotient belongs to the class
+- id: s2
+  output: In (a) every homomorphism $f:G\to B$ with $B\in\mathcal P$ factors through $G/N$ in exactly one way.
+  title: The projection is universal
+  after:
+  - s1
+- id: s3
+  output: In (b) let $H$ be a subgroup of $B\in\mathcal P$, with inclusion $i:H\to B$, and let $u:H\to Q$ be a surjective
+    universal arrow.
+  title: Subgroups
+- id: s4
+  output: In (b) let $B$ be the product of a family of groups $B_j\in\mathcal P$, with projections $p_j:B\to B_j$,
+    and let $u:B\to Q$ be a surjective universal arrow.
+  title: Products
+- id: s5
+  output: In (c) let $u:G\to X$ be universal.
+  title: Universal arrows are surjective
+hypotheses:
+- hypothesis: $\mathcal P$ contains the products of its members.
+  used_in:
+  - s1
+- hypothesis: $\mathcal P$ contains the subgroups of its members.
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: The universal arrows are surjective.
+  used_in:
+  - s3
+  - s4
+  note: Only in (b).

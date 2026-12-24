@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-130 atoms that the proposed readings need and the library does not hold: 96 statement, 16 definition, 5 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
+122 atoms that the proposed readings need and the library does not hold: 89 statement, 16 definition, 4 example, 7 proof, 2 construction, 1 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -66,7 +66,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-114 atoms.
+106 atoms.
 
 ### Groups
 
@@ -181,19 +181,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | construction | The reduced basis of Lenstra, Lenstra and Lovász, with its bounds and running time | Can a set without lattice points be thick? | Ticket 1004 (X46, lattices and reduction) was set aside. This and the next two lines stand for it. |
 | statement | Minkowski's second theorem on successive minima | Can a set without lattice points be thick? | Part of ticket 1004. |
 | statement | Babai's nearest plane algorithm and its error; an integer relation or a small root found by reduction | Can a set without lattice points be thick? | Part of ticket 1004. |
-
-### Analysis
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| example | Four integrals by residues: a rational function, a Fourier integral, a keyhole, a sum over integers | Which definite integrals fall to residues? | The reading exists to teach a method and has no worked cases. |
-| statement | The monodromy theorem for analytic continuation along paths | When do two paths continue a function to the same value? | The word "continued" in the question has no theorem. |
-| statement | Hadamard's factorisation of entire functions of finite order | How much of an entire function do its zeros and its growth decide? | Needed for the zeta function and for the sine; the library has Weierstrass products only. |
-| statement | Carleson's theorem (quoted), and the theorem of M. Riesz on convergence in $L^p$ (proved) | Does the series converge at almost every point? | The question's answer in the mean; the Hilbert transform is held. |
-| statement | The multiplier theorem of Mikhlin and Hörmander | How rough may a multiplier be? | The title question. The library has the Hilbert transform and Calderón–Zygmund's decomposition. |
-| statement | The restriction theorem of Stein and Tomas for the circle or sphere | Can a Fourier transform be restricted to a sphere? | The atlas's question about curvature; oscillating integrals prepare it. |
-| statement | Weak solutions of a scalar conservation law: the jump condition, and why an entropy condition is needed | When does a smooth solution stop being smooth? | The last reading ends at the breaking and cannot go on. |
-| statement | Interior regularity for weak solutions of the Laplace equation with a source in $H^k$ | Why are some solutions smoother than anyone asked? | The last reading has the harmonic case only. |
 
 ### Numbers
 

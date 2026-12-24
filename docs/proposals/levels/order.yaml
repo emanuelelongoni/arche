@@ -2059,6 +2059,9 @@ continuation/why-has-zeta-function-symmetry:
 continuation/can-holomorphic-function-imitated-by:
   holomorphic/what-complex-differentiability-say-about: ana.conformal.runge uses ana.complex.goursat
   residues/what-happens-near-hole: ana.conformal.runge uses ana.complex.removable
+continuation/when-two-paths-agree:
+  holomorphic/how-rigid-such-function: ana.complex.monodromy uses ana.complex.identity
+  loops-first/why-loops-form-group: ana.complex.monodromy uses top.loops.group-laws
 conformal/when-families-functions-have-limits:
   function-spaces/when-must-sequence-functions-have: ana.conformal.montel uses ana.contract.arzela-ascoli
   holomorphic/how-rigid-such-function: ana.conformal.hurwitz uses ana.complex.identity, and 1 more
@@ -2102,6 +2105,9 @@ zeros/what-boundary-values-allow:
   holomorphic/how-rigid-such-function: ana.conformal.three-lines uses ana.complex.open-mapping, and 1 more
   zeros/how-function-disc-factor: ana.hardy.carleson uses ana.hardy.boundary, and 2 more
   zeros/how-many-zeros-can-bounded: ana.hardy.carleson uses ana.hardy.blaschke, and 2 more
+zeros/what-growth-and-zeros-decide:
+  continuation/what-functions-with-given-zeros: ana.conformal.hadamard uses ana.conformal.products
+  zeros/how-many-zeros-can-bounded: ana.conformal.hadamard uses ana.conformal.jensen
 several-complex/why-holes-filled-automatically:
   holomorphic/what-circle-know-about-inside: ana.several-complex.cauchy uses ana.complex.cauchy-formula
   holomorphic/what-complex-differentiability-say-about: ana.several-complex.dbar uses ana.complex.cauchy-riemann
@@ -2136,6 +2142,11 @@ fourier-converge/what-can-go-wrong:
   limit-integral/what-three-theorems: ana.fourier-pointwise.uniqueness uses ana.measure.dominated
 fourier-converge/what-if-most-frequencies-missing:
   fourier-series/what-smoothness-coefficients: ana.fourier-pointwise.lacunary uses ana.fourier.smooth
+fourier-converge/does-it-converge-almost-everywhere:
+  inequalities-ana/how-product-sums-bounded: ana.hardy.conjugate uses ana.ineq.holder
+  limit-integral/may-one-integrate-either-order: ana.fourier-mean.maximal uses ana.measure.continuous-dense, and 1 more
+  limit-integral/what-three-theorems: ana.fourier-mean.maximal uses ana.measure.fatou
+  multipliers/how-one-operator-bound-follow: ana.hardy.conjugate uses ana.sobolev.riesz-thorin
 fourier-transform/how-function-recovered-from-transform:
   limit-integral/may-one-integrate-either-order: ana.transform.plancherel uses ana.measure.continuous-dense, and 1 more
 fourier-transform/what-summing-over-integers-connect:
@@ -2172,12 +2183,19 @@ multipliers/how-bilinear-forms-bounded:
   limit-integral/may-one-integrate-either-order: ana.interpolation.gaussian-signs uses ana.measure.fubini, and 3 more
   measure/what-determinant-volume: ana.interpolation.gaussian-signs uses ana.lebesgue.linear, and 1 more
   multipliers/how-one-operator-bound-follow: ana.interpolation.hardy-littlewood-sobolev uses ana.sobolev.marcinkiewicz, and 1 more
+multipliers/how-rough-may-multiplier-be:
+  multipliers/how-one-operator-bound-follow: ana.multipliers.kernel uses ana.sobolev.marcinkiewicz
+  multipliers/what-simplest-singular-integral: ana.multipliers.kernel uses ana.sobolev.calderon-zygmund
 oscillation/what-remains-when-everything-else:
   limit-integral/what-three-theorems: ana.asymptotics.airy uses ana.measure.dominated, and 1 more
   riemann-integral/what-can-calculated: ana.asymptotics.airy uses ana.integral.gaussian, and 3 more
 oscillation/how-large-coefficients-large-power:
   limit-integral/what-three-theorems: ana.asymptotics.involutions uses ana.measure.dominated, and 1 more
   riemann-integral/what-can-calculated: ana.asymptotics.involutions uses ana.integral.gaussian
+oscillation/can-transform-be-restricted:
+  fourier-transform/how-function-recovered-from-transform: ana.restriction.stein-tomas uses ana.transform.plancherel
+  multipliers/how-one-operator-bound-follow: ana.restriction.stein-tomas uses ana.sobolev.marcinkiewicz
+  oscillation/what-remains-when-everything-else: ana.restriction.stein-tomas uses ana.asymptotics.van-der-corput
 banach/what-no-longer-compact:
   banach/there-enough-continuous-linear-measurements: ana.duality.schur uses ana.duality.sequence-spaces, and 1 more
   compact/what-compactness-mean-for-distance: top.compact.riesz-ball uses top.compact.three-forms
@@ -2240,7 +2258,7 @@ heat-wave/how-string-sound:
   fourier-series/why-coefficients-determine-function: ana.pde.eigenvalues uses ana.fourier.unique
   riemann-integral/why-area-slope-inverse-each: ana.pde.wave uses ana.integral.fundamental-one
 heat-wave/when-smooth-solution-stop-being:
-  implicit/what-invertible-derivative-give: ana.pde.burgers uses ana.contract.inverse-function
+  limit-integral/may-one-integrate-either-order: ana.conservation.jump uses ana.measure.fubini, and 1 more
 heat-wave/what-charge-want:
   heat-wave/what-boundary-know-about-inside: ana.potential.reflection uses ana.pde.maximum, and 2 more
 distributions/what-one-point-source-solve:
@@ -2261,7 +2279,8 @@ distributions/when-weak-solution-exist:
   function-spaces/when-must-sequence-functions-have: ana.sobolev.rellich uses ana.contract.arzela-ascoli
 distributions/why-some-solutions-smoother-than:
   averages/what-small-averages-say: ana.pde.weyl-lemma uses ana.lebesgue.differentiation
-  distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing
+  distributions/what-distribution: ana.distributions.weyl uses ana.distributions.smoothing, and 1 more
+  function-spaces/when-must-sequence-functions-have: ana.sobolev.many-derivatives uses ana.contract.sup-norm
   heat-wave/what-boundary-know-about-inside: ana.distributions.weyl uses ana.pde.mean-value, and 1 more
   measure/what-determinant-volume: ana.distributions.weyl uses ana.lebesgue.polar
 evolution/what-these-motions-long-run:

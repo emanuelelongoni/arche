@@ -32,6 +32,13 @@ requires:
 - atom: ana.conservation.false-unique
   capability: recognise
   reason: See why a further condition is needed.
+relations:
+- relation: illuminates
+  target: ana.conservation.entropy-jump
+  reason: That statement says which jumps satisfy the inequality.
+- relation: illuminates
+  target: ana.conservation.kruzhkov
+  reason: That theorem says that the condition leaves at most one solution.
 parts:
 - id: an-entropy-solution-is-a-weak-solution
   title: An entropy solution is a weak solution

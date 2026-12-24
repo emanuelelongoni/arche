@@ -16,11 +16,11 @@ body: |-
 
   *Step 1.* For $v\in\mathcal D(\mathbb R^n)$ we have $\sum_{i,j}\|\partial_i\partial_jv\|_2^2=\|\Delta v\|_2^2$. Integrate by parts twice: $\int(\partial_i\partial_jv)(\partial_i\partial_jv)=-\int(\partial_jv)(\partial_i\partial_i\partial_jv)=\int(\partial_j\partial_jv)(\partial_i\partial_iv)$. Sum over $i$ and $j$.
 
-  *Step 2.* Let $V\Subset W$, and let $v$ be smooth on $W$. Then $\|\nabla v\|_{L^2(V)}\le C\bigl(\|\Delta v\|_{L^2(W)}+\|v\|_{L^2(W)}\bigr)$. If a norm on the right side is infinite, there is nothing to prove. Let $\chi\in\mathcal D(W)$ with $0\le\chi\le1$ and $\chi=1$ on $V$. Integration by parts gives
+  *Step 2.* If $V\Subset W$ and $v$ is smooth on $W$, then $\|\nabla v\|_{L^2(V)}\le C\bigl(\|\Delta v\|_{L^2(W)}+\|v\|_{L^2(W)}\bigr)$. If a norm on the right side is infinite, there is nothing to prove. Let $\chi\in\mathcal D(W)$ with $0\le\chi\le1$ and $\chi=1$ on $V$. Integration by parts gives
   $$\int\chi^2|\nabla v|^2=-\int\chi^2v\,\Delta v-2\int\chi v\,\nabla\chi\cdot\nabla v\le\int\chi^2|v\,\Delta v|+\frac12\int\chi^2|\nabla v|^2+2\int v^2|\nabla\chi|^2.$$
   Take the term with $\frac12$ to the left side, and use $|v\,\Delta v|\le\frac12\bigl(v^2+(\Delta v)^2\bigr)$.
 
-  *Step 3.* Let $V\Subset W$, and let $v$ be smooth on $W$. Then $\|v\|_{H^{k+2}(V)}\le C\bigl(\|\Delta v\|_{H^k(W)}+\|v\|_{L^2(W)}\bigr)$. We use induction on $k$. Choose an open $V_1$ with $V\Subset V_1\Subset W$. Let $k=0$, and let $\chi\in\mathcal D(V_1)$ be $1$ on $V$. By the first step the second derivatives of $\chi v$ are bounded by
+  *Step 3.* If $V\Subset W$ and $v$ is smooth on $W$, then $\|v\|_{H^{k+2}(V)}\le C\bigl(\|\Delta v\|_{H^k(W)}+\|v\|_{L^2(W)}\bigr)$. We use induction on $k$. Choose an open $V_1$ with $V\Subset V_1\Subset W$. Let $k=0$, and let $\chi\in\mathcal D(V_1)$ be $1$ on $V$. By the first step the second derivatives of $\chi v$ are bounded by
   $$\|\Delta(\chi v)\|_2\le\|\chi\Delta v\|_2+2\|\nabla\chi\cdot\nabla v\|_2+\|v\Delta\chi\|_2\le C\bigl(\|\Delta v\|_{L^2(V_1)}+\|\nabla v\|_{L^2(V_1)}+\|v\|_{L^2(V_1)}\bigr).$$
   On $V$ they are the second derivatives of $v$. The second step for $V_1\Subset W$ bounds $\nabla v$. This is the case $k=0$. Suppose that the claim holds for $k$. Use it for $\partial_iv$ and $V\Subset V_1$:
   $$\|\partial_iv\|_{H^{k+2}(V)}\le C\bigl(\|\partial_i\Delta v\|_{H^k(V_1)}+\|\partial_iv\|_{L^2(V_1)}\bigr)\le C\bigl(\|\Delta v\|_{H^{k+1}(W)}+\|\partial_iv\|_{L^2(V_1)}\bigr).$$
@@ -54,10 +54,10 @@ steps:
   output: For $v\in\mathcal D(\mathbb R^n)$ we have $\sum_{i,j}\|\partial_i\partial_jv\|_2^2=\|\Delta v\|_2^2$.
   title: Test functions
 - id: s2
-  output: Let $V\Subset W$, and let $v$ be smooth on $W$.
+  output: If $V\Subset W$ and $v$ is smooth on $W$, then $\|\nabla v\|_{L^2(V)}\le C\bigl(\|\Delta v\|_{L^2(W)}+\|v\|_{L^2(W)}\bigr)$.
   title: First derivatives of a smooth function
 - id: s3
-  output: Let $V\Subset W$, and let $v$ be smooth on $W$.
+  output: If $V\Subset W$ and $v$ is smooth on $W$, then $\|v\|_{H^{k+2}(V)}\le C\bigl(\|\Delta v\|_{H^k(W)}+\|v\|_{L^2(W)}\bigr)$.
   title: The bound for smooth functions
   after:
   - s1

@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is $\varphi\in\mathcal S(\mathbb R^2)$ such that for each $\delta\in(0,1)$ the function
-  $$f_\delta(x_1,x_2)=\delta^3e^{2\pi ix_2}\varphi(\delta x_1,\delta^2x_2)$$
-  satisfies $\int_S|\hat f_\delta|^2\,d\sigma\ge2\delta$. Let $\varphi(x)=e^{2\pi}e^{-\pi|x|^2}$. Then $\hat\varphi(\eta)=e^{2\pi}e^{-\pi|\eta|^2}$, and this is at least $1$ for $|\eta_1|\le1$, $|\eta_2|\le1$. By [[ana.multipliers.transform]] (e), used in each variable, $\hat f_\delta(\xi)=\hat\varphi\bigl(\frac{\xi_1}\delta,\frac{\xi_2-1}{\delta^2}\bigr)$. On the arc of the points $\xi=(s,\sqrt{1-s^2})$ with $|s|\le\delta$ we have $0\le1-\xi_2\le s^2\le\delta^2$. So $\hat f_\delta\ge1$ there, and the arc is at least $2\delta$ long.
+  Let $\varphi(x)=e^{2\pi}e^{-\pi|x|^2}$ and $f_\delta(x_1,x_2)=\delta^3e^{2\pi ix_2}\varphi(\delta x_1,\delta^2x_2)$ for $0<\delta<1$.
+
+  *Step 1.* For each $\delta\in(0,1)$ we have $\int_S|\hat f_\delta|^2\,d\sigma\ge2\delta$. Then $\hat\varphi(\eta)=e^{2\pi}e^{-\pi|\eta|^2}$, and this is at least $1$ for $|\eta_1|\le1$, $|\eta_2|\le1$. By [[ana.multipliers.transform]] (e), used in each variable, $\hat f_\delta(\xi)=\hat\varphi\bigl(\frac{\xi_1}\delta,\frac{\xi_2-1}{\delta^2}\bigr)$. On the arc of the points $\xi=(s,\sqrt{1-s^2})$ with $|s|\le\delta$ we have $0\le1-\xi_2\le s^2\le\delta^2$. So $\hat f_\delta\ge1$ there, and the arc is at least $2\delta$ long.
 
   *Step 2.* The bound implies $p\le\frac65$. By substitution $\|f_\delta\|_p=\delta^{3-3/p}\|\varphi\|_p$. So the bound and the first step give
   $$(2\delta)^{1/2}\le C\|\varphi\|_p\,\delta^{3-3/p}\qquad\text{for all }0<\delta<1.$$
@@ -35,8 +35,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: There is $\varphi\in\mathcal S(\mathbb R^2)$ such that for each $\delta\in(0,1)$ the function $f_\delta(x_1,x_2)=\delta^3e^{2\pi
-    ix_2}\varphi(\delta x_1,\delta^2x_2)$.
+  output: For each $\delta\in(0,1)$ we have $\int_S|\hat f_\delta|^2\,d\sigma\ge2\delta$.
   title: The test functions
 - id: s2
   output: The bound implies $p\le\frac65$.

@@ -36,6 +36,10 @@ requires:
 - atom: ana.multipliers.transform
   capability: apply
   reason: Write derivatives as factors of the transform.
+relations:
+- relation: contrasts-with
+  target: ana.sobolev.false-continuous-source
+  reason: For the largest absolute value in place of a mean the bound is false.
 parts:
 - id: the-multiplier
   title: The multiplier

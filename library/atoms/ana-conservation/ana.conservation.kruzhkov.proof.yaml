@@ -26,7 +26,9 @@ body: |-
   $$g(r,\theta)=\int\int\bigl(|u(X+r,T+\theta)-v(X-r,T-\theta)|\,\varphi_t(X,T)+q\bigl(u(X+r,T+\theta),v(X-r,T-\theta)\bigr)\varphi_x(X,T)\bigr)\,dX\,dT.$$
   The function $g$ is continuous at $(0,0)$. For this, $|a-b|$ and $q(a,b)$ are Lipschitz continuous, and shifts of a function that is integrable over bounded sets are continuous in the mean on bounded sets, by the second step of [[ana.sobolev.weak.proof]]. So for $\delta\to0$ the integral tends to $g(0,0)$, and $g(0,0)\ge0$ is the claim.
 
-  *Step 2.* Let $R,T>0$ and let $\gamma:\mathbb R\to[0,1]$ be smooth and not increasing, $1$ for $r\le0$ and $0$ for large $r$. For $0<t<T$ let $a(t)=\int|u(x,t)-v(x,t)|\,\gamma\bigl(|x|-R-L(T-t)\bigr)\,dx$. There is a set $N$ of measure $0$ with $a(t_2)\le a(t_1)$ for all $t_1<t_2$ in $(0,T)\setminus N$. Let $h\ge0$ be in $\mathcal D((0,T))$. The function $\varphi(x,t)=h(t)\gamma(|x|-R-L(T-t))$ is a test function: near $x=0$ it does not depend on $x$. We have
+  Let $R,T>0$, let $\gamma:\mathbb R\to[0,1]$ be smooth and not increasing, $1$ for $r\le0$ and $0$ for large $r$, and for $0<t<T$ let $a(t)=\int|u(x,t)-v(x,t)|\,\gamma\bigl(|x|-R-L(T-t)\bigr)\,dx$.
+
+  *Step 2.* There is a set $N$ of measure $0$ with $a(t_2)\le a(t_1)$ for all $t_1<t_2$ in $(0,T)\setminus N$. Let $h\ge0$ be in $\mathcal D((0,T))$. The function $\varphi(x,t)=h(t)\gamma(|x|-R-L(T-t))$ is a test function: near $x=0$ it does not depend on $x$. We have
   $$\varphi_t=h'\gamma+hL\gamma',\qquad\varphi_x=h\gamma'\operatorname{sgn}(x).$$
   As $\gamma'\le0$ and $|q(u,v)|\le L|u-v|$, we have $|u-v|\,hL\gamma'+q(u,v)\,h\gamma'\operatorname{sgn}(x)\le0$. So the first step gives $\int_0^Ta(t)h'(t)\,dt\ge0$. For $t_1<t_2$ take for $h$ a smooth function that rises from $0$ to $1$ on $[t_1,t_1+\delta]$ and falls to $0$ on $[t_2,t_2+\delta]$, with $|h'|\le\frac2\delta$; more exactly $h(t)=\int_0^t\bigl(\beta_\delta(r-t_1)-\beta_\delta(r-t_2)\bigr)dr$ with $\beta_\delta\ge0$ smooth, $\beta_\delta\le\frac2\delta$, $\beta_\delta=0$ outside of $[0,\delta]$ and $\int\beta_\delta=1$. For $\delta\to0$ the integral tends to $a(t_1)-a(t_2)$ for almost all $t_1$ and $t_2$, namely if the averages of $|a(t)-a(t_i)|$ over $[t_i,t_i+\delta]$ tend to $0$.
 
@@ -61,8 +63,7 @@ steps:
     R}\bigl(|u-v|\,\varphi_t+q(u,v)\,\varphi_x\bigr)\,dx\,dt\ge0$.
   title: An inequality for the difference
 - id: s2
-  output: Let $R,T>0$ and let $\gamma:\mathbb R\to[0,1]$ be smooth and not increasing, $1$ for $r\le0$ and $0$ for
-    large $r$.
+  output: There is a set $N$ of measure $0$ with $a(t_2)\le a(t_1)$ for all $t_1<t_2$ in $(0,T)\setminus N$.
   title: The difference on a shrinking interval
   after:
   - s1

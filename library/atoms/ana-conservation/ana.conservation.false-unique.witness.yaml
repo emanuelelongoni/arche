@@ -36,6 +36,10 @@ requires:
 - atom: ana.conservation.weak
   capability: apply
   reason: Reduce the initial values to convergence in the mean.
+relations:
+- relation: contrasts-with
+  target: ana.conservation.entropy
+  reason: The condition defined there excludes the superfluous solutions.
 parts:
 - id: two-solutions-for-a-step
   title: Two solutions for a step

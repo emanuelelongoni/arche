@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Let $(f_t,D_t)$ and $(g_t,E_t)$ be two continuations of $f$ along $\gamma$, and let $T$ be the set of the $t$ for which $f_t=g_t$ near $\gamma(t)$. Then $0\in T$. For $t\in[0,1]$ let $\delta>0$ be a number that is suitable for both continuations at $t$. Let $|s-t|<\delta$. Then $f_s=f_t$ and $g_s=g_t$ near $\gamma(s)$, and $\gamma(s)$ lies in the disc $D_t\cap E_t$. So $s\in T$ holds exactly if $f_t=g_t$ near $\gamma(s)$. By [[ana.complex.identity]] this holds exactly if $f_t=g_t$ on $D_t\cap E_t$, and this condition does not contain $s$. So either all these $s$ belong to $T$ or none. So $T$ and its complement are both open in $[0,1]$. As $[0,1]$ is connected and $0\in T$, we get $T=[0,1]$.
 
-  *Step 2.* Let $(f_t,D_t)$ be a continuation of $f$ along $\gamma$. There is $\varepsilon>0$ such that along each path $\beta$ with the same ends and $|\beta(t)-\gamma(t)|<\varepsilon$ for all $t$ there is a continuation of $f$, and all continuations along $\beta$ have the result $f_1$. For each $t$ let $\delta_t$ be as in the definition of a continuation. As $[0,1]$ is compact, there are $0=t_0<t_1<\cdots<t_m=1$ and $\tau_1,\ldots,\tau_m$ such that each $s\in[t_{j-1},t_j]$ satisfies $|s-\tau_j|<\delta_{\tau_j}$. Let $\Delta_j=D_{\tau_j}$ and $\varphi_j=f_{\tau_j}$. Then $\gamma([t_{j-1},t_j])\subseteq\Delta_j$, and $f_s=\varphi_j$ near $\gamma(s)$ for these $s$. In particular $\varphi_j=\varphi_{j+1}$ near $\gamma(t_j)$, and so on $\Delta_j\cap\Delta_{j+1}$. Moreover $\varphi_1=f$ near $\gamma(0)$ and $\varphi_m=f_1$ near $\gamma(1)$.
+  *Step 2.* If $(f_t,D_t)$ is a continuation of $f$ along $\gamma$, there is $\varepsilon>0$ such that along each path $\beta$ with the same ends and $|\beta(t)-\gamma(t)|<\varepsilon$ for all $t$ there is a continuation of $f$, and all continuations along $\beta$ have the result $f_1$. For each $t$ let $\delta_t$ be as in the definition of a continuation. As $[0,1]$ is compact, there are $0=t_0<t_1<\cdots<t_m=1$ and $\tau_1,\ldots,\tau_m$ such that each $s\in[t_{j-1},t_j]$ satisfies $|s-\tau_j|<\delta_{\tau_j}$. Let $\Delta_j=D_{\tau_j}$ and $\varphi_j=f_{\tau_j}$. Then $\gamma([t_{j-1},t_j])\subseteq\Delta_j$, and $f_s=\varphi_j$ near $\gamma(s)$ for these $s$. In particular $\varphi_j=\varphi_{j+1}$ near $\gamma(t_j)$, and so on $\Delta_j\cap\Delta_{j+1}$. Moreover $\varphi_1=f$ near $\gamma(0)$ and $\varphi_m=f_1$ near $\gamma(1)$.
 
   The sets $\gamma([t_{j-1},t_j])$ are compact. So there is $\varepsilon>0$ such that $\Delta_j$ contains every point whose distance from $\gamma([t_{j-1},t_j])$ is less than $\varepsilon$, for each $j$. Let $\beta$ be as described. Then $\beta([t_{j-1},t_j])\subseteq\Delta_j$. For $t_{j-1}<t<t_j$ let $g_t$ be $\varphi_j$ on a disc in $\Delta_j$ with the centre $\beta(t)$. For $t=t_j$ with $0<j<m$ let $g_t$ be $\varphi_j=\varphi_{j+1}$ on a disc in $\Delta_j\cap\Delta_{j+1}$, and for $t=0$ and $t=1$ let it be $\varphi_1$ and $\varphi_m$. This is a continuation of $f$ along $\beta$. Its result is $\varphi_m=f_1$ near $\gamma(1)$. By the first step every other continuation along $\beta$ has the same result.
 
@@ -49,7 +49,9 @@ steps:
   output: Part (a) holds.
   title: One path, one result
 - id: s2
-  output: Let $(f_t,D_t)$ be a continuation of $f$ along $\gamma$.
+  output: If $(f_t,D_t)$ is a continuation of $f$ along $\gamma$, there is $\varepsilon>0$ such that along each
+    path $\beta$ with the same ends and $|\beta(t)-\gamma(t)|<\varepsilon$ for all $t$ there is a continuation of
+    $f$, and all continuations along $\beta$ have the result $f_1$.
   title: Neighbouring paths
   after:
   - s1

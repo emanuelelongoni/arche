@@ -40,6 +40,10 @@ requires:
 - atom: ana.distributions.distribution
   capability: apply
   reason: Check the equation at the origin with test functions.
+relations:
+- relation: illuminates
+  target: ana.sobolev.interior-regularity
+  reason: The function has two square integrable derivatives, as that theorem says, and not two continuous ones.
 parts:
 - id: the-laplacian-away-from-the-origin
   title: The Laplacian away from the origin

@@ -44,7 +44,7 @@ lemma length_unit {n : ℕ} (x : Z n) : (unit n).wordLength x = len x := by
         exact ((unit n).wordLength_mul_le _ _).trans (by omega)
     conv_lhs => rw [product x]
     exact (sum _ _).trans (Finset.sum_le_sum fun i _ =>
-      Geometric.Growth.unitPower (unit n) i (x.toAdd i))
+      Geometric.Heisenberg.unitPower (unit n) i (x.toAdd i))
   · obtain ⟨w, hw, rfl⟩ := (unit n).exists_isGeodesic x
     rw [hw.eq]
     clear hw

@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If there is no conjugate point, $Q(\eta)>0$ for $\eta\ne0$. Let $w$ be the solution with $w(a)=\varepsilon>0$, $w'(a)=1$. For small $\varepsilon$ it is close to $u$ together with its derivative, by [[ana.contract.gronwall]]. As $u'>0$ near $a$ and $u>0$ on the rest of $[a,b]$, $w>0$ on $[a,b]$ for small $\varepsilon$. The formula above follows from $(Pw')'=Rw$. So $Q(\eta)=\int P\bigl(\eta'-\frac{w'}w\eta\bigr)^2dt\ge0$. If this is $0$, then $\eta'=\frac{w'}w\eta$, so $\frac\eta w$ is constant, and it is $0$ at $a$.
+  *Step 1.* If there is no conjugate point, $Q(\eta)>0$ for $\eta\ne0$. With $v=Pu'$ the equation is the linear system $u'=\frac vP$, $v'=Ru$. Its solutions exist on all of $[a,b]$: for a linear system with continuous coefficients the length $h$ in [[ana.contract.picard]] can be bounded below by a number that depends neither on the starting time nor on the starting value, if the radius $r$ is one more than the length of the starting vector. Let $w$ be the solution with $w(a)=\varepsilon>0$, $w'(a)=1$. For small $\varepsilon$ it is close to $u$ together with its derivative, by [[ana.contract.dependence]] for this system. As $u'>0$ near $a$ and $u>0$ on the rest of $[a,b]$, $w>0$ on $[a,b]$ for small $\varepsilon$. The formula above follows from $(Pw')'=Rw$. So $Q(\eta)=\int P\bigl(\eta'-\frac{w'}w\eta\bigr)^2dt\ge0$. If this is $0$, then $\eta'=\frac{w'}w\eta$, so $\frac\eta w$ is constant, and it is $0$ at $a$.
 
-  *Step 2.* If $c\in(a,b]$ is a conjugate point, $Q(\eta)\le0$ for some $\eta\ne0$. Let $\eta=u$ on $[a,c]$ and $0$ on $[c,b]$. Integration by parts gives $Q(\eta)=\int_a^c(Pu'^2+Ru^2)dt=\bigl[Pu'u\bigr]_a^c=0$. $\blacksquare$
+  *Step 2.* If $c\in(a,b]$ is a conjugate point, $Q(\eta)\le0$ for some $\eta\ne0$. Let $\eta=u$ on $[a,c]$ and $0$ on $[c,b]$. This is not $0$, as $u'(a)=1$. Integration by parts gives $Q(\eta)=\int_a^c(Pu'^2+Ru^2)dt=\bigl[Pu'u\bigr]_a^c=0$. $\blacksquare$
 
   *Remarks*
 
@@ -24,7 +24,10 @@ source:
 references: []
 proves: ana.variations.jacobi
 requires:
-- atom: ana.contract.gronwall
+- atom: ana.contract.picard
+  capability: apply
+  reason: Solve the linear equation on the whole interval.
+- atom: ana.contract.dependence
   capability: apply
   reason: Compare solutions with neighbouring starting values.
 parts:
@@ -41,3 +44,13 @@ steps:
 - id: s2
   output: If $c\in(a,b]$ is a conjugate point, $Q(\eta)\le0$ for some $\eta\ne0$.
   title: A conjugate point
+lean:
+  path: lean/Arche/Lessons/Variations/Jacobi.lean
+  declaration: Arche.Lessons.Variations.Jacobi.jacobi
+  scope: 'For a < b, P > 0 continuously differentiable and R continuous on [a,b]: the solution u of (Pu'')'' = Ru
+    with u(a) = 0, u''(a) = 1 exists on [a,b] and is unique there, and Q(η) > 0 for all η ≠ 0 with η(a) = η(b) =
+    0, continuous and continuously differentiable on each closed piece of a finite partition, if and only if u has
+    no zero in (a,b]. Step 1 takes the solution w with w(a) = ε, w''(a) = 1, compares it with u by Grönwall''s inequality
+    for the system of u and Pu'' (in JacobiSystem.lean), and completes the square; the equation η'' = (w''/w)η then
+    holds almost everywhere and η/w is constant. Step 2 is the solution cut off at the conjugate point. Of P only
+    the continuity is used. The remarks on Q(η) < 0 and on the sphere are not formalised.'

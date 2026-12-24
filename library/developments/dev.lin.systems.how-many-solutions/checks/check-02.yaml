@@ -1,0 +1,30 @@
+id: dev.lin.systems.how-many-solutions.check-02
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: grp.actions.eg-linear-equation-as-a-torsor
+capability: explain
+form: choice
+question: |-
+  Suppose that the system $Av = b$ has exactly one solution. Select everything that must then be true.
+choice:
+  multiple: true
+  options:
+  - "The system $Av = 0$ has only the solution $v = 0$."
+  - "For every right side $c$, the system $Av = c$ has exactly one solution."
+  - "For every right side $c$, the system $Av = c$ has at most one solution."
+  - "There are as many equations as unknowns."
+  answer: [0, 2]
+explanation: |-
+  There are as many solutions as elements of $N$. So $N$ has one element, which is $0$. Then no system with the same matrix has more than one solution.
+
+  But it may have none. Take the two equations $x = 0$ and $x = 0$ for one unknown. There is exactly one solution. With the right sides $0$ and $1$ there is none, and there are more equations than unknowns.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check02.lean
+  declaration: Arche.Developments.LinearSystems.Check02.certificate
+  scope: >-
+    For every field, every size and every matrix, exactly one solution for one right side implies options 1 and
+    3. Over every field the two equations x = 0, x = 0 for one unknown have exactly one solution, while options
+    2 and 4 fail for them.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

@@ -1,0 +1,22 @@
+id: geo.conics.tangent-chords
+kind: statement
+cluster: geo-conics
+status: draft
+title: Two tangent chords and the lengths between their ends
+gist: When two chords touch an inner circle in the same sense, the distances between their first ends and between
+  their last ends are proportional to sums of tangent lengths.
+body: |-
+  Let $S$ be a circle with the radius $R$, and let $D$ be a circle with the radius $r>0$ in the interior of $S$. For $P\in S$ let $t(P)>0$ be the length of the tangents from $P$ to $D$, measured from $P$ to the point of contact. So if $M$ is the centre of $D$, then $t(P)^2=|P-M|^2-r^2$.
+
+  Let $AB$ and $A'B'$ be two chords of $S$ that are tangent to $D$ and have $D$ on their left, if one goes from $A$ to $B$ and from $A'$ to $B'$. Then
+  $$\frac{|A-A'|}{t(A)+t(A')}=\frac{|B-B'|}{t(B)+t(B')}.$$
+
+  If $A'\ne A$ moves along $S$ to $A$, then $B'$ moves to $B$, and the ratio of the length of the small arc from $A$ to $A'$ to that of the arc from $B$ to $B'$ tends to $\frac{t(A)}{t(B)}$. For a fixed arc the ratio is in general a different number.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.euler-triangle
+  capability: recognise
+  reason: Know two circles with chords of the outer one that touch the inner one.

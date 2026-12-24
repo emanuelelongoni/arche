@@ -1,0 +1,91 @@
+id: top.knots.code.faces.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Colourings of the walks
+gist: Sets of edges with an even number of ends at each crossing are the same thing as colourings of the face walks
+  with two colours, if two colourings count as one when they differ by an exchange of the colours.
+body: |-
+  *The idea*
+
+  A set of edges that has an even number of ends at each crossing cuts the plane into black and white pieces. Each such set gives two colourings of the faces, one for each choice of the colours. There are $2^{n+1}$ such sets, and this tells how many faces there are.
+
+  *The argument*
+
+  Let $E$ be the set of the edges of $K$, and $W$ the set of its face walks. There are $4n$ ends and so $2n$ edges. Call a set $Z\subseteq E$ *even* if each crossing has an even number of ends that belong to edges of $Z$. The even sets form a vector space $\mathcal Z$ over $\mathbb F_2$ with the symmetric difference as addition.
+
+  *Step 1.* There are exactly $2^{n+1}$ even sets. They are given by $n$ linear equations in $2n$ unknowns, one equation for each crossing. Let $S$ be a set of crossings whose equations have the sum $0$. An edge occurs in this sum exactly if one of its ends lies at a crossing of $S$ and the other one does not. So there is no such edge, and as $K$ is connected, $S$ is empty or the set of all crossings. In the second case the sum is in fact $0$, because each edge has two ends. So the equations have the rank $n-1$, and $\dim\mathcal Z=2n-(n-1)=n+1$.
+
+  *Step 2.* For each even set $Z$ there is a function $f_Z:W\to\mathbb F_2$ such that the walks on the two sides of an edge $x$ have different values if $x\in Z$, and equal values if $x\notin Z$. The sides of the polygons cut at the crossings and corners give a finite set of segments that form the edges in $Z$. Each point of the plane is an end of an even number of them: at a corner of a polygon there are two, and at a crossing the number is even because $Z$ is even. Take $\pi$ from [[top.knots.code.parity]]. A face walk can be drawn as a path close to $K$ that does not meet $K$: it goes along an edge on one side of it, also around the corners of the polygon, and at a crossing it stays between two neighbouring ends. So $\pi$ has the same value at all corners of a walk, and this is the value of $f_Z$. The two sides of an edge $x$ belong to walks. By the two properties of $\pi$ their values differ exactly if $x\in Z$.
+
+  *Step 3.* $K$ has exactly $n+2$ face walks, and for any two different walks $u$ and $v$ there is an even set $Z$ with $f_Z(u)\ne f_Z(v)$. For a function $g:W\to\mathbb F_2$ let $\delta g$ be the set of the edges for which $g$ has different values on the two sides. This set is even: if one goes once around a crossing, one comes from corner to corner across each of the four ends, and the value of $g$ changes an even number of times. The map $\delta$ is linear. If $\delta g=\varnothing$, then $g$ has the same value at neighbouring corners of each crossing and along each edge. As $K$ is connected, $g$ is constant. So the kernel of $\delta$ consists of the two constant functions. By the second step $\delta f_Z=Z$, so $\delta$ is surjective onto $\mathcal Z$. Hence $|W|=\dim\mathcal Z+1=n+2$. Now let $g$ be the function with $g(u)=1$ and with the value $0$ at all other walks. Let $Z=\delta g$. Then $\delta(g-f_Z)=\varnothing$, so $g$ and $f_Z$ differ by a constant, and $f_Z(u)\ne f_Z(v)$.
+
+  *Step 4.* Two corners that can be joined by a path outside $K$ belong to the same walk, and the walks correspond to the components of $\mathbb R^2\setminus K$. If the corners belong to different walks $u$ and $v$, take $Z$ from the third step. The function $\pi$ of $Z$ has different values at the two corners. So each path between them meets an edge of $Z$, and this edge is a part of $K$. The corners of one walk lie in one component, because the walk itself can be drawn outside $K$. Each component contains a corner: go from one of its points straight towards $K$ until shortly before $K$ is reached for the first time. We can choose the direction such that this place is no crossing and no corner of a polygon. Then one is beside an edge, and along the edge one comes to a corner.
+
+  *Step 5.* The walks on the two sides of an edge are different. The set $E$ of all edges is even, because each crossing has four ends. So $f_E$ has different values on the two sides of each edge. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.code.faces
+requires:
+- atom: top.knots.code.faces
+  capability: read
+  reason: Know the three claims.
+- atom: top.knots.code.parity
+  capability: apply
+  reason: Colour the plane by a set of edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly $2^{n+1}$ even sets.
+  title: Count the even sets
+- id: s2
+  output: For each even set $Z$ there is a function $f_Z:W\to\mathbb F_2$ such that the walks on the two sides of
+    an edge $x$ have different values if $x\in Z$, and equal values if $x\notin Z$.
+  title: From an even set to a colouring
+- id: s3
+  output: $K$ has exactly $n+2$ face walks, and for any two different walks $u$ and $v$ there is an even set $Z$
+    with $f_Z(u)\ne f_Z(v)$.
+  title: From a colouring to an even set
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Two corners that can be joined by a path outside $K$ belong to the same walk, and the walks correspond
+    to the components of $\mathbb R^2\setminus K$.
+  title: Paths and walks
+  after:
+  - s3
+- id: s5
+  output: The walks on the two sides of an edge are different.
+  title: The two sides of an edge
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is connected.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The code comes from a diagram in the plane.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Knots/CodeFaces.lean
+  declaration: Arche.Lessons.Knots.CodeFaces.faces
+  scope: 'For a connected part K (an orbit of the monodromy group) of a TauCeti code with a drawing by polygons
+    in ℝ × ℝ (`CodeDrawing.Drawing`: different sides meet only at bends and crossings, and the four first sides
+    at a crossing form two lines, counterclockwise): (a) K has n+2 face walks; (b) points close enough to the crossings
+    in two corners of K are joined by a continuous path off K exactly if the corners belong to the same walk, and
+    each point off K is joined to a corner, so walks correspond to components; (c) the walks on the two sides of
+    an edge differ. The proof is that of the atom: the n equations have rank n-1, the even sets are coloured by
+    `CodeParity.parity`, the walks are drawn beside the sides, around the bends and through the corners, and δ from
+    colourings to even sets is counted; TauCeti supplies only the definitions, not its bound for the Euler characteristic.
+    Free circles are not part of a drawing, because the claims do not concern them, and the correspondence in (b)
+    is stated by these two properties and not as a bijection of sets. In the same file `isPlanar_of_drawing` adds
+    (a) over all parts: a code with a drawing satisfies TauCeti''s `IsPlanar`; `CodeKinkDrawing.drawing` shows that
+    the definition has an example.'

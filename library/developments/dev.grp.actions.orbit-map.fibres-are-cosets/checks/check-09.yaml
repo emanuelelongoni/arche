@@ -5,7 +5,7 @@ about:
 capability: explain
 form: choice
 question: |-
-  Let a monoid $M$ act on a set $X$, let $x \in X$ and $h \in M$, and write $M_x = \lbrace k \in M : k \cdot x = x \rbrace$ and $hM_x = \lbrace hk : k \in M_x \rbrace$. Each statement below is true when $M$ is a group. Select every one that remains true for every monoid action.
+  Let a monoid $M$ act on a set $X$: as for groups, $e \cdot x = x$ and $(gh) \cdot x = g \cdot (h \cdot x)$. Let $x \in X$ and $h \in M$, and write $M_x = \lbrace k \in M : k \cdot x = x \rbrace$ and $hM_x = \lbrace hk : k \in M_x \rbrace$. Each statement below is true when $M$ is a group. Select every one that remains true for every monoid action.
 choice:
   multiple: true
   options:
@@ -19,7 +19,7 @@ explanation: |-
 
   The second fails. Its proof for a group acts by $h^{-1}$. In the monoid $M = \lbrace \mathrm{id}, c_q, c_r \rbrace$ with $x = q$ and $h = c_q$, the identity satisfies $\mathrm{id} \cdot q = q = c_q \cdot q$ and does not lie in $c_q M_q = \lbrace c_q \rbrace$. The third fails. Its proof for a group cancels $h$. With $h = c_r$, both elements of $M_q$ are sent to $c_r$.
 
-  So without inverses a fibre contains a translate of the stabiliser and may be larger than it, and the translate may be smaller than the stabiliser. With inverses both become equalities, and the fibres have one size.
+  So without inverses a pile contains a translate of the stabiliser and may be larger than it, and the translate may be smaller than the stabiliser. With inverses both become equalities, and the piles have one size.
 lean:
   path: lean/Arche/Developments/OrbitMapFibres/Check09.lean
   declaration: Arche.Developments.OrbitMapFibres.Check09.certificate

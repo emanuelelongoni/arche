@@ -5,7 +5,7 @@ status: draft
 title: A line that winds around a torus
 gist: The exponentials of a line in the Lie algebra may form a subgroup that is not closed.
 body: |-
-  Let $T=\{\operatorname{diag}(e^{ix},e^{iy})\}$ and $\alpha$ irrational. The matrices $X_t=\operatorname{diag}(it,i\alpha t)$ form a line in the Lie algebra of $T$, and all commutators are $0$. The group $L=\{e^{X_t}:t\in\mathbb R\}$ is connected, but it is not closed. It contains the elements $\operatorname{diag}(1,e^{2\pi i\alpha m})$ with $m\in\mathbb Z$. These are infinitely many elements of a compact set, dense in $\{\operatorname{diag}(1,e^{iy})\}$, but $L$ contains only countably many elements with the first entry $1$. So the closure of $L$ is larger. It is $T$.
+  Let $T=\{\operatorname{diag}(e^{ix},e^{iy})\}$ and $\alpha$ irrational. The matrices $X_t=\operatorname{diag}(it,i\alpha t)$ form a line in the Lie algebra of $T$, and all commutators are $0$. The group $L=\{e^{X_t}:t\in\mathbb R\}$ is connected, but it is not closed. It contains the elements $\operatorname{diag}(1,e^{2\pi i\alpha m})$ with $m\in\mathbb Z$. These are infinitely many elements of a compact set, by [[nt.approx.kronecker]] dense in $\{\operatorname{diag}(1,e^{iy})\}$, but $L$ contains only countably many elements with the first entry $1$. So the closure of $L$ is larger. It is $T$.
 
   So not every subspace that is closed under commutators is the Lie algebra of a closed subgroup. One has to admit groups like $L$, with their own topology.
 source:
@@ -13,6 +13,16 @@ source:
   original: true
 references: []
 requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: See that the elements with the first entry 1 are dense in a circle.
 - atom: top.haar.closed-subgroups
   capability: read
   reason: Know that closed subgroups have Lie algebras.
+lean:
+  path: lean/Arche/Lessons/LieGroups/Winding.lean
+  declaration: Arche.Lessons.LieGroups.Winding.winding
+  scope: 'Every claim on the line of irrational slope: the commutators vanish, L is connected and not closed, its
+    elements with first entry 1 are the stated ones, infinitely many and dense in the circle, the closure of L is
+    T, and the line is not the Lie algebra of a closed subgroup. The closing remark on groups with their own topology
+    is not formalised.'

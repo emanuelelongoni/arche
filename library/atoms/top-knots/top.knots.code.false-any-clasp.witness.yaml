@@ -1,0 +1,59 @@
+id: top.knots.code.false-any-clasp.witness
+kind: witness
+cluster: top-knots
+status: draft
+title: Three walks instead of five
+gist: On a circle with one kink a clasp on the wrong side of a loop gives a code with too few face walks.
+body: |-
+  *The example*
+
+  Take a circle with one kink. It has one crossing $c$ and the edges $(c,0)-(c,1)$ and $(c,2)-(c,3)$. Let $p=(c,1)$, $p'=(c,0)$, $q=(c,3)$ and $q'=(c,2)$.
+
+  *Why it fails*
+
+  *Step 1.* The corners of $p'$ and $q$ belong to different face walks. We write $k$ for $(c,k)$. Then $w(0)=e(1)=0$, $w(1)=e(2)=3$, $w(2)=e(3)=2$ and $w(3)=e(0)=1$. So the walks are $\{0\}$, $\{1,3\}$ and $\{2\}$. The corner of $p'=0$ lies inside one loop, and the corner of $q=3$ lies outside of both loops.
+
+  *Step 2.* The new code is connected and has three crossings and only three face walks, so it does not belong to a diagram. We write $c_k,a_k,b_k$ for the ends. The new edges are $c_1-a_0$, $c_3-a_1$, $c_0-b_3$, $c_2-b_2$, $a_2-b_1$ and $a_3-b_0$. From $w(h)=e(r(h))$ one gets the cycles
+  $$c_0\to a_0\to c_3\to b_3\to a_3\to c_1\to b_2\to c_0,\qquad c_2\to a_1\to b_1\to c_2,\qquad a_2\to b_0\to a_2.$$
+  These are all twelve ends. By [[top.knots.code.faces]] a connected diagram with three crossings has five face walks. $\blacksquare$
+
+  *What is true*
+
+  If the corners of $p'$ and $q$ belong to the same face walk, the two edges lie at a common face and can be pushed over each other inside it. This is the condition in the clasp move.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: top.knots.code.false-any-clasp
+requires:
+- atom: top.knots.code.faces
+  capability: apply
+  reason: Know that a connected diagram with three crossings has five face walks.
+parts:
+- id: the-example
+  title: The example
+- id: why-it-fails
+  title: Why it fails
+- id: what-is-true
+  title: What is true
+steps:
+- id: s1
+  output: The corners of $p'$ and $q$ belong to different face walks.
+  title: The walks of the kinked circle
+- id: s2
+  output: The new code is connected and has three crossings and only three face walks, so it does not belong to
+    a diagram.
+  title: The new code
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Knots/CodeFalseClasp.lean
+  declaration: Arche.Lessons.Knots.CodeFalseClasp.falseAnyClasp
+  scope: 'The claim is stated for all codes with a polygonal drawing (`Drawing` of the same folder) and refuted.
+    As in the prose: the walks {0}, {1,3}, {2} of the circle with a kink, the corners of p'' and q in different
+    walks, the six new edges, the three explicit cycles of w on the twelve ends, connectedness of the new code,
+    exactly three walks, and hence no drawing, because a connected code with a drawing has n+2 walks (`CodeFaces`,
+    the certificate of top.knots.code.faces.proof). The steps are proved for all choices of the upper strands; that
+    the circle with a kink has a drawing is used for one of them (ε = 1) and comes from the explicit drawing in
+    `CodeKinkDrawing`. The new code is TauCeti''s `insertClasp`, whose six edges are the ones of (C). The remark
+    "What is true" is not formalised.'

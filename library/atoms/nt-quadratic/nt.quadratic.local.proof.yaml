@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. By [[nt.quadratic.representing]] $\langle a,b\rangle$ has the value $t$ exactly if $\langle a,b,-t\rangle$ is isotropic, so exactly if $(at,bt)_p=1$. We have $(at,bt)_p=(a,b)_p(a,t)_p(t,b)_p(t,t)_p$ and $(t,t)_p=(t,-1)_p$. So this is $(a,b)_p(t,-ab)_p$.
 
-  *Step 2.* Part (b) holds. The form $\langle a,b,c\rangle$ has the value $t$ if some $x\ne0$ is a value of $\langle a,b\rangle$ and of $\langle t,-c\rangle$. By (a) this means
+  *Step 2.* Part (b) holds. The form $\langle a,b,c\rangle$ has the value $t$ if some $x\ne0$ is a value of $\langle a,b\rangle$ and of $\langle t,-c\rangle$: then $\langle a,b,c,-t\rangle$ is isotropic, and [[nt.quadratic.representing]] applies. By (a) this means
   $$(x,-ab)_p=(a,b)_p,\qquad(x,tc)_p=(t,-c)_p.$$
   As functions of the class of $x$ the left sides are homomorphisms to $\{1,-1\}$. As $t\not\sim-abc$, we have $-ab\not\sim tc$, so by [[nt.quadratic.formulas]] they are different. If neither is trivial, each pair of signs occurs. If $-ab\sim1$, the first right side is $(a,-a)_p=1$, and if $tc\sim1$, the second one is $(t,-t)_p=1$. So there is a solution in all cases. The second claim follows: $\langle a,b,c,e\rangle$ is isotropic if $-e\not\sim-abc$.
 
@@ -27,6 +27,9 @@ source:
 references: []
 proves: nt.quadratic.local
 requires:
+- atom: nt.quadratic.representing
+  capability: apply
+  reason: Change between values and zeros of forms.
 - atom: nt.quadratic.formulas
   capability: apply
   reason: Find numbers with prescribed symbols.
@@ -58,3 +61,12 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Classification.lean
+  declaration: Arche.Lessons.QuadraticForms.Classification.localForms
+  scope: 'All four parts over ℚ_p for every prime, 2 included: values of binary and ternary forms, zeros in four
+    variables with a determinant that is not a square, zeros in at least five variables, and the classification
+    by number of variables, determinant modulo squares and Hasse invariant. The determinant and the Hasse invariant
+    of a form are those of any diagonal form isometric to it. The steps follow the prose (Local.lean and Classification.lean);
+    for the common value in at least three variables the certificate uses three classes modulo squares (1, p and
+    a unit that is not a square) where the prose says that there are at least four.'

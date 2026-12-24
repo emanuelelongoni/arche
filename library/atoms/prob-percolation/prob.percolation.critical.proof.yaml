@@ -43,3 +43,12 @@ steps:
   title: Zero or one
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Percolation/Critical.lean
+  declaration: Arche.Lessons.Percolation.Critical.critical
+  scope: 'Both parts and the critical value, for a connected graph with countably many vertices; that the graph
+    is infinite and the degrees are finite is not needed. The critical value is the supremum of the p for which
+    there is almost surely no infinite cluster. The steps are those of the prose: independent uniform numbers on
+    the edges give all p at once; a path with k edges gives the factor p^k; closing one edge leaves an infinite
+    part of an infinite cluster, so finitely many edges do not matter, and the zero-one law of the library is applied
+    after the edges have been numbered. The events are proved to be measurable in Shared.lean.'

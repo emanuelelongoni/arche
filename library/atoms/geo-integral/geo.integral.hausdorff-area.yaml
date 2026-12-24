@@ -1,0 +1,28 @@
+id: geo.integral.hausdorff-area
+kind: statement
+cluster: geo-integral
+status: draft
+title: Area by coverings
+gist: The two-dimensional Hausdorff measure measures curved surfaces, and on planes it is a fixed multiple of the
+  usual area.
+body: |-
+  Let $H^2$ be the two-dimensional Hausdorff measure of subsets of $\mathbb R^3$. A plane in $\mathbb R^3$ carries the usual area $\lambda$ of its Borel sets, which one gets from $\mathbb R^2$ by a map that keeps all distances.
+
+  (a) $H^2$ is a measure on the Borel sets of $\mathbb R^3$.
+
+  (b) There is a number $c$ with $0<c<\infty$ such that $H^2(E)=c\,\lambda(E)$ for every plane and every Borel set $E$ in this plane.
+
+  For every set $E\subseteq\mathbb R^3$ we call $\alpha(E)=\frac1cH^2(E)$ the *area* of $E$. So $\alpha$ agrees with the usual area on every plane, and it is also defined for curved surfaces.
+
+  (c) Let $E\subseteq\mathbb R^3$, $q\ge0$ and $f:E\to\mathbb R^3$ with $|f(x)-f(y)|\le q|x-y|$ for all $x,y\in E$. If $\alpha(E)<\infty$, then $\alpha(f(E))\le q^2\alpha(E)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fractals.measure
+  capability: read
+  reason: Know the Hausdorff measure $H^2$.
+- atom: ana.measure.space
+  capability: read
+  reason: Know what a measure on the Borel sets is.

@@ -1,0 +1,29 @@
+id: grp.braids.polynomial-symmetry
+kind: statement
+cluster: grp-braids
+status: draft
+title: The Alexander polynomial is symmetric
+gist: The polynomial of a closed braid does not change, up to sign and a power of the variable, if the variable
+  is replaced by its inverse.
+body: |-
+  Let $n\ge1$ and $\beta\in B_n$, let $e=e(\beta)$ be the exponent sum, and let $P_\beta(t)=P_\beta\in\mathbb Z[t,t^{-1}]$ be as in [[grp.braids.burau]].
+
+  (a) $P_\beta(t^{-1})=(-1)^{e+n-1}\,t^{\,n-1-e}\,P_\beta(t)$.
+
+  (b) $P_{\beta^{-1}}(t)=(-1)^{e+n-1}\,t^{-e}\,P_\beta(t)$.
+
+  (c) If the permutation $p(\beta)$ is a cycle of length $n$, that is, if the closed braid has one component, then $P_\beta(1)=1$. Otherwise $P_\beta(1)=0$.
+
+  So for a knot $P_\beta$ is never $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.burau
+  capability: read
+  reason: Know the element $P_\beta$ and the exponent sum.
+relations:
+- relation: contrasts-with
+  target: grp.braids.jones
+  reason: The Jones polynomial can change if the variable is replaced by its inverse.

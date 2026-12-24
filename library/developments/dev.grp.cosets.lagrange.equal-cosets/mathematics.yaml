@@ -1,0 +1,104 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The opening, and the note on choices in "When the group is infinite"'
+  claim: >-
+    The translates of 3Z in Z are exactly 3Z, 1 + 3Z and 2 + 3Z. They are different, no two of them overlap, and
+    together they are Z. Translation by 3 leaves each of them as it is. Both {0, 1, 2} and {0, 1, -1} contain
+    exactly one element of each.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim1.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim1.certificate
+    scope: >-
+      Proves that the set of all translates of 3Z consists of the three sets, that these are different and disjoint in
+      pairs with union Z, that adding 3 leaves each as it is, and that {0, 1, 2} and {0, 1, -1} contain exactly one
+      element of each.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The opening, the example of S_3, with the note on right cosets'
+  claim: >-
+    In S_3, with products taken from right to left, let H = {e, (1 2)}. Then eH = (1 2)H = {e, (1 2)}, (1 3)H =
+    (1 2 3)H = {(1 3), (1 2 3)} and (2 3)H = (1 3 2)H = {(2 3), (1 3 2)}. The set of the right cosets of H is
+    not the set of the left cosets.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim2.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim2.certificate
+    scope: >-
+      The points are numbered 0, 1, 2 in Lean, and products are taken from right to left. Proves that H is a subgroup
+      and the six equations for its left cosets, and that the set of the right cosets differs from the set of the left
+      cosets.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The sizes are the easy half, and the question to think about in "From a relation"'
+  claim: >-
+    In Z/4 let S = {0, 1, 2}. The four translates a + S are pairwise different and have three elements each. The
+    sets S and 1 + S share exactly 1 and 2. In the relation a ~ b when a + S = b + S, which is an equivalence
+    relation, each class is a single point.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim3.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim3.certificate
+    scope: >-
+      Proves that different a give different translates with three elements each, that S and 1 + S share exactly 1 and
+      2, that a + S = b + S is an equivalence relation, and that each of its classes is a single point.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'When are two cosets the same?, the question to think about'
+  claim: >-
+    Let S be a subset of a group G that contains e. Then S is a subgroup exactly when any two translates gS and
+    g'S that have a common element are equal.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim4.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim4.certificate
+    scope: >-
+      The whole claim, for every group and every subset S that contains e.
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'The relation you will usually meet'
+  claim: >-
+    Let H be a subset of a group and let a ~ b mean that a^(-1)b is in H. The set of all b with a ~ b is aH. If
+    e is in H, the relation is reflexive. If H contains the inverses of its elements, it is symmetric. If H is
+    closed under products, it is transitive.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim5.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim5.certificate
+    scope: >-
+      The four parts for every group and every subset H. Each property of the relation is proved from its own
+      condition alone.
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'The relation you will usually meet, at the end'
+  claim: >-
+    In Z let N be the set of the non-negative integers. For all a < b the translate b + N is strictly contained
+    in a + N. If H is a subgroup of a group and aH is contained in bH, then aH = bH.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim6.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim6.certificate
+    scope: >-
+      Proves the strict inclusion for all integers a < b. For every subgroup of every group, proves that a coset that
+      lies in another one is equal to it.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m7
+  place: 'When the group is infinite, at the end, and Problems'
+  claim: >-
+    There are bijections from 2Z to 3Z and from Z to 2Z, but 2Z has index 2 in Z and 3Z has index 3. For a
+    subgroup H of a group and elements a, b one has Ha = Hb exactly when a b^(-1) is in H.
+  lean:
+    path: lean/Arche/Developments/LagrangeEqualCosets/Claim7.lean
+    declaration: Arche.Developments.LagrangeEqualCosets.Claim7.certificate
+    scope: >-
+      Proves that there are the two bijections and that the indices are 2 and 3. Proves the criterion for right cosets
+      for every subgroup of every group.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

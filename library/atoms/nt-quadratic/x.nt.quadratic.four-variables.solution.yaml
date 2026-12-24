@@ -19,10 +19,6 @@ source:
   original: true
 references: []
 solves: x.nt.quadratic.four-variables
-requires:
-- atom: nt.quadratic.formulas
-  capability: apply
-  reason: Check the example for the prime two.
 parts:
 - id: answer
   title: The answer
@@ -35,3 +31,9 @@ steps:
 - id: s2
   output: For $p=2$ the equation $x^2+y^2+z^2+w^2=0$ has only the zero solution.
   title: The prime two
+lean:
+  path: lean/Arche/Lessons/QuadraticForms/Exercises.lean
+  declaration: Arche.Lessons.QuadraticForms.Exercises.fourVariables
+  scope: For every odd prime p and every integer u that is not a square modulo p, the form x²-uy²-pz²+puw² has only
+    the zero solution over ℚ_p, because the exponents of p in its two halves have different parity. For p = 2 the
+    sum of four squares has only the zero solution over ℚ_2, by the squares 0, 1 and 4 modulo 8.

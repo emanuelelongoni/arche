@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* We have $V_m\otimes V_n\cong\bigoplus_{k=0}^nV_{m+n-2k}$. The character of the tensor product is the product. For $0<\theta<\pi$
   $$\chi_m\chi_n=\frac{e^{i(m+1)\theta}-e^{-i(m+1)\theta}}{2i\sin\theta}\sum_{k=0}^ne^{i(n-2k)\theta}=\sum_{k=0}^n\frac{\sin(m+n-2k+1)\theta}{\sin\theta}.$$
-  For the second equation replace $k$ by $n-k$ in the part with $e^{-i(m+1)\theta}$. All indices $m+n-2k$ are at least $m-n\ge0$. By [[top.haar.orthogonality]] representations with equal characters are isomorphic.
+  For the second equation replace $k$ by $n-k$ in the part with $e^{-i(m+1)\theta}$. All indices $m+n-2k$ are at least $m-n\ge0$. Both characters are continuous, so they also agree at $\theta=0$ and $\theta=\pi$, and as class functions they agree on the whole group. By [[top.haar.orthogonality]] representations with equal characters are isomorphic.
 
   *Step 2.* The matrix $-1$ acts on $V_n$ by $(-1)^n$. So $V_n$ is a representation of the quotient exactly if $n$ is even. $\blacksquare$
 source:
@@ -38,3 +38,12 @@ steps:
 - id: s2
   output: The matrix $-1$ acts on $V_n$ by $(-1)^n$.
   title: The quotient group
+lean:
+  path: lean/Arche/Lessons/Haar/ClebschGordan.lean
+  declaration: Arche.Lessons.Haar.ClebschGordan.clebschGordan
+  scope: 'Both parts, for the matrix group SU(2) and its action (ρ(g)P)(w)=P(wg) on homogeneous polynomials of degree
+    n (SuTwoModel.lean, SuTwoForms.lean): for m ≥ n an equivariant linear isomorphism of V_m⊗V_n with the direct
+    sum of the V_{m+n-2k}, 0 ≤ k ≤ n, and V_n factors through SU(2)/{±1} as a continuous representation exactly
+    for even n. As in the solution, the characters on the diagonal matrices are multiplied for 0<θ<π with k replaced
+    by n-k in one part, extended to 0 and π by continuity, and the certified theorem that equal characters give
+    isomorphic representations is used; -1 acts by (-1)^n.'

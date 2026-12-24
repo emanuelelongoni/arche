@@ -317,7 +317,7 @@ lemma card_ball (n : ℕ) : (Geometric.Amenable.ball gens n).card = gam n := by
     simp [Function.comp_def]
 
 /-- Step 5, part (c). -/
-lemma amenable : Geometric.Amenable.Amen Gam := by
+lemma amenable : Geometric.FreeNotAmenable.Amen Gam := by
   apply Geometric.Amenable.slowAmen gens
   intro δ hδ
   by_contra! h
@@ -343,7 +343,7 @@ theorem intermediate :
     let γ : ℕ → ℕ := fun n => {g | ∃ w : List L, w.length ≤ n ∧ (w.map gen).prod = g}.ncard
     Tendsto (fun n : ℕ => (γ n : ℝ) ^ (1 / (n : ℝ))) atTop (𝓝 1) ∧
     (¬ ∃ C D : ℝ, ∀ n : ℕ, 1 ≤ n → (γ n : ℝ) ≤ C * (n : ℝ) ^ D) ∧
-    Geometric.Amenable.Amen (Subgroup.closure {gen .a, gen .b, gen .c, gen .d}) := by
+    Geometric.FreeNotAmenable.Amen (Subgroup.closure {gen .a, gen .b, gen .c, gen .d}) := by
   intro γ
   have e : γ = gam := by
     funext n

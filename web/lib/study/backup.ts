@@ -31,7 +31,7 @@ const isText = (x: unknown): x is string => typeof x === "string";
 const isPts = (x: unknown): x is Pt[] => Array.isArray(x) && x.length > 0 && x.every((p) => Array.isArray(p) && p.length === 3 && p.every(isNumber));
 /** A place on this site, and nothing that a browser would take for another. */
 const isPlace = (x: unknown): x is string => isText(x) && /^\/(?![/\\])/.test(x);
-const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
+const isId = (x: unknown): x is string => isText(x) && (/^(board:[\w-]+|done:[\w-]+|answer:[\w.-]+(\/[\w.-]+)*)$/.test(x) || (/^(page|kept):/.test(x) && isPlace(x.slice(5))));
 const isHand = (x: unknown): x is Hand => isRaw(x) && isNumber(x.width) && isNumber(x.height) && Array.isArray(x.strokes) && x.strokes.every(isPts);
 const isAnswer = (x: unknown): x is Written => isRaw(x) && isText(x.source) && (x.hand === null || isHand(x.hand));
 const isAsk = (x: unknown): x is Ask => isRaw(x) && isPlace(x.page) && (x.size === "line" || x.size === "short" || x.size === "proof") && (x.question === undefined || isText(x.question));

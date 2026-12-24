@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { DrillView } from "../../lib/drill";
-import { keep, type Logged } from "../../lib/study/drilled";
+import { keep, onDone, type Logged } from "../../lib/study/drilled";
 import { ask, DAY, MOST, type Belief } from "../../lib/study/known";
 import { answers, beliefOf, choose, due, questionFor, said, say, wayTo, type NextData, type NextReading, type Said } from "../../lib/study/next";
 import { Drill } from "../Drill";
@@ -146,10 +146,10 @@ export function Next({ data: d }: { data: NextData }) {
     load();
     // Another window, or the same page come back to.
     const seen = () => document.visibilityState === "visible" && load();
-    window.addEventListener("storage", load);
+    const off = onDone(load);
     document.addEventListener("visibilitychange", seen);
     return () => {
-      window.removeEventListener("storage", load);
+      off();
       document.removeEventListener("visibilitychange", seen);
     };
   }, [load]);
@@ -424,12 +424,16 @@ function Shown({ data: d, log }: { data: NextData; log: Logged[] }) {
 export function NextLine({ data: d }: { data: NextData }) {
   const [first, set] = useState<{ r: NextReading | null; back: number } | null>(null);
   useEffect(() => {
-    const s = said();
-    if (s.from === null) return set({ r: null, back: 0 });
-    const log = answers();
-    const b = beliefOf(d, log, s);
-    const [i] = choose(d, b, log, s, Date.now());
-    set({ r: i === undefined ? null : d.readings[i], back: due(d, b, log, Date.now()).length });
+    const look = () => {
+      const s = said();
+      if (s.from === null) return set({ r: null, back: 0 });
+      const log = answers();
+      const b = beliefOf(d, log, s);
+      const [i] = choose(d, b, log, s, Date.now());
+      set({ r: i === undefined ? null : d.readings[i], back: due(d, b, log, Date.now()).length });
+    };
+    look();
+    return onDone(look);
   }, [d]);
   return (
     <section className="next__line">

@@ -122,10 +122,13 @@ An ideal has to stand multiplication by the whole ring around it. If the ring gr
 
 The map $r \mapsto r + I$ from $R$ to $R/I$ misses nothing. So ideals can travel in both directions, and we can find all ideals of $R/I$ by looking at $R$.
 
-Going down, an ideal $J$ of $R$ that contains $I$ becomes the set $J/I$ of the cosets $j + I$ with $j$ in $J$. Going up, an ideal of $R/I$ becomes the set of all elements that lie in one of its cosets, and this contains $I$.
+[Going down][^levels], an ideal $J$ of $R$ that contains $I$ becomes the set $J/I$ of the cosets $j + I$ with $j$ in $J$. Going up, an ideal of $R/I$ becomes the set of all elements that lie in one of its cosets, and this contains $I$.
+
+[^levels]: ![levels]
+  Above the ideals of $R$ that contain $I$, and below the ideals of $R/I$.
 
 :::pause
-Go down with $J$ and come up again. Why do you get $J$, and nothing more? What if you start below?
+Go down with $J$ and come up again. Why do you get $J$, and nothing more? What do you get if you start with an ideal of $R/I$, go up, and then down?
 +++
 What comes up are the $r$ whose coset is $j + I$ for some $j$ in $J$. Then $r - j$ lies in $I$, and $I$ is contained in $J$. So $r$ lies in $J$.
 
@@ -155,10 +158,10 @@ So it does not matter in how many steps things are set equal to zero.
 
 An ideal is closed under sums and products. Is it a ring by itself? If it is not the whole ring, it does not contain $1$. One might think that this settles the matter.
 
-:::atom ring.maps.false-no-identity | Another one
+:::atom ring.maps.false-no-identity | An ideal with its own identity
 *"If $I \subseteq J$ are ideals of $R$ and $J$ is not all of $R$, then no element of $J/I$ acts as an identity on $J/I$."*
 
-In $\mathbb{Z}/6$ take $J = \lbrace 0, 3 \rbrace$ and $I = \lbrace 0 \rbrace$. Here $3 \cdot 3 = 9 = 3$ and $3 \cdot 0 = 0$. So $3$ acts as an identity on $J$, although it is not the identity of $\mathbb{Z}/6$.
+This is false already for $I = \lbrace 0 \rbrace$, when $J/I$ is just $J$. In $\mathbb{Z}/6$ take $J = \lbrace 0, 3 \rbrace$. Here $3 \cdot 3 = 9 = 3$ and $3 \cdot 0 = 0$. So $3$ acts as an identity on $J$, although it is not the identity of $\mathbb{Z}/6$.
 :::
 
 ## A subring in the quotient
@@ -194,7 +197,7 @@ The sum of two ideals is an ideal. Here one of the two is only a subring.
 In the ring $\mathbb{Z} \times \mathbb{Z}$ of pairs let $A$ consist of the pairs $(a, a)$, and let $I = \lbrace (0, 0) \rbrace$. Then $A + I = A$. It contains $(1, 1)$, but not $(1, 0) \cdot (1, 1) = (1, 0)$.
 :::
 
-One can see at once when it does hold. The sum $A + I$ contains $1$, and an ideal that contains $1$ is the whole ring. So $A + I$ is an ideal only if it is all of $R$.
+When does it hold? The sum $A + I$ contains $1$, and an ideal that contains $1$ is the whole ring. So $A + I$ is an ideal exactly when it is all of $R$.
 
 ## What to take with you
 
@@ -206,7 +209,5 @@ One can see at once when it does hold. The sum $A + I$ contains $1$, and an idea
 ## Problems
 
 ::problem x.ring.maps.preimages
-
-::problem x.ring.quotient.order
 
 ::problem x.ring.quotient.kx

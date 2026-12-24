@@ -27,3 +27,16 @@ or proof there changed.
   not against the whole library. Exit code 0, and the axioms are among the three standard ones.
 
 Run by Opus 5.6.
+
+## Two records renewed after a change of wording, 24 December 2026
+
+The records of `cat.cancel.injective.proof` and `cat.cancel.surjective.proof` went stale because lane w3 of
+the first words gave the two statements a title and a gist and wrote them as full sentences. The claims
+are the same: monic means injective, and epic means surjective, among sets. No proof changed.
+
+- Commit: `c1e88d54c1e443bdf7432326868e33b4d07c0dae`.
+- Comparison: the new wording was read against `monoSet` and `epiSet`, which say the same.
+- Test: `tests/cancellation.lean` was compiled with its line `import Arche` replaced by the module it tests, so
+  not against the whole library. Exit code 0, and the axioms are among the three standard ones.
+
+Run by Opus 5.6.

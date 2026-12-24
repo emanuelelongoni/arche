@@ -1,3 +1,10 @@
+import Arche.Lessons.FredholmDeterminant.CosineKernel
+import Arche.Lessons.FredholmDeterminant.Determinant
+import Arche.Lessons.FredholmDeterminant.FalseSections
+import Arche.Lessons.FredholmDeterminant.Function
+import Arche.Lessons.FredholmDeterminant.String
+import Arche.Lessons.FredholmDeterminant.TraceNorm
+import Arche.Lessons.FredholmDeterminant.Zero
 import Arche.Lessons.FredholmOperators.Alternative
 import Arche.Lessons.FredholmOperators.Atkinson
 import Arche.Lessons.FredholmOperators.Commutator

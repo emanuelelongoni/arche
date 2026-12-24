@@ -1,0 +1,25 @@
+id: ana.fredholm.trace
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: Trace class operators and their trace
+gist: Products of two Hilbert–Schmidt operators have a trace that does not depend on the basis and does not change
+  when factors are exchanged.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset. An operator $T$ on $H$ is a *trace class operator* if it is a finite sum of products $AB$ of two Hilbert–Schmidt operators.
+
+  (a) The trace class operators form a vector space. If $T$ is one, so are $AT$ and $TA$ for all operators $A$. They are compact, and all operators of finite rank are among them.
+
+  (b) Let $T$ be a trace class operator and $(e_i)$ an orthonormal basis. The series
+  $$\operatorname{tr}T=\sum_i\langle Te_i,e_i\rangle$$
+  converges absolutely, and its value does not depend on the basis. The *trace* $\operatorname{tr}$ is linear. If the image of $T$ is contained in a space $W$ of finite dimension, then $\operatorname{tr}T$ is the trace of the linear map $W\to W$ that is given by $T$.
+
+  (c) $\operatorname{tr}(AB)=\operatorname{tr}(BA)$ if $A$ and $B$ are Hilbert–Schmidt operators, and also if $A$ is a trace class operator and $B$ is any operator.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.hilbert-schmidt
+  capability: read
+  reason: Know Hilbert–Schmidt operators.

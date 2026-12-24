@@ -1,0 +1,30 @@
+id: ana.fredholm.hilbert-schmidt
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: Hilbert–Schmidt operators
+gist: The sum of the squared absolute values of all matrix entries does not depend on the orthonormal basis, and
+  for an integral operator it is the integral of the squared absolute value of the kernel.
+body: |-
+  Let $H$ be a Hilbert space with a countable dense subset, and let $T$ be an operator on $H$.
+
+  (a) The sum $\sum_i\|Te_i\|^2\in[0,\infty]$ is the same for all orthonormal bases $(e_i)$ of $H$, and it is the same for $T^*$. If it is finite, $T$ is called a *Hilbert–Schmidt operator*, and $\|T\|_2=\bigl(\sum_i\|Te_i\|^2\bigr)^{1/2}$.
+
+  (b) Let $T$ be a Hilbert–Schmidt operator. Then $\|T\|\le\|T\|_2$, and $T$ is compact. If $A$ and $B$ are operators, $\|ATB\|_2\le\|A\|\,\|T\|_2\,\|B\|$. The Hilbert–Schmidt operators form a vector space with the norm $\|\cdot\|_2$, and it contains the operators of finite rank.
+
+  (c) Let $k\in L^2([0,1]\times[0,1])$, and let $(Tf)(s)=\int_0^1k(s,t)f(t)\,dt$ on $L^2([0,1])$. Then $\|T\|_2=\|k\|_2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.orthonormal
+  capability: read
+  reason: Know orthonormal bases.
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know operators and adjoints.
+relations:
+- relation: illuminates
+  target: ana.hilbert.integral-operators
+  reason: There the operator is shown to be compact with a bound for its norm. Here an equality is added.

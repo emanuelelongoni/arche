@@ -1,0 +1,61 @@
+id: geo.affine.grouping.proof
+kind: proof
+cluster: geo-affine
+status: draft
+title: Compute all averages from one origin
+gist: From a common origin the two sides are the same sum with other brackets.
+body: |-
+  *The idea*
+
+  Choose one origin $O$ for all the averages that occur. Then only a sum of vectors has to be bracketed in another way.
+
+  *The argument*
+
+  *Step 1.* The weights $\frac{\lambda_i}{\mu_j}$ with $i\in I_j$ have the sum $1$, and so have $\mu_1,\ldots,\mu_k$. The first sum is $\frac{\mu_j}{\mu_j}$. The second one is the sum of all $\lambda_i$, because each index lies in exactly one of the sets $I_j$. So all the averages in the statement are defined.
+
+  *Step 2.* The two sides are equal. Choose a point $O$. By definition $M_j-O=\sum_{i\in I_j}\frac{\lambda_i}{\mu_j}(P_i-O)$, and so $\mu_j(M_j-O)=\sum_{i\in I_j}\lambda_i(P_i-O)$. Add these equations over all $j$. This gives
+  $$\sum_j\mu_j(M_j-O)=\sum_i\lambda_i(P_i-O).$$
+  Add both sides to $O$. $\blacksquare$
+
+  *Remarks*
+
+  If the weights of a group have the sum $0$, the group has no average. It then contributes a vector: the sum of the $\lambda_i(P_i-O)$ over this group does not depend on $O$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: geo.affine.grouping
+requires:
+- atom: geo.affine.average
+  capability: apply
+  reason: Compute every average from the same origin.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The weights $\frac{\lambda_i}{\mu_j}$ with $i\in I_j$ have the sum $1$, and so have $\mu_1,\ldots,\mu_k$.
+  title: The weights are allowed
+- id: s2
+  output: The two sides are equal.
+  title: Compare the two sides
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sum of the $\lambda_i$ is $1$.
+  used_in:
+  - s1
+- hypothesis: No $\mu_j$ is $0$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/G1Affine/Averages.lean
+  declaration: Arche.Lessons.First.G1Affine.Averages.grouping
+  scope: The groups are non-empty, disjoint index sets that cover all indices, with non-zero sums of weights. Step
+    1 (all weights have the sum 1) and Step 2 (the two averages are equal, computed from one common origin) are
+    both in the conclusion. The remark on groups with the sum 0 is not formalised.

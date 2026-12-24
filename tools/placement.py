@@ -45,15 +45,17 @@ def check(root=ROOT):
     errors, thin = [], []
     readings, known = plan(root), drills(root)
     background = set(load(root / "library/drills/background.yaml"))
-    for f in sorted((root / "library/placement").glob("*.yaml")):
-        asked = load(f)["readings"]
-        seen = {}
+    files = {f.name: load(f)["readings"] for f in sorted((root / "library/placement").glob("*.yaml"))}
+    everywhere = [r for asked in files.values() for r in asked]
+    errors += [f"{r}: in two files" for r in sorted({r for r in everywhere if everywhere.count(r) > 1})]
+    seen = {}
+    for asked in files.values():
         for r, questions in asked.items():
             if r not in readings:
                 errors.append(f"{r}: the plan has no such reading")
                 continue
             for n in readings[r]["needs"]:
-                if n not in asked:
+                if n not in everywhere:
                     errors.append(f"{r}: needs {n}, which has no questions")
             if len(questions) < 2:
                 thin.append(r)
@@ -117,9 +119,9 @@ def check_steps(root=ROOT):
     """The errors, and the steps that a page written since has made superfluous. The site leaves those out."""
     errors, stale = [], []
     readings, background = plan(root), set(load(root / "library/drills/background.yaml"))
+    asked = {r for f in (root / "library/placement").glob("*.yaml") for r in load(f)["readings"]}
+    seen = set()
     for f in sorted((root / "library/placement/steps").glob("*.yaml")):
-        asked = load(root / "library/placement" / f.name)["readings"]
-        seen = set()
         kinds = load(f)
         for k in set(kinds) - {"deepen", "expand"}:
             errors.append(f"steps/{f.name}: {k} is no kind of step")

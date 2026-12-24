@@ -3,6 +3,11 @@ title: Rings
 shape: A tree whose trunk divides where commutativity is given up. A ring is known through its ideals first, then through
   its modules.
 treatises:
+  - id: rings-first-words
+    title: First words
+    about: Rings, modules, polynomials and prime ideals, from their definitions.
+    inquiries:
+      - id: ring-actions
   - id: arithmetic-of-rings
     title: Making, splitting, factoring
     about: 'The trunk: rings one can compute in.'
@@ -539,13 +544,8 @@ treatises:
               - top.sheaves.spec
               - geo.schemes.structure-sheaf
               - ring.maximal.separation
-            missing:
-              - kind: statement
-                what: The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets
-                why: The atlas's turn from ring to space. The library gives axioms and functions but not these three facts.
-              - kind: example
-                what: The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number
-                why: The picture a reader needs and cannot find.
+              - ring.primary.spectrum-topology
+              - ring.primary.eg-integer-polynomials
           - id: how-prime-ideals-treat-products
             question: How do prime ideals treat products and unions?
             role: tangent
@@ -660,25 +660,14 @@ treatises:
               - ring.chains.patterns
             nearby:
               - ring.chains.rank-example
-            missing:
-              - kind: proof
-                what: 'The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has
-                  the ascending one'
-                why: '`ring.chains.hopkins` states it and quotes the proof.'
           - id: what-replaces-prime-factorisation-for
             question: What replaces prime factorisation for an ideal that is not a product of primes?
             role: spine
             atoms:
               - ring.depth.associated
               - ring.comm.avoidance
-            missing:
-              - kind: statement
-                what: 'Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes
-                  and isolated components'
-                why: The reading's theorem. Only associated primes are in the library.
-              - kind: example
-                what: An ideal with two different minimal primary decompositions, $(x^2, xy)$
-                why: Shows what is not unique.
+              - ring.primary.decomposition
+              - ring.primary.eg-two-decompositions
           - id: how-chain-conditions-pass-between
             question: How do chain conditions pass between rings?
             role: tangent
@@ -863,10 +852,8 @@ treatises:
             role: spine
             atoms:
               - ring.depth.gorenstein
-            missing:
-              - kind: statement
-                what: Matlis duality over a complete local ring
-                why: The duality of dimension zero in general form; the reading has one theorem and needs the reason.
+              - ring.primary.injective-hull
+              - ring.primary.matlis
   - id: ideals-as-numbers
     title: Ideals as numbers
     about: Where elements fail to factor, ideals succeed.
@@ -930,18 +917,11 @@ treatises:
           - id: what-measures-failure-to-be-free
             question: What measures the failure to be free?
             role: spine
-            atoms: []
-            missing:
-              - kind: definition
-                what: The Grothendieck group $K_0$ of a ring
-                why: Named in the question and absent.
-              - kind: statement
-                what: $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$
-                why: Joins this inquiry to class groups.
-              - kind: statement
-                what: The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain
-                  by patching)
-                why: Says which projective modules must be free.
+            atoms:
+              - ring.projective.k-zero
+              - ring.projective.dedekind
+              - ring.projective.eg-minus-five
+              - ring.projective.polynomial-rings
   - id: machine
     title: Ideals by machine
     about: Existence theorems turned into procedures.
@@ -1045,17 +1025,19 @@ treatises:
       - id: modules-first
         question: What can a ring act on, and what do its actions say about it?
         readings:
-          - id: what-maps-quotients-modules
-            question: What are the maps and quotients of modules?
-            role: spine
+          - id: what-modules-know-of-ring
+            question: What do all modules together know of their ring?
+            role: bridge
+            joins:
+              - ring-actions
+              - morita
+              - factorise
             atoms:
-              - mod.kernel.image
-              - mod.kernel.quotient
-              - ring.seq.endomorphisms
-              - ring.seq.endomorphisms.examples
-              - ring.seq.endomorphisms.linear
-              - mod.free.coordinates
-              - mod.free.extension
+              - mod.first.natural
+              - ring.morita.centre
+              - ring.morita.theorem
+              - ring.morita.eg-matrices
+              - cat.abelian.freyd-mitchell
           - id: what-tensor-product-keep-what
             question: What does a tensor product keep, and what does it destroy?
             role: spine
@@ -1159,26 +1141,17 @@ treatises:
               - ring.noncomm.weyl
               - ring.lie.wintner
               - lin.charpoly.commutator
-            missing:
-              - kind: statement
-                what: Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and
-                  is not Artinian
-                why: ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent.
-              - kind: statement
-                what: 'Bernstein''s inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl
-                  algebra has dimension at least $n$'
-                why: First theorem about its modules.
+              - ring.ore.weyl-size
+              - ring.ore.dimension
+              - ring.ore.bernstein
       - id: ore
         question: When can fractions be formed without commutativity?
-        missing:
-          - kind: statement
-            what: 'The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left
-              ideals meet'
-            why: Nothing in the library touches this inquiry.
-          - kind: example
-            what: The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it
-            why: The two cases that make the condition visible.
-          - kind: statement
-            what: Goldie's theorem (statement, and the proof for prime rings)
-            why: What the condition becomes with zero divisors.
-        readings: []
+        readings:
+          - id: when-every-element-fraction
+            question: When is there a common multiple for every two denominators?
+            role: spine
+            atoms:
+              - ring.ore.condition
+              - ring.ore.eg-free-and-weyl
+              - ring.ore.goldie
+              - ring.ore.eg-triangular

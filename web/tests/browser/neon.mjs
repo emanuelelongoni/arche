@@ -17,10 +17,20 @@ const now = () => new Date().toISOString();
 const cookie = (value, age) => ({ "set-cookie": `${TOKEN}=${value}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${age}` });
 const tokenOf = (q) => q.headers.cookie?.match(/session_token=([^;]+)/)?.[1];
 
-/** A reply of Claude's as it is streamed: one text, which is the review in the form asked for. */
+/** What it "reads" in handwriting: the first line is what is reviewed below, and nothing may tell it the exercise. */
+const transcription = (ask, all) => {
+  const rows = Number(ask.at(-1).text.match(/1 to (\d+)/)?.[1]);
+  if (!rows || ask[0].type !== "image" || /@example|user-|fewer than six|below-six/.test(all)) return null;
+  const line = (n, text, other = "") => ({ rows: [n], text, unsure: !!other, other });
+  const said = [line(1, "In a group with 4 elements every element has order $2$"), line(2, "so $xy = yx$", "so $xy = y^x$"), line(3, "and we are done")];
+  return JSON.stringify({ lines: said.slice(0, rows) });
+};
+
+/** A reply of Claude's as it is streamed: one text, in the form asked for. */
 const claude = (body) => {
   const ask = body.messages[0].content;
   const all = JSON.stringify(body);
+  if (Array.isArray(ask)) return streamed(body, transcription(ask, all));
   // Nothing about the reader may be sent, and the exercise must have come from the library.
   const fit = !/@example|user-/.test(all) && ask.includes("fewer than six elements") && ask.includes("What any correct answer must establish");
   if (!fit) return [400, { type: "error", error: { type: "invalid_request_error", message: "not the request that was expected" } }];
@@ -28,10 +38,14 @@ const claude = (body) => {
     { kind: "error", quote: "every element  has order $2$", text: 'What of $\\mathbb{Z}/4$? <img src=x onerror="window.broken=1"> $\\kern-9999em x$ [a](javascript:window.broken=1)' },
     { kind: "gap", quote: "words that are not in the answer", text: "This is not shown." },
   ] : [];
+  return streamed(body, ask.includes("break the form") ? "{" : JSON.stringify({ remarks, judged: true }));
+};
+const streamed = (body, text) => {
+  if (!text) return [400, { type: "error", error: { type: "invalid_request_error", message: "not the request that was expected" } }];
   const events = [
     { type: "message_start", message: { id: "m", type: "message", role: "assistant", model: body.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 10, output_tokens: 1 } } },
     { type: "content_block_start", index: 0, content_block: { type: "text", text: "", citations: null } },
-    { type: "content_block_delta", index: 0, delta: { type: "text_delta", text: ask.includes("break the form") ? "{" : JSON.stringify({ remarks, judged: true }) } },
+    { type: "content_block_delta", index: 0, delta: { type: "text_delta", text } },
     { type: "content_block_stop", index: 0 },
     { type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { output_tokens: 20 } },
     { type: "message_stop" },

@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* If (b) holds, then (c) holds. Let $U$ be open for $d$ and $x\in U$. There is $r>0$ with $B(x,r)\subseteq U$, and by (b) some $s>0$ with $B'(x,s)\subseteq B(x,r)\subseteq U$. So $U$ is open for $d'$. The other direction is the same with the roles exchanged.
 
-  *Step 3.* If (c) holds, then (a) holds. Let $d'(x_n,x)\to0$ and $r>0$. The ball $B(x,r)$ is open for $d$, so it is open for $d'$, and it contains $B'(x,s)$ for some $s>0$. All late $x_n$ lie in $B'(x,s)$, so $d(x_n,x)<r$. Since $r$ was arbitrary, $d(x_n,x)\to0$. The other direction is the same.
+  *Step 3.* If (c) holds, then (a) holds. Let $d'(x_n,x)\to0$ and $r>0$. The ball $B(x,r)$ is open for $d$: if $d(y,x)<r$, the ball around $y$ with the radius $r-d(y,x)$ lies in it. So it is open for $d'$, and it contains $B'(x,s)$ for some $s>0$. All late $x_n$ lie in $B'(x,s)$, so $d(x_n,x)<r$. Since $r$ was arbitrary, $d(x_n,x)\to0$. The other direction is the same.
 
   *Step 4.* The function $d'=\min(d,1)$ is a distance with (b) and with the same Cauchy sequences as $d$. For the triangle inequality let $x,y,z\in X$. If $d(x,y)\ge1$ or $d(y,z)\ge1$, then $d'(x,y)+d'(y,z)\ge1\ge d'(x,z)$. Otherwise $d'(x,y)+d'(y,z)=d(x,y)+d(y,z)\ge d(x,z)\ge d'(x,z)$. The other laws are clear. For $r\le1$ the inequalities $d(x,y)<r$ and $d'(x,y)<r$ say the same. This gives (b), if one takes $s$ to be the smaller of $r$ and $1$. In the definition of a Cauchy sequence it is enough to consider $\varepsilon\le1$, so the Cauchy sequences are the same. $\blacksquare$
 source:

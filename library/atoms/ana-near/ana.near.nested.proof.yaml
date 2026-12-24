@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Two points $p,q$ that lie in all $A_n$ are equal. The distance $d(p,q)$ is at most the diameter of each $A_n$, and these tend to $0$.
 
-  *Step 3.* If (b) holds, then $X$ is complete. Let $(x_n)$ be a Cauchy sequence. Let $T_n=\{x_n,x_{n+1},\ldots\}$, and let $A_n$ be its *closure*, the set of all limits of sequences in $T_n$, which is the smallest closed set that contains $T_n$. The sets $A_n$ are nonempty and closed, and $A_n\supseteq A_{n+1}$. If all distances in $T_n$ are at most $\varepsilon$, then so are all distances in $A_n$, because the distance passes to the limit by [[ana.near.limits]]. So the diameters of the $A_n$ tend to $0$. Let $p$ be a point in all $A_n$. Then $d(x_n,p)$ is at most the diameter of $A_n$, and so $x_n\to p$. $\blacksquare$
+  *Step 3.* If (b) holds, then $X$ is complete. Let $(x_n)$ be a Cauchy sequence. Let $T_n=\{x_n,x_{n+1},\ldots\}$, and let $A_n$ be its *closure*, the set of all limits of sequences in $T_n$. These are the points $p$ for which every ball around $p$ meets $T_n$. The set $A_n$ is closed: if every ball around $p$ contains a point $q$ of $A_n$, it contains a small ball around $q$ and so a point of $T_n$, and $p\in A_n$. The sets $A_n$ are nonempty and closed, and $A_n\supseteq A_{n+1}$. If all distances in $T_n$ are at most $\varepsilon$, then so are all distances in $A_n$, because the distance passes to the limit by [[ana.near.limits]]. So the diameters of the $A_n$ tend to $0$. Let $p$ be a point in all $A_n$. Then $d(x_n,p)$ is at most the diameter of $A_n$, and so $x_n\to p$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true

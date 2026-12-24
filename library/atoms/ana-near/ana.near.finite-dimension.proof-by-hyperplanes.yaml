@@ -8,7 +8,7 @@ gist: By induction the span of the other basis vectors is complete and so closed
 body: |-
   *The idea*
 
-  A coordinate $t_i$ can be read off geometrically. It says how many times the vector $v$ is farther from the span of the other basis vectors than $b_i$ is. This works as soon as the distance of $b_i$ from that span is not $0$. The span has a smaller dimension, so an induction may assume that it is complete.
+  A coordinate $t_i$ can be read off geometrically. Its absolute value says how many times the vector $v$ is farther from the span of the other basis vectors than $b_i$ is. This works as soon as the distance of $b_i$ from that span is not $0$. The span has a smaller dimension, so an induction may assume that it is complete.
 
   *The argument*
 
@@ -26,7 +26,7 @@ body: |-
 
   *Remarks*
 
-  The argument uses only that the field of scalars has an absolute value and is complete. So it also holds over the $p$-adic numbers, and over complete fields in which bounded sequences need not have convergent subsequences.
+  The argument uses only that the field of scalars has an absolute value, which is a function $t\mapsto|t|$ with the laws known from $\mathbb R$ ([[nt.padic.absolute-value]]), and is complete. So it also holds over the $p$-adic numbers, and over complete fields in which bounded sequences need not have convergent subsequences.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -39,6 +39,10 @@ requires:
 - atom: ana.line.cauchy
   capability: apply
   reason: The scalars are complete.
+relations:
+- relation: illuminates
+  target: nt.padic.absolute-value
+  reason: The proof works over other complete fields with an absolute value.
 parts:
 - id: idea
   title: The idea

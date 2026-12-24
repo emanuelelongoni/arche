@@ -7,7 +7,7 @@ gist: A continuous function can have the height one and an area as small as one 
 body: |-
   Let $V=C([0,1])$ be the space of the continuous functions $[0,1]\to\mathbb R$, with
   $$\|f\|=\max_{0\le x\le1}|f(x)|,\qquad\|f\|'=\int_0^1|f(x)|\,dx.$$
-  Both are norms. For the second one note that a continuous function with $|f(x_0)|>0$ at some point is different from $0$ on an interval around it, so the integral is positive.
+  The maximum exists because $f$ is continuous on a closed interval, [[ana.cont.extreme]]. Both are norms. For the second one note that a continuous function with $|f(x_0)|>0$ at some point is different from $0$ on an interval around it, so the integral is positive.
 
   For $f_n(x)=x^n$ we have $\|f_n\|=1$ and $\|f_n\|'=\frac1{n+1}$. If $\|v\|\le C\|v\|'$ held for all $v$, then $1\le\frac C{n+1}$ for all $n\ge1$, which is impossible.
 
@@ -24,6 +24,9 @@ source:
 references: []
 refutes: ana.near.false-one-nearness
 requires:
+- atom: ana.cont.extreme
+  capability: apply
+  reason: A continuous function on a closed interval has a maximum.
 - atom: ana.near.false-one-nearness
   capability: read
   reason: Find a space where two norms disagree.

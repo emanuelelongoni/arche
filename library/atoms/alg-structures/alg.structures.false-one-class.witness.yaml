@@ -1,0 +1,30 @@
+id: alg.structures.false-one-class.witness
+kind: witness
+cluster: alg-structures
+status: draft
+title: A chain with three elements
+gist: The upper two elements of a chain can be glued without touching the least one.
+body: |-
+  Let $L=\{0,1,2\}$ with $0<1<2$. Here $x\wedge y$ is the smaller and $x\vee y$ the larger of two elements.
+
+  Let $\alpha$ be equality, and let $\beta$ have the classes $\{0\}$ and $\{1,2\}$. Then $\beta$ is a congruence: the map $L\to\{0,1\}$ with $0\mapsto0$ and $1,2\mapsto1$ preserves the order of the chain, so it takes the smaller of two elements to the smaller value and the larger to the larger, and $\beta$ is its kernel. Both $\alpha$ and $\beta$ have the class $\{0\}$ of the least element. They are different. The classes of $\beta$ have one and two elements.
+
+  *What is true*
+
+  If the operations include those of a group, one class determines all, and all have the same size. In a lattice one has to know all classes.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: alg.structures.false-one-class
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Check that two relations respect both operations of a lattice.
+- atom: alg.structures.one-class
+  capability: recognise
+  reason: It is the theorem that fails here, since a lattice has no operation that moves one element to another
+    and can be undone.
+parts:
+- id: what-is-true
+  title: What is true

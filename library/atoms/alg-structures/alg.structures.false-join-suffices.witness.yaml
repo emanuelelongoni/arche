@@ -1,0 +1,32 @@
+id: alg.structures.false-join-suffices.witness
+kind: witness
+cluster: alg-structures
+status: draft
+title: Two neighbouring pairs in a chain
+gist: A chain with three elements has two congruences that connect everything together, but its three elements cannot
+  fill a product with four.
+body: |-
+  Let $A$ be the lattice $0<1<2$. Let $\alpha$ have the classes $\{0,1\}$ and $\{2\}$, and let $\beta$ have the classes $\{0\}$ and $\{1,2\}$. Each is the kernel of a map onto the chain with two elements that preserves the order, and such a map between chains respects $\wedge$ and $\vee$. So both are congruences.
+
+  The intersection $\alpha\cap\beta$ is equality. A congruence that contains both relates $0$ to $1$ and $1$ to $2$, so it relates all elements. The hypotheses hold.
+
+  But $A$ has three elements and $A/\alpha\times A/\beta$ has four. The pair $([2]_\alpha,[0]_\beta)$ is not reached: this would need an element $b$ with $2\mathrel\alpha b\mathrel\beta0$, and the first condition gives $b=2$, the second $b=0$.
+
+  *Where the argument breaks*
+
+  From $2$ one reaches $0$ by a step of $\beta$ followed by a step of $\alpha$, but not in the other order. The two congruences do not permute. If any two congruences of $A$ permute, as they do for groups, rings and modules by [[alg.universal.malcev]], then $\alpha\circ\beta$ is the smallest congruence that contains both, and the claim is true.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: alg.structures.false-join-suffices
+requires:
+- atom: alg.structures.two-factors
+  capability: apply
+  reason: Surjectivity needs that one step of each congruence is enough.
+- atom: alg.universal.variety
+  capability: apply
+  reason: Check that two partitions of a chain are congruences.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks

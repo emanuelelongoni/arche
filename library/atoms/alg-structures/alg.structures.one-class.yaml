@@ -1,0 +1,26 @@
+id: alg.structures.one-class
+kind: statement
+cluster: alg-structures
+status: draft
+title: With a group underneath, one class is enough
+gist: In groups, rings and modules a congruence is known from the class of the neutral element, and all its classes
+  have the same size.
+body: |-
+  Let $A$ be an algebra whose operations include the product, the inverse and the neutral element $e$ of a group. Let $\alpha$ be a congruence on $A$ and $N=\{a\in A:a\mathrel\alpha e\}$.
+
+  (a) For all $a,b\in A$ we have $a\mathrel\alpha b$ if and only if $a^{-1}b\in N$. The class of $a$ is $aN=\{an:n\in N\}$. So $\alpha$ is determined by $N$, and $n\mapsto an$ is a bijection from $N$ to the class of $a$.
+
+  (b) Let $A=R$ be a ring with $1$ and its additive group. The sets $N$ that occur are exactly the two-sided ideals of $R$.
+
+  (c) Let $A=M$ be a module over a ring and its additive group. The sets $N$ that occur are exactly the submodules of $M$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use the definition of a congruence for rings and modules.
+- atom: grp.order.congruence-on-group
+  capability: recognise
+  reason: This is the case of a group alone, where the class of the neutral element is a normal subgroup.

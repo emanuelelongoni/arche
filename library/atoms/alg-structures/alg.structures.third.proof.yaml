@@ -1,0 +1,57 @@
+id: alg.structures.third.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Pull back along the projection
+gist: Congruences are kernels, so a congruence on the quotient is pulled back by composing with the projection.
+body: |-
+  *The argument*
+
+  Let $\pi:A\to A/\alpha$ be the projection.
+
+  *Step 1.* The relation $\beta/\alpha$ is well defined, and it is the kernel of a surjective homomorphism $q:A/\alpha\to A/\beta$. The projection $A\to A/\beta$ has the kernel $\beta\supseteq\alpha$. By the homomorphism theorem $q([a])=[a]_\beta$ defines a homomorphism, where $[a]_\beta$ is the class for $\beta$. Its kernel relates $[a]$ and $[b]$ exactly if $a\mathrel\beta b$. This is $\beta/\alpha$.
+
+  *Step 2.* The map $\beta\mapsto\beta/\alpha$ is a bijection onto the congruences of $A/\alpha$, and it preserves and reflects inclusion. Let $\gamma$ be a congruence on $A/\alpha$, and let $a\mathrel\beta b$ mean $\pi(a)\mathrel\gamma\pi(b)$. This $\beta$ is the kernel of the composite $A\to A/\alpha\to(A/\alpha)/\gamma$, so it is a congruence, and it contains $\alpha$. By definition $\beta/\alpha=\gamma$. So the map is surjective. All elements of $A/\alpha$ have the form $[a]$. So $\beta/\alpha\subseteq\beta'/\alpha$ says that $a\mathrel\beta b$ implies $a\mathrel{\beta'}b$ for all $a,b$, which is $\beta\subseteq\beta'$. In particular $\beta/\alpha=\beta'/\alpha$ implies $\beta=\beta'$.
+
+  *Step 3.* $(A/\alpha)/(\beta/\alpha)\cong A/\beta$. The homomorphism $q$ of Step 1 is surjective and has the kernel $\beta/\alpha$. By the homomorphism theorem the class of $[a]$ is sent to $[a]_\beta$ by an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.third
+requires:
+- atom: alg.structures.first
+  capability: apply
+  reason: Obtain a map from the quotient by a smaller congruence, and compute the quotient by its kernel.
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: A composite of homomorphisms is a homomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation $\beta/\alpha$ is well defined, and it is the kernel of a surjective homomorphism $q:A/\alpha\to
+    A/\beta$.
+  title: The congruence on the quotient
+- id: s2
+  output: The map $\beta\mapsto\beta/\alpha$ is a bijection onto the congruences of $A/\alpha$, and it preserves
+    and reflects inclusion.
+  title: The correspondence
+  after:
+  - s1
+- id: s3
+  output: $(A/\alpha)/(\beta/\alpha)\cong A/\beta$.
+  title: Two steps or one
+  after:
+  - s1
+hypotheses:
+- hypothesis: α and β are congruences
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: α is contained in β
+  used_in:
+  - s1
+  - s3

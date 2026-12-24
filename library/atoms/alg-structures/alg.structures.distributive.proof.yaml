@@ -1,0 +1,77 @@
+id: alg.structures.distributive.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Cut at one element
+gist: Taking the meet with an element and the join with it are two homomorphisms that together lose nothing, so
+  in an irreducible lattice one of them loses nothing.
+body: |-
+  *The argument*
+
+  Let $L$ be a distributive lattice, and for $a\in L$ let $m_a(x)=x\wedge a$ and $j_a(x)=x\vee a$.
+
+  *Step 1.* The maps $m_a$ and $j_a$ are homomorphisms $L\to L$. We have $(x\vee y)\wedge a=(x\wedge a)\vee(y\wedge a)$ by the distributive law and $(x\wedge y)\wedge a=(x\wedge a)\wedge(y\wedge a)$ in every lattice. For $j_a$ one uses the dual law.
+
+  *Step 2.* If $x\wedge a=y\wedge a$ and $x\vee a=y\vee a$, then $x=y$. Indeed
+  $$x=x\wedge(x\vee a)=x\wedge(y\vee a)=(x\wedge y)\vee(x\wedge a)=(x\wedge y)\vee(y\wedge a)=y\wedge(x\vee a)=y\wedge(y\vee a)=y.$$
+  So $\ker m_a\cap\ker j_a$ is equality.
+
+  *Step 3.* If $L$ is subdirectly irreducible, it has exactly two elements. By Step 2 for each $a$ one of the maps $m_a$ and $j_a$ is injective. If $m_a$ is injective, then $m_a(x\vee a)=a=m_a(a)$ gives $x\vee a=a$ for all $x$, so $a$ is the greatest element. If $j_a$ is injective, then $j_a(x\wedge a)=a=j_a(a)$ gives $x\wedge a=a$ for all $x$, so $a$ is the least element. Hence every element is the least or the greatest one, and $L$ has at most two elements. An algebra with at most one element is not subdirectly irreducible.
+
+  *Step 4.* A lattice with two elements is subdirectly irreducible. A set with two elements has only two equivalence relations. The one that is not equality is the least congruence different from equality.
+
+  *Step 5.* $L$ is isomorphic to a lattice of subsets of a set $S$. By Birkhoff's theorem $L$ is isomorphic to a subdirect product of subdirectly irreducible quotients $L_s$, $s\in S$, for some set $S$. A quotient of a distributive lattice is distributive, because the law passes to classes. So by Step 3 each $L_s$ has two elements, and as a lattice it is the chain $0<1$. This gives an injective homomorphism $L\to\{0,1\}^S$. Send a family $(x_s)$ of zeros and ones to the subset $\{s\in S:x_s=1\}$. The minimum of zeros and ones becomes the intersection, and the maximum the union. $\blacksquare$
+
+  *Remarks*
+
+  An equation between terms in $\wedge$ and $\vee$ that holds for the subsets of every set therefore holds in every distributive lattice. For $\{0,1\}$ alone it can be checked by a finite table.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.distributive
+requires:
+- atom: alg.structures.irreducible-pieces
+  capability: apply
+  reason: Represent a lattice by subdirectly irreducible quotients.
+- atom: grp.order.distributive-lattice
+  capability: apply
+  reason: The distributive law says that a meet with a fixed element respects joins, and its dual that a join with
+    it respects meets.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The maps $m_a$ and $j_a$ are homomorphisms $L\to L$.
+  title: Two homomorphisms
+- id: s2
+  output: If $x\wedge a=y\wedge a$ and $x\vee a=y\vee a$, then $x=y$.
+  title: Together they are injective
+  after:
+  - s1
+- id: s3
+  output: If $L$ is subdirectly irreducible, it has exactly two elements.
+  title: An irreducible distributive lattice has two elements
+  after:
+  - s1
+  - s2
+- id: s4
+  output: A lattice with two elements is subdirectly irreducible.
+  title: The chain with two elements is irreducible
+- id: s5
+  output: $L$ is isomorphic to a lattice of subsets of a set $S$.
+  title: Lattices of sets
+  after:
+  - s3
+hypotheses:
+- hypothesis: L is distributive
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  note: The lattice M₃ has no congruences except the two trivial ones, so it is subdirectly irreducible, and it
+    has five elements.

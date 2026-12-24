@@ -1,0 +1,50 @@
+id: alg.structures.two-factors.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Find an element with two given classes
+gist: Being hit by the map means that a class of one congruence meets a class of the other, and being hit once means
+  that they meet in one element.
+body: |-
+  *The argument*
+
+  *Step 1.* The map $h$ is a homomorphism, and it is injective exactly if $\alpha\cap\beta$ is equality. Its components are the projections to the classes, whose kernels are $\alpha$ and $\beta$. So $\ker h=\alpha\cap\beta$.
+
+  *Step 2.* The map $h$ is surjective exactly if $\alpha\circ\beta=A\times A$. Every element of $A/\alpha\times A/\beta$ has the form $([a]_\alpha,[c]_\beta)$ with $a,c\in A$. It is $h(b)$ exactly if $a\mathrel\alpha b$ and $b\mathrel\beta c$.
+
+  *Step 3.* The map $h$ is an isomorphism exactly if for all $a,c$ there is one and only one $b$ with $a\mathrel\alpha b\mathrel\beta c$. By Step 2 the elements $b$ with this property are the elements with $h(b)=([a]_\alpha,[c]_\beta)$. So the condition says that $h$ is bijective, and a bijective homomorphism is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.two-factors
+requires:
+- atom: alg.structures.product
+  capability: apply
+  reason: The map into the product is a homomorphism whose kernel is the intersection.
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: A bijective homomorphism is an isomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $h$ is a homomorphism, and it is injective exactly if $\alpha\cap\beta$ is equality.
+  title: Injectivity
+- id: s2
+  output: The map $h$ is surjective exactly if $\alpha\circ\beta=A\times A$.
+  title: Surjectivity
+- id: s3
+  output: The map $h$ is an isomorphism exactly if for all $a,c$ there is one and only one $b$ with $a\mathrel\alpha
+    b\mathrel\beta c$.
+  title: Both at once
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: α and β are congruences
+  used_in:
+  - s1
+  - s2
+  - s3

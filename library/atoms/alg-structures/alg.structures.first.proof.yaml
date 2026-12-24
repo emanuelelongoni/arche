@@ -1,0 +1,63 @@
+id: alg.structures.first.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: The same value on each class
+gist: A map that is constant on classes is a map on classes, and the operations have no choice but to follow.
+body: |-
+  *The argument*
+
+  *Step 1.* The relation $\ker f$ is a congruence, and each congruence $\alpha$ is the kernel of its projection $\pi$. Having the same value is an equivalence relation. If $f(a_i)=f(b_i)$ for all $i$, then $f(s(a_1,\ldots,a_n))=s(f(a_1),\ldots,f(a_n))=s(f(b_1),\ldots,f(b_n))=f(s(b_1,\ldots,b_n))$. And $\pi(a)=\pi(b)$ means that $a$ and $b$ have the same class.
+
+  *Step 2.* A homomorphism $\bar f$ with $\bar f\pi=f$ exists exactly if $\alpha\subseteq\ker f$, and it is given by $\bar f([a])=f(a)$. If it exists and $a\mathrel\alpha b$, then $f(a)=\bar f([a])=\bar f([b])=f(b)$. The equation $\bar f\pi=f$ leaves no choice for the values, since every class is a value of $\pi$. Now let $\alpha\subseteq\ker f$. Then $\bar f([a])=f(a)$ does not depend on the name of the class. It is a homomorphism:
+  $$\bar f(s([a_1],\ldots,[a_n]))=\bar f([s(a_1,\ldots,a_n)])=f(s(a_1,\ldots,a_n))=s(\bar f([a_1]),\ldots,\bar f([a_n])).$$
+  Its image is $f(A)$, because $\pi$ is surjective.
+
+  *Step 3.* If $\alpha\subseteq\ker f$, then $\bar f$ is injective exactly if $\alpha=\ker f$. Injectivity says that $f(a)=f(b)$ implies $[a]=[b]$, that is, $\ker f\subseteq\alpha$.
+
+  *Step 4.* The map $[a]\mapsto f(a)$ is an isomorphism from $A/\ker f$ to $f(A)$. For $\alpha=\ker f$ the homomorphism $\bar f$ is injective by Step 3 and has the image $f(A)$, which is a subalgebra of $B$. A bijective homomorphism is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.first
+requires:
+- atom: alg.structures.homomorphisms
+  capability: apply
+  reason: The image is a subalgebra, and a bijective homomorphism has a homomorphism as inverse.
+- atom: alg.structures.quotient
+  capability: apply
+  reason: The classes of a congruence form an algebra, and the projection is a homomorphism.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The relation $\ker f$ is a congruence, and each congruence $\alpha$ is the kernel of its projection $\pi$.
+  title: Kernels are congruences
+- id: s2
+  output: A homomorphism $\bar f$ with $\bar f\pi=f$ exists exactly if $\alpha\subseteq\ker f$, and it is given
+    by $\bar f([a])=f(a)$.
+  title: Passing to the classes
+  after:
+  - s1
+- id: s3
+  output: If $\alpha\subseteq\ker f$, then $\bar f$ is injective exactly if $\alpha=\ker f$.
+  title: Injectivity
+  after:
+  - s2
+- id: s4
+  output: The map $[a]\mapsto f(a)$ is an isomorphism from $A/\ker f$ to $f(A)$.
+  title: The image
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+  - s2
+- hypothesis: α is a congruence
+  used_in:
+  - s2

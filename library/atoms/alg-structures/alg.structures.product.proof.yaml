@@ -1,0 +1,44 @@
+id: alg.structures.product.proof
+kind: proof
+cluster: alg-structures
+status: draft
+title: Component by component
+gist: The operations of a product are computed in the components, so a map is a homomorphism exactly if its components
+  are.
+body: |-
+  *The argument*
+
+  *Step 1.* The projections are homomorphisms, and $f(c)=(f_i(c))_{i\in I}$ is the only homomorphism with $p_if=f_i$ for all $i$. The component $i$ of $s(x_1,\ldots,x_n)$ is by definition $s(p_i(x_1),\ldots,p_i(x_n))$, so $p_i$ is a homomorphism. The equations $p_if=f_i$ say what all components of $f(c)$ are, so at most one map satisfies them. This map is a homomorphism, since the elements $f(s(c_1,\ldots,c_n))$ and $s(f(c_1),\ldots,f(c_n))$ have the same component $f_i(s(c_1,\ldots,c_n))=s(f_i(c_1),\ldots,f_i(c_n))$ for each $i$. If $I$ is empty, $P$ has one element, and there is exactly one map to it.
+
+  *Step 2.* The kernel of $f$ is $\bigcap_i\ker f_i$, and $f$ is injective exactly if the $f_i$ together separate the elements of $C$. We have $f(c)=f(d)$ if and only if $f_i(c)=f_i(d)$ for all $i$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.structures.product
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Compute an operation of the product in each component.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The projections are homomorphisms, and $f(c)=(f_i(c))_{i\in I}$ is the only homomorphism with $p_if=f_i$
+    for all $i$.
+  title: Existence and uniqueness
+- id: s2
+  output: The kernel of $f$ is $\bigcap_i\ker f_i$, and $f$ is injective exactly if the $f_i$ together separate
+    the elements of $C$.
+  title: The kernel
+  after:
+  - s1
+hypotheses:
+- hypothesis: the f_i are homomorphisms
+  used_in:
+  - s1
+- hypothesis: I is a set, possibly empty
+  used_in:
+  - s1
+  - s2

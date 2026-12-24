@@ -1,0 +1,26 @@
+id: alg.structures.two-factors
+kind: statement
+cluster: alg-structures
+status: draft
+title: When two quotients make up the whole
+gist: An algebra is the product of two of its quotients exactly if the congruences share nothing and one step of
+  each connects any two elements.
+body: |-
+  Let $\alpha$ and $\beta$ be congruences on an algebra $A$. The homomorphism
+  $$h:A\to A/\alpha\times A/\beta,\qquad h(a)=([a]_\alpha,[a]_\beta)$$
+  is injective if and only if $\alpha\cap\beta$ is equality. It is surjective if and only if $\alpha\circ\beta=A\times A$, that is, if for all $a,c\in A$ there is $b\in A$ with $a\mathrel\alpha b\mathrel\beta c$.
+
+  So $h$ is an isomorphism if and only if for all $a,c\in A$ there is exactly one $b\in A$ with $a\mathrel\alpha b$ and $b\mathrel\beta c$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use congruences and the composition of two relations.
+relations:
+- relation: generalises
+  target: grp.products.finite-internal-product-multiplication-isomorphism
+  reason: For groups the two congruences are two normal subgroups that meet in the neutral element and whose product
+    is the group.

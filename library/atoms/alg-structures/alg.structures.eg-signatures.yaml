@@ -1,0 +1,48 @@
+id: alg.structures.eg-signatures
+kind: example
+cluster: alg-structures
+status: draft
+title: One set, several algebras
+gist: The integers have different subalgebras and different homomorphisms, depending on which operations are named.
+body: |-
+  *Familiar cases*
+
+  | Algebra | Symbols, with the number of places | A subalgebra is |
+  |---|---|---|
+  | set | none | any subset |
+  | monoid | $\cdot$ (2), $1$ (0) | a submonoid |
+  | group | $\cdot$ (2), ${}^{-1}$ (1), $1$ (0) | a subgroup |
+  | ring with $1$ | $+$ (2), $-$ (1), $0$ (0), $\cdot$ (2), $1$ (0) | a subring with the same $1$ |
+  | lattice | $\wedge$ (2), $\vee$ (2) | a sublattice |
+  | module over a ring $R$ | $+$ (2), $-$ (1), $0$ (0), and for each $r\in R$ the operation $x\mapsto rx$ (1) | a submodule |
+
+  The last line has as many symbols as $R$ has elements. A field is not in the table: $x\mapsto x^{-1}$ is not defined at $0$, so it is not an operation on the field.
+
+  *The integers with different symbols*
+
+  Take the set $\mathbb Z$.
+
+  - With $+$ and $0$ it is a monoid. The set $\mathbb N$ is a subalgebra.
+  - With $+$, $-$ and $0$, where $-$ has one place, it is a group. The set $\mathbb N$ is no longer a subalgebra, since $-1\notin\mathbb N$. The subalgebras are the sets $n\mathbb Z$.
+  - With $+$, $-$, $0$, $\cdot$ and $1$ it is a ring. The only subalgebra is $\mathbb Z$, because $1$, its sums and their negatives are all of $\mathbb Z$.
+
+  So the question what the parts of $\mathbb Z$ are has no answer before the operations are named. On a finite group the first difference disappears: there the inverse of $x$ is a power of $x$.
+
+  *Homomorphisms*
+
+  The map $x\mapsto(x,0)$ from $\mathbb Z$ to $\mathbb Z\times\mathbb Z$ respects $+$, $-$, $0$ and $\cdot$. It is not a homomorphism of rings with $1$, since $1$ goes to $(1,0)$ and not to $(1,1)$. For groups it does not matter whether ${}^{-1}$ and $1$ are named: a map between groups with $f(xy)=f(x)f(y)$ respects them too.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Name the symbols and the numbers of places in familiar cases.
+parts:
+- id: familiar-cases
+  title: Familiar cases
+- id: the-integers-with-different-symbols
+  title: The integers with different symbols
+- id: homomorphisms
+  title: Homomorphisms

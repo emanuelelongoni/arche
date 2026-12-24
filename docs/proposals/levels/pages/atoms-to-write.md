@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-170 atoms that the proposed readings need and the library does not hold: 123 statement, 16 definition, 9 example, 12 proof, 4 construction, 3 refuted-claim, 2 comparison, 1 explanation.
+171 atoms that the proposed readings need and the library does not hold: 124 statement, 16 definition, 9 example, 12 proof, 4 construction, 3 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -95,7 +95,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-145 atoms.
+146 atoms.
 
 ### Groups
 
@@ -177,6 +177,12 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The Brauer group of a local field is $\mathbb{Q}/\mathbb{Z}$ | How do they form a group? | Uses unramified extensions, now in the library. |
 | statement | Galois descent for vector spaces: semilinear actions and forms correspond | What does a form of an object look like? | The first theorem of the subject; the library has faithfully flat descent and Hilbert 90 on either side of it. |
 | statement | Forms of an object are classified by $H^1$ of the Galois group with values in its automorphisms | What does a form of an object look like? | The general statement behind quaternions, conics and quadratic forms. |
+
+### Homological algebra, Lie algebras and their relatives
+
+| Kind | What | For | Why |
+|---|---|---|---|
+| statement | The Lindenbaum–Tarski algebra: the propositional formulas up to provable equivalence form the free Boolean algebra on the variables, and a formula is provable exactly if it equals 1 there | Is a proof with "and", "or" and "not" a calculation in an algebra? | The bridge is on this theorem. Completeness then says that the algebra with two elements satisfies no law that is not derivable. |
 
 ### Category theory
 

@@ -400,6 +400,90 @@ theorem free_currents : ∃ S : Finset E, S.card = Module.finrank k (H1 s t k) �
 
 end Electric
 
+/-! ### The grid with nine vertices, three by three
+
+The vertex `(i, j)` lies in row `i` and column `j`. The edges `0, …, 5` go to the right, row after
+row, and the edges `6, …, 11` go down, row after row. -/
+
+abbrev gs : Fin 12 → Fin 3 × Fin 3 :=
+  ![(0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1), (0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2)]
+abbrev gt : Fin 12 → Fin 3 × Fin 3 :=
+  ![(0, 1), (0, 2), (1, 1), (1, 2), (2, 1), (2, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+
+/-- The edges are the steps to the next column and to the next row, each of them once. -/
+theorem grid_edges : (∀ v w, (∃ e, gs e = v ∧ gt e = w) ↔
+      (w.1 = v.1 ∧ w.2.val = v.2.val + 1) ∨ (w.2 = v.2 ∧ w.1.val = v.1.val + 1)) ∧
+    Function.Injective fun e => (gs e, gt e) := by
+  unfold Function.Injective
+  decide
+
+/-- The walks round the four small squares: right, down, left, up. -/
+abbrev small : Fin 4 → List (Fin 12 × Bool) :=
+  ![[(0, true), (7, true), (2, false), (6, false)], [(1, true), (8, true), (3, false), (7, false)],
+    [(2, true), (10, true), (4, false), (9, false)], [(3, true), (11, true), (5, false),
+      (10, false)]]
+
+theorem small_walk (i : Fin 4) : IsWalk gs gt (![(0, 0), (0, 1), (1, 0), (1, 1)] i) (small i)
+    (![(0, 0), (0, 1), (1, 0), (1, 1)] i) := by
+  fin_cases i <;> simp [IsWalk, src, tgt]
+
+theorem small_loop (i : Fin 4) : IsLoop gs gt (small i) :=
+  ⟨by fin_cases i <;> simp, ⟨_, small_walk i⟩, by fin_cases i <;> decide⟩
+
+theorem grid_comp : Nat.card (Comp gs gt) = 1 := by
+  rw [card_comp (fun _ => (0 : Fin 1)) (fun i => ⟨(0, 0), Subsingleton.elim _ _⟩) (fun _ => rfl)
+    (joined _ (fun _ => (0, 0)) fun v => ?_)]
+  · simp
+  · -- along the first row, then down
+    have row : ∀ j : Fin 3, ∃ l, IsWalk gs gt (0, 0) l (0, j) := by
+      intro j; fin_cases j
+      exacts [⟨[], rfl⟩, ⟨[(0, true)], by simp [IsWalk, src, tgt]⟩,
+        ⟨[(0, true), (1, true)], by simp [IsWalk, src, tgt]⟩]
+    have col : ∀ i j : Fin 3, ∃ l, IsWalk gs gt (0, j) l (i, j) := by
+      intro i j; fin_cases i
+      · exact ⟨[], rfl⟩
+      · fin_cases j
+        exacts [⟨[(6, true)], by simp [IsWalk, src, tgt]⟩,
+          ⟨[(7, true)], by simp [IsWalk, src, tgt]⟩, ⟨[(8, true)], by simp [IsWalk, src, tgt]⟩]
+      · fin_cases j
+        exacts [⟨[(6, true), (9, true)], by simp [IsWalk, src, tgt]⟩,
+          ⟨[(7, true), (10, true)], by simp [IsWalk, src, tgt]⟩,
+          ⟨[(8, true), (11, true)], by simp [IsWalk, src, tgt]⟩]
+    obtain ⟨l, hl⟩ := row v.2
+    obtain ⟨l', hl'⟩ := col v.1 v.2
+    exact ⟨l ++ l', hl.append hl'⟩
+
+/-- `12 - 9 + 1 = 4`. -/
+theorem grid_dim : Module.finrank k (H1 gs gt k) = 4 := by
+  have := finrank_H1 (s := gs) (t := gt) k
+  rw [grid_comp] at this
+  simp at this; omega
+
+/-- In a subspace of dimension `n` a family of `n` linearly independent vectors is a basis. -/
+theorem family_basis {U : Type*} [AddCommGroup U] [Module k U] [FiniteDimensional k U]
+    {W : Submodule k U} {n : ℕ} {x : Fin n → U} (hx : ∀ i, x i ∈ W) (hd : Module.finrank k W = n)
+    (h : ∀ a : Fin n → k, ∑ i, a i • x i = 0 → ∀ i, a i = 0) :
+    ∃ b : Module.Basis (Fin n) k W, ∀ i, (b i : U) = x i := by
+  have li : LinearIndependent k x := Fintype.linearIndependent_iff.2 h
+  have li' : LinearIndependent k fun i => (⟨x i, hx i⟩ : W) :=
+    LinearIndependent.of_comp W.subtype li
+  exact ⟨Module.Basis.mk li' (li'.span_eq_top_of_card_eq_finrank' (by simp [hd])).ge,
+    fun i => by simp⟩
+
+/-- The walks round the four small squares form a basis: each contains an outer side that the
+others do not. -/
+theorem grid_basis : ∃ b : Module.Basis (Fin 4) k (H1 gs gt k),
+    ∀ i, (b i : Fin 12 →₀ k) = walkSum k (small i) := by
+  refine family_basis k (fun i => walkSum_mem_H1 k (small_walk i)) (grid_dim k) fun a h => ?_
+  rw [Fin.sum_univ_four] at h
+  have e0 := DFunLike.congr_fun h 0
+  have e1 := DFunLike.congr_fun h 1
+  have e2 := DFunLike.congr_fun h 4
+  have e3 := DFunLike.congr_fun h 5
+  simp [walkSum] at e0 e1 e2 e3
+  intro i; fin_cases i
+  exacts [e0, e1, e2, e3]
+
 /-- `mod.sequences.eg-networks`, all four parts. -/
 theorem networks :
     ((∀ x y z : k, d ts tt k (single 0 x + single 1 y + single 2 z) =
@@ -417,10 +501,19 @@ theorem networks :
     (∀ (V E : Type) [Fintype E] [DecidableEq V] (s t : E → V),
       (∀ z, z ∈ H1 s t k ↔ ∀ v, ∑ e with t e = v, z e = ∑ e with s e = v, z e) ∧
       ∃ S : Finset E, S.card = Module.finrank k (H1 s t k) ∧
-        ∀ c : E → k, ∃! z, z ∈ H1 s t k ∧ ∀ e ∈ S, z e = c e) :=
+        ∀ c : E → k, ∃! z, z ∈ H1 s t k ∧ ∀ e ∈ S, z e = c e) ∧
+    -- the grid
+    (((∀ v w, (∃ e, gs e = v ∧ gt e = w) ↔
+          (w.1 = v.1 ∧ w.2.val = v.2.val + 1) ∨ (w.2 = v.2 ∧ w.1.val = v.1.val + 1)) ∧
+        Function.Injective fun e => (gs e, gt e)) ∧
+      Fintype.card (Fin 3 × Fin 3) = 9 ∧ Nat.card (Comp gs gt) = 1 ∧
+      Module.finrank k (H1 gs gt k) = 4 ∧ (∀ i, IsLoop gs gt (small i)) ∧
+      ∃ b : Module.Basis (Fin 4) k (H1 gs gt k),
+        ∀ i, (b i : Fin 12 →₀ k) = walkSum k (small i)) :=
   ⟨⟨triangle_d k, triangle_ker k, triangle_span k, triangle_comp, triangle_dim k⟩,
     ⟨square_dim k, square_basis k, square_loops, square_sum k⟩,
     ⟨islands_comp, islands_dim k, bridge_no_loop, bridge_coeff k⟩,
-    fun _ _ _ _ s t => ⟨current_iff k s t, free_currents k s t⟩⟩
+    fun _ _ _ _ s t => ⟨current_iff k s t, free_currents k s t⟩,
+    ⟨grid_edges, by simp, grid_comp, grid_dim k, small_loop, grid_basis k⟩⟩
 
 end Arche.Lessons.First.W2Sequences.Networks

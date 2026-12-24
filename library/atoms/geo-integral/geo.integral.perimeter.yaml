@@ -1,0 +1,30 @@
+id: geo.integral.perimeter
+kind: statement
+cluster: geo-integral
+status: draft
+title: The perimeter counts lines
+gist: The perimeter of a convex set is the measure of the lines that meet it, and for a polygon it is the sum of
+  the sides.
+body: |-
+  Let $K$ and $L$ be nonempty compact convex subsets of $\mathbb R^2$.
+
+  (a) The lines that meet $K$ have the measure $P(K)$.
+
+  (b) If $K$ is the convex hull of finitely many points and has interior points, then $P(K)$ is the sum of the lengths of its sides.
+
+  (c) If $K\subseteq L$, then $P(K)\le P(L)$. We have $|P(K)-P(L)|\le2\pi\,\delta(K,L)$.
+
+  (d) If $K_n\in\mathcal K$ are nonempty and $\delta(K_n,K)\to0$, then $A(K_n)\to A(K)$.
+
+  By (a) a random line that meets $L$ also meets the subset $K$ with probability $\frac{P(K)}{P(L)}$, if $L$ has more than one point and the line is chosen according to $\mu$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.integral.body
+  capability: read
+  reason: Know the width and the perimeter.
+- atom: geo.integral.lines
+  capability: read
+  reason: Know the measure of a set of lines.

@@ -1,0 +1,28 @@
+id: ana.control.riccati
+kind: statement
+cluster: ana-control
+status: draft
+title: The regulator for all times
+gist: If the system can be stabilised and no growing motion is free of cost, one quadratic matrix equation gives
+  the best control for infinite time.
+body: |-
+  Let $R$ be a real symmetric $m\times m$ matrix with $v^TRv>0$ for all $v\ne0$, and $C$ a real $p\times n$ matrix. Suppose:
+
+  *$(A,B)$ is stabilisable*: there is a real $m\times n$ matrix $F$ such that $A+BF$ is stable;
+
+  *$(A,C)$ is detectable*: there are no $\lambda\in\mathbb C$ with $\operatorname{Re}\lambda\ge0$ and $v\in\mathbb C^n$, $v\ne0$, with $Av=\lambda v$ and $Cv=0$.
+
+  For $x_0\in\mathbb R^n$ and a function $u:[0,\infty)\to\mathbb R^m$ that is a control on each interval $[0,T]$ let $J(u)=\int_0^\infty\bigl(|Cx|^2+u^TRu\bigr)dt\in[0,\infty]$.
+
+  (a) There is exactly one real symmetric matrix $P$ with $x^TPx\ge0$ for all $x$ and
+  $$A^TP+PA+C^TC-PBR^{-1}B^TP=0.$$
+
+  (b) Let $K=R^{-1}B^TP$. Then $A-BK$ is stable. The least value of $J$ is $x_0^TPx_0$, and it is attained by $u=-Kx$, where $x$ solves $x'=(A-BK)x$, $x(0)=x_0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.regulator
+  capability: read
+  reason: Know the problem on a finite interval.

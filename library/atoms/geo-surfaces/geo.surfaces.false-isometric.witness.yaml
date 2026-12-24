@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  Both surfaces have $K=0$, as Gauss's theorem demands. A sphere has $K>0$, so no piece of a sphere can be drawn on a plane map without distortion.
+  Both surfaces have $K=0$, as [[geo.surfaces.egregium]] demands. On a sphere of radius $R$ with centre $a$ the unit normal is $\pm\frac{X-a}R$, so $A$ is $\mp\frac1R$ times the identity and $K=\frac1{R^2}>0$. So no piece of a sphere can be drawn on a plane map without distortion.
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -22,6 +22,17 @@ requires:
 - atom: geo.surfaces.curvature
   capability: apply
   reason: Compute both curvatures.
+- atom: geo.surfaces.egregium
+  capability: apply
+  reason: Exclude a plane map of a sphere without distortion.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Surfaces/FalseIsometric.lean
+  declaration: Arche.Lessons.Surfaces.FalseIsometric.witness
+  scope: 'Both maps are shown to be patches on (0,π) × ℝ with E = G = 1, F = 0; for the plane L = M = P = 0 and
+    H = 0, for the cylinder N = (cos u, sin u, 0), L = -1, M = P = 0 and H = -1/2; both have K = 0, and the claim,
+    stated for all pairs of patches on one open set, is refuted. The remark on the sphere is included: a patch in
+    a sphere of radius R (any centre) has K = 1/R² > 0, so by the certified egregium it never has the first fundamental
+    form of a patch in a plane, in particular not E = G = 1, F = 0. The prose takes the normal of the sphere as known; here the curvature is found by differentiating ⟨X-a,X-a⟩ = R² twice. H and K are those of the curvature theorem.'

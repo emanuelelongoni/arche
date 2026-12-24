@@ -1,0 +1,22 @@
+id: grp.permutation-groups.bochert
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: Primitive groups are small or very large
+gist: A primitive group that does not contain all even permutations has a base with at most half of the points.
+body: |-
+  (Bochert) Let $X$ be a set with $n\ge2$ elements, and let $G\le\operatorname{Sym}(X)$ be primitive with $\operatorname{Alt}(X)\not\le G$. Then
+  $$b(G)\le\frac n2,\qquad |\operatorname{Sym}(X):G|\ge\Bigl\lceil\frac n2\Bigr\rceil!.$$
+
+  So the index of such a group grows very quickly with $n$. For $n=5$ it is at least $3!=6$, and the group of all maps $x\mapsto ax+b$ of $\mathbb F_5$ with $a\ne0$ has order $20$ and index $6$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.base
+  capability: read
+  reason: Know bases and the base size.
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know primitive actions.

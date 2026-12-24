@@ -1,0 +1,46 @@
+id: ana.plane-flows.false-bounded.witness
+kind: witness
+cluster: ana-plane-flows
+status: draft
+title: A circle with one resting point
+gist: A solution winds around the unit circle infinitely often and slows down each time near one point, where the
+  field is zero.
+body: |-
+  Let $U=\mathbb R^2\setminus\{0\}$, and consider in polar coordinates the system
+  $$r'=-r(r-1)^3,\qquad\theta'=1-\cos\theta+(r-1)^2.$$
+  In the coordinates $x,y$ it is $x'=\frac{r'}rx-\theta'y$, $y'=\frac{r'}ry+\theta'x$ with $r=\sqrt{x^2+y^2}$ and $\cos\theta=\frac xr$. So the field is continuously differentiable on $U$.
+
+  Let $r(0)>1$, and let $s=r-1$. Then $s'=-(1+s)s^3$. So $s$ stays positive and decreases. If its limit were $s_\infty>0$, then $s'\le-s_\infty^3$ for all times, which is impossible. So $s\to0$ and $r\to1$. The solution stays in the ring $1\le r\le r(0)$ and exists for all $t\ge0$. Next,
+  $$\ln s(t)-\ln s(0)=-\int_0^t(1+s)s^2\,d\tau\ge-(1+s(0))\int_0^ts^2\,d\tau.$$
+  The left side tends to $-\infty$, so $\int_0^\infty s^2\,d\tau=\infty$. As $\theta'\ge s^2$, the angle $\theta$ tends to $\infty$. So it takes every value modulo $2\pi$ at arbitrarily large times. Hence the limit set is the whole unit circle.
+
+  This circle contains the equilibrium $(1,0)$, and it has other points. So it is neither one equilibrium nor a closed orbit.
+
+  *What is true*
+
+  By [[ana.plane-flows.poincare-bendixson]] a limit set in a compact set without equilibria is a closed orbit. Here the limit set consists of an equilibrium and one orbit that leaves it and returns to it for $t\to\pm\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.plane-flows.false-bounded
+requires:
+- atom: ana.plane-flows.false-bounded
+  capability: read
+  reason: Test the claim on a system in polar coordinates.
+- atom: ana.plane-flows.poincare-bendixson
+  capability: recognise
+  reason: See which condition fails.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/FalseBounded.lean
+  declaration: Arche.Lessons.PlaneFlows.FalseBounded.falseBounded
+  scope: 'The field is given on the plane without the origin and is proved to be continuously differentiable there.
+    Through every point outside the unit circle there is a solution on [0,∞); it stays in the ring, and its limit
+    set is the whole unit circle, which is neither one equilibrium nor a closed orbit. So the claim is refuted.
+    The proof follows the text: s = r - 1 decreases to 0, the integral of s² is infinite by the equation for ln
+    s, and the angle grows at least as fast. That s stays positive is shown with an exponential lower bound. The
+    last remark (the circle is the equilibrium (1,0) and one orbit that tends to it for t → ±∞) is proved with the
+    solution (t-i)/(t+i).'

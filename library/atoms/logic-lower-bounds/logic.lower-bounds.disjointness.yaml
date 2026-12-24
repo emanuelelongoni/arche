@@ -1,0 +1,21 @@
+id: logic.lower-bounds.disjointness
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Two questions for which one must send everything
+gist: To decide whether two sets are disjoint, or whether two words are equal, the best protocol sends one input
+  completely.
+body: |-
+  Let $n\ge1$. Every protocol that computes one of the following functions has a cost of at least $n+1$, and there is a protocol with the cost $n+1$.
+
+  (a) *Disjointness*: Alice and Bob have subsets $x$ and $y$ of $\{1,\ldots,n\}$. The value is $1$ if $x\cap y=\varnothing$, and $0$ otherwise.
+
+  (b) *Equality*: Alice and Bob have words $x,y\in\{0,1\}^n$. The value is $1$ if $x=y$, and $0$ otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.protocol
+  capability: state
+  reason: Express the least number of bits.

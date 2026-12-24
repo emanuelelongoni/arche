@@ -1,0 +1,28 @@
+id: nt.adeles.rationals
+kind: statement
+cluster: nt-adeles
+status: draft
+title: Adeles and ideles of the rational numbers
+gist: For the rational numbers there is exactly one way to split an adele into a rational number and a standard
+  part, and the same holds for ideles.
+body: |-
+  Let $\mathbb A$ be the adele ring of $\mathbb Q$, and $J$ its idele group.
+
+  (a) Every $x\in\mathbb A$ can be written in exactly one way as $x=q+w$ with $q\in\mathbb Q$ and
+  $$w\in[0,1)\times\prod_p\mathbb Z_p.$$
+
+  (b) Every $a\in J$ can be written in exactly one way as $a=qw$ with $q\in\mathbb Q^\times$ and
+  $$w\in(0,\infty)\times\prod_p\mathbb Z_p^\times.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.adeles.ring
+  capability: read
+  reason: Know adeles and ideles.
+relations:
+- relation: specialises
+  target: nt.adeles.adeles
+  reason: For the rational numbers the compact set is a product with the interval from 0 to 1, and without the end
+    1 it contains exactly one representative of each class.

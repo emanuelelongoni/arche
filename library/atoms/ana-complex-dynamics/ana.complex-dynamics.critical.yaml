@@ -1,0 +1,19 @@
+id: ana.complex-dynamics.critical
+kind: statement
+cluster: ana-complex-dynamics
+status: draft
+title: An attracting cycle attracts a zero of the derivative
+gist: Every attracting cycle of a polynomial is found by following the orbits of the finitely many zeros of the
+  derivative.
+body: |-
+  Let $P$ be a polynomial of degree $d\ge2$ with complex coefficients. An *attracting cycle* is a set $\{p,P(p),\ldots,P^{k-1}(p)\}$ with $k\ge1$ different elements, $P^k(p)=p$ and $|(P^k)'(p)|<1$. By the chain rule $(P^k)'(p)$ is the product of the $P'(P^i(p))$ with $0\le i<k$, so it is the same for all elements of the cycle.
+
+  (Fatou) For each attracting cycle there are a zero $q$ of $P'$ and an element $p$ of the cycle such that $P^{kn}(q)\to p$ for $n\to\infty$. So $P$ has at most $d-1$ attracting cycles.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.complex-dynamics.fatou-julia
+  capability: read
+  reason: Know the set of bounded orbits.

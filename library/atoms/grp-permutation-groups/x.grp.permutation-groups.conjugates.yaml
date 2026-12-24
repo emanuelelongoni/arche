@@ -1,0 +1,30 @@
+id: x.grp.permutation-groups.conjugates
+kind: problem
+cluster: grp-permutation-groups
+status: draft
+title: What the conjugates leave out
+gist: A proper subgroup and all its conjugates are placed in a finite group, and the elements outside are counted.
+body: |-
+  Let $G$ be a finite group and $H$ a subgroup with $H\ne G$.
+
+  (a) Show that at least $|H|$ elements of $G$ lie in no conjugate $gHg^{-1}$ of $H$.
+
+  (b) Find an example with $H\ne1$ in which there are exactly $|H|$ such elements.
+
+  (c) Let $m$ be the number of elements of $G$ that lie in no conjugate of $H$. Show that $m(m+1)\ge|G|$.
+
+  The theorem [[grp.actions.union-of-conjugates]] says that $m\ge|G:H|-1$, and it may be used.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.actions.union-of-conjugates
+  capability: read
+  reason: Know that the conjugates of a proper subgroup do not fill a finite group.
+exercises:
+- atom: grp.permutation-groups.derangements
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,31 @@
+id: top.hyperbolic-dynamics.stable
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: The stable manifold
+gist: The points that stay near a hyperbolic fixed point form a smooth surface, which touches the stable space.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open with $0\in U$, let $F:U\to\mathbb R^n$ be continuously differentiable with $F(0)=0$, and suppose that $A=DF(0)$ is hyperbolic. Take an adapted norm with the factor $\lambda$, and let $\lambda<\mu<1$. For all sufficiently small $r>0$ the following holds. Let $B_r$ be the set of all $x$ with $|x|<r$, and let $W$ be the set of all $x\in B_r$ for which all images $F^k(x)$, $k\ge1$, are defined and lie in $B_r$.
+
+  (a) There is a map $g$ from $E^s\cap B_r$ to $E^u\cap B_r$ with $W=\{\xi+g(\xi):\xi\in E^s\cap B_r\}$.
+
+  (b) $|F^k(x)|\le\mu^k|x|$ for all $x\in W$ and $k\ge0$. So the points of $W$ tend to $0$.
+
+  (c) $g$ is continuously differentiable, $g(0)=0$ and $Dg(0)=0$.
+
+  The set $W$ is called the local *stable manifold*. The *unstable* one is the stable one for the inverse map, which exists near $0$ because $A$ is invertible.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.splitting
+  capability: read
+  reason: Know the stable space and adapted norms.
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the derivative of a map of several variables.
+relations:
+- relation: contrasts-with
+  target: top.hyperbolic-dynamics.hartman
+  reason: A continuous change of coordinates gives such a set too, but not that it is smooth.

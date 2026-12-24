@@ -1,0 +1,27 @@
+id: prob.statistics.bootstrap
+kind: statement
+cluster: prob-statistics
+status: draft
+title: The data imitate their own error
+gist: Drawing again from the observed values shows how far the mean of the observations may be from the true mean.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent real random variables with the same law, $|X_i|\le C$ for a number $C$, the mean $m$ and the variance $s^2>0$. Let $M_n=\frac{X_1+\cdots+X_n}n$.
+
+  For given $X_1,\ldots,X_n$ choose indices $J_1,\ldots,J_n$ independently and uniformly from $\{1,\ldots,n\}$. The list $X_{J_1},\ldots,X_{J_n}$ is called a *bootstrap sample*. Let $M^*_n$ be its mean. Write $P^*$ for probabilities that refer only to the choice of the indices, while $X_1,\ldots,X_n$ are fixed. So the values of $P^*$ depend on $X_1,\ldots,X_n$, and one can compute them from the data.
+
+  (Bickel and Freedman, Singh) Almost surely
+  $$\sup_{t\in\mathbb R}\Bigl|P^*\bigl(\sqrt n\,(M^*_n-M_n)\le t\bigr)-P\bigl(\sqrt n\,(M_n-m)\le t\bigr)\Bigr|\to0,$$
+  and both probabilities converge uniformly in $t$ to $P(Z\le t)$, where $Z$ is normally distributed with the mean $0$ and the variance $s^2$.
+
+  The second probability is needed to judge the error of $M_n$, but it depends on the unknown law. The theorem says that the first one can be used in its place.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.clt
+  capability: read
+  reason: Know the central limit theorem.
+- atom: prob.limits.weak
+  capability: read
+  reason: Know distribution functions.

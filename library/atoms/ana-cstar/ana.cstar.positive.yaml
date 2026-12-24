@@ -1,0 +1,32 @@
+id: ana.cstar.positive
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Positive elements
+gist: The elements of the form x*x are the self-adjoint elements with a spectrum in the nonnegative numbers, and
+  they can be added.
+body: |-
+  Let $A$ be a $C^*$-algebra. An element $a\in A$ is called *positive*, written $a\ge0$, if $a=a^*$ and $\sigma(a)\subseteq[0,\infty)$. For self-adjoint $a,b$ we write $a\le b$ if $b-a\ge0$.
+
+  (a) For $a=a^*$ and any real number $t\ge\|a\|$ we have $a\ge0$ if and only if $\|t-a\|\le t$.
+
+  (b) If $a,b\ge0$ and $s\ge0$ is a real number, then $a+b\ge0$ and $sa\ge0$. If $a\ge0$ and $-a\ge0$, then $a=0$. The set of positive elements is closed.
+
+  (c) For $a\in A$ the following are equivalent: $a\ge0$; $a=b^2$ with some $b=b^*$; $a=x^*x$ with some $x\in A$.
+
+  (d) Every $a\ge0$ has exactly one *square root* $\sqrt a\ge0$ with $(\sqrt a)^2=a$.
+
+  (e) Every $a=a^*$ is $a=a_+-a_-$ with $a_+,a_-\ge0$ and $a_+a_-=0$.
+
+  By (b) the relation $\le$ is an order on the self-adjoint elements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.calculus
+  capability: read
+  reason: Know functions of a self-adjoint element.
+- atom: lin.spectral.positive
+  capability: recognise
+  reason: Compare with positive semidefinite matrices.

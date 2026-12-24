@@ -8,6 +8,8 @@ body: |-
   The same group works for every odd prime $p$, with $\mathbb{F}_p$ in place of $\mathbb{F}_3$; it has $p^3$ elements. Since $N^3 = 0$, the binomial theorem gives $(I + N)^p = I + pN + \binom{p}{2} N^2$, and for odd $p$ both $p$ and $\binom{p}{2} = p \cdot \frac{p - 1}{2}$ are multiples of $p$, so $(I + N)^p = I$. A non-identity element therefore has order dividing $p$ and not $1$, that is order $p$. The products $xy$ and $yx$ are computed as above, with entries in $\mathbb{F}_p$, and still differ in the entry $(1, 3)$. (For $p = 2$ the argument stops: $\binom{2}{2} = 1$, and indeed $(I + E_{12} + E_{23})^2 = I + E_{13} \ne I$.)
 
   *Where the argument fails.* The proof for $p = 2$ writes $xy = (xy)^{-1} = y^{-1} x^{-1} = yx$, using that every element is its own inverse. For odd $p$ an element of order $p$ is not its own inverse, and there is no replacement for that step.
+
+  *Least order.* No smaller finite group refutes the claim. Let $G$ be a finite non-abelian group in which every non-identity element has order $p$, for one prime $p$. A prime $q$ dividing $|G|$ is the order of some element, by Cauchy's theorem ([[grp.actions.cauchy]]), so $q = p$, and $|G|$ is a power of $p$. If $p = 2$ then $G$ is abelian ([[grp.foundations.exponent-two-abelian]]), so $p \ge 3$. The order is not $1$. It is not $p$, because a group of prime order is cyclic ([[grp.cosets.prime-order-cyclic]]) and a cyclic group is abelian ([[grp.foundations.cyclic-is-abelian]]). It is not $p^2$, because a group of order $p^2$ is abelian ([[grp.pgroups.order-p-squared]]). Hence $|G| \ge p^3 \ge 27$, and the group above has order $27$.
 source:
   path: lessons/groups/zoo/02-klein-four-and-elementary-abelian.md
   first: 486
@@ -15,3 +17,24 @@ source:
 refutes: grp.zoo.false-exponent-p-implies-abelian
 references:
 - grp.zoo.heisenberg-p
+- grp.actions.cauchy
+- grp.foundations.exponent-two-abelian
+- grp.cosets.prime-order-cyclic
+- grp.foundations.cyclic-is-abelian
+- grp.pgroups.order-p-squared
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: The least-order paragraph uses it to show that a finite group whose non-identity elements all have order p has order a power of p.
+- atom: grp.foundations.exponent-two-abelian
+  capability: apply
+  reason: It excludes the prime 2 from the least-order paragraph, so that groups of order 8 and 16 need no separate look.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: With commutativity of cyclic groups it excludes order p from the least-order paragraph.
+- atom: grp.foundations.cyclic-is-abelian
+  capability: apply
+  reason: It turns the cyclic group of order p into an abelian one in the least-order paragraph.
+- atom: grp.pgroups.order-p-squared
+  capability: apply
+  reason: It excludes order p^2 from the least-order paragraph, which leaves p^3 as the least possible order.

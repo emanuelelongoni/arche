@@ -38,3 +38,14 @@ steps:
   title: The criterion
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Complexity/TwoSat.lean
+  declaration: Arche.Lessons.Complexity.TwoSat.twoSat
+  scope: 'Both parts of the answer: the criterion with the ways from v to its negation and back, for every finite list
+    of clauses a or b, and 2-SAT is in P for Mathlib''s finite stack machines (FinTM2) with TauCeti''s binary code for
+    lists of clauses. The proof is that of the prose (reversed ways, then making a and all literals reachable from it
+    true, one variable after the other); the machine answers no if there is a clause without literals, reads a clause
+    a as a or a, and finds the reachable literals by repeating a pass over the clauses at least as often as there are
+    literals, with a polynomial bound for its steps. The class P for these machines is the same as for the tape machines
+    of the atom logic.complexity.machine (Models.inP_iff in Models.lean). 2-SAT is here the set of codes in which each
+    clause has at most two different literals; a clause in which a literal is repeated is allowed.'

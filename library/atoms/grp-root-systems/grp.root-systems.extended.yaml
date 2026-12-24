@@ -1,0 +1,29 @@
+id: grp.root-systems.extended
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: Graphs in which twice a number is the sum of its neighbours
+gist: Positive integers with this property exist on a connected graph only if it is a closed path or one of the
+  extended diagrams.
+body: |-
+  Let $\Gamma$ be a connected finite graph with at least two vertices. Several edges between two vertices are allowed, and edges from a vertex to itself are not. Let $m_{ij}$ be the number of edges between $i$ and $j$. Suppose that there are numbers $d_i>0$ with
+  $$2d_i=\sum_jm_{ij}d_j\qquad\text{for all vertices }i.$$
+  Then $\Gamma$ is one of the following graphs, and $d$ is a multiple of the given vector $\delta$.
+
+  - $\widetilde A_n$, $n\ge1$: a closed path with $n+1$ vertices. For $n=1$ these are two vertices with two edges. All $\delta_i=1$.
+  - $\widetilde D_n$, $n\ge4$: a path with $n-3$ vertices, with two further vertices joined to the first vertex of the path and two further vertices joined to its last vertex. For $n=4$ the path is one vertex with four neighbours. We have $\delta=2$ on the path and $\delta=1$ at the four others.
+  - $\widetilde E_6,\widetilde E_7,\widetilde E_8$: three paths with exactly one common vertex, an end of each. The values of $\delta$ from the free end to the common vertex are $1,2,3$ three times; or $1,2,3,4$ twice and $2,4$; or $1,2,3,4,5,6$ and $2,4,6$ and $3,6$.
+
+  Each of these graphs has this property. If one removes a vertex with $\delta_i=1$, the graphs $A_n$, $D_n$, $E_6$, $E_7$ and $E_8$ remain.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.dynkin
+  capability: read
+  reason: Know the diagrams that are extended.
+relations:
+- relation: contrasts-with
+  target: ring.quivers.dynkin
+  reason: There the quadratic form is positive. Here it is zero at one vector and its multiples.

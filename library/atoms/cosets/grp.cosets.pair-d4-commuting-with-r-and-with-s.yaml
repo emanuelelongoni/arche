@@ -43,3 +43,16 @@ source:
   last: 141
 references:
 - grp.zoo.dn
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute with the corners to see which symmetries commute with (1 2 3 4) and with (2 4).
+- atom: grp.zoo.dn
+  capability: read
+  reason: Every symmetry of the square is a power of r, or such a power times s.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: Both cases list the conjugates of an element.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The answer sorts the elements by cosets of a subgroup.

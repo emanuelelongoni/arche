@@ -1,0 +1,29 @@
+id: ring.depth.minimal
+kind: statement
+cluster: ring-depth
+status: draft
+title: Minimal free resolutions
+gist: Over a local ring the ranks in a smallest free resolution are the dimensions of Tor with the residue field.
+body: |-
+  Let $R$ be a commutative Noetherian ring with exactly one maximal ideal $\mathfrak m$, let $k=R/\mathfrak m$, and let $M$ be a finitely generated $R$-module. A resolution
+  $$\cdots\to F_2\xrightarrow{\partial_2}F_1\xrightarrow{\partial_1}F_0\to M\to0$$
+  by free modules of finite rank is *minimal* if $\partial_i(F_i)\subseteq\mathfrak mF_{i-1}$ for all $i\ge1$.
+
+  (a) $M$ has a minimal resolution. For each such resolution the rank of $F_i$ is the dimension of the vector space $\operatorname{Tor}_i(M,k)$ over $k$.
+
+  (b) For $n\ge0$ we have $\operatorname{pd}M\le n$ if and only if $\operatorname{Tor}_{n+1}(M,k)=0$, and if and only if $F_{n+1}=0$ in a minimal resolution. In particular every finitely generated projective $R$-module is free.
+
+  (c) $\operatorname{pd}M\le\operatorname{pd}k$.
+
+  (d) Let $x\in\mathfrak m$ be regular on $R$ and on $M$, and let $\bar R=R/(x)$. Then $\operatorname{pd}_{\bar R}M/xM\le\operatorname{pd}_RM$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.dimension
+  capability: read
+  reason: Know the equivalent descriptions of the projective dimension.
+- atom: mod.homological.resolution
+  capability: read
+  reason: Know resolutions and Tor.

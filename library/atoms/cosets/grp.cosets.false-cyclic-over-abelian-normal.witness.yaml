@@ -14,3 +14,16 @@ refutes: grp.cosets.false-cyclic-over-abelian-normal
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.false-normal-abelian-is-central
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Multiply (1 2) and (1 2 3) in both orders and compare.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: A_3 has index 2 in S_3, so it is normal.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: S_3/A_3 has order 2, so it is cyclic.
+- atom: grp.classification.order-up-to-7
+  capability: apply
+  reason: Groups of order less than 6 are abelian, so no smaller witness exists.

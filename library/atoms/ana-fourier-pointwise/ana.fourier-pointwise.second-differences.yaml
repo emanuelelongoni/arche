@@ -1,0 +1,26 @@
+id: ana.fourier-pointwise.second-differences
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Two lemmas on second differences
+gist: Riemann's way to sum a series agrees with the usual sum, and a continuous function whose second differences
+  are small of higher order is a straight line.
+body: |-
+  Let $u(0)=1$ and $u(t)=\bigl(\frac{\sin\pi t}{\pi t}\bigr)^2$ for real $t\ne0$.
+
+  (a) (Riemann) Let $a_0+a_1+a_2+\cdots$ be a convergent series of complex numbers with the sum $s$. Then for every $h>0$ the series $\sum_{n\ge0}a_nu(nh)$ converges, and its sum tends to $s$ for $h\to0$.
+
+  (b) (Schwarz) Let $F:\mathbb R\to\mathbb C$ be continuous, and for every $x\in\mathbb R$ let
+  $$\frac{F(x+h)+F(x-h)-2F(x)}{h^2}\to0\qquad\text{for }h\to0,\ h\neq0.$$
+  Then there are $a,b\in\mathbb C$ with $F(x)=ax+b$ for all $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know continuous functions.
+- atom: ana.series.sum
+  capability: read
+  reason: Know the sum of a series.

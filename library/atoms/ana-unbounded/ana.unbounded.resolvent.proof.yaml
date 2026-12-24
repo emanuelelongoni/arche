@@ -1,0 +1,97 @@
+id: ana.unbounded.resolvent.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Pass to a compact self-adjoint inverse
+gist: The inverse of the square plus one is compact and self-adjoint, and its eigenspaces are finite-dimensional
+  and invariant.
+body: |-
+  *The idea*
+
+  The operators $(A+i)^{-1}$ and $(A-i)^{-1}$ are compact, but for $H\ne\{0\}$ they are not self-adjoint. Their product is both.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $(A-\lambda)^{-1}$ be compact, and let $A-\kappa$ be bijective. By [[ana.unbounded.closed]] $(A-\kappa)^{-1}$ is bounded. We have
+  $$(A-\kappa)^{-1}-(A-\lambda)^{-1}=(\kappa-\lambda)(A-\lambda)^{-1}(A-\kappa)^{-1},$$
+  as one sees by applying $A-\lambda$. A compact operator after a bounded one is compact, and so are sums of compact operators.
+
+  *Step 2.* If $A$ has compact resolvent, then $S=(A-i)^{-1}(A+i)^{-1}$ is compact and self-adjoint, and $Sx=0$ only for $x=0$. By [[ana.unbounded.self-adjoint]] $A\pm i$ are bijective, so $S$ is compact by the first step and injective. For $x=(A+i)u$ and $y=(A-i)v$ with $u,v\in D(A)$ we have $\langle(A+i)^{-1}x,y\rangle=\langle u,(A-i)v\rangle=\langle(A+i)u,v\rangle=\langle x,(A-i)^{-1}y\rangle$. By the first step's formula the two inverse operators commute. So $\langle Sx,y\rangle=\langle x,Sy\rangle$.
+
+  *Step 3.* If $A$ has compact resolvent, there is a basis as in (b). By [[ana.hilbert.spectral]] the eigenspaces $E_\mu$ of $S$ for $\mu\ne0$ have finite dimension, they are perpendicular to each other, and their span is dense, because $S$ has the kernel $0$. Only finitely many $\mu$ satisfy $|\mu|\ge\varepsilon$ for a given $\varepsilon>0$. Let $x\in E_\mu$. Then $x=\frac1\mu Sx\in D(A)$, and $\mu Ax=ASx=(A+i)^{-1}x+iSx$, so $Ax\in D(A)$. From $(A+i)(A-i)Sx=x$ we get $A^2x+x=\frac1\mu x$. If we apply $A$ to $Sx=\mu x$ and use that $S$ commutes with $(A+i)^{-1}$, we get $SAx=\mu Ax$. So $A$ maps $E_\mu$ to itself, and it is symmetric there. By the spectral theorem in finite dimension $E_\mu$ has an orthonormal basis of eigenvectors of $A$. If $\lambda$ is an eigenvalue of $A$ on $E_\mu$, then $\lambda$ is real and $\lambda^2+1=\frac1\mu$. In a bounded interval $\lambda^2+1$ is bounded, so $\mu$ is bounded from below by a positive number. There are only finitely many such $\mu$.
+
+  *Step 4.* Part (c) holds for $D(A)$ and $A$, if there is a basis as in (b). Let $x\in D(A)$. Then $\langle Ax,e_n\rangle=\langle x,Ae_n\rangle=\lambda_n\langle x,e_n\rangle$. By [[ana.hilbert.orthonormal]] $\sum\lambda_n^2|\langle x,e_n\rangle|^2=\|Ax\|^2$ is finite, and $Ax$ has the given expansion. Let conversely this sum be finite, and let $x_N=\sum_{n\le N}\langle x,e_n\rangle e_n$. Then $x_N\to x$, and $Ax_N=\sum_{n\le N}\lambda_n\langle x,e_n\rangle e_n$ converges. As $A$ is closed, $x\in D(A)$.
+
+  *Step 5.* The last claim in (c) and the converse in (b) hold. Let $\lambda$ be different from all $\lambda_n$. Since only finitely many $\lambda_n$ are in a bounded interval, there is $d>0$ with $|\lambda_n-\lambda|\ge d$ for all $n$. Let
+  $$Ry=\sum_n\frac{\langle y,e_n\rangle}{\lambda_n-\lambda}e_n.$$
+  The numbers $\frac{\lambda_n}{\lambda_n-\lambda}=1+\frac\lambda{\lambda_n-\lambda}$ are bounded, so $Ry\in D(A)$ by the fourth step, and $(A-\lambda)Ry=y$. By the formula for $A$ also $R(A-\lambda)x=x$. So $A-\lambda$ is bijective. The operator $R_N$ given by the first $N$ terms has an image of finite dimension, and $\|R-R_N\|\le\sup_{n>N}\frac1{|\lambda_n-\lambda|}\to0$. By [[ana.hilbert.compact]] $R$ is compact. For $\lambda=i$ this shows that $A$ has compact resolvent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.resolvent
+requires:
+- atom: ana.unbounded.resolvent
+  capability: read
+  reason: Know the three claims.
+- atom: ana.hilbert.spectral
+  capability: apply
+  reason: Find eigenvectors of a compact self-adjoint operator.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Approximate the inverse by operators with finite-dimensional image.
+- atom: ana.unbounded.closed
+  capability: apply
+  reason: See that the inverse operators are bounded.
+- atom: ana.unbounded.self-adjoint
+  capability: apply
+  reason: Know that $A\pm i$ are bijective.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: Expand vectors in a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All resolvents are compact
+- id: s2
+  output: If $A$ has compact resolvent, then $S=(A-i)^{-1}(A+i)^{-1}$ is compact and self-adjoint, and $Sx=0$ only
+    for $x=0$.
+  title: A compact self-adjoint operator
+  after:
+  - s1
+- id: s3
+  output: If $A$ has compact resolvent, there is a basis as in (b).
+  title: The basis
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds for $D(A)$ and $A$, if there is a basis as in (b).
+  title: The domain
+- id: s5
+  output: The last claim in (c) and the converse in (b) hold.
+  title: Bijective maps and the converse
+  after:
+  - s4
+hypotheses:
+- hypothesis: $A$ is self-adjoint.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $A$ has compact resolvent.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Unbounded/Resolvent.lean
+  declaration: Arche.Lessons.Unbounded.Resolvent.resolvent
+  scope: 'Parts (a), (b) in both directions and (c), for every self-adjoint operator (LinearPMap) of a complex Hilbert
+    space, finite-dimensional or not; the basis in (b) is indexed by Fin N or by ℕ. The proof is the one of the
+    prose: the formula for two inverses, the compact self-adjoint S = (A-i)⁻¹(A+i)⁻¹, the eigenspaces of S as finite-dimensional
+    invariant spaces of A, the closedness of A for the domain, and the diagonal operator R as a limit of operators
+    of finite rank. Mathlib''s inner product is linear in the second variable.'

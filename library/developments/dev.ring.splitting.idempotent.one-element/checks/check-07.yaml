@@ -1,0 +1,32 @@
+id: dev.ring.splitting.idempotent.one-element.check-07
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.criterion
+capability: recognise
+form: choice
+question: |-
+  In each case $e$ is an idempotent of the ring $R$. For which of them does the map $r \mapsto (re,\ r(1 - e))$ preserve products, when pairs are multiplied coordinate by coordinate? Choose every one. Here $P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, and $U$ is the ring of integer matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$.
+choice:
+  multiple: true
+  options:
+  - '$R = \mathbb{Z}/10$, $\; e = 5$'
+  - '$R = M_2(\mathbb{Z})$, $\; e = 1 - P$'
+  - '$R = M_2(\mathbb{Z})$, $\; e = 1$'
+  - '$R = U$, $\; e = P$'
+  - '$R = \mathbb{Z} \times M_2(\mathbb{Z})$, $\; e = (1, 0)$'
+  answer: [0, 2, 4]
+explanation: |-
+  The map preserves products exactly when $e$ is central.
+
+  In a commutative ring every element is central, and $5^2 = 25 = 5$ in $\mathbb{Z}/10$. The identity is central in every ring; the map is then $r \mapsto (r, 0)$. In a product of two rings the pair $(1, 0)$ is central, even if a factor is not commutative.
+
+  In $M_2(\mathbb{Z})$ the element $1 - P = Q$ is not central, since $QN = N$ and $NQ = 0$ for $N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$.
+
+  In $U$ the matrix $N$ is not available, but $P$ is still not central. Let $V = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, which lies in $U$. Then $PV = V$ and $VP = 0$. The second coordinates show the failure: that of $PV = V$ is $V(1 - P) = V$, and the product of those of $P$ and $V$ is $P(1 - P) \cdot V(1 - P) = 0$. The first coordinate does preserve products in $U$, but one coordinate is not enough.
+lean:
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check07.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check07.certificate
+  scope: "Proves that each of the five elements e is idempotent and decides for each whether r ↦ (r*e, r*(1-e)), with pairs multiplied coordinate by coordinate, satisfies φ(r*s) = φ(r)*φ(s) for all r, s of R: it does for 5 in ZMod 10, for 1 in the 2 × 2 integer matrices and for (1, 0) in ℤ × M2(ℤ); it does not for 1 - E11 in the 2 × 2 integer matrices nor for E11 in the ring of upper triangular 2 × 2 integer matrices (a subring, so that r and s range over it alone)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

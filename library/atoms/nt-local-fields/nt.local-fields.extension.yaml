@@ -1,0 +1,32 @@
+id: nt.local-fields.extension
+kind: statement
+cluster: nt-local-fields
+status: draft
+title: Finite extensions of local fields
+gist: A finite extension of a local field is a local field in exactly one way, and its degree splits into two factors.
+body: |-
+  Let $K$ be a local field and $L/K$ an extension of finite degree $n$. For $x\in L$ let $N(x)\in K$ be the determinant of the multiplication by $x$ on $L$.
+
+  (a) There is exactly one valuation $v_L:L\to\mathbb Z\cup\{\infty\}$ that takes the value $1$ and satisfies $v_L(x)\ge0$ for all $x\in\mathcal O_K$. With it $L$ is a local field.
+
+  (b) $\mathcal O_L$ is the integral closure of $\mathcal O_K$ in $L$. It is a free $\mathcal O_K$-module of rank $n$, and $x\in\mathcal O_L$ if and only if $N(x)\in\mathcal O_K$.
+
+  (c) Let $e=v_L(\pi)$ for a uniformiser $\pi$ of $K$, and let $f$ be the degree of the residue field $k_L$ over $k_K$. Then $v_L(x)=e\,v_K(x)$ for $x\in K$, $v_K(N(x))=f\,v_L(x)$ for $x\in L$, and
+  $$n=ef.$$
+
+  (d) If $L\subseteq M$ are finite extensions of $K$, then $e(M/K)=e(M/L)\,e(L/K)$ and $f(M/K)=f(M/L)\,f(L/K)$. If $\sigma:L\to L'$ is an isomorphism of finite extensions of $K$ that fixes $K$, then $v_{L'}(\sigma(x))=v_L(x)$.
+
+  The number $e=e(L/K)$ is the *ramification index* and $f=f(L/K)$ is the *residue degree*. The extension is *unramified* if $e=1$ and *totally ramified* if $f=1$.
+
+  Let $\Omega$ be an algebraic closure of $K$. For $x\in\Omega$ let $w(x)=\frac{v_L(x)}{e(L/K)}\in\mathbb Q\cup\{\infty\}$, where $L\subseteq\Omega$ is any finite extension of $K$ with $x\in L$. By (d) this does not depend on $L$. The map $w$ is a valuation of $\Omega$ that extends $v_K$, and $w(\sigma(x))=w(x)$ for every automorphism $\sigma$ of $\Omega$ over $K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.local-fields.field
+  capability: read
+  reason: Know the notation for a local field.
+- atom: nt.padic-analysis.extension
+  capability: recognise
+  reason: See the same statement for extensions of $\mathbb Q_p$.

@@ -1,0 +1,33 @@
+id: ring.hopf.coalgebra
+kind: definition
+cluster: ring-hopf
+status: draft
+title: An algebra with all arrows reversed
+gist: A comultiplication splits an element into a sum of pairs, and the rules are those of an algebra read backwards.
+body: |-
+  Let $k$ be a field. All algebras have a unit, and $\otimes$ means the tensor product over $k$.
+
+  A *coalgebra* is a vector space $C$ over $k$ with linear maps $\Delta:C\to C\otimes C$, the *comultiplication*, and $\varepsilon:C\to k$, the *counit*, such that
+  $$(\Delta\otimes\mathrm{id})\Delta=(\mathrm{id}\otimes\Delta)\Delta\qquad\text{and}\qquad(\varepsilon\otimes\mathrm{id})\Delta=\mathrm{id}=(\mathrm{id}\otimes\varepsilon)\Delta.$$
+  Here $k\otimes C$ and $C\otimes k$ are identified with $C$.
+
+  For $c\in C$ the element $\Delta(c)$ is a sum $\sum_ic_i'\otimes c_i''$. One writes this shortly as
+  $$\Delta(c)=\sum c_1\otimes c_2.$$
+  The letters $c_1$ and $c_2$ are not elements by themselves. They show the places in a sum. If $F:C\times C\to V$ is bilinear, then $\sum F(c_1,c_2)$ means $\sum_iF(c_i',c_i'')$. This does not depend on the way in which $\Delta(c)$ is written.
+
+  By the first rule it does not matter whether one splits $c_1$ or $c_2$ again. The result is written $\sum c_1\otimes c_2\otimes c_3$, and so on for more factors. The second rule is $\sum\varepsilon(c_1)c_2=c=\sum c_1\varepsilon(c_2)$. So one may always remove a factor $\varepsilon(c_i)$ and number the other places anew.
+
+  The coalgebra is *cocommutative* if $\sum c_1\otimes c_2=\sum c_2\otimes c_1$ for all $c$. An element $c$ is *group-like* if $\Delta(c)=c\otimes c$ and $\varepsilon(c)=1$.
+
+  If $C$ and $D$ are coalgebras, so is $C\otimes D$, with $\Delta(c\otimes d)=\sum(c_1\otimes d_1)\otimes(c_2\otimes d_2)$ and $\varepsilon(c\otimes d)=\varepsilon(c)\varepsilon(d)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.tensor.quotient
+  capability: read
+  reason: Know the tensor product of two vector spaces.
+- atom: lin.tensor.universal
+  capability: read
+  reason: Know how linear maps out of a tensor product are defined.

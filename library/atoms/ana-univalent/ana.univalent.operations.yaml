@@ -1,0 +1,29 @@
+id: ana.univalent.operations
+kind: statement
+cluster: ana-univalent
+status: draft
+title: New normalised functions from old ones
+gist: Five constructions turn an injective function on the disc into another one and change its second coefficient
+  in a known way.
+body: |-
+  Let $f\in S$, $f(z)=z+a_2z^2+a_3z^3+\cdots$.
+
+  (a) For $|c|=1$ the function $\bar cf(cz)$ belongs to $S$. Its coefficients are $c^{n-1}a_n$.
+
+  (b) For $0<r<1$ the function $\frac1rf(rz)$ belongs to $S$. Its coefficients are $r^{n-1}a_n$.
+
+  (c) For $a\in D$ the function
+  $$F(z)=\frac{f\bigl(\frac{z+a}{1+\bar az}\bigr)-f(a)}{(1-|a|^2)f'(a)}$$
+  belongs to $S$. Its second coefficient is $\frac12\Bigl((1-|a|^2)\frac{f''(a)}{f'(a)}-2\bar a\Bigr)$.
+
+  (d) If $w\in\mathbb C$ is not a value of $f$, then $\frac{wf}{w-f}$ belongs to $S$. Its second coefficient is $a_2+\frac1w$.
+
+  (e) There is $g\in S$ with $g(z)^2=f(z^2)$ and $g(-z)=-g(z)$ for all $z\in D$. We have $g(z)=z+\frac{a_2}2z^3+\cdots$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.schlicht
+  capability: read
+  reason: Know the class $S$ and its notation.

@@ -1,0 +1,92 @@
+id: ana.interpolation.hardy-littlewood-sobolev.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Near points and far points
+gist: The part of the integral near the point is controlled by the maximal function, the far part by Hölder's inequality,
+  and the best radius balances both.
+body: |-
+  *The idea*
+
+  (Hedberg) Near $x$ the kernel is large but the ball is small, and averages of $|f|$ over balls are at most $Mf(x)$. Far from $x$ the kernel has a finite norm in the dual space.
+
+  *The argument*
+
+  Let $1\le p<\frac n\alpha$ and $\frac1q=\frac1p-\frac\alpha n$. Let $M$ be the maximal function of [[ana.lebesgue.maximal]], let $v_n$ be the volume of the unit ball, and let $J(x)=\int|f(y)||x-y|^{\alpha-n}\,dy$. We write $c$ for constants that depend only on $n$, $\alpha$ and $p$. We may assume that $f$ is not $0$ almost everywhere. Then $Mf(x)>0$ for all $x$.
+
+  *Step 1.* For all $x$ and all $r>0$ we have $J(x)\le c\bigl(r^\alpha\,Mf(x)+r^{\alpha-n/p}\,\|f\|_p\bigr)$. The points $y$ with $2^{-k-1}r\le|x-y|<2^{-k}r$ contribute at most
+  $$(2^{-k-1}r)^{\alpha-n}\int_{B(x,2^{-k}r)}|f|\le(2^{-k-1}r)^{\alpha-n}\,v_n(2^{-k}r)^n\,Mf(x)=2^{n-\alpha}v_n\,(2^{-k}r)^\alpha\,Mf(x).$$
+  The sum over $k\ge0$ is $c\,r^\alpha Mf(x)$, because $\alpha>0$. The point $y=x$ has measure $0$. For the points with $|x-y|\ge r$ let first $p=1$. There the kernel is at most $r^{\alpha-n}$, and the contribution is at most $r^{\alpha-n}\|f\|_1$. If $p>1$, let $\frac1p+\frac1{p'}=1$. By Hölder's inequality the contribution is at most
+  $$\|f\|_p\Bigl(\int_{|y|\ge r}|y|^{(\alpha-n)p'}\,dy\Bigr)^{1/p'}.$$
+  As $\alpha<\frac np$, we have $(n-\alpha)p'>n$. By [[ana.lebesgue.polar]] the integral is $c\,r^{n-(n-\alpha)p'}$, and its power with the exponent $\frac1{p'}$ is $c\,r^{\alpha-n/p}$.
+
+  *Step 2.* For all $x$ with $Mf(x)<\infty$ we have $J(x)\le c\,Mf(x)^{p/q}\,\|f\|_p^{1-p/q}$. Take $r=\bigl(\frac{\|f\|_p}{Mf(x)}\bigr)^{p/n}$ in Step 1. Both terms are then equal to $\|f\|_p^{\alpha p/n}\,Mf(x)^{1-\alpha p/n}$. And $1-\frac{\alpha p}n=\frac pq$.
+
+  *Step 3.* Part (a) holds. By (b) of [[ana.sobolev.marcinkiewicz]] $\|Mf\|_p\le c\|f\|_p$. In particular $Mf$ is finite almost everywhere. By Step 2
+  $$\int J^q\le c\,\|f\|_p^{q-p}\int(Mf)^p\le c\,\|f\|_p^q.$$
+  So $J$ is finite almost everywhere, and $|I_\alpha f|\le J$.
+
+  *Step 4.* Part (b) holds. Let $p=1$. By [[ana.lebesgue.maximal]] $\lambda(\{Mf>s\})\le\frac{3^n}s\|f\|_1$ for all $s>0$. So $Mf$ is finite almost everywhere, and so is $J$. If $J(x)>t$ and $Mf(x)<\infty$, then Step 2 gives $Mf(x)>s$ with $s=\bigl(\frac t{c\,\|f\|_1^{1-1/q}}\bigr)^q$. So
+  $$\lambda(\{J>t\})\le3^n\|f\|_1\Bigl(\frac{c\,\|f\|_1^{1-1/q}}t\Bigr)^q=3^n\Bigl(\frac{c\,\|f\|_1}t\Bigr)^q.$$
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.hardy-littlewood-sobolev
+requires:
+- atom: ana.sobolev.marcinkiewicz
+  capability: apply
+  reason: Bound the maximal function in the p-norm.
+- atom: ana.lebesgue.maximal
+  capability: apply
+  reason: Bound the level sets of the maximal function of an integrable function.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate a function of the distance.
+- atom: ana.sobolev.sobolev.proof-by-potentials
+  capability: recognise
+  reason: See the same argument for one particular exponent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $x$ and all $r>0$ we have $J(x)\le c\bigl(r^\alpha\,Mf(x)+r^{\alpha-n/p}\,\|f\|_p\bigr)$.
+  title: Two parts
+- id: s2
+  output: For all $x$ with $Mf(x)<\infty$ we have $J(x)\le c\,Mf(x)^{p/q}\,\|f\|_p^{1-p/q}$.
+  title: The best radius
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The strong bound
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The weak bound
+  after:
+  - s2
+hypotheses:
+- hypothesis: alpha lies between 0 and n
+  used_in:
+  - s1
+- hypothesis: p is smaller than n divided by alpha
+  used_in:
+  - s1
+- hypothesis: p is greater than 1, in part (a)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Interpolation/HardyLittlewoodSobolev.lean
+  declaration: Arche.Lessons.Interpolation.HardyLittlewoodSobolev.certificate
+  scope: 'Both parts for complex functions and 0 < alpha < n (so n >= 1), with constants chosen before f: convergence
+    almost everywhere, the bound of the q-norm for 1 < p < n/alpha, and the weak bound for p = 1. The proof is Hedberg''s
+    as in the text: shells near the point, Hölder and polar coordinates far away (the kernel bound for p = 1), the
+    best radius, then the strong or weak bound of the maximal function. Polar coordinates for nonnegative functions
+    are TauCeti''s; its theorems on Riesz potentials are not used. The remark in the statement on the kernel and
+    weak spaces is not part of the certificate.'

@@ -1,0 +1,27 @@
+id: geo.schemes.separated
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Separated schemes
+gist: A scheme is separated if its diagonal is closed, and this can be tested on the intersections of affine pieces.
+body: |-
+  Let $A$ be a ring and $X$ a scheme over $A$. The *diagonal* is the morphism $\Delta:X\to X\times_AX$ whose composites with both projections are the identity. Here $X\times_AX$ is the fibre product over $\operatorname{Spec}A$. The scheme $X$ is called *separated over $A$* if $\Delta$ is a closed immersion.
+
+  (a) Let $X$ be the union of affine open sets $U_i$, $i\in I$. Then $X$ is separated over $A$ if and only if for all $i,j\in I$ the set $U_i\cap U_j$ is affine and the ring map
+  $$\mathcal O(U_i)\otimes_A\mathcal O(U_j)\to\mathcal O(U_i\cap U_j),\qquad s\otimes t\mapsto s|_{U_i\cap U_j}\cdot t|_{U_i\cap U_j}$$
+  is surjective.
+
+  (b) Every affine scheme over $A$ is separated over $A$, and so is the projective line $\mathbb P^1_A$.
+
+  (c) In a scheme that is separated over $A$ the intersection of two affine open sets is affine.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.fibre-product
+  capability: read
+  reason: Know fibre products and their affine pieces.
+- atom: geo.schemes.closed-immersions
+  capability: read
+  reason: Know closed immersions.

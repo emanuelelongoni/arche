@@ -19,3 +19,13 @@ references:
 - grp.classification.order-up-to-15
 - grp.cosets.false-index-power-lands
 - grp.cosets.index-two-normal
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute the left and the right coset of (1 3) and compare them.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: A witness must be non-abelian, and none is smaller than S_3.
+- atom: grp.cosets.abelian-all-normal
+  capability: apply
+  reason: 'Minimality: every subgroup of an abelian group is normal.'

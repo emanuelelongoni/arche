@@ -1,0 +1,20 @@
+id: nt.sumsets.progressions
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Long progressions from few sums
+gist: If a set of integers has few sums, then its sums and differences of four members contain a long progression.
+body: |-
+  Let $K\ge1$, and let $A$ be a finite nonempty set of integers with $|A+A|\le K|A|$. Then $2A-2A$ contains a progression $\{-lq,\ldots,-q,0,q,\ldots,lq\}$ with $q\ge1$, $l\ge0$ and
+  $$2l+1\ge\frac14\bigl(|A|^\beta-1\bigr),\qquad\beta=\frac1{256\,K^{32}}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sumsets.model
+  capability: recognise
+  reason: Know how to pass to a dense set of residues.
+- atom: nt.sumsets.bogolyubov
+  capability: recognise
+  reason: Know that four members of a dense set fill a Bohr set.

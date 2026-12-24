@@ -1,55 +1,36 @@
-import Mathlib.Data.Set.Card
 import Mathlib.GroupTheory.PGroup
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Group.Fin.Basic
+import Mathlib.Data.Fintype.Sum
 
 namespace Arche.Developments.ActionsFixedPointCongruenceModuloP.Check05
 open MulAction
 
--- Translation in each block. The generator advances one place cyclically.
-def FreeExample (n : ℕ) {Y : Type} (size : ℕ) (f : ZMod n → Y → Y) : Prop :=
-  Nat.card (ZMod n) = n ∧ Nat.card Y = size ∧
-  (∀ x, f 0 x = x) ∧ (∀ i j x, f (i+j) x = f i (f j x)) ∧ ∀ x, f 1 x ≠ x
+abbrev V := Fin 2 × Fin 2
+abbrev Cosets := Fin 3 × Fin 2
+abbrev Extended := V ⊕ Fin 2
 
-def shift {n p : ℕ} (h : p ∣ n) (i : ZMod n) (x : ZMod p) :=
-  ZMod.castHom h (ZMod p) i + x
+-- The two fibres of each coordinate are the cosets of its kernel.
+def coord (i : Fin 3) (g : V) : Fin 2 :=
+  if i = 0 then g.2 else if i = 1 then g.1 else g.1 + g.2
 
-theorem blocks {n p : ℕ} [NeZero n] [NeZero p] (hne : (1 : ZMod p) ≠ 0)
-    (h : p ∣ n) (k : ℕ) :
-    FreeExample n (k*p) (fun i (x : Fin k × ZMod p) => (x.1, shift h i x.2)) := by
-  refine ⟨by simp [Nat.card_eq_fintype_card, ZMod.card],
-    by simp [Nat.card_eq_fintype_card, ZMod.card], ?_, ?_, ?_⟩
-  · simp [shift]
-  · simp [shift, -ZMod.castHom_apply, add_assoc]
-  · simp [shift, -ZMod.castHom_apply, hne]
+def cos (g : V) (x : Cosets) : Cosets := (x.1, coord x.1 g + x.2)
+def reg (g : V) : Extended → Extended := Sum.map (g + ·) id
 
-variable (G X : Type*) [Group G] [MulAction G X] [Finite X]
+def column {Y : Type} [Fintype Y] [DecidableEq Y] (f : V → Y → Y) : List ℕ :=
+  ([(0,0),(1,0),(0,1),(1,1)] : List V).map (fun g =>
+    (Finset.univ.filter fun x => f g x = x).card) ++
+  [(Finset.univ.image fun x => Finset.univ.image fun g => f g x).card,
+   (Finset.univ.filter fun x => ∀ g, f g x = x).card]
 
-theorem residue {p n : ℕ} (hp : p.Prime) (hg : Nat.card G = p^n) :
-    Nat.card X % p = Nat.card (fixedPoints G X) % p := by
-  let : Fact p.Prime := ⟨hp⟩
-  exact (IsPGroup.of_card hg).card_modEq_card_fixedPoints X
-
+set_option maxHeartbeats 1000000 in
 theorem certificate :
-    (Nat.card G = 32 → Nat.card X = 45 → 1 ≤ Nat.card (fixedPoints G X)) ∧
-    FreeExample 27 12 (fun i (x : Fin 4 × ZMod 3) => (x.1, shift (by decide : 3 ∣ 27) i x.2)) ∧
-    (Nat.card G = 25 → Nat.card X = 37 → 2 ≤ Nat.card (fixedPoints G X)) ∧
-    FreeExample 49 14 (fun i (x : Fin 2 × ZMod 7) => (x.1, shift (by decide : 7 ∣ 49) i x.2)) ∧
-    (Nat.card G = 7 → Nat.card X = 6 → ∀ x : X, x ∈ fixedPoints G X) := by
-  refine ⟨?_, blocks (by decide) (by decide : 3 ∣ 27) 4, ?_, blocks (by decide) (by decide : 7 ∣ 49) 2, ?_⟩
-  · intro h hx
-    have := residue G X (n := 5) Nat.prime_two h
-    omega
-  · intro h hx
-    have := residue G X (p := 5) (n := 2) (by decide) h
-    omega
-  · intro h hx x
-    have := residue G X (p := 7) (n := 1) (by decide) h
-    have bound := Set.ncard_le_card (fixedPoints G X)
-    change Nat.card (fixedPoints G X) ≤ Nat.card X at bound
-    have all : fixedPoints G X = Set.univ := (Set.eq_univ_iff_ncard _).mpr
-      (show Nat.card (fixedPoints G X) = Nat.card X by omega)
-    rw [all]
-    trivial
+    (∀ i g, coord i g = 0 ↔ g = 0 ∨ g = (if i = 0 then (1,0) else if i = 1 then (0,1) else (1,1))) ∧
+    (∀ i t, ∃ g, coord i g = t) ∧
+    (∀ i g h, cos g (i, coord i h) = (i, coord i (g+h))) ∧
+    (∀ x, cos 0 x = x) ∧ (∀ g h x, cos (g+h) x = cos g (cos h x)) ∧
+    (∀ x, reg 0 x = x) ∧ (∀ g h x, reg (g+h) x = reg g (reg h x)) ∧
+    column cos = [6,2,2,2,3,0] ∧ column reg = [6,2,2,2,3,2] := by
+  decide +kernel
 
 #print axioms certificate
 end Arche.Developments.ActionsFixedPointCongruenceModuloP.Check05

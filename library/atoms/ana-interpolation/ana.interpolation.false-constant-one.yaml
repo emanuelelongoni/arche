@@ -1,0 +1,17 @@
+id: ana.interpolation.false-constant-one
+kind: refuted-claim
+cluster: ana-interpolation
+status: draft
+title: Are vectors no better than signs?
+gist: Perhaps a matrix that gives at most one for all signs also gives at most one for all unit vectors.
+body: Let $(a_{ij})$ be a real $m\times n$ matrix with $\bigl|\sum_{i,j}a_{ij}s_it_j\bigr|\le1$ for all $s_i,t_j\in\{1,-1\}$.
+  Then $\bigl|\sum_{i,j}a_{ij}\langle x_i,y_j\rangle\bigr|\le1$ for all unit vectors $x_i,y_j$ in a real inner product
+  space.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.interpolation.grothendieck
+  capability: read
+  reason: Know the inequality with a larger constant.

@@ -1,0 +1,32 @@
+id: top.bundles.stiefel-whitney
+kind: statement
+cluster: top-bundles
+status: draft
+title: How large a complement must be
+gist: If characteristic classes with the usual properties exist, the lines of a projective space need a trivial
+  bundle of the full dimension.
+body: |-
+  Let $n\ge1$, let $\mathbb{RP}^n$ be the space of the lines through $0$ in $\mathbb R^{n+1}$, and let $\gamma$ be the real line bundle over $\mathbb{RP}^n$ whose fibre at a line is this line. Let $A=\mathbb F_2[a]/(a^{n+1})$. This is the cohomology ring of $\mathbb{RP}^n$ with coefficients in $\mathbb F_2$.
+
+  *Quoted.* To every real vector bundle $E$ over $\mathbb{RP}^n$ belongs its *Stiefel–Whitney class* $w(E)\in A$ with these properties.
+
+  1. If $E\cong F$, then $w(E)=w(F)$.
+  2. If $E$ has the rank $k$, then $w(E)=1+c_1a+\cdots+c_ka^k$ with $c_i\in\mathbb F_2$, where $a^i=0$ for $i>n$.
+  3. $w(E\oplus F)=w(E)\,w(F)$.
+  4. $w(\gamma)=1+a$, and $w(E)=1$ if $E$ is trivial.
+
+  We do not prove here that such classes exist. The following is proved from the four properties.
+
+  If $F$ is a real vector bundle of rank $k$ over $\mathbb{RP}^n$ such that $\gamma\oplus F$ is trivial, then $k\ge n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.bundles.bundle
+  capability: read
+  reason: Know sums and isomorphisms of vector bundles.
+relations:
+- relation: illuminates
+  target: top.bundles.complement
+  reason: There a complement is found, and here a lower bound for its rank.

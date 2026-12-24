@@ -1,0 +1,88 @@
+id: ana.unbounded.spectral.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Back from the circle to the line
+gist: The Cayley transform is unitary, so it is a multiplication, and the formula that recovers the operator can
+  be applied to the variable.
+body: |-
+  *The idea*
+
+  Let $V$ be the Cayley transform of $A$. It is the multiplication by $z$ on functions on the circle. Then $A$ must be the multiplication by $i\frac{1+z}{1-z}$. This function is real on the circle.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f\in K$ and let $f^{(n)}_i(t)=f_i(t)$ for $|t|\le n$ and $0$ otherwise. Then $f^{(n)}\in D(T)$ and $f^{(n)}\to f$, so $D(T)$ is dense. As $t$ is real, $T$ is symmetric. For $g\in K$ the families with the members $\frac{g_i(t)}{t\pm i}$ are in $K$. They are in $D(T)$, because $\bigl|\frac t{t\pm i}\bigr|\le1$, and $T\pm i$ sends them to $g$. By [[ana.unbounded.self-adjoint]] $T$ is self-adjoint.
+
+  *Step 2.* If $\Psi:H\to\bigoplus_iL^2(\nu_i)$ is a unitary map as in [[ana.unbounded.unitary-model]] for the Cayley transform $V$ of $A$, then $\nu_i(\{1\})=0$ for all $i$. Otherwise let $f$ be the family that has the member $i$ equal to $1$ at the point $1$ and $0$ elsewhere, and all other members $0$. Then $f\ne0$ and $zf=f$. So $V$ would have a fixed vector different from $0$, against (d) of [[ana.unbounded.cayley]].
+
+  *Step 3.* With $h(z)=i\frac{1+z}{1-z}$ for $z\in S$, $z\ne1$, the set $\Psi(D(A))$ consists of all families $f$ for which also $hf=(hf_i)$ is in the direct sum, and $\Psi Ax=h\,\Psi x$ for $x\in D(A)$. The number $h(z)$ is real, since $\overline{h(z)}=-i\frac{1+z^{-1}}{1-z^{-1}}=-i\frac{z+1}{z-1}=h(z)$. By (a) of [[ana.unbounded.cayley]] $D(A)$ is the image of $1-V$, and $A(y-Vy)=i(y+Vy)$. For $g=\Psi y$ and $f=\Psi(y-Vy)=(1-z)g$ this says
+  $$\Psi A(y-Vy)=i(1+z)g=hf.$$
+  So $hf$ is in the direct sum for $f\in\Psi(D(A))$. Let conversely $f$ and $hf$ be in the direct sum. From $h(z)+i=\frac{2i}{1-z}$ we see that $g=\frac f{1-z}=\frac1{2i}(hf+if)$ is in the direct sum. So $f=(1-z)g$ is in $\Psi(D(A))$.
+
+  *Step 4.* Part (b) holds. The map $h$ is a bijection from $S\setminus\{1\}$ to $\mathbb R$ with the inverse $t\mapsto\frac{t-i}{t+i}$, and both maps are continuous. For a Borel set $E\subseteq\mathbb R$ let $\mu_i(E)=\nu_i(h^{-1}(E))$. Then $f\mapsto f\circ h^{-1}$ is a unitary map from $L^2(\nu_i)$ to $L^2(\mu_i)$, by the second step also onto. It turns the multiplication by $h$ into the multiplication by $t$. Compose $\Psi$ with these maps. By the third step the result $\Phi$ has the claimed properties. $\blacksquare$
+
+  *Remarks*
+
+  With this theorem one can define functions of $A$. For a bounded Borel function $F$ let $F(A)$ be the operator that corresponds to the multiplication by $F(t)$. For $F(t)=e^{ist}$ one obtains the unitary group of [[ana.semigroups.stone]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.spectral
+requires:
+- atom: ana.unbounded.spectral
+  capability: read
+  reason: Know the operator $T$ and its domain.
+- atom: ana.unbounded.cayley
+  capability: apply
+  reason: Pass from $A$ to a unitary map and back.
+- atom: ana.unbounded.unitary-model
+  capability: apply
+  reason: Write the unitary map as a multiplication.
+- atom: ana.unbounded.self-adjoint
+  capability: apply
+  reason: Show that $T$ is self-adjoint.
+relations:
+- relation: illuminates
+  target: ana.semigroups.stone
+  reason: The remark finds the unitary group as a multiplication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Multiplication is self-adjoint
+- id: s2
+  output: If $\Psi:H\to\bigoplus_iL^2(\nu_i)$ is a unitary map as in [[ana.unbounded.unitary-model]] for the Cayley
+    transform $V$ of $A$, then $\nu_i(\{1\})=0$ for all $i$.
+  title: The point one has measure zero
+- id: s3
+  output: With $h(z)=i\frac{1+z}{1-z}$ for $z\in S$, $z\ne1$, the set $\Psi(D(A))$ consists of all families $f$
+    for which also $hf=(hf_i)$ is in the direct sum, and $\Psi Ax=h\,\Psi x$ for $x\in D(A)$.
+  title: The operator on the circle
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Move the measures to the line
+  after:
+  - s3
+hypotheses:
+- hypothesis: $A$ is self-adjoint.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Unbounded/Spectral.lean
+  declaration: Arche.Lessons.Unbounded.Spectral.spectral
+  scope: 'Part (a) for every family of finite Borel measures on ℝ, with exactly the domain ∑∫t²|f_i|² < ∞, and part
+    (b) for every self-adjoint operator (LinearPMap) of a complex Hilbert space, with Φ(D(A)) = D(T) and ΦAx = TΦx.
+    The proof is the one of the prose: truncations and division by t ± i for (a); for (b) the Cayley transform,
+    the unitary model of this folder, ν_i({1}) = 0, the multiplication by h(z) = i(1+z)/(1-z), and the image measures
+    under h. Mathlib''s inner product is linear in the second variable; the remark on functions of A is not formalised.'

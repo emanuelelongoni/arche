@@ -1,0 +1,66 @@
+# How the two proofs that a simple group of order 60 is A_5 hang together. The body is grown from this
+# list by web/lib/proofmap.ts. Rooms are [x, y, width, height]: x and width in hundredths of the width.
+# Every strut is a true dependence: what stands lower is used by what stands higher.
+alt: >-
+  Two proofs drawn as two stems that rise from one root and meet at the top. Root: G is simple with 60
+  elements, so when it acts and something moves, nothing is lost. Left stem, through five things: the
+  counts for 5 and 3 leave fifteen elements; so there is a subgroup of index 5; G acts on its five cosets
+  by even permutations, and has as many elements as A_5. Right stem, through six things: there are six
+  subgroups of order 5; so G is a subgroup of A_6 of index 6; A_6, which is simple, acts on its six cosets,
+  and G becomes what keeps a point. At the top both arrive at: G is A_5.
+caption: 'Read it from the bottom: what stands lower is used by what stands higher.'
+height: {wide: 700, narrow: 760}
+ground: {wide: 560, narrow: 610}
+rooms:
+  goal:
+    text: '$G$ is $A_5$'
+    wide: [50, 44, 30, 66]
+    narrow: [50, 40, 50, 62]
+    tone: goal
+  five:
+    text: '$G$ permutes five cosets,<br>and $60 = |A_5|$'
+    wide: [21, 176, 34, 92]
+    narrow: [25, 166, 48, 96]
+  point:
+    text: '$A_6$ permutes six cosets,<br>and $G$ keeps one of them'
+    wide: [79, 176, 34, 92]
+    narrow: [75, 166, 48, 96]
+  index:
+    text: 'There is a subgroup<br>of index $5$'
+    wide: [19, 312, 30, 86]
+    narrow: [25, 312, 47, 88]
+  inside:
+    text: '$G$ lies in $A_6$<br>with index $6$'
+    wide: [67, 312, 25, 86]
+    narrow: [67, 312, 34, 88]
+  asix:
+    text: '$A_6$ is<br>simple'
+    wide: [91, 340, 16, 80]
+    narrow: [92, 418, 16, 80]
+    tone: shared
+  left:
+    text: 'Fifteen elements are left<br>for the prime $2$'
+    wide: [19, 446, 32, 86]
+    narrow: [25, 462, 47, 88]
+  six:
+    text: 'Six subgroups<br>of order $5$'
+    wide: [64, 446, 26, 86]
+    narrow: [68, 474, 34, 88]
+  one:
+    text: '$G$ is simple with $60$ elements:<br>when it acts and something moves,<br>different elements move differently'
+    wide: [50, 632, 58, 108]
+    narrow: [50, 688, 94, 116]
+    tone: ground
+struts:
+  - [five, goal, 15, -30]
+  - [point, goal, 15, 30]
+  - [index, five, 13, -10]
+  - [inside, point, 13, 10]
+  - [asix, point, 10, -10]
+  - [left, index, 13, -10]
+  - [six, inside, 13, 10]
+  - [one, left, 17, -60]
+  - [one, six, 17, 40]
+routes:
+  - {text: with<br> five, wide: [6, 520], narrow: [9, 542]}
+  - {text: with<br> six, wide: [84, 520], narrow: [92, 542]}

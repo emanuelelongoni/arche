@@ -1,0 +1,39 @@
+id: grp.permutation-groups.wreath-actions
+kind: definition
+cluster: grp-permutation-groups
+status: draft
+title: Two actions of a wreath product
+gist: A wreath product acts on several copies of a set side by side, and it acts on the ways to choose one point
+  in each copy.
+body: |-
+  Let a group $K$ act on a set $Y$, and let a group $H$ act on a nonempty finite set $I$. We write $W=K^I\rtimes H$ for the wreath product of [[grp.products.wreath-product]]. Its elements are pairs $(f,h)$ with $f:I\to K$ and $h\in H$, and
+  $$(f,h)(f',h')=(f'',hh'),\qquad f''(i)=f(i)f'(h^{-1}i).$$
+
+  *The imprimitive action*
+
+  $W$ acts on $I\times Y$ by
+  $$(f,h)\cdot(i,y)=(hi,\ f(hi)\,y).$$
+  We think of $I\times Y$ as copies of $Y$, one for each $i\in I$. The element $h$ permutes the copies, and then $f(j)$ acts on the copy with the number $j$. In [[grp.products.wreath-product]] this is the case in which $Y=K$ with left translation.
+
+  *The product action*
+
+  $W$ acts on the set $Y^I$ of all functions $\varphi:I\to Y$ by
+  $$((f,h)\cdot\varphi)(i)=f(i)\,\varphi(h^{-1}i).$$
+  We think of $\varphi$ as a choice of one point in each copy. The set of the points $(i,\varphi(i))$ is carried by the imprimitive action to the set of the points $(i,\psi(i))$ with $\psi=(f,h)\cdot\varphi$. So the second rule is an action because the first one is. That the first rule is an action follows from
+  $$(f,h)\cdot(h'i,f'(h'i)y)=(hh'i,\ f(hh'i)f'(h'i)y),$$
+  where $f(j)f'(h^{-1}j)=f(hh'i)f'(h'i)$ for $j=hh'i$.
+
+  If $Y$ has $q$ elements and $I$ has $r$ elements, then the first action has degree $rq$ and the second one has degree $q^r$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.products.wreath-product
+  capability: read
+  reason: Know the wreath product for an action.
+parts:
+- id: the-imprimitive-action
+  title: The imprimitive action
+- id: the-product-action
+  title: The product action

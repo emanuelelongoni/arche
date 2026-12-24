@@ -1,0 +1,31 @@
+id: x.prob.statistics.growing-urn
+kind: problem
+cluster: prob-statistics
+status: draft
+title: An urn that rewards success
+gist: Each drawn ball is put back together with another one of its colour, and the draws turn out to be exchangeable.
+body: |-
+  An urn contains one white and one black ball. Again and again a ball is drawn at random and put back together with one more ball of the same colour. Let $X_i=1$ if the $i$th drawn ball is white, and $X_i=0$ otherwise.
+
+  (a) Show that the sequence $X_1,X_2,\ldots$ is exchangeable, and find the law $\nu$ in de Finetti's theorem.
+
+  (b) The first $n$ balls were all white. How likely is it that the next one is white? Compare this with a coin whose chance for heads was chosen uniformly from $[0,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.statistics.de-finetti
+  capability: apply
+  reason: Find the hidden law of an exchangeable sequence.
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Evaluate an integral of powers.
+exercises:
+- atom: prob.statistics.de-finetti
+  capability: apply
+- atom: prob.statistics.bayes
+  capability: recognise
+cue: hinted
+difficulty:
+- idea

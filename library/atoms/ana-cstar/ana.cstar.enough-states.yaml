@@ -1,0 +1,27 @@
+id: ana.cstar.enough-states
+kind: statement
+cluster: ana-cstar
+status: draft
+title: States show every element
+gist: Every spectral value of a normal element is the value of a state, so the states determine norms and positivity.
+body: |-
+  Let $A$ be a $C^*$-algebra.
+
+  (a) Let $\omega:A\to\mathbb C$ be linear with $\omega(1)=1$ and $|\omega(a)|\le\|a\|$ for all $a$. Then $\omega$ is a state.
+
+  (b) Let $a\in A$ with $aa^*=a^*a$ and let $\lambda\in\sigma(a)$. Then there is a state $\omega$ with $\omega(a)=\lambda$. So some state has $|\omega(a)|=\|a\|$.
+
+  (c) For every $a\in A$ there is a state $\omega$ with $\omega(a^*a)=\|a\|^2$.
+
+  (d) An element $a\in A$ is positive if and only if $\omega(a)\ge0$ for all states $\omega$. If $\omega(a)=0$ for all states $\omega$, then $a=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.states
+  capability: read
+  reason: Know what a state is.
+- atom: ana.cstar.positive
+  capability: read
+  reason: Know positive elements.

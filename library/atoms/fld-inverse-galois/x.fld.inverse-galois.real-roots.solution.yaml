@@ -1,0 +1,47 @@
+id: x.fld.inverse-galois.real-roots.solution
+kind: solution
+cluster: fld-inverse-galois
+status: draft
+title: Two real roots make all of them real
+gist: If two roots are real, the field that they generate is real, and it contains all roots.
+body: |-
+  *The answer*
+
+  (a) The number of real roots is $1$ or $p$. (b) This polynomial has exactly three real roots, so it is not solvable by radicals.
+
+  *The argument*
+
+  (a) The degree $p$ is odd, so $f$ has at least one real root. Suppose that it has two different real roots $\alpha$ and $\beta$. By [[fld.inverse-galois.prime-degree]] (c) all roots of $f$ lie in $K(\alpha,\beta)$, and this field is contained in $\mathbb R$. The roots are different, because $f$ is irreducible and the characteristic is $0$. So there are $p$ real roots.
+
+  (b) Let $f=x^5-6x+3$. By [[ring.reduction.eisenstein]] with the prime $3$ it has no factors of lower degree with integer coefficients. Its leading coefficient is $1$, so by [[ring.content.transfer]] it is irreducible over $\mathbb Q$. We have $f(-2)=-17$, $f(0)=3$, $f(1)=-2$ and $f(2)=23$. So $f$ has at least three real roots. The derivative $5x^4-6$ has exactly two real roots, so by [[ana.deriv.rolle]] $f$ has at most three. So $f$ has exactly three real roots. This is neither $1$ nor $5$, so by (a) $f$ is not solvable by radicals. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.fld.inverse-galois.real-roots
+requires:
+- atom: fld.inverse-galois.prime-degree
+  capability: apply
+  reason: Use that two roots generate the splitting field.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Pass from integer factors to rational factors.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Show that the polynomial in part (b) is irreducible.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: Bound the number of real roots by those of the derivative.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/InverseGalois/RealRoots.lean
+  declaration: Arche.Lessons.InverseGalois.RealRoots.realRoots
+  scope: 'Both parts. In (a) K is any subfield of ℝ, and the number of different real roots is shown to be 1 or
+    p: a real root exists because the degree is odd, and by the certified criterion for prime degree two real roots
+    generate the splitting field inside ℂ, which therefore lies in ℝ. In (b) x^5 − 6x + 3 is irreducible by Eisenstein''s
+    criterion with the prime 3, has exactly three real roots by the values at −2, 0, 1, 2 and Rolle''s theorem for
+    the derivative, and so is not solvable by radicals by (a).'

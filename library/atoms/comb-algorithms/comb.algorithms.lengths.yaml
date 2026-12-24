@@ -1,0 +1,22 @@
+id: comb.algorithms.lengths
+kind: definition
+cluster: comb-algorithms
+status: draft
+title: Arcs with lengths
+gist: Once every arc has a length, the distance is the length of a shortest way.
+body: |-
+  A *directed graph* consists of a finite set $V$ of *vertices* and a set $E$ of ordered pairs $(x,y)$ of different vertices, the *arcs*. The arc $(x,y)$ leads from $x$ to $y$. A graph as in [[comb.graphs.graph]] becomes a directed graph when each edge $\{x,y\}$ is replaced by the two arcs $(x,y)$ and $(y,x)$.
+
+  Let every arc $(x,y)$ have a *length* $\ell(x,y)$, a real number. A *walk* from $x$ to $y$ is a sequence $x=v_0,v_1,\ldots,v_k=y$ of vertices with $k\ge0$ in which every $(v_{i-1},v_i)$ is an arc. Its *length* is $\ell(v_0,v_1)+\cdots+\ell(v_{k-1},v_k)$. The walk with $k=0$ has length $0$.
+
+  Suppose that all lengths are at least $0$. If there is a walk from $x$ to $y$, the *distance* $d(x,y)$ is the smallest length of such a walk. A smallest length exists: a walk that visits a vertex twice does not become longer when the part between the two visits is left out, and there are only finitely many walks without repeated vertices. If there is no walk from $x$ to $y$, we put $d(x,y)=\infty$.
+
+  The distance from $x$ to $y$ may differ from the distance from $y$ to $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: recognise
+  reason: Compare walks along arcs with walks along edges.

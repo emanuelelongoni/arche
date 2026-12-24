@@ -1,0 +1,51 @@
+id: prob.ising.four-functions.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: One point at a time
+gist: For a single point this is an inequality for eight numbers, and it allows one to remove the points one after
+  the other.
+body: |-
+  *The idea*
+
+  Add the values of each function for $S$ and $S\cup\{p\}$. The new functions live on a smaller set. One has to check that they satisfy the same assumption.
+
+  *The argument*
+
+  *Step 1.* If $a_0,a_1,b_0,b_1,c_0,c_1,d_0,d_1\ge0$ satisfy $a_0b_0\le c_0d_0$, $a_0b_1\le c_1d_0$, $a_1b_0\le c_1d_0$ and $a_1b_1\le c_1d_1$, then $(a_0+a_1)(b_0+b_1)\le(c_0+c_1)(d_0+d_1)$. Let $u=a_0b_1$, $v=a_1b_0$ and $s=c_1d_0$. It is enough to show $u+v\le s+c_0d_1$, since the other two products are compared directly. If $s=0$, then $u=v=0$. Let $s>0$. We have $uv=(a_0b_0)(a_1b_1)\le(c_0d_0)(c_1d_1)=s\,c_0d_1$. From $u\le s$ and $v\le s$ we get $(s-u)(s-v)\ge0$, so $s(u+v)\le s^2+uv\le s^2+s\,c_0d_1$. Divide by $s$.
+
+  *Step 2.* The inequality for the sums holds for every finite set $X$. Use induction on the number of points. If $X=\varnothing$, there is one subset, and the claim is the assumption. Let $p\in X$ and $Y=X\setminus\{p\}$. For $S\subseteq Y$ let $a'(S)=a(S)+a(S\cup\{p\})$, and define $b',c',d'$ in the same way. For $S,T\subseteq Y$ use the first step with $a_0=a(S)$, $a_1=a(S\cup\{p\})$, $b_0=b(T)$, $b_1=b(T\cup\{p\})$, and with the values of $c$ at $S\cup T$ and $S\cup T\cup\{p\}$ and of $d$ at $S\cap T$ and $(S\cap T)\cup\{p\}$. The four conditions are the assumption for the four pairs of sets. For example the union of $S$ and $T\cup\{p\}$ contains $p$, and their intersection does not. So $a'(S)b'(T)\le c'(S\cup T)d'(S\cap T)$. By induction the claim holds for the new functions on $Y$, and their sums are the sums of the old functions on $X$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.four-functions
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $a_0,a_1,b_0,b_1,c_0,c_1,d_0,d_1\ge0$ satisfy $a_0b_0\le c_0d_0$, $a_0b_1\le c_1d_0$, $a_1b_0\le c_1d_0$
+    and $a_1b_1\le c_1d_1$, then $(a_0+a_1)(b_0+b_1)\le(c_0+c_1)(d_0+d_1)$.
+  title: One point
+- id: s2
+  output: The inequality for the sums holds for every finite set $X$.
+  title: Remove a point
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a(S)b(T)\le c(S\cup T)d(S\cap T)$ for all $S,T$
+  used_in:
+  - s2
+- hypothesis: The functions have no negative values
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/IsingModel/FourFunctions.lean
+  declaration: Arche.Lessons.IsingModel.FourFunctions.four_functions
+  scope: 'The full statement for real functions on the subsets of any finite set, by the route of the prose: the
+    inequality for eight numbers with the products u, v, s and the case s = 0 (`one_point`), then induction on the
+    set, where the values at S and S with p are added. Nonnegativity and the assumption are needed only on subsets
+    of X. Mathlib''s four functions theorem is not used.'

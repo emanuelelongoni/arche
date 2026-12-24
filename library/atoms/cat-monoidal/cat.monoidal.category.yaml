@@ -1,0 +1,45 @@
+id: cat.monoidal.category
+kind: definition
+cluster: cat-monoidal
+status: draft
+title: Monoidal categories
+gist: A category gets a multiplication of objects and of arrows, which is associative and has a unit up to chosen
+  isomorphisms.
+body: |-
+  A *monoidal category* is a category $\mathcal C$ with the following data. For objects $X,Y$ there is an object $X\otimes Y$, and for arrows $f:X\to X'$ and $g:Y\to Y'$ there is an arrow $f\otimes g:X\otimes Y\to X'\otimes Y'$ such that $1_X\otimes1_Y=1_{X\otimes Y}$ and
+  $$(f'\otimes g')\circ(f\otimes g)=(f'\circ f)\otimes(g'\circ g).$$
+  This equation is called the *interchange law*. There is an object $1$, called the *unit*. There are isomorphisms
+  $$\alpha_{X,Y,Z}:(X\otimes Y)\otimes Z\to X\otimes(Y\otimes Z),\qquad\lambda_X:1\otimes X\to X,\qquad\rho_X:X\otimes1\to X,$$
+  which are natural in all objects, and the following two equations hold for all objects.
+
+  - (Pentagon) $\alpha_{W,X,Y\otimes Z}\circ\alpha_{W\otimes X,Y,Z}=(1_W\otimes\alpha_{X,Y,Z})\circ\alpha_{W,X\otimes Y,Z}\circ(\alpha_{W,X,Y}\otimes1_Z)$.
+  - (Triangle) $(1_X\otimes\lambda_Y)\circ\alpha_{X,1,Y}=\rho_X\otimes1_Y$.
+
+  The category is called *strict* if $(X\otimes Y)\otimes Z=X\otimes(Y\otimes Z)$ and $1\otimes X=X=X\otimes1$, and all $\alpha,\lambda,\rho$ are identities.
+
+  A *monoidal functor* from $\mathcal C$ to $\mathcal D$ is a functor $F$ with isomorphisms $J_{X,Y}:F(X)\otimes F(Y)\to F(X\otimes Y)$, natural in $X$ and $Y$, and $J_0:1\to F(1)$, such that for all objects
+  $$F(\alpha_{X,Y,Z})\circ J_{X\otimes Y,Z}\circ(J_{X,Y}\otimes1)=J_{X,Y\otimes Z}\circ(1\otimes J_{Y,Z})\circ\alpha_{FX,FY,FZ},$$
+  $$F(\lambda_X)\circ J_{1,X}\circ(J_0\otimes1)=\lambda_{FX},\qquad F(\rho_X)\circ J_{X,1}\circ(1\otimes J_0)=\rho_{FX}.$$
+
+  Examples are vector spaces over a field $k$ with the tensor product and the unit $k$, sets with the product and a set with one element, and sets with the disjoint union and the empty set. A strict example is the category of all functors from a category to itself with the composition of functors.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.arrows.categories
+  capability: read
+  reason: Know an example of a category.
+- atom: cat.products.arrows
+  capability: read
+  reason: Know objects, arrows, composition and identities.
+- atom: cat.forget.functor
+  capability: read
+  reason: Know functors.
+- atom: cat.bidual.transformation
+  capability: read
+  reason: Know natural transformations.
+relations:
+- relation: generalises
+  target: cat.families.monoid-like
+  reason: The product of a category with finite products is one example.

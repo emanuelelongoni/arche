@@ -1,0 +1,20 @@
+id: comb.second-proofs.cups-caps
+kind: statement
+cluster: comb-second-proofs
+status: draft
+title: Cups and caps
+gist: Sufficiently many points contain a long chain that bends upwards or a long chain that bends downwards.
+body: |-
+  Let $p_1,\ldots,p_r$ be points in the plane, ordered by their first coordinates, which are all different. For $i<r$ let $s_i$ be the slope of the line through $p_i$ and $p_{i+1}$. The points form an *$r$-cup* if $s_1<s_2<\cdots<s_{r-1}$, and an *$r$-cap* if $s_1>s_2>\cdots>s_{r-1}$. For $r\le2$ there is no condition, so one point or two points form both.
+
+  (Erdős and Szekeres) Let $k,l\ge2$. Let $P$ be a finite set of points in the plane with different first coordinates, no three of them on a line. If
+  $$|P|\ge\binom{k+l-4}{k-2}+1,$$
+  then $P$ contains a $k$-cup or an $l$-cap.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.monotone
+  capability: recognise
+  reason: Compare with the same question for sequences that rise or fall.

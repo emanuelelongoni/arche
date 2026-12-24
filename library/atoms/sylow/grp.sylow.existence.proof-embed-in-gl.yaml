@@ -2,10 +2,14 @@ id: grp.sylow.existence.proof-embed-in-gl
 kind: proof
 cluster: sylow
 status: draft
+title: Borrow a Sylow subgroup from a group of matrices
+gist: The unitriangular matrices are a Sylow subgroup that can be written down, and every finite group sits among matrices.
 body: |-
-  **Proof C of existence: embed $G$ in $GL_N(\mathbb{F}_p)$ and descend.**
+  *The idea*
 
-  *Idea.* Some large group visibly has a subgroup of its full $p$-power order: the upper unitriangular matrices in $GL_N(\mathbb{F}_p)$. Every finite group sits inside such a matrix group, by permutation matrices, and the descent theorem carries a subgroup of the full order down to any subgroup.
+  Some large group visibly has a subgroup of its full $p$-power order: the upper unitriangular matrices in $GL_N(\mathbb{F}_p)$. Every finite group sits inside such a matrix group, by permutation matrices, and the descent theorem carries a subgroup of the full order down to any subgroup.
+
+  *The argument*
 
   Let $N = |G|$ and write $\mathbb{F}_p$ for the integers modulo $p$.
 
@@ -21,7 +25,16 @@ body: |-
 
   *Step 4: descend.* By the descent theorem [[grp.sylow.sylow-descends-to-subgroup]], applied in the group $GL_N(\mathbb{F}_p)$ with $U$ in the place of $P$ and $G^\ast$ in the place of $H$, some conjugate $gUg^{-1}$ meets $G^\ast$ in a subgroup whose order is the full power of $p$ in $|G^\ast| = |G|$, that is, $p^n$. Its preimage in $G$ is a subgroup of order $p^n$. $\blacksquare$
 
+  *Remarks*
+
   The prime in $\mathbb{F}_p$ must be the prime $p$ of the theorem. Over a field with $q$ elements, $q$ a power of another prime, $U_N$ has order a power of that prime, and it does not supply a subgroup of the full $p$-power order ([[grp.sylow.false-unitriangular-for-other-primes]]).
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 302

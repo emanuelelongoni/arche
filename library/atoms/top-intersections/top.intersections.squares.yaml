@@ -1,0 +1,24 @@
+id: top.intersections.squares
+kind: definition
+cluster: top-intersections
+status: draft
+title: Maps from glued squares to the sphere
+gist: Squares whose sides are glued in pairs with opposite directions stand for a closed oriented surface.
+body: |-
+  Let $Q=[0,1]^2$. Its sides are run through counterclockwise by
+  $$c_1(u)=(u,0),\quad c_2(u)=(1,u),\quad c_3(u)=(1-u,1),\quad c_4(u)=(0,1-u)\qquad(0\le u\le1).$$
+  Let $I$ be a finite set, and let the set $I\times\{1,2,3,4\}$ be divided into pairs. We think of $|I|$ copies of $Q$, with paired sides glued such that $c_k(u)$ in the copy $i$ becomes the same point as $c_l(1-u)$ in the copy $j$ if $(i,k)$ and $(j,l)$ form a pair. The result is a *closed oriented surface composed of squares*.
+
+  A family of maps $f_i$, $i\in I$, that are defined on $Q$ is called *compatible* if $f_i(c_k(u))=f_j(c_l(1-u))$ for $0\le u\le1$ and each pair $(i,k),(j,l)$. We say that the $f_i$ are $m$ times continuously differentiable if they are so on open sets that contain $Q$.
+
+  For example let $I$ have one element, and pair $1$ with $3$ and $2$ with $4$. This is the torus. A map $f$ on $\mathbb R^2$ with $f(s+1,t)=f(s,t+1)=f(s,t)$ is compatible.
+
+  Let $S^2$ be the unit sphere in $\mathbb R^3$, and let $f_i$ be compatible, twice continuously differentiable maps to $S^2$. A point $e\in S^2$ is called *regular* for them if for each solution of $f_i(s,t)=e$ in $Q$ the point $(s,t)$ lies in the interior of $Q$ and $\det(f_i,\partial_sf_i,\partial_tf_i)\ne0$ there.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.surfaces.words
+  capability: read
+  reason: Know surfaces that arise by gluing sides.

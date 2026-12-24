@@ -19,10 +19,10 @@ source:
 details:
   id: tech.fibres-are-cosets
   name: The fibres are cosets
-  move: For a homomorphism, or for the map g -> g.x of an action, show that each non-empty fibre is a coset
-    of the kernel or of the stabiliser, so that all fibres have the same size.
-  cue: A map out of a group that is not injective, and a need to know which elements, or how many, go to each
-    value.
+  move: For a homomorphism, or for the map g -> g.x of an action, show that each non-empty fibre is a
+    coset of the kernel or of the stabiliser, so that all fibres have the same size.
+  cue: A map out of a group that is not injective, and a need to know which elements, or how many, go
+    to each value.
   instances:
   - grp.actions.transitive-is-coset-action
   - grp.cosets.product-formula
@@ -30,6 +30,7 @@ details:
   - grp.homs.homomorphism
   - grp.linear.projective-groups
   - grp.actions.orbit-stabiliser.proof-count-fibres
+  - grp.actions.orbit-stabiliser.proof-coset-bijection
   near:
   - tech.partition-and-compare-sizes
   - tech.identify-a-quotient-by-a-surjection
@@ -80,6 +81,9 @@ relations:
 - relation: contrasts-with
   target: tech.fibres-are-cosets.false-a-right-coset-of-the-stabiliser.witness
   reason: In the witness the fibre is the left coset $hG_x$ and is not the right coset $G_xh$.
+- relation: catalogue-instance
+  target: grp.actions.orbit-stabiliser.proof-coset-bijection
+  reason: Step transporter identifies the elements carrying x to h·x as the coset hGₓ of the stabiliser.
 title: The fibres are cosets
 gist: Translating by a known preimage identifies a nonempty fibre with a subgroup.
 grain: tactic

@@ -1,0 +1,27 @@
+id: logic.modal.topology
+kind: statement
+cluster: logic-modal
+status: draft
+title: The box as interior
+gist: The theorems of S4 are the rules that hold for the interior and the closure in every topological space.
+body: |-
+  Let $X$ be a nonempty topological space and let a subset $[p]\subseteq X$ be given for each variable $p$. Define $[A]\subseteq X$ for all modal formulas by $[\bot]=\varnothing$, $[A\to B]=(X\setminus[A])\cup[B]$ and
+  $$[\Box A]=\text{the interior of }[A].$$
+  Then $[\Diamond A]$ is the closure of $[A]$, because $\Diamond A=\neg\Box\neg A$. We say that $A$ *holds in* $X$ if $[A]=X$ for every choice of the sets $[p]$.
+
+  (McKinsey, Tarski) For a modal formula $A$ the following are equivalent: $A\in\mathrm{S4}$; $A$ holds in all nonempty topological spaces; $A$ holds in all nonempty finite topological spaces.
+
+  *Without proof*
+
+  McKinsey and Tarski also showed that a formula which holds in the space $\mathbb R$ of real numbers is in $\mathrm{S4}$. So $\mathbb R$ alone is enough.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.logics
+  capability: read
+  reason: Know the logic S4.
+parts:
+- id: without-proof
+  title: Without proof

@@ -1,0 +1,23 @@
+id: ring.differentials.square-zero
+kind: statement
+cluster: ring-differentials
+status: draft
+title: Two liftings differ by a derivation
+gist: Homomorphisms that agree modulo an ideal of square zero form a family with derivations as differences.
+body: |-
+  Let $B$ and $C$ be $A$-algebras, $N\subseteq C$ an ideal with $N^2=0$, and $\varphi:B\to C/N$ a homomorphism of $A$-algebras. The ideal $N$ is a module over $C/N$, and so by $\varphi$ a $B$-module.
+
+  (a) If $\psi:B\to C$ is a lifting of $\varphi$, then the liftings of $\varphi$ are exactly the maps $\psi+D$, where $D$ is an $A$-derivation from $B$ to $N$.
+
+  (b) $B$ is formally unramified over $A$ if and only if $\Omega_{B/A}=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.differentials.derivation
+  capability: read
+  reason: Know liftings and derivations.
+- atom: ring.differentials.kaehler
+  capability: read
+  reason: Know that derivations are linear maps on the module of differentials.

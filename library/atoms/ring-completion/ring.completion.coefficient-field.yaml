@@ -1,0 +1,21 @@
+id: ring.completion.coefficient-field
+kind: statement
+cluster: ring-completion
+status: draft
+title: A field inside a complete local ring
+gist: If the residue field has characteristic zero, the complete ring contains a copy of it.
+body: |-
+  Let $R$ be a local ring that is complete with respect to its maximal ideal $\mathfrak m$, and let the field $R/\mathfrak m$ have characteristic $0$. Then there is a subring $K$ of $R$ that is a field and that is mapped bijectively to $R/\mathfrak m$ by the reduction $R\to R/\mathfrak m$.
+
+  Such a field $K$ is called a *coefficient field* of $R$. In general there are many. For the $p$-adic integers there is none: their residue field has characteristic $p$, but $p\ne0$ in the ring.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know what a complete ring is.
+- atom: ring.local.nonunits
+  capability: read
+  reason: Know local rings.

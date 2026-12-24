@@ -1,0 +1,90 @@
+id: ana.complex-dynamics.dichotomy.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Preimages of a disc
+gist: The preimages of a large disc stay connected as long as they contain the critical value, and for large c they
+  break into two smaller copies in every step.
+body: |-
+  *The idea*
+
+  $K_c$ is the intersection of the preimages of a large disc. The map $f_c$ is two-to-one except at $0$. If a connected set contains the value $c=f_c(0)$, its preimage is in one piece, because the two halves are joined at $0$. If $c$ is outside of the disc, the preimage has two separate halves.
+
+  *The argument*
+
+  Let $f=f_c$, $R=\frac{1+\sqrt{1+4|c|}}2$ and $B=\{z:|z|\le R\}$. Then $R^2=R+|c|$ and $R\ge1$.
+
+  *Step 1.* We have $f^{-1}(B)\subseteq B$, and $K_c$ is the intersection of the decreasing sequence $B\supseteq f^{-1}(B)\supseteq f^{-2}(B)\supseteq\cdots$. If $|z|=R+t$ with $t>0$, then $|f(z)|-|z|\ge|z|^2-|z|-|c|=(2R-1)t+t^2\ge t$. So $|f(z)|\ge R+2t$. This shows the first claim, and that the orbit of a point outside of $B$ is unbounded. So a bounded orbit stays in $B$, and an orbit that stays in $B$ is bounded.
+
+  *Step 2.* If $E\subseteq\mathbb C$ is closed and connected and $c\in E$, then $f^{-1}(E)$ is connected. Let $f^{-1}(E)=S_1\cup S_2$ with disjoint closed sets $S_1,S_2$, where $0\in S_1$. As $f(-z)=f(z)$, we have $f^{-1}(E)=-f^{-1}(E)$. Let $T_1=S_1\cap(-S_1)$, and let $T_2=S_2\cup(-S_2)$ be the rest. Both sets are closed, they are disjoint, and they do not change under $z\mapsto-z$. If $f(z)=f(w)$, then $w=\pm z$. So $f(T_1)$ and $f(T_2)$ are disjoint, and their union is $E$. They are closed, since $f$ is continuous and $|f(z)|\to\infty$ for $|z|\to\infty$. As $E$ is connected and $c=f(0)\in f(T_1)$, we get $f(T_2)=\varnothing$. So $S_2=\varnothing$.
+
+  *Step 3.* Part (a) holds. If $0\in K_c$, then $c=f(0)\in K_c$, and $c$ is in all sets $f^{-n}(B)$ by the first step. These sets are closed, and by the second step and induction they are connected. The intersection of a decreasing sequence of compact connected sets is connected: if it were the union of two disjoint nonempty compact sets, these would have disjoint open neighbourhoods $O_1,O_2$. By compactness one of the sets of the sequence would be contained in $O_1\cup O_2$ and would meet both, which is impossible for a connected set.
+
+  *Step 4.* Under the assumption in (b) there are maps $g_0,g_1:B\to B$ with disjoint images, $f(g_i(w))=w$, $f^{-1}(B)=g_0(B)\cup g_1(B)$, and $|g_i(w)-g_i(w')|\le\kappa|w-w'|$ with a number $\kappa<1$. From $|c|>\frac{5+2\sqrt5}4$ we get $(2|c|-\frac32)^2-(1+4|c|)=4|c|^2-10|c|+\frac54>0$ and $2|c|>\frac32$. So $\sqrt{1+4|c|}<2|c|-\frac32$, which means $|c|-R>\frac14$. Let $\delta=|c|-R$. The disc $B-c$ has the centre $-c$ and the radius $R<|c|$. So it lies in an open half-plane with $0$ on its boundary, on which there is a holomorphic square root. This gives a holomorphic function $g_0$ on an open set that contains $B$, with $g_0(w)^2=w-c$. Let $g_1=-g_0$. For $w\in B$ the solutions of $f(z)=w$ are $g_0(w)$ and $g_1(w)$. So $g_0(B)\cup g_1(B)=f^{-1}(B)\subseteq B$. If $g_0(w)=g_1(w')$, then squaring gives $w=w'$, so $g_0(w)=0$ and $w=c$, which is not in $B$. From $g_0^2=w-c$ we get $2g_0g_0'=1$. As $|g_0(w)|^2=|w-c|\ge\delta$, we have $|g_0'(w)|\le\kappa=\frac1{2\sqrt\delta}<1$ for $w\in B$. As $B$ is convex, one can integrate $g_0'$ along the segment from $w'$ to $w$.
+
+  *Step 5.* Part (b) holds. For $s\in\Sigma$ and $n\ge1$ let $B_n(s)=g_{s_1}g_{s_2}\cdots g_{s_n}(B)$. These are nonempty compact sets with $B_{n+1}(s)\subseteq B_n(s)$ and a diameter of at most $2R\kappa^n$. So they have exactly one common point $\pi(s)$. As $f(B_n(s))=B_{n-1}(\sigma(s))$, we have $f(\pi(s))=\pi(\sigma(s))$. So the orbit of $\pi(s)$ stays in $B$, and $\pi(s)\in K_c$ by the first step. If $s$ and $s'$ agree in the first $n$ places, then $|\pi(s)-\pi(s')|\le2R\kappa^n$. So $\pi$ is continuous. We have $f^{n-1}(\pi(s))=\pi(\sigma^{n-1}(s))\in g_{s_n}(B)$. As $g_0(B)$ and $g_1(B)$ are disjoint, $\pi(s)$ determines all $s_n$, and $\pi$ is injective. Let $z\in K_c$. For each $n\ge1$ the point $f^n(z)$ is in $B$, so $f^{n-1}(z)$ is in $g_{s_n}(B)$ for one $s_n$, and $f^{n-1}(z)=g_{s_n}(f^n(z))$. So $z=g_{s_1}\cdots g_{s_n}(f^n(z))\in B_n(s)$ for all $n$, and $z=\pi(s)$. As $\Sigma$ is compact, the continuous bijection $\pi$ is a homeomorphism. In $\Sigma$ only sets with at most one point are connected, because the sets given by the value of one $s_n$ are open and closed. So $K_c$ has no interior points, and it is equal to its boundary. $\blacksquare$
+
+  *Remarks*
+
+  Part (b) holds for every $c$ for which the orbit of $0$ is unbounded. For the numbers $c$ close to $\mathcal M$ one needs other distances, for which the inverse branches are contractions. This is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.dichotomy
+requires:
+- atom: ana.complex-dynamics.fatou-julia
+  capability: read
+  reason: Know the filled Julia set and its boundary.
+- atom: top.dynamics.hutchinson
+  capability: recognise
+  reason: Know how two contractions give a set with a coding by sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $f^{-1}(B)\subseteq B$, and $K_c$ is the intersection of the decreasing sequence $B\supseteq f^{-1}(B)\supseteq
+    f^{-2}(B)\supseteq\cdots$.
+  title: A disc that contains all bounded orbits
+- id: s2
+  output: If $E\subseteq\mathbb C$ is closed and connected and $c\in E$, then $f^{-1}(E)$ is connected.
+  title: Preimages of connected sets
+- id: s3
+  output: Part (a) holds.
+  title: A bounded orbit of 0
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Under the assumption in (b) there are maps $g_0,g_1:B\to B$ with disjoint images, $f(g_i(w))=w$, $f^{-1}(B)=g_0(B)\cup
+    g_1(B)$, and $|g_i(w)-g_i(w')|\le\kappa|w-w'|$ with a number $\kappa<1$.
+  title: Two contractions
+  after:
+  - s1
+- id: s5
+  output: Part (b) holds.
+  title: The coding
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: $0\in K_c$ in (a)
+  used_in:
+  - s3
+- hypothesis: $|c|>\frac{5+2\sqrt5}4$ in (b)
+  used_in:
+  - s4
+  note: It makes the two inverse branches contractions.
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/Dichotomy.lean
+  declaration: Arche.Lessons.ComplexDynamics.Dichotomy.dichotomy
+  scope: Parts (a) and (b), with Σ = ℕ → Bool in the product topology, indexed from 0, a homeomorphism onto K_c
+    that carries the shift to f_c, K_c = J(f_c), and the claim on connected subsets. K_c is also identified with
+    the filled Julia set of the polynomial z²+c. All five steps are those of the prose; the square root on the disc
+    is written as d·exp(log(1-w/c)/2) with d² = -c, whose argument lies in the right half-plane. The remark on other
+    parameters is not formalised.

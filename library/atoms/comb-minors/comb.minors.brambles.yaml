@@ -1,0 +1,23 @@
+id: comb.minors.brambles
+kind: statement
+cluster: comb-minors
+status: draft
+title: Bags separate, and a bag meets everything
+gist: Neighbouring bags cut the graph, and for a family of connected sets that touch each other one bag meets them
+  all.
+body: |-
+  Let $T$ with the bags $V_t$ be a tree decomposition of a graph $G$.
+
+  (a) Let $t_1t_2$ be an edge of $T$, let $T_1$ and $T_2$ be the components of $T$ without this edge, where $t_i$ is in $T_i$, and let $U_i$ be the union of all bags $V_t$ with $t$ in $T_i$. Then $U_1\cap U_2=V_{t_1}\cap V_{t_2}$, and every path in $G$ from a vertex of $U_1$ to a vertex of $U_2$ contains a vertex of $V_{t_1}\cap V_{t_2}$.
+
+  (b) Two sets of vertices of $G$ *touch* if they have a common vertex or if some edge leads from one to the other. Let $\mathcal B$ be a family of connected sets of vertices of $G$ any two of which touch. Then some bag $V_t$ has a common vertex with every set in $\mathcal B$.
+
+  So if no set with fewer than $m$ vertices meets all sets in $\mathcal B$, the tree-width of $G$ is at least $m-1$. A family as in (b) is called a *bramble*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.tree-width
+  capability: read
+  reason: Know tree decompositions.

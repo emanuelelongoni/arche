@@ -225,7 +225,7 @@ const KEYS = [["∈", "\\in"], ["∉", "\\notin"], ["⊆", "\\subseteq"], ["≤"
 function input({ id, size, title, onChange }) {
   const box = el("div", "input " + size), val = mem.answers[id] || { source: "", hand: null };
   const area = el("textarea"), shown = el("div", "shown"), keys = el("div", "keys"), pad = el("canvas", "pad"), mode = el("div", "mode");
-  area.setAttribute("aria-label", title || "Your answer"); area.value = val.source; area.placeholder = "Write here. Mathematics goes between dollar signs."; area.rows = { line: 1, few: 3, proof: 7 }[size];
+  area.setAttribute("aria-label", title || "Your answer"); area.value = val.source; area.placeholder = "Write here. Mathematics goes between dollar signs."; area.rows = { line: 1, short: 3, proof: 7 }[size];
   const put = () => { mem.answers[id] = { source: area.value, hand: strokes.length ? strokes : null }; save(); if (onChange) onChange(mem.answers[id]); };
   const draw = () => { const m = /\$[^$]+\$|[∈∉⊆≤∩→↦π∼ℤ]/.test(area.value); shown.hidden = !m; if (m) shown.innerHTML = md(area.value); area.style.height = "auto"; if (area.scrollHeight) area.style.height = area.scrollHeight + 2 + "px"; };
   area.addEventListener("input", () => { draw(); put(); });

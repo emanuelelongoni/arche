@@ -8,7 +8,7 @@ It replaces the comparison of three page designs that stood here first (in the h
 
 - A page is text first. A bench is for coming back. The third design, the leaf, is dropped.
 - Readings end with problems, inquiries with more open assignments. A quiz is good enough for plain knowledge.
-- Written input is received and stored in one way on the whole platform. The site's shared input provides it; what is used here is a stand-in with the same data, `{source, hand}` under a fixed id.
+- Written input is received and stored in one way on the whole platform. That is the component `Answer` of the site (PR 1219); what is used here is a stand-in with the same sizes (`line`, `short`, `proof`), the same kind of ids and the same data, `{source, hand}`.
 - Level-0 pages need the techniques, a comparison of the proofs, and related concepts sorted by kind. Definitions need the reason why they are right, and how one may find them.
 - Drills inside a reading take little height: the next one lies behind the present one, and small circles show how many are done.
 

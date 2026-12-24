@@ -100,7 +100,7 @@ And look at the form of the answer. Two elements are in the same coset when they
         lines: [R`Since $aH = bH$, we have $b \in aH$, so $b = ah$ for some $h \in H$.`, R`So $Hb = Hah$.`, R`Since $h$ is in $H$, it is absorbed: $Hah = Ha$.`, R`So $Hb = Ha$.`], key: 2,
         why: R`$H$ absorbs only what stands next to it, and here $a$ is in the way. With $H = \lbrace e, (1\,2) \rbrace$, $a = (1\,3)$ and $b = (1\,2\,3)$ in $S_3$, the left cosets are equal and the right ones are not.` }],
       why: "The passage above has just shown how to test a proof on a case where its conclusion is false. Here the learner does the same to two proofs that look sound. Both faults are ones that learners really make." },
-    { write: "dev.grp.cosets.lagrange.equal-cosets/no-escape", size: "few", title: "Why neither telling avoids the criterion",
+    { write: "dev.grp.cosets.lagrange.equal-cosets/no-escape", size: "short", title: "Why neither telling avoids the criterion",
       q: "The map gives a cut for nothing, and so does the relation. In two or three sentences: why is the criterion for equal cosets still needed in both?",
       hints: ["What does the free part give you: some cut, or the cut into cosets?"],
       model: R`Every map cuts $G$ into fibres, and every equivalence relation cuts it into classes, but neither says what the pieces are. The piece containing $a$ is described as the set of $g$ with $gH = aH$. That this is the set $aH$, the thing we wanted to have cut $G$ into, is exactly the criterion.`,

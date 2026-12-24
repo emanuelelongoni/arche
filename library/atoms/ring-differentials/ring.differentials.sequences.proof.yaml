@@ -16,7 +16,9 @@ body: |-
 
   *Step 2.* The sequence $I/I^2\to C\otimes_B\Omega_{B/A}\to\Omega_{C/A}\to0$ is exact. For $f\in I$ and $b\in B$ we have $1\otimes d(bf)=b\otimes df+f\otimes db=b\otimes df$, since $f$ is $0$ in $C$. For $b\in I$ this is $0$. So $\delta$ is well defined and linear. Let $U$ be its image and $W=(C\otimes_B\Omega_{B/A})/U$. The derivation $b\mapsto1\otimes db$ of $B$ into $W$ is $0$ on $I$, so it is an $A$-derivation of $C$. Let $D:C\to M$ be an $A$-derivation. Then $b\mapsto D(b\bmod I)$ is an $A$-derivation of $B$. So there is a linear map $\Omega_{B/A}\to M$, and as $M$ is a $C$-module, a unique $C$-linear map $\lambda:C\otimes_B\Omega_{B/A}\to M$ with $\lambda(1\otimes db)=D(b\bmod I)$. It is $0$ on $U$. So $W$ has the universal property of $\Omega_{C/A}$. The isomorphism sends the class of $1\otimes db$ to $d(b\bmod I)$, so it is induced by the second map, and $U$ is the kernel of this map.
 
-  *Step 3.* The map $\delta$ has a linear left inverse exactly if $B/I^2\to C$ has a section $s$ that is a homomorphism of $A$-algebras. The $C$-linear maps $r:C\otimes_B\Omega_{B/A}\to I/I^2$ correspond to the $A$-derivations $D:B\to I/I^2$ by $D(b)=r(1\otimes db)$. The map $r$ is a left inverse of $\delta$ exactly if $D(f)=f\bmod I^2$ for all $f\in I$. The projection $\pi:B\to B/I^2$ is a lifting of $B\to C$ along $B/I^2\to C$, and $I/I^2$ has the square $0$. Let $D$ be given with this property. By [[ring.differentials.square-zero]] the map $\pi-D$ is a homomorphism of $A$-algebras. It is $0$ on $I$, so it gives a section $s:C\to B/I^2$. Conversely let $s$ be a section. Then $b\mapsto s(b\bmod I)$ is also a lifting of $B\to C$, and $D(b)=\pi(b)-s(b\bmod I)$ is an $A$-derivation from $B$ to $I/I^2$. For $f\in I$ it has the value $f\bmod I^2$. $\blacksquare$
+  *Step 3.* The map $\delta$ has a linear left inverse exactly if $B/I^2\to C$ has a section $s$ that is a homomorphism of $A$-algebras. The $C$-linear maps $r:C\otimes_B\Omega_{B/A}\to I/I^2$ correspond to the $A$-derivations $D:B\to I/I^2$ by $D(b)=r(1\otimes db)$. The map $r$ is a left inverse of $\delta$ exactly if $D(f)=f\bmod I^2$ for all $f\in I$. The projection $\pi:B\to B/I^2$ is a lifting of $B\to C$ along $B/I^2\to C$, and $I/I^2$ has the square $0$. Let $D$ be given with this property. By [[ring.differentials.square-zero]] the map $\pi-D$ is a homomorphism of $A$-algebras. It is $0$ on $I$, so it gives a section $s:C\to B/I^2$. Conversely let $s$ be a section. Then $b\mapsto s(b\bmod I)$ is also a lifting of $B\to C$, and $D(b)=\pi(b)-s(b\bmod I)$ is an $A$-derivation from $B$ to $I/I^2$. For $f\in I$ it has the value $f\bmod I^2$.
+
+  *Step 4.* If $C$ is formally smooth over $B$, the map $C\otimes_B\Omega_{B/A}\to\Omega_{C/A}$ has a $C$-linear left inverse. Let $N=C\otimes_B\Omega_{B/A}$, and let $R=C\oplus N$ be the ring with $(c,n)(c',n')=(cc',cn'+c'n)$. In it $N$ is an ideal with $N^2=0$, and $R/N=C$. The map $b\mapsto(g(b),1\otimes db)$ is a homomorphism $B\to R$, because $b\mapsto1\otimes db$ is a derivation. It makes $R$ a $B$-algebra, and $R\to R/N=C$ is a homomorphism of $B$-algebras. As $C$ is formally smooth over $B$, the identity of $C$ has a lifting $C\to R$, a homomorphism of $B$-algebras. It has the form $c\mapsto(c,D(c))$ with an additive map $D$. The product in $R$ shows that $D:C\to N$ satisfies the product rule. On the image of $b\in B$ it has the value $1\otimes db$, and this is $0$ if $b$ comes from $A$. So $D$ is an $A$-derivation, and there is a $C$-linear map $r:\Omega_{C/A}\to N$ with $r(dc)=D(c)$. It sends the image $c\,d(g(b))$ of $c\otimes db$ to $c\,D(g(b))=c\otimes db$. These elements generate $N$. So $r$ is a left inverse, and the map is injective. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -29,6 +31,9 @@ requires:
 - atom: ring.differentials.square-zero
   capability: apply
   reason: Derivations into I/I² correspond to liftings along B/I² → B/I.
+- atom: ring.differentials.derivation
+  capability: apply
+  reason: Formal smoothness gives a lifting along an ideal of square zero.
 parts:
 - id: idea
   title: The idea
@@ -47,10 +52,23 @@ steps:
   title: Sections
   after:
   - s2
+- id: s4
+  output: If $C$ is formally smooth over $B$, the map $C\otimes_B\Omega_{B/A}\to\Omega_{C/A}$ has a $C$-linear left
+    inverse.
+  title: Formally smooth algebras
+hypotheses:
+- hypothesis: $C$ is formally smooth over $B$
+  used_in:
+  - s4
+  note: For a point on a line the first map is not injective.
 lean:
   path: lean/Arche/Lessons/Differentials/Sequences.lean
   declaration: Arche.Lessons.Differentials.Sequences.certificate
   scope: Parts (a), (b) and (c) for Mathlib's module of differentials, with exactness in the middle and surjectivity
     on the right. As in the text, each cokernel is shown to have the universal property of the next module, and
     the exactness follows from the uniqueness of that module; Mathlib's own exact sequences are not used. Part (c)
-    subtracts the derivation from the projection to B/I^2, by the lemmas of SquareZero.lean.
+    subtracts the derivation from the projection to B/I^2, by the lemmas of SquareZero.lean. Part (d), the left
+    inverse and the injectivity, lifts the identity of C to the ring of pairs C + N with N the tensor product of
+    C and the differentials of B over A, made a B-algebra by b -> (g(b), 1 tensor db), and reads the derivation
+    from the second component; Mathlib's theorems on formal smoothness are not used. Formally smooth is the lifting
+    property of Lifting.lean, asked only for test algebras in the universe of N, the larger of those of B and C.

@@ -9,7 +9,8 @@ import Arche.Lessons.Differentials.SquareZero
 
 Certificate of `ring.differentials.sequences.proof`. The maps are Mathlib's `mapBaseChange`
 (`c ⊗ db ↦ c d(g b)`) and `map` (`dc ↦ dc`), and `δ`, which is constructed here. The exactness is
-not taken from Mathlib: the cokernels are shown to have the universal property.
+not taken from Mathlib: the cokernels are shown to have the universal property. For a formally
+smooth algebra the identity is lifted to the ring `C ⊕ (C ⊗ Ω[B⁄A])`.
 -/
 
 namespace Arche.Lessons.Differentials.Sequences
@@ -295,7 +296,127 @@ theorem leftInverse_iff_section :
 
 end Quotient
 
-/-- The certificate of `ring.differentials.sequences.proof`: parts (a), (b) and (c). -/
+section Smooth
+
+variable (A : Type u) (B : Type w) (C : Type v) [CommRing A] [CommRing B] [CommRing C]
+  [Algebra A B] [Algebra B C]
+
+/-- The ring `R = C ⊕ N` with `N = C ⊗ Ω[B⁄A]` and `(c, n)(c', n') = (cc', cn' + c'n)`. It is a
+type of its own because its structure as a `B`-algebra is not the one of `TrivSqZeroExt`. -/
+def Pairs : Type max v w := TrivSqZeroExt C (C ⊗[B] Ω[B⁄A])
+
+noncomputable instance : CommRing (Pairs A B C) :=
+  inferInstanceAs (CommRing (TrivSqZeroExt C (C ⊗[B] Ω[B⁄A])))
+
+/-- The projection `R → C`. -/
+noncomputable def fstR : Pairs A B C →+* C :=
+  (TrivSqZeroExt.fstHom C C (C ⊗[B] Ω[B⁄A])).toRingHom
+
+/-- The second component `R → N`. -/
+noncomputable def sndR : Pairs A B C →+ C ⊗[B] Ω[B⁄A] :=
+  (TrivSqZeroExt.sndHom C (C ⊗[B] Ω[B⁄A])).toAddMonoidHom
+
+theorem sndR_mul (x y : Pairs A B C) :
+    sndR A B C (x * y) = fstR A B C x • sndR A B C y + fstR A B C y • sndR A B C x :=
+  (TrivSqZeroExt.snd_mul (M := C ⊗[B] Ω[B⁄A]) x y).trans
+    (congrArg _ (op_smul_eq_smul (fstR A B C y) (sndR A B C x)))
+
+/-- `N` is an ideal with the square `0`. -/
+theorem ker_fstR_sq : RingHom.ker (fstR A B C) ^ 2 = ⊥ := by
+  rw [eq_bot_iff, pow_two, Ideal.mul_le]
+  intro x hx y hy
+  rw [Ideal.mem_bot]
+  refine TrivSqZeroExt.ext ?_ ?_
+  · change fstR A B C (x * y) = 0
+    rw [map_mul, RingHom.mem_ker.1 hx, zero_mul]
+  · change sndR A B C (x * y) = 0
+    rw [sndR_mul, RingHom.mem_ker.1 hx, RingHom.mem_ker.1 hy, zero_smul, zero_smul, add_zero]
+
+variable [Algebra A C] [IsScalarTower A B C]
+
+/-- `b ↦ (g b, 1 ⊗ db)` is a homomorphism `B → R`, because `b ↦ 1 ⊗ db` is a derivation. -/
+theorem exists_structure : ∃ χ : B →+* Pairs A B C, ∀ b,
+    fstR A B C (χ b) = algebraMap B C b ∧ sndR A B C (χ b) = 1 ⊗ₜ D A B b := by
+  let j : C ⊗[B] Ω[B⁄A] →+ TrivSqZeroExt C (C ⊗[B] Ω[B⁄A]) :=
+    (TrivSqZeroExt.inrHom C (C ⊗[B] Ω[B⁄A])).toAddMonoidHom
+  let ψ : B →ₐ[A] TrivSqZeroExt C (C ⊗[B] Ω[B⁄A]) :=
+    (TrivSqZeroExt.inlAlgHom A C (C ⊗[B] Ω[B⁄A])).comp (IsScalarTower.toAlgHom A B C)
+  obtain ⟨χ, hχ⟩ := SquareZero.exists_algHom_add ψ j
+    (fun b m => by
+      rw [← algebraMap_smul C b m]
+      exact (TrivSqZeroExt.inl_mul_inr (algebraMap B C b) m).symm)
+    (fun m m' => TrivSqZeroExt.inr_mul_inr _ _ _)
+    ((TensorProduct.mk B C Ω[B⁄A] 1).compDer (D A B))
+  refine ⟨χ.toRingHom, fun b => ⟨?_, ?_⟩⟩
+  · exact (congrArg TrivSqZeroExt.fst (hχ b)).trans (add_zero _)
+  · exact (congrArg TrivSqZeroExt.snd (hχ b)).trans (zero_add _)
+
+/-- A homomorphism `c ↦ (c, D c)` from `C` to `R` that is `b ↦ (g b, 1 ⊗ db)` on `B` gives an
+`A`-derivation `D`, by the product in `R`. -/
+theorem exists_derivation_of_section (s : C →+* Pairs A B C) (hs : ∀ c, fstR A B C (s c) = c)
+    (hB : ∀ b, sndR A B C (s (algebraMap B C b)) = 1 ⊗ₜ D A B b) :
+    ∃ D₀ : Derivation A C (C ⊗[B] Ω[B⁄A]), ∀ b, D₀ (algebraMap B C b) = 1 ⊗ₜ D A B b := by
+  have hmul (x y : C) : sndR A B C (s (x * y)) =
+      x • sndR A B C (s y) + y • sndR A B C (s x) := by
+    rw [map_mul, sndR_mul, hs, hs]
+  have hA (a : A) : sndR A B C (s (algebraMap A C a)) = 0 := by
+    rw [IsScalarTower.algebraMap_apply A B C, hB, Derivation.map_algebraMap,
+      TensorProduct.tmul_zero]
+  let l : C →ₗ[A] C ⊗[B] Ω[B⁄A] :=
+    { toFun := fun c => sndR A B C (s c)
+      map_add' := fun x y => by rw [map_add, map_add]
+      map_smul' := fun a c => by
+        rw [Algebra.smul_def, hmul, hA, smul_zero, add_zero, algebraMap_smul, RingHom.id_apply] }
+  exact ⟨Derivation.mk' l hmul, hB⟩
+
+omit [Algebra A B] [Algebra A C] [IsScalarTower A B C] in
+/-- Step 4, the lifting. A homomorphism `χ : B → R` over `C` makes `R` a `B`-algebra and
+`π : R → R/N = C` a homomorphism of `B`-algebras. If `N² = 0`, the identity of `C` has a lifting
+`C → R` that agrees with `χ` on `B`. -/
+theorem exists_lift_id {R : Type x} [CommRing R] (h : Smooth'.{w, v, x} B C) (χ : B →+* R)
+    (π : R →+* C) (hπ : Function.Surjective π) (hN : RingHom.ker π ^ 2 = ⊥)
+    (hχ : ∀ b, π (χ b) = algebraMap B C b) :
+    ∃ s : C →+* R, (∀ c, π (s c) = c) ∧ ∀ b, s (algebraMap B C b) = χ b := by
+  let _ : Algebra B R := χ.toAlgebra
+  let p : R →ₐ[B] C := { π with commutes' := hχ }
+  let e : (R ⧸ RingHom.ker π) ≃ₐ[B] C := Ideal.quotientKerAlgEquivOfSurjective (f := p) hπ
+  have he (x : R) : e (Ideal.Quotient.mk _ x) = π x := rfl
+  obtain ⟨s, hs⟩ := h R (RingHom.ker π) hN e.symm.toAlgHom
+  refine ⟨s.toRingHom, fun c => ?_, s.commutes⟩
+  have h1 := congrArg e (hs c)
+  rw [he] at h1
+  exact h1.trans (e.apply_symm_apply c)
+
+/-- **`ring.differentials.sequences` (d)**, step 4: the linear map `r` with `r(dc) = D(c)` is a
+left inverse, since it sends `c d(g b)` to `c D(g b) = c ⊗ db`. -/
+theorem leftInverse_of_smooth (h : Smooth'.{w, v, max v w} B C) :
+    ∃ r : Ω[C⁄A] →ₗ[C] C ⊗[B] Ω[B⁄A], r ∘ₗ mapBaseChange A B C = LinearMap.id := by
+  obtain ⟨χ, hχ⟩ := exists_structure A B C
+  obtain ⟨s, hs, hsB⟩ := exists_lift_id B C h χ (fstR A B C) (fun c => ⟨TrivSqZeroExt.inl c, rfl⟩)
+    (ker_fstR_sq A B C) fun b => (hχ b).1
+  obtain ⟨D₀, hD⟩ := exists_derivation_of_section A B C s hs fun b => by rw [hsB, (hχ b).2]
+  obtain ⟨r, hr, -⟩ := isUniversal_D _ D₀
+  refine ⟨r, LinearMap.ext fun t => ?_⟩
+  rw [LinearMap.comp_apply, LinearMap.id_apply]
+  induction t with
+  | add s t hs ht => rw [map_add, map_add, hs, ht]
+  | tmul c y =>
+    have hy : y ∈ Submodule.span B (Set.range (D A B)) := by
+      rw [span_range_derivation]; trivial
+    induction hy using Submodule.span_induction with
+    | mem y hy =>
+      obtain ⟨b, rfl⟩ := hy
+      rw [mapBaseChange_tmul, map_D, map_smul, hr, hD, TensorProduct.smul_tmul', smul_eq_mul,
+        mul_one]
+    | zero => rw [TensorProduct.tmul_zero, map_zero, map_zero]
+    | add s t _ _ hs ht => rw [TensorProduct.tmul_add, map_add, map_add, hs, ht]
+    | smul b y _ hy =>
+      rw [TensorProduct.tmul_smul, ← algebraMap_smul C b, map_smul, map_smul, hy]
+
+end Smooth
+
+/-- The certificate of `ring.differentials.sequences.proof`: parts (a) to (d). In (d) the liftings
+are asked for test algebras in the universe of `C ⊗ Ω[B⁄A]`. -/
 theorem certificate :
     (∀ (A : Type u) (B : Type w) (C : Type v) [CommRing A] [CommRing B] [CommRing C]
       [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C],
@@ -308,10 +429,18 @@ theorem certificate :
       Function.Exact (delta A I) (mapBaseChange A B (B ⧸ I)) ∧
       Function.Surjective (mapBaseChange A B (B ⧸ I)) ∧
       ((∃ r : (B ⧸ I) ⊗[B] Ω[B⁄A] →ₗ[B ⧸ I] I.Cotangent, r ∘ₗ delta A I = LinearMap.id) ↔
-        ∃ s : (B ⧸ I) →ₐ[A] (B ⧸ I ^ 2), (toQuot A I).comp s = AlgHom.id A (B ⧸ I))) :=
+        ∃ s : (B ⧸ I) →ₐ[A] (B ⧸ I ^ 2), (toQuot A I).comp s = AlgHom.id A (B ⧸ I))) ∧
+    (∀ (A : Type u) (B : Type w) (C : Type v) [CommRing A] [CommRing B] [CommRing C]
+      [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C],
+      Smooth'.{w, v, max v w} B C →
+      (∃ r : Ω[C⁄A] →ₗ[C] C ⊗[B] Ω[B⁄A], r ∘ₗ mapBaseChange A B C = LinearMap.id) ∧
+      Function.Injective (mapBaseChange A B C)) :=
   ⟨fun A B C _ _ _ _ _ _ _ => ⟨fun c b => by rw [mapBaseChange_tmul, map_D],
       fun c => map_D A B C C c, chain_exact A B C⟩,
     fun A B _ _ _ I => ⟨delta_apply A I, (quotient_exact A I).1, (quotient_exact A I).2,
-      leftInverse_iff_section A I⟩⟩
+      leftInverse_iff_section A I⟩,
+    fun A B C _ _ _ _ _ _ _ h => by
+      obtain ⟨r, hr⟩ := leftInverse_of_smooth A B C h
+      exact ⟨⟨r, hr⟩, Function.LeftInverse.injective (g := r) (LinearMap.congr_fun hr)⟩⟩
 
 end Arche.Lessons.Differentials.Sequences

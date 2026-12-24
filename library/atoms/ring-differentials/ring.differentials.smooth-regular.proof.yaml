@@ -59,10 +59,12 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Differentials/SmoothRegular.lean
   declaration: Arche.Lessons.Differentials.SmoothRegular.certificate
-  scope: For every field K, polynomials f_1, ..., f_c in n variables and a maximal ideal M of the quotient A at
+  scope: 'For every field K, polynomials f_1, ..., f_c in n variables and a maximal ideal M of the quotient A at
     which the matrix has rank c, the ring A_M is regular, c <= n, and its dimension is n - c. Step 1 shows by induction
     over the variables that Q has n generators (lifted minimal polynomials) and height n. Step 2 sends f to its
     gradient on Q/Q^2, completes the independent classes of the f_j to a basis of the cotangent space of P_Q, and
-    divides by the first c of n generators; the auxiliary facts are in Cotangent.lean. The height comes from the
-    same induction by the height formula for one variable, in place of the general formula for ht P + dim A/P; the
-    gradient map is written down directly.
+    divides by the first c of n generators; the auxiliary facts are in Cotangent.lean. There `quotient_regular`
+    replaces the citation of part (b) of ring.dimension.regular: the dimension of the quotient is at most the number
+    n - c of the remaining generators, and at least n - c by Mathlib''s bound for a quotient by c elements. The
+    height comes from the same induction by the height formula for one variable, in place of the general formula
+    for ht P + dim A/P; the gradient map is written down directly.'

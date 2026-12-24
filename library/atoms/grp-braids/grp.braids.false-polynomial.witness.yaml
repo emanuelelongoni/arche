@@ -3,7 +3,8 @@ kind: witness
 cluster: grp-braids
 status: draft
 title: The two trefoils again
-gist: A braid and its inverse always have the same polynomial, but the Jones polynomial separates the two trefoils.
+gist: Up to a sign and a power of the variable a braid and its inverse have the same polynomial, but the Jones polynomial
+  separates the two trefoils.
 body: |-
   Let $\beta=\sigma_1^3$ and $\gamma=\sigma_1^{-3}$ in $B_2$. By [[grp.braids.eg-trefoil]] $P_\beta=1-t+t^2$, and by part (b) of [[grp.braids.polynomial-symmetry]] $P_\gamma=t^{-3}P_\beta$.
 
@@ -44,7 +45,10 @@ lean:
   path: lean/Arche/Lessons/Braids/FalsePolynomial.lean
   declaration: Arche.Lessons.Braids.FalsePolynomial.false_polynomial
   scope: 'Both polynomials of σ_1³ and of its inverse, and the equality of the two groups. "Not equivalent" is proved
-    for two relations: Markov''s operations on braids, and, for all words for the two braids, the moves on the smoothed
-    closed diagram in the certificate of top.knots.jones, for which the Jones element is shown to be the Jones polynomial
-    of the diagram. The claim is refuted for both. Links in space, and the theorem of Markov or Reidemeister that
-    would connect them with these relations, are not formalised.'
+    for two relations, and the claim is refuted for both: Markov''s operations on braids, and Reidemeister''s moves
+    on oriented diagrams, given by PD codes as in the certificate of top.knots.two-trefoils. The closed braid of
+    a nonempty word in σ_1 and its inverse is defined as two parallel closed strands with one crossing for each
+    letter, σ_1 being a positive crossing; for σ_1³ and σ_1⁻³ these are the two trefoils of that certificate. For
+    every such word the Jones element is shown to be the normalised bracket of the diagram, for every unit A of
+    a commutative ring, so no two words for the two braids have diagrams connected by the moves. Diagrams of braids
+    with more than two strands, links in space, and the theorems of Markov and Reidemeister are not formalised.'

@@ -1,0 +1,28 @@
+id: ana.wavelets.balian-low-frames
+kind: statement
+cluster: ana-wavelets
+status: draft
+title: No good window for a frame at the critical density
+gist: The theorem of Balian and Low also holds if the shifts of the window are only a frame and not an orthonormal
+  basis.
+body: |-
+  Let $g\in L^2(\mathbb R)$, and let the functions $g_{m,n}(x)=e^{2\pi imx}g(x-n)$ with $m,n\in\mathbb Z$ be a frame of $L^2(\mathbb R)$. Then
+  $$\int x^2|g(x)|^2dx=\infty\qquad\text{or}\qquad\int\xi^2|\hat g(\xi)|^2d\xi=\infty.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.frames
+  capability: read
+  reason: Know frames.
+- atom: ana.transform.plancherel
+  capability: read
+  reason: The condition on the window uses its transform.
+relations:
+- relation: generalises
+  target: ana.wavelets.balian-low
+  reason: There the shifts of the window are an orthonormal basis.
+- relation: contrasts-with
+  target: ana.wavelets.zak-zero
+  reason: There the window is continuous with a bound for its decay, and no condition on its transform is needed.

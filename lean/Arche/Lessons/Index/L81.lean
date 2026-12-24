@@ -4,6 +4,12 @@ import Arche.Lessons.Complexity.SipserLautemann
 import Arche.Lessons.Complexity.SumCheck
 import Arche.Lessons.Complexity.TravellingSalesman
 import Arche.Lessons.Complexity.VertexCover
+import Arche.Lessons.DynamicsTwo.Correspondence
+import Arche.Lessons.DynamicsTwo.Dani
+import Arche.Lessons.DynamicsTwo.Kneading
+import Arche.Lessons.DynamicsTwo.Mahler
+import Arche.Lessons.DynamicsTwo.PeriodDoubling
+import Arche.Lessons.DynamicsTwo.VariationalSubshift
 import Arche.Lessons.Shor.FactorFromOrder
 import Arche.Lessons.Shor.Fifteen
 import Arche.Lessons.Shor.FourierGates

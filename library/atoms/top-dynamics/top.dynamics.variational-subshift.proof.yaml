@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* $h_\mu(\sigma)=h(\sigma,\xi)$. The sets that are described by finitely many of the values $\xi\circ\sigma^i$ are the sets of sequences that begin with given words. They are the open balls of $X$, and every open set of $X$ is a countable union of them. So they generate the Borel sets, and [[ana.ergodic.entropy]] (b) applies.
 
-  *Step 2.* Part (a) holds. The random variable $(\xi,\ldots,\xi\circ\sigma^{n-1})$ takes at most $w_n$ values. By [[prob.finite.entropy]] (a), whose proof uses only the finitely many values and their probabilities, its entropy is at most $\ln w_n$ (with the natural logarithm in place of $\log_2$). Divide by $n$ and let $n\to\infty$. The limit on the right exists and is $h(\sigma)$ by [[top.dynamics.entropy]] (b).
+  *Step 2.* Part (a) holds. The random variable $(\xi,\ldots,\xi\circ\sigma^{n-1})$ takes at most $w_n$ values. By [[prob.finite.entropy]] (a), whose proof uses only the finitely many values and their probabilities, its entropy is at most $\ln w_n$ (the bound $\log_2w_n$ there becomes $\ln w_n$ with the natural logarithm). Divide by $n$ and let $n\to\infty$. The limit on the right exists and is $h(\sigma)$ by [[top.dynamics.entropy]] (b).
 
   *Step 3.* Part (b) holds. Here $w_n=k^n$, so the right side is $\ln k$. The left side is $\ln k$ by [[ana.ergodic.entropy]] (c). $\blacksquare$
 source:
@@ -56,3 +56,12 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/VariationalSubshift.lean
+  declaration: Arche.Lessons.DynamicsTwo.VariationalSubshift.certificate
+  scope: X ⊆ (Fin k)^ℕ closed, nonempty, σ(X) ⊆ X, with the metric and words of Dynamics/Entropy.lean, μ any shift-invariant
+    probability on the Borel sets of X; h_μ is ln 2 times the (log₂) entropy of Ergodic/Entropy.lean. Step 1 by
+    attains (ana.ergodic.entropy (b)), showing the coordinates, hence the sets described by finitely many values
+    of ξ∘σ^i, generate the σ-algebra (instead of the countable union of balls); step 2 by Gibbs' inequality with
+    uniform weights on the w_n words (the argument of prob.finite.entropy (a)) and the limit from top.dynamics.entropy
+    (b); step 3 with w_n = kⁿ and ana.ergodic.entropy (c), carried to the subtype by (d).

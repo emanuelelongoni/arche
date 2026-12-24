@@ -65,3 +65,11 @@ steps:
   title: The intersections
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/Correspondence.lean
+  declaration: Arche.Lessons.DynamicsTwo.Correspondence.certificate
+  scope: The statement as in the atom, with an invariant mean in the sense of Ergodic/InvariantMean.lean (Mean),
+    d* as the limsup of sup_a |E ∩ [a, a+N)|/N and the products over Fin k with integer powers of the homeomorphism;
+    the Riesz paragraph and Szemerédi are not formalised. X = {0,1}^ℤ (Bool-valued) carries a metric of its product
+    topology (Mathlib's metrizableSpaceMetric) rather than the metric 2^{-m}, and A is shown open and closed through
+    the coordinate map. Steps 1 to 5 follow the prose; step 3 is ana.ergodic.invariant-mean (a) (extractMean).

@@ -104,3 +104,14 @@ hypotheses:
   used_in:
   - s4
   - s6
+lean:
+  path: lean/Arche/Lessons/DynamicsTwo/PeriodDoubling.lean
+  declaration: Arche.Lessons.DynamicsTwo.PeriodDoubling.certificate
+  scope: 'The statement with all its parts (r, s, m : (-r,r) → (-s,s) C² with m(0) = 0, m''(0) = 0, m''''(0) = -2c/a,
+    (a), and (b) with exactly one solution on each side, exchanged by f_μ, and none for the other sign); partial
+    derivatives are derivatives of sections, a = ∂_μ(∂_x f(0,μ)) at 0, A, B by iteratedDeriv. Differences: f is
+    assumed C⁴ on all of ℝ² rather than near (0,0); the expansion g(x,0) = x - 2cx³ + O(x⁴) of steps 1 and 4 is
+    replaced by the derivatives of order ≤ 3 at 0 (chain rule, and three differentiations of x h(x,0) = g(x,0) -
+    x); step 3 uses Mathlib''s C² implicit function theorem (ContDiffAt.implicitFunction) instead of deriving m''''
+    from m'' = -h_x/h_μ; h and k are the integrals of steps 2 and 5, smooth by Mathlib''s ContDiff.parametric_intervalIntegral;
+    in step 6 the sign of m'' comes from m''(x)/x → m''''(0) instead of the continuity of m''''.'

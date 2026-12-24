@@ -1,0 +1,71 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: every-residue-twice
+  place: the text
+  claim: In Z/12 the 24 sums of an even residue and a multiple of 3 give every residue exactly twice, and the only
+    residues that are both are 0 and 6. The pairs with sum 5 are (2, 3) and (8, 9).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.every_residue_twice
+    scope: In ℤ/12 there are 6 even residues, 4 multiples of 3 and 24 pairs; every residue is the sum of exactly two
+      pairs, the residues that are both are 0 and 6, and the pairs with sum 5 are (2, 3) and (8, 9).
+- id: coprime-sizes
+  place: neighbours, special case
+  claim: If the numbers of elements of two finite subgroups have no common divisor except 1, then H ∩ K = {e} and
+    |HK| = |H||K|.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.coprime_sizes
+    scope: For all finite subgroups H and K of every group, if only 1 divides both numbers of elements, then H ∩ K
+      = {e} and |HK| = |H||K|. The group may be infinite.
+- id: gcd-lcm
+  place: neighbours, elsewhere
+  claim: For positive integers a and b, the multiples of a and of b in Z/ab have b and a elements, their sum consists
+    of the multiples of gcd(a, b), their intersection of those of lcm(a, b), and lcm(a, b) = ab/gcd(a, b).
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.gcd_lcm
+    scope: For all positive a and b, the multiples of a and of b in ℤ/ab have b and a elements, their set of sums
+      consists of the multiples of gcd(a, b), their intersection of those of lcm(a, b), and lcm(a, b) = ab/gcd(a,
+      b), where the last equation is Mathlib's definition of the lcm. It is not derived from the product formula.
+- id: double-coset-size
+  place: neighbours, more general
+  claim: For finite subgroups H and K and any g, the set HgK has |H||K| / |H ∩ gKg⁻¹| elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.double_coset_size
+    scope: For all finite subgroups H and K of every group and every g, HgK has |H||K| / |H ∩ gKg⁻¹| elements, and
+      the division leaves no remainder.
+- id: thirty-six
+  place: problem
+  claim: In a group with 36 elements two different subgroups with 9 elements have exactly 3 elements in common.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.thirty_six
+    scope: In every group with 36 elements, two different subgroups with 9 elements have exactly 3 elements in common.
+      That such a group exists is not formalised.
+- id: exchange
+  place: a third proof
+  claim: For the action (h, k)·g = hgk⁻¹ the map (h, k) ↦ (h, k⁻¹) carries the pairs with product hk = g onto the
+    pairs that carry e to g, and these form a left coset of the stabiliser of e if there is one.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.exchange
+    scope: For all subgroups H and K of every group, (h, k)·g = hgk⁻¹ is an action, and (h, k) ↦ (h, k⁻¹) is a bijection
+      from the pairs with hk = g onto the pairs that carry e to g. If there is such a pair, these form its left coset
+      of the stabiliser of e.
+- id: vector-counting
+  place: neighbours, elsewhere
+  claim: For subspaces U and W of a finite-dimensional space over a field with q elements a space of dimension d has
+    q^d elements, and |U + W||U ∩ W| = |U||W| is the equation of dimensions.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/ProductFormula.lean
+    declaration: Arche.Drills.Claims.ProductFormula.vector_counting
+    scope: Over every field with q elements, a space of dimension d has q^d vectors. For subspaces U and W of a finite-dimensional
+      space, |U + W||U ∩ W| = |U||W| holds and is equivalent to dim(U + W) + dim(U ∩ W) = dim U + dim W.

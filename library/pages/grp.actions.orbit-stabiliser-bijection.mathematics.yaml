@@ -1,0 +1,65 @@
+# What the page states in its own words and no atom was found to hold, with its certificates (R16).
+- id: sizes-multiply
+  place: the text
+  claim: If a group acts with an orbit of 6 points whose stabilisers have 4 elements, it has 24 elements.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.sizes_multiply
+    scope: For every action, if the orbit of x has 6 points and the stabiliser of x has 4 elements, the group has
+      24. The group is not assumed to be finite. That the rotations of a cube are such a case is not formalised.
+- id: two-names
+  place: which elements carry x to y
+  claim: For a left action and y = h·x, the set of g with g·x = y is hG_x and also G_y h, and G_y = hG_x h⁻¹.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.two_names
+    scope: For every left action and y = h·x, the set of g with g·x = y is hG_x and also G_y h, and G_y = hG_x h⁻¹.
+- id: right-action
+  place: the table
+  claim: For a right action, the g with x·g = x·h form the right coset G_x h of the stabiliser.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.right_action
+    scope: For every right action, given by x·e = x and x·(gh) = (x·g)·h, the elements that leave x alone form a subgroup,
+      and the g with x·g = x·h are its right coset by h.
+- id: commuting
+  place: problem
+  claim: If a group with 15 elements acts on a set with 7 points, some point is left alone by every element.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.commuting
+    scope: For every action of a group with 15 elements on a set with 7 points, some point is left alone by every
+      element.
+- id: image-of-a-homomorphism
+  place: neighbours, elsewhere
+  claim: For a homomorphism f from G to K, g·y = f(g)y is an action on K, the orbit of e is f(G), and its stabiliser
+    is the kernel.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.image_of_a_homomorphism
+    scope: For every homomorphism f from G to K, g·y = f(g)y is an action of G on K, the orbit of e is f(G), and the
+      stabiliser of e is the kernel.
+- id: product-action
+  place: neighbours, elsewhere
+  claim: (h, k)·g = hgk⁻¹ is an action of H × K on G, the orbit of e is HK, and its stabiliser is the set of the (x,
+    x) with x in H ∩ K.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.product_action
+    scope: For all subgroups H and K of every group, (h, k)·g = hgk⁻¹ is an action of H × K on G, the orbit of e is
+      HK, and the stabiliser of e consists of the pairs (x, x) with x in H ∩ K.
+- id: coset-stabiliser
+  place: two ways to the number
+  claim: For G acting on the left cosets of H there is one orbit, and the stabiliser of the coset H is H.
+  lean:
+    status: certified
+    path: lean/Arche/Drills/Claims/OrbitStabiliser.lean
+    declaration: Arche.Drills.Claims.OrbitStabiliser.coset_stabiliser
+    scope: For every subgroup H of every group, G acts on the left cosets by g·aH = gaH, any two cosets lie in one
+      orbit, and the stabiliser of the coset H is H.

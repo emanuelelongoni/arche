@@ -1,0 +1,141 @@
+owner: grp.permutations.a4-no-subgroup-of-order-6
+piles:
+- name: squares
+  title: Room for the squares
+  show: 4
+  note: '*The idea without the example.* What was used of $A_4$? Only that it has too many squares. So try the idea
+    where you know less.'
+  items:
+  - id: grp.permutations.a4-no-subgroup-of-order-6/all-squares
+    marks:
+      purpose: half-and-squares
+      capability: apply
+      about:
+      - grp.permutations.a4-no-subgroup-of-order-6
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: In a finite group $G$ every element is the square of some element. Can $G$ have a subgroup with exactly
+      half as many elements?
+    answer: false
+    explanation: Such a subgroup would have index $2$, so it would contain every square, and that is all of $G$.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlternatingFour.lean
+      declaration: Arche.Drills.Items.AlternatingFour.all_squares
+      scope: A finite group in which every element is a square has no subgroup H with 2|H| = |G|.
+  - id: grp.permutations.a4-no-subgroup-of-order-6/odd-order
+    marks:
+      purpose: half-and-squares
+      capability: apply
+      about:
+      - grp.permutations.a4-no-subgroup-of-order-6
+      needs: []
+      world: any
+      load: 2
+    form: yesno
+    question: $H$ is a subgroup of index $2$ in $G$, and $g \in G$ has order $9$. Must $g$ lie in $H$?
+    answer: true
+    explanation: $g = g^{10} = (g^5)^2$ is a square. The same works for every odd order.
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlternatingFour.lean
+      declaration: Arche.Drills.Items.AlternatingFour.odd_order
+      scope: In every group, finite or not, an element g of order 9 satisfies g = g^10 = (g^5)^2 and lies in every
+        subgroup of index 2. The same is proved for every g of odd order.
+  - use: dev.grp.cosets.lagrange.equal-cosets/cube-outside
+  - id: grp.permutations.a4-no-subgroup-of-order-6/a5-and-thirty
+    marks:
+      purpose: choose-the-proof
+      capability: select
+      about:
+      - grp.permutations.a4-no-subgroup-of-order-6
+      needs:
+      - permutations
+      world: A5
+      load: 2
+    form: choice
+    question: $A_5$, the group of the even permutations of five things, has $60$ elements. Its conjugacy classes have
+      $1, 12, 12, 15$ and $20$ elements, and the $44$ cycles of length $3$ and $5$ are squares. Which arguments show
+      that $A_5$ has no subgroup with $30$ elements?
+    options:
+    - There are too many squares.
+    - No sum of class sizes that contains the $1$ is $30$.
+    - $A_5$ has no subgroup of even order.
+    - $30$ does not divide $60$.
+    many: true
+    answer:
+    - 0
+    - 1
+    explanation: 'A subgroup with $30$ elements has index $2$. So it would contain $e$ and the $44$ cycles, which
+      are $45$ elements. It would also be normal, so $30$ would be $1$ plus some of $12, 12, 15, 20$: the sums are
+      $1, 13, 16, 21, 25, 28, 33, 36, 40, 45, 48, 60$. The third argument is false: $A_5$ has subgroups with $12$
+      elements, and $12$ is even. The last is no argument, since it does.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlternatingFour.lean
+      declaration: Arche.Drills.Items.AlternatingFour.a5_and_thirty
+      scope: 'A_5 has 60 elements and classes with 1, 12, 12, 15 and 20, and its 44 cycles of length 3 and 5 are squares
+        in A_5. A subgroup with 30 elements would have index 2; such a subgroup has at least 45 elements, and it is
+        normal, so its size is one of the twelve sums listed, and 30 is none of them. The two other options are false
+        statements: A_5 has a subgroup with 12 elements, and 30 divides 60.'
+- name: instead
+  title: Which sizes are certain?
+  show: 4
+  note: '*What does a divisor promise?* Sometimes a subgroup, sometimes nothing. It depends on the divisor, and on
+    the group.'
+  items:
+  - id: grp.permutations.a4-no-subgroup-of-order-6/twelve-elements
+    marks:
+      purpose: divisor-to-subgroup
+      capability: explain
+      about:
+      - grp.permutations.a4-no-subgroup-of-order-6
+      - grp.sylow.existence
+      - grp.actions.cauchy
+      needs: []
+      world: any
+      load: 2
+      belief: Every divisor of the order belongs to a subgroup.
+    form: choice
+    question: For which of these numbers does *every* group with $12$ elements have a subgroup of that size?
+    options:
+    - $2$
+    - $3$
+    - $4$
+    - $6$
+    many: true
+    answer:
+    - 0
+    - 1
+    - 2
+    explanation: '$2$ and $3$ are primes, and Cauchy’s theorem gives a subgroup for each. $4$ is the largest power
+      of $2$ that divides $12$: Sylow’s theorem. For $6$ nothing is promised, and $A_4$ has none.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlternatingFour.lean
+      declaration: Arche.Drills.Items.AlternatingFour.twelve_elements
+      scope: 'Every group with 12 elements has subgroups with 2, 3 and 4 elements. For 6 this is false: A_4 has 12
+        elements and no subgroup with 6.'
+  - id: grp.permutations.a4-no-subgroup-of-order-6/one-generator
+    marks:
+      purpose: divisor-to-subgroup
+      capability: apply
+      about:
+      - grp.permutations.a4-no-subgroup-of-order-6
+      needs: []
+      world: any
+      load: 1
+    form: yesno
+    question: $G$ has $12$ elements, and they are the powers of one element $g$. Is there a subgroup with $6$ elements?
+    answer: true
+    explanation: 'The powers of $g^2$: they are $e, g^2, g^4, g^6, g^8, g^{10}$. In a group of this kind the converse
+      of Lagrange’s theorem holds for every divisor.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/AlternatingFour.lean
+      declaration: Arche.Drills.Items.AlternatingFour.one_generator
+      scope: If G has 12 elements and they are the powers of g, then the powers of g^2 are e, g^2, g^4, g^6, g^8,
+        g^10 and form a subgroup with 6 elements. In every finite group that consists of the powers of one element,
+        each divisor of the order is the order of a subgroup.

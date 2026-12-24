@@ -434,4 +434,115 @@ with Fig("klein", 150) as f:
                 f.dot(92 + 40 * j, 41.5 + 28 * i, "wash", 12)
             f.text(92 + 40 * j, 46 + 28 * i, L[p])
     f.path("M70 26H232M70 26V140", "h")
+
+# The cut of G by K, seen in H and in aH: multiplication by a carries one to the other.
+with Fig("chapters", 150) as f:
+    for i, label in enumerate(("_H_", "_aH_")):
+        X = 66 + 124 * i
+        f.box(X - 36, 12, 72, 106, r=20)
+        for j, small in enumerate((("_K_", "_hK_", "_h_′_K_"), ("_aK_", "_ahK_", "_ah_′_K_"))[i]):
+            f.box(X - 28, 20 + 31 * j, 56, 27, "ab"[i], 10)
+            f.raw(f'<text x="{X}" y="{38 + 31 * j}" text-anchor="middle"' + ' style="fill:var(--air);font-size:12px">' + "".join(f'<tspan class="i">{p}</tspan>' if n % 2 else p for n, p in enumerate(small.split("_"))) + "</text>")
+        f.text(X, 138, label)
+    for j in range(3):
+        f.arrow(94, 33.5 + 31 * j, 162, 33.5 + 31 * j, 0, cut=(5, 5))
+    f.text(128, 28, "_a_", size=12)
+
+# Left cosets of the stabiliser above the points of the orbit.
+with Fig("orbitmap", 158) as f:
+    for i, (up, down) in enumerate((("_G_ₓ", "_x_"), ("_aG_ₓ", "_a_·_x_"), ("_bG_ₓ", "_b_·_x_"))):
+        X = 52 + 76 * i
+        f.box(X - 24, 24, 48, 66, r=20)
+        for j in range(4):
+            f.dot(X - 9 + 18 * (j % 2), 44 + 26 * (j // 2), KIND[i])
+        f.arrow(X, 90, X, 126, 0, cut=(4, 9)); f.dot(X, 128, KIND[i], 5.4)
+        f.text(X, 16, up); f.text(X, 151, down)
+
+# The sums h + k modulo 12, h even and k a multiple of 3: every sum twice, the pairs with sum 5 marked.
+with Fig("sums", 172) as f:
+    hs, ks = range(0, 12, 2), range(0, 12, 3)
+    all_sums = [(h + k) % 12 for h in hs for k in ks]
+    assert all(all_sums.count(x) == 2 for x in range(12))
+    f.text(26, 24, "+")
+    for i, h in enumerate(hs):
+        f.text(62 + 33 * i, 24, str(h))
+    f.path("M42 32H244M42 12V160", "h")
+    for j, k in enumerate(ks):
+        f.text(26, 56 + 32 * j, str(k))
+        for i, h in enumerate(hs):
+            x, y, v = 62 + 33 * i, 51.5 + 32 * j, (h + k) % 12
+            if v == 5:
+                f.dot(x, y, "a", 12)
+            f.raw(f'<text x="{x}" y="{y + 4.5}" text-anchor="middle"' + (' style="fill:var(--air)"' if v == 5 else "") + f">{v}</text>")
+
+# The subgroup H across the left cosets of K. It reaches three of the five.
+with Fig("crossing", 160) as f:
+    for i in range(5):
+        x = 26 + 44 * i
+        f.box(x, 10, 38, 118, r=14)
+    f.raw('<rect class="l" x="18" y="52" width="140" height="36" rx="16"/>')
+    for i in range(3):
+        for j in range(2):
+            f.dot(37 + 44 * i + 16 * j, 70, KIND[i])
+    f.text(8, 75, "_H_", "middle"); f.text(45, 148, "_K_"); f.text(89, 148, "_hK_"); f.text(133, 148, "_h_′_K_")
+
+# HK in S3 for two subgroups with two elements: four products, two elements left out.
+with Fig("closing", 156) as f:
+    K2 = [e, t]
+    HK = [mul(a, b) for a in H for b in K2]
+    assert len(set(HK)) == 4 and q in HK and r not in HK and mul(q, q) == r
+    f.box(14, 10, 152, 116, r=26); f.text(90, 146, "_HK_")
+    for n, g in enumerate((e, s, t, q)):
+        x, y = 54 + 72 * (n % 2), 38 + 50 * (n // 2)
+        f.dot(x, y, "a" if g != q else "b"); f.text(x, y + 20, NAME[g], size=12)
+    for n, g in enumerate((u, r)):
+        x, y = 212, 38 + 50 * n
+        f.dot(x, y, "c"); f.text(x, y + 20, NAME[g], size=12)
+    f.arrow(126, 88, 212, 88, -14); f.text(172, 72, "inverse", size=11.5)
+
+# Five points of a line, named from two origins; the arrow between two points is 2 in both.
+with Fig("origin", 142) as f:
+    for row, zero in ((0, 1), (1, 2)):
+        y = 34 + 68 * row
+        f.path(f"M12 {y}H244", "h")
+        for i in range(5):
+            x = 32 + 48 * i
+            f.dot(x, y, "a" if i == zero else "b"); f.text(x, y + 21, str(i - zero).replace("-", "−"))
+        f.arrow(32 + 48 * 2, y, 32 + 48 * 4, y, -18); f.text(32 + 48 * 3, y - 14, "+2", size=12)
+
+# From x to z by way of y.
+with Fig("triangle", 138) as f:
+    x, y, z = (36, 104), (128, 28), (220, 104)
+    f.arrow(*x, *y, -10); f.arrow(*y, *z, -10); f.arrow(*x, *z, 12)
+    for p, k in ((x, "a"), (y, "b"), (z, "c")):
+        f.dot(*p, k)
+    f.text(20, 108, "_x_"); f.text(128, 17, "_y_"); f.text(236, 108, "_z_")
+    f.text(66, 52, "δ(_y_, _x_)", "end", 12.5); f.text(190, 52, "δ(_z_, _y_)", "start", 12.5); f.text(128, 130, "δ(_z_, _x_)", size=12.5)
+
+# 7 + 5 is not one of the digits 0 to 9: it is 2 and a carried 10.
+with Fig("carry", 96) as f:
+    f.box(10, 34, 166, 30, r=15)
+    for i in range(14):
+        x = 20 + 16.4 * i
+        f.dot(x, 49, "a" if i in (7, 2) else "b" if i == 12 else "c", 4.6 if i in (2, 7, 12) else 3)
+        if i in (0, 2, 7, 12):
+            f.text(x, 84, str(i))
+    f.arrow(20 + 16.4 * 7, 49, 20 + 16.4 * 12, 49, -24); f.text(20 + 16.4 * 9.5, 20, "+5", size=12)
+    f.arrow(20 + 16.4 * 12, 49, 20 + 16.4 * 2, 49, 46); f.text(20 + 16.4 * 8.6, 90, "−10", size=12)
+
+# Three lines through the origin.
+with Fig("threelines", 164) as f:
+    X, Y = 128, 80
+    for a, name in ((8, "_H_"), (68, "_K_"), (128, "_L_")):
+        c, d = math.cos(math.radians(a)), -math.sin(math.radians(a))
+        f.line(X - 74 * c, Y - 74 * d, X + 74 * c, Y + 74 * d); f.text(X + 88 * c, Y + 84 * d + 4.5, name)
+    f.dot(X, Y, "a", 5.4)
+
+# x = hk in L with h in L: so k is in L too.
+with Fig("sift", 142) as f:
+    f.box(96, 12, 146, 104, r=30); f.text(169, 134, "_L_")
+    f.box(110, 26, 118, 32, "a", 14)
+    f.raw('<text x="169" y="47" text-anchor="middle" style="fill:var(--air)"><tspan class="i">h</tspan> in <tspan class="i">H</tspan></text>')
+    f.text(169, 78, "_x_ = _hk_"); f.text(169, 104, "_k_ = _h_⁻¹_x_")
+    f.text(42, 47, "_H_ ≤ _L_"); f.arrow(66, 43, 110, 43, 0, cut=(4, 4))
 print(len(list(HERE.glob("*.svg"))), "figures")

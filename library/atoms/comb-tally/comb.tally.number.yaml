@@ -23,6 +23,9 @@ requires:
   capability: read
   reason: A count is a map that is injective and surjective at once.
 relations:
+- relation: illuminates
+  target: comb.tally.well-defined
+  reason: The definition leaves a gap that this theorem closes.
 - relation: specialises
   target: set.size.same-size
   reason: For finite sets the size becomes a whole number.

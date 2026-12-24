@@ -2,7 +2,7 @@ id: cat.abelian.eg-finite-groups
 kind: example
 cluster: cat-abelian
 status: draft
-title: Finite abelian groups have no injectives
+title: No injective finite abelian groups except 0
 gist: The finite abelian groups form an abelian category in which only the zero group is injective.
 body: |-
   Let $\mathcal A$ be the category of finite abelian groups and their homomorphisms. Direct sums, subgroups and quotients of finite abelian groups are finite. So kernels and cokernels are those of abelian groups, monomorphisms are the injective and epimorphisms the surjective homomorphisms, and $\mathcal A$ is abelian.
@@ -26,7 +26,7 @@ requires:
 relations:
 - relation: contrasts-with
   target: mod.exact.enough-injectives
-  reason: All abelian groups together have enough injectives, but these are infinite.
+  reason: All abelian groups together have enough injectives, but those that are not 0 are infinite.
 lean:
   path: lean/Arche/Lessons/AbelianCategories/FiniteGroups.lean
   declaration: Arche.Lessons.AbelianCategories.FiniteGroups.finite_groups

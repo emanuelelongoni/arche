@@ -1630,7 +1630,7 @@ A group as a space: trees, growth, negative curvature, averages.
 2. **How does a braid act on loops?** 4 atoms.
    - *Needs, traced:* [What are the relations between crossings?](#braids)
 3. **Which braids close to the same knot?** *(bridge)* 4 atoms.
-   - *Needs, traced:* [What do words that never go below zero count?](combinatorics.md#count-first) · [What does a polynomial attached to a knot detect?](topology.md#knots)
+   - *Needs, traced:* [What does a polynomial attached to a knot detect?](topology.md#knots) · [Why do brackets, trees and polygons have the same numbers?](combinatorics.md#series-memory)
    - Joins: [How does a solution of the Yang–Baxter equation tie a knot?](algebra.md#yang-baxter)
    - *Missing, proof:* Markov's theorem: braids with isotopic closures are joined by conjugations and stabilisations. `grp.braids.markov` quotes the hard direction, and two readings rest on it.
 

@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* Part (b) holds. Let $\mu>0$ be the minimum of $|Ae^{it}|$. For small $r$ we have $|v(a+re^{it})-rAe^{it}|<\mu r$. So the segment from $rAe^{it}$ to $v(a+re^{it})$ does not contain $0$, and the two closed paths have the same rotation. By the second step it is $\varepsilon\cdot1$.
 
-  *Step 4.* Part (c) holds. Let $a=\varphi(a)=0$, let $A=D\varphi(0)$, and let $\varepsilon$ be the sign of $\det A$. For small $r$ let $c(t)=\varphi(re^{it})$. As in the third step $\operatorname{rot}c=\varepsilon$. We compute the rotation of $w\circ c$ in two ways. First write $c=|c|e^{i\theta}$. Deform $|c|$ into a constant $s$ and $\theta(t)$ into $\theta(0)+\varepsilon t$ linearly. All these closed paths run in a small disc without its centre $0$, on which $w$ has no zeros. So the rotation of $w\circ c$ is that of $w(se^{i\theta(0)}e^{i\varepsilon t})$, and this is $\varepsilon\operatorname{ind}_0w$. Secondly $w(c(t))=D\varphi(re^{it})v(re^{it})$. The paths $D\varphi(ure^{it})v(re^{it})$ with $0\le u\le1$ avoid $0$, and for $u=0$ the path is $Av(re^{it})$. By the second step its rotation is $\varepsilon\operatorname{ind}_0v$. So $\operatorname{ind}_0w=\operatorname{ind}_0v$. $\blacksquare$
+  *Step 4.* Part (c) holds. By [[ana.contract.inverse-function]] the map $\varphi^{-1}$ is continuous. So $w$ is continuous and without zeros near $\varphi(a)$, except at this point. Let $a=\varphi(a)=0$, let $A=D\varphi(0)$, and let $\varepsilon$ be the sign of $\det A$. For small $r$ let $c(t)=\varphi(re^{it})$. As in the third step $\operatorname{rot}c=\varepsilon$. We compute the rotation of $w\circ c$ in two ways. First write $c=|c|e^{i\theta}$. Deform $|c|$ into a constant $s$ and $\theta(t)$ into $\theta(0)+\varepsilon t$ linearly. All these closed paths run in a small disc without its centre $0$, on which $w$ has no zeros. So the rotation of $w\circ c$ is that of $w(se^{i\theta(0)}e^{i\varepsilon t})$, and this is $\varepsilon\operatorname{ind}_0w$. Secondly $w(c(t))=D\varphi(re^{it})v(re^{it})$. The paths $D\varphi(ure^{it})v(re^{it})$ with $0\le u\le1$ avoid $0$, and for $u=0$ the path is $Av(re^{it})$. By the second step its rotation is $\varepsilon\operatorname{ind}_0v$. So $\operatorname{ind}_0w=\operatorname{ind}_0v$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: top.intersections.rotation
   capability: apply
   reason: Deform closed paths without changing the rotation.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Know that the inverse change of coordinates is continuous.
 parts:
 - id: idea
   title: The idea

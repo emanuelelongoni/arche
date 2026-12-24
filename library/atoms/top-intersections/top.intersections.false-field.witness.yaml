@@ -15,7 +15,9 @@ body: |-
 
   *What is true*
 
-  By [[top.intersections.poincare-hopf]] a closed surface made of triangles can have a tangent field without zeros, that is, with the index $0$ at all corners, only if its Euler characteristic is $0$. So a connected surface of this kind is a torus or a Klein bottle. A connected closed surface in $\mathbb R^3$ without self-intersections is orientable. So for such surfaces the claim is true. This last fact is not shown here.
+  Suppose that a closed surface made of triangles has a tangent field without zeros outside the corners whose index is $0$ at all corners. By [[top.intersections.poincare-hopf]] its Euler characteristic is $0$. By [[top.surfaces.normal-form]] and [[top.surfaces.classification]] a connected closed surface with the characteristic $0$ is a torus or a Klein bottle. An index $0$ does not mean that the field has no zero: the field $(x^2+y^2,0)$ on the plane has the index $0$ at its zero.
+
+  A smooth closed surface with a continuous tangent field without zeros has the characteristic $0$ by the theorem of Poincaré and Hopf for smooth surfaces. So it is a torus or a Klein bottle too, if it is connected. A connected closed surface in $\mathbb R^3$ without self-intersections is orientable, so for such surfaces the claim is true. The theorem for smooth surfaces and this last fact are not shown here.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -28,6 +30,12 @@ requires:
 - atom: top.intersections.poincare-hopf
   capability: read
   reason: Know the sum of the indices.
+- atom: top.surfaces.normal-form
+  capability: read
+  reason: Know the list of the closed surfaces.
+- atom: top.surfaces.classification
+  capability: read
+  reason: Know the characteristics of the closed surfaces.
 parts:
 - id: what-is-true
   title: What is true

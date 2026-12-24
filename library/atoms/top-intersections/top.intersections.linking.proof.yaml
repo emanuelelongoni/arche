@@ -12,14 +12,14 @@ body: |-
 
   *The argument*
 
-  If the parameters are multiplied by constants, neither side of the claims changes. So let $a=b=1$. Let $X(s,t)=\gamma(s)-\delta(t)$ and $f=\frac X{|X|}$. This is a compatible map from the torus, one square with opposite sides paired, to $S^2$.
+  If the parameters are multiplied by positive constants, neither side of the claims changes. So let $a=b=1$. Let $X(s,t)=\gamma(s)-\delta(t)$ and $f=\frac X{|X|}$. This is a compatible map from the torus, one square with opposite sides paired, to $S^2$.
 
   *Step 1.* We have $\operatorname{lk}(\gamma,\delta)=-A(f)$ in the notation of [[top.intersections.sphere-count]]. The vectors $\partial_sf$ and $\frac{\partial_sX}{|X|}$ differ by a multiple of $X$, and the same holds for $t$. So
   $$\det(f,\partial_sf,\partial_tf)=\frac{\det(X,\partial_sX,\partial_tX)}{|X|^3}=-\frac{\det(X,\gamma'(s),\delta'(t))}{|X|^3}.$$
 
   *Step 2.* Parts (a) and (b) hold. By the first step and [[top.intersections.sphere-count]] $\operatorname{lk}$ is an integer and does not change in a deformation. If the curves are exchanged, $X$ becomes $-X$ and the two tangent vectors change places, so the determinant is the same. If the direction of a curve is reversed, its tangent vector changes the sign.
 
-  *Step 3.* Part (c) holds. A shift of the parameters changes nothing. So we may assume that no crossing has $s=0$ or $t=0$, once we know that there are only finitely many. This is so because the crossings are isolated by the inverse function theorem for the projection of $X$ and form a closed set. Let $e=(0,0,1)$. We have $f(s,t)=e$ at the crossings where $\gamma$ is above $\delta$. There $\det(f,\partial_sf,\partial_tf)$ has the sign of the determinant of the projections of $\gamma'(s)$ and $-\delta'(t)$. This is minus the sign of the crossing. So $e$ is regular, and $\operatorname{lk}(\gamma,\delta)=-A(f)$ is the sum of the signs of these crossings. At the crossings where $\delta$ is above $\gamma$ we have $f=-e$, and $\det(-e,\gamma',-\delta')=\det(e,\gamma',\delta')$ has the sign of the determinant of the projections of $\gamma'$ and $\delta'$, which is again minus the sign of the crossing, because now $\delta$ is the upper curve. So $\operatorname{lk}(\gamma,\delta)$ is also the sum of the signs of these crossings. The mean value of the two sums is half the sum of all signs. $\blacksquare$
+  *Step 3.* Part (c) holds. A shift of the parameters changes nothing. So we may assume that no crossing has $s=0$ or $t=0$, once we know that there are only finitely many. This is so because the crossings are isolated, by [[ana.contract.inverse-function]] for the projection of $X$, and form a closed set. Let $e=(0,0,1)$. We have $f(s,t)=e$ at the crossings where $\gamma$ is above $\delta$. There $\det(f,\partial_sf,\partial_tf)$ has the sign of the determinant of the projections of $\gamma'(s)$ and $-\delta'(t)$. This is minus the sign of the crossing. So $e$ is regular, and $\operatorname{lk}(\gamma,\delta)=-A(f)$ is the sum of the signs of these crossings. At the crossings where $\delta$ is above $\gamma$ we have $f=-e$, and $\det(-e,\gamma',-\delta')=\det(e,\gamma',\delta')$ has the sign of the determinant of the projections of $\gamma'$ and $\delta'$, which is again minus the sign of the crossing, because now $\delta$ is the upper curve. So $\operatorname{lk}(\gamma,\delta)$ is also the sum of the signs of these crossings. The mean value of the two sums is half the sum of all signs. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -29,6 +29,9 @@ requires:
 - atom: top.intersections.sphere-count
   capability: apply
   reason: Count the points with a given value on the sphere.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Know that the crossings are isolated.
 parts:
 - id: idea
   title: The idea

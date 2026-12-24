@@ -22,7 +22,7 @@ body: |-
 
   *The formula*
 
-  At $t=0$ we have $\gamma(0)=3$ and $\gamma'(0)=3i$. The whole curve lies in $|z|\le3$, so on the left of the vertical tangent at $3$. By [[top.intersections.self-intersection]] the rotation index is $1+1=2$, as computed. A circle that is run through once has the rotation index $1$ or $-1$. So by [[top.intersections.whitney-graustein]] the curve cannot be deformed into such a circle without corners or stops.
+  At $t=0$ we have $\gamma(0)=3$ and $\gamma'(0)=3i$. The whole curve lies in $|z|\le3$, so on the left of the vertical tangent at $3$. By [[top.intersections.self-intersection]] the rotation index is $1+1=2$, as computed. The circle $t\mapsto p+re^{\pm it}$ with $p\in\mathbb C$ and $r>0$ has the rotation index $\pm1$. So by [[top.intersections.whitney-graustein]], after the period is changed to $1$, there is no regular homotopy from the curve to such a circle.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -31,10 +31,9 @@ requires:
 - atom: top.intersections.self-intersection
   capability: read
   reason: Know the formula for the rotation index.
-relations:
-- relation: illuminates
-  target: top.intersections.whitney-graustein
-  reason: The curve and a circle have different rotation indices.
+- atom: top.intersections.whitney-graustein
+  capability: apply
+  reason: Tell the curve and a circle apart by their rotation indices.
 parts:
 - id: the-curve
   title: The curve
@@ -50,5 +49,5 @@ lean:
   scope: 'All computations of the example: the derivative and its length, the rotation index 2 from the two factors,
     the only double point with its two tangents and the determinant 3√3/2, the position in the disc of radius 3
     and on the left of the tangent at 3, and the formula 2 = 1 + 1 as a case of the theorem on double points. The
-    last claim is stated for the curve with the period 1 and every circle, run through once in either direction:
-    there is no regular homotopy.'
+    last claim is stated for the curve with the period 1 and the circles p + r e^{±it} of the text: there is no
+    regular homotopy.'

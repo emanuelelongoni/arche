@@ -12,9 +12,9 @@ body: |-
 
   *Step 2.* Every nonempty open interval is homeomorphic to $(-1,1)$. A bounded interval $(a,b)$ is the image of $(-1,1)$ under $x\mapsto\frac{a+b}2+\frac{b-a}2x$, and this map and its inverse are continuous. The function $h$ preserves the sign, so it restricts to a homeomorphism from $(0,\infty)$ to $(0,1)$. The interval $(a,\infty)$ is the image of $(0,\infty)$ under $x\mapsto x+a$, and $(-\infty,a)$ is its image under $x\mapsto a-x$. For $\mathbb R$ use Step 1. Composites and inverses of homeomorphisms are homeomorphisms.
 
-  *Step 3.* The function $d_h$ is a metric on $\mathbb R$ with the usual open sets and with all distances less than $2$. Since $h$ is injective, $d_h(x,y)=0$ only for $x=y$. Symmetry and the triangle inequality hold because they hold for $|\cdot|$. As $h(x)$ and $h(y)$ lie in $(-1,1)$, we have $d_h(x,y)<2$. Let $x\in\mathbb R$ and $r>0$. Since $h$ is continuous at $x$, there is $s>0$ such that $|x'-x|<s$ implies $d_h(x',x)<r$. Since $g$ is continuous at $h(x)$, there is $s'>0$ such that $|h(x')-h(x)|<s'$ implies $|x'-x|<r$. So the balls of the two metrics fit into each other as in [[top.nearness.metric-topology]] (c).
+  *Step 3.* The function $d_h$ is a metric on $\mathbb R$ with the usual open sets and with all distances less than $2$. Since $h$ is injective, $d_h(x,y)=0$ only for $x=y$. Symmetry and the triangle inequality hold because they hold for $|\cdot|$. As $h(x)$ and $h(y)$ lie in $(-1,1)$, we have $d_h(x,y)<2$. Let $x\in\mathbb R$ and $r>0$. Since $h$ is continuous at $x$, there is $s>0$ such that $|x'-x|<s$ implies $d_h(x',x)<r$. Since $g$ is continuous at $h(x)$, there is $s'>0$ such that $|h(x')-h(x)|<s'$ implies $|x'-x|<r$. With the smaller one of $s$ and $s'$ the balls of the two metrics fit into each other as in [[top.nearness.metric-topology]] (c).
 
-  *Step 4.* For $d_h$ the sequence $1,2,3,\dots$ is a Cauchy sequence and converges to no real number. We have $h(n)=1-\frac1{n+1}$. So $d_h(m,n)\le\frac1{N+1}$ for $m,n\ge N$. If the sequence converged to $x$ for $d_h$, it would converge to $x$ in the usual topology by Step 3. But it is unbounded. For the usual metric every Cauchy sequence converges by [[ana.line.cauchy]]. $\blacksquare$
+  *Step 4.* For $d_h$ the sequence $1,2,3,\dots$ is a Cauchy sequence and converges to no real number. We have $h(n)=1-\frac1{n+1}$. So $d_h(m,n)\le\frac1{N+1}$ for $m,n\ge N$. If the sequence converged to $x$ for $d_h$, it would converge to $x$ in the usual topology by Step 3. But a convergent sequence of real numbers is bounded, and this one is not. For the usual metric every Cauchy sequence converges by [[ana.line.cauchy]]. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -56,3 +56,10 @@ steps:
   title: A Cauchy sequence without a limit
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Squeeze.lean
+  declaration: Arche.Lessons.First.W4Topology.Squeeze.squeeze
+  scope: All of (a), (b) and (c). Part (b) covers (a,b) with a<b, (a,∞), (−∞,a) and the whole line, through the
+    affine maps, the restriction of h to (0,∞), and h itself. For (c) the metric axioms, the equality of the open
+    sets, the bound 2, the Cauchy sequence 1, 2, 3, … without a limit for d_h, and the completeness of the line
+    for the usual metric are stated with ε and N; this last fact is taken from Mathlib, as the prose cites it.

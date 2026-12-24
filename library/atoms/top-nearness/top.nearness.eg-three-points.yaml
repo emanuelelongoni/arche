@@ -7,11 +7,11 @@ gist: Counting topologies on a small set becomes counting ways to compare its el
 body: |-
   By [[top.nearness.preorders]] the topologies on $\{1,2,3\}$ correspond to the preorders on this set. A preorder consists of the equivalence relation "$x\le y$ and $y\le x$" and a partial order on its classes. So we count by the number of classes.
 
-  - *Three classes.* We count partial orders on three elements. There is one without any relation $x<y$. There are $6$ with exactly one relation $x<y$. With exactly two relations there are $3$ in which one element is below the two others and $3$ in which one element is above the two others. There are $6$ total orders, with three relations. Together these are $19$.
+  - *Three classes.* We count partial orders on three elements. There is one without any relation $x<y$. There are $6$ with exactly one relation $x<y$. With exactly two relations there are $3$ in which one element is below the two others and $3$ in which one element is above the two others. If $x<y$ and $y<z$, then also $x<z$, so two relations alone cannot form a chain. Three relations compare all three pairs, so the order is total, and there are $6$ total orders. Together these are $19$.
   - *Two classes.* There are $3$ ways to choose the element that stands alone. The two classes may be incomparable, or one of the two may be the smaller one. This gives $3\cdot3=9$.
   - *One class.* There is $1$ preorder, and it gives the indiscrete topology.
 
-  So there are $19+9+1=29$ topologies on three points. The $19$ of the first kind are the ones with the property $T_0$. Only one of all these topologies comes from a metric, namely the discrete one: in a finite metric space the ball around a point whose radius is the smallest distance to another point contains no other point.
+  So there are $19+9+1=29$ topologies on three points. The $19$ of the first kind are the ones with the property $T_0$, since three classes mean that the preorder is antisymmetric. Only one of all these topologies comes from a metric, namely the discrete one. The metric with the distance $1$ between different points gives it. And in a finite metric space with at least two points the ball around a point whose radius is the smallest distance to another point contains no other point.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -27,3 +27,11 @@ relations:
 - relation: illuminates
   target: top.nearness.preorders
   reason: The correspondence is used to count.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ThreePoints.lean
+  declaration: Arche.Lessons.First.W4Topology.ThreePoints.three_points
+  scope: There are 19, 9 and 1 preorders with three, two and one classes, hence 29 topologies on three points by
+    the correspondence; 19 are T₀, one class gives the indiscrete topology, and exactly the discrete topology comes
+    from a metric, by the ball argument of the text. The counts, with the finer cases of the text in the lemmas
+    three_classes and two_classes, are kernel computations over all relations on three points instead of the listing
+    by hand; that a preorder is a partial order on its classes is not formalised.

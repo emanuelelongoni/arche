@@ -21,7 +21,7 @@ body: |-
 
   *All points look alike*
 
-  For each integer $t$ the map $x\mapsto x+t$ is a homeomorphism of this space, because it sends $P(a,n)$ to $P(a+t,n)$, and its inverse is $x\mapsto x-t$.
+  For each integer $t$ the map $x\mapsto x+t$ is a homeomorphism of this space. It sends $P(a,n)$ to $P(a+t,n)$, so it sends unions of progressions, which are the open sets, to open sets. Its inverse is the shift $x\mapsto x-t$, which does the same.
 
   This topology was used by Fürstenberg to prove that there are infinitely many primes, see [[nt.primes.infinite.proof-topology-on-the-integers]].
 source:
@@ -54,3 +54,10 @@ parts:
   title: The factorials converge
 - id: all-points-look-alike
   title: All points look alike
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Progressions.lean
+  declaration: Arche.Lessons.First.W4Topology.Progressions.progressions
+  scope: The progressions are a base of a topology on the integers by the base criterion; nonempty open sets are
+    infinite, the complement formula holds and progressions are open and closed, the factorials converge to 0 and
+    to no other integer, and each shift is a homeomorphism that sends P(a,n) to P(a+t,n). The remark on the infinity
+    of primes is not formalised.

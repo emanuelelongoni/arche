@@ -11,7 +11,7 @@ body: |-
 
   *Where the argument breaks*
 
-  Rule (N4) asks for a set $M\in\mathcal N(0)$ such that $\{-1,0,1\}$ belongs to $\mathcal N(y)$ for all $y\in M$. Now $1\in M$, but $\{-1,0,1\}$ does not contain $2$, so it does not belong to $\mathcal N(1)$.
+  Rule (N4) asks for a set $M\in\mathcal N(0)$ such that $\{-1,0,1\}$ belongs to $\mathcal N(y)$ for all $y\in M$. Every set $M\in\mathcal N(0)$ contains $1$, but $\{-1,0,1\}$ does not contain $2$, so it does not belong to $\mathcal N(1)$.
 
   *What is true*
 
@@ -33,3 +33,9 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Neighbourhoods.lean
+  declaration: Arche.Lessons.First.W4Topology.Neighbourhoods.false_three_axioms
+  scope: The families of the sets of integers that contain n-1, n and n+1 satisfy (N1) to (N3) and are not the neighbourhoods
+    for any topology, by the induction in both directions of the prose; hence the claim is false. The failure of
+    (N4) at 0 for the set {-1, 0, 1} is also proved. The closing remark on scales is not formalised.

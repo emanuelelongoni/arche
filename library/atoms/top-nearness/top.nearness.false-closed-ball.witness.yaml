@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  The set $\{y\in X:d(y,x)\le r\}$ is always closed. If $d(z,x)>r$, the ball around $z$ with the radius $d(z,x)-r$ does not meet it, by the triangle inequality. So it contains the closure of $B(x,r)$. In $\mathbb R^n$ with the usual distance the two sets are equal. If $|y-x|=r$, the points $x+t(y-x)$ with $0<t<1$ lie in $B(x,r)$, and their distance from $y$ is $(1-t)r$, which is as small as one likes.
+  The set $\{y\in X:d(y,x)\le r\}$ is always closed. If $d(z,x)>r$, the ball around $z$ with the radius $d(z,x)-r$ does not meet it, by the triangle inequality. So this set contains the closure of $B(x,r)$. In $\mathbb R^n$ with the usual distance the two are equal. Points with $|y-x|<r$ lie in the ball itself. If $|y-x|=r$, the points $x+t(y-x)$ with $0<t<1$ lie in $B(x,r)$, and their distance from $y$ is $(1-t)r$, which is as small as one likes.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -35,3 +35,9 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ClosureFailures.lean
+  declaration: Arche.Lessons.First.W4Topology.ClosureFailures.false_closed_ball
+  scope: 'The distance with values 0 and 1 on every set with two different points, the refutation of the general
+    claim, and the section "What is true": the set of points at distance at most r is closed and contains the closure
+    of the ball, with equality in ℝⁿ for r > 0 by the points x + t(y − x).'

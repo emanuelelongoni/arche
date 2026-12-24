@@ -10,7 +10,7 @@ body: |-
 
   *Step 1.* For every topology $\preceq$ is a preorder, and $x\preceq y$ holds if and only if $x\in\overline{\{y\}}$. Reflexivity is clear. If every open set around $x$ contains $y$, and every open set around $y$ contains $z$, then every open set around $x$ contains $z$. The second claim is the test for the closure, applied to the set $\{y\}$.
 
-  *Step 2.* The up-sets of a preorder $\le$ form a topology that is closed under all intersections, and its specialisation preorder is $\le$. If $x$ lies in a union or an intersection of up-sets and $x\le y$, then $y$ lies in the same up-sets, so in the union or the intersection. Also $\varnothing$ and $X$ are up-sets. If $x\le y$, each up-set that contains $x$ contains $y$, so $x\preceq y$. Conversely the set $\{z:x\le z\}$ is an up-set by transitivity, and it contains $x$ by reflexivity. If $x\preceq y$, it contains $y$, so $x\le y$.
+  *Step 2.* The up-sets of a preorder $\le$ form a topology that is closed under all intersections, and its specialisation preorder is $\le$. If $x$ lies in a union or an intersection of up-sets and $x\le y$, then $y$ lies in every one of these up-sets that contains $x$, so in the union or the intersection. Also $\varnothing$ and $X$ are up-sets. If $x\le y$, each up-set that contains $x$ contains $y$, so $x\preceq y$. Conversely the set $\{z:x\le z\}$ is an up-set by transitivity, and it contains $x$ by reflexivity. If $x\preceq y$, it contains $y$, so $x\le y$.
 
   *Step 3.* If all intersections of open sets are open, the open sets are the up-sets of $\preceq$. An open set is an up-set of $\preceq$ by the definition of $\preceq$, in every space. Let $U$ be an up-set and $x\in U$. The intersection $M_x$ of all open sets that contain $x$ is open. It consists of the points $y$ with $x\preceq y$, so $M_x\subseteq U$. Hence $U$ is the union of the open sets $M_x$ with $x\in U$. By Step 2 the two passages are inverse to each other. On a finite set there are only finitely many open sets, so every intersection of open sets is an intersection of finitely many.
 
@@ -67,3 +67,10 @@ techniques:
   citation: The intersection of all open sets around a point is the smallest one.
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Preorders.lean
+  declaration: Arche.Lessons.First.W4Topology.Preorders.preorders
+  scope: Parts (a) to (d), the reading of the relation by closures of points, the bijection between preorders and
+    topologies closed under all intersections, and the remark on finite sets, for arbitrary sets. The up-set topology
+    and the smallest open sets are built by hand and the five steps follow the prose; Mathlib supplies topological
+    spaces, continuity, T₀, the closure test and finite intersections of open sets.

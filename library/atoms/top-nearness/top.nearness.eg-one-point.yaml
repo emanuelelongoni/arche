@@ -3,7 +3,7 @@ kind: example
 cluster: top-nearness
 status: draft
 title: A function that is continuous at one point only
-gist: Continuity at a point says nothing about the points nearby, however close they are.
+gist: Continuity at a point does not imply continuity at any other point, however close.
 body: |-
   Let $f:\mathbb R\to\mathbb R$ be given by $f(x)=x$ for rational $x$ and $f(x)=0$ for irrational $x$.
 
@@ -13,7 +13,7 @@ body: |-
 
   *Nowhere else*
 
-  Let $a\ne0$. Suppose first that $a$ is rational, so $f(a)=a$. Every interval around $a$ contains an irrational $x$, and $|f(x)-f(a)|=|a|$. Suppose now that $a$ is irrational, so $f(a)=0$. Every interval around $a$ contains a rational $x$ with $|x|>\frac{|a|}2$, and $|f(x)-f(a)|=|x|>\frac{|a|}2$. In both cases no $\delta$ works for $\varepsilon=\frac{|a|}2$.
+  Let $a\ne0$. Suppose first that $a$ is rational, so $f(a)=a$. Every interval around $a$ contains an irrational $x$, and $|f(x)-f(a)|=|a|$. Suppose now that $a$ is irrational, so $f(a)=0$. Every interval around $a$ contains a rational $x$ on the side of $a$ away from $0$. It has $|x|>|a|>\frac{|a|}2$, and $|f(x)-f(a)|=|x|>\frac{|a|}2$. In both cases no $\delta$ works for $\varepsilon=\frac{|a|}2$.
 
   *What the inverse image looks like*
 
@@ -40,3 +40,10 @@ parts:
   title: Nowhere else
 - id: what-the-inverse-image-looks-like
   title: What the inverse image looks like
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/AtAPoint.lean
+  declaration: Arche.Lessons.First.W4Topology.AtAPoint.eg_one_point
+  scope: The function is continuous at 0 and at no other point, by the estimates of the prose, for the topology
+    of the distance |x - y|, which is shown to be the usual one. The inverse image of (-1, 1) is described as in
+    the prose; it is a neighbourhood of 0, contains the root of 5 but no interval around it, and is not open. That
+    each interval contains rational and irrational numbers is taken from Mathlib.

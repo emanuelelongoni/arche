@@ -49,7 +49,15 @@ steps:
   after:
   - s3
 hypotheses:
-- hypothesis: d is a metric
+- hypothesis: d and e are metrics
   used_in:
   - s2
-  note: Step 1 does not use the triangle inequality.
+  - s3
+  - s4
+  note: The first step uses none of the rules for a metric, see s1.
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/MetricTopology.lean
+  declaration: Arche.Lessons.First.W4Topology.MetricTopology.metric_topology
+  scope: All three parts, in the four steps of the prose. A metric is a real function of two points with the axioms
+    as a hypothesis, so that two metrics on one set can be compared; Mathlib's metric spaces are not used. The first
+    step needs none of the axioms.

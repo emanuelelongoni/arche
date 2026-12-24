@@ -9,11 +9,11 @@ body: |-
 
   *Where the argument breaks*
 
-  In a finite space each point $x$ has a smallest open set, the set of all $y$ with $x\preceq y$. In the real line the intersection of all open sets around $0$ is $\{0\}$, and it is not open. The open sets around $0$ say more together than their intersection does.
+  One would like to argue that the preorder gives the smallest open set around each point, and that these sets give all others. In a finite space each point $x$ has indeed a smallest open set, the set of all $y$ with $x\preceq y$. In the real line the intersection of all open sets around $0$ is $\{0\}$, and it is not open. The open sets around $0$ say more together than their intersection does.
 
   *What is true*
 
-  The preorder determines the topology if intersections of any number of open sets are open, and in particular if $X$ is finite.
+  Two topologies on $X$ with the same specialisation preorder are equal if in both of them the intersection of every family of open sets is open. If $X$ is finite, every topology on $X$ has this property.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -31,3 +31,10 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/Preorders.lean
+  declaration: Arche.Lessons.First.W4Topology.Preorders.false_specialisation
+  scope: 'The usual and the discrete topology on the real line both have equality as specialisation preorder, and
+    {0} is open only in the discrete one, so the claim is refuted. Also proved: the usual open sets around 0 intersect
+    in {0}, smallest open sets exist in finite spaces, and two topologies with the same preorder are equal if the
+    set is finite or if both are closed under all intersections.'

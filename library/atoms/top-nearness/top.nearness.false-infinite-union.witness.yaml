@@ -9,7 +9,7 @@ body: |-
 
   *Where the argument breaks*
 
-  For finitely many sets one argues like this. If $x$ touches none of the sets, there is an open set $U_i$ around $x$ that avoids $A_i$, for each $i$, and the intersection of the $U_i$ avoids the union. The intersection of infinitely many open sets need not be open. Here the largest ball around $0$ that avoids $A_n$ has the radius $\frac1n$, and only $0$ lies in all these balls.
+  For finitely many sets one argues like this. If $x$ touches none of the sets, there is for each $i$ an open set $U_i$ around $x$ that contains no point of $A_i$, and the intersection of the $U_i$ avoids the union. The intersection of infinitely many open sets need not be open. Here the largest ball around $0$ that avoids $A_n$ has the radius $\frac1n$, and only $0$ lies in all these balls.
 
   *What is true*
 
@@ -31,3 +31,9 @@ parts:
   title: Where the argument breaks
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W4Topology/ClosureFailures.lean
+  declaration: Arche.Lessons.First.W4Topology.ClosureFailures.false_infinite_union
+  scope: The points 1/n, indexed as 1/(n+1) from n = 0, the refutation of the general claim, the remark on the largest
+    balls around 0 and their intersection, and the inclusion that is always true for any family. The recalled argument
+    for finitely many sets is not formalised.

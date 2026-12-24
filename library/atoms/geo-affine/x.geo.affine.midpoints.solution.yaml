@@ -37,6 +37,11 @@ requires:
 - atom: geo.affine.map
   capability: apply
   reason: Find the linear part of a composite.
+relations:
+- relation: generalises
+  target: geo.plane.varignon
+  reason: 'For four points it gives the converse of that theorem: a parallelogram is the figure of midpoints of
+    many quadrilaterals.'
 parts:
 - id: answer
   title: The answer

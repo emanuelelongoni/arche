@@ -2,9 +2,9 @@ id: x.geo.surfaces.flight.solution
 kind: solution
 cluster: geo-surfaces
 status: draft
-title: At the highest point the plane flies east
-gist: At the highest latitude the angle with the circle of latitude is zero, and the conserved product gives the
-  latitude.
+title: At the highest point the plane flies east or west
+gist: At a highest point that is not a pole the great circle touches the circle of latitude, and the conserved product
+  gives the latitude.
 body: |-
   *The answer*
 
@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The formula holds. A great circle is compact, so it has a highest point, and $\varphi\ge0$ because it contains with each point the opposite one. Great circles, run through with constant speed, are geodesics, because their acceleration points to the centre. The distance from the axis at the latitude $\varphi$ is $R\cos\varphi$. By [[geo.surfaces.clairaut]] $\cos\varphi\cos\alpha$ is constant. If $\cos\alpha_0=0$, the plane flies along a meridian and reaches a pole, where $\cos\varphi=0$. Otherwise the product is not $0$, and the plane never comes to a pole. At the highest point the latitude has the derivative $0$, so the direction is that of the circle of latitude and $|\cos\alpha|=1$. For the numbers given $\cos\varphi=\frac12$. $\blacksquare$
+  *Step 1.* The formula holds. A great circle is compact, so it has a highest point, and $\varphi\ge0$ because it contains with each point the opposite one. If $\cos\alpha_0=0$, the plane flies along a meridian. This great circle contains a pole, where $\cos\varphi=0$, and the formula holds. Now let $\cos\alpha_0\ne0$, and run through the great circle with speed $1$. Outside of the poles it is a geodesic, because its acceleration points to the centre. The distance from the axis at the latitude $\varphi$ is $R\cos\varphi>0$. So by [[geo.surfaces.clairaut]] $\cos\varphi\cos\alpha$ keeps its value $k=\cos\varphi_0\cos\alpha_0\ne0$ as long as no pole is reached. Until then $\cos\varphi\ge|k|$. By continuity $\cos\varphi$ cannot come to $0$, so a pole is never reached. At the highest point the latitude has the derivative $0$, so the direction is that of the circle of latitude and $|\cos\alpha|=1$. For the numbers given $\cos\varphi=\frac12$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true

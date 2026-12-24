@@ -54,10 +54,10 @@ lean:
   path: lean/Arche/Lessons/Surfaces/Geodesics.lean
   declaration: Arche.Lessons.Surfaces.Geodesics.geodesics
   scope: 'For every patch (C³ on an open U, X_u and X_v independent; no frame and no extension is assumed): (a)
-    on any interval; (b) for c with two continuous derivatives on [a,b], one-sided at the ends, competitors in U
-    with Euclidean distance less than ε in the parameter plane, conclusion at every t in [a,b]; (c) an interval
+    on any interval with more than one point; (b) for c with two continuous derivatives on [a,b], a < b, one-sided at the ends, competitors in U
+    with Euclidean distance less than ε in the parameter plane and the same end points in the parameter plane (so the certificate assumes less than the prose, where only the end points on the surface are the same), conclusion at every t in [a,b]; (c) an interval
     (-ε,ε) on which a geodesic with the given start exists and every other one agrees with it on all of (-ε,ε);
-    and a C² curve is a geodesic exactly if c'''' is the explicit expression `field` in E, F, G and their first
+    and a C² curve on an interval with more than one point is a geodesic exactly if c'''' is the explicit expression `field` in E, F, G and their first
     derivatives. The steps are those of the prose (steps 1 and 4 in GeodesicEquation.lean, the first variation in
     FirstVariation.lean). Differences: X and c are first extended to the plane and the line (smooth cut-off; second
     derivative extended by constants), which the prose does not mention; the variation is a bump times a constant

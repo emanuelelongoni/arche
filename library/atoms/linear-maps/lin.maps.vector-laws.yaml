@@ -2,11 +2,20 @@ id: lin.maps.vector-laws
 kind: definition
 cluster: linear-maps
 status: draft
+title: Vector spaces and subspaces
+gist: A set in which one can add, and scale by the elements of a field, with the usual rules of calculation.
 body: |-
-  Our ground scalars form a field K. In a K-vector space the vectors have
-  commutative associative addition, a zero and additive inverses. Scaling
-  satisfies 1v = v, (rs)v = r(sv), (r + s)v = rv + sv and r(v + w) = rv + rw.
-  A subspace contains zero and is closed under addition and scaling.
+  Let $K$ be a field. Its elements are called *scalars*. A *vector space* over $K$ is a set $V$ with an addition $V\times V\to V$ and a scaling $K\times V\to V$, written $(r,v)\mapsto rv$, that satisfy the following laws for all $u,v,w\in V$ and $r,s\in K$. The elements of $V$ are called *vectors*.
+
+  (a) Addition: $u+(v+w)=(u+v)+w$ and $v+w=w+v$. There is a vector $0$ with $v+0=v$ for all $v$, and every $v$ has a negative $-v$ with $v+(-v)=0$.
+
+  (b) Scaling: $1v=v$ and $(rs)v=r(sv)$.
+
+  (c) Addition and scaling together: $(r+s)v=rv+sv$ and $r(v+w)=rv+rw$.
+
+  The first line says that the vectors form a commutative group under addition. There is only one zero vector, and only one negative of each vector.
+
+  A *subspace* of $V$ is a subset that contains $0$ and is closed under addition and scaling: with $v$ and $w$ it contains $v+w$ and all multiples $rv$.
 source:
   path: library/sources/L.p113-116.directions.json
   part: laws

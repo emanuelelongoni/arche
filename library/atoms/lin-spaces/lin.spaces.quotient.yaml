@@ -1,0 +1,24 @@
+id: lin.spaces.quotient
+kind: definition
+cluster: lin-spaces
+status: draft
+title: The quotient of a vector space by a subspace
+gist: Vectors that differ by a vector of the subspace count as one.
+body: |-
+  Let $W$ be a subspace of a vector space $V$ over a field $K$. The *coset* of $v\in V$ is the set
+  $$v+W=\{v+w:w\in W\}.$$
+  Two cosets $v+W$ and $v'+W$ are equal if $v-v'\in W$, and otherwise they have no vector in common. The *quotient space* $V/W$ is the set of all cosets, with the operations
+  $$(v+W)+(v'+W)=(v+v')+W,\qquad r(v+W)=rv+W\qquad(v,v'\in V,\ r\in K).$$
+  Its zero is the coset $W=0+W$. The map $\pi\colon V\to V/W$, $\pi(v)=v+W$, is called the *projection*.
+
+  That the results do not depend on the vectors chosen in the cosets, and that $V/W$ is a vector space, is shown in [[lin.spaces.quotient-operations]].
+
+  One uses $V/W$ to forget the differences that lie in $W$. If $W=\{0\}$, nothing is forgotten, and $\pi$ is bijective. If $W=V$, only one coset is left.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know the subspaces by which one divides.

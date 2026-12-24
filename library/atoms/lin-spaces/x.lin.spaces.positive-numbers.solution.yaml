@@ -1,0 +1,45 @@
+id: x.lin.spaces.positive-numbers.solution
+kind: solution
+cluster: lin-spaces
+status: draft
+title: The logarithm explains the operations
+gist: The rules for powers are the laws of a vector space.
+body: |-
+  *The answer*
+
+  (a) The zero vector is $1$ and the negative of $u$ is $\frac1u$. (b) The logarithm $u\mapsto\ln u$. (c) $3=r\odot2$ for $r=\frac{\ln3}{\ln2}$, and this number is not rational.
+
+  *The argument*
+
+  *Step 1.* The set $P$ is a vector space over $\mathbb R$ with zero vector $1$. Products and powers of positive numbers are positive. Multiplication is commutative and associative, $u\cdot1=u$ and $u\cdot\frac1u=1$. The laws of scaling are the rules $u^1=u$, $u^{rs}=(u^s)^r$, $u^{r+s}=u^ru^s$ and $(uv)^r=u^rv^r$.
+
+  *Step 2.* The map $\ln\colon P\to\mathbb R$ is linear and bijective. We have $\ln(uv)=\ln u+\ln v$ and $\ln(u^r)=r\ln u$. The inverse is $x\mapsto e^x$.
+
+  *Step 3.* There is a real number $r$ with $2^r=3$, and it is not rational. For $r=\frac{\ln3}{\ln2}$ we have $2^r=e^{r\ln2}=3$. Suppose that $2^{p/q}=3$ with integers $p$ and $q\ge1$. Then $2^p=3^q>1$. So $p\ge1$, and $2^p$ is even. But $3^q$ is odd. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.lin.spaces.positive-numbers
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Translate each law into a rule for powers.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check that the logarithm respects both operations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $P$ is a vector space over $\mathbb R$ with zero vector $1$.
+  title: The laws
+- id: s2
+  output: The map $\ln\colon P\to\mathbb R$ is linear and bijective.
+  title: The logarithm
+- id: s3
+  output: There is a real number $r$ with $2^r=3$, and it is not rational.
+  title: Two and three

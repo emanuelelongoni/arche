@@ -1,0 +1,27 @@
+id: lin.spaces.solutions
+kind: statement
+cluster: lin-spaces
+status: draft
+title: One solution gives all solutions
+gist: The solutions of a linear equation are one of them, shifted by the solutions for zero.
+body: |-
+  Let $T\colon V\to Y$ be a linear map between vector spaces over a field $K$, let $b\in Y$, and let $v_0\in V$ with $T(v_0)=b$.
+
+  (a) $\{v\in V:T(v)=b\}=v_0+\ker T=\{v_0+n:n\in\ker T\}$.
+
+  (b) For any two solutions $v$ and $v'$ of $T(v)=b$ there is exactly one $n\in\ker T$ with $v+n=v'$.
+
+  (c) If $T(v)=b$ and $T(v')=b'$, then $T(v+v')=b+b'$, and $T(rv)=rb$ for $r\in K$.
+
+  So the solution set is empty or a copy of $\ker T$ in which no solution is distinguished. In the language of [[grp.actions.torsor]] it is a torsor under $\ker T$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Know the maps whose equations are studied.
+- atom: lin.spaces.kernel-image
+  capability: read
+  reason: Know the kernel as the set of solutions for zero.

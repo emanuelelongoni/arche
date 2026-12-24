@@ -1,0 +1,27 @@
+id: lin.spaces.isomorphism
+kind: statement
+cluster: lin-spaces
+status: draft
+title: The image is the space without the kernel
+gist: A linear map becomes injective once its kernel is made zero, and a complement of a subspace is a copy of the
+  quotient.
+body: |-
+  (a) Let $T\colon V\to Y$ be a linear map between vector spaces over a field. Then
+  $$V/\ker T\to\operatorname{im}T,\qquad v+\ker T\mapsto T(v)$$
+  is well defined and an isomorphism.
+
+  (b) Let $W$ and $C$ be subspaces of $V$ with $V=W\oplus C$. Then $C\to V/W$, $c\mapsto c+W$, is an isomorphism. So any two complements of $W$ are isomorphic.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know the quotient by the kernel.
+- atom: lin.spaces.maps
+  capability: read
+  reason: Know what an isomorphism is.
+- atom: lin.maps.direct
+  capability: read
+  reason: Know what a complementary subspace is.

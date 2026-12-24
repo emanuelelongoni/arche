@@ -1,0 +1,61 @@
+id: lin.spaces.sum.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: A vector that is in both subspaces can be moved from one part to the other
+gist: Two ways of writing one vector differ by a vector that lies in both subspaces.
+body: |-
+  *The idea*
+
+  If $x$ lies in both subspaces, then $u+w=(u+x)+(w-x)$ is a second way to write the same vector. There is no other source of second ways.
+
+  *The argument*
+
+  *Step 1.* The set $U+W$ is the smallest subspace that contains $U$ and $W$. It contains $0=0+0$, and $(u+w)+r(u'+w')=(u+ru')+(w+rw')$. So it is a subspace by [[lin.spaces.subspace-test]]. It contains $u=u+0$ and $w=0+w$. A subspace that contains $U$ and $W$ contains all sums $u+w$. By [[lin.spaces.span-closure]] the smallest subspace that contains $U\cup W$ is $\langle U\cup W\rangle$.
+
+  *Step 2.* If $U\cap W=\{0\}$ and $u+w=0$ with $u\in U$ and $w\in W$, then $u=w=0$. We have $u=-w$. The left side lies in $U$ and the right side in $W$. So $u\in U\cap W$, and $u=0$. Then $w=0$. This is the implication from (i) to (ii).
+
+  *Step 3.* If (ii) holds, then (iii) holds. From $u+w=u'+w'$ we get $(u-u')+(w-w')=0$. The first bracket lies in $U$ and the second in $W$. By (ii) both are zero.
+
+  *Step 4.* If (iii) holds, then $U\cap W=\{0\}$. Let $x\in U\cap W$. Then $x+(-x)=0+0$, where $x,0\in U$ and $-x,0\in W$. By (iii) $x=0$. So (iii) gives (i), and the circle is closed. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.sum
+requires:
+- atom: lin.spaces.subspace-test
+  capability: apply
+  reason: Recognise the set of sums as a subspace.
+- atom: lin.spaces.span-closure
+  capability: apply
+  reason: Identify the smallest subspace that contains the union with the span.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $U+W$ is the smallest subspace that contains $U$ and $W$.
+  title: The smallest subspace
+- id: s2
+  output: If $U\cap W=\{0\}$ and $u+w=0$ with $u\in U$ and $w\in W$, then $u=w=0$.
+  title: Sharing only zero
+- id: s3
+  output: If (ii) holds, then (iii) holds.
+  title: Zero written in one way
+  after:
+  - s2
+- id: s4
+  output: If (iii) holds, then $U\cap W=\{0\}$.
+  title: Every vector written in one way
+  after:
+  - s3
+hypotheses:
+- hypothesis: $U$ and $W$ are subspaces.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

@@ -1,0 +1,37 @@
+id: lin.spaces.false-kept-complement.witness
+kind: witness
+cluster: lin-spaces
+status: draft
+title: Sliding the plane along a line
+gist: A shear keeps one line in place and moves every complement of it.
+body: |-
+  *The shear*
+
+  Let $K$ be any field, $V=K^2$ and $W=\{(x,0):x\in K\}$. Let $f(x,y)=(x+y,y)$. This map is linear, and $(x,y)\mapsto(x-y,y)$ is its inverse. We have $f(x,0)=(x,0)$, so $f(W)=W$.
+
+  *Every complement moves*
+
+  Let $C$ be a subspace with $W+C=V$ and $W\cap C=\{0\}$. Then $C$ is not contained in $W$, so it contains some $(a,b)$ with $b\ne0$, and also $c=b^{-1}(a,b)=(a',1)$ with $a'=b^{-1}a$. Suppose that $f(C)=C$. Then $f(c)=(a'+1,1)$ is in $C$, and so is $f(c)-c=(1,0)$. This vector is in $W$ and is not zero. That contradicts $W\cap C=\{0\}$.
+
+  *What is true*
+
+  Every linear bijection $f$ with $f(W)=W$ gives a linear map of the quotient, $v+W\mapsto f(v)+W$. For the shear this map is the identity, because $f(x,y)-(x,y)=(y,0)$ is in $W$. So the quotient space is there without a choice. A complement is a copy of it that someone has chosen.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spaces.false-kept-complement
+requires:
+- atom: lin.spaces.false-kept-complement
+  capability: read
+  reason: Test the claim on a line in a plane.
+- atom: lin.spaces.quotient-maps
+  capability: apply
+  reason: See that the same map does act on the quotient.
+parts:
+- id: the-shear
+  title: The shear
+- id: every-complement-moves
+  title: Every complement moves
+- id: what-is-true
+  title: What is true

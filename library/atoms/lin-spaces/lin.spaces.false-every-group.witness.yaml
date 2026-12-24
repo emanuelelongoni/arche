@@ -1,0 +1,43 @@
+id: lin.spaces.false-every-group.witness
+kind: witness
+cluster: lin-spaces
+status: draft
+title: Four hours on a clock, and the integers
+gist: In a vector space adding a vector to itself is scaling by two, and this can be undone or gives zero always.
+body: |-
+  *What doubling must be*
+
+  In a vector space over $K$ let $2=1+1\in K$. Then $v+v=1v+1v=2v$ for every vector $v$. So doubling is scaling by $2$. If $2\ne0$ in $K$, doubling can be undone: $v=2(2^{-1}v)$. If $2=0$ in $K$, then $v+v=0$ for all $v$.
+
+  *The group with elements $0,1,2,3$ modulo $4$*
+
+  Suppose that $\mathbb Z/4$ is a vector space over $K$, and let $v$ be the class of $1$. Then $2(2v)=v+v+v+v=0$. By [[lin.spaces.zero-laws]] we have $2=0$ in $K$ or $2v=0$. In both cases $v+v=2v=0$. But $v+v$ is the class of $2$, which is not zero. So there is no such field.
+
+  *The integers*
+
+  Suppose that $\mathbb Z$ is a vector space over $K$. If $2\ne0$ in $K$, there is an integer $w=2^{-1}1$ with $w+w=1$. This is impossible. If $2=0$ in $K$, then $1+1=0$ in $\mathbb Z$, which is false.
+
+  *What is true*
+
+  The other commutative group with four elements, the pairs of classes modulo $2$, is a vector space over the field with two elements. In general, the addition decides much about the possible scalars.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spaces.false-every-group
+requires:
+- atom: lin.spaces.false-every-group
+  capability: read
+  reason: Test the claim on two small groups.
+- atom: lin.spaces.zero-laws
+  capability: apply
+  reason: Conclude that a scalar or a vector is zero if their product is zero.
+parts:
+- id: what-doubling-must-be
+  title: What doubling must be
+- id: the-group-with-elements-0-1-2-3-modulo-4
+  title: The group with elements $0,1,2,3$ modulo $4$
+- id: the-integers
+  title: The integers
+- id: what-is-true
+  title: What is true

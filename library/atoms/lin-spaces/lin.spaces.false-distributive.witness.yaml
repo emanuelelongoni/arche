@@ -1,0 +1,37 @@
+id: lin.spaces.false-distributive.witness
+kind: witness
+cluster: lin-spaces
+status: draft
+title: A line that lies in the plane of two others
+gist: The line is inside the sum and meets both summands only in zero.
+body: |-
+  *Three lines*
+
+  Let $K$ be any field. In $K^2$ let $W$ be the set of all $(x,0)$, let $X$ be the set of all $(0,y)$, and let $U$ be the set of all $(z,z)$. Then $W+X=K^2$, so $U\cap(W+X)=U$. But $U\cap W=\{0\}$ and $U\cap X=\{0\}$, so the right side is $\{0\}$. Since $U$ contains $(1,1)\ne0$, the two sides differ.
+
+  *Where the argument for sets breaks*
+
+  A point of a union lies in one of the two sets. A vector of a sum need not lie in either summand. It is $w+x$, and neither $w$ nor $x$ has to be in $U$.
+
+  *What is true*
+
+  The right side is always contained in the left side. If $W\subseteq U$, the two sides are equal: let $u=w+x$ be in $U$. Then $x=u-w$ is in $U$ too, so $u=w+x$ with $w\in U\cap W$ and $x\in U\cap X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: lin.spaces.false-distributive
+requires:
+- atom: lin.spaces.false-distributive
+  capability: read
+  reason: Test the claim on three lines.
+- atom: lin.spaces.sum
+  capability: apply
+  reason: Compute sums and intersections of lines in the plane.
+parts:
+- id: three-lines
+  title: Three lines
+- id: where-the-argument-for-sets-breaks
+  title: Where the argument for sets breaks
+- id: what-is-true
+  title: What is true

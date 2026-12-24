@@ -1,0 +1,25 @@
+id: lin.spaces.larger-field
+kind: statement
+cluster: lin-spaces
+status: draft
+title: A larger field is a space over a smaller one
+gist: If one can scale by many numbers, one can also decide to scale by only some of them.
+body: |-
+  Let $\varphi\colon K\to L$ be a homomorphism of fields, for example the inclusion of a subfield $K$ in $L$. Let $W$ be a vector space over $L$. For $r\in K$ and $w\in W$ put $r\cdot w=\varphi(r)w$.
+
+  (a) With its own addition and with this scaling, $W$ is a vector space over $K$.
+
+  (b) Every $L$-subspace of $W$ is a $K$-subspace, and every $L$-linear map between $L$-spaces is $K$-linear. The converses fail: $\mathbb R$ is a subspace of $\mathbb C$ over $\mathbb R$, but not over $\mathbb C$.
+
+  (c) In particular $L$ itself is a vector space over $K$. So $\mathbb C$ is a vector space over $\mathbb R$, and $\mathbb R$ is one over $\mathbb Q$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Know the laws of scaling over both fields.
+- atom: lin.maps.linear
+  capability: read
+  reason: Compare linearity over the two fields.

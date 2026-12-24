@@ -1,0 +1,35 @@
+id: lin.spaces.eg-differences
+kind: example
+cluster: lin-spaces
+status: draft
+title: What is left when a common shift is forgotten
+gist: Lists of numbers up to adding the same number to every entry are known by their differences.
+body: |-
+  *The quotient*
+
+  Let $K$ be a field and $n\ge1$. In $V=K^n$ let $W$ be the line of the columns $(t,t,\ldots,t)$. Two columns are in the same coset if one arises from the other by adding one number to all entries. This happens, for example, if heights are measured from another ground level.
+
+  *The differences*
+
+  The map
+  $$T\colon K^n\to K^{n-1},\qquad T(x_1,\ldots,x_n)=(x_2-x_1,\ x_3-x_2,\ \ldots,\ x_n-x_{n-1})$$
+  is linear. Its kernel consists of the columns with equal entries, which is $W$. It is surjective: for given $d_1,\ldots,d_{n-1}$ take $x_1=0$ and $x_{i+1}=x_i+d_i$. By [[lin.spaces.isomorphism]] the quotient $V/W$ is isomorphic to $K^{n-1}$. So the differences are all that one can know about a list if its common level is unknown.
+
+  *A picture*
+
+  For $K=\mathbb R$ and $n=3$ look at space along the direction $(1,1,1)$. All points of a line in this direction look like one point, and the picture that one sees is $V/W$. The eight corners of the cube with the coordinates $0$ and $1$ give only seven points. The corners $(0,0,0)$ and $(1,1,1)$ have the same differences, and the other six are different from these and from each other. One sees a hexagon with its centre.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.isomorphism
+  capability: apply
+  reason: Identify the quotient with the image of a map that has the right kernel.
+parts:
+- id: the-quotient
+  title: The quotient
+- id: the-differences
+  title: The differences
+- id: a-picture
+  title: A picture

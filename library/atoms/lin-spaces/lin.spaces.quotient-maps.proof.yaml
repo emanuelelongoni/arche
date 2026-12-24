@@ -1,0 +1,70 @@
+id: lin.spaces.quotient-maps.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: The value on a coset is forced
+gist: The projection reaches every coset, so there is no freedom, and the condition on the subspace removes the
+  only obstacle.
+body: |-
+  *The idea*
+
+  The equation $\bar T\circ\pi=T$ leaves no choice for the value on $v+W$. It remains to see that the forced value is well defined.
+
+  *The argument*
+
+  *Step 1.* There is at most one map $\bar T$ with $\bar T\circ\pi=T$. Every element of $V/W$ is $\pi(v)$ for some $v$, and its value must be $\bar T(\pi(v))=T(v)$.
+
+  *Step 2.* If $T$ is zero on $W$, then $\bar T(v+W)=T(v)$ defines a linear map. If $v+W=v'+W$, then $v-v'\in W$ and $T(v)-T(v')=T(v-v')=0$. So the value depends only on the coset. We have $\bar T((v+W)+r(v'+W))=T(v+rv')=T(v)+rT(v')$, which is $\bar T(v+W)+r\bar T(v'+W)$.
+
+  *Step 3.* The maps $\bar T$ and $T$ have the same image, and $\bar T(v+W)=0$ if and only if $v\in\ker T$. Both follow from $\bar T(v+W)=T(v)$.
+
+  *Step 4.* The map $S\mapsto S\circ\pi$ is an isomorphism from $L(V/W,Y)$ to the space of the linear maps $V\to Y$ that are zero on $W$. It is linear by [[lin.spaces.maps]]. The map $S\circ\pi$ is zero on $W$, because $\pi$ is. By the first two steps every linear $T\colon V\to Y$ that is zero on $W$ is $S\circ\pi$ for exactly one $S$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.quotient-maps
+requires:
+- atom: lin.spaces.quotient-operations
+  capability: apply
+  reason: Use that the projection is linear and surjective with kernel $W$.
+- atom: lin.spaces.maps
+  capability: apply
+  reason: Compose linear maps and add composites.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is at most one map $\bar T$ with $\bar T\circ\pi=T$.
+  title: At most one map
+- id: s2
+  output: If $T$ is zero on $W$, then $\bar T(v+W)=T(v)$ defines a linear map.
+  title: The map exists
+  after:
+  - s1
+- id: s3
+  output: The maps $\bar T$ and $T$ have the same image, and $\bar T(v+W)=0$ if and only if $v\in\ker T$.
+  title: Image and kernel
+  after:
+  - s2
+- id: s4
+  output: The map $S\mapsto S\circ\pi$ is an isomorphism from $L(V/W,Y)$ to the space of the linear maps $V\to Y$
+    that are zero on $W$.
+  title: All maps at once
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $T$ is linear and zero on $W$.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: The map is constant on each coset, so it can be read off from the coset.
+  span:
+  - s1
+  - s2

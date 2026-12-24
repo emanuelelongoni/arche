@@ -1,0 +1,54 @@
+id: lin.spaces.functions.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: One value at a time
+gist: Every law for functions is the law in the space of values, read at each point.
+body: |-
+  *The idea*
+
+  Two functions are equal if they have the same value at every point. So an equation between functions can be checked at one point, where it is an equation in $V$.
+
+  *The argument*
+
+  *Step 1.* The set $V^X$ is a vector space over $K$. For example, the value of $r(f+g)$ at $x$ is $r(f(x)+g(x))$, and the value of $rf+rg$ at $x$ is $rf(x)+rg(x)$. These are equal by the distributive law in $V$. The other laws follow from the same laws in $V$ in this way. The function with the value $0$ everywhere is the zero, and the negative of $f$ is the function $x\mapsto-f(x)$.
+
+  *Step 2.* The functions with finitely many nonzero values form a subspace. The zero function has no nonzero value. If $f$ is zero outside the finite set $A$ and $g$ is zero outside the finite set $B$, then $f+g$ is zero outside the finite set $A\cup B$, and $rf$ is zero outside $A$, because $r0=0$ by [[lin.spaces.zero-laws]].
+
+  *Step 3.* For each $x\in X$ the map $f\mapsto f(x)$ is linear. The equations $(f+g)(x)=f(x)+g(x)$ and $(rf)(x)=rf(x)$ are the definitions of the operations. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.functions
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use the laws of $V$ for the values at one point.
+- atom: lin.spaces.zero-laws
+  capability: apply
+  reason: Know that a multiple of the zero vector is zero, so that scaling keeps the places with value zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $V^X$ is a vector space over $K$.
+  title: The laws
+- id: s2
+  output: The functions with finitely many nonzero values form a subspace.
+  title: Finitely many nonzero values
+- id: s3
+  output: For each $x\in X$ the map $f\mapsto f(x)$ is linear.
+  title: Taking a value
+hypotheses:
+- hypothesis: $V$ is a vector space over $K$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $X$ is finite.
+  used_in: []
+  note: Not assumed. The proof looks at one point at a time.

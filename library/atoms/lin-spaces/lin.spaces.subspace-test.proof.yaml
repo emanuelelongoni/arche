@@ -1,0 +1,59 @@
+id: lin.spaces.subspace-test.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Choose the scalar well
+gist: The scalars minus one and one, and the vector zero, turn the single condition into all the others.
+body: |-
+  *The idea*
+
+  The condition contains a free scalar and two free vectors. Special choices give closure under addition, closure under scaling, and the zero vector.
+
+  *The argument*
+
+  *Step 1.* A subset $S$ is a subspace if and only if it is not empty and $v+rw\in S$ for all $v,w\in S$ and $r\in K$. A subspace contains $0$, and with $w$ it contains $rw$ and then $v+rw$. Conversely, let the condition hold and take some $v\in S$. With $w=v$ and $r=-1$ we get $v+(-1)v=0\in S$, by [[lin.spaces.zero-laws]]. For $w\in S$ and $r\in K$ the vector $0+rw=rw$ is then in $S$. For $v,w\in S$ and $r=1$ the vector $v+w$ is in $S$.
+
+  *Step 2.* A subspace $S$ is a vector space with the operations of $V$. Sums and multiples of vectors of $S$ lie in $S$, and so do $0$ and $-v=(-1)v$. The laws hold for all vectors of $V$, so they hold for those of $S$.
+
+  *Step 3.* The intersection $S$ of a nonempty family of subspaces $S_i$ is a subspace. The vector $0$ lies in every $S_i$, so $S$ is not empty. If $v,w\in S$ and $r\in K$, then $v+rw$ lies in every $S_i$, so it lies in $S$. The first step applies. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.subspace-test
+requires:
+- atom: lin.spaces.zero-laws
+  capability: apply
+  reason: Write the negative of a vector as its multiple by $-1$.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Compare the condition with the definition of a subspace, and restrict the laws to a subset.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A subset $S$ is a subspace if and only if it is not empty and $v+rw\in S$ for all $v,w\in S$ and $r\in
+    K$.
+  title: The test
+- id: s2
+  output: A subspace $S$ is a vector space with the operations of $V$.
+  title: A space of its own
+  after:
+  - s1
+- id: s3
+  output: The intersection $S$ of a nonempty family of subspaces $S_i$ is a subspace.
+  title: Intersections
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ is a vector space over $K$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The family in (c) is not empty.
+  used_in:
+  - s3

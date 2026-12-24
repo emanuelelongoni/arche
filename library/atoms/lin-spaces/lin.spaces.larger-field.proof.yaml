@@ -1,0 +1,55 @@
+id: lin.spaces.larger-field.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Fewer scalars, the same laws
+gist: Each law over the smaller field is one of the laws over the larger field.
+body: |-
+  *The idea*
+
+  A law of scaling speaks about sums and products of scalars and about $1$. A homomorphism respects all of these.
+
+  *The argument*
+
+  *Step 1.* With $r\cdot w=\varphi(r)w$ the set $W$ is a vector space over $K$. The addition has not changed. We have $1\cdot w=\varphi(1)w=1w=w$, and $(rs)\cdot w=\varphi(r)\varphi(s)w=r\cdot(s\cdot w)$, and $(r+s)\cdot w=(\varphi(r)+\varphi(s))w=r\cdot w+s\cdot w$, and $r\cdot(v+w)=\varphi(r)v+\varphi(r)w=r\cdot v+r\cdot w$.
+
+  *Step 2.* An $L$-subspace is a $K$-subspace, and an $L$-linear map is $K$-linear, but not conversely. A set or a map that respects scaling by all elements of $L$ respects scaling by the elements $\varphi(r)$. The subset $\mathbb R$ of $\mathbb C$ is closed under addition and under real multiples and contains $0$. It is not closed under multiples by $i$, since $i\cdot1$ is not real.
+
+  *Step 3.* The field $L$ is a vector space over $K$. The laws of the field $L$ include all laws of a vector space over $L$, if the vectors are the elements of $L$ and scaling is multiplication. The first step applies with $W=L$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.larger-field
+requires:
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Use the laws over the larger field for the scalars $\varphi(r)$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $r\cdot w=\varphi(r)w$ the set $W$ is a vector space over $K$.
+  title: The laws over the smaller field
+- id: s2
+  output: An $L$-subspace is a $K$-subspace, and an $L$-linear map is $K$-linear, but not conversely.
+  title: Subspaces and linear maps
+  after:
+  - s1
+- id: s3
+  output: The field $L$ is a vector space over $K$.
+  title: The larger field as a space
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\varphi$ is a homomorphism of fields.
+  used_in:
+  - s1
+  note: It respects sums, products and $1$.
+- hypothesis: $W$ is a vector space over $L$.
+  used_in:
+  - s1
+  - s2

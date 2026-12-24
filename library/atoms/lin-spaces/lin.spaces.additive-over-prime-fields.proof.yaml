@@ -1,0 +1,59 @@
+id: lin.spaces.additive-over-prime-fields.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: Count, then divide
+gist: Whole multiples are repeated sums, and a fraction is found by asking which vector has a given multiple.
+body: |-
+  *The idea*
+
+  A whole multiple of $v$ is a sum of copies of $v$. For $\frac mn v$, multiply by $n$ first and divide at the end.
+
+  *The argument*
+
+  *Step 1.* For every integer $m$ and every $v\in V$ we have $T(mv)=mT(v)$, where $m$ also stands for the element $m\cdot1$ of $K$. From $T(0)+T(0)=T(0)$ we get $T(0)=0$. For $m\ge0$ the claim follows by induction from $(m+1)v=mv+v$. From $T(-v)+T(v)=T(0)=0$ we get $T(-v)=-T(v)$, and this gives the negative integers.
+
+  *Step 2.* If $K=\mathbb Z/p$, then $T$ is linear. Every scalar is $m\cdot1$ for an integer $m$. So the first step covers all scalars.
+
+  *Step 3.* If $K=\mathbb Q$, then $T$ is linear. Let $r=\frac mn$ with integers $m$ and $n\ge1$. By the first step $nT(rv)=T(nrv)=T(mv)=mT(v)=n\,(rT(v))$. Since $n\ne0$ in $\mathbb Q$, [[lin.spaces.zero-laws]] allows us to cancel $n$. So $T(rv)=rT(v)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.additive-over-prime-fields
+requires:
+- atom: lin.spaces.zero-laws
+  capability: apply
+  reason: Cancel a nonzero scalar in an equation between vectors.
+- atom: lin.maps.vector-laws
+  capability: apply
+  reason: Write a whole multiple as a repeated sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every integer $m$ and every $v\in V$ we have $T(mv)=mT(v)$, where $m$ also stands for the element
+    $m\cdot1$ of $K$.
+  title: Whole multiples
+- id: s2
+  output: If $K=\mathbb Z/p$, then $T$ is linear.
+  title: Classes modulo a prime
+  after:
+  - s1
+- id: s3
+  output: If $K=\mathbb Q$, then $T$ is linear.
+  title: Fractions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ respects sums.
+  used_in:
+  - s1
+- hypothesis: $K$ is $\mathbb Q$ or $\mathbb Z/p$.
+  used_in:
+  - s2
+  - s3
+  note: For $\mathbb C$ the claim is false.

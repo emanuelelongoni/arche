@@ -1,0 +1,50 @@
+id: lin.spaces.cosets-are-solutions.proof
+kind: proof
+cluster: lin-spaces
+status: draft
+title: The projection writes down the equation
+gist: Every shifted subspace is one coset, and being in that coset is a linear equation in the quotient.
+body: |-
+  *The idea*
+
+  The quotient space is made for this. The condition $v\in v_0+W$ is the equation $\pi(v)=\pi(v_0)$.
+
+  *The argument*
+
+  *Step 1.* If $S=\{v:T(v)=b\}$ is not empty, then $S=v_0+\ker T$ for any $v_0\in S$. This is [[lin.spaces.solutions]].
+
+  *Step 2.* If $S=v_0+W$, then $S=\{v:\pi(v)=\pi(v_0)\}$ for the projection $\pi\colon V\to V/W$. By [[lin.spaces.quotient-operations]] $\pi$ is linear with kernel $W$. So $\pi(v)=\pi(v_0)$ means $v-v_0\in W$, that is, $v\in v_0+W$.
+
+  *Step 3.* If $S=v_0+W$, then $W=\{s-s':s,s'\in S\}$, and $S=s+W$ for every $s\in S$. For $s=v_0+w$ and $s'=v_0+w'$ the difference is $w-w'\in W$. Each $w\in W$ is the difference of $v_0+w$ and $v_0$. Finally $s+W=v_0+w+W=v_0+W$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: lin.spaces.cosets-are-solutions
+requires:
+- atom: lin.spaces.solutions
+  capability: apply
+  reason: Write a solution set as a shift of the kernel.
+- atom: lin.spaces.quotient-operations
+  capability: apply
+  reason: Use the projection as the linear map of the equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S=\{v:T(v)=b\}$ is not empty, then $S=v_0+\ker T$ for any $v_0\in S$.
+  title: From an equation to a shift
+- id: s2
+  output: If $S=v_0+W$, then $S=\{v:\pi(v)=\pi(v_0)\}$ for the projection $\pi\colon V\to V/W$.
+  title: From a shift to an equation
+- id: s3
+  output: If $S=v_0+W$, then $W=\{s-s':s,s'\in S\}$, and $S=s+W$ for every $s\in S$.
+  title: The subspace is determined
+hypotheses:
+- hypothesis: $S$ is not empty.
+  used_in:
+  - s1
+  note: The empty set can be a solution set, but it is not a coset.

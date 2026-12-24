@@ -1,0 +1,60 @@
+id: cat.natural.equivalence-keeps.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: Carry the test back
+gist: Every arrow between images comes from exactly one arrow, and every other object can be replaced by an image.
+body: |-
+  *Step 1.* If $g:F(A)\to F(B)$ is an isomorphism, then $g=F(f)$ for an isomorphism $f:A\to B$. Since $F$ is full, $g=F(f)$ and $g^{-1}=F(h)$ for some arrows $f:A\to B$ and $h:B\to A$. Then $F(h\circ f)=1_{F(A)}=F(1_A)$ and $F(f\circ h)=1_{F(B)}=F(1_B)$. Since $F$ is faithful, $h\circ f=1_A$ and $f\circ h=1_B$. The other directions hold for every functor, by (a) of [[cat.natural.preserves]]. And since $F$ is faithful, $f$ is the only arrow with $F(f)=g$. This proves (a).
+
+  *Step 2.* If $f$ is monic, then $F(f)$ is monic. Let $u,v:Y\to F(A)$ satisfy $F(f)\circ u=F(f)\circ v$. There are an object $X$ and an isomorphism $t:F(X)\to Y$. Since $F$ is full, $u\circ t=F(u')$ and $v\circ t=F(v')$ with $u',v':X\to A$. Then $F(f\circ u')=F(f\circ v')$, so $f\circ u'=f\circ v'$, because $F$ is faithful. Since $f$ is monic, $u'=v'$. Hence $u\circ t=v\circ t$ and $u=v$. The converse is (c) of [[cat.natural.preserves]].
+
+  *Step 3.* The same holds for epic arrows. If $f$ is epic and $u,v:F(B)\to Y$ satisfy $u\circ F(f)=v\circ F(f)$, take an isomorphism $t:Y\to F(X)$ and argue as before with $t\circ u=F(u')$ and $t\circ v=F(v')$.
+
+  *Step 4.* $A$ is initial if and only if $F(A)$ is initial. The map $f\mapsto F(f)$ from the arrows $A\to X$ to the arrows $F(A)\to F(X)$ is bijective. If $F(A)$ is initial, there is therefore exactly one arrow $A\to X$ for every $X$. If $A$ is initial, there is exactly one arrow $F(A)\to F(X)$ for every $X$. For an arbitrary object $Y$ of $\mathcal D$ take an isomorphism $t:F(X)\to Y$. Composing with $t$ is a bijection from the arrows $F(A)\to F(X)$ to the arrows $F(A)\to Y$. For terminal objects use the arrows in the other direction. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.equivalence-keeps
+requires:
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: An equivalence is bijective on the arrows between two objects and reaches every object up to isomorphism.
+- atom: cat.natural.preserves
+  capability: apply
+  reason: Functors keep isomorphisms, and faithful functors reflect monic and epic arrows.
+steps:
+- id: s1
+  output: If $g:F(A)\to F(B)$ is an isomorphism, then $g=F(f)$ for an isomorphism $f:A\to B$.
+  title: Isomorphisms
+- id: s2
+  output: If $f$ is monic, then $F(f)$ is monic.
+  title: Monic arrows go to monic arrows
+- id: s3
+  output: The same holds for epic arrows.
+  title: Epic arrows
+  after:
+  - s2
+- id: s4
+  output: $A$ is initial if and only if $F(A)$ is initial.
+  title: Initial and terminal objects
+hypotheses:
+- hypothesis: $F$ is faithful.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $F$ is full.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $F$ is essentially surjective.
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: Part (a) does not need it.

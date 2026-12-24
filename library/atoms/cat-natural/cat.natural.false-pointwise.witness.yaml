@@ -1,0 +1,31 @@
+id: cat.natural.false-pointwise.witness
+kind: witness
+cluster: cat-natural
+status: draft
+title: Rearrangements and orders
+gist: A finite set has as many permutations as linear orders, but one permutation is special and no order is.
+body: |-
+  Let $\mathcal C$ be the category of finite sets with the bijections as arrows. For a finite set $X$ let $S(X)$ be the set of its permutations and $L(X)$ the set of its linear orders. A bijection $f:X\to Y$ gives the maps
+  $$S(f):S(X)\to S(Y),\quad\sigma\mapsto f\circ\sigma\circ f^{-1},\qquad L(f):L(X)\to L(Y),$$
+  where the order $L(f)(\le)$ on $Y$ is the one with $f(x)\le' f(y)$ exactly if $x\le y$. Both rules keep identities and composites, so $S$ and $L$ are functors $\mathcal C\to\mathbf{Set}$. If $X$ has $n$ elements, both $S(X)$ and $L(X)$ have $n!$ elements. So $S(X)\cong L(X)$ for every $X$.
+
+  Suppose that $\alpha:S\Rightarrow L$ is a natural isomorphism. Take $X=\{1,2\}$ and let $f:X\to X$ exchange $1$ and $2$. For $\sigma=1_X$ we have $S(f)(1_X)=1_X$. Naturality gives $L(f)(\alpha_X(1_X))=\alpha_X(S(f)(1_X))=\alpha_X(1_X)$. So the linear order $\alpha_X(1_X)$ is not changed by the exchange of $1$ and $2$. But one of $1$ and $2$ is the smaller one in it, and after the exchange it is the other. This is a contradiction.
+
+  The argument does not use that $\alpha$ is an isomorphism. There is no natural transformation $S\Rightarrow L$ at all.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.natural.false-pointwise
+requires:
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Write the condition for one bijection.
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: Know the permutations of a set.
+relations:
+- relation: illuminates
+  target: grp.actions.torsor
+  reason: The linear orders of a finite set are a torsor under its permutations, and the permutations themselves
+    are a group.

@@ -1,0 +1,24 @@
+id: x.cat.natural.partial
+kind: problem
+cluster: cat-natural
+status: draft
+title: Partial functions and base points
+gist: A place for the missing values turns partial functions into functions.
+body: |-
+  Let $\mathbf{Pfn}$ be the category of sets and partial functions, and $\mathbf{Set}_\star$ the category of pointed sets: the objects are pairs $(A,a)$ with $a\in A$, and the arrows $(A,a)\to(B,b)$ are the functions $h:A\to B$ with $h(a)=b$. For a set $X$ let $P(X)=X\cup\{\ast\}$ with a new element $\ast$, which is the base point.
+
+  (a) Extend $P$ to an equivalence $\mathbf{Pfn}\to\mathbf{Set}_\star$.
+
+  (b) Find the initial and the terminal objects of $\mathbf{Pfn}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: cat.adjunction.equivalence
+  capability: apply
+- atom: cat.natural.equivalence-keeps
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

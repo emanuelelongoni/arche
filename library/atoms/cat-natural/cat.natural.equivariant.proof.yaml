@@ -1,0 +1,46 @@
+id: cat.natural.equivariant.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: There is only one component
+gist: A category with one object leaves one component and one condition for each element of the group.
+body: |-
+  *Step 1.* A family with one arrow $F_X(\star)\to F_Y(\star)$ is a map $\varphi:X\to Y$, because $\star$ is the only object.
+
+  *Step 2.* The family is natural if and only if $\varphi$ is equivariant. The condition for the arrow $g:\star\to\star$ is $F_Y(g)\circ\varphi=\varphi\circ F_X(g)$. At $x\in X$ it says $g\cdot\varphi(x)=\varphi(g\cdot x)$.
+
+  *Step 3.* The transformation is a natural isomorphism if and only if $\varphi$ is bijective. Its only component is $\varphi$, and a map of sets is an isomorphism exactly when it is bijective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.equivariant
+requires:
+- atom: grp.actions.action-as-functor
+  capability: apply
+  reason: The functor sends $g$ to the map $x\mapsto g\cdot x$.
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Write the condition for each arrow.
+- atom: cat.bidual.iso
+  capability: apply
+  reason: A natural isomorphism is one whose components are isomorphisms.
+steps:
+- id: s1
+  output: A family with one arrow $F_X(\star)\to F_Y(\star)$ is a map $\varphi:X\to Y$, because $\star$ is the only
+    object.
+  title: One component
+- id: s2
+  output: The family is natural if and only if $\varphi$ is equivariant.
+  title: One condition for each element
+  after:
+  - s1
+- id: s3
+  output: The transformation is a natural isomorphism if and only if $\varphi$ is bijective.
+  title: Isomorphisms
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mathcal G$ has only one object.
+  used_in:
+  - s1

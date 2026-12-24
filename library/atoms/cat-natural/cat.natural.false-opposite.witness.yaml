@@ -1,0 +1,31 @@
+id: cat.natural.false-opposite.witness
+kind: witness
+cluster: cat-natural
+status: draft
+title: Sets are not like sets turned round
+gist: Only the empty set has a map to the empty set, but a set with one element has maps to many sets.
+body: |-
+  Suppose that $F:\mathbf{Set}\to\mathbf{Set}^{\mathrm{op}}$ is an equivalence. The empty set is initial in $\mathbf{Set}$, so $F(\varnothing)$ is initial in $\mathbf{Set}^{\mathrm{op}}$ by [[cat.natural.equivalence-keeps]]. This means that there is exactly one function from every set to $T=F(\varnothing)$. So $T$ has exactly one element.
+
+  Let $X$ be a set with two elements and $j:T\to X$ a function. It is an arrow $X\to T$ of $\mathbf{Set}^{\mathrm{op}}$. There are a set $S$ and an isomorphism $t:F(S)\to X$ of $\mathbf{Set}^{\mathrm{op}}$. The composite $F(S)\to X\to T$ is an arrow $F(S)\to F(\varnothing)$, so it is $F(k)$ for some function $k:S\to\varnothing$. Then $S$ is empty and $k$ is bijective. So $F(k)$ is an isomorphism. Since $t$ is one, the arrow $X\to T$ is an isomorphism too, and $j$ is bijective. But $T$ has one element and $X$ has two.
+
+  What differs between the two categories is one sentence about arrows: *every arrow into an initial object is an isomorphism*. It is true for sets and false for sets turned round.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: cat.natural.false-opposite
+requires:
+- atom: cat.natural.equivalence-keeps
+  capability: apply
+  reason: An equivalence keeps initial objects and isomorphisms.
+- atom: cat.square.opposite
+  capability: apply
+  reason: An arrow of the opposite category is a function read backwards.
+- atom: cat.cancel.initial
+  capability: read
+  reason: Know the initial and terminal objects among sets.
+relations:
+- relation: contrasts-with
+  target: cat.examples.opposite-of-sets
+  reason: The opposite of the category of sets is described there by Boolean algebras.

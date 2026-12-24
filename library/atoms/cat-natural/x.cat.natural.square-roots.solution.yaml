@@ -1,0 +1,42 @@
+id: x.cat.natural.square-roots.solution
+kind: solution
+cluster: cat-natural
+status: draft
+title: A group with two elements in the place of the integers
+gist: Each solution of the equation is the image of one element under exactly one homomorphism.
+body: |-
+  *Answer*
+
+  There are exactly two: $x\mapsto x$ and $x\mapsto e$.
+
+  *The argument*
+
+  *Step 1.* A natural transformation $\alpha:T\Rightarrow U$ is known from one value. Let $C=\{1,-1\}$ with multiplication, so $T(C)=C$. Let $x\in T(G)$. Since $x^2=e$, there is a homomorphism $h:C\to G$ with $h(-1)=x$. Naturality gives $\alpha_G(x)=\alpha_G(h(-1))=h(\alpha_C(-1))$. If $\alpha_C(-1)=-1$, then $\alpha_G(x)=x$ for all $G$ and $x$. If $\alpha_C(-1)=1$, then $\alpha_G(x)=e$ for all $G$ and $x$.
+
+  *Step 2.* Both families are natural, and they are different. Homomorphisms satisfy $f(x)=f(x)$ and $f(e)=e$. For $G=C$ and $x=-1$ the two values are $-1$ and $1$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.natural.square-roots
+requires:
+- atom: cat.bidual.transformation
+  capability: apply
+  reason: Use naturality for one homomorphism.
+- atom: cat.natural.power-maps
+  capability: read
+  reason: The argument is the one given there for the integers.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A natural transformation $\alpha:T\Rightarrow U$ is known from one value.
+  title: One group decides
+- id: s2
+  output: Both families are natural, and they are different.
+  title: Both possibilities occur
+  after:
+  - s1

@@ -1,0 +1,44 @@
+id: cat.natural.fundamental-group.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: Move the loops, then forget the space
+gist: Both laws of a functor hold for the loops themselves, and the rest holds for every functor.
+body: |-
+  *Step 1.* The rule keeps identities and composites. For a loop $\alpha$ at $b$ we have $(1_X)_*[\alpha]=[1_X\circ\alpha]=[\alpha]$, and for $f:X\to Y$ and $g:Y\to Z$
+  $$(g\circ f)_*[\alpha]=[g\circ f\circ\alpha]=g_*[f\circ\alpha]=g_*(f_*[\alpha]).$$
+  That $f_*$ is well defined and a homomorphism belongs to its definition [[top.loops.group]].
+
+  *Step 2.* A homeomorphism gives an isomorphism of groups. A homeomorphism $f$ is an isomorphism $(X,b)\to(Y,f(b))$ of pointed spaces, with the inverse map as inverse. Now use (a) of [[cat.natural.preserves]].
+
+  *Step 3.* The homomorphism $i_*$ is injective and $r_*$ is surjective. We have $r\circ i=1_A$, and $r(b)=b$. By (b) of [[cat.natural.preserves]] $r_*\circ i_*$ is the identity of $\pi_1(A,b)$. If $i_*(x)=i_*(y)$, apply $r_*$ to get $x=y$. And each $x$ is $r_*(i_*(x))$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.fundamental-group
+requires:
+- atom: top.loops.group
+  capability: apply
+  reason: The class of a loop goes to the class of its image.
+- atom: cat.natural.preserves
+  capability: apply
+  reason: Functors keep isomorphisms and one-sided inverses.
+steps:
+- id: s1
+  output: The rule keeps identities and composites.
+  title: The two laws
+- id: s2
+  output: A homeomorphism gives an isomorphism of groups.
+  title: Homeomorphisms
+  after:
+  - s1
+- id: s3
+  output: The homomorphism $i_*$ is injective and $r_*$ is surjective.
+  title: Retractions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $r(x)=x$ for all $x\in A$.
+  used_in:
+  - s3

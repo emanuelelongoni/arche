@@ -1,0 +1,60 @@
+id: cat.natural.connected-groupoid.proof
+kind: proof
+cluster: cat-natural
+status: draft
+title: Go back to one object by a chosen way
+gist: Every arrow becomes a loop when it is joined to the chosen arrows at its two ends.
+body: |-
+  *Step 1.* The rule $R$ is a functor. The arrows $\gamma_x$ exist because $\mathcal G$ is connected. For $f:x\to y$ the arrow $\gamma_y^{-1}\circ f\circ\gamma_x$ goes from $a$ to $a$. For $f=1_x$ it is $1_a$. For $g:y\to z$
+  $$R(g)\circ R(f)=\gamma_z^{-1}\circ g\circ\gamma_y\circ\gamma_y^{-1}\circ f\circ\gamma_x=\gamma_z^{-1}\circ(g\circ f)\circ\gamma_x=R(g\circ f).$$
+
+  *Step 2.* We have $R\circ I=1_{\mathcal A}$. For $h:a\to a$ and $\gamma_a=1_a$ the formula gives $R(h)=h$.
+
+  *Step 3.* The arrows $\gamma_x:a\to x$ are natural from $I\circ R$ to $1_{\mathcal G}$. For $f:x\to y$ we have $\gamma_y\circ R(f)=\gamma_y\circ\gamma_y^{-1}\circ f\circ\gamma_x=f\circ\gamma_x$. Every $\gamma_x$ is an isomorphism. This proves (a).
+
+  *Step 4.* The functors $I$ and $R$ show that $I$ is an equivalence. The composite $R\circ I$ is equal to the identity functor, and $I\circ R$ is naturally isomorphic to it. $\blacksquare$
+
+  *Remarks*
+
+  The inclusion $I$ needs no choice, and $R$ needs one arrow for each object. Another choice gives another functor $R$, which is naturally isomorphic to the first one.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: cat.natural.connected-groupoid
+requires:
+- atom: cat.maps.groupoid
+  capability: apply
+  reason: Every arrow has an inverse, and any two objects are joined by an arrow.
+- atom: cat.bidual.equivalence
+  capability: apply
+  reason: Exhibit both functors and both natural isomorphisms.
+parts:
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The rule $R$ is a functor.
+  title: The rule is a functor
+- id: s2
+  output: We have $R\circ I=1_{\mathcal A}$.
+  title: On the chosen object nothing changes
+- id: s3
+  output: The arrows $\gamma_x:a\to x$ are natural from $I\circ R$ to $1_{\mathcal G}$.
+  title: The chosen arrows are natural
+- id: s4
+  output: The functors $I$ and $R$ show that $I$ is an equivalence.
+  title: The equivalence
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $\mathcal G$ is connected.
+  used_in:
+  - s1
+  note: Without it some object has no arrow $\gamma_x$.
+- hypothesis: Every arrow of $\mathcal G$ is an isomorphism.
+  used_in:
+  - s1
+  - s3

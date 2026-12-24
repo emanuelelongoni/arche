@@ -1,0 +1,61 @@
+id: x.cat.natural.partial.solution
+kind: solution
+cluster: cat-natural
+status: draft
+title: Send the missing values to the base point
+gist: A function that keeps the base point is a partial function on the other elements.
+body: |-
+  *Answer*
+
+  (a) Send a partial function $f:X\rightharpoonup Y$ to the function $P(f)$ that has the value $f(x)$ where $f$ is defined and the value $\ast$ everywhere else. (b) In both cases the empty set, and no other set.
+
+  *The argument*
+
+  *Step 1.* The rule $P$ is a functor. The function $P(f)$ keeps the base point. For $f=1_X$ it is the identity. Let $g:Y\rightharpoonup Z$ and $x\in X$. If $f(x)$ and $g(f(x))$ are defined, then both $P(g\circ f)$ and $P(g)\circ P(f)$ have the value $g(f(x))$ at $x$. In all other cases both have the value $\ast$.
+
+  *Step 2.* The functor $P$ is full and faithful. Let $h:P(X)\to P(Y)$ be a function with $h(\ast)=\ast$. It is equal to $P(f)$ exactly if $f$ is defined at those $x\in X$ with $h(x)\ne\ast$ and has the value $h(x)$ there. So there is exactly one such $f$.
+
+  *Step 3.* Every pointed set $(A,a)$ is isomorphic to some $P(X)$. Take $X=A\setminus\{a\}$, and send $\ast$ to $a$ and every other element to itself. By [[cat.adjunction.equivalence]] $P$ is an equivalence.
+
+  *Step 4.* The empty set is the only initial and the only terminal object of $\mathbf{Pfn}$. By [[cat.natural.equivalence-keeps]] a set $X$ is initial if and only if $P(X)$ is, and the same holds for terminal. A pointed set $(A,a)$ with one element has exactly one arrow to every pointed set and exactly one arrow from it. If $A$ has another element, then there are two arrows from $(A,a)$ to a pointed set with two elements, and two arrows from $(A,a)$ to itself. So $P(X)$ is initial, and also terminal, exactly if it has only one element, that is, if $X$ is empty. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.cat.natural.partial
+requires:
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: It is enough that the functor is full, faithful and essentially surjective.
+- atom: cat.examples.partial-functions
+  capability: read
+  reason: Know the composition of partial functions.
+- atom: cat.examples.pointed-sets
+  capability: read
+  reason: Know pointed sets and their arrows.
+- atom: cat.natural.equivalence-keeps
+  capability: apply
+  reason: An equivalence keeps and reflects initial and terminal objects.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rule $P$ is a functor.
+  title: The functor
+- id: s2
+  output: The functor $P$ is full and faithful.
+  title: The functor is bijective on arrows
+  after:
+  - s1
+- id: s3
+  output: Every pointed set $(A,a)$ is isomorphic to some $P(X)$.
+  title: Every pointed set is reached
+- id: s4
+  output: The empty set is the only initial and the only terminal object of $\mathbf{Pfn}$.
+  title: Initial and terminal objects
+  after:
+  - s2
+  - s3

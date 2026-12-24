@@ -1,0 +1,176 @@
+owner: dev.top.limits.continuity.open-sets-only
+piles:
+- name: travellers
+  title: Four ways to measure
+  show: 2
+  place: after "arriving is a matter of small distances only"
+  note: '*Become each of them for a moment.* The first question is quick arithmetic. In the second, do not trust the clerk''s
+    numbers, but ask what they are when they are small.'
+  items:
+  - id: dev.top.limits.continuity.open-sets-only/three-lengths
+    marks: {purpose: measure-in-several-ways, capability: apply, about: [top.base.metric], needs: [], world: plane, load: 1, belief: There is only one distance on the plane.}
+    form: numbers
+    question: 'How far is it from $(1, 2)$ to $(6, 14)$? The crow flies straight. The taxi follows the streets. The king moves to one of the eight neighbouring points at each step.'
+    rows: ['For the crow', 'For the taxi', 'For the king']
+    answer: [13, 17, 12]
+    explanation: 'The two coordinates change by $5$ and by $12$. The crow takes $\sqrt{25 + 144} = 13$, the taxi $5 + 12$, the king the larger of the two. In this order: king, crow, taxi, and the taxi is below twice the king.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.three_lengths
+      scope: "The three numbers are right. For the king and the taxi they are also shown to be the least numbers of moves between points with whole coordinates. The order king, crow, taxi, twice the king is shown for this pair of points."
+  - id: dev.top.limits.continuity.open-sets-only/clerk-arrives
+    marks: {purpose: small-distances-decide, capability: explain, about: [top.base.metric], needs: [], world: plane, load: 2, belief: A distance with a largest value makes more sequences converge.}
+    form: yesno
+    question: 'The clerk writes $1$ for every distance above $1$, and otherwise the distance itself. Is there a sequence in the plane that converges for the clerk but not for the crow?'
+    answer: false
+    explanation: 'To converge to $p$, the clerk''s numbers must fall below every $r > 0$, so below every $r < 1$. But a number of the clerk that is below $1$ is the crow''s own number.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.clerk_arrives
+      scope: "For every sequence in the plane and every point p, the sequence converges to p for the clerk exactly when it does for the crow. A number of the clerk below 1 is the crow's number, and the clerk's numbers are a metric."
+- name: surround
+  title: Room on every side
+  show: 2
+  place: after "open sets that contain"
+  note: '*Stand on the edge.* To see that a set is not open, one point is enough: a point of the set with outsiders as near as you
+    like. The second question asks who counts as an outsider.'
+  items:
+  - id: dev.top.limits.continuity.open-sets-only/which-open
+    marks: {purpose: recognise-open-sets, capability: recognise, about: [top.base.metric], needs: [], world: real line, load: 2, belief: An open set is an interval.}
+    form: choice
+    many: true
+    question: 'Which of these sets of real numbers are open, for the usual distance?'
+    options: ['all numbers except $0$', '$0 \le x < 1$', 'the fractions', '$0 < x < 1$ or $5 < x < 7$']
+    notes: ['', 'Does it surround $0$?', 'What lies near $\tfrac12$?', '']
+    answer: [0, 3]
+    explanation: 'Around $x \ne 0$ the ball of radius $|x|$ avoids $0$, so the first set is open. In the last, each point keeps the room it has in its own interval. The second does not surround $0$, and near every fraction there are numbers that are not fractions.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.which_open
+      scope: "The first and last sets are open and the other two are not, for the reasons given."
+  - id: dev.top.limits.continuity.open-sets-only/open-in-what
+    marks: {purpose: recognise-open-sets, capability: explain, about: [top.base.metric], needs: [], world: interval, load: 2, belief: Being open is a property of a set alone.}
+    form: yesno
+    question: 'Let the whole space be $X$, the numbers from $0$ to $2$ with the usual distance. Is the set of all $x$ in $X$ with $x < 1$ open in $X$?'
+    answer: true
+    explanation: 'The only suspicious point is $0$. In this space the ball of radius $1$ around $0$ consists of the $x$ in $X$ with $x < 1$, because the space has no negative points. Whether a set is open depends on the space in which it lies.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.open_in_what
+      scope: "In the space of the numbers from 0 to 2 the set is open and is the ball of radius 1 around 0. In the real line the same set is not open, and 0 is the only point where it fails."
+- name: backwards
+  title: Forwards or backwards?
+  show: 2
+  place: after "nobody had to choose a"
+  note: '*Follow a property, not a point.* Points travel along the map. Ask for each question which way the open set travels, and
+    what happens where the graph turns round.'
+  items:
+  - id: dev.top.limits.continuity.open-sets-only/pull-back
+    marks: {purpose: pull-open-sets-back, capability: apply, about: [top.limits.continuity], needs: [], world: real line, load: 1, belief: An inverse image exists only when the map can be inverted.}
+    form: choice
+    question: 'Let $f(x) = x^2$ on the real line, and let $V$ be the numbers below $4$. What is $f^{-1}(V)$?'
+    options: ['the numbers between $-2$ and $2$', 'the numbers from $0$ to $2$, without $2$', 'the numbers below $2$', 'it does not exist, because $f$ is not one to one']
+    notes: ['', 'Where does $f$ send $-1$?', 'Where does $f$ send $-3$?', 'It is the set of all $x$ that land in $V$. No inverse map is needed.']
+    answer: 0
+    explanation: '$x^2 < 4$ holds exactly when $-2 < x < 2$. That $V$ contains negative numbers, where $f$ never lands, does no harm.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.pull_back
+      scope: "The inverse image is the set of numbers between -2 and 2, and it differs from the second and third options. It exists although the map is not one to one. Negative numbers lie in V and are never values."
+  - id: dev.top.limits.continuity.open-sets-only/push-forward
+    marks: {purpose: pull-open-sets-back, capability: explain, about: [top.limits.continuity], needs: [], world: real line, load: 2, belief: A continuous map sends open sets to open sets.}
+    form: fault
+    question: 'Someone claims: *if $f$ is a continuous map from the real line to itself and $U$ is open, then the set $f(U)$ of all values of $f$ on $U$ is open.* Which is the first line that does not follow?'
+    lines:
+    - 'Let $q$ be a point of $f(U)$. Then $q = f(p)$ for some $p$ in $U$.'
+    - '$U$ contains a ball $B(p, r)$ with $r > 0$.'
+    - '$f$ is continuous at $p$, so the image of $B(p, r)$ contains a ball around $f(p)$.'
+    - 'So $f(U)$ contains a ball around $q$, and $f(U)$ is open.'
+    answer: 2
+    explanation: 'Continuity says that small balls around $p$ go *into* a given ball around $f(p)$, not that they fill one. The map $x^2$ sends the numbers between $-1$ and $1$ to $0 \le x < 1$, and this set does not surround $0$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.push_forward
+      scope: "The first two lines hold for every continuous map and open set. The third fails for the square, U from -1 to 1 and p = 0: the image of no ball around 0 contains a ball around 0. The last line follows from the third. Continuity is shown to be the statement that some ball goes into a given one."
+- name: infinitely
+  title: However many
+  show: 1
+  place: after "need not have a smallest one"
+  note: '*Positive is not enough.* Go through the lines with the intervals of the margin in mind, and stop where your numbers no
+    longer obey.'
+  items:
+  - id: dev.top.limits.continuity.open-sets-only/smallest-radius
+    marks: {purpose: finite-against-infinite, capability: explain, about: [top.limits.continuity], needs: [], world: real line, load: 2, belief: Infinitely many positive numbers have a positive lower bound.}
+    form: fault
+    question: 'Someone "proves" that the intersection of open sets $U_1, U_2, U_3, \dots$ of real numbers is always open. Which is the first line that does not follow?'
+    lines:
+    - 'Let $p$ be a point that lies in all $U_n$.'
+    - 'For each $n$ there is a number $r_n > 0$ such that $U_n$ contains $B(p, r_n)$.'
+    - 'So there is a number $r > 0$ that is at most $r_n$ for every $n$.'
+    - 'Then $B(p, r)$ lies in every $U_n$, and so in the intersection.'
+    answer: 2
+    explanation: 'For finitely many numbers $r_n$ the smallest would do. For $U_n$ the numbers between $-\tfrac1n$ and $\tfrac1n$, and $p = 0$, we must have $r_n \le \tfrac1n$, and no positive $r$ lies below all of these.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.smallest_radius
+      scope: "The first two lines hold for every sequence of open sets. The third fails for the intervals from -1/n to 1/n and p = 0, for every choice of the radii. The last follows from the third. Finitely many numbers have a smallest one."
+- name: lost
+  title: Can open sets tell?
+  show: 1
+  place: after "and must"
+  note: '*Two distances, one topology.* If two distances with the same open sets give different answers, then the open sets do
+    not know. You have such a pair already.'
+  items:
+  - id: dev.top.limits.continuity.open-sets-only/which-survive
+    marks: {purpose: what-open-sets-know, capability: recognise, about: [top.limits.continuity], needs: [], world: real line, load: 2, belief: Being a Cauchy sequence depends only on which sequences converge.}
+    form: choice
+    many: true
+    question: 'On the real numbers someone uses an unknown distance. You are told only that its open sets are the usual ones. Which of these questions can you then answer for certain?'
+    options: ['Does a given sequence converge to $0$?', 'Is $1, 2, 3, \dots$ a Cauchy sequence?', 'Is a given map from the real numbers to themselves continuous?', 'Are there two points at a distance above $1$?']
+    notes: ['', 'You have met a distance for which it is one.', '', 'Think of the clerk.']
+    answer: [0, 2]
+    explanation: 'Convergence and continuity can be said with open sets alone. For the usual distance $1, 2, 3, \dots$ is not a Cauchy sequence, and there are points far apart. For $\tfrac12\left|\frac{x}{1+|x|} - \frac{y}{1+|y|}\right|$, which has the same open sets, it is one, and no two points are as far as $1$ apart.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.which_survive
+      scope: "Two metrics on the real numbers with the same open sets agree on convergence to 0 and on continuity. The usual distance and the one of the explanation have the usual open sets and disagree on each of the other two questions."
+- name: two-points
+  title: Two points
+  show: 2
+  place: after "converges to $0$ too"
+  note: '*Small enough to list everything.* A set with two points has four subsets. Whatever can happen in such a space, you can see all
+    of it.'
+  items:
+  - id: dev.top.limits.continuity.open-sets-only/count-two
+    marks: {purpose: topology-without-distance, capability: apply, about: [top.limits.continuity], needs: [], world: two points, load: 3, belief: Every topology comes from a distance.}
+    form: numbers
+    question: 'Let $S = \{0, 1\}$.'
+    rows: ['How many topologies are there on the set $S$?', 'How many of them come from a distance?', 'With $\varnothing, \{1\}, S$ as the open sets, how many maps $S \to S$ are continuous?']
+    answer: [4, 1, 3]
+    explanation: '$\varnothing$ and $S$ must be open, and one may add $\{0\}$, or $\{1\}$, or both, or neither. A distance makes both open. Of the four maps from $S$ to itself only the exchange of $0$ and $1$ fails: it pulls $\{1\}$ back to $\{0\}$.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.count_two
+      scope: "All three counts, that every topology on two points is fixed by which of the two singletons is open, that it comes from a metric exactly when both are, and that only the exchange of 0 and 1 is not continuous."
+  - id: dev.top.limits.continuity.open-sets-only/limits-in-s
+    marks: {purpose: topology-without-distance, capability: apply, about: [top.limits.continuity], needs: [], world: two points, load: 2, belief: A constant sequence has one limit in every space.}
+    form: choice
+    question: 'In $S$, with the open sets $\varnothing, \{1\}, S$, where does the sequence $0, 0, 0, \dots$ converge to?'
+    options: ['only to $0$', 'only to $1$', 'to $0$ and to $1$', 'to no point']
+    notes: ['', 'Which open sets contain $0$?', 'Test it with the open set $\{1\}$.', 'Which open sets contain $0$?']
+    answer: 0
+    explanation: 'The only open set that contains $0$ is $S$, and all terms lie in it. So the sequence converges to $0$. The open set $\{1\}$ contains $1$ and no term, so it does not converge to $1$. For $1, 1, 1, \dots$ it was different.'
+    lean:
+      status: certified
+      path: lean/Arche/Drills/Items/OpenSetsOnly.lean
+      declaration: Arche.Drills.Items.OpenSetsOnly.limits_in_s
+      scope: "The limits of the constant sequence 0 are exactly 0, so each other option is wrong, and the limits of the constant sequence 1 are 0 and 1."

@@ -7,6 +7,7 @@ treatises:
     title: The plane
     about: What can be proved with little, and what it already contains.
     inquiries:
+      - id: affine
       - id: plane-motions
         question: What can be done to the plane without changing any distance?
         readings:
@@ -157,11 +158,7 @@ treatises:
               - geo.projective.bruck-ryser
               - geo.projective.moulton
               - comb.designs.latin
-            missing:
-              - kind: construction
-                what: 'Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues''s
-                  theorem holds is the plane over a division ring'
-                why: geo.plane.pappus starts from coordinates; the question asks where they come from.
+              - geo.coordinates.theorem
       - id: conics
         question: What is a conic?
         readings:
@@ -307,13 +304,10 @@ treatises:
             role: tangent
             atoms:
               - ana.pde.eigenvalues
-            missing:
-              - kind: statement
-                what: Weyl's law for the number of eigenvalues of the Laplacian of a plane domain
-                why: The tangent has a rectangle only.
-              - kind: refuted-claim
-                what: Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation)
-                why: comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held.
+              - geo.drums.tones
+              - geo.drums.weyl
+              - geo.drums.transplant
+              - geo.drums.false-hear
       - id: hyperbolic
         question: What if there is more than one parallel?
         readings:
@@ -348,11 +342,9 @@ treatises:
               - grp.free.triangle-presentation-symmetry
               - grp.free.polyhedral-presentations
               - top.surfaces.symmetries
-            missing:
-              - kind: statement
-                what: 'Poincaré''s polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q,
-                  \pi/r$ tile the plane, sphere or hyperbolic plane'
-                why: The tangent's theorem; the library has the groups and not the tilings.
+              - geo.tilings.triangle
+              - geo.tilings.poincare
+              - geo.tilings.spherical
   - id: convex-t
     title: Convexity
     about: Flat walls and what they force.
@@ -485,11 +477,7 @@ treatises:
             atoms:
               - geo.rigidity.convex
               - geo.rigidity.bricard
-            missing:
-              - kind: statement
-                what: Cauchy's rigidity theorem for convex polyhedra
-                why: The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron,
-                  but not the theorem between them.
+              - geo.cauchy.rigidity
       - id: isoperimetric
         question: Which shape encloses the most?
         readings:
@@ -635,10 +623,8 @@ treatises:
               - ring.completion.node
               - ring.completion.puiseux
               - nt.elliptic.singular
-            missing:
-              - kind: statement
-                what: Resolution of a plane curve singularity by finitely many blow-ups
-                why: The question's natural end.
+              - geo.blow-ups.orders
+              - geo.blow-ups.resolution
       - id: cubic-group
         question: Why can the points of a cubic be added?
         readings:
@@ -690,22 +676,16 @@ treatises:
           - id: what-corrects-count
             question: What corrects the first count of functions with given poles?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: The theorem of Riemann and Roch for compact Riemann surfaces
-                why: The question itself. The library has degrees, residues and sheaves and not the theorem.
-              - kind: statement
-                what: Serre duality on a compact Riemann surface
-                why: Its other half.
+            atoms:
+              - geo.riemann-roch.theorem
+              - geo.riemann-roch.serre
+              - geo.riemann-roch.principal-parts
           - id: which-points-are-zeros-and-poles
             question: Which points can be the zeros and poles of one function?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Abel's theorem and the Jacobian
-                why: What the cubic becomes in higher genus.
+            atoms:
+              - geo.riemann-roch.abel
+              - geo.riemann-roch.jacobian
       - id: schemes
         question: What is gained by treating every ring as a space of functions?
         readings:

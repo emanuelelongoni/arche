@@ -2290,3 +2290,14 @@ import Arche.Lessons.Index.W27
 import Arche.Lessons.Index.W28
 import Arche.Lessons.Index.K1
 import Arche.Lessons.Index.First_w1
+import Arche.Lessons.Index.First_w2
+import Arche.Lessons.Index.First_w3
+import Arche.Lessons.Index.First_w4
+import Arche.Lessons.Index.First_w5
+import Arche.Lessons.Index.First_w6
+import Arche.Lessons.Index.First_w7
+import Arche.Lessons.Index.First_w8
+import Arche.Lessons.Index.First_w9
+import Arche.Lessons.Index.First_l1
+import Arche.Lessons.Index.First_l2
+import Arche.Lessons.Index.First_g1

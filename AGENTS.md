@@ -10,6 +10,7 @@ What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs
 |---|---|---|---|
 | Group theory atoms | Current | `library/atoms/` | [library/README.md](library/README.md), [library/CONTRACT.md](library/CONTRACT.md) (the form of a new or edited atom), the skill for your role (below) |
 | Readings, called developments in IDs and paths (exposition built from atoms, with checks) | Current, by ticket | `library/developments/` | [library/developments/README.md](library/developments/README.md), which has its own rules for base branch, Lean and review |
+| Pages that teach one atom | By ticket or task | `library/pages/`, drills in `library/drills/` | [library/pages/README.md](library/pages/README.md) |
 | Research reports | On assignment only | `docs/research/` | [docs/vision/vision-statement.md](docs/vision/vision-statement.md), then "Research assignments" below |
 | Analysis and category theory graph | Frozen | `graph/`, `spec/`, `jobs/` | Do not write nodes, courses, viewpoints or the node schema. All jobs are retired. [docs/agents/older-model.md](docs/agents/older-model.md) keeps the old instructions for reference. |
 
@@ -31,6 +32,14 @@ This table decides which model holds a role. The skills mostly name the role; wh
 Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the mathematics, and Opus 5.6 subagents write the Sage replays and the Lean certificates. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
+
+**Astra reviews in batches only (the owner, 24 December 2026).** Do not ask for a review on a pull request, neither with `/astra` nor with `@codex review`, and that holds for code too. This ends when the owner says that the API credits work. Until then:
+
+- Readings, pages and drills enter the queue for Astra by themselves when they are merged, and again when their text changes. Atoms do not: once your pull request is finished, run `python3 tools/astra.py want --pr <number>`.
+- Do not hold a merge for the review. Write in the PR that no independent review has happened yet.
+- The owner starts the batches in Codex. The reviews arrive on [issue 1242](https://github.com/emanuelelongoni/arche/issues/1242). Check each finding on your text before you act on it, and answer there or in the PR that corrects it.
+
+How batches work, and the two ways that are switched off: [docs/agents/astra-reviews.md](docs/agents/astra-reviews.md).
 
 Four things are different and none implies the next: the validators pass; a Sage, GAP or Lean check passed for a stated scope; another agent reviewed the mathematics; the owner accepted it. Say which of these happened. Do not write "verified" for a structural check.
 
@@ -84,6 +93,30 @@ Fix every error, and every warning your change introduced. Computational evidenc
 Open it as a draft against `main` and link the ticket. Put first every judgment call a reviewer should check: scope decisions, items split or merged, prerequisites you were unsure of, evidence gaps. Then the source blueprint item, the atom IDs, the commands you ran, and "Noticed, not changed" for problems outside your ticket.
 
 Keep the owner's personal details out of everything public: files, commit messages, issues, PR text and briefs to other agents. That includes home-directory paths.
+
+## Code Review Rules
+
+These rules are for every reviewer. Astra reports every finding, not only P0 and P1. In this library a false sentence does the harm that a crash does elsewhere, so rank by what the reader would come to believe, not by whether anything stops working.
+
+### Mathematics (`library/`, `docs/proposals/`)
+
+- P1: any mathematical sentence that is false or claims more than is proved, wherever it stands: a statement, a proof step, an explanation, a margin note, a caption, a takeaway. Most errors found so far were in the prose around correct theorems, not in the theorems. Rederive each statement, proof step and answer before you read the reason given for it, and try it on the trivial group, equal subgroups, the empty set, an infinite group and a non-abelian one, or the like in the subject at hand.
+- P1: a missing hypothesis (finite, proper, non-empty, distinct, normal in which group), "is not" where only "need not be" was shown, one direction given for an equivalence, an invalid reason for a true conclusion, or a step that uses what the page neither states, links nor assumes.
+- P1: a question whose key is wrong or incomplete, or that has another answer under a second honest reading. Work it out before you open the key.
+- P1: a prerequisite or citation that does not contain what is taken from it. Open the atom.
+- In each finding give the file, the ID, the sentence, a concrete counterexample or the failing step, and a replacement. Report every instance, and read every changed file to its end.
+- Leave out taste in wording, and anything the validators check.
+
+### Lean and computed evidence (`lean/`, `library/evidence/`)
+
+- P1: a Lean theorem that says less than, or something other than, the claim that cites it: a special case, an added assumption, hypotheses that cannot all hold, a changed definition. Compare it with the prose, and check that `scope` admits what is left out. That it compiles is for CI.
+- P1: `sorry`, `native_decide` or a new axiom behind a claim presented as proved.
+
+### Code (`web/`, `tools/`)
+
+- P0: anything that can lose, overwrite or show to someone else what a reader has written. Answers are kept under their names, so renaming a `:::write` or the key of a stored answer loses them.
+- P1: text that a reader typed, LaTeX included, reaching the page as HTML without being escaped or sanitised.
+- P1: a validator, test or linter made weaker so that content passes, unless the pull request says so and why.
 
 ## Skills
 

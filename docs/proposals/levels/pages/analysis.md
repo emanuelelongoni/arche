@@ -50,13 +50,53 @@ The source.
 
 ### When does repeating a step lead to a solution?
 
-1. **Why has a contraction a fixed point?** 4 atoms.
-2. **How does Newton's method find a root?** 3 atoms.
-   - *Needs, traced:* [What does a closed interval give?](#continuity) · [How well does a polynomial follow a function?](#derivative-first) · [What is a $p$-adic number?](numbers.md#hasse)
-3. **When does a law of change fix the future?** 5 atoms.
-   - *Needs, traced:* [Why has a contraction a fixed point?](#contraction) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces) · [Why are area and slope inverse to each other?](#riemann-integral)
-4. **How many theorems is one contraction?** *(bridge)* 7 atoms.
+When the step brings any two points closer by one common factor below 1, and nothing is missing from the space. Then there is exactly one point that the step leaves alone, every start leads to it, and one knows how far one still is. The points need not be numbers. For functions the same theorem says that a law of change, if it depends on the place without sudden changes, and a starting point fix what follows, at least for a while.
+
+*What belongs here.* A reading belongs if it solves an equation by repeating a map and proves from distances alone that this must work. Fixed points found by compactness, convexity or topology belong elsewhere.
+
+1. **When does repeating a step lead to a solution?** **Exists:** `dev.ana.contract.banach.repeating-a-step`. 1 atoms.
+   - *Answer:* When one factor $q < 1$ serves for all pairs of points and the space is complete and not empty. The steps shrink like a geometric series, so the walk settles, and completeness gives it a place to settle on. If every two points come closer, but with no common factor, there may be no fixed point.
+   - *Opening:* Halve a number and add 1, again and again. Wherever you begin, you are drawn to 2. Double and subtract 2, and you run away from the solution, though it is again 2.
+   - *Afterwards the reader can* decide whether a map is a contraction, by two points or by an argument for all pairs
+   - *Afterwards the reader can* prove the theorem in two ways, and say where completeness and where the common factor are used
+   - *Afterwards the reader can* bound the error of an approximate solution without knowing how it was found
+   - *Afterwards the reader can* build a step for a given equation
+   - *Leads to* [When does a law of change fix the future?](#contraction): The points become functions, and the step becomes an integral.
+   - *Leads to* [What do fixed points know about the space?](#contraction): One asks whether the hypotheses can be weakened, and what the theorem says about the space.
+2. **What do fixed points know about the space?** 3 atoms.
+   - *Answer:* Whether something is missing from it. If every contraction of every nonempty closed subset has a fixed point, the space is complete. On a compact space it is enough that any two points come closer, because then some point moves least. And it is enough that some power of the map is a contraction.
+   - *Opening:* The map $x + \frac1x$ on the numbers from 1 on brings any two points closer and has no fixed point. On a bounded closed interval no such map can be found. What does the interval have that the half-line lacks?
+   - *Afterwards the reader can* find the point that moves least, and prove that it does not move
+   - *Afterwards the reader can* build a contraction without a fixed point from a Cauchy sequence without a limit
+   - *Afterwards the reader can* pass from a fixed point of a power to one of the map
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem whose hypotheses are examined.
+3. **How does Newton's method find a root?** 3 atoms.
+   - *Answer:* It replaces the curve by its tangent and solves that instead. Near a zero with nonzero derivative the new error is at most a constant times the square of the old one, so the number of correct digits roughly doubles. A start that is not near may lead elsewhere or nowhere. For a quadratic polynomial over the complex numbers one can say which start leads where.
+   - *Opening:* To find $\sqrt2$, take the mean of $x$ and $\frac2x$, and repeat. From 1 you get $\frac32$, then $\frac{17}{12}$, then $\frac{577}{408}$, whose square is off by less than 0.00001.
+   - *Afterwards the reader can* carry out the method and bound its error
+   - *Afterwards the reader can* tell a step that divides the error from one that squares it
+   - *Afterwards the reader can* find a coordinate in which the method for a quadratic polynomial is squaring
+   - *Afterwards the reader can* lift a simple root from one modulus $p$ to all powers of $p$
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): What a fixed factor gives, so that one sees what squaring the error adds.
+   - *For the writer:* The last statement measures nearness by powers of a prime. Say so before using it, and give one worked case, such as a square root of 2 modulo powers of 7.
+4. **When does a law of change fix the future?** 6 atoms.
+   - *Answer:* When the speed is continuous and depends on the place at most in proportion: $|F(t,x) - F(t,y)| \le L|x - y|$. Then a start has one future, for a time that one can name, and two futures part at most exponentially. If the speed is only continuous, there is a future, but there may be many.
+   - *Opening:* Let the speed at the place $x$ be $3x^{2/3}$, and start at 0. One may stay at 0 for ever. One may also stay for a while, for as long as one likes, and then leave.
+   - *Afterwards the reader can* turn a differential equation with a starting value into a fixed point problem
+   - *Afterwards the reader can* check the hypothesis of the theorem, or find where it fails
+   - *Afterwards the reader can* bound how far two solutions can part
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): The theorem, used for a space of functions.
+   - *Helped by* [What do fixed points know about the space?](#contraction): A power that contracts is what works for Volterra's equation.
+5. **How many theorems is one contraction?** *(bridge)* 5 atoms.
+   - *Answer:* Many. Choose the space and the step, and the same proof gives the inverse of a matrix near the identity, the local inverse of a differentiable map, a root in the $p$-adic integers, and a set made of smaller copies of itself. What changes is what a point is and what near means.
+   - *Opening:* To invert a number near 1 one can use $1 + a + a^2 + \cdots$ in place of $\frac1{1-a}$. Read $a$ as a matrix, and nothing in the proof changes.
+   - *Afterwards the reader can* name the space, the distance, the step and the factor in each of the theorems
+   - *Afterwards the reader can* judge whether a new equation can be brought into this form
+   - *Needs* [When does repeating a step lead to a solution?](#contraction): The one theorem that is used each time.
+   - *Helped by* [How does Newton's method find a root?](#contraction): The step is a simplified form of Newton's.
+   - *Helped by* [When does a law of change fix the future?](#contraction): The first case in which the points are functions.
    - Joins: [When can an equation be solved for some of its variables?](#implicit) · [What can be solved in power series that could not be solved before?](rings.md#completion) · [What dimension has a set that repeats itself?](dynamics.md#fractals) · [What does rounding do to an answer?](linear.md#numerics)
+   - *For the writer:* Of the statement on self-similar sets only the existence and uniqueness of the set belong here, not its dimension.
 
 ## The derivative
 
@@ -77,7 +117,7 @@ The first channel.
 ### When can an equation be solved for some of its variables?
 
 1. **What does an invertible derivative give?** 4 atoms.
-   - *Needs, traced:* [Why is no value skipped?](#continuity) · [Why has a contraction a fixed point?](#contraction) · [What are the rules?](#derivative-first)
+   - *Needs, traced:* [Why is no value skipped?](#continuity) · [When does repeating a step lead to a solution?](#contraction) · [What are the rules?](#derivative-first)
 2. **What is a best point on a surface?** 2 atoms.
    - *Needs, traced:* [When can a wall be put between?](geometry.md#helly) · [What does an invertible derivative give?](#implicit) · [What does the slope promise?](#optimise)
 
@@ -390,7 +430,7 @@ The delta: differential equations and best functions.
 3. **What is a weak derivative worth?** 4 atoms.
    - *Needs, traced:* [What is a distribution?](#distributions) · [How is a product of sums bounded?](#inequalities-ana) · [Why the ball?](geometry.md#isoperimetric)
 4. **When does a weak solution exist?** 3 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [Why has a contraction a fixed point?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [When does repeating a step lead to a solution?](#contraction) · [What is a distribution?](#distributions) · [What is a weak derivative worth?](#distributions) · [When must a sequence of functions have a convergent subsequence?](topology.md#function-spaces)
 5. **Why are some solutions smoother than anyone asked?** 2 atoms.
    - *Needs, traced:* [What do small averages say?](#averages) · [What is a distribution?](#distributions) · [What does the boundary know about the inside?](#heat-wave) · [What does a determinant do to volume?](#measure)
    - *Missing, statement:* Interior regularity for weak solutions of the Laplace equation with a source in $H^k$. The last reading has the harmonic case only.

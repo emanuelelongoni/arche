@@ -8,6 +8,41 @@ A wheel whose hub is the geometries governed by a group. The spokes are the plan
 
 What can be proved with little, and what it already contains.
 
+<a id="affine"></a>
+
+### What is geometry before anyone has chosen an origin?
+
+The study of what everybody finds, wherever they put zero. Differences of points are vectors, and averages of points are points. Nothing else can be formed from points alone, and this is enough for lines, parallels, ratios on a line, centres and the maps that respect them. Three points in the plane serve as coordinates as well as an origin and a basis. Conversely, a plane in which parallels behave well and Desargues's theorem holds has its numbers built in.
+
+*What belongs here.* A reading belongs if its statements and proofs use points, shifts and averages, and neither lengths nor angles. Convex sets, where the weights must be positive, have an inquiry of their own.
+
+1. **What can one do with points when none of them is zero?** **Exists:** `dev.grp.actions.torsor.points-without-origin`. 2 atoms.
+   - *Answer:* Subtract two of them, which gives a shift, and take averages with weights of sum 1, which gives a point. Every other combination depends on the origin. An average is the point where the pulls cancel. Averages may be taken step by step, three points can serve as coordinates, and the maps that respect averages are the linear maps followed by a shift. All this is what the solutions of a linear equation have in common.
+   - *Opening:* Ten and twenty degrees Celsius are 50 and 68 in Fahrenheit. The two scales disagree about the sum and about "twice as warm", and agree about the mean.
+   - *Afterwards the reader can* tell from the weights whether a combination of points is a point, a shift or neither
+   - *Afterwards the reader can* find balance points step by step, and prove that lines meet by doing it in several ways
+   - *Afterwards the reader can* find the three weights of a point of the plane, and read its position from their signs
+   - *Afterwards the reader can* recover the linear part of a map that respects averages
+   - *Leads to* [When do three lines meet, and what if they are parallel?](#affine): Masses in the corners, used with other weights.
+   - *Leads to* [Where do the numbers of a plane come from?](#affine): One begins with points and lines and asks where the numbers come from.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): Halving the distance to a point is an average with that point.
+   - *Missing, statement:* A combination of points is the same point for every origin exactly when the weights have the sum 1. The first theorem of the subject. It is proved on the page and certified there, and should be an atom.
+   - *Missing, statement:* A map between affine spaces respects all averages exactly when it is linear up to a shift. It says what the maps of the subject are. It is proved on the page and certified there, and should be an atom.
+2. **When do three lines meet, and what if they are parallel?** 4 atoms.
+   - *Answer:* Put masses in the corners of a triangle. Two of them balance on a side, and the whole balances on the line from there to the third corner. So three lines from the corners meet exactly when the ratios on the three sides come from one choice of masses, and then the product of the ratios is 1. If the masses add up to 0, there is no balance point, and the lines are parallel.
+   - *Opening:* Divide each side of a triangle in the ratio 1 to 2, going round, and join the corners to these points. The three lines do not meet. How large is the triangle between them?
+   - *Afterwards the reader can* find masses for given ratios, or show that there are none
+   - *Afterwards the reader can* prove the theorems of Ceva and Menelaus in this way
+   - *Afterwards the reader can* say what happens when a sum of masses is 0
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Averages step by step.
+3. **Where do the numbers of a plane come from?** 5 atoms.
+   - *Answer:* From its shifts. Suppose only that two points lie on one line, that there is one parallel through each point, and that Desargues's theorem holds. Then the shifts form a commutative group that carries any point to any other in one way, and the maps of this group that keep every direction form a division ring. With it the plane has coordinates. The numbers commute exactly when Pappus's theorem holds.
+   - *Opening:* Four points, and all six pairs of them as lines. Each line has exactly one parallel through each point outside it. Which numbers does this plane have?
+   - *Afterwards the reader can* construct shifts by parallelograms
+   - *Afterwards the reader can* find the numbers of a small plane
+   - *Afterwards the reader can* say what the theorems of Desargues and Pappus mean for calculation
+   - *Needs* [What can one do with points when none of them is zero?](#affine): Shifts, and a space on which they act without a preferred point.
+
 <a id="plane-motions"></a>
 
 ### What can be done to the plane without changing any distance?
@@ -62,9 +97,8 @@ Projective geometry and conics.
 1. **What is a point at infinity?** 5 atoms.
 2. **What do Pappus and Desargues know about numbers?** 4 atoms.
    - *Needs, traced:* [How does the group act on lines?](groups.md#gl) · [What is a point at infinity?](#projective)
-3. **When does a plane made only of points and lines have coordinates?** 3 atoms.
-   - *Needs, traced:* [What do Pappus and Desargues know about numbers?](#projective) · [What is a point at infinity?](#projective) · [When is a prime a sum of two squares?](numbers.md#sums-squares) · [Why do four squares suffice?](numbers.md#sums-squares)
-   - *Missing, construction:* Coordinates from Desargues: an affine plane, given only by points and lines, in which Desargues's theorem holds is the plane over a division ring. geo.plane.pappus starts from coordinates; the question asks where they come from.
+3. **When does a plane made only of points and lines have coordinates?** 4 atoms.
+   - *Needs, traced:* [Where do the numbers of a plane come from?](#affine) · [What do Pappus and Desargues know about numbers?](#projective) · [What is a point at infinity?](#projective) · [When is a prime a sum of two squares?](numbers.md#sums-squares) · [Why do four squares suffice?](numbers.md#sums-squares)
 
 <a id="conics"></a>
 
@@ -116,10 +150,8 @@ Curvature, seen from outside and from inside.
    - *Needs, traced:* [What is a straight path, and when is it shortest?](#inside-surface) · [What does carrying a direction round a loop do to it?](#riemannian) · [When can every two points be joined?](#riemannian)
 4. **What does curvature say about the whole space?** 5 atoms.
    - *Needs, traced:* [What can be lifted?](topology.md#coverings) · [What does carrying a direction round a loop do to it?](#riemannian) · [What do neighbouring geodesics do?](#riemannian) · [When can every two points be joined?](#riemannian)
-5. **What can be heard of a shape?** *(tangent)* 1 atoms.
-   - *Needs, traced:* [Why do the coefficients determine the function?](analysis.md#fourier-series)
-   - *Missing, statement:* Weyl's law for the number of eigenvalues of the Laplacian of a plane domain. The tangent has a rectangle only.
-   - *Missing, refuted-claim:* Two plane domains with the same tones are congruent (the witness of Gordon, Webb and Wolpert, by transplantation). comb.spectra.false-isospectral answers the question for graphs; for drums nothing is held.
+5. **What can be heard of a shape?** *(tangent)* 5 atoms.
+   - *Needs, traced:* [What is a weak derivative worth?](analysis.md#distributions) · [When does a weak solution exist?](analysis.md#distributions) · [Why do the coefficients determine the function?](analysis.md#fourier-series) · [How is a function recovered from its transform?](analysis.md#fourier-transform)
 
 <a id="hyperbolic"></a>
 
@@ -131,9 +163,8 @@ Curvature, seen from outside and from inside.
    - *Needs, traced:* [What does the hyperbolic plane look like from inside?](#hyperbolic) · [What are its motions?](#hyperbolic) · [What does a determinant do to volume?](analysis.md#measure)
 3. **What are its motions?** 4 atoms.
    - *Needs, traced:* [Why does an operator satisfy its own polynomial?](linear.md#annihilate) · [Which maps of the sphere are these?](#circles) · [What does the hyperbolic plane look like from inside?](#hyperbolic)
-4. **Which triangles tile which surface?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [Why does the count not depend on the cutting?](topology.md#euler) · [Why do all the cosets of a subgroup have the same size?](groups.md#fibres) · [What are all the homomorphisms out of a cyclic group?](groups.md#homs) · [What does the tetrahedron show?](groups.md#larger-specimens) · [Why is there only one simple group of order sixty?](groups.md#no-simple-order) · [How is a familiar group recognised from its relations?](groups.md#presentations) · [What is the largest group that obeys given relations?](groups.md#presentations) · [When does a table of cosets come to an end?](groups.md#presentations) · [What does a set of elements generate?](groups.md#subgroups)
-   - *Missing, statement:* Poincaré's polygon theorem for triangles: the reflections in a triangle with angles $\pi/p, \pi/q, \pi/r$ tile the plane, sphere or hyperbolic plane. The tangent's theorem; the library has the groups and not the tilings.
+4. **Which triangles tile which surface?** *(tangent)* 6 atoms.
+   - *Needs, traced:* [What generates the symmetric group?](groups.md#cycles) · [What does not change when a surface is bent?](#inside-surface) · [What is the largest group that obeys given relations?](groups.md#presentations)
 
 ## Convexity
 
@@ -184,9 +215,8 @@ Flat walls and what they force.
    - *Needs, traced:* [What is a face?](#polytopes)
 2. **When does a frame stand still?** 4 atoms.
    - *Needs, traced:* [Which values determine a polynomial?](rings.md#polynomials) · [How is rank seen without choosing?](linear.md#rank) · [Why is the row rank the column rank?](linear.md#rank)
-3. **Can a closed surface move?** 2 atoms.
-   - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes)
-   - *Missing, statement:* Cauchy's rigidity theorem for convex polyhedra. The library has the arm lemma in the plane, Dehn's infinitesimal theorem and the flexible octahedron, but not the theorem between them.
+3. **Can a closed surface move?** 3 atoms.
+   - *Needs, traced:* [When does a frame stand still?](#cut-and-paste) · [Why does the count not depend on the cutting?](topology.md#euler) · [What does an invertible derivative give?](analysis.md#implicit) · [What is a face?](#polytopes) · [Which counts are possible?](#polytopes)
 
 <a id="isoperimetric"></a>
 
@@ -240,9 +270,8 @@ Shapes given by polynomials.
 1. **How does one count a meeting point?** 5 atoms.
 2. **What do many common points force?** 3 atoms.
    - *Needs, traced:* [How does one count a meeting point?](#bezout)
-3. **What does a curve look like at a bad point?** 3 atoms.
-   - *Needs, traced:* [What is a completion?](rings.md#completion) · [When does a factorisation lift?](rings.md#completion) · [What does the content of a polynomial carry?](rings.md#polynomials) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials)
-   - *Missing, statement:* Resolution of a plane curve singularity by finitely many blow-ups. The question's natural end.
+3. **What does a curve look like at a bad point?** 5 atoms.
+   - *Needs, traced:* [When does a factorisation lift?](rings.md#completion)
 
 <a id="cubic-group"></a>
 
@@ -264,11 +293,10 @@ Shapes given by polynomials.
    - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [Why does unique factorisation pass to polynomials?](rings.md#polynomials) · [What happens near a hole?](analysis.md#residues)
 2. **What does counting branch points give?** 5 atoms.
    - *Needs, traced:* [How do coverings match subgroups?](topology.md#coverings) · [What can be lifted?](topology.md#coverings) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
-3. **What corrects the first count of functions with given poles?** 0 atoms.
-   - *Missing, statement:* The theorem of Riemann and Roch for compact Riemann surfaces. The question itself. The library has degrees, residues and sheaves and not the theorem.
-   - *Missing, statement:* Serre duality on a compact Riemann surface. Its other half.
-4. **Which points can be the zeros and poles of one function?** 0 atoms.
-   - *Missing, statement:* Abel's theorem and the Jacobian. What the cubic becomes in higher genus.
+3. **What corrects the first count of functions with given poles?** 3 atoms.
+   - *Needs, traced:* [What happens near a hole?](analysis.md#residues) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
+4. **Which points can be the zeros and poles of one function?** 2 atoms.
+   - *Needs, traced:* [How rigid is such a function?](analysis.md#holomorphic) · [What does an invertible derivative give?](analysis.md#implicit) · [What happens near a hole?](analysis.md#residues) · [What corrects the first count of functions with given poles?](#riemann-surfaces) · [What does counting branch points give?](#riemann-surfaces) · [What does one complex coordinate force on a surface?](#riemann-surfaces)
 
 <a id="schemes"></a>
 

@@ -1,27 +1,36 @@
-// What will be asked of the AI that reads a solution, and what it will answer. The page is written
-// against these; the route that answers is not connected in the prototype.
-import type { Ask, Written } from "./store";
+// The review of an answer by a model: what the browser sends and what it is told. The question, a good
+// answer and what an answer must have are found on the server by the id (lib/review/exercise.ts).
 
-export interface ReviewRequest extends Ask {
-  /**
-   * The question, by its id. The route finds the statement, a model answer, what a good answer has
-   * and the usual mistakes in the library by it; none of that is taken from the browser.
-   */
+export interface Remark {
+  kind: "error" | "gap" | "unclear";
+  /** The passage it is about, exactly as in the answer; empty when something is missing altogether. */
+  quote: string;
+  /** Words with LaTeX between dollar signs. */
+  text: string;
+}
+/** Never "correct": that no fault was found does not mean that there is none. */
+export type Outcome = "none" | "gap" | "error" | "unsure";
+
+export interface Review {
   id: string;
-  /** As typed. Mathematics may be LaTeX or symbols. */
+  /** The answer as it was when it was read. */
   source: string;
-  /** Handwriting, as strokes, to be read before it is judged. */
-  hand: Written["hand"];
+  remarks: Remark[];
+  outcome: Outcome;
+  /** Whether the reader said that the review is wrong. */
+  disputed: boolean;
 }
-export interface ReviewReply {
-  status: "not-connected" | "read" | "reviewed";
-  /** For handwriting: what was read, which the reader confirms before anything is judged. */
-  reading?: string;
-  /** Each remark is about a passage of the solution, quoted, so that it can stand beside it. */
-  remarks?: { quote: string; kind: "gap" | "error" | "unclear" | "good"; text: string }[];
-  verdict?: "complete" | "incomplete" | "wrong";
-}
-export async function review(ask: ReviewRequest): Promise<ReviewReply> {
-  const r = await fetch("/api/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(ask) });
+/** Why there is no review. */
+export type Refusal = "not-connected" | "signin" | "not-open" | "unread" | "too-long" | "no-exercise" | "limit" | "failed";
+export type ReviewReply = { review: Review } | { why: Refusal };
+
+export async function askReview(id: string, source: string): Promise<ReviewReply> {
+  const r = await fetch("/api/review", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, source }) });
   return (await r.json()) as ReviewReply;
 }
+/** Whether this reader may ask for reviews, and the last one of this exercise. */
+export async function lastReview(id: string): Promise<{ open: boolean; review: Review | null }> {
+  const r = await fetch(`/api/review?exercise=${encodeURIComponent(id)}`);
+  return r.ok ? ((await r.json()) as { open: boolean; review: Review | null }) : { open: false, review: null };
+}
+export const dispute = async (review: string) => (await fetch(`/api/review?review=${review}`, { method: "PATCH" })).ok;

@@ -1,0 +1,58 @@
+name: astra
+
+# GPT-6.3 Astra reads the mathematics that a pull request changes, and posts its review there.
+# Ask with a comment on the pull request: "/astra", or "/astra now" for full price and no wait.
+# How it works and what it costs: docs/agents/astra-reviews.md.
+#
+# This repository is public and this job holds a key, so:
+# - only people who may write here can start it, and a pull request from a fork is refused;
+# - the tool is the one on main, and what it reviews is read as text from git, never checked out or run;
+# - the key belongs to the environment "astra", which only main may use.
+on:
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      units:
+        description: "Units on main, separated by spaces, such as reading:dev.grp.cosets.product-formula.size"
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+# One pull request at a time never pays twice for the same text.
+concurrency:
+  group: astra-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.issue.pull_request && startsWith(github.event.comment.body, '/astra') &&
+       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
+    runs-on: ubuntu-latest
+    environment: astra
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Review
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
+          ASKED: ${{ github.event.comment.body }}
+          PR: ${{ github.event.issue.number }}
+          UNITS: ${{ inputs.units }}
+        run: |
+          if [ -n "$PR" ]; then
+            case "$ASKED" in "/astra now"*) window=soonest ;; *) window=2h ;; esac
+            python3 tools/astra.py api --pr "$PR" --window "$window"
+          else
+            set -f
+            python3 tools/astra.py api $UNITS
+          fi

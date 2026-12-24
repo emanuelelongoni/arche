@@ -3,7 +3,10 @@
 // connection; for someone signed in, lib/account/sync.ts then keeps it the same in their account.
 // Everything is a record with an id that says what it is: "page:/read/…" for what is written on a
 // page, "board:…" for a whiteboard, "answer:<id of the question>" for an answer, "kept:/read/…" for
-// a place kept.
+// a place kept, "done:…" for what was answered to exercises (done.ts).
+import { DONE, joinDone, type Done } from "./done";
+import { arrived, drilled, forget as forgetDone, onKept, saidAt } from "./drilled";
+import { drawer, reader, WHO, type Reader } from "./reader";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { isWorth, join, merge, reuse, sameWork, upgrade, VERSION } from "./backup";
 import type { Reply, Sent } from "../account/papers";
@@ -74,23 +77,9 @@ export { isEmpty } from "./backup";
 
 // ── Whose work it is ──────────────────────────────────────────────────────────────────────────
 
-export interface Reader {
-  id: string;
-  email: string;
-}
-const WHO = "arche-reader";
+export { reader, type Reader } from "./reader";
 const NOBODY = "arche-study";
-const nameFor = (r: Reader | null) => (r ? `${NOBODY}.${r.id}` : NOBODY);
-/** Who is signed in here, as this browser remembers it, also without a connection. Fixed until the page is loaded again. */
-export const reader: Reader | null = (() => {
-  if (typeof window === "undefined") return null;
-  try {
-    const r = JSON.parse(localStorage.getItem(WHO) ?? "null") as Reader | null;
-    return r && typeof r.id === "string" && typeof r.email === "string" ? r : null;
-  } catch {
-    return null;
-  }
-})();
+const nameFor = (r: Reader | null) => drawer(NOBODY, r);
 
 // ── The database of the browser ───────────────────────────────────────────────────────────────
 
@@ -216,6 +205,20 @@ export function useAll(): Paper[] | null {
   return papers;
 }
 
+/** Whether something is kept, without reading all that is written. Null until it is known. */
+export function useHas(id: string): boolean | null {
+  const [has, set] = useState<boolean | null>(null);
+  useEffect(() => {
+    let live = true;
+    const look = () => void read().then((s) => ask(s.count(id))).then((n) => live && set(n > 0));
+    set(null);
+    look();
+    told.add(look);
+    return () => void ((live = false), told.delete(look));
+  }, [id]);
+  return has;
+}
+
 // ── A record in use ───────────────────────────────────────────────────────────────────────────
 
 /** Whoever shows a record shares it, so that a title and the writing under it are one thing. */
@@ -278,6 +281,7 @@ const leave = () =>
   });
 /** A record in use here may have been written on in another window or on another device. */
 function refresh() {
+  void joinUp();
   shared.forEach((s, id) => {
     void load(id).then((p) => {
       if (!p || !s.now || p.changed === s.last?.changed) return;
@@ -336,6 +340,50 @@ export function usePaper(id: string, title: string, outside?: Outside): [Paper |
   return [paper, change];
 }
 
+// ── What was answered ─────────────────────────────────────────────────────────────────────────
+
+function atHand(r: Reader | null): Done {
+  let said: Done["said"] = null;
+  try {
+    said = JSON.parse(localStorage.getItem(saidAt(r)) ?? "null") as Done["said"];
+  } catch {
+    // Unreadable: as if nothing had been said.
+  }
+  return { kept: drilled(r), said: said?.v === 1 ? said : null };
+}
+const doneIn = async (t: IDBTransaction) => (await ask<Paper[]>(t.objectStore("papers").getAll(IDBKeyRange.bound(DONE, `${DONE}\uffff`)))).map(upgrade);
+
+let joining: Promise<void> | null = null;
+let onceMore = false;
+/** Joins what is at hand in localStorage and the records of it, both ways. */
+function joinUp(): Promise<void> {
+  if (joining) return (onceMore = true), joining;
+  return (joining = (async () => {
+    try {
+      do {
+        onceMore = false;
+        const stored = await work(async (t) => {
+          const papers = await doneIn(t);
+          // Read only now, so that nothing answered or taken away meanwhile is missed.
+          const { kept, said, store } = joinDone(atHand(reader), papers, VERSION);
+          arrived(kept, said);
+          put(t, ...store);
+          return store.length;
+        });
+        if (stored) (tellAll(), wanted());
+      } while (onceMore);
+    } catch {
+      // A private window without a database: what is at hand serves alone.
+    } finally {
+      joining = null;
+    }
+  })());
+}
+if (typeof window !== "undefined") {
+  onKept(() => void joinUp());
+  void joinUp();
+}
+
 // ── The account's side; only lib/account/sync.ts calls these ──────────────────────────────────
 
 interface Synced {
@@ -392,7 +440,11 @@ export async function settle(sent: Sent[], reply: Reply): Promise<void> {
       synced.put({ id, version, paper });
       if (!mine || (paper && now && sameWork(now, paper))) {
         if (paper) papers.put(paper);
-        else papers.delete(id);
+        else {
+          papers.delete(id);
+          // Only emptying the account takes these away; what is at hand must not bring them back.
+          if (id.startsWith(DONE)) forgetDone(reader);
+        }
         todo.delete(id);
         changed ||= !now || !paper || now.changed !== paper.changed;
       } else if (!now) {
@@ -417,10 +469,12 @@ export const owes = async () => (await ask((await open()).transaction("todo").ob
 /** From here on this browser works for that reader, or for nobody. Every window starts again; the caller does so for its own. */
 export async function become(r: Reader | null, forget = false) {
   leave();
+  await joinUp();
   if (r) localStorage.setItem(WHO, JSON.stringify(r));
   else localStorage.removeItem(WHO);
   channel?.postMessage("reader");
   if (!forget || !reader) return;
+  forgetDone(reader);
   // What is safe in the account is not left behind for the next person at this computer.
   opened?.close();
   await new Promise<void>((yes) => {
@@ -432,14 +486,21 @@ export async function become(r: Reader | null, forget = false) {
 }
 /** Empties this browser of what the account had, when the account has been emptied. */
 export async function empty() {
-  await work(async (t) => STORES.forEach((s) => t.objectStore(s).clear()));
+  await work(async (t) => {
+    STORES.forEach((s) => t.objectStore(s).clear());
+    forgetDone(reader);
+  });
 }
 
 /** What was written in this browser by nobody in particular, before signing in. */
 export async function before(): Promise<Paper[]> {
   if (!reader) return [];
   const db = await connect(NOBODY, false);
-  const papers = await ask<Paper[]>(db.transaction("papers").objectStore("papers").getAll());
+  const papers = await work(async (t) => {
+    // What was answered then may not have become a record yet.
+    for (const p of joinDone(atHand(null), await doneIn(t), VERSION).store) t.objectStore("papers").put(p);
+    return ask<Paper[]>(t.objectStore("papers").getAll());
+  }, db);
   db.close();
   return papers.map(upgrade).filter(isWorth);
 }
@@ -452,6 +513,7 @@ export async function moveIn(papers: Paper[]) {
       const now = await ask<Paper | undefined>(t.objectStore("papers").get(p.id));
       if (now?.changed === p.changed) t.objectStore("papers").delete(p.id);
     }
+    forgetDone(null);
   }, db);
   db.close();
 }

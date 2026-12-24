@@ -37,7 +37,7 @@ So each element of the quotient is $a + bx$ for one pair of real numbers. We can
 [^quarter]: ![quarter]
   The element $a + bx$ is drawn at the point $(a, b)$. To multiply by $x$ is to make a quarter turn.
 
-The same works for other polynomials. To reduce a polynomial $p$ modulo $f$, divide it by $f$ and keep the remainder.
+The same works for other polynomials. If the leading coefficient of $f$ has an inverse, one can reduce any polynomial $p$ modulo $f$: divide it by $f$ and keep the remainder.
 
 :::atom ring.poly.division | Division with remainder
 Let $g$ be a polynomial whose leading coefficient has an inverse. For every polynomial $p$ there is exactly one pair of polynomials $q$ and $r$ with
@@ -104,7 +104,7 @@ The last part looks like a trick with words, but this is all there is to it. The
 In practice $u$ and $v$ are found by dividing with remainder until a constant is left, as for integers.
 
 :::pause
-The polynomial $X^3 - 2$ is irreducible over $\mathbb{Q}$: otherwise it had a factor of degree one, and $2$ had a rational cube root. Find the inverse of $1 + x$ in $\mathbb{Q}[X]/(X^3 - 2)$.
+The polynomial $X^3 - 2$ is irreducible over $\mathbb{Q}$: otherwise it would have a factor of degree one, and $2$ would have a rational cube root $\frac{m}{n}$ in lowest terms. But $m^3 = 2n^3$ makes $m$ even, then $8$ divides $2n^3$, and $n$ is even too. Find the inverse of $1 + x$ in $\mathbb{Q}[X]/(X^3 - 2)$.
 +++
 Divide $X^3 - 2$ by $X + 1$. This gives $X^3 - 2 = (X + 1)(X^2 - X + 1) - 3$. In the quotient the left side is $0$. So $(x + 1)(x^2 - x + 1) = 3$, and the inverse is $\frac13(x^2 - x + 1)$.
 :::
@@ -192,7 +192,7 @@ This can be surprising. The polynomial $X^3 - 2$ has [three complex roots][^cube
 
 - If you want an object with a certain property and have none, begin with one that is free, and impose the property.
 - After imposing, ask two things. Has everything collapsed? And what is a normal form for what is left?
-- To invert an element of $F[X]/(f)$, divide with remainder until you reach a constant.
+- If $f$ is irreducible, every element of $F[X]/(f)$ except $0$ has an inverse. To find that of the coset of $p$, divide with remainder, beginning with $f$ and $p$, until you reach a constant that is not $0$. For any other $f$ this works if $p$ and $f$ have only constant common factors.
 - That something is a root, or an inverse, is a statement about equations. Two roots of the same irreducible polynomial over $F$ cannot be told apart by equations with coefficients in $F$.
 
 ## Problems

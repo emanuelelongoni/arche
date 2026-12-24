@@ -52,7 +52,7 @@ Somebody else has the origin $O' = O + c$. Since $P_i - O' = (P_i - O) - c$, the
 
 $$\begin{aligned} O + c &+ \lambda_1(P_1 - O) + \cdots + \lambda_n(P_n - O) \\ &- (\lambda_1 + \cdots + \lambda_n)\,c . \end{aligned}$$
 
-The two results differ by the shift $\bigl(1 - (\lambda_1 + \cdots + \lambda_n)\bigr)\,c$. So they agree, for all origins, if the numbers add up to $1$. And if they do not, then some $c$ shows the difference, unless the space is a single point.
+The two results differ by the shift $\bigl(1 - (\lambda_1 + \cdots + \lambda_n)\bigr)\,c$. So they agree, for all origins, if the numbers add up to $1$. And if they do not, then some $c$ shows the difference, unless the space is a single point. From here on, let it have more than one.
 
 > A sum $\lambda_1P_1 + \cdots + \lambda_nP_n$ is a point, the same for everybody, exactly when $\lambda_1 + \cdots + \lambda_n = 1$.
 
@@ -81,14 +81,14 @@ And $S$ is the only point with this property, because the weights add up to $1$,
 Masses need not add up to $1$. Divide each by the total mass, if that is not $0$, and then they do. The average with these weights is the *balance point*. One can now put masses together step by step. *Replace some of the points by their own average, and give it their total weight, if that is not $0$. The average of the whole stays the same.* For if $M$ is the balance point of the masses $a$ in $A$ and $b$ in $B$, then $M = \frac{a}{a+b}A + \frac{b}{a+b}B$, and inside every average $aA + bB$ may be replaced by $(a + b)M$.
 
 :::pause
-Let $A$, $B$, $C$ have the mass $1$ each. Put $B$ and $C$ together first. What do you learn about the triangle?
+Let $A$, $B$, $C$ be the corners of a triangle, with the mass $1$ each. Put $B$ and $C$ together first. What do you learn about the triangle?
 +++
 $B$ and $C$ together are the mass $2$ in the midpoint $M$ of the side $BC$. So the centre of the three lies on the line from $A$ to $M$, and it divides this line in the ratio $2$ to $1$. But you could have started with $C$ and $A$, or with $A$ and $B$, and the centre is the same. So [the three lines from the corners to the midpoints of the opposite sides pass through one point][^medians].
 :::
 
 [^medians]: ![medians]
 
-This is a theorem of geometry, and its proof was that $1 + 1 + 1$ may be added in any order. With other masses in the corners the same argument gives other triples of lines through one point. This is one half of [Ceva's theorem](/atom/geo.plane.ceva).
+This is a theorem of geometry, and its proof was that $1 + 1 + 1$ may be added in any order. With other positive masses in the corners the same argument gives other triples of lines through one point. Negative masses need care: with $1$, $1$ and $-2$ there is no balance point, and the three lines are parallel. This is one half of [Ceva's theorem](/atom/geo.plane.ceva).
 
 ::drills masses
 

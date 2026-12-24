@@ -124,12 +124,12 @@ piles:
     - 'So $g \circ f = 1_P$.'
     - 'In the same way $f \circ g = 1_Q$, and $f$ is an isomorphism.'
     answer: 2
-    explanation: 'There may be many arrows from $P$ to $P$. Let $P$ be a set with two elements and $Q$ a set with one. There are maps in both directions, but $g \circ f$ sends both elements of $P$ to the same one. For products the third line is right, because both arrows keep the two projections, and only one arrow does.'
+    explanation: 'There may be many arrows from $P$ to $P$. Let $P$ be a set with two elements and $Q$ a set with one. There are maps in both directions, but $g \circ f$ sends both elements of $P$ to the same one. If $P$ and $Q$ are products of the same two objects, and $f$ and $g$ keep the projections, then the third line is right: only one arrow from $P$ to $P$ keeps them.'
     lean:
       status: certified
       path: lean/Arche/Drills/Items/ProductByArrows.lean
       declaration: Arche.Drills.Items.ProductByArrows.round_trip
-      scope: "The first two lines hold in every category. The third fails for a set P with two elements and a set Q with one. The last follows from the third, when the third holds for all pairs. For products the third line is right in every category."
+      scope: "The first two lines hold in every category. The third fails for a set P with two elements and a set Q with one. The last follows from the third, when the third holds for all pairs. For two products of the same objects, and arrows that keep the projections, the third line is right in every category."
 - name: factors
   title: What was forgotten?
   show: 2

@@ -149,7 +149,7 @@ A set with six elements, taken alone, knows nothing. It is a product of $2$ and 
 
 Take $p : P \to X$, for sets. If $Y$ has an element $y$, then each $x$ is reached, by the element of $P$ that answers $x$ and $y$. So $X$ can be recovered: its elements are the classes of elements of $P$ that $p$ does not tell apart. But if $Y$ is empty, then $P$ is empty too, whatever $X$ was. One empty factor, and the product has forgotten the other.
 
-What the product knows completely is how things map *into* it. That is all we asked for. Maps *out* of it are another matter. They are not pairs of maps out of the factors.
+What the product knows completely is how things map *into* it. That is all we asked for. Maps *out* of it are another matter. In general they are not given by pairs of maps out of the factors.
 
 ::drills factors
 

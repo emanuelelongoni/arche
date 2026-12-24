@@ -1,0 +1,76 @@
+id: ana.sparse.greedy.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: The largest product belongs to the support
+gist: A combination of columns from the support has a larger product with one of them than with any column outside.
+body: |-
+  *The idea*
+
+  Let $r$ be a combination of columns from $S$, and look at its largest coefficient. The product of $r$ with this column is almost that coefficient, because the other columns contribute little.
+
+  *The argument*
+
+  Let $\mu=\mu(A)$.
+
+  *Step 1.* Let $r=\sum_{i\in S}c_ia_i$, where not all $c_i$ are $0$; then there is $i\in S$ with $|\langle a_i,r\rangle|>0$ and $|\langle a_i,r\rangle|>|\langle a_j,r\rangle|$ for all $j\notin S$. Let $c=\max|c_i|>0$, and choose $i$ with $|c_i|=c$. Then $|\langle a_i,r\rangle|\ge c-(s-1)\mu c$. For $j\notin S$ we have $|\langle a_j,r\rangle|\le s\mu c$. The hypothesis says $1-(s-1)\mu>s\mu\ge0$.
+
+  *Step 2.* The columns $a_i$ with $i\in S$ are independent. A combination of them whose coefficients are not all $0$ has a product different from $0$ with some $a_i$ by Step 1. So it is not $0$.
+
+  *Step 3.* If $S_k\subseteq S$ and $r_k\ne0$, then the next index is in $S$ but not in $S_k$. The vector $y$ and the point $p$ are combinations of the columns from $S$, so $r_k$ is one too, and its coefficients are not all $0$. By Step 1 the largest product is reached only in $S$, and it is not $0$. By [[lin.svd.least-squares]] $r_k$ is perpendicular to the columns with indices in $S_k$; for $k=0$ there are none. So the new index is not in $S_k$.
+
+  *Step 4.* The method stops after exactly $s$ rounds, with $S_s=S$. By Step 3 $S_k$ is a subset of $S$ with $k$ elements as long as the method goes on. If $k<s$, then $r_k\ne0$: otherwise $y$ would be a combination of the columns from $S_k$, but in $y=\sum_{i\in S}x_ia_i$ all $s$ coefficients are different from $0$, and by Step 2 these coefficients are the only ones. So the method reaches $k=s$. Then $S_s=S$, and the nearest point to $y$ in the span of these columns is $y$. So $r_s=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.greedy
+requires:
+- atom: ana.sparse.coherence
+  capability: apply
+  reason: Compare the products inside the support with those outside.
+- atom: lin.svd.least-squares
+  capability: apply
+  reason: What remains is perpendicular to the chosen columns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $r=\sum_{i\in S}c_ia_i$, where not all $c_i$ are $0$; then there is $i\in S$ with $|\langle a_i,r\rangle|>0$
+    and $|\langle a_i,r\rangle|>|\langle a_j,r\rangle|$ for all $j\notin S$.
+  title: One comparison
+- id: s2
+  output: The columns $a_i$ with $i\in S$ are independent.
+  title: The support is independent
+  after:
+  - s1
+- id: s3
+  output: If $S_k\subseteq S$ and $r_k\ne0$, then the next index is in $S$ but not in $S_k$.
+  title: Every round finds a new index of the support
+  after:
+  - s1
+- id: s4
+  output: The method stops after exactly $s$ rounds, with $S_s=S$.
+  title: The end
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The columns have length $1$.
+  used_in:
+  - s1
+- hypothesis: $(2s-1)\mu(A)<1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Sparse/Greedy.lean
+  declaration: Arche.Lessons.Sparse.Greedy.greedy
+  scope: A run is a sequence of sets S_k and residuals r_k that satisfies the two rules, with an arbitrary choice
+    among the largest products and a nearest point of the span. Every run has at most s rounds, its residual is
+    zero exactly after round s, and then S_s is the support; a run that has not stopped can go on, and a run that
+    stops exists; the columns on the support are independent and the coefficients are unique. The four steps are
+    those of the text. The residual is shown to be perpendicular to the chosen columns directly from the definition
+    of the nearest point, where the text cites least squares. The case s = 0 is included.

@@ -14,3 +14,10 @@ refutes: grp.cosets.false-element-of-each-divisor-order
 references:
 - grp.actions.cauchy
 - grp.cosets.prime-order-cyclic
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The four-group, realised inside S_4, is a group of permutations under composition.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Square a product of two disjoint transpositions to see that its order is 2.

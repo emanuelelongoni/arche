@@ -1,0 +1,37 @@
+id: top.intersections.poincare-hopf
+kind: statement
+cluster: top-intersections
+status: draft
+title: Poincaré–Hopf theorem for surfaces made of triangles
+gist: The sum of the indices of a tangent field on a closed surface is the Euler characteristic.
+body: |-
+  Let $M$ be a closed surface made of triangles, with $V$ corners, $E$ sides and $F$ triangles, and let $v$ be a tangent field without zeros outside the corners.
+
+  (a) For each corner $P$ of $M$ the number $\operatorname{ind}_Pv$ is an integer and does not depend on the small radius $r$.
+
+  (b) The sum over all corners is
+  $$\sum_P\operatorname{ind}_Pv=V-E+F.$$
+
+  The surface need not be orientable. If $V-E+F\ne0$, then a continuous tangent field that is not zero outside the corners has an index different from $0$ at some corner.
+
+  *Remark*
+
+  For a smooth closed surface and a continuous tangent field with finitely many zeros the sum of the indices is the Euler characteristic too, and the same holds for smooth compact manifolds without border in every dimension. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.triangles
+  capability: read
+  reason: Know tangent fields on glued triangles and their indices.
+relations:
+- relation: generalises
+  target: top.loops.hairy-ball
+  reason: The sphere has the Euler characteristic 2, so each field on it has a zero.
+- relation: illuminates
+  target: top.simplicial.lefschetz
+  reason: That theorem counts fixed points of simplicial maps by traces.
+parts:
+- id: remark
+  title: Remark

@@ -12,8 +12,22 @@ body: |-
   $$[G : D] \le [G:H_1] \cdots [G:H_r] ,$$
 
   with equality if and only if the map is onto, that is, if and only if for every choice of $a_1, \dots, a_r \in G$ the cosets $a_1 H_1, \dots, a_r H_r$ have an element in common.
+lean:
+  path: lean/Arche/Lessons/Cosets/Statements/PoincareSeveralSubgroups.lean
+  declaration: Arche.Lessons.Cosets.Statements.PoincareSeveralSubgroups.poincareSeveralSubgroups
+  scope: The family is indexed by `Fin n`, and each nonzero `Subgroup.index` expresses the finite-index hypothesis.
+    The declaration gives a quotient map with the required representative rule and injectivity, and states finiteness
+    and the product bound for the intersection. Equality is equivalent to surjectivity of that map, which is equivalent
+    to every tuple of left translates having a common element.
 source:
   path: lessons/groups/cosets/05-poincare.md
   first: 151
   last: 161
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: The bound is on the index of the intersection.
+- atom: grp.cosets.coset-space
+  capability: read
+  reason: The map goes from G/D to a product of the sets G/H_i.

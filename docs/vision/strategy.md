@@ -1,13 +1,17 @@
 # Archē: the strategy
 
-**Status: proposal of 19 December 2026, revised 20 December after the owner read the stage 1 trial; written from [vision.md](vision.md).** The vision says what Archē is. This file says how to get there from the repository as it stands, and in what order. It is a proposal throughout: the owner rules on it stage by stage, and each stage is tested on the owner's real study before the next is multiplied.
+**Status: proposal of 19 December 2026, revised 20 December after the owner read the stage 1 trial, with its facts brought up to date on 23 December; written from [vision.md](vision.md).** The vision says what Archē is. This file says how to get there from the repository as it stands, and in what order. It is a proposal throughout: the owner rules on it stage by stage, and each stage is tested on the owner's real study before the next is multiplied.
 
 ## Where things stand
 
-- **The library is large and growing fast.** 20,798 draft atoms in 122 clusters, with thousands more due in the coming weeks. By kind: about 4,600 problems with as many solutions, 2,900 proofs, 2,700 statements, 1,500 refuted claims with as many witnesses, 1,100 examples, 780 comparisons, 590 definitions, 270 techniques.
-- **It is not yet ready to be glued.** About 6,200 atoms carry an explicit prerequisite and about 2,300 carry a relation. A missing prerequisite means "unassessed", so most of the catalogue cannot yet be unlocked, ordered or connected by any engine.
-- **There is no teaching layer.** The schema has no place for a development, a pedagogical decision, a learner record or a capability vocabulary. The study pages in `library/study/`, the model the owner rejected, were retired on `main` on 20 December.
-- **The documents disagree.** `GLOSSARY.md` defines the frozen node model, and the 29 November statement describes a research plan that ended on 4 December.
+*As of 23 December 2026, counted on the integration branch `claude/inquiry-uniform-fibres`.*
+
+- **The library is large and still growing.** 28,880 atoms in 331 clusters, all of them drafts. By kind: about 5,200 problems with as many solutions, 5,800 proofs, 5,300 statements, 1,900 refuted claims with about as many witnesses, 1,300 examples, 980 comparisons, 850 definitions, 280 techniques.
+- **It is about half ready to be glued.** 14,754 atoms carry an explicit prerequisite and 3,626 carry a relation. A missing prerequisite means "unassessed", so the other half cannot yet be unlocked, ordered or connected by any engine.
+- **There is a first teaching layer.** 35 readings (developments) stand in `library/developments/`, 32 in group theory and 3 in ring theory. Two of the group theory readings have the new form, and iteration 1 converts others.
+- **There is a prototype of the place.** The web app in `web/` shows readings, theorem pages and whiteboards. It keeps a student's work in the browser and nowhere else. Issue 738 lists what it needs to become solid.
+- **Reading books into atoms is suspended** (R5 of the vision). New atoms come from tickets (tracker: issue 740) and from what the readings need.
+- **The work grows by iterations.** How is proposed in [the course of our work](../proposals/course-of-work.md), and what to build in [the atlas](../proposals/mathematics/README.md).
 
 ## The central decision: how a lesson is made without live AI
 
@@ -67,7 +71,7 @@ Three rules go with it.
    The channel is a **change request**: the author of a development or an inquiry tickets the atom to be written or edited, with the place that needs it and the capability it must support. A capable model that did not make the request reviews it before any writing: is the change appropriate to the atom, not only to this one development; does a requested atom already exist under another name; do other open requests ask for the same thing; which developments already show the atom and would be altered by the edit. Early on, while the library is being backfilled anyway, review can be light. It becomes strict once atoms are reviewed and many developments depend on each. The mechanics are being proposed in the level-2 map.
 3. **Go up only when the level below is well oiled.**
 
-The first inquiry is *uniform fibres*: why a quotient in a counting formula means that something was counted the same number of times over every point. It was mapped on 20 December (`level-2-map.md` on the integration branch `claude/inquiry-uniform-fibres`) as eleven developments: five on the spine, three that exist for a connection, three tangents. Its group-theory atoms are written and have had one independent review. Seven developments are being written under tracker issue 535; the three that need linear algebra wait for those atoms. The owner has not ruled on the map.
+The first inquiry is *uniform fibres*: why a quotient in a counting formula means that something was counted the same number of times over every point. It was mapped on 20 December ([level-2-map.md](level-2-map.md)), and its readings are written. The current work is iteration 1: seven readings in group theory, ring theory and linear algebra on the same number over every point. The owner approved their titles on 22 December ([map](maps/iteration-1.md)).
 
 ## Five tracks
 
@@ -75,10 +79,10 @@ Each has its own brief and its own standard. A contributor works on one.
 
 | Track | Makes | State today |
 |---|---|---|
-| **Library** | Atoms, relations, techniques, evidence | In full production; needs the gluing contract above |
-| **Teaching** | Developments, practice ladders, review items, the editorial reference collection | Not started |
-| **The student** | Record of events, capabilities, placement, readiness and blocking, review, the composer of a day | Not started |
-| **The place** | Reader, atom page, map of connections, today, settings outside the lesson | Not started; old study pages to retire |
+| **Library** | Atoms, relations, techniques, evidence | In full production, on tickets. New and edited atoms follow [the contract](../../library/CONTRACT.md); many older ones do not yet |
+| **Teaching** | Developments, practice ladders, review items, the editorial reference collection | 35 readings written; iteration 1 under way. Practice ladders and review items not started |
+| **The student** | Record of events, capabilities, placement, readiness and blocking, review, the composer of a day | Not started, apart from work kept in the browser |
+| **The place** | Reader, atom page, map of connections, today, settings outside the lesson | A prototype of the reader, the theorem page and the whiteboards (`web/`, issue 738) |
 | **Supplement** | MCP server over the same library and record: reading the student's own proofs, unplanned questions, detours | After the core |
 
 ## Stages

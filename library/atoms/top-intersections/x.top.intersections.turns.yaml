@@ -1,0 +1,29 @@
+id: x.top.intersections.turns
+kind: problem
+cluster: top-intersections
+status: draft
+title: How many double points are necessary?
+gist: A closed curve whose tangent turns often must cross itself often.
+body: |-
+  Let $\gamma:\mathbb R\to\mathbb R^2$ be continuously differentiable with the period $1$ and $\gamma'(t)\ne0$ for all $t$. Suppose that $\gamma'(s)$ and $\gamma'(t)$ are linearly independent whenever $\gamma(s)=\gamma(t)$ and $s-t$ is not an integer. Let $m$ be the rotation index of $\gamma$, and let $k$ be the number of pairs $0\le s<t<1$ with $\gamma(s)=\gamma(t)$.
+
+  (a) Show that $k\ge|m|-1$, and that $k\ge1$ if $m=0$.
+
+  (b) Is there a regular homotopy from the circle $e^{2\pi it}$ to the circle $e^{-2\pi it}$?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.self-intersection
+  capability: read
+  reason: Know the formula for the rotation index.
+- atom: top.intersections.whitney-graustein
+  capability: read
+  reason: Know when two closed curves can be deformed into each other.
+exercises:
+- atom: top.intersections.self-intersection
+  capability: apply
+cue: named
+difficulty:
+- idea

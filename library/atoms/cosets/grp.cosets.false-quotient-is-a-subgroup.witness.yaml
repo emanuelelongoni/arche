@@ -32,19 +32,25 @@ parts:
 requires:
 - atom: grp.cosets.false-quotient-is-a-subgroup
   capability: read
-  reason: The claim refuted asks for some subgroup isomorphic to $G/N$, which is weaker than asking for
-    a complement.
+  reason: The claim refuted asks for some subgroup isomorphic to $G/N$, which is weaker than asking for a complement.
 - atom: grp.cosets.eg-quotients-by-centre-d4-q8
   capability: read
   reason: That example computes $Q_8/\lbrace 1, -1 \rbrace$ and finds a four-group.
 - atom: grp.classification.order-up-to-7
   capability: read
-  reason: The list of the nine groups of order at most $7$ is what is checked to see that no smaller group
-    is a witness.
+  reason: The list of the nine groups of order at most $7$ is what is checked to see that no smaller group is a witness.
 - atom: grp.products.complement
   capability: read
-  reason: A complement of $N$ is the subgroup one hopes to find, and the second part says that
-    one would be isomorphic to $G/N$, and that its absence does not exclude another copy of $G/N$.
+  reason: A complement of $N$ is the subgroup one hopes to find, and the second part says that one would be isomorphic to $G/N$, and that its absence does not exclude another copy of $G/N$.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Its only element of order 2 is -1, so it cannot contain the quotient.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Uses the Klein four-group and its three subgroups of order 2.
+- atom: grp.cosets.quotient-of-cyclic
+  capability: apply
+  reason: 'Infinite witness: Z/2Z has order 2.'
 relations:
 - relation: uses
   target: tech.distinguish-by-an-invariant

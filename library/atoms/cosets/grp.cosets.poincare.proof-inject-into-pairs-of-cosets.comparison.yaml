@@ -57,6 +57,12 @@ requires:
 - atom: grp.cosets.index
   capability: read
   reason: The rows, columns and occupied cells of the table are counted by the three indices.
+- atom: grp.cosets.poincare.proof-tower-then-inject
+  capability: read
+  reason: Know the argument by tower then inject that is weighed here.
+- atom: grp.cosets.poincare.proof-inject-into-pairs-of-cosets
+  capability: read
+  reason: Know the argument by inject into pairs of cosets that is weighed here.
 relations:
 - relation: uses
   target: grp.cosets.coset-map-through-a-subgroup

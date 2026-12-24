@@ -1,0 +1,25 @@
+id: ana.hardy.boundary
+kind: statement
+cluster: ana-hardy
+status: draft
+title: Limits along the radii
+gist: Every function in a Hardy space has limits along almost all radii, and these limits determine it.
+body: |-
+  (Fatou, F. Riesz) Let $0<p\le\infty$ and $f\in H^p$.
+
+  (a) For almost every $\zeta\in\mathbb T$ the limit $f^*(\zeta)=\lim_{r\to1}f(r\zeta)$ exists. The function $f^*$ belongs to $L^p(\mathbb T)$, and $\|f^*\|_p=\|f\|_p$. So $f^*=0$ almost everywhere only for $f=0$.
+
+  (b) If $p<\infty$, then $\int|f_r-f^*|^pdm\to0$ for $r\to1$.
+
+  (c) Let $p\ge1$ and $f(z)=\sum_{n\ge0}a_nz^n$. Then $f=P[f^*]$, $\hat f^*(n)=a_n$ for $n\ge0$ and $\hat f^*(n)=0$ for $n<0$. Conversely, let $g\in L^p(\mathbb T)$ with $\hat g(n)=0$ for all $n<0$. Then there is exactly one $f\in H^p$ with $f^*=g$ almost everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.space
+  capability: read
+  reason: Know the spaces for all exponents.
+- atom: ana.hardy.poisson
+  capability: read
+  reason: Know Poisson integrals.

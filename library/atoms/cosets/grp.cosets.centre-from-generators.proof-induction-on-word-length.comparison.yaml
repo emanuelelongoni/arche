@@ -17,3 +17,10 @@ source_proof_group:
 - grp.cosets.centre-from-generators.proof-induction-on-word-length
 references:
 - grp.cosets.normality-on-generators
+requires:
+- atom: grp.cosets.centre-from-generators.proof-centraliser-of-generated-subgroup
+  capability: read
+  reason: Know the argument by centraliser of generated subgroup that is weighed here.
+- atom: grp.cosets.centre-from-generators.proof-induction-on-word-length
+  capability: read
+  reason: Know the argument by induction on word length that is weighed here.

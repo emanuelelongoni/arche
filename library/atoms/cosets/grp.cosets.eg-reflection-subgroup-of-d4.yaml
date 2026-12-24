@@ -16,3 +16,13 @@ source:
   last: 447
 references:
 - grp.cosets.coset-multiplication-well-defined
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Write out the left and right cosets of the subgroup {e, (2 4)}.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The example multiplies cosets through representatives.
+- atom: grp.cosets.coset-multiplication-well-defined
+  capability: apply
+  reason: Predicts the failure, since H is not normal.

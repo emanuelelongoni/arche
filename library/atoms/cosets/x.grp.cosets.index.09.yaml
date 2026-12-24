@@ -16,3 +16,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Both parts are about left transversals.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compute in the symmetry group of the hexagon with the given r and s.

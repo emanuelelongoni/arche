@@ -1,0 +1,35 @@
+{
+  "path": "library/evidence/replays/grp.linear.rotation-groups-of-the-solids.sage.py",
+  "sha256": "aea3b34abbfbf6b5e48f0e5a3fc7ac7621b0ac50173dfd2905d88ae872e669b9",
+  "exit": 0,
+  "output_lines": 14,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 900 sage -python library/evidence/replays/grp.linear.rotation-groups-of-the-solids.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.linear.rotation-groups-of-the-solids",
+    "grp.linear.symmetry-groups-of-the-solids",
+    "grp.linear.false-cube-rotations-faithful-on-face-pairs",
+    "grp.linear.false-cube-rotations-faithful-on-face-pairs.witness",
+    "grp.linear.false-tetrahedron-symmetry-is-a4-times-c2",
+    "grp.linear.false-tetrahedron-symmetry-is-a4-times-c2.witness"
+  ],
+  "scope": "Exhaustive over QQ(sqrt(5)) for the five displayed T,C,O,I,D only. Enumerates orthogonal stabilizers and determinant-one parts, sizes, rotation order multiplicities, inversion, dual equalities and signed permutations. Checks T vertex actions, sign and improper types, C diagonals and face-pair kernel and image, I vertex image isomorphic to A5, five generators and R cycles on I,D, all 20 face sums, tetrahedral 4-cycle and absence of order 4 in A4 x C2. The general statement is not tested, including arbitrary spanning sets, conjugacy and the pole argument.",
+  "output": [
+    "Sage 10.10",
+    "T: Rot 12, Sym 24, orders {1: 1, 2: 3, 3: 8}, -Id in Sym False",
+    "C: Rot 24, Sym 48, orders {1: 1, 2: 9, 3: 8, 4: 6}, -Id in Sym True",
+    "O: Rot 24, Sym 48, orders {1: 1, 2: 9, 3: 8, 4: 6}, -Id in Sym True",
+    "I: Rot 60, Sym 120, orders {1: 1, 2: 15, 3: 20, 5: 24}, -Id in Sym True",
+    "D: Rot 60, Sym 120, orders {1: 1, 2: 15, 3: 20, 5: 24}, -Id in Sym True",
+    "Dual groups coincide for both pairs, cube groups are the signed permutations by determinant",
+    "Faithful T vertices (A4 and S4, det = sign, 6 reflections and 6 improper order 4), C diagonals (S4)",
+    "Icosahedral vertex action faithful with image isomorphic to A5",
+    "D1,D2,D3,C,R generate all 60 rotations, C and R have orders 3 and 5",
+    "R cycles including antipodes match on all 12 and 20 vertices",
+    "20 equilateral triples of side 2 give D by scaled sums",
+    "Face pairs: image S3, kernel {Id,D1,D2,D3} Klein four",
+    "T witness g acts by (1 3 2 4), order 4 absent in A4 x C2"
+  ]
+}

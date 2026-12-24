@@ -17,3 +17,19 @@ references:
 - grp.permutations.alternating-group
 - grp.cosets.false-centre-of-quotient
 - grp.zoo.smallest-nonabelian-group
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: See that no permutation of three points other than e commutes with (1 2) and (1 2 3).
+- atom: grp.permutations.alternating-group
+  capability: apply
+  reason: For three points it is the normal subgroup N of index 2.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centres of S_3 and of D_4.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Its quotient by the half turn is abelian of order 4, which gives the second witness.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: In an abelian group both centres are everything, so the witness needs six elements.

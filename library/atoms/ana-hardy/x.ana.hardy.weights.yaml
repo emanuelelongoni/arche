@@ -1,0 +1,25 @@
+id: x.ana.hardy.weights
+kind: problem
+cluster: ana-hardy
+status: draft
+title: Two weights on the circle
+gist: For one weight the smallest mean squares are computed for each degree, and for another one they come arbitrarily
+  close to zero.
+body: |-
+  (a) Let $n\ge0$. Find the smallest value of $\int_{\mathbb T}|p(\zeta)|^2|1-\zeta|^2dm$ over all polynomials $p$ of degree at most $n$ with $p(0)=1$. Compare the limit for $n\to\infty$ with the theorem of Szegő.
+
+  (b) Show that for every $\varepsilon>0$ there is a polynomial $p$ with $p(0)=1$ whose mean square $\int|p|^2dm$ over the upper half of the circle is smaller than $\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hardy.szego
+  capability: read
+  reason: Know the smallest mean square for a weight.
+exercises:
+- atom: ana.hardy.szego
+  capability: apply
+cue: hinted
+difficulty:
+- idea

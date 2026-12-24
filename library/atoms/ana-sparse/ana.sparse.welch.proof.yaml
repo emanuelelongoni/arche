@@ -1,0 +1,73 @@
+id: ana.sparse.welch.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: Few eigenvalues with a given sum
+gist: The matrix of the products has the trace n but at most m eigenvalues that are not zero, so its entries cannot
+  all be small.
+body: |-
+  *The idea*
+
+  The $m$ eigenvalues of $AA^{\mathsf T}$ have the sum $n$. So the sum of their squares is at least $\frac{n^2}m$. But this sum of squares is also the sum of all $\langle a_i,a_j\rangle^2$.
+
+  *The argument*
+
+  Let $\lambda_1,\ldots,\lambda_m$ be the eigenvalues of the symmetric matrix $B=AA^{\mathsf T}$, and $\mu=\mu(A)$.
+
+  *Step 1.* We have $\sum_k\lambda_k=n$ and $\sum_k\lambda_k^2=\sum_{i,j}\langle a_i,a_j\rangle^2$. In an orthonormal basis of eigenvectors $B$ is diagonal, so the two sums on the left are the traces of $B$ and $B^2$. Now $\operatorname{tr}(AA^{\mathsf T})=\operatorname{tr}(A^{\mathsf T}A)=\sum_i|a_i|^2=n$. In the same way $\operatorname{tr}(AA^{\mathsf T}AA^{\mathsf T})=\operatorname{tr}\bigl((A^{\mathsf T}A)^2\bigr)$, and this is the sum of the squares of the entries of the symmetric matrix $A^{\mathsf T}A$.
+
+  *Step 2.* We have $\frac{n^2}m\le n+n(n-1)\mu^2$, and this is the bound. By [[ana.ineq.cauchy-schwarz]], for the lists $(\lambda_k)$ and $(1,\ldots,1)$, $n^2=\bigl(\sum_k\lambda_k\bigr)^2\le m\sum_k\lambda_k^2$. In the sum of all $\langle a_i,a_j\rangle^2$ the $n$ terms with $i=j$ are $1$, and the $n(n-1)$ others are at most $\mu^2$. Solve for $\mu^2$:
+  $$\mu^2\ge\frac{1}{n-1}\Bigl(\frac nm-1\Bigr)=\frac{n-m}{m(n-1)}.$$
+
+  *Step 3.* Equality holds exactly when (a) and (b) are true. Equality in the bound means equality in both estimates of Step 2. In the second one it means $\langle a_i,a_j\rangle^2=\mu^2$ for all $i\ne j$, which is (a). In the inequality of Cauchy and Schwarz it means that all $\lambda_k$ are equal. Their sum is $n$, so they are all $\frac nm$, and this says $B=\frac nmI$, which is (b). Finally, $\langle Bx,x\rangle=|A^{\mathsf T}x|^2=\sum_i\langle x,a_i\rangle^2$. As $B$ is symmetric, $B=\frac nmI$ holds if and only if $\langle Bx,x\rangle=\frac nm|x|^2$ for all $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.welch
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise the symmetric matrix of size m.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Compare the sum of the eigenvalues with the sum of their squares, with the case of equality.
+- atom: ana.sparse.coherence
+  capability: apply
+  reason: Bound every product of two different columns by the coherence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_k\lambda_k=n$ and $\sum_k\lambda_k^2=\sum_{i,j}\langle a_i,a_j\rangle^2$.
+  title: Two traces
+- id: s2
+  output: We have $\frac{n^2}m\le n+n(n-1)\mu^2$, and this is the bound.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: Equality holds exactly when (a) and (b) are true.
+  title: Equality
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The columns have length $1$.
+  used_in:
+  - s1
+- hypothesis: $n\ge m$.
+  used_in:
+  - s2
+  note: It makes the number under the root at least zero.
+lean:
+  path: lean/Arche/Lessons/Sparse/Welch.lean
+  declaration: Arche.Lessons.Sparse.Welch.welch
+  scope: 'The bound, both directions of the equality case, and the reformulation of condition (b) by the sum of
+    the squares of the products with the columns. As in the text: the eigenvalues of A A^T have the sum n, their
+    squares have the sum of all squared products, then Cauchy and Schwarz. Equality is read off from the losses
+    in the two estimates, which are written as sums of nonnegative terms. The spectral theorem is taken from Mathlib;
+    the coherence is the largest |<a_i,a_j>| with i != j.'

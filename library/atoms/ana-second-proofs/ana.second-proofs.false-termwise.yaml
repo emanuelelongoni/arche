@@ -1,0 +1,21 @@
+id: ana.second-proofs.false-termwise
+kind: refuted-claim
+cluster: ana-second-proofs
+status: draft
+title: May one differentiate a series term by term?
+gist: Uniform convergence says nothing about slopes, so the sum of the derivatives need not be the derivative of
+  the sum.
+body: Let $f_1,f_2,\ldots:\mathbb R\to\mathbb R$ have derivatives of all orders. Suppose that $\sum f_n$ converges
+  uniformly on $\mathbb R$ to a differentiable function $f$ and that $\sum f_n'(x)$ converges for every $x$. Then
+  $f'(x)=\sum f_n'(x)$ for every $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative of a function.
+- atom: ana.integral.uniform-limit
+  capability: read
+  reason: Know uniform convergence.

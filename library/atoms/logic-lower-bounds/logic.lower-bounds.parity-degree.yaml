@@ -1,0 +1,20 @@
+id: logic.lower-bounds.parity-degree
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Parity is far from every polynomial of low degree
+gist: A polynomial of low degree over the field with three elements agrees with the parity at not much more than
+  half of the inputs.
+body: |-
+  (Smolensky) Let $n\ge1$ and $D\ge0$ be integers. Let $P$ be a polynomial of degree at most $D$ in $x_1,\ldots,x_n$ over the field $F=\{0,1,-1\}$. Let $G$ be the set of all $x\in\{0,1\}^n$ at which $P(x)$ is the parity of $x$, which means $1$ if the number of ones in $x$ is odd, and $0$ if it is even. Then
+  $$|G|\le\sum_{0\le i\le\frac n2+D}\binom ni\le2^n\Bigl(\frac12+\frac{D+\frac12}{\sqrt n}\Bigr).$$
+
+  Over the field with two elements this is false: there the parity is the polynomial $x_1+\cdots+x_n$ of degree $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.binomial-theorem
+  capability: read
+  reason: Know the binomial coefficients and their sum.

@@ -1,0 +1,98 @@
+id: top.metrisation.nagata-smirnov.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: One distance for each family
+gist: Each set of the basis gets a function that is positive exactly on it, and in a locally finite family these
+  functions can be added.
+body: |-
+  *The idea*
+
+  With a countable basis one adds up countably many functions with decreasing weights. Here there may be very many functions. But those of one locally finite family can be added without weights, since near each point only finitely many of them are different from $0$.
+
+  *The argument*
+
+  *Step 1.* If the topology of $X$ comes from a metric, then (a), (b) and (c) hold. Points are closed, and small balls have closures in a given neighbourhood. For $m\ge1$ the balls with radius $\frac1m$ cover $X$. By [[top.metrisation.paracompact]] there is a locally finite family $\mathcal B_m$ of open sets that covers $X$ such that each of its members lies in one of these balls. Let $O$ be open, $x\in O$, and choose $m$ with $B\bigl(x,\frac3m\bigr)\subseteq O$. Some $B\in\mathcal B_m$ contains $x$. Two points of $B$ have a distance less than $\frac2m$, so $B\subseteq O$. So the union of the families is a basis.
+
+  Now assume (a), (b) and (c).
+
+  *Step 2.* For every open $W$ there are open sets $U_1,U_2,\ldots$ with $\overline{U_n}\subseteq W$ and $W=\bigcup_nU_n$. Let $U_n$ be the union of all $B\in\mathcal B_n$ with $\overline B\subseteq W$. The family $\mathcal B_n$ is locally finite, so $\overline{U_n}$ is the union of these $\overline B$: a point has a neighbourhood that meets only finitely many $B$, and the closure of a finite union is the union of the closures. So $\overline{U_n}\subseteq W$. By (b) and (c) every $x\in W$ lies in some $B$ from some $\mathcal B_n$ with $\overline B\subseteq W$.
+
+  *Step 3.* $X$ is normal. Let $A$ and $C$ be disjoint closed sets. By Step 2 there are open $U_n$ that cover $A$, with closures disjoint from $C$, and open $V_n$ that cover $C$, with closures disjoint from $A$. Let
+  $$U'_n=U_n\setminus(\overline{V_1}\cup\cdots\cup\overline{V_n}),\qquad V'_n=V_n\setminus(\overline{U_1}\cup\cdots\cup\overline{U_n}).$$
+  These sets are open, the $U'_n$ still cover $A$, and the $V'_n$ cover $C$. For $m\le n$ the set $V'_n$ avoids $U_m$, so $U'_m\cap V'_n=\varnothing$, and for $m\ge n$ the argument is the same. So the union of the $U'_n$ and the union of the $V'_n$ are disjoint.
+
+  *Step 4.* For every open $W$ there is a continuous $f_W:X\to[0,1]$ with $f_W(x)>0$ exactly for $x\in W$. Take $U_n$ as in Step 2. By [[top.dyadic.separator]] there is a continuous $g_n:X\to[0,1]$ that is $1$ on $\overline{U_n}$ and $0$ outside $W$. Let $f_W=\sum_n2^{-n}g_n$. The sum converges uniformly, so $f_W$ is continuous.
+
+  *Step 5.* The following formula defines a metric on $X$, and $y\mapsto d(x,y)$ is continuous for every $x\in X$:
+  $$d(x,y)=\sum_{n\ge1}2^{-n}\min\bigl(1,d_n(x,y)\bigr),\qquad d_n(x,y)=\sum_{B\in\mathcal B_n}|f_B(x)-f_B(y)|.$$
+  Fix $x$, and let $y_0\in X$. Some neighbourhood of $y_0$ meets only finitely many $B\in\mathcal B_n$, and $x$ lies in only finitely many. So for $y$ in this neighbourhood $d_n(x,y)$ is a sum of a fixed finite number of terms, and it is continuous in $y$. The sum for $d$ converges uniformly. Symmetry is clear, and the triangle inequality holds for each $d_n$, for $\min(1,d_n)$, and for $d$. Let $x\ne y$. By (a) and (c) there is $B$ in some $\mathcal B_n$ with $x\in B$ and $y\notin B$. So $f_B(x)>0=f_B(y)$, and $d(x,y)>0$.
+
+  *Step 6.* The metric $d$ defines the topology of $X$. By Step 5 the balls of $d$ are open in $X$. Conversely let $O$ be open and $x\in O$. Choose $n$ and $B\in\mathcal B_n$ with $x\in B\subseteq O$, and let $r=f_B(x)$, so $0<r\le1$. If $d(x,y)<2^{-n}r$, then $d_n(x,y)<r$, so $|f_B(x)-f_B(y)|<f_B(x)$. Hence $f_B(y)>0$ and $y\in B$. So $O$ contains a ball around $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.nagata-smirnov
+requires:
+- atom: top.dyadic.separator
+  capability: apply
+  reason: Find functions that separate closed sets once the space is known to be normal.
+- atom: top.metrisation.paracompact
+  capability: apply
+  reason: Refine the covering by small balls to a locally finite one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the topology of $X$ comes from a metric, then (a), (b) and (c) hold.
+  title: A metric space has the three properties
+- id: s2
+  output: For every open $W$ there are open sets $U_1,U_2,\ldots$ with $\overline{U_n}\subseteq W$ and $W=\bigcup_nU_n$.
+  title: Open sets are unions of countably many closures
+- id: s3
+  output: $X$ is normal.
+  title: The space is normal
+  after:
+  - s2
+- id: s4
+  output: For every open $W$ there is a continuous $f_W:X\to[0,1]$ with $f_W(x)>0$ exactly for $x\in W$.
+  title: Functions that are positive on a given open set
+  after:
+  - s2
+  - s3
+- id: s5
+  output: 'The following formula defines a metric on $X$, and $y\mapsto d(x,y)$ is continuous for every $x\in X$:
+    $d(x,y)=\sum_{n\ge1}2^{-n}\min\bigl(1,d_n(x,y)\bigr),\qquad d_n(x,y)=\sum_{B\in\mathcal B_n}|f_B(x)-f_B(y)|$.'
+  title: The metric
+  after:
+  - s4
+- id: s6
+  output: The metric $d$ defines the topology of $X$.
+  title: The topology
+  after:
+  - s4
+  - s5
+hypotheses:
+- hypothesis: Points are closed.
+  used_in:
+  - s5
+- hypothesis: The space is regular.
+  used_in:
+  - s2
+- hypothesis: The families $\mathcal B_n$ are locally finite, and their union is a basis.
+  used_in:
+  - s2
+  - s5
+  - s6
+lean:
+  path: lean/Arche/Lessons/Metrisation/NagataSmirnov.lean
+  declaration: Arche.Lessons.Metrisation.NagataSmirnov.nagataSmirnov
+  scope: 'Both directions for every topological space, with a metric whose topology is the given one. The six steps
+    are those of the text: the certified theorem on paracompactness refines the coverings by balls, normality comes
+    from countably many layers, and the metric is the weighted sum of the distances of the single families. The
+    families are sets of open sets counted from 0, so the weights are shifted by one; Urysohn''s lemma is cited
+    from Mathlib.'

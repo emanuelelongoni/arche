@@ -30,7 +30,7 @@ body: |-
 
   *Step 5.* If $\mathrm{PA}\vdash\forall x\,\exists y\,g(x,y)=0$, there are a primitive recursive $F\in\mathcal F$ and $m,r\in\mathbb N$ such that for every $n$
   $$F,n\vdash^{\omega+m}_r\{\exists y\,g(\overline n,y)=0\}.$$
-  We go through the translation in the proof of [[logic.proof-theory.gentzen]]. In the finite derivation of the sequent that it uses, finitely many terms $t$ occur in rules for $\exists$. Their values are primitive recursive functions of the numbers that replace the parameters. So they are bounded by $F(k)$, where $F$ is a suitable primitive recursive function in $\mathcal F$ and $k$ is the greatest of these numbers. A parameter that is replaced by $0$ does not change $k$. When the derivation passes a rule for $\forall$ from below to above, $k$ becomes $\max(k,n)$ as required. The heights are finite numbers bounded by a constant, and for a finite ordinal $h$ we have $N(h)=h$. In the derivation of an induction axiom the premise for $n$ has a height $2k_0+2n$ with the constant rank $k_0$, and the numbers named in it are smaller than $n$. So the conditions hold with a bound $F(x)\ge2x+c$. Finally $N(\omega+m)=2+m$. We take $F$ so large that all conditions hold. So $F,0\vdash^{\omega+m}_r\{\forall x\,\exists y\,g(x,y)=0\}$, and the second step gives the claim.
+  We go through the translation in the proof of [[logic.proof-theory.gentzen]]. In the finite derivation of the sequent that it uses, finitely many terms $t$ occur in rules for $\exists$. Their values are primitive recursive functions of the numbers that replace the parameters. So they are bounded by $F(k)$, where $F$ is a suitable primitive recursive function in $\mathcal F$ and $k$ is the greatest of these numbers. A parameter that is replaced by $0$ does not change $k$. When the derivation passes a rule for $\forall$ from below to above, $k$ becomes $\max(k,n)$ as required. The heights are finite numbers bounded by a constant, and for a finite ordinal $h$ we have $N(h)=h$. In the derivation of an induction axiom the premise for $n$ has a height $2k_0+2n$ with the constant rank $k_0$, and each number named in it is smaller than $n$ or was brought in by another rule for $\forall$ below it, so it is at most the current $k$. So the conditions hold with a bound $F(x)\ge2x+c$. Finally $N(\omega+m)=2+m$. We take $F$ so large that all conditions hold. So $F,0\vdash^{\omega+m}_r\{\forall x\,\exists y\,g(x,y)=0\}$, and the second step gives the claim.
 
   *Step 6.* Let $F^{(0)}=F$, $\alpha_0=\omega+m$, $F^{(i+1)}=(F^{(i)})_{\alpha_i}$ and $\alpha_{i+1}=\omega^{\alpha_i}$. Then for every $n$ there is $y\le F^{(r)}(n)$ with $g(n,y)=0$. By the fourth step, applied $r$ times, $F^{(r)},n\vdash^{\alpha_r}_0\{\exists y\,g(\overline n,y)=0\}$. Consider more generally a derivation $H,n\vdash^\alpha_0\Gamma$, where $\Gamma$ consists of $\exists y\,g(\overline n,y)=0$ and of equations $g(\overline n,\overline y)=0$ with $y\le H(n)$. There are no cuts, so only two cases are possible: $\Gamma$ contains a true equation, and then we are done; or there is a premise in which another equation of this form is added. By induction on $\alpha$ the claim follows.
 
@@ -134,3 +134,11 @@ hypotheses:
 - hypothesis: PA proves that for every x there is y with g(x,y) = 0
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/OrdinalsAndArithmetic/ProvablyTotal.lean
+  declaration: Arche.Lessons.OrdinalsAndArithmetic.ProvablyTotal.provablyTotal
+  scope: 'The full statement, from a proof in PA of ∀x∃y g(x,y)=0 to the bound E(β,n), by the nine steps of the
+    prose: derivations with a bound F and an account k, the functions F_α, the reading of the example, and the comparison
+    with E. The rules, the removal of one cut and the translation are shared with the certificate of Gentzen''s
+    theorem through a parameter for the side conditions. The primitive recursive functions are bounded by Ackermann''s
+    function with Mathlib''s theorem, which the prose cites. The finite derivation may contain cuts.'

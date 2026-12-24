@@ -80,7 +80,7 @@ steps:
 - id: s4
   output: Let $a\ge2$, $n\ge1$ and $x,y\in\mathbb N$, and suppose that there are $u,v,s,t,b\in\mathbb N$ with $b\ge2$,
     $v\ge1$ and
-  title: Seven conditions determine the index
+  title: Conditions that determine the index
   after:
   - s1
   - s2
@@ -103,3 +103,12 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/Pell.lean
+  declaration: Arche.Lessons.MachinesAndEquations.Pell.cert
+  scope: The relation z = x^y on ℕ^3 is Diophantine (with 0^0 = 1), and so are x = x_n(a) and y = y_n(a) for a ≥
+    2, with the equation for the powers of a + √(a²-1) proved over the reals. All six steps are followed with the
+    same conditions and the same choice of u, v, s, t, b and of a, p, q. Mathlib supplies only the definition of
+    Diophantine sets and the rules for combining them, not its version of the theorem and none of its lemmas on
+    Pell's equation; the cited list of all solutions is proved in the file by descent. In step 2 the congruences
+    modulo y_n² and y_n³ are proved by induction on k in place of the binomial formula.

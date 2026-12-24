@@ -31,7 +31,7 @@ body: |-
 
   The first two are clear. As $Q$ is a power of $2$, the relation $\preceq$ can be checked for each digit in base $Q$ separately. In the third condition the digits are $r_{j,t}+B-1$, which is at least $B$ exactly if $r_{j,t}\ge1$, and is smaller than $2B$. The fourth and the fifth say in which line the machine is at time $t+1$. Here $l_{i,s}=0$ for $i<l$, so no digit is lost at the end. The sixth says how the contents change. At time $s$ nothing changes any more, which gives the term $e_jQ^{s+1}$.
 
-  *Step 3.* Conversely, let numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions. Then the machine started with $x$ stops after $s$ steps. By the first condition $I=\sum_{t\le s}Q^t$. By the second and third all numbers $R_j,L_i,P_j,T_j$ and $D_i$ have only digits at the places $0,\ldots,s$ in base $Q$. The digits $r_{j,t}$ of $R_j$ are smaller than $B$, and the digits $l_{i,t}$, $p_{j,t}$, $d_{i,t}$ of $L_i,P_j,D_i$ are $0$ or $1$. As $l<Q$, the digits of $L_1+\cdots+L_l$ are the sums of the digits. So for each $t$ exactly one $l_{i,t}$ is $1$. At $t=0$ this is $i=1$, at $t=s$ it is $i=l$, and at no other time it is $l$. Comparing digits in the third condition, where $r_{j,t}+B-1<Q$ and $Bp_{j,t}+(\text{digit of }T_j)<Q$, shows that $p_{j,t}=1$ exactly if $r_{j,t}\ge1$. By the fifth condition $d_{i,t}\le l_{i,t}$ and $d_{i,t}\le p_{j,t}$, and $l_{i,t}+p_{j,t}-d_{i,t}\le1$. So $d_{i,t}=l_{i,t}p_{j,t}$.
+  *Step 3.* Conversely, let numbers $s,B,Q,I,R_j,L_i,P_j,T_j,D_i,e_j$ satisfy the six conditions. Then the machine started with $x$ stops after $s$ steps. By the first condition $I=\sum_{t\le s}Q^t$. By the second, third and fifth all numbers $R_j,L_i,P_j,T_j$ and $D_i$ have only digits at the places $0,\ldots,s$ in base $Q$. The digits $r_{j,t}$ of $R_j$ are smaller than $B$, and the digits $l_{i,t}$, $p_{j,t}$, $d_{i,t}$ of $L_i,P_j,D_i$ are $0$ or $1$. As $l<Q$, the digits of $L_1+\cdots+L_l$ are the sums of the digits. So for each $t$ exactly one $l_{i,t}$ is $1$. At $t=0$ this is $i=1$, at $t=s$ it is $i=l$, and at no other time it is $l$. Comparing digits in the third condition, where $r_{j,t}+B-1<Q$ and $Bp_{j,t}+(\text{digit of }T_j)<Q$, shows that $p_{j,t}=1$ exactly if $r_{j,t}\ge1$. By the fifth condition $d_{i,t}\le l_{i,t}$ and $d_{i,t}\le p_{j,t}$, and $l_{i,t}+p_{j,t}-d_{i,t}\le1$. So $d_{i,t}=l_{i,t}p_{j,t}$.
 
   We show by induction on $t$ that at time $t$ the machine is in the line $i$ with $l_{i,t}=1$ and has the contents $r_{j,t}$. The sixth condition gives $r_{j,0}=x_j$, since all other terms are divisible by $Q$ and both numbers are smaller than $Q$. So the claim holds for $t=0$. Let it hold for $t<s$. Conditions 4 and 5 give the line at time $t+1$: if $l_{i,t}=1$ for a line $R_j+1\to a$, then $l_{a,t+1}=1$, and for a line $R_j-1\to a\mid b$ it is $l_{a,t+1}=1$ if $r_{j,t}>0$ and $l_{b,t+1}=1$ otherwise. In the bracket of the sixth condition the digit at the place $t$ is $r_{j,t}+\sum_il_{i,t}-\sum_{i'}d_{i',t}$. At most one term of the two sums is not $0$, and $d_{i',t}=1$ only if $r_{j,t}\ge1$. So this number lies between $0$ and $B<Q$, and it is the digit indeed. Comparing the digits at the place $t+1\leq s$ on both sides gives $r_{j,t+1}=r_{j,t}+\sum_il_{i,t}-\sum_{i'}d_{i',t}$. This is the content at time $t+1$. So the machine is in the last line at time $s$.
 
@@ -100,3 +100,14 @@ hypotheses:
   used_in:
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/MachinesAndEquations/ListableDiophantine.lean
+  declaration: Arche.Lessons.MachinesAndEquations.ListableDiophantine.cert
+  scope: 'The full statement: S ⊆ ℕ is listable exactly if it is Diophantine; some polynomial P has no algorithm
+    that decides for every x whether P(x,y) = 0 has a solution y in ℕ; and no algorithm decides for every polynomial
+    with integer coefficients, given as a finite list of terms, whether it has a zero in natural numbers, or in
+    whole numbers. Step 1 (Lucas, the binomial coefficient as a digit) is in Digits.lean, steps 2 and 3 with the
+    six conditions are in Conditions.lean, steps 4 and 5 in this file. The powers come from the certificate of logic.diagonal.exponential-diophantine.proof,
+    Lucas'' theorem from Mathlib. In the sixth condition the subtracted sum stands on the other side, and the assumption
+    l ≥ 2 is not needed. For the last two claims x is put into the polynomial P² + (v₀ - x)². The remarks, which
+    the prose only quotes, are not formalised.'

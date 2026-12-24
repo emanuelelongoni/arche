@@ -5,6 +5,17 @@ import Arche.Lessons.IntervalAndLattices.FirstDoubling
 import Arche.Lessons.IntervalAndLattices.Kneading
 import Arche.Lessons.IntervalAndLattices.Mahler
 import Arche.Lessons.IntervalAndLattices.PeriodDoubling
+import Arche.Lessons.MachinesAndEquations.Grammars
+import Arche.Lessons.MachinesAndEquations.ListableDiophantine
+import Arche.Lessons.MachinesAndEquations.Matrices
+import Arche.Lessons.MachinesAndEquations.Pell
+import Arche.Lessons.MachinesAndEquations.Post
+import Arche.Lessons.MachinesAndEquations.RegisterMachine
+import Arche.Lessons.MachinesAndEquations.Rewriting
+import Arche.Lessons.OrdinalsAndArithmetic.Gentzen
+import Arche.Lessons.OrdinalsAndArithmetic.GoodsteinLength
+import Arche.Lessons.OrdinalsAndArithmetic.GoodsteinUnprovable
+import Arche.Lessons.OrdinalsAndArithmetic.ProvablyTotal
 import Arche.Lessons.SmallDivisors.BoettcherMain
 import Arche.Lessons.SmallDivisors.Cremer
 import Arche.Lessons.SmallDivisors.Mandelbrot

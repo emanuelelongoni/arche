@@ -1,0 +1,26 @@
+id: grp.hyperbolic.boundary-compact
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: The boundary of a group is compact
+gist: In a hyperbolic group every sequence that leaves all finite sets has a part that converges to a point of the
+  boundary.
+body: |-
+  Let $G$ be a hyperbolic group, with the word metric of a finite generating set.
+
+  (a) Every sequence of pairwise different elements of $G$ has a subsequence that converges to infinity.
+
+  (b) Every sequence in $\partial G$ has a subsequence that converges in $\partial G$.
+
+  (c) $\partial G$ is empty if and only if $G$ is finite.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.boundary-topology
+  capability: read
+  reason: Know convergence in the boundary.
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know hyperbolic groups.

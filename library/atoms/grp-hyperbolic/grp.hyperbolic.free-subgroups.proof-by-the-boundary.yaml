@@ -1,0 +1,71 @@
+id: grp.hyperbolic.free-subgroups.proof-by-the-boundary
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Ping-pong at infinity
+gist: Two elements without common powers have four different limits, and high powers play ping-pong with neighbourhoods
+  of these points.
+body: |-
+  *The idea*
+
+  Let $G$ act on its boundary. Near the limits of $g$ is one side of the table, near the limits of $h$ the other one.
+
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic.
+
+  *Step 1.* Under the assumption of (a) the points $g^+,g^-,h^+,h^-$ are different. By [[grp.hyperbolic.north-south]] $g^+\ne g^-$ and $h^+\ne h^-$. If one of the first two were one of the last two, there would be $i,j\ne0$ with $g^i=h^j$ by part (b) of [[grp.hyperbolic.fixed-points]].
+
+  *Step 2.* There is $N$ such that for all $m,n\ge N$ the elements $g^m$ and $h^n$ are a basis of a free subgroup. By the first step the four numbers $(g^\pm|h^\pm)$ are finite. Let $r$ be their maximum plus $\delta$, and
+  $$A=\{\zeta\in\partial G:(\zeta|g^+)>r\text{ or }(\zeta|g^-)>r\},\qquad B=\{\zeta\in\partial G:(\zeta|h^+)>r\text{ or }(\zeta|h^-)>r\}.$$
+  They are not empty, since $g^+\in A$ and $h^+\in B$. If $\zeta\in A\cap B$, then $(g^\pm|h^\pm)>r-\delta$ for one choice of the signs, by part (a) of [[grp.hyperbolic.boundary-topology]], and this is false. Choose $N$ so large that part (b) of [[grp.hyperbolic.north-south]] holds with $r+1$ in place of $r$ for each of the elements $g,g^{-1},h,h^{-1}$ and all exponents that are at least $N$. Let $m\ge N$, $k\ne0$ and $\zeta\in B$. Then $\zeta\notin A$, so $(\zeta|g^-)\le r$ and $(\zeta|g^+)\le r$. If $k>0$, then $(g^{mk}\zeta|g^+)\ge r+1$, and if $k<0$, then $(g^{mk}\zeta|g^-)\ge r+1$. So $(g^m)^k\zeta\in A$. In the same way $(h^n)^kA\subseteq B$ for $n\ge N$ and $k\ne0$. By part 1 of [[grp.free.ping-pong]] the homomorphism from the free group with the basis $x,y$ to $G$ with $x\mapsto g^m$, $y\mapsto h^n$ is injective. This proves (a).
+
+  *Step 3.* Part (b) holds. Let $G$ be infinite. By part (c) of [[grp.hyperbolic.cone-types]] there is $g\in G$ of infinite order. If $E(g)=G$, the powers of $g$ have finite index in $G$ by [[grp.hyperbolic.centralisers]]. Otherwise let $x\in G\setminus E(g)$ and $h=xgx^{-1}$. By part (c) of [[grp.hyperbolic.fixed-points]] $h^+=xg^+$ is not a limit of $g$. So by part (b) there $g^i=h^j$ holds for no $i,j\ne0$, and then only for $i=j=0$, since $g$ and $h$ have infinite order. Now (a) applies to $g$ and $h$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.free-subgroups
+requires:
+- atom: grp.hyperbolic.north-south
+  capability: apply
+  reason: High powers move everything outside a neighbourhood of one limit near the other.
+- atom: grp.hyperbolic.fixed-points
+  capability: apply
+  reason: Elements without common powers have no common limit.
+- atom: grp.hyperbolic.boundary-topology
+  capability: apply
+  reason: The inequality for products at infinity makes the sets disjoint.
+- atom: grp.free.ping-pong
+  capability: apply
+  reason: Two sets that are exchanged by all powers give a free group.
+- atom: grp.hyperbolic.cone-types
+  capability: apply
+  reason: An infinite hyperbolic group has an element of infinite order.
+- atom: grp.hyperbolic.centralisers
+  capability: apply
+  reason: The powers of an element have finite index in the group E(g).
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Under the assumption of (a) the points $g^+,g^-,h^+,h^-$ are different.
+  title: Four points
+- id: s2
+  output: There is $N$ such that for all $m,n\ge N$ the elements $g^m$ and $h^n$ are a basis of a free subgroup.
+  title: The game
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: All groups
+  after:
+  - s2
+hypotheses:
+- hypothesis: $g^i=h^j$ holds only for $i=j=0$
+  used_in:
+  - s1
+  note: Otherwise the powers with these exponents commute.

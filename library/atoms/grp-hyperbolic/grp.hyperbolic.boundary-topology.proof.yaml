@@ -1,0 +1,50 @@
+id: grp.hyperbolic.boundary-topology.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: The product of two points at infinity
+gist: Up to a bounded error it does not matter with which sequences one calculates, and the inequality for four
+  points survives in the limit.
+body: |-
+  *The argument*
+
+  We omit the base point $w$ where it is fixed.
+
+  *Step 1.* Part (a) holds. Let $(x_i),(x_i')$ belong to $\xi$ and $(y_j),(y_j')$ to $\eta$. From $(x_i|x_k')\ge\min((x_i|x_k),(x_k|x_k'))-\delta$ we see that $(x_i|x'_k)\to\infty$ for $i,k\to\infty$, and in the same way $(y_l'|y_j)\to\infty$. So for each $R$ there is $n$ such that for $i,j,k,l\ge n$ part (b) of [[grp.hyperbolic.chains]], applied to $x_i,x_k',y_l',y_j$, gives
+  $$(x_i|y_j)\ge\min\bigl(R,(x_k'|y_l')\bigr)-2\delta.$$
+  So $\liminf(x_i|y_j)\ge\min(R,\limsup(x_k'|y_l'))-2\delta$ for all $R$. Take the infimum over $(x_i)$ and $(y_j)$. This gives the third inequality for $(x_k')$ and $(y_l')$. The other two are clear. If $\xi=\eta$, then $(x_i|y_j)\to\infty$ for all such sequences, as we have just seen for $x_i$ and $x_k'$, so $(\xi|\eta)=\infty$. If $(\xi|\eta)=\infty$, then $(x_i|y_i)\to\infty$, and $\xi=\eta$. Finally let $(x_i)$ belong to $\xi$, $(y_j)$ to $\eta$ and $(z_k)$ to $\zeta$. In $(x_i|z_k)\ge\min((x_i|y_j),(y_j|z_k))-\delta$ the lower limit of the right side for $i,j,k\to\infty$ is at least $\min((\xi|\eta),(\eta|\zeta))-\delta$. So this holds for the lower limit of the left side too. Take the infimum over $(x_i)$ and $(z_k)$.
+
+  *Step 2.* Part (b) holds. Unions of open sets are open, and so are intersections of two, since $N_r(\xi)\cap N_s(\xi)=N_{\max(r,s)}(\xi)$. By $|(x|y)_w-(x|y)_{w'}|\le d(w,w')$ we have $|(\xi|\eta)_w-(\xi|\eta)_{w'}|\le d(w,w')$ if these numbers are finite, and both are infinite if one is. So $w$ and $w'$ give the same open sets. Let $V$ be the set of all $\eta$ for which there is $s$ with $N_s(\eta)\subseteq N_r(\xi)$. Then $\xi\in V$, and $V\subseteq N_r(\xi)$, since $\eta\in N_s(\eta)$. The set $V$ is open: let $N_s(\eta)\subseteq N_r(\xi)$ and $\zeta\in N_{s+\delta}(\eta)$. For $\omega\in N_{s+\delta}(\zeta)$ we have $(\eta|\omega)\ge\min((\eta|\zeta),(\zeta|\omega))-\delta>s$. So $N_{s+\delta}(\zeta)\subseteq N_s(\eta)\subseteq N_r(\xi)$ and $\zeta\in V$. This shows $N_{s+\delta}(\eta)\subseteq V$. So $N_r(\xi)$ is a neighbourhood of $\xi$. Now let $\xi\ne\eta$ and $r=(\xi|\eta)+\delta$, which is finite. If $\zeta\in N_r(\xi)\cap N_r(\eta)$, then $(\xi|\eta)\ge\min((\xi|\zeta),(\zeta|\eta))-\delta>r-\delta$, which is false. So $\xi$ and $\eta$ have disjoint neighbourhoods. The claim on sequences follows, since the $N_r(\xi)$ are neighbourhoods of $\xi$ and every neighbourhood of $\xi$ contains one of them.
+
+  *Step 3.* Part (c) holds. We have $(\varphi(x)|\varphi(y))_{\varphi(w)}=(x|y)_w$. Convergence to infinity and equivalence do not depend on the base point. So $\varphi\xi$ is well defined, and $(\varphi\xi|\varphi\eta)_{\varphi(w)}=(\xi|\eta)_w$. So $\varphi$ maps the sets $N_r(\xi)$ for $w$ onto the sets $N_r(\varphi\xi)$ for $\varphi(w)$. By the second step $\xi\mapsto\varphi\xi$ is continuous, and so is the inverse map, which belongs to $\varphi^{-1}$. The rules of an action hold for the sequences and so for the classes. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.boundary-topology
+requires:
+- atom: grp.hyperbolic.boundary
+  capability: apply
+  reason: Equivalent sequences have products that tend to infinity, and a change of the base point changes products
+    by a bounded amount.
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: Compare two pairs of sequences by a chain with three links.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The product
+- id: s2
+  output: Part (b) holds.
+  title: The topology
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Isometries
+  after:
+  - s1
+  - s2

@@ -1,0 +1,53 @@
+id: x.grp.hyperbolic.shift.solution
+kind: solution
+cluster: grp-hyperbolic
+status: draft
+title: Count the letters that cancel
+gist: The power first has to cancel the letters that a word shares with the south pole, and then to write as many
+  letters of the north pole.
+body: |-
+  *The answer*
+
+  $g^+=abbb\ldots$ and $g^-=ab^{-1}b^{-1}b^{-1}\ldots$, and $(\xi|\eta)$ is the length of the longest common beginning. The least number is $N=2r-2$.
+
+  *The argument*
+
+  *Step 1.* We have $g^+=abbb\ldots$ and $g^-=ab^{-1}b^{-1}\ldots$, and $(\xi|\eta)$ is the length of the longest common beginning of the two infinite words. By [[grp.hyperbolic.free]] $F$ is $0$-hyperbolic, and $(x|y)_e$ is the length of the longest common beginning of the reduced words of $x$ and $y$. By part (a) of [[grp.hyperbolic.boundary-topology]] with $\delta=0$ one can calculate $(\xi|\eta)$ with the beginnings of the two infinite words. If the words are different, the product of long beginnings is the length of the common beginning. The reduced word of $g^n$ is $ab^na^{-1}$. For $n\ge0$ it has the first $n+1$ letters in common with $abbb\ldots$, so the sequence $(g^n)$ is equivalent to the sequence of the beginnings of this word. The same holds for $g^{-1}$ and $ab^{-1}b^{-1}\ldots$.
+
+  *Step 2.* If $n\ge2r-2$ and $(\xi|g^-)\le r$, then $(g^n\xi|g^+)\ge r$. Let $s=(\xi|g^-)\le r$. As $r\ge2$, we have $n\ge r$. The word $g^{-n}=ab^{-n}a^{-1}$ has the first $n+1>s$ letters in common with $g^-$. So each long beginning $x$ of $\xi$ satisfies $(x|g^{-n})=s$. As $|g^n|=n+2$, we get as in [[grp.hyperbolic.north-south]]
+  $$(g^nx|g^n)=|g^n|-(x|g^{-n})=n+2-s\ge n+2-r\ge r.$$
+  Also $(g^n|g^k)=n+1\ge r$ for $k>n$. So $(g^nx|g^k)\ge r$.
+
+  *Step 3.* For $n=2r-3$ there is $\xi$ with $(\xi|g^-)=r$ and $(g^n\xi|g^+)=r-1$. Let $\xi=ab^{-(r-1)}aaa\ldots$ It has the first $r$ letters in common with $g^-$. We have $g^n\xi=ab^na^{-1}ab^{-(r-1)}aaa\ldots=ab^{r-2}aaa\ldots$, and this has the first $r-1$ letters in common with $g^+$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.hyperbolic.shift
+requires:
+- atom: grp.hyperbolic.free
+  capability: apply
+  reason: Products are lengths of common beginnings.
+- atom: grp.hyperbolic.boundary-topology
+  capability: apply
+  reason: With the constant zero every choice of sequences gives the product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $g^+=abbb\ldots$ and $g^-=ab^{-1}b^{-1}\ldots$, and $(\xi|\eta)$ is the length of the longest
+    common beginning of the two infinite words.
+  title: The words
+- id: s2
+  output: If $n\ge2r-2$ and $(\xi|g^-)\le r$, then $(g^n\xi|g^+)\ge r$.
+  title: Enough steps
+  after:
+  - s1
+- id: s3
+  output: For $n=2r-3$ there is $\xi$ with $(\xi|g^-)=r$ and $(g^n\xi|g^+)=r-1$.
+  title: One step less
+  after:
+  - s1

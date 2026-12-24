@@ -1,0 +1,63 @@
+id: grp.hyperbolic.boundary-compact.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: Geodesics with a common beginning
+gist: Among infinitely many geodesics from the identity infinitely many begin in the same way, because balls are
+  finite.
+body: |-
+  *The argument*
+
+  Let the word metric be $\delta$-hyperbolic, and write $(x|y)$ for $(x|y)_e$.
+
+  *Step 1.* Let $(g_i)$ be a sequence in $G$ with $|g_i|\to\infty$; then there are a subsequence, again called $(g_i)$, and elements $h_0,h_1,\ldots$ of $G$ with $(h_m|h_n)=\min(m,n)$ for all $m,n$, and with $(g_i|h_n)=n$ for each $n$ and all but finitely many $i$. Choose a geodesic from $e$ to $g_i$ and let $g_i(n)$ be its point with $|g_i(n)|=n$, for $0\le n\le|g_i|$. There are only finitely many elements with $|h|=n$. So there is a subsequence for which $g_i(1)$ is the same for all $i$, from this one a subsequence for which $g_i(2)$ is the same for all $i$, and so on. Take the $i$-th member of the $i$-th subsequence. For the new sequence there is $h_n$ for each $n$ such that $g_i(n)=h_n$ for all but finitely many $i$. For $m\le n$ the points $h_m$ and $h_n$ lie on one geodesic from $e$, so $d(h_m,h_n)=n-m$ and $(h_m|h_n)=m$. In the same way $(g_i|h_n)=\frac12(|g_i|+n-(|g_i|-n))=n$ if $g_i(n)=h_n$.
+
+  *Step 2.* Part (a) holds. Let the $g_i$ be pairwise different. As balls are finite, $|g_i|\to\infty$. Take the subsequence of the first step. For each $n$ and all but finitely many $i,j$ we have $(g_i|g_j)\ge\min((g_i|h_n),(h_n|g_j))-\delta=n-\delta$.
+
+  *Step 3.* Part (b) holds. Let $(x^{(i)}_l)_l$ be a sequence in the class $\xi_i$. For each $i$ there is $k_i$ with $(x^{(i)}_k|x^{(i)}_l)\ge i$ for all $k,l\ge k_i$. Let $g_i=x^{(i)}_{k_i}$. Then $|g_i|\ge i$. Take a subsequence and the $h_n$ as in the first step. The sequence $(h_m)$ converges to infinity. Let $\eta$ be its class. Let $n\ge0$. For all but finitely many $i$, for all $l\ge k_i$ and $m\ge n$ part (b) of [[grp.hyperbolic.chains]] gives
+  $$(x^{(i)}_l|h_m)\ge\min\bigl((x^{(i)}_l|g_i),(g_i|h_n),(h_n|h_m)\bigr)-2\delta\ge n-2\delta.$$
+  So by part (a) of [[grp.hyperbolic.boundary-topology]] $(\xi_i|\eta)\ge n-4\delta$ for these $i$. So $\xi_i\to\eta$.
+
+  *Step 4.* Part (c) holds. If $G$ is infinite, it contains a sequence of pairwise different elements, and by the second step some sequence converges to infinity. If $G$ is finite, the numbers $(x|y)$ are bounded, and no sequence converges to infinity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.boundary-compact
+requires:
+- atom: grp.hyperbolic.boundary-topology
+  capability: apply
+  reason: Products of points at infinity can be calculated with any sequences up to a bounded error.
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: Compare products along a chain with three links.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $(g_i)$ be a sequence in $G$ with $|g_i|\to\infty$; then there are a subsequence, again called $(g_i)$,
+    and elements $h_0,h_1,\ldots$ of $G$ with $(h_m|h_n)=\min(m,n)$ for all $m,n$, and with $(g_i|h_n)=n$ for each
+    $n$ and all but finitely many $i$.
+  title: A geodesic in the limit
+- id: s2
+  output: Part (a) holds.
+  title: Sequences in the group
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Sequences in the boundary
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: The empty boundary
+  after:
+  - s2
+hypotheses:
+- hypothesis: The balls in $G$ are finite
+  used_in:
+  - s1
+  note: In a tree in which one point has infinitely many neighbours there are infinitely many directions, and no
+    convergent subsequence.

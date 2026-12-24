@@ -1,0 +1,29 @@
+id: grp.hyperbolic.north-south
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: From the south pole to the north pole
+gist: The powers of an element of infinite order move all points at infinity towards one of its two limits, except
+  for the other limit.
+body: |-
+  Let $G$ be a hyperbolic group with the word metric of a finite generating set, and write $(\xi|\eta)$ for $(\xi|\eta)_e$. Let $g\in G$ have infinite order.
+
+  (a) The sequences $(g^n)_{n\ge1}$ and $(g^{-n})_{n\ge1}$ converge to infinity. Their classes $g^+$ and $g^-$ are different, and $g\,g^+=g^+$ and $g\,g^-=g^-$.
+
+  (b) For each $r\ge0$ there is $N$ such that for all $n\ge N$ and all $\xi\in\partial G$
+  $$(\xi|g^-)\le r\quad\Longrightarrow\quad(g^n\xi|g^+)\ge r.$$
+
+  (c) If $U$ is a neighbourhood of $g^+$ and $V$ one of $g^-$, then $g^n(\partial G\setminus V)\subseteq U$ for all large $n$. In particular $g^n\xi\to g^+$ for each $\xi\ne g^-$.
+
+  For $g^{-1}$ the points $g^+$ and $g^-$ exchange their roles.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.boundary-topology
+  capability: read
+  reason: Know the action of a group on the boundary and its topology.
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know hyperbolic groups.

@@ -23,6 +23,9 @@ requires:
 - atom: ana.distributions.fundamental
   capability: apply
   reason: Take the solution with the initial speed one.
+- atom: ana.distributions.rules
+  capability: apply
+  reason: Differentiate the product of a distribution and an exponential function.
 - atom: ana.distributions.constant
   capability: apply
   reason: Show that distributions without a force are ordinary solutions.
@@ -38,3 +41,9 @@ steps:
 - id: s2
   output: A distribution $S$ with $S''+\omega^2S=0$ is $a\cos\omega x+b\sin\omega x$.
   title: Other fundamental solutions
+lean:
+  path: lean/Arche/Lessons/Distributions/Spring.lean
+  declaration: Arche.Lessons.Distributions.Spring.spring
+  scope: 'The whole answer by the route of the text: the fundamental solution, the solution u for a force f with
+    u = 0 before the force begins, and that the fundamental solutions are exactly E + a cos ωx + b sin ωx with complex
+    a, b. The frequency ω is called κ in the file.'

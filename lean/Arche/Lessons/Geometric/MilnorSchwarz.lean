@@ -1,33 +1,10 @@
 import Mathlib
+import Arche.Lessons.Geometric.Generators
 
 namespace Arche.Lessons.Geometric.MilnorSchwarz
+open Generators (both)
 
 variable {G I J : Type} [Group G]
-
-lemma compareWords (S : Group.Generators G I) (T : Group.Generators G J)
-    [Finite J] : ∃ C : ℕ, ∀ g, S.wordLength g ≤ C * T.wordLength g := by
-  obtain ⟨C,hC⟩ := (Set.finite_range fun j => S.wordLength (T.val j)).bddAbove
-  refine ⟨C, fun g => ?_⟩
-  obtain ⟨w, hw, rfl⟩ := T.exists_isGeodesic g
-  rw [hw.eq]
-  clear hw
-  induction w with
-  | nil => simp
-  | cons a w ih =>
-    obtain ⟨j,b⟩ := a
-    have hj : S.wordLength (T.val j) ≤ C := hC ⟨j,rfl⟩
-    rw [T.wordProd_cons, List.length_cons, Nat.mul_succ, Nat.add_comm]
-    apply (S.wordLength_mul_le _ _).trans
-    exact Nat.add_le_add (by cases b <;> simpa using hj) ih
-
-lemma both (S : Group.Generators G I) (T : Group.Generators G J)
-    [Finite I] [Finite J] : ∃ C : ℕ, 1 ≤ C ∧ ∀ g,
-    S.wordLength g ≤ C * T.wordLength g ∧ T.wordLength g ≤ C * S.wordLength g := by
-  obtain ⟨a,ha⟩ := compareWords S T
-  obtain ⟨b,hb⟩ := compareWords T S
-  exact ⟨a+b+1, by omega, fun g =>
-    ⟨(ha g).trans (Nat.mul_le_mul_right _ (by omega)),
-     (hb g).trans (Nat.mul_le_mul_right _ (by omega))⟩⟩
 
 def Chains {X : Type} [MetricSpace X] : Prop :=
   ∀ x y : X, ∃ (n : ℕ) (p : ℕ → X), p 0 = x ∧ p n = y ∧

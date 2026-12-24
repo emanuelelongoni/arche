@@ -20,7 +20,7 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 | Role | Model | Runs in | Does |
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
-| Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on one machine. |
+| Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on the owner's machine; in the cloud, as many as the machine carries. |
 | Reviewer | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 

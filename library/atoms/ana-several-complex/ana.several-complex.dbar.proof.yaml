@@ -20,7 +20,7 @@ body: |-
   $$\frac{\partial u}{\partial\overline z_j}=\frac1\pi\int\frac1\zeta\frac{\partial g_1}{\partial\overline z_j}(z_1-\zeta,\ldots)\,dA=\frac1\pi\int\frac1\zeta\frac{\partial g_j}{\partial\overline z_1}(z_1-\zeta,\ldots)\,dA=g_j(z)$$
   by the assumption and by the first step for $z_1\mapsto g_j(z)$.
 
-  *Step 3.* The support of $u$ is compact. Let all $g_j$ be $0$ for $|z|\ge R$. Then $u$ is holomorphic on the connected set $\{|z|>R\}$. If $|z_2|>R$, then $u(z)=0$. So $u=0$ for $|z|>R$ by [[ana.several-complex.cauchy]] (c).
+  *Step 3.* The support of $u$ is compact. Let all $g_j$ be $0$ for $|z|\ge R$. Then $u$ is holomorphic on the connected set $\{|z|>R\}$, by [[ana.complex.cauchy-riemann]] in each variable. If $|z_2|>R$, then $u(z)=0$. So $u=0$ for $|z|>R$ by [[ana.several-complex.cauchy]] (c).
 
   *Step 4.* For $n=1$ a solution with compact support exists only if $\int g_1\,dA=0$. This holds because $\int\frac{\partial u}{\partial\overline z}\,dA=0$ by integrating over $x$ and $y$. $\blacksquare$
 source:
@@ -32,6 +32,9 @@ requires:
 - atom: ana.several-complex.cauchy
   capability: apply
   reason: Spread zeros along a connected set.
+- atom: ana.complex.cauchy-riemann
+  capability: apply
+  reason: Conclude that a smooth function without derivatives in the conjugate variables is holomorphic.
 parts:
 - id: idea
   title: The idea
@@ -56,3 +59,14 @@ steps:
 - id: s4
   output: For $n=1$ a solution with compact support exists only if $\int g_1\,dA=0$.
   title: The case of one variable
+lean:
+  path: lean/Arche/Lessons/SeveralComplex/Dbar.lean
+  declaration: Arche.Lessons.SeveralComplex.Dbar.equations
+  scope: 'The whole statement: for smooth u on ℂⁿ all ∂u/∂z̄ⱼ are 0 exactly if u is holomorphic; for n ≥ 2 the equations
+    with smooth compactly supported data that satisfy the condition have a smooth solution with compact support;
+    for n = 1 a solution with compact support forces ∫ g₁ = 0, and a smooth g₁ with integral 1 has none. The route
+    is that of the text. Step 1 is in the file Pompeiu.lean: polar coordinates, the radial term gives -πH(0) and
+    the angular term 0 (both terms are continuous and bounded, so no ε is needed). Step 2 differentiates the integral
+    with the kernel 1/ζ under the integral sign; its smoothness is a lemma of Mathlib on convolutions with a parameter.
+    Step 3 uses ana.several-complex.cauchy (c) as certified in Cauchy.lean on the connected set |z| > R, with the
+    maximum norm.'

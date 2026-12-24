@@ -1,31 +1,24 @@
 id: dev.ring.crt.pair.which-remainders-occur.check-02
 development: dev.ring.crt.pair.which-remainders-occur
 about:
-  atom: ring.crt.image.proof
-capability: reconstruct
-form: blanks
+  atom: ring.crt.image
+capability: apply
+form: number
 question: |-
-  Let $I$ and $J$ be two-sided ideals of a ring $R$, and let $r - s = i + j$ with $i \in I$ and $j \in J$. We look for an $x_0$ with $x_0 - r \in I$ and $x_0 - s \in J$, and then for all the others. Complete the argument so that it holds for all such $R$, $I$, $J$, $r$, $s$, $i$ and $j$.
-blanks:
-  text: |-
-    The element $x_0 =$ {{1}} has both properties. Its difference from $s$ is $x_0 - s =$ {{2}}. An element $x$ of $R$ has both properties if and only if $x - x_0$ lies in {{3}}.
-  items:
-  - options: ['$r + i$', '$r - i$', '$s - j$']
-    answer: 1
-  - options: ['$j$', '$-j$', '$i$']
-    answer: 0
-  - options: ['$I + J$', '$I \cap J$', '$I$', '$J$']
-    answer: 1
+  Find the integer from $0$ to $35$ that has the remainder $5$ on division by $12$ and the remainder $11$ on division by $18$.
+number:
+  answer: 29
 explanation: |-
-  From $r - s = i + j$ we get $r - i = s + j$. Call this element $x_0$. Then $x_0 - r = -i \in I$ and $x_0 - s = j \in J$.
+  The difference is $5 - 11 = -6 = 12 - 18$. So $i = 12$ and $j = -18$, and $x = 5 - 12 = 11 - 18 = -7$. The solutions are the numbers $-7 + 36k$, because the common multiples of $12$ and $18$ are the multiples of $36$. The one from $0$ to $35$ is $29 = 2 \cdot 12 + 5 = 18 + 11$.
 
-  The signs matter. In $\mathbb{Z}$ take $I = (3)$, $J = (5)$, $r = 1$ and $s = 0$. Then $r - s = 1 = 6 + (-5)$, so $i = 6$ and $j = -5$. Here $r - i = -5$ has remainder $1$ modulo $3$ and $0$ modulo $5$, as required. But $r + i = 7$ is not divisible by $5$, and $s - j = 5$ has remainder $2$ modulo $3$.
-
-  If $x_0$ has both properties, then $x - r = (x - x_0) + (x_0 - r)$ lies in $I$ exactly when $x - x_0$ does, and likewise for $s$ and $J$. Both conditions must hold, so $x - x_0$ has to lie in both ideals.
+  With the wrong sign, $r + i = 17$, the remainder modulo $12$ is right, but modulo $18$ it is $17$.
 lean:
   path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check02.lean
   declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check02.certificate
-  scope: "Proves, for every ring R (any universe, not assumed commutative), all two-sided ideals I, J and all r, s, i, j with i ∈ I, j ∈ J and r - s = i + j, that x0 = r - i has x0 - r ∈ I and x0 - s ∈ J, that x0 - s = j, and that for every x0 with both properties an element x has both if and only if x - x0 ∈ I ⊓ J. Refutes the other options in ℤ with I = (3), J = (5), r = 1, s = 0, i = 6, j = -5: neither r + i nor s - j has both properties; x0 - s for x0 = r - i is neither -j nor i; and, with x0 = r - i, the equivalence fails with I ⊓ J replaced by I + J, by I or by J."
+  scope: >-
+    29 is the only integer from 0 to 35 with the two remainders, and the solutions among all integers are
+    exactly the numbers -7 + 36k. The splitting of the difference, the common multiples of 12 and 18, and that
+    17 has the remainder 17 modulo 18 are proved too.
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
-  written_by: "Sonnet 5.6"
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

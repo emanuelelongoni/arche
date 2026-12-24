@@ -98,7 +98,7 @@ private lemma shrink (d : m.syn) (hd : 0 < d)
       _ = d := by rw [← map_add, tsub_add_cancel_of_le hle]; exact a
   all_goals simp
 
-private theorem criterion (pairs : ∀ i j, ZeroRem m g (m.sPolynomial (g i) (g j))) :
+theorem criterion (pairs : ∀ i j, ZeroRem m g (m.sPolynomial (g i) (g j))) :
     BasisTest m g := by
   classical
   intro f hf hn
@@ -136,11 +136,24 @@ private theorem criterion (pairs : ∀ i j, ZeroRem m g (m.sPolynomial (g i) (g 
   have hn' : q i * g i ≠ 0 := fun h => hz (by simp [hh,h])
   exact ⟨i, by rw [hh, m.degree_mul' hn']; exact le_add_self⟩
 
+lemma ordered [LinearOrder ι]
+    (h : ∀ i j, i < j → ZeroRem m g (m.sPolynomial (g i) (g j))) :
+    BasisTest m g := by
+  apply criterion
+  intro i j
+  rcases lt_trichotomy i j with hij | rfl | hji
+  · exact h i j hij
+  · rw [m.sPolynomial_self]
+    exact ⟨0, by simp, by simp⟩
+  · obtain ⟨q,hq,hb⟩ := h j i hji
+    rw [m.sPolynomial_antisymm]
+    exact ⟨-q, by simp [← hq], fun k => by simpa using hb k⟩
+
 def normalized (f h : P) :=
   monomial (m.degree f ⊔ m.degree h - m.degree f) (m.leadingCoeff f)⁻¹ * f -
   monomial (m.degree f ⊔ m.degree h - m.degree h) (m.leadingCoeff h)⁻¹ * h
 
-private lemma clearDenominators (f h : P) (hr : ZeroRem m g (normalized m f h)) :
+lemma clearDenominators (f h : P) (hr : ZeroRem m g (normalized m f h)) :
     ZeroRem m g (m.sPolynomial f h) := by
   by_cases hf : f = 0
   · rw [hf,m.sPolynomial_left_zero]; exact ⟨0,by simp,by simp⟩

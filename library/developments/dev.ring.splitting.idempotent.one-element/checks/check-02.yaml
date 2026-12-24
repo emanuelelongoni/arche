@@ -9,24 +9,27 @@ question: |-
 choice:
   multiple: true
   options:
-  - '$er = re$ for every $r \in R$.'
   - '$J = \lbrace r \in R : re = 0 \rbrace$.'
   - '$e \neq 0$.'
   - 'The only idempotents of $R$ that lie in $I$ are $0$ and $e$.'
-  - 'If $x \in I$, then $xe = x$.'
-  answer: [0, 1, 4]
+  - 'If $g \in I$ and $gx = x$ for every $x \in I$, then $g = e$.'
+  answer: [0, 3]
 explanation: |-
-  The first and the last hold: multiplying by $e$ from either side picks out the part of an element in $I$.
+  For the first, let $r \in J$. Then $re$ lies in both ideals, so $re = 0$. Conversely, if $re = 0$, then $r = re + rf = rf$, which lies in $J$.
 
-  For the second, let $r \in J$. Then $re$ lies in both ideals, so $re = 0$. Conversely, if $re = 0$, then $r = re + rf = rf$, which lies in $J$.
+  The second fails when $I = \lbrace 0 \rbrace$, as in $\mathbb{Z} = \lbrace 0 \rbrace \oplus \mathbb{Z}$.
 
-  The third fails when $I = \lbrace 0 \rbrace$, as in $\mathbb{Z} = \lbrace 0 \rbrace \oplus \mathbb{Z}$.
+  The third can fail, because $I$ may itself contain other idempotents. In $\mathbb{Z}/30$ let $I$ be the ideal of even classes and $J = \lbrace 0, 15 \rbrace$. Then $R = I \oplus J$ and $1 = 16 + 15$, so $e = 16$. But $6$ also lies in $I$, and $6^2 = 36 = 6$.
 
-  The fourth can fail, because $I$ may itself contain other idempotents. In $\mathbb{Z}/30$ let $I$ be the ideal of even classes and $J = \lbrace 0, 15 \rbrace$. Then $R = I \oplus J$ and $1 = 16 + 15$, so $e = 16$. But $6$ also lies in $I$, and $6^2 = 36 = 6$. What is true is that $e$ is the only element of $I$ that acts as an identity on $I$. The element $6$ does not, since $6 \cdot 2 = 12 \neq 2$.
+  The fourth holds. Since $e$ is in $I$, we have $ge = e$. And $xe = x$ for every $x \in I$, so $ge = g$. The element $6$ of $\mathbb{Z}/30$ is not an identity of $I$, since $6 \cdot 2 = 12 \neq 2$.
 lean:
   path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check02.lean
   declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check02.certificate
-  scope: "Proves, for every ring R (any universe, not assumed commutative), all two-sided ideals I, J with I ⊔ J = ⊤ and I ⊓ J = ⊥, and all e in I, f in J with 1 = e + f, that e*r = r*e for every r, that r is in J exactly when r*e = 0, and that x*e = x for every x in I. Proves that 'e ≠ 0' is false as a general statement (ℤ with I = 0, J = ℤ, e = 0) and so is 'the only idempotents of R in I are 0 and e' (ZMod 30 with I the even classes, J = {0, 15}, e = 16, and the idempotent 6 of I)."
+  scope: >-
+    For every ring R, not assumed commutative, all two-sided ideals I and J with sum R and intersection 0, and all e
+    in I and f in J with 1 = e + f, proves that r is in J exactly when re = 0, and that an element g of I with gx =
+    x for all x in I equals e. Proves that the other two options fail: e = 0 in Z with I = 0, and in Z/30 with the
+    even classes as I and e = 16 the element 6 is idempotent and not an identity of I.
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
-  written_by: "Sonnet 5.6"
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

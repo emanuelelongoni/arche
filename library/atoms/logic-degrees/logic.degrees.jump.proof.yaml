@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (a) holds. $A'$ is the domain of $e\mapsto\varphi^A_e(e)$. As $A$ is listable in $A$, (b) gives $A\le_TA'$. If $A'\le_TA$, there would be a program $e$ with oracle $A$ that stops on $x$ exactly if $\varphi^A_x(x)$ is not defined. For $x=e$ this is a contradiction.
 
-  *Step 3.* Part (c) holds. If $A\le_TB$, then $A'$, which is listable in $A$, is listable in $B$. By (b) $A'\le_TB'$. $\blacksquare$
+  *Step 3.* Part (c) holds. If $A\le_TB$, then $A'$, which is listable in $A$, is listable in $B$: answer the questions about $A$ by a program with the oracle $B$. By (b) $A'\le_TB'$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -37,8 +37,19 @@ steps:
 - id: s2
   output: Part (a) holds.
   title: Not computable
+  after:
+  - s1
 - id: s3
   output: Part (c) holds.
   title: Monotone
   after:
   - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Degrees/Jump.lean
+  declaration: Arche.Lessons.Degrees.Jump.jumpTheorem
+  scope: 'All three parts for all sets A, B ⊆ ℕ, in the order of the prose: (b) with the program h(x) that ignores
+    its input and computes φ_i^A(x), then (a) with the diagonal program that stops on x exactly if φ_x^A(x) is not
+    defined, then (c) from (b). The computability of the text of h(x) is a lemma of TauCeti on its codes. The universal
+    program for the converse of (b) is the search through longer and longer beginnings of χ_A. Step 3 also needs
+    that a set listable in A is listable in B if A ≤_T B; the file proves it by the substitution of programs.'

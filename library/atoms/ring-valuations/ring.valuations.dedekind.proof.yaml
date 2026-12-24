@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  By [[ring.comm.dedekind]] (a) implies (c).
+  By [[ring.comm.dedekind]] (a) implies (c). If $IJ=R$, then $J=\{x\in K:xI\subseteq R\}$: if $xI\subseteq R$, then $xR=xIJ\subseteq J$, so $x\in J$, and the converse is clear.
 
   *Step 1.* (a) implies (b). Let $P\ne0$ be a prime ideal and $0\ne a\in P$. Then $(a)=P_1\cdots P_k$ with nonzero prime ideals $P_i$. As $(a)$ is invertible, all $P_i$ are. Since $P_1\cdots P_k\subseteq P$, some $P_i$ is contained in $P$. It is maximal, so $P=P_i$ is invertible. So products of nonzero prime ideals are invertible, and these are all nonzero ideals.
 
@@ -58,3 +58,12 @@ steps:
   title: The group
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Valuations/Dedekind.lean
+  declaration: Arche.Lessons.Valuations.Dedekind.dedekind
+  scope: 'For a domain R with field of fractions K: an inverse J of a fractional ideal I is the set of the x with
+    xI in R; the conditions (a), (b), (c) are equivalent; in a Dedekind domain the nonzero fractional ideals form
+    a group under multiplication, and for them I is contained in J exactly if I = JL with an ideal L of R. The proof
+    follows the five steps, with ring.comm.dedekind cited from its own certificate; the hypothesis that R is not
+    a field is not needed. Invertibility of an ideal I of R is handled in the equivalent form IJ = (c) with an ideal
+    J and c not 0, so that the same lemmas apply in R/P.'

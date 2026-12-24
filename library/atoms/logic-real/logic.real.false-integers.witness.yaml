@@ -24,6 +24,16 @@ requires:
 - atom: logic.real.semialgebraic
   capability: apply
   reason: Bound the number of components.
+- atom: logic.real.transfer
+  capability: read
+  reason: See the second argument, which uses an algorithm.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/RealClosed/FalseIntegers.lean
+  declaration: Arche.Lessons.RealClosed.FalseIntegers.falseIntegers
+  scope: 'No formula of the language of ordered rings in one free variable is true for exactly the integers among
+    the real numbers. The first argument of the text: ℤ has infinitely many connected components, its points, but
+    by logic.real.semialgebraic a definable set has finitely many. The second argument, with algorithms, and the
+    remark on Julia Robinson''s theorem for ℚ are not formalised.'

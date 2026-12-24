@@ -53,3 +53,13 @@ steps:
   title: The limit
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Tauberian/DirichletSeries.lean
+  declaration: Arche.Lessons.Tauberian.DirichletSeries.average
+  scope: 'The whole statement: for a_n ≥ 0 (n ≥ 1) with S(x) ≤ Kx for x ≥ 1 the Dirichlet series converges absolutely
+    for Re z > 1, and if F(z) - A/(z-1) with A ≥ 0 is there the restriction of a holomorphic function on an open
+    set containing Re z ≥ 1, then S(x)/x → A. The three steps follow the prose: the Laplace transform of S(e^t)e^{-t}
+    - A from n^{-w} = w∫x^{-w-1}dx, convergence of the integral of (S(x)-Ax)/x² with the continuation on {z+1 ∈
+    U, z ≠ -1}, and the two contradictions on [x,(1+δ)x] and [(1-δ)x,x]. Newman''s theorem on integrals, which the
+    prose cites, is taken from TauCeti (TauCeti.LSeries.newmanLaplace_tendsto_integral). The remark on Wiener and
+    Ikehara is not formalised.'

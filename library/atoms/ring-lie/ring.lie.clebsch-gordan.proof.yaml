@@ -13,13 +13,16 @@ body: |-
 
   *Step 1.* The formula defines a representation. In $x(y(v\otimes w))-y(x(v\otimes w))$ the terms $xv\otimes yw$ and $yv\otimes xw$ cancel, and $[x,y]v\otimes w+v\otimes[x,y]w$ is left.
 
-  *Step 2.* The summands are as claimed. The vectors $v_i\otimes w_j$ form a basis of eigenvectors of $h$ with the eigenvalues $m+n-2(i+j)$, where $0\le i\le m$ and $0\le j\le n$. For $0\le s\le n$ there are $s+1$ pairs with $i+j=s$. For $n\le s\le m$ there are $n+1$. So the eigenvalue $m+n-2s$ has the multiplicity $s+1$ for $s\le n$, and this grows by $1$ in each step. For $n<s$ and $m+n-2s\ge0$ we have $s\le\frac{m+n}2\le m$, and the multiplicity stays $n+1$. Use [[ring.lie.sl2-reducible]]. $\blacksquare$
+  *Step 2.* The summands are as claimed. Let $v_0,\ldots,v_m$ and $w_0,\ldots,w_n$ be the bases of $V_m$ and $V_n$ in [[ring.lie.sl2]]. The vectors $v_i\otimes w_j$ form a basis of $V_m\otimes V_n$ that consists of eigenvectors of $h$ with the eigenvalues $m+n-2(i+j)$, where $0\le i\le m$ and $0\le j\le n$. For $0\le s\le n$ there are $s+1$ pairs with $i+j=s$. For $n\le s\le m$ there are $n+1$. So the eigenvalue $m+n-2s$ has the multiplicity $s+1$ for $s\le n$, and this grows by $1$ in each step. For $n<s$ and $m+n-2s\ge0$ we have $s\le\frac{m+n}2\le m$, and the multiplicity stays $n+1$. Use [[ring.lie.sl2-reducible]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
 proves: ring.lie.clebsch-gordan
 requires:
+- atom: ring.lie.sl2
+  capability: apply
+  reason: Know the eigenvalues of $h$ on the two factors.
 - atom: ring.lie.sl2-reducible
   capability: apply
   reason: Read off the summands from the dimensions of eigenspaces.
@@ -35,3 +38,12 @@ steps:
 - id: s2
   output: The summands are as claimed.
   title: The eigenvalues
+lean:
+  path: lean/Arche/Lessons/LieAlgebras/ClebschGordan.lean
+  declaration: Arche.Lessons.LieAlgebras.ClebschGordan.clebschGordan
+  scope: The whole statement. For two representations of any Lie algebra over any field, on spaces of any dimension,
+    there is exactly one representation on the tensor product with x(v⊗w) = xv⊗w + v⊗xw; the bracket is checked
+    by the cancellation of the prose. For all m ≥ n ≥ 0 the representation V_m⊗V_n of sl₂(ℂ) is isomorphic to the
+    direct sum of the V_{m+n-2s} for s = 0, …, n. As in the prose, the v_i⊗w_j are a basis of eigenvectors of h,
+    the pairs with i+j = s are counted (s+1 for s ≤ n, n+1 for n ≤ s ≤ m), numbers of the other parity do not occur,
+    and the summands are read off with the certified theorem ring.lie.sl2-reducible.

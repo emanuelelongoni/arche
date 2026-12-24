@@ -14,6 +14,14 @@ on:
     - cron: "17 3 * * *"
   workflow_dispatch:
 
+# One run at a time for each pull request, and at most one waiting: a new push
+# replaces the run that still waits, and a run in progress is finished. A run
+# that waits for hours behind newer pushes fails at the checkout, because GitHub
+# drops the merge commit it was made for. Other events are never grouped.
+concurrency:
+  group: validate-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   graph:
     runs-on: ubuntu-latest

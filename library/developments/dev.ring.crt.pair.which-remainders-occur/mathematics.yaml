@@ -1,0 +1,81 @@
+# The mathematical claims made in the prose of the reading that no statement shown in it already states.
+- id: m1
+  place: 'What two remainders have in common'
+  claim: >-
+    For 0 <= r < 8 and 0 <= s < 12 there is an integer with remainder r on division by 8 and s on division by 12
+    exactly when 4 divides r - s. This holds for 24 of the 96 pairs. In particular the pair (3, 7) occurs, for
+    example for 19, and the pairs (3, 6) and (3, 5) do not. Two integers have the same pair exactly when 24
+    divides their difference.
+  lean:
+    path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Claim1.lean
+    declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim1.certificate
+    scope: >-
+      The whole claim. As on the page, the converse is a count: the numbers 0 to 23 have 24 different pairs, all
+      of them pass the test, and only 24 pairs pass it.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'Nothing else can go wrong'
+  claim: >-
+    Let I and J be two-sided ideals of a ring R with R/I and R/J finite. The map that sends the pair
+    (r + I, s + J) to r - s + (I + J) is well defined, is a homomorphism of additive groups from R/I x R/J onto
+    R/(I + J), and the pairs that go to 0 are those that occur. So each class modulo I + J is the image of equally
+    many pairs, as many as there are classes modulo I ∩ J, and
+    |R/(I ∩ J)| · |R/(I + J)| = |R/I| · |R/J|.
+  lean:
+    path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Claim2.lean
+    declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim2.certificate
+    scope: >-
+      The whole claim, for two-sided ideals of any ring, commutative or not. The map of the differences is well
+      defined, additive and onto, the pairs that go to 0 are those that occur, each class is the image of
+      equally many pairs, and the product formula follows. That the quotients by the intersection and by the sum
+      are finite is proved.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'When every pair occurs'
+  claim: >-
+    Let I and J be two-sided ideals of a ring R. If some element of R has the remainder 1 modulo I and 0 modulo J, then I + J = R, and every pair occurs. For
+    all integers r and s the number -15r + 16s has the remainder r modulo 8 and s modulo 15. For r = 3 and s = 7
+    it is 67.
+  lean:
+    path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Claim3.lean
+    declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim3.certificate
+    scope: >-
+      The whole claim, and more generally for left ideals. The general part follows the page. The formula for 8
+      and 15 is checked for all integers r and s by divisibility.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'Two values of a polynomial'
+  claim: >-
+    For an integer c and a polynomial f with integer coefficients, f - f(c) is a multiple of x - c, and for an
+    integer u one has f(c) = u exactly when f - u is a multiple of x - c. The difference f(1) - f(-1) is even. If
+    r - s = 2k, then r + k(x - 1) has the value r at 1 and s at -1. For all rational numbers r and s the polynomial
+    r(1 + x)/2 + s(1 - x)/2 has the value r at 1 and s at -1.
+  lean:
+    path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Claim4.lean
+    declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim4.certificate
+    scope: >-
+      The whole claim. That f - f(c) is a multiple of x - c, and that f(1) - f(-1) is even, are proved term by
+      term, as on the page. The two explicit polynomials are checked by evaluation.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'What did we use?'
+  claim: >-
+    Let I and J be subgroups of an abelian group A, and let r, s be in A. There is an x in A with x - r in I and
+    x - s in J exactly when r - s is a sum of an element of I and one of J.
+  lean:
+    path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Claim5.lean
+    declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Claim5.certificate
+    scope: >-
+      The whole claim, for subgroups of any abelian group, with the argument of the page: only addition and
+      subtraction are used.
+    status: certified
+    axioms: [propext]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

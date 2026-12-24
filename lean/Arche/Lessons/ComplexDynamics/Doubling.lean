@@ -1,6 +1,5 @@
 import Arche.Lessons.Elliptic.Equation
-import Arche.Lessons.Elliptic.Liouville
-import Arche.Lessons.Elliptic.AdditionLine
+import Arche.Lessons.Elliptic.Shared
 
 /-! Facts on the function `℘` of Weierstrass that the doubling map needs: it takes every value, its
 second derivative, simple roots of the cubic, and the duplication formula. -/
@@ -12,6 +11,12 @@ namespace Arche.Lessons.ComplexDynamics.Doubling
 variable (L : PeriodPair)
 
 /-! ### Elliptic functions with removable singularities -/
+
+/-- An entire doubly periodic function is bounded, and so constant. -/
+lemma noPoles (f : ℂ → ℂ) (hf : Differentiable ℂ f)
+    (per : ∀ z, ∀ w ∈ L.lattice, f (z+w) = f z) (z : ℂ) : f z = f 0 :=
+  hf.apply_eq_apply_of_bounded
+    (IsZLattice.isCompact_range_of_periodic L.lattice f hf.continuous per).isBounded z 0
 
 /-- Liouville's theorem for a doubly periodic function whose singularities are all removable. -/
 lemma removable (f : ℂ → ℂ) (per : ∀ z, ∀ w ∈ L.lattice, f (z+w) = f z)
@@ -44,7 +49,7 @@ lemma removable (f : ℂ → ℂ) (per : ∀ z, ∀ w ∈ L.lattice, f (z+w) = f
         (((continuous_id.add continuous_const).tendsto z).mono_left nhdsWithin_le_nhds)
         (eventually_nhdsWithin_of_forall fun x hx hy => hx (add_right_cancel hy))
     refine tendsto_nhds_unique (((lim b e').comp s).congr fun x => per x w hw) (lim a e)
-  exact ⟨F 0, fun z g a e => (val a e).symm.trans (Elliptic.Liouville.noPoles L F dF pF z)⟩
+  exact ⟨F 0, fun z g a e => (val a e).symm.trans (noPoles L F dF pF z)⟩
 
 lemma off {z : ℂ} (hz : z ∉ L.lattice) : ∀ᶠ w in 𝓝 z, w ∉ L.lattice :=
   L.isClosed_lattice.isOpen_compl.mem_nhds hz
@@ -80,7 +85,7 @@ lemma surjective (c : ℂ) : ∃ u, u ∉ L.lattice ∧ ℘[L] u = c := by
           (tendsto_atTop_add_const_right _ _ (pole_unbounded L hu))
       exact (tendsto_inv₀_cobounded.comp t).congr' ((near u hu).mono fun w hw => by simp [k, hw])
     · exact reg u hu
-  have const := Elliptic.Liouville.noPoles L k (fun u => (all u).differentiableAt) (fun z w hw => by
+  have const := noPoles L k (fun u => (all u).differentiableAt) (fun z w hw => by
     have e : z+w ∈ L.lattice ↔ z ∈ L.lattice := L.lattice.add_mem_iff_left hw
     have p : ℘[L] (z+w) = ℘[L] z := L.weierstrassP_add_coe z ⟨w, hw⟩
     simp only [k, e, p])
@@ -106,7 +111,7 @@ lemma second {z : ℂ} (hz : z ∉ L.lattice) : deriv ℘'[L] z = 6*℘[L] z^2 -
       rw [← L.deriv_weierstrassP]; exact (aP w hw).differentiableAt.hasDerivAt
     have dD := (aD w hw).differentiableAt.hasDerivAt
     have e : (fun w => ℘'[L] w^2) =ᶠ[𝓝 w] fun w => 4*℘[L] w^3 - L.g₂*℘[L] w - L.g₃ :=
-      (off L hw).mono fun x hx => Elliptic.Equation.cubic L x hx
+      (off L hw).mono fun x hx => Elliptic.Equation.cubic L hx
     have h1 := (dD.fun_pow 2).unique
       ((((dP.fun_pow 3).const_mul 4).sub (dP.const_mul L.g₂)).sub_const L.g₃ |>.congr_of_eventuallyEq e)
     norm_num at h1
@@ -115,14 +120,13 @@ lemma second {z : ℂ} (hz : z ∉ L.lattice) : deriv ℘'[L] z = 6*℘[L] z^2 -
     (fun w hw => ((analyticAt_const.mul (aD w hw).deriv).sub
       (analyticAt_const.mul ((aP w hw).pow 2))).add analyticAt_const) key (preconnected L) with h | h
   · exfalso
-    have t := Elliptic.AdditionLine.leading L 0 0
+    have t := L.meromorphicOrderAt_derivWeierstrassP (zero_mem L.lattice)
     have near : ∀ᶠ w in 𝓝[≠] (0:ℂ), w ∉ L.lattice := by
       filter_upwards [nhdsWithin_le_nhds (L.compl_lattice_sdiff_singleton_mem_nhds 0),
         self_mem_nhdsWithin] with w h1 h2 h3
       exact h1 ⟨h3, h2⟩
-    have := tendsto_nhds_unique (t.congr' (near.mono fun w hw => by
-      rw [Elliptic.AdditionLine.line, h w hw]; simp)) (tendsto_const_nhds (x := (0:ℂ)))
-    norm_num at this
+    rw [meromorphicOrderAt_eq_top_iff.mpr (near.mono fun w hw => by simp [h w hw])] at t
+    exact absurd t (by decide)
   · have h1 : 2*deriv ℘'[L] z - 12*℘[L] z^2 + L.g₂ = 0 := h z hz
     linear_combination h1/2
 
@@ -143,7 +147,7 @@ lemma simple_root {e : ℂ} (h : 4*e^3 - L.g₂*e - L.g₃ = 0) : 12*e^2 - L.g�
   have eq : (deriv g)^2 =ᶠ[𝓝 u] g^2 * q := by
     filter_upwards [off L hu] with w hw
     simp only [Pi.pow_apply, Pi.mul_apply, dg, g, q]
-    linear_combination Elliptic.Equation.cubic L w hw + h + (℘[L] w - e)*h'
+    linear_combination Elliptic.Equation.cubic L hw + h + (℘[L] w - e)*h'
   have ord := analyticOrderAt_congr eq
   rw [analyticOrderAt_pow ag.deriv, analyticOrderAt_mul (ag.pow 2) aq,
     analyticOrderAt_pow ag] at ord
@@ -224,9 +228,9 @@ lemma gap_zero : ∃ g, AnalyticAt ℂ g 0 ∧ gap L =ᶠ[𝓝[≠] 0] g := by
   obtain ⟨T, aT, hT⟩ := taylor (L.analyticAt_weierstrassPExcept 0) 6
   have hp (u : ℂ) : ℘[L - (0:ℂ)] u = a*u^2 + b*u^4 + u^6*T u := by
     rw [hT u]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Elliptic.Equation.coefficients]
-    rw [Elliptic.Equation.oddSum L (1+2) (by decide), Elliptic.Equation.oddSum L (3+2) (by decide),
-      Elliptic.Equation.oddSum L (5+2) (by decide)]
+    simp only [Finset.sum_range_succ, Finset.sum_range_zero, Elliptic.Expansion.coefficients]
+    rw [Elliptic.Expansion.odd_sum L (1+2) (by decide), Elliptic.Expansion.odd_sum L (3+2) (by decide),
+      Elliptic.Expansion.odd_sum L (5+2) (by decide)]
     simp only [a, b, PeriodPair.g₂, PeriodPair.g₃]
     norm_num [Nat.factorial]
     ring
@@ -266,7 +270,7 @@ lemma half_analytic {p s f : ℂ → ℂ} {z : ℂ} (c d : ℂ) (hp : AnalyticAt
 /-- At a half period `η` the double pole meets a double zero. -/
 lemma gap_half {z : ℂ} (hz : z ∉ L.lattice) (h2 : z+z ∈ L.lattice) :
     ∃ g, AnalyticAt ℂ g z ∧ gap L =ᶠ[𝓝[≠] z] g ∧ g z = 0 := by
-  obtain ⟨h0, hc⟩ := Elliptic.Equation.halfRoot L z hz h2
+  obtain ⟨h0, hc⟩ := Elliptic.Equation.root L hz h2
   have aP := L.analyticOnNhd_weierstrassP z hz
   have aD := L.analyticOnNhd_derivWeierstrassP z hz
   let s := dslope ℘'[L] z

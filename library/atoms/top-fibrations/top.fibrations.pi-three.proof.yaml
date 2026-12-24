@@ -20,6 +20,9 @@ source:
 references: []
 proves: top.fibrations.pi-three
 requires:
+- atom: top.fibrations.hopf
+  capability: apply
+  reason: Know that the Hopf map is locally trivial and that its fibres are circles.
 - atom: top.fibrations.sequence
   capability: apply
   reason: Use exactness for the Hopf map.
@@ -44,3 +47,10 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Dimension two
+lean:
+  path: lean/Arche/Lessons/Fibrations/PiThree.lean
+  declaration: Arche.Lessons.Fibrations.PiThree.piThree
+  scope: Both parts, for each base point q of S³. (a) For all n ≥ 3 the map that h induces is an isomorphism of
+    groups, and for each map ι as in top.fibrations.pi-n an isomorphism of π₃(S²) with ℤ sends the class of h∘ι
+    to 1. (b) ∂ is an isomorphism of groups from π₂(S²) to π₁ of the circle, where the fibre through q is identified
+    with the circle by z ↦ qz. The steps follow the prose.

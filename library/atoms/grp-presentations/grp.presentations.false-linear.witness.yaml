@@ -24,9 +24,20 @@ requires:
 - atom: grp.free.golod-infinite-p-groups
   capability: apply
   reason: Take an infinite torsion group with two generators.
+- atom: grp.free.golod-infinite-p-groups.proof
+  capability: apply
+  reason: Use the graded algebra in which the group is constructed to find its finite quotients.
 - atom: grp.presentations.maltsev
   capability: apply
   reason: Know that torsion groups of matrices are finite.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Presentations/FalseLinear.lean
+  declaration: Arche.Lessons.Presentations.FalseLinear.witness
+  scope: For each prime p, Golod's group with two generators, taken from its own certificate without assumptions,
+    is residually finite through the finite quotients of the graded algebra and is not isomorphic to a subgroup
+    of GL_n(K) for any n and any field K of characteristic 0, by Schur's theorem. A second theorem refutes the false
+    statement literally. The remark that Schur's theorem holds over all fields, which the atom does not prove, is
+    not formalised.

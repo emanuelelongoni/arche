@@ -1,14 +1,10 @@
 import Mathlib
+import Arche.Lessons.Geometric.Generators
 
 namespace Arche.Lessons.Geometric.Ray
+open Generators (finiteBall)
 
 variable {G I : Type} [Group G]
-def ball (S : Group.Generators G I) (n : ℕ) := {g | S.wordLength g ≤ n}
-
-lemma finiteBall (S : Group.Generators G I) [Finite I] (n : ℕ) : (ball S n).Finite := by
-  apply ((List.finite_length_le (I × Bool) n).image S.wordProd).subset
-  intro g hg
-  exact (S.wordLength_le_iff g).mp hg
 
 variable (S : Group.Generators G I)
 

@@ -7,7 +7,7 @@ gist: Each progression meets at most about kN others, while there are about N sq
 body: |-
   *The answer*
 
-  Colour at random and use the local lemma. The count of all progressions gives only about $2^{k/2}$.
+  Colour at random and use the local lemma. The count of all progressions gives only about $\sqrt{k-1}\cdot2^{k/2}$, which is much less for large $k$.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The colouring exists. Let each number have one of two colours, independently with the probability $\frac12$. For a progression let $A$ be the event that it has only one colour. Then $P(A)=2^{1-k}$. The event is independent of all events formed from progressions that have no element in common with it. So in [[prob.finite.local-lemma]] we can take $d+1\le2kN$, and $e\cdot2^{1-k}\cdot2kN\le1$ by assumption.
 
-  *Step 3.* The simple count works only for much smaller $N$. The number of progressions is about $\frac{N^2}{2(k-1)}$. The mean number of those with one colour is less than $1$ only if $N$ is at most about $\sqrt{2(k-1)}\cdot2^{(k-1)/2}$. $\blacksquare$
+  *Step 3.* For large $k$ the simple count works only for much smaller $N$. The number of progressions is about $\frac{N^2}{2(k-1)}$. The mean number of those with one colour is less than $1$ only if $N$ is at most about $\sqrt{2(k-1)}\cdot2^{(k-1)/2}$. The quotient of this number and $\frac{2^{k-2}}{ek}$ tends to $0$ for $k\to\infty$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -41,5 +41,14 @@ steps:
   after:
   - s1
 - id: s3
-  output: The simple count works only for much smaller $N$.
+  output: For large $k$ the simple count works only for much smaller $N$.
   title: The comparison
+lean:
+  path: lean/Arche/Lessons/Probabilistic/Progressions.lean
+  declaration: Arche.Lessons.Probabilistic.Progressions.solution
+  scope: 'For k ≥ 3 and 1 ≤ N ≤ 2^(k-2)/(ek) a colouring of 1,…,N in which no progression with k terms and difference
+    d ≥ 1 has one colour. Same route: at most k(N-1)/(k-1) progressions pass through a number, fewer than 2kN meet
+    a given one, and the local lemma of prob.finite.local-lemma is used with d+1 = 2kN. In step 3 "about" is made
+    exact: with q = k-1 the number M of progressions lies between N(N-q)/(2q) and N(N-q)/(2q)+q/8, the mean number
+    of progressions of one colour is M/2^q, it is less than 1 only if N < √(2q)·2^(q/2)+q, and it is less than 1
+    if N ≤ √(2q)·2^(q/2); the quotient of this bound and 2^(k-2)/(ek) tends to 0.'

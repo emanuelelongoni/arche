@@ -3,12 +3,12 @@ kind: proof
 cluster: ana-asymptotics
 status: draft
 title: Lead the path over the passes
-gist: For positive numbers there is one pass on the real axis, for negative ones there are two, and their contributions
+gist: For positive numbers the path leads over one pass on the real axis, for negative ones over two passes, whose contributions
   are complex conjugates.
 body: |-
   *The idea*
 
-  The derivative of $\frac{z^3}3-xz$ is zero for $z^2=x$. On a path through such a point in the right direction the integrand has its largest absolute value there and does not oscillate near it.
+  The derivative of $\frac{z^3}3-xz$ is zero for $z^2=x$. On a short path through such a point in the right direction the integrand has its largest absolute value there and does not oscillate near it.
 
   *The argument*
 
@@ -19,7 +19,7 @@ body: |-
   $$\operatorname{Ai}(x)=\frac{e^{-\frac23x^{3/2}}}{2\pi x^{1/4}}\int_{-\infty}^\infty e^{-u^2-\frac i3x^{-3/4}u^3}\,du.$$
   By [[ana.measure.dominated]] the integral tends to $\sqrt\pi$.
 
-  *Step 3.* Let $x>0$ and $\lambda=x^{3/2}$. Then $\operatorname{Ai}(-x)=\frac{\sqrt x}{2\pi i}\int_\gamma e^{\lambda(w^3/3+w)}\,dw$, where $\gamma$ consists of straight lines: from infinity to $-i$ and on to $-1$ along $\{-i+\rho e^{-i\pi/4}\}$, and from $-1$ to $i$ and on to infinity along $\{i+\rho e^{i\pi/4}\}$, with $\rho\ge-\sqrt2$. Put $z=\sqrt x\,w$. This gives the formula for a vertical line with real part $c>0$. The two half lines meet at $\pm i-\sqrt2e^{\pm i\pi/4}=-1$. At the height $\pm R$ the segment between the vertical line and $\gamma$ consists of points $w=u\pm iR$ with $c\le u\le R$ for large $R$. There $\operatorname{Re}\bigl(\frac{w^3}3+w\bigr)=\frac{u^3}3-uR^2+u\le u-\frac23uR^2$. So the integral over it tends to $0$ for $R\to\infty$.
+  *Step 3.* For $x>0$ and $\lambda=x^{3/2}$ we have $\operatorname{Ai}(-x)=\frac{\sqrt x}{2\pi i}\int_\gamma e^{\lambda(w^3/3+w)}\,dw$, where $\gamma$ consists of straight lines: from infinity to $-i$ and on to $-1$ along $\{-i+\rho e^{-i\pi/4}\}$, and from $-1$ to $i$ and on to infinity along $\{i+\rho e^{i\pi/4}\}$, with $\rho\ge-\sqrt2$. Put $z=\sqrt x\,w$. This gives the formula for a vertical line with real part $c>0$. The two half lines meet at $\pm i-\sqrt2e^{\pm i\pi/4}=-1$. At the height $\pm R$ the segment between the vertical line and $\gamma$ consists of points $w=u\pm iR$ with $c\le u\le R$ for large $R$. There $\operatorname{Re}\bigl(\frac{w^3}3+w\bigr)=\frac{u^3}3-uR^2+u\le u-\frac23uR^2$. So the integral over it tends to $0$ for $R\to\infty$.
 
   *Step 4.* Part (c) holds. On the upper half line $w=i+\rho e^{i\pi/4}$, and $\frac{w^3}3+w=\frac{2i}3-\rho^2+\frac{\rho^3}3e^{3\pi i/4}$. The real part of the last two terms is $-\rho^2-\frac{\rho^3}{3\sqrt2}\le-\frac23\rho^2$ for $\rho\ge-\sqrt2$. By $|e^s-1|\le|s|\max(1,e^{\operatorname{Re}s})$ the integral of $e^{\lambda(\ldots)}$ differs from $e^{2i\lambda/3}e^{i\pi/4}\int_{-\sqrt2}^\infty e^{-\lambda\rho^2}\,d\rho$ by at most $\int\frac{\lambda|\rho|^3}3e^{-\frac23\lambda\rho^2}\,d\rho=O(\lambda^{-1})$. And $\int_{-\sqrt2}^\infty e^{-\lambda\rho^2}\,d\rho=\sqrt{\frac\pi\lambda}+O(\lambda^{-1})$. So the upper half line contributes
   $$\frac{\sqrt x}{2\pi i}\sqrt{\frac\pi\lambda}\,\Bigl(e^{i(\frac23\lambda+\frac\pi4)}+O(\lambda^{-1/2})\Bigr)=\frac1{2\sqrt\pi\,x^{1/4}}\Bigl(e^{i(\frac23\lambda-\frac\pi4)}+O(x^{-3/4})\Bigr).$$
@@ -30,6 +30,9 @@ source:
 references: []
 proves: ana.asymptotics.airy
 requires:
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Know the value of the limit integral in Step 2 and of the main term in Step 4.
 - atom: ana.complex.goursat
   capability: apply
   reason: Change the path of integration.
@@ -51,10 +54,19 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $x>0$ and $\lambda=x^{3/2}$.
+  output: 'For $x>0$ and $\lambda=x^{3/2}$ we have $\operatorname{Ai}(-x)=\frac{\sqrt x}{2\pi i}\int_\gamma e^{\lambda(w^3/3+w)}\,dw$, where $\gamma$ consists of straight lines: from infinity to $-i$ and on to $-1$ along $\{-i+\rho e^{-i\pi/4}\}$, and from $-1$ to $i$ and on to infinity along $\{i+\rho e^{i\pi/4}\}$, with $\rho\ge-\sqrt2$.'
   title: A path over two passes
 - id: s4
   output: Part (c) holds.
   title: Oscillation
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Asymptotics/Airy.lean
+  declaration: Arche.Lessons.Asymptotics.Airy.airy
+  scope: 'The whole statement (helper AiryLine.lean): (a) absolute convergence on every line Re z = c > 0 for every
+    complex x, independence of c, Ai is entire and Ai'''' = x Ai; (b) the limit 1 for real x → ∞; (c) Ai(-x) = (cos(2/3
+    x^{3/2} - π/4) + r(x))/(√π x^{1/4}) for large x with r = O(x^{-3/4}). As in the proof: the certified theorem
+    of Goursat for the rectangle and for the polygon through -1 and the two half lines, differentiation under the
+    integral, the certified dominated convergence theorem on the line through √x, and the error estimate on the
+    half line by |e^s-1| ≤ |s| max(1,e^{Re s}); the lower half line is the complex conjugate.'

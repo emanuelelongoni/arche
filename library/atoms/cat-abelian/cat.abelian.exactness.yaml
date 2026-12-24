@@ -1,0 +1,34 @@
+id: cat.abelian.exactness
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Abelian categories and image factorisations
+gist: If every monomorphism is a kernel and every epimorphism a cokernel, each morphism is an epimorphism followed
+  by a monomorphism, in one way only.
+body: |-
+  Let $\mathcal A$ be an additive category and $f:X\to Y$ a morphism. A *kernel* of $f$ is a morphism $k:K\to X$ with $fk=0$ such that each $t:T\to X$ with $ft=0$ is $t=kt'$ for exactly one $t'$. A *cokernel* of $f$ is a morphism $c:Y\to C$ with $cf=0$ such that each $t:Y\to T$ with $tf=0$ is $t=t'c$ for exactly one $t'$. So kernels are monomorphisms, cokernels are epimorphisms, and both are unique up to a unique isomorphism.
+
+  $\mathcal A$ is *abelian* if every morphism has a kernel and a cokernel, every monomorphism is a kernel of its cokernel, and every epimorphism is a cokernel of its kernel. These conditions go over into themselves when all arrows are reversed. So the opposite category of an abelian category is abelian.
+
+  Let $\mathcal A$ be abelian.
+
+  (a) $f$ is a monomorphism if and only if its kernel is $0$, and an epimorphism if and only if its cokernel is $0$. A morphism that is both is an isomorphism.
+
+  (b) Each $f:X\to Y$ is $f=me$ with an epimorphism $e:X\to I$ and a monomorphism $m:I\to Y$. Here $m$ is a kernel of the cokernel of $f$, and $e$ is a cokernel of the kernel of $f$. If also $f=m'e'$ with an epimorphism $e'$ and a monomorphism $m'$, there is exactly one isomorphism $u$ with $ue=e'$ and $m'u=m$. The subobject $m$ is the *image* of $f$.
+
+  (c) A sequence $A\xrightarrow{f}B\xrightarrow{g}C$ is *exact* if $gf=0$ and $ck=0$, where $k$ is a kernel of $g$ and $c$ a cokernel of $f$. It is exact if and only if the image of $f$ and the kernel of $g$ are equivalent subobjects of $B$. It is exact in $\mathcal A$ if and only if $C\to B\to A$ is exact in the opposite category.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.biproduct.additive
+  capability: state
+  reason: Know additive categories and zero morphisms.
+- atom: cat.subobjects.subobject
+  capability: state
+  reason: Compare subobjects of one object.
+relations:
+- relation: generalises
+  target: mod.exact.sequence
+  reason: Exact sequences of modules are the case of the category of modules.

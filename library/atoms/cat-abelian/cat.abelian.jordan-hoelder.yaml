@@ -1,0 +1,31 @@
+id: cat.abelian.jordan-hoelder
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Objects of finite length
+gist: If an object is built from finitely many simple ones, then these simple objects and their number are determined.
+body: |-
+  Let $\mathcal A$ be an abelian category. An object $S$ is *simple* if $S\ne0$ and every monomorphism into $S$ from an object that is not $0$ is an isomorphism. A *composition series* of the length $n\ge0$ of an object $X$ is a chain of subobjects
+  $$0=X_0\subseteq X_1\subseteq\cdots\subseteq X_n=X$$
+  such that the *factors* $X_i/X_{i-1}$, the cokernels of $X_{i-1}\to X_i$, are simple for $1\le i\le n$. The object $X$ has *finite length* if it has a composition series.
+
+  (a) (Jordan, Hölder) Two composition series of $X$ have the same length, and the same factors up to isomorphism and order. The common length is written $\ell(X)$.
+
+  (b) Let $0\to X'\to X\to X''\to0$ be exact. Then $X$ has finite length if and only if $X'$ and $X''$ have finite length, and in this case $\ell(X)=\ell(X')+\ell(X'')$.
+
+  (c) Let $X$ have finite length. If $Y_0\subseteq Y_1\subseteq\cdots\subseteq Y_k$ are subobjects of $X$ and no $Y_{i-1}\to Y_i$ is an isomorphism, then $k\le\ell(X)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: state
+  reason: Know kernels, cokernels and images.
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: Compare subobjects.
+relations:
+- relation: same-idea-as
+  target: grp.series.jordan-holder
+  reason: Composition series of groups use normal subgroups in the place of subobjects.

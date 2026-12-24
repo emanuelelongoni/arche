@@ -1,0 +1,86 @@
+id: cat.abelian.injective-hull.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: A maximal essential extension splits off
+gist: The largest essential extension inside an injective object has a complement, so it is injective itself.
+body: |-
+  *The idea*
+
+  Enlarge $X$ inside $E$ as long as the extension stays essential. The result $H$ cannot be enlarged, not even outside of $E$, because $E$ is injective. This forces $H$ to have a complement.
+
+  *The argument*
+
+  *Step 1.* Let $X\to Y$ be an essential monomorphism. If $h:Y\to Z$ is a morphism whose restriction to $X$ is a monomorphism, then $h$ is a monomorphism. If $Y\to Z$ is also an essential monomorphism, so is $X\to Z$. In the first case the kernel of $h$ has the intersection $0$ with $X$, so it is $0$. In the second case let $S\ne0$ be a subobject of $Z$. Then $S\cap Y\ne0$ and $S\cap X=(S\cap Y)\cap X\ne0$.
+
+  *Step 2.* Let $X$ be a subobject of an object $E$. There is a maximal subobject $H$ of $E$ among those that contain $X$ and for which $X\to H$ is essential. There is a maximal subobject $C$ of $E$ with $C\cap H=0$. We use Zorn's lemma. The subobject $X$ itself is essential over $X$, and $0\cap H=0$, so both sets are nonempty. Let $(Y_i)$ be a nonempty chain of subobjects that contain $X$ and are essential over $X$, and let $Y$ be its sum. If $S\ne0$ is a subobject of $Y$, then $S=S\cap Y=\sum_i(S\cap Y_i)$, so $S\cap Y_i\ne0$ for some $i$, and then $S\cap X\ne0$. So $Y$ is an upper bound in the set. If $(C_i)$ is a nonempty chain of subobjects with $C_i\cap H=0$, then $H\cap\sum_iC_i=\sum_i(H\cap C_i)=0$.
+
+  *Step 3.* Part (a) holds. Let $E$ be injective and take $H$ and $C$ from the second step. Let $\pi:E\to E/C$ be the cokernel of $C\to E$, let $\iota:H\to E$ be the inclusion and $w=\pi\iota:H\to E/C$. Its kernel is $C\cap H=0$, so $w$ is a monomorphism. It is essential: let $S\ne0$ be a subobject of $E/C$ and $D$ its inverse image in $E$. Then $D$ contains $C$ and is not equivalent to $C$, so $D\cap H\ne0$ by the maximality of $C$. The monomorphism $w$ maps $D\cap H$ into $S$, so $S\cap w(H)\ne0$. As $E$ is injective, there is $h:E/C\to E$ with $hw=\iota$. By the first step $h$ is a monomorphism, and its image is an essential extension of $H$, and so of $X$. It contains $H$. By the maximality of $H$ it is equivalent to $H$. So $h=\iota h'$ with an isomorphism $h'$. From $\iota h'w=\iota$ we get $h'w=1_H$. So $r=h'\pi$ satisfies $r\iota=h'w=1_H$. Hence $H$ is a direct summand of $E$, and it is injective by [[cat.abelian.injectives]].
+
+  *Step 4.* Part (c) holds. As $E$ is injective, there is $\varphi:H\to E$ with $\varphi u=v$. As $v$ is a monomorphism and $u$ is essential, $\varphi$ is a monomorphism by the first step.
+
+  *Step 5.* Part (b) holds. By the fourth step there is a monomorphism $\varphi:H\to H'$ with $\varphi u=u'$. As $H$ is injective, there is $r:H'\to H$ with $r\varphi=1_H$. Let $D$ be the kernel of $r$. The intersection of $D$ with $\varphi(H)$ is $0$, so $D\cap u'(X)=0$. As $u'$ is essential, $D=0$. So $r$ is a monomorphism, and $r\varphi=1$ shows that it is an epimorphism. So $r$ and $\varphi$ are isomorphisms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.injective-hull
+requires:
+- atom: cat.abelian.injectives
+  capability: apply
+  reason: Extend morphisms to injective objects and pass to direct summands.
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Compute with intersections and quotients.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Recognise monomorphisms by their kernels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X\to Y$ be an essential monomorphism.
+  title: Essential extensions
+- id: s2
+  output: Let $X$ be a subobject of an object $E$.
+  title: Two maximal subobjects
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The maximal extension splits off
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Hulls embed
+  after:
+  - s1
+- id: s5
+  output: Part (b) holds.
+  title: Hulls are unique
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: Intersections commute with increasing sums
+  used_in:
+  - s2
+  note: Both applications of Zorn's lemma need this for chains.
+- hypothesis: The object is contained in an injective object
+  used_in:
+  - s3
+  note: The complement is split off by a morphism into this object.
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/InjectiveHull.lean
+  declaration: Arche.Lessons.AbelianCategories.InjectiveHull.injective_hull
+  scope: 'Parts (a), (b), (c). The hypotheses are that every set of subobjects has a least upper bound and that
+    intersections commute with the sums of nonempty directed sets of subobjects; that the subobjects form a set
+    is not needed as a hypothesis, because they form a type in Lean. The five steps follow the prose: essential
+    extensions, two applications of Zorn''s lemma, the splitting through E/C, and the two comparisons of hulls.
+    In (a) the hull is a biproduct summand of E and its composite with the inclusion is the given monomorphism.
+    The remarks on Grothendieck categories are not formalised.'

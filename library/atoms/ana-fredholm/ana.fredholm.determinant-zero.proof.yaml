@@ -1,0 +1,64 @@
+id: ana.fredholm.determinant-zero.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: A kernel can be split off as a factor zero
+gist: If 1 + T kills a unit vector, it does not change when it is multiplied by the projection away from this vector,
+  and that projection has the determinant zero.
+body: |-
+  *The argument*
+
+  *Step 1.* If $1+T$ is invertible, then $(1+T)^{-1}-1$ is a trace class operator and $\det(1+T)\det\bigl((1+T)^{-1}\bigr)=1$. Multiply $1=(1+T)-T$ by $(1+T)^{-1}$ from the right. This gives $(1+T)^{-1}=1-T(1+T)^{-1}$, and $T(1+T)^{-1}$ is a trace class operator by [[ana.fredholm.trace]] (a). Now use [[ana.fredholm.determinant]] (d) and $\det1=1$.
+
+  *Step 2.* If $1+T$ is not invertible, then $\det(1+T)=0$. The operator $T$ is compact. If the kernel of $1+T$ were $0$, then by [[ana.fredholm.alternative]] for $K=-T$ the kernel of $1+T^*$ would be $0$ too, and $1+T$ would be bijective. By [[ana.measure.open-mapping]] it would be invertible. So there is $x$ with $\|x\|=1$ and $(1+T)x=0$. Let $P$ be the perpendicular projection to $\mathbb Cx$. Then $(1+T)P=0$, so
+  $$(1+T)(1-P)=1+T.$$
+  On the space $\mathbb Cx$, which is the image of $-P$, the operator $1-P$ is $0$. So $\det(1-P)=0$, and $\det(1+T)=\det(1+T)\cdot0=0$ by [[ana.fredholm.determinant]] (d). The first two steps prove (a).
+
+  *Step 3.* Part (b) holds. First let $A$ have finite rank, and let $B$ be any operator. Let $U=AH$ and $V=BU$, and let $\beta:U\to V$ and $\alpha:V\to U$ be the restrictions of $B$ and $A$. The image of $AB$ is contained in $U$, and $1+AB$ is $1+\alpha\beta$ on $U$. The image of $BA$ is $V$, and $1+BA$ is $1+\beta\alpha$ on $V$. By [[lin.exterior.weinstein]] $\det(1+\alpha\beta)=\det(1+\beta\alpha)$.
+
+  In general let $e_1,e_2,\ldots$ be an orthonormal basis of $H$ and $P_n$ the perpendicular projection to the span of all $e_i$ with $i\le n$. If $A$ is a trace class operator, let $A_n=P_nAP_n$. Then $\|A_nB-AB\|_1\le\|A_n-A\|_1\|B\|\to0$ by [[ana.fredholm.trace-norm]], and in the same way $\|BA_n-BA\|_1\to0$. If $A$ and $B$ are Hilbert–Schmidt operators, let $A_n=P_nA$. Then $\|A_nB-AB\|_1\le\|A_n-A\|_2\|B\|_2\to0$, and in the same way $\|BA_n-BA\|_1\to0$. In both cases $A_n$ has finite rank. So $\det(1+A_nB)=\det(1+BA_n)$, and by [[ana.fredholm.determinant]] (b) the limits are $\det(1+AB)$ and $\det(1+BA)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+proves: ana.fredholm.determinant-zero
+requires:
+- atom: ana.fredholm.determinant
+  capability: apply
+  reason: Multiply determinants and pass to limits.
+- atom: ana.fredholm.alternative
+  capability: apply
+  reason: Know that 1 + T is bijective if its kernel is zero.
+- atom: ana.measure.open-mapping
+  capability: apply
+  reason: Show that a bijective operator has a bounded inverse.
+- atom: ana.fredholm.trace
+  capability: apply
+  reason: Know that a trace class operator times any operator is a trace class operator.
+- atom: ana.fredholm.trace-norm
+  capability: apply
+  reason: Approximate the factors by operators of finite rank.
+- atom: lin.exterior.weinstein
+  capability: apply
+  reason: Exchange the factors in finite dimension.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $1+T$ is invertible, then $(1+T)^{-1}-1$ is a trace class operator and $\det(1+T)\det\bigl((1+T)^{-1}\bigr)=1$.
+  title: Invertible operators
+- id: s2
+  output: If $1+T$ is not invertible, then $\det(1+T)=0$.
+  title: Operators with a kernel
+- id: s3
+  output: Part (b) holds.
+  title: Exchanging the factors
+hypotheses:
+- hypothesis: $T$ is a trace class operator
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ is a trace class operator, or $A$ and $B$ are Hilbert–Schmidt operators
+  used_in:
+  - s3

@@ -1,0 +1,37 @@
+id: ana.fredholm.false-sections.witness
+kind: witness
+cluster: ana-fredholm
+status: draft
+title: Two steps up for one step down
+gist: For a diagonal operator with the entries 1/2, -1/3, 1/4, -1/5 and so on the determinants tend to 1, and in
+  another order of the basis they tend to the square root of 2.
+body: |-
+  Let $e_2,e_3,e_4,\ldots$ be an orthonormal basis, numbered from $2$, and let $T$ be the operator with $Te_k=\lambda_ke_k$ and $\lambda_k=\frac{(-1)^k}k$. As $\sum_k\frac1{k^2}<\infty$, it is a Hilbert–Schmidt operator. The determinants are products of numbers $1+\lambda_k$. For even $k=2j$ this number is $\frac{2j+1}{2j}$, and for odd $k=2j+1$ it is $\frac{2j}{2j+1}$.
+
+  *The first order.* In the order $e_2,e_3,e_4,\ldots$ the factors for $2j$ and $2j+1$ cancel. So the products are $\frac32,1,\frac54,1,\frac76,1,\ldots$, and they tend to $1$.
+
+  *Another order.* Take two vectors with even numbers and then one with an odd number: $e_2,e_4,e_3,e_6,e_8,e_5,\ldots$. After $n$ such groups the vectors with the even numbers $2,\ldots,4n$ and the odd numbers $3,\ldots,2n+1$ have been used. The product is
+  $$\prod_{j=1}^{2n}\frac{2j+1}{2j}\prod_{j=1}^n\frac{2j}{2j+1}=\prod_{j=n+1}^{2n}\Bigl(1+\frac1{2j}\Bigr).$$
+  For $x\ge0$ we have $x-\frac{x^2}2\le\log(1+x)\le x$. So the logarithm of the product differs from $\frac12\sum_{j=n+1}^{2n}\frac1j$ by at most $\sum_{j>n}\frac1{8j^2}$, which tends to $0$. The sum $\sum_{j=n+1}^{2n}\frac1j$ tends to $\log2$, as it lies between $\int_{n+1}^{2n+1}\frac{dx}x$ and $\int_n^{2n}\frac{dx}x$. So the products after full groups tend to $\sqrt2$. Within a group there are at most two more factors, and these tend to $1$. So all the determinants tend to $\sqrt2$.
+
+  *What is true*
+
+  For trace class operators the limit exists and is the same for every orthonormal basis, by [[ana.fredholm.determinant]] (c). The operator $T$ here is not a trace class operator. Otherwise $\sum_k|\lambda_k|=\sum_k|\langle Te_k,e_k\rangle|$ would be finite by [[ana.fredholm.trace]] (b), but $\sum_k\frac1k=\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+refutes: ana.fredholm.false-sections
+requires:
+- atom: ana.fredholm.false-sections
+  capability: read
+  reason: Test the claim on a diagonal operator.
+- atom: ana.fredholm.trace
+  capability: apply
+  reason: See that the operator is not a trace class operator.
+- atom: ana.fredholm.determinant
+  capability: read
+  reason: Compare with the limit for trace class operators.
+parts:
+- id: what-is-true
+  title: What is true

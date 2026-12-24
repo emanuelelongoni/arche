@@ -1,0 +1,75 @@
+id: ana.fredholm.determinant-function.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Polynomials converge, and a homomorphism is an exponential
+gist: The function is a locally uniform limit of polynomials, and along the multiples of T the determinant of the
+  exponential turns sums into products.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F_n$ be operators of finite rank with $\|F_n-T\|_1\to0$, and let $D_n(z)=\det(1+zF_n)$. Let $M$ be the matrix of $F_n$ on $F_nH$. Then $D_n(z)=\det(1+zM)$ is a polynomial, and the coefficient of $z$ is $\operatorname{tr}M=\operatorname{tr}F_n$. Let $c$ be a bound for $\|T\|_1$ and all $\|F_n\|_1$. By [[ana.fredholm.determinant]] (e) we have for $|z|\le R$
+  $$|D_n(z)-D(z)|\le R\,\|F_n-T\|_1\,e^{(2+2Rc)^2/2}.$$
+  So $D_n\to D$ uniformly on every disc. By [[ana.complex.morera]] (b) $D$ is holomorphic on $\mathbb C$, and $D'(0)$ is the limit of $D_n'(0)=\operatorname{tr}F_n$. By [[ana.fredholm.trace-norm]] (a) $|\operatorname{tr}F_n-\operatorname{tr}T|\le\|F_n-T\|_1$, so $D'(0)=\operatorname{tr}T$. Clearly $D(0)=1$. For $z\ne0$ we have $D(z)=0$ if and only if $1+zT$ is not invertible, by [[ana.fredholm.determinant-zero]] (a). As $T$ is compact, this means that $1+zT$ has a kernel different from $0$, which was shown there from [[ana.fredholm.alternative]]. So it means that $-\frac1z$ is an eigenvalue of $T$.
+
+  *Step 2.* Part (b) holds. For $t\in[-1,1]$ let $Q_t=\sum_{n\ge1}\frac{t^nT^{n-1}}{n!}$. The series converges for the norm of operators, and $e^{tT}-1=TQ_t$. So this is a trace class operator. We have
+  $$\|Q_t-t\|\le\sum_{n\ge2}\frac{|t|^n\|T\|^{n-1}}{n!}\le t^2e^{\|T\|}.$$
+  So $\|(e^{tT}-1)-tT\|_1\le t^2\|T\|_1e^{\|T\|}$. Let $\varphi(t)=\det(e^{tT})$ for $t\in\mathbb R$. By [[ana.fredholm.determinant]] (e) there is a constant $C$ with $|\varphi(t)-D(t)|\le Ct^2$ for $|t|\le1$. So $\varphi$ is differentiable at $0$ with $\varphi(0)=1$ and $\varphi'(0)=D'(0)=\operatorname{tr}T$. As $e^{(s+t)T}=e^{sT}e^{tT}$, we have $\varphi(s+t)=\varphi(s)\varphi(t)$ by [[ana.fredholm.determinant]] (d). So $\varphi'(s)=\varphi(s)\operatorname{tr}T$ for all $s$. The derivative of $\varphi(s)e^{-s\operatorname{tr}T}$ is $0$, and $\varphi(s)=e^{s\operatorname{tr}T}$. Let $s=1$.
+
+  *Step 3.* Part (c) holds. By [[ana.fredholm.trace]] (b) the series $\sum_j\langle Te_j,e_j\rangle=\sum_j\lambda_j$ converges absolutely. If the basis is infinite, then by [[ana.fredholm.determinant]] (c)
+  $$D(z)=\lim_{n\to\infty}\det(\delta_{ij}+z\lambda_j\delta_{ij})_{i,j\le n}=\lim_{n\to\infty}\prod_{j\le n}(1+z\lambda_j).$$
+  If it is finite, $1+zT$ is a map on a space of finite dimension with a diagonal matrix. $\blacksquare$
+
+  *Remarks*
+
+  For every trace class operator $\operatorname{tr}T$ is the sum of the eigenvalues, counted with multiplicities. This is Lidskii's theorem. It is not proved here, and nothing in this proof uses it.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+proves: ana.fredholm.determinant-function
+requires:
+- atom: ana.fredholm.determinant
+  capability: apply
+  reason: Estimate differences of determinants and multiply them.
+- atom: ana.fredholm.trace-norm
+  capability: apply
+  reason: Approximate by operators of finite rank and estimate traces.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Know that locally uniform limits of holomorphic functions are holomorphic.
+- atom: ana.fredholm.determinant-zero
+  capability: apply
+  reason: Find the zeros.
+- atom: ana.fredholm.alternative
+  capability: apply
+  reason: Know that 1 + zT has a kernel if it is not invertible.
+- atom: ana.fredholm.trace
+  capability: apply
+  reason: Know that the series of the trace converges absolutely.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: An entire function
+- id: s2
+  output: Part (b) holds.
+  title: The exponential
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Eigenvectors
+hypotheses:
+- hypothesis: $T$ is a trace class operator
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The $e_j$ are an orthonormal basis of eigenvectors in part (c)
+  used_in:
+  - s3

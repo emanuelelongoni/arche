@@ -1,0 +1,53 @@
+id: ana.fredholm.eg-string
+kind: example
+cluster: ana-fredholm
+status: draft
+title: The determinant of a string
+gist: The integral operator with the kernel min(s, t) on the unit interval has a determinant function that is the
+  hyperbolic cosine of a square root.
+body: |-
+  On $L^2([0,1])$ let
+  $$(Tf)(s)=\int_0^1\min(s,t)f(t)\,dt.$$
+
+  *A trace class operator.* Let $(Vf)(s)=\int_0^sf(t)\,dt$. Its kernel is $1$ for $t\le s$ and $0$ for $t>s$. So $V$ is a Hilbert–Schmidt operator by [[ana.fredholm.hilbert-schmidt]] (c). Its adjoint is $(V^*f)(u)=\int_u^1f(t)\,dt$. Then
+  $$(VV^*f)(s)=\int_0^s\int_u^1f(t)\,dt\,du=\int_0^1\min(s,t)f(t)\,dt,$$
+  because for fixed $t$ the numbers $u\le s$ with $u\le t$ form an interval of the length $\min(s,t)$. So $T=VV^*$ is a self-adjoint trace class operator.
+
+  *The kernel is zero.* If $Tf=0$, then $\|V^*f\|^2=\langle Tf,f\rangle=0$. So $\int_u^1f=0$ for almost all $u$, and for all $u$ by continuity. So the integral of $f$ over each interval is $0$, and $f=0$ almost everywhere by [[ana.lebesgue.differentiation]].
+
+  *The eigenvectors.* Let $Tf=\lambda f$ with $f\ne0$. Then $\lambda>0$, since $\lambda\|f\|^2=\|V^*f\|^2>0$. From $\lambda f=V(V^*f)$ we see that $f$ may be taken continuous with $f(0)=0$. Then $V^*f$ has the continuous derivative $-f$ and is $0$ at $1$. So $f$ has two derivatives,
+  $$\lambda f''=-f,\qquad f(0)=0,\qquad f'(1)=0.$$
+  So $f(s)=c\sin\frac s{\sqrt\lambda}$ with $\cos\frac1{\sqrt\lambda}=0$. This means $\frac1{\sqrt\lambda}=(j-\frac12)\pi$ with an integer $j\ge1$. Conversely let $\omega=(j-\frac12)\pi$ and $f(s)=\sin\omega s$. Then $(V^*f)(u)=\frac{\cos\omega u}\omega$, because $\cos\omega=0$, and $Tf=VV^*f=\frac1{\omega^2}f$. So the eigenvalues are
+  $$\lambda_j=\frac1{(j-\frac12)^2\pi^2}\qquad(j=1,2,\ldots),$$
+  each with an eigenspace of dimension $1$. By [[ana.hilbert.spectral]], and as the kernel is $0$, the normed eigenvectors $\sqrt2\sin((j-\frac12)\pi s)$ form an orthonormal basis.
+
+  *The determinant.* By [[ana.fredholm.determinant-function]] (c)
+  $$\det(1+zT)=\prod_{j\ge1}\Bigl(1+\frac z{(j-\frac12)^2\pi^2}\Bigr)=\sum_{k\ge0}\frac{z^k}{(2k)!}.$$
+  For the second equation let $0<w<\frac\pi2$ and $z=-w^2$. The right side is $\cos w$. By [[ana.gamma.sine]]
+  $$\cos w=\frac{\sin2w}{2\sin w}=\frac{2w\prod_{n\ge1}\bigl(1-\frac{4w^2}{n^2\pi^2}\bigr)}{2w\prod_{m\ge1}\bigl(1-\frac{w^2}{m^2\pi^2}\bigr)}.$$
+  The factors with $n=2m$ cancel. Those with $n=2j-1$ are $1-\frac{w^2}{(j-\frac12)^2\pi^2}$. Both sides of the second equation are entire functions of $z$, and they agree for $-\frac{\pi^2}4<z<0$. By [[ana.complex.identity]] they are equal. For $z>0$ the value is $\cosh\sqrt z$.
+
+  *The trace.* The coefficient of $z$ is $\frac12$. By [[ana.fredholm.determinant-function]] (a) it is the trace. So $\sum_j\frac1{(j-\frac12)^2\pi^2}=\frac12$. This is also $\int_0^1\min(s,s)\,ds$.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.determinant-function
+  capability: apply
+  reason: Write the determinant as a product over the eigenvalues.
+- atom: ana.hilbert.spectral
+  capability: apply
+  reason: Find an orthonormal basis of eigenvectors.
+- atom: ana.fredholm.hilbert-schmidt
+  capability: apply
+  reason: Know that an operator with a square-integrable kernel is a Hilbert–Schmidt operator.
+- atom: ana.gamma.sine
+  capability: apply
+  reason: Compute the product.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Show that a function is zero if all its integrals are zero.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Extend an equation from an interval to the plane.

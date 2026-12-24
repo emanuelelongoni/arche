@@ -1,0 +1,59 @@
+id: ana.fredholm.trace-norm.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Write a difference of products as two products
+gist: The rules follow from those for Hilbert–Schmidt norms, and for a product of two Hilbert–Schmidt operators
+  the compression changes each factor by a small amount.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. By definition $\|AB\|_1\le\|A\|_2\|B\|_2$. If $T=\sum_rA_rB_r$, then $CTD=\sum_r(CA_r)(B_rD)$, and by [[ana.fredholm.hilbert-schmidt]] (b)
+  $$\sum_r\|CA_r\|_2\|B_rD\|_2\le\|C\|\|D\|\sum_r\|A_r\|_2\|B_r\|_2.$$
+  This gives $\|CTD\|_1\le\|C\|\|T\|_1\|D\|$. For scalars $c$ it gives $\|cT\|_1\le|c|\|T\|_1$, and for $c\ne0$ the same inequality for $c^{-1}$ and $cT$ gives equality. Put together, sums for $S$ and for $T$ form a sum for $S+T$. So $\|S+T\|_1\le\|S\|_1+\|T\|_1$.
+
+  We have $\|T\|_2\le\sum_r\|A_rB_r\|_2\le\sum_r\|A_r\|\|B_r\|_2\le\sum_r\|A_r\|_2\|B_r\|_2$. So $\|T\|\le\|T\|_2\le\|T\|_1$. In particular $\|T\|_1=0$ only for $T=0$. Let $(e_i)$ be an orthonormal basis. The Cauchy–Schwarz inequality, first in $H$ and then for sums, gives
+  $$|\operatorname{tr}(A_rB_r)|\le\sum_i|\langle B_re_i,A_r^*e_i\rangle|\le\sum_i\|B_re_i\|\|A_r^*e_i\|\le\|B_r\|_2\|A_r^*\|_2=\|A_r\|_2\|B_r\|_2.$$
+  As the trace is linear, $|\operatorname{tr}T|\le\sum_r\|A_r\|_2\|B_r\|_2$, and so $|\operatorname{tr}T|\le\|T\|_1$.
+
+  *Step 2.* Part (b) holds. If the basis is finite, $P_n=1$ for all large $n$. Let it be infinite, and let $B$ be a Hilbert–Schmidt operator. Then $BP_n-B$ is $0$ on $e_i$ for $i\le n$ and $-B$ on $e_i$ for $i>n$. So
+  $$\|BP_n-B\|_2^2=\sum_{i>n}\|Be_i\|^2\to0.$$
+  As the norm of an adjoint is the same and $P_n^*=P_n$, we get $\|P_nA-A\|_2=\|A^*P_n-A^*\|_2\to0$. Now
+  $$P_nABP_n-AB=(P_nA-A)BP_n+A(BP_n-B).$$
+  By the first step and $\|BP_n\|_2\le\|B\|_2$ the norm $\|\cdot\|_1$ of this is at most $\|P_nA-A\|_2\|B\|_2+\|A\|_2\|BP_n-B\|_2$, which tends to $0$. A trace class operator is a finite sum of such products $AB$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+proves: ana.fredholm.trace-norm
+requires:
+- atom: ana.fredholm.hilbert-schmidt
+  capability: apply
+  reason: Estimate Hilbert–Schmidt norms of products and of adjoints.
+- atom: ana.fredholm.trace
+  capability: apply
+  reason: Write the trace as a series and know that the trace class operators form a vector space.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The norm
+- id: s2
+  output: Part (b) holds.
+  title: Compressions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $T$ is a trace class operator
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ and $B$ are Hilbert–Schmidt operators
+  used_in:
+  - s1
+  - s2
+- hypothesis: The $e_i$ are an orthonormal basis
+  used_in:
+  - s2

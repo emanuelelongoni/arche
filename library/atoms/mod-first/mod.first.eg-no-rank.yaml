@@ -1,0 +1,64 @@
+id: mod.first.eg-no-rank
+kind: example
+cluster: mod-first
+status: draft
+title: A ring with bases of one and of two elements
+gist: For the linear maps of a space with a countably infinite basis, one basis of the ring has one element and
+  another has two.
+body: |-
+  Let $K$ be a field, $V$ a vector space over $K$ with the basis $e_0,e_1,e_2,\ldots$, and let $R=\operatorname{End}_K(V)$ be the ring of all linear maps $V\to V$, with composition as product.
+
+  *Even and odd*
+
+  Let $s,t,p,q\in R$ be the linear maps with
+  $$\begin{aligned}s(e_i)&=e_{2i},&t(e_i)&=e_{2i+1},\\p(e_{2i})&=e_i,&p(e_{2i+1})&=0,\\q(e_{2i})&=0,&q(e_{2i+1})&=e_i\end{aligned}$$
+  for all $i\ge0$. Checking on the basis gives
+  $$ps=qt=1,\qquad pt=qs=0,\qquad sp+tq=1.$$
+
+  *A basis with two elements*
+
+  The left $R$-module $R$ has the basis $1$. It also has the basis $p,q$. For $f\in R$ we have $f=f(sp+tq)=(fs)p+(ft)q$, so $p$ and $q$ generate $R$. If $gp+hq=0$ with $g,h\in R$, multiply from the right by $s$ and by $t$. This gives $g=0$ and $h=0$.
+
+  *All finite numbers*
+
+  So $R\cong R^2$ as left modules. Then $R^n\cong R^{n+1}$ for every $n\ge1$, because one summand can be replaced by two. Hence $R\cong R^n$ for all $n\ge1$, and $R$ has a basis with $n$ elements for each $n\ge1$.
+
+  *What it means*
+
+  A map $f$ out of $V$ is the same as two maps, its restrictions to the even and to the odd basis vectors, and each of the two halves is a copy of $V$. Over a commutative ring with $1\ne0$ no module has two finite bases of different sizes, by [[mod.first.rank]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.free.basis
+  capability: state
+  reason: Test two families for being a basis.
+- atom: ring.seq.endomorphisms.linear
+  capability: read
+  reason: Linear maps of a space to itself form a ring.
+- atom: mod.free.extension
+  capability: apply
+  reason: Give linear maps by their values on a basis, and compare them there.
+relations:
+- relation: contrasts-with
+  target: mod.first.rank
+  reason: It shows that commutativity cannot be dropped.
+parts:
+- id: even-and-odd
+  title: Even and odd
+- id: a-basis-with-two-elements
+  title: A basis with two elements
+- id: all-finite-numbers
+  title: All finite numbers
+- id: what-it-means
+  title: What it means
+lean:
+  path: lean/Arche/Lessons/First/W6Modules/NoRank.lean
+  declaration: Arche.Lessons.First.W6Modules.NoRank.noRank
+  scope: 'For every field K and every space V with a basis indexed by the natural numbers: the maps s, t, p, q with
+    their values, the five relations, the bases 1 and p, q of the left module R = End(V), R^n ≅ R^(n+1), R ≅ R^n
+    and a basis with n elements for every n ≥ 1. The steps are those of the prose. Of the last section, it is formalised
+    that a map f out of V is the same as the pair fs, ft, and that s and t map V isomorphically onto the spans of
+    the even and of the odd basis vectors, which are complements. The closing contrast with commutative rings is
+    mod.first.rank and is not repeated.'

@@ -970,7 +970,7 @@ dimension-ring/what-one-equation:
   local/which-properties-can-checked-at: ring.comm.principal-ideal uses ring.comm.fraction-ideals, and 1 more
   nullstellensatz/why-maximal-ideals-points: ring.comm.dimension uses ring.comm.normalisation, and 1 more
 dimension-ring/what-growth-graded-ring-measure:
-  count-first/what-inclusion-exclusion-undo: ring.groebner.hilbert-function uses comb.count.inclusion-exclusion
+  counting-means/how-count-overlaps: ring.groebner.hilbert-function uses comb.count.inclusion-exclusion
   dimension-ring/what-one-equation: ring.dimension.hilbert uses ring.comm.dimension
   groebner/what-division-by-several-polynomials: ring.groebner.hilbert-function uses ring.groebner.dickson
   noetherian/what-finite-generation-give: ring.dimension.hilbert uses ring.comm.noetherian-modules
@@ -1076,9 +1076,11 @@ invariants/what-invariants-solids-matrices:
   larger-specimens/what-icosahedron-show: ring.invariants.klein uses grp.zoo.a5-icosahedron
 real-roots/what-signs-coefficients-show:
   adjoin/there-field-where-nothing-missing: ring.roots.sum-squares uses ana.complex.fundamental-algebra
-modules-first/what-maps-quotients-modules:
-  homs/isomorphism: mod.kernel.image uses grp.homs.hom-preserves-structure, and 1 more
-  quotient-group/cosets-form-a-group: mod.kernel.image uses grp.cosets.quotient-group, and 1 more
+modules-first/what-modules-know-of-ring:
+  exact/what-chasing-diagram-really-prove: ring.morita.theorem uses mod.exact.five
+  k0/which-projective-modules-not-free: ring.morita.theorem uses mod.exact.projective
+  modules-first/what-tensor-product-keep-what: ring.morita.theorem uses mod.tensor.curry
+  ring-actions/what-one-element-generates: mod.first.natural uses mod.first.cyclic
 pid-modules/which-matrices-equivalent-over-integers:
   infinite-abelian/which-abelian-groups-can-always: mod.pid.solve-integers uses grp.abelian.homomorphisms-into-divisible-extend
   pid-modules/what-modules-over-principal-ideal: mod.pid.smith uses mod.pid.submodule-free
@@ -1101,6 +1103,7 @@ adjoin/how-degrees-multiply:
   basis/when-family-give-every-vector: fld.tower.count uses lin.coords.test, and 1 more
 adjoin/what-one-algebraic-number-generate:
   polynomials/what-can-divided-when-coefficients: ring.splitting.root uses ring.poly.product-degree
+  ring-actions/how-many-basis-elements: ring.splitting.quotient uses ring.maximal.field
 adjoin/when-two-ways-adding-roots:
   adjoin/what-one-algebraic-number-generate: fld.choices.count uses fld.choices.powers, and 3 more
 adjoin/there-field-where-nothing-missing:
@@ -1281,7 +1284,7 @@ extensions-modules/what-common-extensions-modules-groups:
   quotient-group/centralisers-and-normalisers: grp.extensions.finite-derived-finitely-generated uses grp.cosets.centraliser-is-subgroup
 resolutions/why-may-one-choose-any:
   k0/which-projective-modules-not-free: mod.exact.schanuel uses mod.exact.projective, and 1 more
-  modules-first/what-maps-quotients-modules: mod.resolution.start uses mod.kernel.quotient
+  ring-actions/what-one-element-generates: mod.resolution.start uses mod.kernel.quotient
 resolutions/what-length-measure:
   extensions-modules/what-tor-ext-continue: mod.homological.dimension uses mod.homological.long
   syzygies/how-long-must-resolution: mod.homological.polynomial uses mod.homological.koszul
@@ -1304,7 +1307,7 @@ krull-schmidt/why-local-endomorphism-rings-enough:
   factorise/what-needed-linear-algebra-without: cat.abelian.jordan-hoelder uses cat.abelian.elements, and 1 more
 morita/why-matrices-have-modules-their:
   kill/units: ring.ideals.simple-matrices uses ring.ideals.unit
-  kill/what-else-becomes-zero: ring.ideals.matrix-quotient uses ring.quotient.ring
+  ring-actions/what-one-element-generates: ring.ideals.matrix-quotient uses ring.quotient.ring
 bracket/how-group-matrices-become-vector:
   exponential/how-linear-law-change-solved: grp.lie.derivative uses ana.ode.exponential, and 1 more
   several/what-commuting-operators-share: grp.lie.polar uses lin.spectral.normal-commuting, and 1 more
@@ -1832,10 +1835,10 @@ helly/when-can-wall-put-between:
 lattice-points/what-good-basis-lattice:
   lattice-points/what-volume-force: geo.lattice.reduced-basis uses geo.lattice.discrete
 lattice-points/how-many-lattice-points-there:
-  count-first/how-two-counts-one-thing: geo.lattice-polytopes.ehrhart uses comb.count.stars-and-bars, and 1 more
+  counting-means/how-many-choices: geo.lattice-polytopes.ehrhart uses comb.count.stars-and-bars, and 1 more
   lattice-points/can-set-without-lattice-points: geo.lattice-polytopes.ehrhart uses geo.lattice-polytopes.half-open, and 1 more
 lattice-points/can-set-without-lattice-points:
-  count-first/how-two-counts-one-thing: geo.lattice-polytopes.magic uses comb.count.stars-and-bars
+  counting-means/how-many-choices: geo.lattice-polytopes.magic uses comb.count.stars-and-bars
   lattice-points/what-volume-force: geo.lattice-polytopes.flatness uses geo.lattice.basis-change
   matching-c/what-prevents-matching: geo.lattice-polytopes.magic uses comb.order.hall
 lattice-points/why-convex-body-bound-class:
@@ -2311,7 +2314,7 @@ remainders/how-many-solutions-must-there:
   reciprocity/which-numbers-squares: nt.finite-equations.stepanov uses nt.reciprocity.euler-criterion
   remainders/what-powers-modulo-n: nt.modular.warning-count uses nt.modular.power-sum
 remainders/what-sum-n-them-know:
-  ramsey/why-must-six-people-contain: comb.ramsey.subset-sum uses comb.ramsey.pigeonhole
+  counting-means/what-counting-twice-gives: comb.ramsey.subset-sum uses comb.ramsey.pigeonhole
 remainders/which-congruences-hold-better-than:
   fixed-points/congruence: nt.modular.lucas uses grp.actions.p-group-fixed-point-count-congruence
   remainders/what-powers-modulo-n: nt.modular.wolstenholme uses nt.modular.linear-factors
@@ -2573,11 +2576,11 @@ closed-forms/how-machine-prove-identity:
   elimination/how-many-solutions: comb.hypergeometric.zeilberger uses lin.systems.pivots-count-rank
   series/which-tests-decide: comb.hypergeometric.wz uses ana.series.telescoping
 closed-forms/which-classical-sums:
-  count-first/how-two-counts-one-thing: comb.hypergeometric.franel uses comb.count.vandermonde, and 2 more
+  counting-means/what-counting-twice-gives: comb.hypergeometric.franel uses comb.count.vandermonde, and 1 more
 orders-first/what-mobius-function-order:
   euler/why-count-not-depend-on: top.simplicial.hall uses top.simplicial.euler
 orders-first/how-wide-order:
-  ramsey/why-must-six-people-contain: comb.ramsey.monotone uses comb.ramsey.pigeonhole
+  counting-means/what-counting-twice-gives: comb.ramsey.monotone uses comb.ramsey.pigeonhole
 matching-c/how-matching-found-by-algebra:
   algebra-counts/when-polynomial-have-nonzero-value: comb.matchings.tutte-matrix uses comb.algebraic.few-zeros
 matching-c/when-nobody-tempted-leave:

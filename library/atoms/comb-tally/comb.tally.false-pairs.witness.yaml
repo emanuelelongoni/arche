@@ -1,0 +1,52 @@
+id: comb.tally.false-pairs.witness
+kind: witness
+cluster: comb-tally
+status: draft
+title: A triangle and a star
+gist: Three pairs of points can meet two by two in one common point or in three different ones.
+body: |-
+  *The triangle*
+
+  Draw a set of two points as a line that joins them. Let $A_1=\{1,2\}$, $A_2=\{1,3\}$, $A_3=\{2,3\}$. Each set has two elements, and any two of them have one element in common. The union has $3$ elements.
+
+  *The star*
+
+  Let $A_1=\{1,2\}$, $A_2=\{1,3\}$, $A_3=\{1,4\}$. Again each set has two elements, and any two have one in common. The union has $4$ elements.
+
+  *Where the argument breaks*
+
+  If one adds the three sizes and subtracts the three overlaps, an element that lies in all three sets is added three times and subtracted three times. It is not counted at all. The star has such an element and the triangle does not.
+
+  *What is true*
+
+  One needs $|A_1\cap A_2\cap A_3|$ as well. It is $0$ for the triangle and $1$ for the star, and
+  $$|A_1\cup A_2\cup A_3|=\sum_i|A_i|-\sum_{i<j}|A_i\cap A_j|+|A_1\cap A_2\cap A_3|.$$
+  Without it one still has the bounds of [[comb.tally.exactly]]: taken for $X=A_1\cup A_2\cup A_3$, where $E_0=0$, they say that the union has at least $6-3=3$ and at most $6$ elements.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: comb.tally.false-pairs
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: It shows which number is missing.
+- atom: comb.tally.exactly
+  capability: apply
+  reason: It gives the bounds that remain true.
+parts:
+- id: the-triangle
+  title: The triangle
+- id: the-star
+  title: The star
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/W9Counting/Overlaps.lean
+  declaration: Arche.Lessons.First.W9Counting.Overlaps.falsePairs
+  scope: 'The triangle and the star have equal sizes and equal overlaps in pairs, but unions with 3 and 4 elements,
+    which refutes the claim. Also proved: an element of all three sets is counted 3 - 3 = 0 times, the triple overlaps
+    have 0 and 1 elements, the formula for three sets (from the certified rule of inclusion and exclusion), and
+    the bounds 3 and 6 for all three sets with these sizes and overlaps (from the certified bounds of Bonferroni).'

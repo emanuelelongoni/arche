@@ -1,0 +1,30 @@
+id: comb.tally.double-count
+kind: statement
+cluster: comb-tally
+status: draft
+title: Counting a table by rows and by columns
+gist: The marks in a table have one total, and so statements about rows become statements about columns.
+body: |-
+  Let $X$ and $Y$ be finite sets and $R\subseteq X\times Y$ a set of pairs. Think of a table with a row for each $x\in X$, a column for each $y\in Y$, and a mark at each pair in $R$. For $x\in X$ let $r(x)$ be the number of $y\in Y$ with $(x,y)\in R$. For $y\in Y$ let $c(y)$ be the number of $x\in X$ with $(x,y)\in R$.
+
+  (a) $\displaystyle\sum_{x\in X}r(x)=|R|=\sum_{y\in Y}c(y)$.
+
+  (b) If $a,b\ge0$ are whole numbers with $r(x)\ge a$ for all $x$ and $c(y)\le b$ for all $y$, then $a\,|X|\le b\,|Y|$.
+
+  (c) If $Y$ is not empty, there are $y,y'\in Y$ with
+  $$c(y)\ge\frac{|R|}{|Y|}\ge c(y').$$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: comb.tally.number
+  capability: read
+  reason: The marks in the rows and columns are counted.
+relations:
+- relation: illuminates
+  target: tech.count-two-ways
+  reason: The statement behind the technique, together with its two usual consequences.
+- relation: generalises
+  target: comb.count.handshake
+  reason: Take the vertices as rows, the edges as columns, and mark the ends of each edge.

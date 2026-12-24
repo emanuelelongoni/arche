@@ -43,8 +43,8 @@ What a sentence can and cannot see.
    - *Needs, traced:* [What is a type?](#categorical) · [How large can models be?](#compactness)
 4. **What cannot be told apart?** *(tangent)* 1 atoms.
    - *Needs, traced:* [What is compactness, and what does it build?](#compactness) · [What happens in infinite sets?](combinatorics.md#ramsey)
-5. **When does one uncountable size decide all the others?** 0 atoms.
-   - *Missing, statement:* Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for strongly minimal theories). The question continues past the countable case and the library stops.
+5. **When does one uncountable size decide all the others?** 2 atoms.
+   - *Needs, traced:* [How large can models be?](#compactness) · [What fits into a list?](#sizes)
 
 <a id="definable"></a>
 
@@ -65,8 +65,8 @@ What a sentence can and cannot see.
    - *Needs, traced:* [What prevents an order?](fields.md#ordered)
 2. **What certifies that inequalities have no solution?** 3 atoms.
    - *Needs, traced:* [In how many forms does choice appear?](#choice) · [What certifies that there is none?](linear.md#inequalities) · [What prevents an order?](fields.md#ordered) · [What is special about the real numbers among all fields?](fields.md#ordered) · [Which statements about real numbers can be decided?](#real-algebra)
-3. **What can finitely many inequalities draw?** 0 atoms.
-   - *Missing, statement:* Cell decomposition for semialgebraic sets, and finiteness of the number of components. The inquiry "wild sets" needs the tame picture in more than one dimension.
+3. **What can finitely many inequalities draw?** 1 atoms.
+   - *Needs, traced:* [What prevents an order?](fields.md#ordered) · [Which statements about real numbers can be decided?](#real-algebra)
 
 <a id="modal"></a>
 
@@ -106,17 +106,13 @@ Proofs as objects.
 1. **What does a term compute?** 4 atoms.
 2. **When must a computation end?** 4 atoms.
    - *Needs, traced:* [Can a program use its own number?](#one-argument) · [What does a term compute?](#proofs-programs)
-3. **What does a proof checker check?** 0 atoms.
-   - *Missing, statement:* Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an inductive type. The question "when are two things equal?" and "what must one trust when a machine accepts a proof?" need them; every certificate of the library rests on them.
-   - *Missing, explanation:* What the Lean kernel checks, and what a certificate of an atom does and does not establish. Joins the subject to the way this library is verified.
+3. **What does a proof checker check?** 3 atoms.
 
 <a id="strength"></a>
 
 ### How is the strength of a theory measured?
 
-1. **Which processes end for a reason that arithmetic cannot give?** 5 atoms.
-   - *Missing, statement:* Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$. The library measures functions by ordinals; the theory itself is not measured.
-   - *Missing, proof:* Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function). logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion is not.
+1. **Which processes end for a reason that arithmetic cannot give?** 9 atoms.
 2. **Which orders have no infinite bad sequence?** 5 atoms.
 
 ## What can be computed at all
@@ -130,9 +126,8 @@ Programs, and the sets out of their reach.
 1. **What does a program not know about programs?** 5 atoms.
 2. **Can a program use its own number?** 4 atoms.
    - *Needs, traced:* [What does a program not know about programs?](#one-argument)
-3. **What can a theory of arithmetic not prove about itself?** 4 atoms.
+3. **What can a theory of arithmetic not prove about itself?** 6 atoms.
    - *Needs, traced:* [What does a program not know about programs?](#one-argument)
-   - *Missing, statement:* Gödel's second incompleteness theorem, with the derivability conditions. Löb's theorem is held in modal form; the arithmetic is missing.
 
 <a id="degrees"></a>
 
@@ -148,9 +143,10 @@ Programs, and the sets out of their reach.
 
 ### Which ordinary mathematical questions admit no procedure?
 
-- *Missing, statement:* Diophantine sets are exactly the listable sets (Davis, Putnam, Robinson, Matiyasevich). The library has all solutions of Pell's equation, which is the main tool; the theorem is absent.
-- *Missing, statement:* Post's correspondence problem is undecidable, with two reductions from it (matrices, grammars). The common source of undecidability in other trees.
-- No reading can be written yet.
+1. **Which sets of numbers can one equation describe?** 3 atoms.
+   - *Needs, traced:* [When does it repeat?](numbers.md#continued) · [What do rings of beads know about prime numbers?](groups.md#fixed-points) · [What can a theory of arithmetic not prove about itself?](#one-argument) · [What does a program not know about programs?](#one-argument)
+2. **What can a finite list of words hide?** 4 atoms.
+   - *Needs, traced:* [What can a theory of arithmetic not prove about itself?](#one-argument) · [Which sets of numbers can one equation describe?](#undecidable-math)
 
 ## Infinite sets
 
@@ -212,8 +208,7 @@ How large, in what order, and at what price.
    - *Needs, traced:* [What does choice make that nobody can show?](#choice)
 2. **What does Martin's axiom decide?** 4 atoms.
    - *Needs, traced:* [What does choice make that nobody can show?](#choice) · [How does a condition decide a formula?](#forcing) · [What do dense sets ask of a filter?](#forcing) · [What is length for a complicated set?](analysis.md#measure)
-3. **How does a condition decide a formula?** 2 atoms.
+3. **How does a condition decide a formula?** 6 atoms.
    - *Needs, traced:* [What do dense sets ask of a filter?](#forcing)
-   - *Missing, statement:* The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum hypothesis. The library has forcing without models; the result everyone comes for is absent.
-4. **Which universe holds nothing that it need not hold?** 0 atoms.
-   - *Missing, statement:* Gödel's constructible universe satisfies choice and the continuum hypothesis. The atlas's "smallest universe".
+4. **Which universe holds nothing that it need not hold?** 2 atoms.
+   - *Needs, traced:* [How large can models be?](#compactness) · [How are two injections turned into a bijection?](#sizes)

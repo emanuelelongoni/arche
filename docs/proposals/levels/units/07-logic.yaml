@@ -106,12 +106,9 @@ treatises:
           - id: when-one-large-size-decides
             question: When does one uncountable size decide all the others?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for strongly
-                  minimal theories)
-                why: The question continues past the countable case and the library stops.
+            atoms:
+              - logic.types.strongly-minimal
+              - logic.types.morley
       - id: definable
         question: What can be defined once the language is fixed?
         readings:
@@ -155,11 +152,8 @@ treatises:
           - id: what-inequalities-draw
             question: What can finitely many inequalities draw?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Cell decomposition for semialgebraic sets, and finiteness of the number of components
-                why: The inquiry "wild sets" needs the tame picture in more than one dimension.
+            atoms:
+              - logic.real.cells
       - id: modal
         question: What does a box know about other worlds?
         readings:
@@ -245,16 +239,10 @@ treatises:
           - id: what-proof-checker-checks
             question: What does a proof checker check?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: 'Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an inductive
-                  type'
-                why: The question "when are two things equal?" and "what must one trust when a machine accepts a proof?" need
-                  them; every certificate of the library rests on them.
-              - kind: explanation
-                what: What the Lean kernel checks, and what a certificate of an atom does and does not establish
-                why: Joins the subject to the way this library is verified.
+            atoms:
+              - logic.lambda.dependent-types
+              - logic.lambda.set-model
+              - logic.lambda.lean-kernel
       - id: strength
         question: How is the strength of a theory measured?
         readings:
@@ -267,14 +255,10 @@ treatises:
               - logic.sets.normal-form
               - logic.termination.hierarchy
               - logic.termination.primitive
-            missing:
-              - kind: statement
-                what: Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$
-                why: The library measures functions by ordinals; the theory itself is not measured.
-              - kind: proof
-                what: Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function)
-                why: logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion is
-                  not.
+              - logic.sets.goodstein-length
+              - logic.proof-theory.gentzen
+              - logic.proof-theory.provably-total
+              - logic.proof-theory.goodstein-unprovable
           - id: which-orders-have-no-infinite
             question: Which orders have no infinite bad sequence?
             role: spine
@@ -316,10 +300,8 @@ treatises:
               - logic.diagonal.tarski
               - logic.diagonal.halting-listable
               - logic.modal.loeb
-            missing:
-              - kind: statement
-                what: Gödel's second incompleteness theorem, with the derivability conditions
-                why: Löb's theorem is held in modal form; the arithmetic is missing.
+              - logic.diagonal.fixed-point
+              - logic.diagonal.second-incompleteness
       - id: degrees
         question: When is one unsolvable problem harder than another?
         readings:
@@ -346,14 +328,22 @@ treatises:
               - logic.degrees.randomness
       - id: undecidable-math
         question: Which ordinary mathematical questions admit no procedure?
-        missing:
-          - kind: statement
-            what: Diophantine sets are exactly the listable sets (Davis, Putnam, Robinson, Matiyasevich)
-            why: The library has all solutions of Pell's equation, which is the main tool; the theorem is absent.
-          - kind: statement
-            what: Post's correspondence problem is undecidable, with two reductions from it (matrices, grammars)
-            why: The common source of undecidability in other trees.
-        readings: []
+        readings:
+          - id: which-sets-equations-describe
+            question: Which sets of numbers can one equation describe?
+            role: spine
+            atoms:
+              - logic.diagonal.register-machine
+              - logic.diagonal.exponential-diophantine
+              - logic.diagonal.mrdp
+          - id: what-words-hide
+            question: What can a finite list of words hide?
+            role: spine
+            atoms:
+              - logic.diagonal.rewriting
+              - logic.diagonal.post
+              - logic.diagonal.post-grammars
+              - logic.diagonal.post-matrices
   - id: sets
     title: Infinite sets
     about: How large, in what order, and at what price.
@@ -550,16 +540,13 @@ treatises:
             atoms:
               - logic.forcing.cohen
               - logic.forcing.truth
-            missing:
-              - kind: statement
-                what: The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum
-                  hypothesis
-                why: The library has forcing without models; the result everyone comes for is absent.
+              - logic.forcing.theorem
+              - logic.forcing.extension
+              - logic.forcing.cardinals
+              - logic.forcing.not-ch
           - id: which-universe-is-smallest
             question: Which universe holds nothing that it need not hold?
             role: spine
-            atoms: []
-            missing:
-              - kind: statement
-                what: Gödel's constructible universe satisfies choice and the continuum hypothesis
-                why: The atlas's "smallest universe".
+            atoms:
+              - logic.sets.constructible-zf
+              - logic.sets.constructible-gch

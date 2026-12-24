@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-188 atoms that the proposed readings need and the library does not hold: 135 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+177 atoms that the proposed readings need and the library does not hold: 126 statement, 18 definition, 12 example, 11 proof, 4 construction, 4 refuted-claim, 2 comparison.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -99,7 +99,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-159 atoms.
+148 atoms.
 
 ### Groups
 
@@ -212,22 +212,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | A model category, and the homotopy category of simplicial sets | When do two worlds have the same homotopy theory? | The atlas's "what survives when some arrows are declared invertible?". |
 | statement | Quillen's equivalence between spaces and simplicial sets (statement and the two adjoint functors with their unit) | When do two worlds have the same homotopy theory? | cat-simplicial/5 has the adjunction. |
 | definition | A two-category, with categories, functors and natural transformations as the example, and the interchange law | What lies between two functors? | Several atoms use the law; none states the structure. |
-
-### Logic and sets
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | Morley's theorem on categoricity in one uncountable cardinal (statement, and the proof for strongly minimal theories) | When does one uncountable size decide all the others? | The question continues past the countable case and the library stops. |
-| statement | Cell decomposition for semialgebraic sets, and finiteness of the number of components | What can finitely many inequalities draw? | The inquiry "wild sets" needs the tame picture in more than one dimension. |
-| statement | Dependent types: the rules for $\Pi$, $\Sigma$ and identity types, with $\mathbb{N}$ as an inductive type | What does a proof checker check? | The question "when are two things equal?" and "what must one trust when a machine accepts a proof?" need them; every certificate of the library rests on them. |
-| explanation | What the Lean kernel checks, and what a certificate of an atom does and does not establish | What does a proof checker check? | Joins the subject to the way this library is verified. |
-| statement | Gentzen's proof of the consistency of arithmetic by induction up to $\varepsilon_0$ | Which processes end for a reason that arithmetic cannot give? | The library measures functions by ordinals; the theory itself is not measured. |
-| proof | Goodstein's theorem is not provable in Peano arithmetic (from the growth of its function) | Which processes end for a reason that arithmetic cannot give? | logic.termination.unprovable quotes it. Both halves of the comparison are held and the conclusion is not. |
-| statement | Gödel's second incompleteness theorem, with the derivability conditions | What can a theory of arithmetic not prove about itself? | Löb's theorem is held in modal form; the arithmetic is missing. |
-| statement | Diophantine sets are exactly the listable sets (Davis, Putnam, Robinson, Matiyasevich) | Which ordinary mathematical questions admit no procedure? | The library has all solutions of Pell's equation, which is the main tool; the theorem is absent. |
-| statement | Post's correspondence problem is undecidable, with two reductions from it (matrices, grammars) | Which ordinary mathematical questions admit no procedure? | The common source of undecidability in other trees. |
-| statement | The forcing theorem over a countable transitive model, and the consistency of the failure of the continuum hypothesis | How does a condition decide a formula? | The library has forcing without models; the result everyone comes for is absent. |
-| statement | Gödel's constructible universe satisfies choice and the continuum hypothesis | Which universe holds nothing that it need not hold? | The atlas's "smallest universe". |
 
 ### Topology
 

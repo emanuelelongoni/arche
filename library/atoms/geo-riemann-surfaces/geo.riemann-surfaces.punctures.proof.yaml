@@ -13,15 +13,22 @@ body: |-
 
   *Step 1.* Every connected covering of $D^*$ with $e$ sheets is isomorphic to $D^*\to D^*$, $u\mapsto u^e$. This map is a covering with $e$ sheets. The group $\pi_1(D^*)\cong\mathbb Z$ has exactly one subgroup of index $e$. Use [[top.coverings.classification]].
 
-  *Step 2.* Parts (a) and (c) hold. The charts of $Y$ composed with $p$ are charts on $E$, for which $p$ is holomorphic. For $s\in S$ choose a chart at $s$ whose image is the unit disc $D$, such that these discs are disjoint. The part of $E$ over $D^*$ has finitely many components, one for each orbit of $\pi_1(D^*)$ on a fibre, that is, for each cycle of the loop. A component with $e$ sheets is isomorphic to $D^*$ with the map $u\mapsto u^e$ by the first step; this isomorphism is holomorphic, as both maps to $D^*$ are locally invertible. Add to the component the missing point $u=0$, so that $u$ becomes a chart. The result $X$ is a Hausdorff space: two added points have disjoint discs, and a point of $E$ is separated from an added one, since they lie over different points of $Y$. $X$ is compact, because it is covered by finitely many closed discs around added points and the preimage of a compact part of $Y\setminus S$, on which $p$ has finitely many sheets.
+  *Step 2.* Parts (a) and (c) hold. Let $V\subseteq E$ be open such that $p$ is a homeomorphism from $V$ to an open set in the domain of a chart of $Y$. Then this chart composed with $p$ on $V$ is a chart of $E$. Two of these fit together, and $p$ is holomorphic for them. For $s\in S$ choose a chart at $s$ whose image is the unit disc $D$, such that these discs are disjoint. The part of $E$ over $D^*$ has finitely many components, one for each orbit of $\pi_1(D^*)$ on a fibre, that is, for each cycle of the loop. A component with $e$ sheets is isomorphic to $D^*$ with the map $u\mapsto u^e$ by the first step; this isomorphism is holomorphic, as both maps to $D^*$ are locally invertible. Add to the component the missing point $u=0$, so that $u$ becomes a chart. The result $X$ is a Hausdorff space: two added points have disjoint discs, and a point of $E$ is separated from an added one, since they lie over different points of $Y$. $X$ is compact, because it is covered by finitely many closed discs around added points and the preimage of a compact part of $Y\setminus S$, on which $p$ has finitely many sheets.
 
-  *Step 3.* Part (b) holds. Let $x\in X$ lie over $s$, and let $U$ be a small disc around it. The set $U\setminus x$ is connected and lies in $E$, so in $X'$ it lies in one of the pieces over the disc around $s$. In the chart of this piece the inclusion is a bounded holomorphic function. By [[ana.complex.removable]] it extends to $x$. So the identity of $E$ extends to holomorphic maps $X\to X'$ and $X'\to X$. Both compositions are the identity on a dense set, so everywhere. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $f':X'\to Y$ be another map, where $E$ is $X'$ without a finite set. Points of $Y$ over which only points of $E$ lie have $d$ different points above them, with $e=1$. So $f'$ has the degree $d$ too, by [[geo.riemann-surfaces.degree]].
+
+  No point of $X'\setminus E$ lies over $Y\setminus S$, because the $d$ points of $E$ over a point of $Y\setminus S$ already give the whole degree. Let $s\in S$, and let $x_1',\ldots,x_r'$ be the points of $X'$ over $s$. All of them are in $X'\setminus E$. By part (a) of the theorem on the degree there are disjoint open sets around them on which $f'$ is a power map in charts. Let $K$ be the complement of these open sets. It is compact, and $f'(K)$ is closed and does not contain $s$. So the preimage of a small disc $D_s$ around $s$ consists of $r$ disjoint discs $D_i'$ with the centres $x_i'$, on which $f'$ is $u\mapsto u^{e_i}$ in a chart.
+
+  Now let $x\in X$ lie over $s$, and let $U$ be a disc around it with $f(U)\subseteq D_s$ and $U\setminus\{x\}\subseteq E$. The set $U\setminus\{x\}$ is connected and lies in $E$, so in $X'$ it lies in one of the discs $D_i'$. In the chart of this disc the inclusion is a bounded holomorphic function. By [[ana.complex.removable]] it extends to $x$, and the value there is the centre $x_i'$, since $f'$ tends to $s$. So the identity of $E$ extends to a holomorphic map $X\to X'$. In the same way it extends to a holomorphic map $X'\to X$. Both compositions are the identity on a dense set, so everywhere. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
 references: []
 proves: geo.riemann-surfaces.punctures
 requires:
+- atom: geo.riemann-surfaces.degree
+  capability: apply
+  reason: Count the points over a value, and use the local form of the map.
 - atom: top.coverings.classification
   capability: apply
   reason: Find all connected coverings of a punctured disc.

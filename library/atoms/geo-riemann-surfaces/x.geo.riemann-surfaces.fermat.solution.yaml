@@ -12,10 +12,10 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The Riemann surface $X$ of $x^n+y^n-1$ has $k(X)=n(n-3)$. The polynomial $y^n-(1-x^n)$ is irreducible by Eisenstein's criterion, as $1-x$ divides $1-x^n$ exactly once. The function $x$ has the degree $n$. Over $a\in\mathbb C$ with $a^n\ne1$ there are $n$ points. If $a^n=1$, then $1-x^n$ has a simple zero at $a$, so one turn around $a$ multiplies $y$ by $e^{2\pi i/n}$. So there is one point with $e=n$. On a large circle $\frac yx$ is close to one of the $n$ different $n$-th roots of $-1$. So there are $n$ points over $\infty$. By [[geo.riemann-surfaces.canonical]]
+  *Step 1.* The Riemann surface $X$ of $x^n+y^n-1$ has $k(X)=n(n-3)$. The polynomial $y^n-(1-x^n)$ is irreducible. Since $1-x$ divides $1-x^n$ exactly once, [[ring.reduction.eisenstein]] for $R=\mathbb C[x]$ and the prime ideal of $1-x$ says that it is not a product of two polynomials of smaller degree in $y$. And a factor without $y$ divides the coefficient $1$ of $y^n$, so it is constant. The function $x$ has the degree $n$. Over $a\in\mathbb C$ with $a^n\ne1$ there are $n$ points. If $a^n=1$, then $1-x^n$ has a simple zero at $a$, so one turn around $a$ multiplies $y$ by $e^{2\pi i/n}$. So there is one point with $e=n$. On a large circle $\frac yx$ is close to one of the $n$ different $n$-th roots of $-1$. So there are $n$ points over $\infty$. By [[geo.riemann-surfaces.canonical]]
   $$k(X)=n\cdot(-2)+n(n-1)=n(n-3).$$
 
-  *Step 2.* For $n\ge3$ there are no such $u,v$. They would give a map $t\mapsto(u(t),v(t))$ from the sphere without a finite set to the curve. It extends to a holomorphic map $f:\widehat{\mathbb C}\to X$: near a missing point $t_0$ the function $u$ tends to a value $a$, so the images of a small punctured disc lie in one of the discs of $X$ over a neighbourhood of $a$, and the extension exists as in the theorem on removable singularities. The map is not constant, so it has a degree $\delta\ge1$. So $-2=k(\widehat{\mathbb C})=\delta n(n-3)+\sum(e_p-1)\ge0$, a contradiction. $\blacksquare$
+  *Step 2.* For $n\ge3$ there are no such $u,v$. They would give a map $t\mapsto(u(t),v(t))$ from the sphere without a finite set to the curve. It extends to a holomorphic map $f:\widehat{\mathbb C}\to X$: near a missing point $t_0$ the function $u$ tends to a value $a$, so the images of a small punctured disc, which is connected, lie in one of the discs of $X$ over a neighbourhood of $a$. In the chart of this disc the map is a bounded holomorphic function, and it extends to $t_0$ by [[ana.complex.removable]]. The map is not constant, so it has a degree $\delta\ge1$. So $-2=k(\widehat{\mathbb C})=\delta n(n-3)+\sum(e_p-1)\ge0$, a contradiction. $\blacksquare$
 
   *Remarks*
 
@@ -32,6 +32,12 @@ requires:
 - atom: geo.riemann-surfaces.algebraic
   capability: apply
   reason: Obtain the surface of the equation.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Show that the polynomial is irreducible.
+- atom: ana.complex.removable
+  capability: apply
+  reason: Extend the map to the missing points.
 parts:
 - id: answer
   title: The answer

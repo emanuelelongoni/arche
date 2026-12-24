@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  Every holomorphic function $X\to\mathbb C$ on a compact Riemann surface is constant. A meromorphic function is a map to $\widehat{\mathbb C}$, which is compact, so there is no contradiction. Poles are allowed, but they are expensive: on a torus a nonconstant function has at least two poles, counted with orders. In general the function $z$ is typical only for the sphere: a compact Riemann surface with a function that has a single simple pole is isomorphic to the sphere, since this function has the degree $1$.
+  Every holomorphic function $X\to\mathbb C$ on a compact Riemann surface is constant. A meromorphic function is a map to $\widehat{\mathbb C}$, which is compact, so there is no contradiction. Poles are allowed, but they are expensive: on a torus a nonconstant function has at least two poles, counted with orders. For the meromorphic functions on a torus are the elliptic functions [[geo.riemann-surfaces.eg-sphere-torus]], and by [[ana.elliptic.liouville]] there is no elliptic function of order $1$, and one without poles is constant. In general the function $z$ is typical only for the sphere: a compact Riemann surface with a function that has a single simple pole is isomorphic to the sphere, since this function has the degree $1$.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -22,6 +22,9 @@ requires:
 - atom: geo.riemann-surfaces.eg-sphere-torus
   capability: apply
   reason: Use the chart at infinity.
+- atom: ana.elliptic.liouville
+  capability: apply
+  reason: Exclude functions on a torus with a single simple pole.
 parts:
 - id: what-is-true
   title: What is true
@@ -31,6 +34,5 @@ lean:
   scope: 'The claim that every meromorphic function on a compact Riemann surface is constant is refuted by the function
     z on the sphere, which has a simple pole at infinity. All remarks under What is true are proved too: holomorphic
     functions on a compact surface are constant, a function whose only pole is simple is an isomorphism to the sphere,
-    and a nonconstant function on a torus has at least two poles with orders. The text gives no proof of the last
-    one; here a torus isomorphic to the sphere is excluded because its translations have no fixed point and every
+    and a nonconstant function on a torus has at least two poles with orders. The text cites the theorem of Liouville for the last one. In Lean a torus isomorphic to the sphere is excluded because its translations have no fixed point and every
     Möbius map has one.'

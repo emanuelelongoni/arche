@@ -4,7 +4,7 @@ import Arche.Lessons.MeasureTheory.Continuity
 import TauCeti.Analysis.Convex.Polyhedron.MinkowskiWeyl
 
 /-!
-The first two steps of geo.lattice-polytopes.leading.proof: the lattice volume, and part (a), the
+Steps 1 and 3 of geo.lattice-polytopes.leading.proof: the lattice volume, and part (a), the
 leading coefficient.
 -/
 
@@ -171,7 +171,7 @@ lemma shadow_hull {P : Set (Fin n → ℝ)} (hP : IsLatticePolytope P) {v : Fin 
   rw [hA, ← AffineMap.image_convexHull]
   exact congrArg (A '' ·) hS
 
-/-! ### Step 2: small cubes -/
+/-! ### Step 3: small cubes -/
 
 section Cubes
 variable {d : ℕ}
@@ -268,7 +268,7 @@ lemma cube_or {t : ℝ} {z : Fin d → ℤ} {Q : Set (Fin d → ℝ)} (hQ : IsCl
     (fun x hx => (em (x ∈ Q)).imp (hin x hx) id) ⟨p, hp, hin p hp hpQ⟩ ⟨q, hq, hqQ⟩
   exact hx2 (interior_subset hx1)
 
-/-- Step 2: for a compact set whose boundary has the volume `0`, the number of lattice points in
+/-- Step 3: for a compact set whose boundary has the volume `0`, the number of lattice points in
 `tQ`, divided by `tᵈ`, tends to the volume. -/
 theorem count_tendsto {Q : Set (Fin d → ℝ)} (hQ : IsCompact Q) (h0 : volume (frontier Q) = 0) :
     Tendsto (fun t : ℕ => (pts ((t : ℝ) • Q) : ℝ) / (t : ℝ) ^ d) atTop (𝓝 (volume.real Q)) := by
@@ -425,7 +425,7 @@ lemma poly_tendsto (q : ℚ[X]) (m : ℕ) (hq : q.natDegree ≤ m) :
   push_cast
   rw [Finset.sum_div]
 
-/-- Step 2, part (a), for every choice. -/
+/-- Step 3, part (a), for every choice. -/
 theorem coeff_eq_volume {P : Set (Fin n → ℝ)} (hP : IsLatticePolytope P) {v : Fin n → ℝ}
     {ψ : Dir P ≃ₗ[ℝ] (Fin (pdim P) → ℝ)} (h : IsChoice P v ψ) :
     volume (shadow P v ψ) = ENNReal.ofReal ((ehr P).coeff (pdim P) : ℝ) ∧

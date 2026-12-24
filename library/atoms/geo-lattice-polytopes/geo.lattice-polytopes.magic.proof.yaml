@@ -55,6 +55,19 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: The second count
+hypotheses:
+- hypothesis: The entries are integers and at least $0$.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: All rows and columns have the sum $r$.
+  used_in:
+  - s1
+  - s4
+- hypothesis: For (b), the diagonals have the sum $r$ too.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/LatticePolytopes/Magic.lean
   declaration: Arche.Lessons.LatticePolytopes.Magic.magic

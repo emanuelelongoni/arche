@@ -66,6 +66,21 @@ steps:
   after:
   - s1
   - s4
+hypotheses:
+- hypothesis: The vectors $w_i$ generate $V$.
+  used_in:
+  - s1
+- hypothesis: $h(w_i)=1$ for all $i$.
+  used_in:
+  - s2
+  - s5
+- hypothesis: $D\ge1$, so a base is not empty.
+  used_in:
+  - s5
+- hypothesis: In (b), $y$ is generic.
+  used_in:
+  - s4
+  - s5
 lean:
   path: lean/Arche/Lessons/LatticePolytopes/HalfOpen.lean
   declaration: Arche.Lessons.LatticePolytopes.HalfOpen.halfOpen

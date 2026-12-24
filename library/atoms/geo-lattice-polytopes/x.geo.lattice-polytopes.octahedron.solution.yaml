@@ -44,6 +44,13 @@ steps:
 - id: s3
   output: For $t\ge1$ the interior of $tP$ contains exactly $L_P(t-1)$ lattice points, and $L_P(-t)=(-1)^nL_P(t-1)$.
   title: The interior
+hypotheses:
+- hypothesis: $P$ is a lattice polytope of dimension $n$.
+  used_in:
+  - s3
+- hypothesis: For (b), $t\ge1$.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/LatticePolytopes/Octahedron.lean
   declaration: Arche.Lessons.LatticePolytopes.Octahedron.octahedron

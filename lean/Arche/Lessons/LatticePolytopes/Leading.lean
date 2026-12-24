@@ -57,7 +57,7 @@ lemma relint_smul {t : ℝ} (ht : 0 < t) (P : Set (Fin n → ℝ)) :
   have h := ContinuousAffineEquiv.intrinsicInterior_image e.toContinuousAffineEquiv P
   exact h
 
-/-- Step 3: `tP` is the disjoint union of its relative interior and the multiples of the facets. -/
+/-- Step 4: `tP` is the disjoint union of its relative interior and the multiples of the facets. -/
 lemma boundary_points (hP : IsLatticePolytope P) {t : ℕ} (ht : 1 ≤ t) :
     L P t = Linner P t + ((⋃ F ∈ facets P, (t : ℝ) • F) ∩ lat n).ncard := by
   have h0 : (0:ℝ) < t := by exact_mod_cast ht
@@ -114,7 +114,7 @@ lemma L_tendsto {F : Set (Fin n → ℝ)} (hF : IsLatticePolytope F) {m : ℕ} (
   exact (poly_tendsto (ehr F) m (hdeg.le.trans hm)).congr fun t => by
     rw [← hval t, Rat.cast_natCast]
 
-/-- Step 3, part (b). -/
+/-- Step 4, part (b). -/
 theorem second (hP : IsLatticePolytope P) (hd : 1 ≤ pdim P) :
     ((ehr P).coeff (pdim P - 1) : ℝ) = 1 / 2 * ∑ᶠ F ∈ facets P, latVol F := by
   classical

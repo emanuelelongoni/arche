@@ -3,7 +3,8 @@ kind: statement
 cluster: geo-lattice-polytopes
 status: draft
 title: Counting magic squares of order three
-gist: The number of three by three tables of whole numbers with equal line sums is a polynomial in the sum.
+gist: The number of three by three tables of whole numbers whose rows and columns have the same sum is a polynomial
+  in the sum; with the diagonals it is not.
 body: |-
   Let $r\ge0$ be an integer. We consider tables of three rows and three columns whose entries are integers $\ge0$. Equal entries are allowed.
 
@@ -12,7 +13,7 @@ body: |-
 
   (b) The number of tables in which every row, every column and both diagonals have the sum $r$ is $2s^2+2s+1$ if $r=3s$ with an integer $s$, and $0$ if $r$ is not divisible by $3$.
 
-  For $r=1$ part (a) gives $5+1+0=6$, the number of permutation matrices. For $r=2$ it gives $15+5+1=21$. For $r=3$ part (b) gives $5$.
+  For $r=1$ part (a) gives $5+1+0=6$, the number of permutation matrices. For $r=2$ it gives $15+5+1=21$. For $r=3$ part (b) gives $5$. The number in (a) is a polynomial in $r$. The number in (b) is not, because it is $0$ for infinitely many $r$ but not for all.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -24,4 +25,5 @@ requires:
 relations:
 - relation: illuminates
   target: geo.lattice-polytopes.ehrhart
-  reason: The tables with sum $r$ are the lattice points in $r$ times a polytope of dimension four.
+  reason: The tables whose rows and columns have the sum $r$ are the lattice points in $r$ times a polytope of dimension
+    four.

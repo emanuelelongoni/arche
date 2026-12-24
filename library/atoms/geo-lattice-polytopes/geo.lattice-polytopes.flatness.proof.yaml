@@ -63,6 +63,22 @@ steps:
   after:
   - s2
   - s3
+hypotheses:
+- hypothesis: $K$ is compact.
+  used_in:
+  - s1
+- hypothesis: $K$ is convex.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $K$ is not empty.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $K$ contains no lattice point.
+  used_in:
+  - s1
+  - s3
 lean:
   path: lean/Arche/Lessons/LatticePolytopes/Flatness.lean
   declaration: Arche.Lessons.LatticePolytopes.Flatness.flatness

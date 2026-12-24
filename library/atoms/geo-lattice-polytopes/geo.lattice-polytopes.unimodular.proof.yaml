@@ -45,6 +45,18 @@ steps:
   title: Polygons
   after:
   - s2
+hypotheses:
+- hypothesis: The vertices of the triangles and of $P$ are lattice points.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: For (a), the triangle has no other lattice points.
+  used_in:
+  - s1
+- hypothesis: For (b), $P$ is convex.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/LatticePolytopes/Unimodular.lean
   declaration: Arche.Lessons.LatticePolytopes.Unimodular.unimodular

@@ -15,7 +15,7 @@ body: |-
 
   *Remarks*
 
-  In space one more number is necessary. The Ehrhart polynomial has the degree $3$ and the value $1$ at $0$. So the number of lattice points in $P$, the number in its interior and the number in $2P$ determine it, and with it the volume.
+  In space one more number is necessary. By [[geo.lattice-polytopes.ehrhart]] the Ehrhart polynomial $L_P$ has the degree $3$ and the value $1$ at $0$. The numbers of lattice points in $P$ and in $2P$ are $L_P(1)$ and $L_P(2)$, and by [[geo.lattice-polytopes.reciprocity]] the number in the interior of $P$ is $-L_P(-1)$. These four values determine $L_P$, and by [[geo.lattice-polytopes.leading]] (a) its first coefficient is the volume.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -25,6 +25,15 @@ requires:
 - atom: geo.lattice-polytopes.reeve
   capability: apply
   reason: Take two of these tetrahedra.
+- atom: geo.lattice-polytopes.ehrhart
+  capability: read
+  reason: Know the degree of the polynomial and its value at $0$ for the remark.
+- atom: geo.lattice-polytopes.reciprocity
+  capability: read
+  reason: Read the value at $-1$ from the interior for the remark.
+- atom: geo.lattice-polytopes.leading
+  capability: read
+  reason: Read the volume from the first coefficient for the remark.
 parts:
 - id: the-witness
   title: The witness

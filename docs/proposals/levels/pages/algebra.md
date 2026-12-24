@@ -37,7 +37,7 @@ What a construction loses, and how to keep account of it.
 ### How long must a resolution be?
 
 1. **Why may one choose any resolution?** 4 atoms.
-   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What are the maps and quotients of modules?](rings.md#modules-first)
+   - *Needs, traced:* [Which projective modules are not free?](rings.md#k0) · [What can one element generate?](rings.md#ring-actions)
 2. **What does the length measure?** 3 atoms.
    - *Needs, traced:* [What do Tor and Ext continue?](#extensions-modules) · [When does the chain of relations among relations stop?](rings.md#syzygies)
 
@@ -93,7 +93,7 @@ Modules as diagrams of vector spaces.
 ### When do two different rings have the same modules?
 
 1. **Why do matrices have the modules of their entries?** 3 atoms.
-   - *Needs, traced:* [What can a ring map do to units and identities?](rings.md#kill) · [What else becomes zero?](rings.md#kill)
+   - *Needs, traced:* [What can a ring map do to units and identities?](rings.md#kill) · [What can one element generate?](rings.md#ring-actions)
    - *Missing, statement:* Morita's theorem: rings with equivalent module categories are exactly endomorphism rings of progenerators. An inquiry of two trees with no atom.
    - *Missing, statement:* The centre is a Morita invariant, and commutative Morita equivalent rings are isomorphic. First thing one asks.
 

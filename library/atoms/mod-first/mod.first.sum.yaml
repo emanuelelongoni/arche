@@ -1,0 +1,28 @@
+id: mod.first.sum
+kind: statement
+cluster: mod-first
+status: draft
+title: Maps into a product and out of a direct sum
+gist: A product is made for maps into it and a direct sum for maps out of it. For finitely many modules the two
+  agree.
+body: |-
+  Let $R$ be a ring with $1$ and $(M_i)_{i\in I}$ a family of left $R$-modules. The *product* $\prod_iM_i$ consists of all families $(m_i)_{i\in I}$ with $m_i\in M_i$, with sums and scalar multiples taken entry by entry. The *direct sum* $\bigoplus_iM_i$ is the submodule of the families with $m_i\ne0$ for only finitely many $i$. If $I$ is finite, the two are equal. Let $p_j:\prod_iM_i\to M_j$ be the $j$th entry. For $m\in M_j$ let $e_j(m)\in\bigoplus_iM_i$ be the family with the entry $m$ at $j$ and $0$ elsewhere.
+
+  (a) For linear maps $f_i:N\to M_i$, one for each $i\in I$, there is exactly one linear map $f:N\to\prod_iM_i$ with $p_i\circ f=f_i$ for all $i$.
+
+  (b) For linear maps $g_i:M_i\to N$, one for each $i\in I$, there is exactly one linear map $g:\bigoplus_iM_i\to N$ with $g\circ e_i=g_i$ for all $i$.
+
+  (c) Let $A$ and $B$ be submodules of a module $M$. The map $A\oplus B\to M$, $(a,b)\mapsto a+b$, is an isomorphism if and only if $M=A+B$ and $A\cap B=\{0\}$.
+
+  (d) A module is free with a basis indexed by $I$ if and only if it is isomorphic to the direct sum $R^{(I)}$ of copies of $R$, one for each $i\in I$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: mod.balance.linear
+  capability: state
+  reason: Add families and multiply them by scalars entry by entry.
+- atom: mod.free.basis
+  capability: state
+  reason: A module is free if it is a direct sum of copies of the ring.

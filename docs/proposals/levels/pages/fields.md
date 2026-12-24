@@ -15,7 +15,7 @@ Degrees, roots and what a drawing can reach.
 1. **How do degrees multiply?** 7 atoms.
    - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis)
 2. **What does one algebraic number generate?** 5 atoms.
-   - *Needs, traced:* [What can be divided when the coefficients form only a ring?](rings.md#polynomials)
+   - *Needs, traced:* [What can be divided when the coefficients form only a ring?](rings.md#polynomials) · [How many elements does a basis have?](rings.md#ring-actions)
 3. **When are two ways of adding the roots the same?** 10 atoms.
    - *Needs, traced:* [What does one algebraic number generate?](#adjoin)
 4. **Is there a field where nothing is missing?** 5 atoms.

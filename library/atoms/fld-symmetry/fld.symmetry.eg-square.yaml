@@ -1,0 +1,53 @@
+id: fld.symmetry.eg-square
+kind: example
+cluster: fld-symmetry
+status: draft
+title: Four roots that form a square
+gist: The four roots of a polynomial of degree four are the corners of a square, and its automorphisms are the eight
+  symmetries of this square.
+body: |-
+  *The roots*
+
+  Let $f=X^4-2$ over $\mathbb Q$ and $c=\sqrt[4]2>0$. The roots in $\mathbb C$ are $r_0=c$, $r_1=ic$, $r_2=-c$, $r_3=-ic$. They are the corners of a square with the centre $0$. The splitting field is $L=\mathbb Q(c,i)$, of degree $8$ over $\mathbb Q$.
+
+  *What is forbidden*
+
+  An automorphism $\sigma$ satisfies $\sigma(-c)=-\sigma(c)$. So it sends opposite corners to opposite corners. A permutation of the four corners that keeps opposite corners opposite is a symmetry of the square, and there are $8$ of these: the image of $r_0$ can be chosen in $4$ ways, then $r_2$ is determined, and there are $2$ ways for $r_1$. So $\operatorname{Aut}(L/\mathbb Q)$ has at most $8$ elements.
+
+  *What is allowed*
+
+  There are $[L:\mathbb Q]=8$ embeddings of $L$ into $\mathbb C$ [[fld.embeddings.count]]. As $L$ is a splitting field, all of them have the image $L$ [[fld.embeddings.normal]], so they are automorphisms of $L$. So all $8$ symmetries of the square occur. The quarter turn is the automorphism with $c\mapsto ic$ and $i\mapsto i$. The reflection in the real axis is complex conjugation, with $c\mapsto c$ and $i\mapsto-i$.
+
+  *Two orders*
+
+  The two automorphisms do not commute. Quarter turn after reflection sends $c$ to $ic$, and reflection after quarter turn sends $c$ to $-ic$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: The group acts faithfully on the four roots.
+- atom: x.fld.embeddings.fourth-root.solution
+  capability: apply
+  reason: The splitting field has degree $8$ over $\mathbb Q$.
+- atom: fld.embeddings.count
+  capability: apply
+  reason: There are as many embeddings as the degree.
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: All embeddings into $\mathbb C$ have the image $L$.
+relations:
+- relation: illuminates
+  target: fld.symmetry.relations
+  reason: Opposite corners stay opposite because their sum is $0$.
+parts:
+- id: the-roots
+  title: The roots
+- id: what-is-forbidden
+  title: What is forbidden
+- id: what-is-allowed
+  title: What is allowed
+- id: two-orders
+  title: Two orders

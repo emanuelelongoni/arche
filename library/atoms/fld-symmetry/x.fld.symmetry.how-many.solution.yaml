@@ -1,0 +1,64 @@
+id: x.fld.symmetry.how-many.solution
+kind: solution
+cluster: fld-symmetry
+status: draft
+title: The fixed field lies between
+gist: The group is the full group of a Galois extension of a middle field, and degrees multiply.
+body: |-
+  *Answer*
+
+  (a) $|G|=[L:L^G]$, where $L^G$ is the field of the elements that $G$ fixes.
+
+  (b) $1$ and $3$. Examples are $\mathbb Q(\sqrt[3]2)$ and $\mathbb Q(\alpha)$ with $\alpha^3-3\alpha+1=0$.
+
+  (c) $\mathbb Q(\sqrt[4]2)$.
+
+  *The argument*
+
+  *Step 1.* $|G|$ divides $[L:K]$. By [[fld.symmetry.torsor]] $G$ is finite. By [[fld.galois.artin]] $[L:L^G]=|G|$. As $K\subseteq L^G\subseteq L$, we have $[L:K]=|G|\cdot[L^G:K]$.
+
+  *Step 2.* For $[L:K]=3$ the number $|G|$ is $1$ or $3$, and both occur over $\mathbb Q$. The divisors of $3$ are $1$ and $3$. An automorphism of $\mathbb Q(\sqrt[3]2)$ sends $\sqrt[3]2$ to a real cube root of $2$, so it is the identity. Let $\alpha$ be a root of $X^3-3X+1$. This polynomial is irreducible, and with $\alpha$ also $\alpha^2-2$ is a root [[fld.galois.eg-cubics]]. It is different from $\alpha$, because $\alpha$ is not a root of a polynomial of degree $2$. So there is an automorphism of $\mathbb Q(\alpha)$ that is not the identity, and $|G|=3$.
+
+  *Step 3.* $\mathbb Q(\sqrt[4]2)$ has degree $4$ over $\mathbb Q$ and exactly two automorphisms. The polynomial $X^4-2$ is irreducible with the roots $\pm\sqrt[4]2$ and $\pm i\sqrt[4]2$ [[x.fld.embeddings.fourth-root.solution]]. Only the first two lie in this real field, and an automorphism is determined by the image of $\sqrt[4]2$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.symmetry.how-many
+requires:
+- atom: fld.galois.artin
+  capability: apply
+  reason: $[L:L^G]=|G|$ for a finite group of automorphisms.
+- atom: fld.symmetry.torsor
+  capability: apply
+  reason: $G$ is finite.
+- atom: fld.extensions.product-basis
+  capability: apply
+  reason: Multiply degrees.
+- atom: fld.galois.eg-cubics
+  capability: apply
+  reason: Two cubic polynomials, one whose root generates all roots and one whose real root does not.
+- atom: x.fld.embeddings.fourth-root.solution
+  capability: apply
+  reason: $\mathbb Q(\sqrt[4]2)$ has degree $4$ and contains two of the four roots of $X^4-2$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $|G|$ divides $[L:K]$.
+  title: The order divides the degree
+- id: s2
+  output: For $[L:K]=3$ the number $|G|$ is $1$ or $3$, and both occur over $\mathbb Q$.
+  title: Degree three
+  after:
+  - s1
+- id: s3
+  output: $\mathbb Q(\sqrt[4]2)$ has degree $4$ over $\mathbb Q$ and exactly two automorphisms.
+  title: Degree four
+hypotheses:
+- hypothesis: $[L:K]$ is finite.
+  used_in:
+  - s1

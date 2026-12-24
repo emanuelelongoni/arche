@@ -1,0 +1,31 @@
+id: fld.symmetry.roots
+kind: statement
+cluster: fld-symmetry
+status: draft
+title: The automorphisms permute the roots
+gist: The automorphisms of a splitting field act faithfully on the roots of the polynomial, and the orbits are the
+  root sets of its irreducible factors.
+body: |-
+  Let $K$ be a field, let $f\in K[X]$ be a nonconstant polynomial, let $L$ be a splitting field of $f$ over $K$, and let $R\subseteq L$ be the set of the roots of $f$. Let $G=\operatorname{Aut}(L/K)$ be the group of the automorphisms of $L$ that fix each element of $K$.
+
+  (a) If $a\in R$ and $\sigma\in G$, then $\sigma(a)\in R$. In this way $G$ acts on $R$, and only the identity fixes every root. So $G$ is isomorphic to a group of permutations of the finite set $R$.
+
+  (b) Two roots $a,b\in R$ lie in the same orbit of $G$ if and only if they have the same minimal polynomial over $K$. So the orbits are the sets of roots of the irreducible factors of $f$.
+
+  (c) If $f$ has no multiple root, then $G$ is transitive on $R$ if and only if $f$ is irreducible over $K$.
+
+  For example, let $f=(X^2-2)(X^2-3)$ over $\mathbb Q$. The roots are $\pm\sqrt2$ and $\pm\sqrt3$. There are two orbits with two elements each. The group has four elements, and each is given by two signs.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: $L$ is generated over $K$ by the roots of $f$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: Part (b) describes the orbits.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Part (a) says that the group is one of permutations of the roots.

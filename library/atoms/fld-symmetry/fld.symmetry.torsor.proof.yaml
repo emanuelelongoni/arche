@@ -1,0 +1,83 @@
+id: fld.symmetry.torsor.proof
+kind: proof
+cluster: fld-symmetry
+status: draft
+title: Compare two embeddings by their images
+gist: Two embeddings with the same image differ by exactly one automorphism, and the numbers do the rest.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. There is an embedding by [[fld.embeddings.extend]]. If $x\circ g^{-1}=x$, then $g^{-1}(a)=a$ for all $a\in L$, because $x$ is injective, so $g=1$. So $g\mapsto g\cdot x$ is an injective map from $G$ to $X$, and $|G|\le|X|$. By [[fld.embeddings.count]] $|X|\le[L:K]$.
+
+  *Step 2.* The action is transitive if and only if $L/K$ is normal. Two embeddings $x,y\in X$ satisfy $y=x\circ g^{-1}$ for some $g\in G$ exactly if $x(L)=y(L)$. If $y=xg^{-1}$, the images are equal, because $g^{-1}(L)=L$. If the images are equal, then $g=y^{-1}x$ is an automorphism of $L$ over $K$ with $y=xg^{-1}$. If $L/K$ is normal, all images are equal by [[fld.embeddings.normal]]. Conversely, let all images be equal to $L_0\subseteq\Omega$. Fix $x\in X$. Let $h\in K[X]$ be irreducible with a root $a\in L$. We show that $h$ splits over $L$. Let $\Omega'$ be an extension of $\Omega$ over which $h$ splits, and let $b\in\Omega'$ be a root of $h$. There is an embedding $K(a)\to\Omega'$ over $K$ with $a\mapsto b$ [[fld.embeddings.one-root]], and it extends to $y:L\to\Omega'$ [[fld.embeddings.extend]]. Now $y(a_i)$ is a root of the minimal polynomial of $a_i$, which has all of its roots in $\Omega$. So $y(L)\subseteq\Omega$ and $y\in X$. Hence $b\in y(L)=L_0=x(L)$. So all roots of $h$ in $\Omega'$ lie in $x(L)$, and $h$ splits over $x(L)$. As $x$ is an isomorphism from $L$ to $x(L)$ that fixes $K$, it splits over $L$.
+
+  *Step 3.* $|X|=[L:K]$ if and only if $L/K$ is separable. This is [[fld.embeddings.count]], parts (b) and (c).
+
+  *Step 4.* $L/K$ is normal and separable if and only if $X$ is a torsor under $G$ with $[L:K]$ elements. A torsor is a nonempty set with an action that is free and transitive. The first condition and freeness always hold by the first step. Use the second and the third step for the others.
+
+  *Step 5.* These conditions hold if and only if $|G|=[L:K]$. If $X$ is a torsor, then $|G|=|X|$. Conversely, let $|G|=[L:K]$. Then by (a) $|G|=|X|=[L:K]$. The injective map $g\mapsto g\cdot x$ from $G$ to $X$ is then surjective, so the action is transitive.
+
+  *Step 6.* They hold if and only if $L/K$ is Galois. Let $L^G$ be the field of the elements that all $g\in G$ fix. Let $|G|=[L:K]$. All $g\in G$ are automorphisms over $L^G$, so by (a) for the extension $L/L^G$ we get $|G|\le[L:L^G]$. With $K\subseteq L^G$ and $[L:K]=[L:L^G]\cdot[L^G:K]$ this gives $[L^G:K]=1$. Conversely let $L^G=K$. Let $a\in L$, and let $b_1,\ldots,b_s$ be the different elements $g(a)$ with $g\in G$. Every $g\in G$ permutes them, so the coefficients of $h=(X-b_1)\cdots(X-b_s)$ are fixed by $G$ and lie in $K$. The minimal polynomial of $a$ over $K$ divides $h$. So it splits over $L$ and has no multiple root. Hence $L/K$ is separable. It is normal, because every irreducible polynomial over $K$ with a root in $L$ is a constant times such a minimal polynomial. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.symmetry.torsor
+requires:
+- atom: fld.embeddings.extend
+  capability: apply
+  reason: There is at least one embedding of $L$ into $\Omega$ over $K$.
+- atom: fld.embeddings.count
+  capability: apply
+  reason: At most $[L:K]$ embeddings, with equality exactly for separable extensions.
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: Normal means that all embeddings have the same image.
+- atom: fld.embeddings.one-root
+  capability: apply
+  reason: Send a root to another root.
+- atom: fld.symmetry.roots
+  capability: read
+  reason: An automorphism over $K$ permutes the roots of a polynomial over $K$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The action is free
+- id: s2
+  output: The action is transitive if and only if $L/K$ is normal.
+  title: Transitive means normal
+- id: s3
+  output: $|X|=[L:K]$ if and only if $L/K$ is separable.
+  title: The full number means separable
+- id: s4
+  output: $L/K$ is normal and separable if and only if $X$ is a torsor under $G$ with $[L:K]$ elements.
+  title: Normal and separable means a torsor with as many points as the degree
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: These conditions hold if and only if $|G|=[L:K]$.
+  title: The same number as the group
+  after:
+  - s1
+- id: s6
+  output: They hold if and only if $L/K$ is Galois.
+  title: Only the base is fixed
+  after:
+  - s5
+hypotheses:
+- hypothesis: $[L:K]$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s6
+- hypothesis: The minimal polynomials of the generators split over $\Omega$.
+  used_in:
+  - s1
+  - s2
+  - s3

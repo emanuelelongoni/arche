@@ -1,0 +1,38 @@
+id: fld.symmetry.false-symmetric.witness
+kind: witness
+cluster: fld-symmetry
+status: draft
+title: Four roots and four automorphisms
+gist: The minimal polynomial of the sum of the square roots of 2 and 3 has four roots, and one of them determines
+  the others.
+body: |-
+  *The polynomial*
+
+  Let $f=X^4-10X^2+1$. It is the minimal polynomial of $\sqrt2+\sqrt3$ over $\mathbb Q$ [[fld.extensions.eg-matrix]], so it is irreducible. The four automorphisms of $\mathbb Q(\sqrt2,\sqrt3)$ change the signs of $\sqrt2$ and $\sqrt3$ [[fld.embeddings.eg-count]]. So the four different numbers $\pm\sqrt2\pm\sqrt3$ are roots of $f$, and these are all roots. They generate $L=\mathbb Q(\sqrt2,\sqrt3)$.
+
+  *The count*
+
+  The four roots have $24$ permutations, but $L$ has only $4$ automorphisms. So the claim is false. $\blacksquare$
+
+  *Where the argument breaks*
+
+  Every root can be sent to every other root. But after the image of one root has been chosen, the others have no choice left. With $r=\sqrt2+\sqrt3$ the four roots are $r,-r,\frac1r,-\frac1r$, because $(\sqrt3+\sqrt2)(\sqrt3-\sqrt2)=1$. An automorphism that sends $r$ to $r'$ sends $\frac1r$ to $\frac1{r'}$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: fld.symmetry.false-symmetric
+requires:
+- atom: fld.extensions.eg-matrix
+  capability: apply
+  reason: The minimal polynomial of $\sqrt2+\sqrt3$ and the field that it generates are known.
+- atom: fld.embeddings.eg-count
+  capability: apply
+  reason: The field has exactly four automorphisms, given by two signs.
+parts:
+- id: the-polynomial
+  title: The polynomial
+- id: the-count
+  title: The count
+- id: where-the-argument-breaks
+  title: Where the argument breaks

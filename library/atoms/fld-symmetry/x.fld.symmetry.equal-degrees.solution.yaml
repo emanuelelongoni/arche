@@ -1,0 +1,57 @@
+id: x.fld.symmetry.equal-degrees.solution
+kind: solution
+cluster: fld-symmetry
+status: draft
+title: Carry one factor to another
+gist: An automorphism of a larger splitting field that sends a root of one factor to a root of another maps the
+  normal extension to itself and the first factor to the second.
+body: |-
+  *Answer*
+
+  (a) For any $i,j$ there is an automorphism that carries $g_i$ to $g_j$.
+
+  (b) $K=\mathbb Q$, $L=\mathbb Q(\sqrt[3]2)$ and $f=X^3-2$, with factors of degree $1$ and $2$.
+
+  *The argument*
+
+  *Step 1.* If $L/K$ is normal, then all $g_i$ have the same degree. By [[fld.embeddings.normal]] $L$ is a splitting field over $K$ of a polynomial $h$. Let $N$ be a splitting field of $f$ over $L$. It is a splitting field of $fh$ over $K$. Let $a\in N$ be a root of $g_i$ and $b\in N$ a root of $g_j$. Both are roots of $f$, which is irreducible over $K$. By [[fld.symmetry.roots]], applied to $fh$, there is $\sigma\in\operatorname{Aut}(N/K)$ with $\sigma(a)=b$. As $L/K$ is normal, $\sigma(L)=L$. So the polynomial $g_i^\sigma$ with the carried coefficients is again a monic irreducible polynomial over $L$. It has the root $b$, so it is the minimal polynomial of $b$ over $L$, which is $g_j$. Hence $\deg g_i=\deg g_j$.
+
+  *Step 2.* For $L=\mathbb Q(c)$ with $c=\sqrt[3]2$ the irreducible polynomial $X^3-2$ over $\mathbb Q$ has factors of the degrees $1$ and $2$ over $L$. They are $X-c$ and $X^2+cX+c^2$, and the second is irreducible over $L$ [[fld.extensions.larger-base]]. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.fld.symmetry.equal-degrees
+requires:
+- atom: fld.symmetry.roots
+  capability: apply
+  reason: Roots of one irreducible polynomial are exchanged by automorphisms of a splitting field.
+- atom: fld.embeddings.normal
+  capability: apply
+  reason: $L$ is a splitting field over $K$, and embeddings of $L$ have the same image.
+- atom: ring.splitting.one
+  capability: apply
+  reason: There is a splitting field that contains $L$.
+- atom: fld.extensions.larger-base
+  capability: apply
+  reason: The factorisation of $X^3-2$ over $\mathbb Q(\sqrt[3]2)$.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L/K$ is normal, then all $g_i$ have the same degree.
+  title: The degrees are equal
+- id: s2
+  output: For $L=\mathbb Q(c)$ with $c=\sqrt[3]2$ the irreducible polynomial $X^3-2$ over $\mathbb Q$ has factors
+    of the degrees $1$ and $2$ over $L$.
+  title: A counterexample without normality
+hypotheses:
+- hypothesis: $L/K$ is normal in part (a).
+  used_in:
+  - s1
+- hypothesis: $f$ is irreducible over $K$.
+  used_in:
+  - s1

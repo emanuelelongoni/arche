@@ -1,0 +1,74 @@
+id: fld.symmetry.base-change.proof
+kind: proof
+cluster: fld-symmetry
+status: draft
+title: The same equation with more coefficients
+gist: The tensor product has the powers of the generator as a basis over the larger field, and they satisfy the
+  same equation as before.
+body: |-
+  *The argument*
+
+  Let $n=\deg m$ and $A=E\otimes_KK(a)$.
+
+  *Step 1.* The map $E[X]\to A$, $h\mapsto h(1\otimes a)$, gives an isomorphism $E[X]/(m)\cong A$. The powers $1,a,\ldots,a^{n-1}$ are a basis of $K(a)$ over $K$, so the elements $(1\otimes a)^i=1\otimes a^i$ with $0\le i<n$ are a basis of $A$ over $E$ [[lin.multilinear.tensor-basis]]. The map sends $m$ to $1\otimes m(a)=0$, so it is defined on $E[X]/(m)$. The classes of $1,X,\ldots,X^{n-1}$ are a basis of this quotient over $E$, by division with remainder, and they go to a basis of $A$.
+
+  *Step 2.* $E[X]/(m)\cong\prod_iE[X]/(m_i^{e_i})$. For $i\ne j$ the polynomials $m_i^{e_i}$ and $m_j^{e_j}$ have no common divisor of positive degree, so the ideals that they generate have the sum $E[X]$, because $E[X]$ is a principal ideal domain. Use [[ring.crt.family-product]].
+
+  *Step 3.* $A$ is a field if and only if $m$ is irreducible over $E$. If $m$ is irreducible, then $E[X]/(m)$ is a field. If $m=gh$ with $g,h\in E[X]$ of smaller degree, then the classes of $g$ and $h$ are not $0$ and have the product $0$, so $A$ is not a field.
+
+  *Step 4.* $A$ is a product of fields if and only if all $e_i=1$, and this holds if $a$ is separable over $K$. If all $e_i=1$, the factors $E[X]/(m_i)$ are fields. In a product of fields $x^e=0$ with $e\ge1$ implies $x=0$. If some $e_i>1$, then the class of $m_1\cdots m_r$ is not $0$, because $m$ does not divide this polynomial, but a power of it is $0$. So $A$ is not a product of fields. If $m$ has only simple roots in every extension, then no $m_i^2$ divides $m$, since a root of $m_i$ in an extension of $E$ would be a multiple root.
+
+  *Step 5.* $A\cong E\times\cdots\times E$ in the way described in (c) if and only if $m$ is a product of different factors of degree $1$ over $E$. If it is, then each factor $E[X]/(X-b_i)$ is $E$. Conversely, let $\psi:A\to E^n$ be such an isomorphism, where the number of factors is $n$ because $\dim_EA=n$. Let $\psi(1\otimes a)=(b_1,\ldots,b_n)$. For $h\in E[X]$ the image of $h(1\otimes a)$ is $(h(b_1),\ldots,h(b_n))$. For $h=m$ this shows that all $b_i$ are roots of $m$. If two of them were equal, every element of the image of $\psi$ would have two equal coordinates. So $m$ has the $n$ different roots $b_1,\ldots,b_n$ in $E$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.symmetry.base-change
+requires:
+- atom: lin.multilinear.tensor-basis
+  capability: apply
+  reason: The elements $1\otimes a^i$ are a basis over $E$.
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: The powers of $a$ below the degree of $m$ are a basis of $K(a)$.
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Split the quotient along coprime factors.
+- atom: ring.multiple.simple
+  capability: read
+  reason: A separable minimal polynomial has only simple roots in every extension.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $E[X]\to A$, $h\mapsto h(1\otimes a)$, gives an isomorphism $E[X]/(m)\cong A$.
+  title: The first isomorphism
+- id: s2
+  output: $E[X]/(m)\cong\prod_iE[X]/(m_i^{e_i})$.
+  title: The second isomorphism
+- id: s3
+  output: $A$ is a field if and only if $m$ is irreducible over $E$.
+  title: When it is a field
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $A$ is a product of fields if and only if all $e_i=1$, and this holds if $a$ is separable over $K$.
+  title: When it is a product of fields
+  after:
+  - s1
+  - s2
+- id: s5
+  output: $A\cong E\times\cdots\times E$ in the way described in (c) if and only if $m$ is a product of different
+    factors of degree $1$ over $E$.
+  title: When all factors are the larger base
+  after:
+  - s4
+hypotheses:
+- hypothesis: $a$ is algebraic over $K$.
+  used_in:
+  - s1
+- hypothesis: $a$ is separable over $K$, for the last claim in (b).
+  used_in:
+  - s4

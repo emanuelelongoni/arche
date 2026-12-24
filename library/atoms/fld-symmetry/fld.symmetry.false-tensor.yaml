@@ -1,0 +1,23 @@
+id: fld.symmetry.false-tensor
+kind: refuted-claim
+cluster: fld-symmetry
+status: draft
+title: Is the tensor product of two fields a field?
+gist: The claim expects that extending the scalars of a field gives a field again.
+body: Let $E/K$ and $L/K$ be extensions of fields, and give $E\otimes_KL$ the multiplication with $(a\otimes b)(a'\otimes
+  b')=aa'\otimes bb'$. Then $E\otimes_KL$ is a field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.tensor.universal
+  capability: read
+  reason: The claim is about the tensor product over $K$.
+- atom: fld.tower.extension
+  capability: read
+  reason: $E$ and $L$ are extensions of $K$.
+relations:
+- relation: illuminates
+  target: fld.symmetry.base-change
+  reason: It is true exactly if the minimal polynomial stays irreducible.

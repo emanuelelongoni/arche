@@ -21,7 +21,7 @@ body: |-
 
   *Step 2.* We have $\dim[0,1]^n\le n$. Let $\varepsilon>0$, and let $N$ be an integer with $N\varepsilon>\sqrt n$. The sets $\{x\in[0,1]^n:Nx\in U_\sigma\}$ have a diameter of at most $\frac{\sqrt n}N<\varepsilon$. Only finitely many of them are not empty. By the first step they form an open covering of order at most $n+1$. The cube is compact, so the claim follows from [[top.dimension.closed]].
 
-  *Step 3.* Let $\Delta$ be the simplex of all $x\in\mathbb R^{n+1}$ with $x_i\ge0$ and $x_0+\cdots+x_n=1$. If a subset of $\Delta$ has a diameter less than $\frac1{n+1}$, then for some $i$ all its points have $x_i>0$. This is clear for the empty set. Let $y$ be a point of the subset. There is $i$ with $y_i\ge\frac1{n+1}$, because the sum of the coordinates is $1$. For any other point $x$ we have $|x_i-y_i|<\frac1{n+1}$. So $x_i>0$.
+  *Step 3.* If a subset of the simplex $\Delta=\{x\in\mathbb R^{n+1}:x_i\ge0,\ x_0+\cdots+x_n=1\}$ has a diameter less than $\frac1{n+1}$, then for some $i$ all its points have $x_i>0$. This is clear for the empty set. Let $y$ be a point of the subset. There is $i$ with $y_i\ge\frac1{n+1}$, because the sum of the coordinates is $1$. For any other point $x$ we have $|x_i-y_i|<\frac1{n+1}$. So $x_i>0$.
 
   *Step 4.* We have $\dim[0,1]^n\ge n$. For $n=0$ this says that a point is not empty. Let $n\ge1$. Suppose that $\dim[0,1]^n\le n-1$. The simplex $\Delta$ is homeomorphic to the closed subset of all $(x_1,\ldots,x_n)\in[0,1]^n$ with $x_1+\cdots+x_n\le1$. So $\dim\Delta\le n-1$ by [[top.dimension.closed]], and $\Delta$ has an open covering $W_1,\ldots,W_l$ of order at most $n$ by sets of diameter less than $\frac1{n+1}$. By the third step we can choose for each $j$ an index $i(j)$ with $x_{i(j)}>0$ on $W_j$. Let $V_i$ be the union of the $W_j$ with $i(j)=i$. Then $V_0,\ldots,V_n$ cover $\Delta$, and $x_i>0$ on $V_i$. By [[top.dimension.shrinking]] there are closed sets $F_i\subseteq V_i$ that cover $\Delta$. By [[top.dimension.common-point]] there is a point in all $F_i$. It lies in $n+1$ of the sets $W_j$, for different indices $j$. This contradicts the order. $\blacksquare$
 source:
@@ -58,10 +58,19 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $\Delta$ be the simplex of all $x\in\mathbb R^{n+1}$ with $x_i\ge0$ and $x_0+\cdots+x_n=1$.
+  output: If a subset of the simplex $\Delta=\{x\in\mathbb R^{n+1}:x_i\ge0,\ x_0+\cdots+x_n=1\}$ has a diameter
+    less than $\frac1{n+1}$, then for some $i$ all its points have $x_i>0$.
   title: Small sets miss a face of the simplex
 - id: s4
   output: We have $\dim[0,1]^n\ge n$.
   title: The lower bound
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Lebesgue.lean
+  declaration: Arche.Lessons.CoveringDimension.Lebesgue.lebesgue
+  scope: 'For every n >= 0: dim [0,1]^n <= n, and not dim [0,1]^n <= n-1. The four steps are followed: the sets
+    U_(E,m) around the open faces of a grid, small copies of them in the cube, small sets miss a face of the simplex,
+    and the contradiction with the common point. Distances are maxima of coordinate distances, so the diameter in
+    step 2 is at most 1/N instead of sqrt(n)/N. The lower bound is proved for all n >= 0 at once, without the separate
+    case n = 0. The picture of the brick wall is not formalised separately.'

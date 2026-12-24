@@ -17,7 +17,7 @@ body: |-
 
   *What remains true*
 
-  The claim holds if $Y$ and $Z$ are closed. For arbitrary $Y$ and $Z$ the dimension of the union is at most $2n+1$.
+  The claim holds if $Y$ and $Z$ are closed [[top.dimension.sum]]. For arbitrary $Y$ and $Z$ the dimension of the union is at most $2n+1$ [[top.dimension.subspace]].
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -30,6 +30,12 @@ requires:
 - atom: top.dimension.zero
   capability: apply
   reason: Recognise spaces of dimension $0$.
+- atom: top.dimension.sum
+  capability: recognise
+  reason: See what holds for closed sets.
+- atom: top.dimension.subspace
+  capability: recognise
+  reason: See the bound for arbitrary sets.
 parts:
 - id: the-two-parts-have-dimension-0
   title: The two parts have dimension $0$
@@ -37,3 +43,9 @@ parts:
   title: The line has a larger dimension
 - id: what-remains-true
   title: What remains true
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/FalseUnion.lean
+  declaration: Arche.Lessons.CoveringDimension.FalseUnion.falseUnion
+  scope: 'The claim is refuted for n = 0 with the rational and the irrational numbers, with the clopen intervals
+    of the prose and the connectedness of the line. The two remarks on what remains true are also proved: closed
+    parts, and the bound 2n + 1 in general.'

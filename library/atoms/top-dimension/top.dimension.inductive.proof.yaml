@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $0\le k\le m$ let $D_k$ be the set of all points of $\mathbb R^m$ with exactly $k$ rational coordinates. Then $\dim D_k\le0$. Choose a set $S$ of $k$ coordinates and a rational number $q_i$ for each $i\in S$. Let $D$ be the set of all $x\in D_k$ with $x_i=q_i$ for $i\in S$. It is closed in $D_k$, and the other coordinates of its points are irrational. The sets of all $x\in D$ with $a_i<x_i<b_i$ for all $i\notin S$, with rational $a_i$ and $b_i$, are clopen in $D$ and form a base. So $\dim D\le0$ by [[top.dimension.zero]]. There are countably many sets $D$, and their union is $D_k$. The claim follows from [[top.dimension.sum]].
+  *Step 1.* For $0\le k\le m$ the set $D_k$ of all points of $\mathbb R^m$ with exactly $k$ rational coordinates has $\dim D_k\le0$. Choose a set $S$ of $k$ coordinates and a rational number $q_i$ for each $i\in S$. Let $D$ be the set of all $x\in D_k$ with $x_i=q_i$ for $i\in S$. It is closed in $D_k$, and the other coordinates of its points are irrational. The sets of all $x\in D$ with $a_i<x_i<b_i$ for all $i\notin S$, with rational $a_i$ and $b_i$, are clopen in $D$ and form a base. So $\dim D\le0$ by [[top.dimension.zero]]. There are countably many sets $D$, and their union is $D_k$. The claim follows from [[top.dimension.sum]].
 
   *Step 2.* Condition (a) implies (b), and (b) implies (c). The first implication is [[top.dimension.embedding]]. The set $N_n$ is the union of $D_0,\ldots,D_n$ for $m=2n+1$. So a subset of $N_n$ is a union of $n+1$ subsets of these sets. They have dimension at most $0$ by the first step and [[top.dimension.subspace]].
 
@@ -55,7 +55,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $0\le k\le m$ let $D_k$ be the set of all points of $\mathbb R^m$ with exactly $k$ rational coordinates.
+  output: For $0\le k\le m$ the set $D_k$ of all points of $\mathbb R^m$ with exactly $k$ rational coordinates has
+    $\dim D_k\le0$.
   title: Points with a given number of rational coordinates
 - id: s2
   output: Condition (a) implies (b), and (b) implies (c).
@@ -80,3 +81,10 @@ hypotheses:
   used_in:
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Inductive.lean
+  declaration: Arche.Lessons.CoveringDimension.Inductive.inductive_dimension
+  scope: The equivalence of (a) to (d) for every separable metric space and n ≥ 0, and dim X ≤ n if and only if
+    ind X ≤ n for all n ≥ -1. The inductive dimension is defined by recursion with the boundary of the definition
+    atom. It follows the five steps; the embedding is imported from Embedding.lean, and the choice of a countable
+    base from a base is Mathlib's lemma. Step 3 starts its induction at the empty union.

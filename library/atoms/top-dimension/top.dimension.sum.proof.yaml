@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $A$ be a closed subset of $X$ with $\dim A\le n$. Every open covering $U_1,\ldots,U_k$ of $X$ has a shrinking $V_1,\ldots,V_k$ with $\overline{V_i}\subseteq U_i$ such that every point of $A$ is in at most $n+1$ of the sets $\overline{V_i}$. The covering $U_i\cap A$ of $A$ has a shrinking $B_1,\ldots,B_k$ of order at most $n+1$. The set $A\setminus B_i$ is closed in $A$ and so in $X$. Let $U_i'=U_i\setminus(A\setminus B_i)$. This set is open. Outside of $A$ it agrees with $U_i$, and $U_i'\cap A=B_i$. So $U_1',\ldots,U_k'$ cover $X$. By [[top.dimension.shrinking]] there is a shrinking $V_1,\ldots,V_k$ of it with $\overline{V_i}\subseteq U_i'$. On $A$ the sets $\overline{V_i}$ are contained in the $B_i$.
+  *Step 1.* If $A$ is a closed subset of $X$ with $\dim A\le n$, then every open covering $U_1,\ldots,U_k$ of $X$ has a shrinking $V_1,\ldots,V_k$ with $\overline{V_i}\subseteq U_i$ such that every point of $A$ is in at most $n+1$ of the sets $\overline{V_i}$. The covering $U_i\cap A$ of $A$ has a shrinking $B_1,\ldots,B_k$ of order at most $n+1$. The set $A\setminus B_i$ is closed in $A$ and so in $X$. Let $U_i'=U_i\setminus(A\setminus B_i)$. This set is open. Outside of $A$ it agrees with $U_i$, and $U_i'\cap A=B_i$. So $U_1',\ldots,U_k'$ cover $X$. By [[top.dimension.shrinking]] there is a shrinking $V_1,\ldots,V_k$ of it with $\overline{V_i}\subseteq U_i'$. On $A$ the sets $\overline{V_i}$ are contained in the $B_i$.
 
   *Step 2.* Every open covering $U_1,\ldots,U_k$ of $X$ has a closed covering $F_1,\ldots,F_k$ of order at most $n+1$ with $F_i\subseteq U_i$. Put $U_i^{(0)}=U_i$. For $j=1,2,\ldots$ apply the first step to $A_j$ and the covering $U_1^{(j-1)},\ldots,U_k^{(j-1)}$. This gives a covering $U_1^{(j)},\ldots,U_k^{(j)}$ with $\overline{U_i^{(j)}}\subseteq U_i^{(j-1)}$. Let $F_i=\bigcap_{j\ge1}\overline{U_i^{(j)}}=\bigcap_{j\ge0}U_i^{(j)}$. This is a closed subset of $U_i$. A point $x$ lies in some $A_j$, so it is in at most $n+1$ of the sets $\overline{U_i^{(j)}}$ and of the sets $F_i$. For each $j$ there is an index $i$ with $x\in U_i^{(j)}$. One index $i$ occurs for infinitely many $j$. As the sets $U_i^{(j)}$ decrease with $j$, $x\in F_i$.
 
@@ -44,7 +44,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $A$ be a closed subset of $X$ with $\dim A\le n$.
+  output: If $A$ is a closed subset of $X$ with $\dim A\le n$, then every open covering $U_1,\ldots,U_k$ of $X$
+    has a shrinking $V_1,\ldots,V_k$ with $\overline{V_i}\subseteq U_i$ such that every point of $A$ is in at most
+    $n+1$ of the sets $\overline{V_i}$.
   title: One piece
 - id: s2
   output: Every open covering $U_1,\ldots,U_k$ of $X$ has a closed covering $F_1,\ldots,F_k$ of order at most $n+1$
@@ -72,3 +74,10 @@ hypotheses:
 - hypothesis: There are countably many pieces
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Sum.lean
+  declaration: Arche.Lessons.CoveringDimension.Sum.sum
+  scope: The sum theorem for all n ≥ -1 and dim ℝⁿ = n for all n ≥ 0, for the coordinate space and the Euclidean
+    space; the equality is stated as CovLE (n+1) and not CovLE n. Steps 1 to 3 are in SumTheorem.lean (theorem countable_sum)
+    and follow the prose, with the decreasing sequence of coverings and its intersection. Step 4 uses the dimension
+    of a cube from Lebesgue.lean.

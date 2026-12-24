@@ -12,10 +12,12 @@ import Arche.Lessons.Conics.Graves
 import Arche.Lessons.Conics.NormalForm
 import Arche.Lessons.Conics.PascalProjection
 import Arche.Lessons.Conics.Poncelet
+import Arche.Lessons.Conics.PonceletCircles
 import Arche.Lessons.Conics.Quadrics
 import Arche.Lessons.Conics.Reflection
 import Arche.Lessons.Conics.ReflectionParabola
 import Arche.Lessons.Conics.Ruled
+import Arche.Lessons.Conics.TangentChords
 import Arche.Lessons.Conics.TangentMap
 
 /-! The certificates of the cloud ticket X24. `tools/lean_accept.py --attach X24` adds the imports. -/

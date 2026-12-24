@@ -1,0 +1,26 @@
+id: ana.control.regulator
+kind: statement
+cluster: ana-control
+status: draft
+title: The linear-quadratic regulator on a finite time
+gist: For quadratic costs the best control is a linear feedback, and one obtains it from a matrix that solves a
+  quadratic differential equation.
+body: |-
+  Let $Q,M$ be real symmetric $n\times n$ matrices with $x^TQx\ge0$ and $x^TMx\ge0$ for all $x$, and $R$ a real symmetric $m\times m$ matrix with $v^TRv>0$ for all $v\ne0$. For $T>0$, a starting point $x_0$ and a control $u$ on $[0,T]$ let
+  $$J_T(u)=\int_0^T\bigl(x(t)^TQx(t)+u(t)^TRu(t)\bigr)dt+x(T)^TMx(T).$$
+
+  (a) There is exactly one differentiable function $S$ on $[0,\infty)$ with values in the real $n\times n$ matrices and
+  $$S'=A^TS+SA+Q-SBR^{-1}B^TS,\qquad S(0)=M.$$
+  All $S(\tau)$ are symmetric with $x^TS(\tau)x\ge0$ for all $x$.
+
+  (b) Let $K(t)=R^{-1}B^TS(T-t)$. For each control $u$ on $[0,T]$
+  $$J_T(u)=x_0^TS(T)x_0+\int_0^T\bigl(u+Kx\bigr)^TR\,\bigl(u+Kx\bigr)dt.$$
+  So the least value of $J_T$ is $x_0^TS(T)x_0$. Up to sets of measure $0$ it is attained exactly by the control $u(t)=-K(t)x(t)$, where $x$ solves $x'=(A-BK(t))x$, $x(0)=x_0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.control.system
+  capability: read
+  reason: Know controls and states.

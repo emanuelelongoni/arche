@@ -1,0 +1,24 @@
+id: ana.fourier-pointwise.lacunary
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Fourier series with large gaps
+gist: If the frequencies of a continuous function grow like a geometric sequence, the sum of the absolute values
+  of its coefficients is at most a constant times its maximum.
+body: |-
+  For every real number $q>1$ there is a number $C$ with the following property. Let $\lambda_1,\lambda_2,\ldots$ be positive integers with $\lambda_{k+1}\ge q\lambda_k$ for all $k$. Let $f$ be continuous and periodic, with $\hat f(n)=0$ for every integer $n$ that is not one of the $\lambda_k$. Then
+  $$\sum_{k\ge1}|\hat f(\lambda_k)|\le C\max_x|f(x)|.$$
+
+  So the Fourier series of $f$ converges to $f$ absolutely and uniformly. A set of integers with such a constant $C$ is called a *Sidon set*. The same name is used for a different notion in the theory of sums of integers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the coefficients of a continuous function.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.divergence
+  reason: Without gaps the series of a continuous function can diverge.

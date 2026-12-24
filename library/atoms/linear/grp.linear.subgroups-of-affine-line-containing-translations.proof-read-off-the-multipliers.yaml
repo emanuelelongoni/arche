@@ -139,3 +139,15 @@ source:
   first: 556
   last: 556
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/AffineLineSubgroups.lean
+  declaration: Arche.Lessons.Linear.AffineLineSubgroups.readOffTheMultipliers
+  scope: All five steps are formalised on the same route, over ZMod p for every prime p. Step 1 is order_p_elements,
+    which compares the p-th and (p - 1)-th powers of the multiplier, generates every translation from one non-zero
+    translation, and uses Cauchy's theorem and Lagrange's theorem. Step 2 is preimage, which corrects the constant
+    term by multiplying on the left by the translation by k - k' and recovers U from the pure multiplications. Step
+    3 is transitive, with the translation by y - x and the orbit-stabiliser theorem at the point 0. Step 4 is correspondence,
+    which applies the multiplier map for the inclusions and computes the multiplier of a conjugate. Step 5 is count,
+    which uses that the units of ZMod p are cyclic, the kernel of the d-th power map and the uniqueness of the subgroup
+    of a given order in a cyclic group, and then the order formula, the list of all subgroups of order divisible
+    by p, the divisibility criterion and the internal semidirect product with the cyclic complement of multiplications.

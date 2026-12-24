@@ -1,0 +1,83 @@
+id: top.hyperbolic-dynamics.markov.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Stack the points of the lattice
+gist: The points of a coset in a vertical strip are ordered by height, and the rectangles are as high as the gaps.
+body: |-
+  *The idea*
+
+  Consider all points of a coset $z+\Gamma$ with $0\le x<1$. Going upwards from one of them, the next one is higher by $\varphi^2$ or by $\varphi$, and which one it is depends only on $x$. These are the heights of the two rectangles.
+
+  *The argument*
+
+  *Step 1.* Let $0\le x<1$, and let $\gamma=(c,c')\in\Gamma$ with $0\le x+c<1$ and $c'>0$ be such that $c'$ is as small as possible; then $c'=\varphi^2$ and $x+c\ge\frac1{\varphi^2}$ if $x<\frac1\varphi$, and $c'=\varphi$ and $x+c<\frac1{\varphi^2}$ if $x\ge\frac1\varphi$. Let $\gamma=\gamma_{m,l}$. Then $c-c'=l\bigl(\varphi+\frac1\varphi\bigr)=l\sqrt5$. As $c'>0$ and $c<1$, we have $l\sqrt5<1$, so $l\le0$. For $l=0$ we get $c=m$ with $|m|<1$ and $m=c'>0$, which is impossible. For $l=-1$ the condition $|m-\varphi|<1$ gives $m=1$ with $(c,c')=(-\frac1\varphi,\varphi)$, or $m=2$ with $(c,c')=(\frac1{\varphi^2},\varphi^2)$, because $1+\frac1\varphi=\varphi$, $2-\varphi=\frac1{\varphi^2}$ and $2+\frac1\varphi=\varphi^2$. The first one is possible exactly for $x\ge\frac1\varphi$, and the second one exactly for $x<1-\frac1{\varphi^2}=\frac1\varphi$. For $l\le-2$ we have $c'=c-l\sqrt5>2\sqrt5-1>\varphi^2$.
+
+  *Step 2.* Part (a) holds. Let $D$ be the set of all $(x,y)$ with $0\le x<1$ and $b(x)\le y<1$, where $b(x)=-\varphi$ for $x<\frac1\varphi$ and $b(x)=-\frac1\varphi$ for $x\ge\frac1\varphi$. We show that every coset $z+\Gamma$ has exactly one point in $D$. Its points in the strip $0\le x<1$ have different heights: if two have the same height, their difference is $\gamma_{m,l}$ with $m=\frac l\varphi$, so $m=l=0$, because $\varphi$ is irrational. There is a point in the strip, because $\gamma_{m,0}=(m,m)$. By the first step the next one above a point $(x,y)$ is higher by $H(x)=1-b(x)$, since $1+\varphi=\varphi^2$ and $1+\frac1\varphi=\varphi$. There is also a point below: subtract $(\frac1{\varphi^2},\varphi^2)$ if $x\ge\frac1{\varphi^2}$, and add $(\frac1\varphi,-\varphi)$ if $x<\frac1{\varphi^2}$. All these differences are at least $\varphi$, so the heights are not bounded in either direction. A point $(x,y)$ is in $D$ exactly if $y<1\le y+H(x)$, that is, if it is the highest one with $y<1$. There is exactly one such point. The closure of $D$ is $P_0\cup P_1$. So the translates cover the plane. If the interiors of $\gamma+P_i$ and $\gamma'+P_{i'}$ had a common point, a coset would have the points $z-\gamma$ and $z-\gamma'$ in the interiors of $P_i$ and $P_{i'}$, so in $D$. So $\gamma=\gamma'$, and then $i=i'$.
+
+  *Step 3.* Part (b) holds, and for $s\in X$ the point $p(s)$ in (c) lies in $P_{s_0}$ and satisfies $B\,p(s)-s_0\gamma_{1,0}=p(\sigma s)$. The images of the rectangles are computed directly: $\varphi\cdot\frac1\varphi=1$ and $-\frac1\varphi\cdot(-\varphi)=1$; and $B(P_1)=[1,\varphi]\times[-\frac1\varphi,\frac1{\varphi^2}]$, where $\varphi-1=\frac1\varphi$ and $\frac1{\varphi^2}-1=-\frac1\varphi$ and $-\frac1\varphi-1=-\varphi$. Let $p(s)=(x,y)$. For a sequence of zeros and ones without two neighbouring ones the largest value of $\sum_{j\ge0}t_j\varphi^{-j-1}$ is $\varphi^{-1}+\varphi^{-3}+\cdots=1$: for each pair of neighbouring terms the sum is at most the first power. So $0\le x\le1$. If $s_0=0$, then $x\le\frac1\varphi$, and if $s_0=1$, then $x\ge\frac1\varphi$. The value of $y$ is smallest if $s_{-1}=s_{-3}=\cdots=1$. This is $-(1+\varphi^{-2}+\varphi^{-4}+\cdots)=-\varphi$. It is largest for $s_{-2}=s_{-4}=\cdots=1$, and this is $\varphi^{-1}+\varphi^{-3}+\cdots=1$. If $s_0=1$, then $s_{-1}=0$, and the smallest value is $-(\varphi^{-2}+\varphi^{-4}+\cdots)=-\frac1\varphi$. The equation holds in both coordinates: $\varphi x-s_0=\sum_{j\ge0}s_{j+1}\varphi^{-j-1}$, and $-\frac y\varphi-s_0=-s_0-\sum_{j\ge0}s_{-j-1}(-\varphi)^{-j-1}$.
+
+  *Step 4.* The map $\pi$ is continuous, and $\pi\circ\sigma=f\circ\pi$; if $z\in\mathbb R^2/\Gamma$ has a representative $p\in P_i$ for exactly one $i$, and $z=\pi(s)$, then $s_0=i$. The two series converge uniformly in $s$, and $\gamma_{1,0}\in\Gamma$. So the first two claims follow from the third step. The last one holds because $\pi(s)$ has the representative $p(s)\in P_{s_0}$.
+
+  *Step 5.* Part (c) holds. Let $Z$ be the set of all $z\in\mathbb R^2/\Gamma$ for which no $f^k(z)$, $k\in\mathbb Z$, lies on the boundary of a rectangle. By the second step for each $k$ the point $f^k(z)$ has exactly one representative $z_k=(x_k,y_k)$ in the interior of one of the rectangles, say of $P_{s_k}$, and none in the other one. By the fourth step $z$ has at most the preimage $s$. We show that $s\in X$ and $\pi(s)=z$. By (b) $Bz_k-s_k\gamma_{1,0}$ lies in $P_0\cup P_1$ and represents $f^{k+1}(z)$. So it is $z_{k+1}$. If $s_k=1$, then $z_{k+1}\in P_0$ by (b), so $s_{k+1}=0$. So $s\in X$. From $x_k=\frac1\varphi(s_k+x_{k+1})$ and $y_{k+1}=-\frac{y_k}\varphi-s_k$, and as all these numbers are bounded, we get $x_0=\sum_{j\ge0}s_j\varphi^{-j-1}$ and $y_0=-\sum_{j\ge0}s_{-j-1}(-\varphi)^{-j}$. So $z_0=p(s)$. The boundaries of all translates of the rectangles, and their images under all $B^k$, are countably many line segments in the plane. They have the measure $0$. So $Z$ is dense. The image of $\pi$ is compact, because $X$ is compact, and it contains $Z$. So $\pi$ is surjective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.markov
+requires:
+- atom: top.hyperbolic-dynamics.markov
+  capability: read
+  reason: Know the rectangles and the claims.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $0\le x<1$, and let $\gamma=(c,c')\in\Gamma$ with $0\le x+c<1$ and $c'>0$ be such that $c'$ is as
+    small as possible; then $c'=\varphi^2$ and $x+c\ge\frac1{\varphi^2}$ if $x<\frac1\varphi$, and $c'=\varphi$
+    and $x+c<\frac1{\varphi^2}$ if $x\ge\frac1\varphi$.
+  title: The next point above
+- id: s2
+  output: Part (a) holds.
+  title: The tiling
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds, and for $s\in X$ the point $p(s)$ in (c) lies in $P_{s_0}$ and satisfies $B\,p(s)-s_0\gamma_{1,0}=p(\sigma
+    s)$.
+  title: The images
+- id: s4
+  output: The map $\pi$ is continuous, and $\pi\circ\sigma=f\circ\pi$; if $z\in\mathbb R^2/\Gamma$ has a representative
+    $p\in P_i$ for exactly one $i$, and $z=\pi(s)$, then $s_0=i$.
+  title: The coding map
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The points inside
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $\varphi$ is irrational, and $\varphi^2=\varphi+1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: A sequence in $X$ has no two neighbouring ones.
+  used_in:
+  - s3
+- hypothesis: For the last claim in (c), no point of the orbit of $z$ lies on the boundary of a rectangle.
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/Markov.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.Markov.markov
+  scope: Parts (a), (b), (c) with the explicit rectangles, the group Γ and the quotient of the plane by Γ, by the
+    five steps of the prose. The matrix of B is given by its formula in the real coordinates m, l; the isomorphism
+    with the standard torus is not stated separately. In step 1 the least height of the next point is proved, and
+    not where that point lies. The inner points are dense because the boundaries lie on countably many horizontal
+    and vertical lines, where the prose uses that segments have measure 0.

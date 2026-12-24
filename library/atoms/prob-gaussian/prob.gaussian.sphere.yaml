@@ -1,0 +1,25 @@
+id: prob.gaussian.sphere
+kind: statement
+cluster: prob-gaussian
+status: draft
+title: A few coordinates of a point on a large sphere
+gist: On a sphere of large dimension each fixed set of coordinates, on the right scale, is almost a standard Gaussian
+  vector.
+body: |-
+  For $n\ge1$ let $S^{n-1}=\{x\in\mathbb R^n:|x|=1\}$.
+
+  (a) There is exactly one probability law on $S^{n-1}$ that is invariant under all orthogonal maps of $\mathbb R^n$. It is called the *uniform law*. If $Z$ is a standard Gaussian vector in $\mathbb R^n$, then $\frac Z{|Z|}$ has this law.
+
+  (b) Fix $k\ge1$. For $n\ge k$ let $U^{(n)}$ have the uniform law on $S^{n-1}$. Then for every bounded continuous $g:\mathbb R^k\to\mathbb R$
+  $$E\bigl(g(\sqrt n\,U^{(n)}_1,\ldots,\sqrt n\,U^{(n)}_k)\bigr)\to E(g(Z_1,\ldots,Z_k))\qquad(n\to\infty),$$
+  where $Z_1,\ldots,Z_k$ are independent and normal with mean $0$ and variance $1$.
+
+  Without the factor $\sqrt n$ the coordinates tend to $0$, because the mean of $(U^{(n)}_1)^2$ is $\frac1n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.gaussian.vector
+  capability: read
+  reason: Know standard Gaussian vectors.

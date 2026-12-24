@@ -1,0 +1,74 @@
+id: grp.hyperbolic.quasi-geodesics.proof
+kind: proof
+cluster: grp-hyperbolic
+status: draft
+title: A detour is exponentially long
+gist: A chain of points with links of bounded length that keeps away from a point of the geodesic needs exponentially
+  many links, but a quasi-geodesic has only linearly many.
+body: |-
+  *The idea*
+
+  Let $p$ be a point of the geodesic whose distance $D$ from the sequence is the greatest possible one up to $1$. One can go around $p$ at about this distance by a chain with a number of links that is linear in $D$, and all links except the first and the last have bounded length. By [[grp.hyperbolic.chains]] such a chain has $D\le\text{const}\cdot\log D$.
+
+  *The argument*
+
+  *Step 1.* There is $R_1$, depending only on $\delta,\lambda,c$, such that each point of $\gamma$ has a distance of at most $R_1$ from some $q_i$. For $t\in T$ let $D(t)$ be the least distance of $\gamma(t)$ from the points $q_i$. It is at most $d(q_0,q_n)$. Let $D_0$ be the least upper bound of these numbers. Choose $t_0$ with $D=D(t_0)\ge D_0-1$ and let $p=\gamma(t_0)$. If $t_0\ge2D_0+1$, choose $t\in T$ with $2D_0\le t_0-t\le2D_0+1$, let $y=\gamma(t)$, and let $y'$ be a point of the sequence with $d(y,y')\le D_0$. Otherwise let $y=y'=q_0$. In the first case
+  $$2(y|y')_p=d(p,y)+d(p,y')-d(y,y')\ge2D_0+D-D_0\ge2D.$$
+  In the second case $(y|y')_p=d(p,q_0)\ge D$. Choose $z$ and $z'$ in the same way on the other side of $p$. Then $d(y',z')\le D_0+(4D_0+2)+D_0$. So between $y'$ and $z'$ there are $m\le\lambda(6D_0+2+c)$ links of the sequence. For each of them
+  $$(q_i|q_{i+1})_p\ge d(p,q_i)-d(q_i,q_{i+1})\ge D-\lambda-c.$$
+  So $y,y',\ldots,z',z$ is a chain with $m+2$ links in which all products at $p$ are at least $D-\lambda-c$. As $p$ lies on $\gamma$ between $y$ and $z$, we have $(y|z)_p=0$. Let $k$ be the least integer with $m+2\le2^k$. By part (b) of [[grp.hyperbolic.chains]] $D-\lambda-c\le k\delta$. So
+  $$D_0\le1+\lambda+c+\delta\bigl(1+\log_2(\lambda(6D_0+2+c)+2)\bigr).$$
+  The right side grows more slowly than $D_0$. So there is a number $R_1$, depending only on $\delta,\lambda,c$, such that the inequality is false for all $D_0>R_1$.
+
+  *Step 2.* Each $q_i$ has a distance of at most $R=2R_1+\lambda(\lambda(2R_1+2+c))+c$ from some point of $\gamma$. Let $T_1$ be the set of the $t\in T$ for which $\gamma(t)$ has a distance of at most $R_1$ from some $q_a$ with $a\le i$, and $T_2$ the same with $q_b$, $b\ge i$. By the first step $T=T_1\cup T_2$. Also $0\in T_1$ and $d(q_0,q_n)\in T_2$. By part (d) of [[grp.hyperbolic.chains]] there are $t_1\in T_1$ and $t_2\in T_2$ with $|t_1-t_2|\le2$. For the indices $a\le i\le b$ that belong to them $d(q_a,q_b)\le2R_1+2$. So $i-a\le b-a\le\lambda(2R_1+2+c)$, and
+  $$d(q_i,\gamma(t_1))\le d(q_i,q_a)+R_1\le\lambda\cdot\lambda(2R_1+2+c)+c+R_1.$$ $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.hyperbolic.quasi-geodesics
+requires:
+- atom: grp.hyperbolic.chains
+  capability: apply
+  reason: A chain with N links costs the constant about log N times, and two sets that cover a geodesic come close.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $R_1$, depending only on $\delta,\lambda,c$, such that each point of $\gamma$ has a distance
+    of at most $R_1$ from some $q_i$.
+  title: The geodesic is near the sequence
+- id: s2
+  output: Each $q_i$ has a distance of at most $R=2R_1+\lambda(\lambda(2R_1+2+c))+c$ from some point of $\gamma$.
+  title: The sequence is near the geodesic
+  after:
+  - s1
+hypotheses:
+- hypothesis: The upper bound $d(q_i,q_{i+1})\le\lambda+c$
+  used_in:
+  - s1
+  note: The links have bounded length.
+- hypothesis: The lower bound for $d(q_i,q_j)$
+  used_in:
+  - s1
+  - s2
+  note: It bounds the number of links between two points.
+- hypothesis: The space is $\delta$-hyperbolic
+  used_in:
+  - s1
+  note: In the plane two sides of a square are a quasi-geodesic that goes far away from the diagonal.
+- hypothesis: $\gamma$ is a geodesic
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/HyperbolicGroups/QuasiGeodesics.lean
+  declaration: Arche.Lessons.HyperbolicGroups.QuasiGeodesics.certificate
+  scope: 'Both halves, with a number R that depends only on δ, λ and c and serves all δ-hyperbolic spaces (of one
+    universe), all quasi-geodesics and all geodesics between their ends. The proof is that of the text: the nearly
+    largest distance of the geodesic from the sequence, the detour y, y'', …, z'', z with its count of links, the
+    bound by a logarithm to the base 2, and for the second half the two covering sets of parameters. That the logarithm
+    is slower than the identity is proved with an explicit bound.'

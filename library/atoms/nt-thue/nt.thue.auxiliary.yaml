@@ -1,0 +1,26 @@
+id: nt.thue.auxiliary
+kind: statement
+cluster: nt-thue
+status: draft
+title: The auxiliary polynomial
+gist: There is a polynomial with small integer coefficients that is linear in one variable and vanishes to a high
+  order at an algebraic point.
+body: |-
+  For a polynomial $P(X,Y)$ and $j\ge0$ let $P_j=\frac1{j!}\frac{\partial^jP}{\partial X^j}$. If $P$ has integer coefficients, $P_j$ has them too.
+
+  Let $\alpha$ be a real number that is a zero of an irreducible polynomial $f$ of degree $d\ge2$ with integer coefficients and the leading coefficient $1$. Let $0<\delta<1$. There is a number $C\ge1$ that depends only on $\alpha$ and $\delta$ and has the following property.
+
+  For every integer $k\ge1$ let $m$ be the largest integer with $m\le\frac12(1+\delta)dk$. There is a polynomial $P(X,Y)=A(X)+Y\,B(X)\ne0$ such that $A$ and $B$ have integer coefficients of absolute value at most $C^k$ and degrees at most $m$, and
+  $$P_j(\alpha,\alpha)=0\qquad\text{for }0\le j<k.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.transc.siegel
+  capability: read
+  reason: Know how small solutions of linear equations are found.
+relations:
+- relation: uses
+  target: nt.transc.siegel
+  reason: The polynomial is a small solution of linear equations.

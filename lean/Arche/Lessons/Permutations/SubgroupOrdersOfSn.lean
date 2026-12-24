@@ -179,6 +179,17 @@ theorem allOrdersThroughFour (hn : n ≤ 4) {d : ℕ} (hd : d ∣ n.factorial) :
   · exact Sylow.exists_subgroup_card_pow_prime 2 (n := 3) (by rw [Nat.card_perm, Nat.card_fin]; decide)
   · exact ⟨alternatingGroup (Fin 4), by rw [nat_card_alternatingGroup, Nat.card_fin]; decide⟩
 
+/-- grp.permutations.eg-subgroup-orders-of-s5. The cyclic subgroups that the table names for the
+orders two to six. The points 1, ..., 5 of the text are 0, ..., 4 here. -/
+theorem cyclicRowsS5 :
+    Nat.card (zpowers (c[0, 1] : Perm (Fin 5))) = 2 ∧
+    Nat.card (zpowers (c[0, 1, 2] : Perm (Fin 5))) = 3 ∧
+    Nat.card (zpowers (c[0, 1, 2, 3] : Perm (Fin 5))) = 4 ∧
+    Nat.card (zpowers (c[0, 1, 2, 3, 4] : Perm (Fin 5))) = 5 ∧
+    Nat.card (zpowers (c[0, 1, 2] * c[3, 4] : Perm (Fin 5))) = 6 := by
+  simp only [Nat.card_zpowers, ← Perm.lcm_cycleType]
+  decide
+
 /-- grp.permutations.eg-subgroup-orders-of-s5. Every listed order occurs. -/
 theorem tableOrdersS5 {d : ℕ} (hd : d ∈ [1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60, 120]) :
     ∃ H : Subgroup (Perm (Fin 5)), Nat.card H = d := by
@@ -191,5 +202,17 @@ theorem tableOrdersS5 {d : ℕ} (hd : d ∈ [1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24
   · exact ordersTwentyAndTen.1
   · exact ⟨alternatingGroup (Fin 5), by rw [nat_card_alternatingGroup, Nat.card_fin]; decide⟩
   · exact ⟨⊤, by rw [card_top, Nat.card_perm, Nat.card_fin]; decide⟩
+
+/-- grp.permutations.eg-subgroup-orders-of-s5. Every listed order occurs, and the cyclic subgroups
+named in the table have the orders two to six. -/
+theorem tableS5 :
+    (∀ d ∈ [1, 2, 3, 4, 5, 6, 8, 10, 12, 20, 24, 60, 120],
+      ∃ H : Subgroup (Perm (Fin 5)), Nat.card H = d) ∧
+    Nat.card (zpowers (c[0, 1] : Perm (Fin 5))) = 2 ∧
+    Nat.card (zpowers (c[0, 1, 2] : Perm (Fin 5))) = 3 ∧
+    Nat.card (zpowers (c[0, 1, 2, 3] : Perm (Fin 5))) = 4 ∧
+    Nat.card (zpowers (c[0, 1, 2, 3, 4] : Perm (Fin 5))) = 5 ∧
+    Nat.card (zpowers (c[0, 1, 2] * c[3, 4] : Perm (Fin 5))) = 6 :=
+  ⟨fun _ hd => tableOrdersS5 hd, cyclicRowsS5⟩
 
 end Arche.Lessons.Permutations.SubgroupOrdersOfSn

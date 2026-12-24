@@ -1,0 +1,72 @@
+id: x.ana.cstar.projections.solution
+kind: solution
+cluster: ana-cstar
+status: draft
+title: Correct an almost unitary element
+gist: The element z moves p to q, and dividing it by its absolute value makes it unitary without destroying this.
+body: |-
+  *Answer*
+
+  The element $u=z(z^*z)^{-1/2}$ with $z=qp+(1-q)(1-p)$ is unitary, and $upu^*=q$. For the second question take $p=0$ and $q=1$.
+
+  *The argument*
+
+  *Step 1.* The element $z=qp+(1-q)(1-p)$ satisfies $zp=qz$ and $z^*z=zz^*=1-(p-q)^2$. Both $zp$ and $qz$ are equal to $qp$. Since $q(1-q)=0$, we have $z^*z=pqp+(1-p)(1-q)(1-p)$. The second term is $(1-p)-(1-p)q(1-p)=1-p-q+pq+qp-pqp$. So $z^*z=1-p-q+pq+qp=1-(p-q)^2$. The element $z^*=pq+(1-p)(1-q)$ is obtained by exchanging $p$ and $q$. So $zz^*$ is given by the same formula.
+
+  *Step 2.* The element $z$ is invertible. We have $\|(p-q)^2\|<1$, so $1-(p-q)^2$ is invertible [[ana.banach-algebras.algebra]]. By the first step $z$ has a left inverse and a right inverse.
+
+  *Step 3.* The element $u=zc$ with $c=(z^*z)^{-1/2}$ is unitary, and $upu^*=q$. The element $z^*z$ is positive and invertible, so $c$ is defined, and $c=c^*$. We have $u^*u=c\,z^*z\,c=1$. As $u$ is invertible, $uu^*=1$. From $zp=qz$ we get $pz^*=z^*q$, so $z^*zp=z^*qz=pz^*z$. So $p$ commutes with $z^*z$, with every polynomial in $z^*z$, and hence with $c$, which is a limit of polynomials in $z^*z$ [[ana.banach-algebras.calculus]]. Therefore $up=zcp=zpc=qzc=qu$ and $upu^*=quu^*=q$.
+
+  *Step 4.* For $\|p-q\|=1$ the conclusion can fail. Let $p=0$ and $q=1$. Then $\|p-q\|=1$, and $upu^*=0\ne q$ for every $u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.cstar.projections
+requires:
+- atom: ana.cstar.positive
+  capability: apply
+  reason: Take the square root of a positive element.
+- atom: ana.banach-algebras.algebra
+  capability: apply
+  reason: Invert an element that is close to $1$.
+- atom: ana.banach-algebras.calculus
+  capability: apply
+  reason: See that functions of an element commute with everything that commutes with the element.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $z=qp+(1-q)(1-p)$ satisfies $zp=qz$ and $z^*z=zz^*=1-(p-q)^2$.
+  title: The element z
+- id: s2
+  output: The element $z$ is invertible.
+  title: z is invertible
+  after:
+  - s1
+- id: s3
+  output: The element $u=zc$ with $c=(z^*z)^{-1/2}$ is unitary, and $upu^*=q$.
+  title: The unitary element
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $\|p-q\|=1$ the conclusion can fail.
+  title: The condition is needed
+hypotheses:
+- hypothesis: ‖p − q‖ < 1
+  used_in:
+  - s2
+- hypothesis: p and q are projections
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/CStarAlgebras/Projections.lean
+  declaration: Arche.Lessons.CStarAlgebras.Projections.projections
+  scope: The identities zp = qz and z*z = zz* = 1 - (p-q)^2, the unitary element u = z(z*z)^(-1/2) with upu* = q,
+    and the failure for p = 0, q = 1 in every C*-algebra that is not 0. The four steps are those of the prose; the
+    inverse of an element near 1 and the functional calculus, with the fact that functions of an element commute
+    with what commutes with it, are Mathlib's.

@@ -1,0 +1,212 @@
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Combinatorics.SimpleGraph.Acyclic
+import Mathlib.GroupTheory.CosetCover
+import Mathlib.Tactic
+
+/-! Definitions of the atom grp.root-systems.system and its first consequences.
+A root system is a set `Φ` in a real inner product space `E` of finite dimension.
+Nothing here uses Mathlib's `RootPairing`. -/
+
+noncomputable section
+open scoped RealInnerProductSpace
+namespace Arche.Lessons.RootSystems.Shared
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+variable {E' : Type*} [NormedAddCommGroup E'] [InnerProductSpace ℝ E']
+
+/-- The number `n(x, α) = 2 (x, α) / (α, α)`. -/
+def n (x α : E) : ℝ := 2 * ⟪x, α⟫ / ⟪α, α⟫
+
+lemma n_add (x y α : E) : n (x + y) α = n x α + n y α := by
+  simp only [n, inner_add_left]; ring
+lemma n_smul (c : ℝ) (x α : E) : n (c • x) α = c * n x α := by
+  simp only [n, real_inner_smul_left]; ring
+lemma n_neg (x α : E) : n (-x) α = -n x α := by
+  simp only [n, inner_neg_left]; ring
+lemma n_sub (x y α : E) : n (x - y) α = n x α - n y α := by
+  rw [sub_eq_add_neg, n_add, n_neg]; ring
+lemma n_neg_right (x α : E) : n x (-α) = -n x α := by
+  simp only [n, inner_neg_left, inner_neg_right]; ring
+lemma inner_self_pos {α : E} (h : α ≠ 0) : 0 < ⟪α, α⟫ := real_inner_self_pos.2 h
+lemma n_self {α : E} (h : α ≠ 0) : n α α = 2 := by
+  have := (inner_self_pos h).ne'
+  simp only [n]; field_simp
+/-- `n(x, α) (α, α) = 2 (x, α)`. -/
+lemma n_mul (x α : E) : n x α * ⟪α, α⟫ = 2 * ⟪x, α⟫ := by
+  by_cases h : α = 0
+  · simp [h]
+  · have := (inner_self_pos h).ne'
+    simp only [n]; field_simp
+lemma n_eq_zero_iff {x α : E} (h : α ≠ 0) : n x α = 0 ↔ ⟪x, α⟫ = 0 := by
+  have := (inner_self_pos h).ne'
+  simp [n, h]
+lemma n_pos_iff {x α : E} (h : α ≠ 0) : 0 < n x α ↔ 0 < ⟪x, α⟫ := by
+  have h1 := inner_self_pos h
+  have h2 := n_mul x α
+  constructor <;> intro h3 <;> nlinarith [mul_pos h1 h1]
+lemma n_neg_iff {x α : E} (h : α ≠ 0) : n x α < 0 ↔ ⟪x, α⟫ < 0 := by
+  have := n_pos_iff (x := -x) h
+  rw [n_neg, inner_neg_left] at this
+  simpa using this
+
+/-- The linear map `x ↦ x - n(x, α) α`. -/
+def sLin (α : E) : E →ₗ[ℝ] E where
+  toFun x := x - n x α • α
+  map_add' x y := by rw [n_add]; module
+  map_smul' c x := by simp only [n_smul, RingHom.id_apply]; module
+
+lemma sLin_sLin (α x : E) : sLin α (sLin α x) = x := by
+  by_cases h : α = 0
+  · simp [sLin, h]
+  · simp only [sLin, LinearMap.coe_mk, AddHom.coe_mk, n_sub, n_smul, n_self h]; module
+
+/-- The reflection `s_α` as an isometry of `E`. For `α = 0` it is the identity. -/
+def s (α : E) : E ≃ₗᵢ[ℝ] E where
+  toLinearEquiv := LinearEquiv.ofInvolutive (sLin α) (sLin_sLin α)
+  norm_map' x := by
+    have h : ⟪sLin α x, sLin α x⟫ = ⟪x, x⟫ := by
+      have h1 := n_mul x α
+      simp only [sLin, LinearMap.coe_mk, AddHom.coe_mk, inner_sub_left, inner_sub_right,
+        real_inner_smul_left, real_inner_smul_right, real_inner_comm x α]
+      linear_combination n x α * h1
+    rw [real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h
+    exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h
+
+lemma s_apply (α x : E) : s α x = x - n x α • α := rfl
+@[simp] lemma s_s (α x : E) : s α (s α x) = x := sLin_sLin α x
+@[simp] lemma s_mul_s (α : E) : s α * s α = 1 := by ext x; exact s_s α x
+@[simp] lemma s_inv (α : E) : (s α)⁻¹ = s α := inv_eq_of_mul_eq_one_left (s_mul_s α)
+lemma s_self {α : E} (h : α ≠ 0) : s α α = -α := by rw [s_apply, n_self h]; module
+lemma s_neg (α : E) : s (-α) = s α := by
+  ext x; simp only [s_apply, n_neg_right]; module
+lemma s_of_inner_zero {α x : E} (h : ⟪x, α⟫ = 0) : s α x = x := by simp [s_apply, n, h]
+lemma inner_map (w : E ≃ₗᵢ[ℝ] E) (x y : E) : ⟪w x, w y⟫ = ⟪x, y⟫ := w.inner_map_map x y
+lemma inner_map_left (w : E ≃ₗᵢ[ℝ] E) (x y : E) : ⟪w x, y⟫ = ⟪x, w⁻¹ y⟫ := by
+  rw [← inner_map w x (w⁻¹ y)]; congr 1; exact (w.apply_symm_apply y).symm
+lemma inner_s (α x y : E) : ⟪s α x, y⟫ = ⟪x, s α y⟫ := by rw [inner_map_left, s_inv]
+lemma n_map (w : E ≃ₗᵢ[ℝ] E) (x y : E) : n (w x) (w y) = n x y := by simp [n]
+@[simp] lemma mul_app (g w : E ≃ₗᵢ[ℝ] E) (x : E) : (g * w) x = g (w x) := rfl
+@[simp] lemma inv_app (w : E ≃ₗᵢ[ℝ] E) (x : E) : w⁻¹ (w x) = x := w.symm_apply_apply x
+@[simp] lemma app_inv (w : E ≃ₗᵢ[ℝ] E) (x : E) : w (w⁻¹ x) = x := w.apply_symm_apply x
+/-- `w s_α w⁻¹ = s_{wα}`. -/
+lemma conj_s (w : E ≃ₗᵢ[ℝ] E) (α : E) : w * s α * w⁻¹ = s (w α) := by
+  ext x
+  simp only [mul_app, s_apply, map_sub, map_smul, app_inv]
+  rw [← n_map w (w⁻¹ x) α, app_inv]
+
+/-- Root systems: finite, without `0`, generating `E`, preserved by the reflections,
+crystallographic and reduced. The case `E = 0`, `Φ = ∅` is not excluded here. -/
+structure IsRootSystem (Φ : Set E) : Prop where
+  finite : Φ.Finite
+  zero_notMem : (0 : E) ∉ Φ
+  span : Submodule.span ℝ Φ = ⊤
+  refl_mem : ∀ α ∈ Φ, ∀ β ∈ Φ, s α β ∈ Φ
+  int : ∀ α ∈ Φ, ∀ β ∈ Φ, ∃ k : ℤ, n β α = k
+  reduced : ∀ α ∈ Φ, ∀ c : ℝ, c • α ∈ Φ → c = 1 ∨ c = -1
+
+/-- The Weyl group: generated by all reflections `s_α` with `α ∈ Φ`. -/
+def weyl (Φ : Set E) : Subgroup (E ≃ₗᵢ[ℝ] E) := Subgroup.closure (s '' Φ)
+
+/-- `φ` is an isomorphism from `Φ` to `Φ'`. -/
+def IsIso (Φ : Set E) (Φ' : Set E') (φ : E ≃ₗ[ℝ] E') : Prop :=
+  φ '' Φ = Φ' ∧ ∀ α ∈ Φ, ∀ β ∈ Φ, n (φ β) (φ α) = n β α
+
+def Isomorphic (Φ : Set E) (Φ' : Set E') : Prop := ∃ φ : E ≃ₗ[ℝ] E', IsIso Φ Φ' φ
+
+/-- Not the union of two nonempty sets that are orthogonal to each other. -/
+def Irreducible (Φ : Set E) : Prop :=
+  ¬ ∃ Φ₁ Φ₂ : Set E, Φ₁.Nonempty ∧ Φ₂.Nonempty ∧ Φ = Φ₁ ∪ Φ₂ ∧
+    ∀ α ∈ Φ₁, ∀ β ∈ Φ₂, ⟪α, β⟫ = 0
+
+/-- `x` is regular: not orthogonal to any root. -/
+def Regular (Φ : Set E) (x : E) : Prop := ∀ α ∈ Φ, ⟪x, α⟫ ≠ 0
+
+/-- The positive roots for the vector `v`. -/
+def pos (Φ : Set E) (v : E) : Set E := {α | α ∈ Φ ∧ 0 < ⟪v, α⟫}
+
+/-- The simple roots for the vector `v`: positive and not a sum of two positive roots. -/
+def simple (Φ : Set E) (v : E) : Set E :=
+  {α | α ∈ pos Φ v ∧ ¬ ∃ β ∈ pos Φ v, ∃ γ ∈ pos Φ v, α = β + γ}
+
+/-- The graph on the simple roots: joined if different and not orthogonal. -/
+def graph (Φ : Set E) (v : E) : SimpleGraph (simple Φ v) where
+  Adj i j := i ≠ j ∧ ⟪(i : E), (j : E)⟫ ≠ 0
+  symm := ⟨fun i j h => ⟨h.1.symm, by rw [real_inner_comm]; exact h.2⟩⟩
+  loopless := ⟨fun i h => h.1 rfl⟩
+
+namespace IsRootSystem
+variable {Φ : Set E} (h : IsRootSystem Φ)
+include h
+
+lemma ne_zero {α : E} (hα : α ∈ Φ) : α ≠ 0 := fun h0 => h.zero_notMem (h0 ▸ hα)
+lemma neg_mem {α : E} (hα : α ∈ Φ) : -α ∈ Φ := by
+  rw [← s_self (h.ne_zero hα)]; exact h.refl_mem α hα α hα
+lemma weyl_mem {w : E ≃ₗᵢ[ℝ] E} (hw : w ∈ weyl Φ) : ∀ {α : E}, α ∈ Φ → w α ∈ Φ := by
+  induction hw using Subgroup.closure_induction with
+  | mem x hx => obtain ⟨β, hβ, rfl⟩ := hx; exact fun hα => h.refl_mem β hβ _ hα
+  | one => exact fun hα => hα
+  | mul x y _ _ hx hy => exact fun hα => hx (hy hα)
+  | inv x _ hx =>
+    intro α hα
+    have himg : x '' Φ = Φ := by
+      apply Set.eq_of_subset_of_ncard_le _ _ h.finite
+      · rintro _ ⟨β, hβ, rfl⟩; exact hx hβ
+      · rw [Set.ncard_image_of_injective _ x.injective]
+    obtain ⟨β, hβ, rfl⟩ := himg.symm ▸ hα
+    simpa using hβ
+omit h in
+lemma s_mem_weyl {α : E} (hα : α ∈ Φ) : s α ∈ weyl Φ :=
+  Subgroup.subset_closure ⟨α, hα, rfl⟩
+/-- An isometry that fixes all roots is the identity. -/
+lemma eq_one_of_fix {w : E ≃ₗᵢ[ℝ] E} (hw : ∀ α ∈ Φ, w α = α) : w = 1 := by
+  have h1 : (w.toLinearEquiv : E →ₗ[ℝ] E) = LinearMap.id :=
+    LinearMap.ext_on h.span (fun α hα => hw α hα)
+  ext x; exact LinearMap.congr_fun h1 x
+/-- The Weyl group is finite. -/
+lemma weyl_finite : Finite (weyl Φ) := by
+  have := h.finite.to_subtype
+  let f : weyl Φ → (Φ → Φ) := fun w α => ⟨w.1 α, h.weyl_mem w.2 α.2⟩
+  apply Finite.of_injective f
+  intro w w' hf
+  have : w'.1⁻¹ * w.1 = 1 := h.eq_one_of_fix fun α hα => by
+    have := congrArg Subtype.val (congrFun hf ⟨α, hα⟩)
+    simp only [f] at this
+    simp [this]
+  exact Subtype.ext (inv_mul_eq_one.1 this).symm
+lemma regular_weyl {w : E ≃ₗᵢ[ℝ] E} (hw : w ∈ weyl Φ) {x : E} (hx : Regular Φ x) :
+    Regular Φ (w x) := fun α hα => by
+  rw [inner_map_left]; exact hx _ (h.weyl_mem ((weyl Φ).inv_mem hw) hα)
+omit h in
+lemma regular_neg {x : E} (hx : Regular Φ x) : Regular Φ (-x) := fun α hα => by
+  rw [inner_neg_left]; exact neg_ne_zero.2 (hx α hα)
+/-- Every root is positive or the opposite of a positive one. -/
+lemma pos_or_neg {v : E} (hv : Regular Φ v) {α : E} (hα : α ∈ Φ) :
+    α ∈ pos Φ v ∨ -α ∈ pos Φ v := by
+  rcases lt_or_gt_of_ne (hv α hα) with h1 | h1
+  · right; exact ⟨h.neg_mem hα, by rw [inner_neg_right]; linarith⟩
+  · left; exact ⟨hα, h1⟩
+/-- A vector that is not orthogonal to any root exists. -/
+lemma exists_regular : ∃ v : E, Regular Φ v := by
+  by_contra! hc
+  classical
+  have hne : (⋃ p ∈ h.finite.toFinset.image (fun α => (innerₛₗ ℝ α).ker), (p : Set E))
+      ≠ Set.univ := by
+    apply Subspace.biUnion_ne_univ_of_top_notMem
+    rintro hT
+    obtain ⟨α, hα, h2⟩ := Finset.mem_image.1 hT
+    have : α ∈ (innerₛₗ ℝ α).ker := h2 ▸ Submodule.mem_top
+    exact h.ne_zero (h.finite.mem_toFinset.1 hα) (by simpa using this)
+  apply hne
+  ext v
+  simp only [Regular, not_forall, not_not] at hc
+  obtain ⟨α, hα, h3⟩ := hc v
+  simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
+  exact ⟨_, Finset.mem_image_of_mem _ (h.finite.mem_toFinset.2 hα),
+    by simpa [real_inner_comm] using h3⟩
+end IsRootSystem
+
+lemma simple_subset_pos {Φ : Set E} {v : E} : simple Φ v ⊆ pos Φ v := fun _ h => h.1
+lemma pos_subset {Φ : Set E} {v : E} : pos Φ v ⊆ Φ := fun _ h => h.1
+lemma simple_subset {Φ : Set E} {v : E} : simple Φ v ⊆ Φ := fun _ h => h.1.1
+
+end Arche.Lessons.RootSystems.Shared

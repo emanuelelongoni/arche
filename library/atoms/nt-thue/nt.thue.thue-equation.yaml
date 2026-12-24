@@ -1,0 +1,24 @@
+id: nt.thue.thue-equation
+kind: statement
+cluster: nt-thue
+status: draft
+title: Thue's equation
+gist: An irreducible form of degree at least three takes each value only finitely often at integers.
+body: |-
+  Let $F(x,y)=c_nx^n+c_{n-1}x^{n-1}y+\cdots+c_0y^n$ be a form with integer coefficients and degree $n\ge3$ that is irreducible over $\mathbb Q$. For every integer $m$ the equation
+  $$F(x,y)=m$$
+  has only finitely many solutions in integers $x,y$. For $m=0$ the only one is $(0,0)$.
+
+  For example, $x^3-2y^3=m$ has only finitely many solutions for each $m$. A degree of at least $3$ is necessary: $x^2-2y^2=1$ has infinitely many solutions. Irreducibility is necessary too: $x^3-xy^2=0$ has all solutions with $x=y$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.diophantine.thue
+  capability: read
+  reason: Know how the equation is reduced to an approximation.
+relations:
+- relation: specialises
+  target: nt.diophantine.thue
+  reason: The assumption on approximation in that theorem is now proved.

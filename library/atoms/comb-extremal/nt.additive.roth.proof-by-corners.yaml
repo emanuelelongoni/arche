@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $A\subseteq\{1,\ldots,N\}$ with $|A|\ge\delta N$ let $B$ be the set of all $(x,y)\in\{1,\ldots,2N\}^2$ with $x-y\in A$. Then $|B|\ge\frac\delta4(2N)^2$. For each $a\in A$ there are $2N-a\ge N$ pairs with $x-y=a$. So $|B|\ge\delta N\cdot N$.
+  *Step 1.* For $A\subseteq\{1,\ldots,N\}$ with $|A|\ge\delta N$ the set $B$ of all $(x,y)\in\{1,\ldots,2N\}^2$ with $x-y\in A$ has at least $\frac\delta4(2N)^2$ elements. For each $a\in A$ there are $2N-a\ge N$ pairs with $x-y=a$. So $|B|\ge\delta N\cdot N$.
 
   *Step 2.* For large $N$ the set $A$ contains a progression as claimed. By [[comb.extremal.corners]] there are $x,y$ and $h\ne0$ with $(x,y),(x+h,y),(x,y+h)\in B$. So $a-h$, $a$ and $a+h$ with $a=x-y$ belong to $A$. Take $d=|h|$. $\blacksquare$
 source:
@@ -30,11 +30,17 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: For $A\subseteq\{1,\ldots,N\}$ with $|A|\ge\delta N$ let $B$ be the set of all $(x,y)\in\{1,\ldots,2N\}^2$
-    with $x-y\in A$.
+  output: For $A\subseteq\{1,\ldots,N\}$ with $|A|\ge\delta N$ the set $B$ of all $(x,y)\in\{1,\ldots,2N\}^2$ with
+    $x-y\in A$ has at least $\frac\delta4(2N)^2$ elements.
   title: A set in the plane
 - id: s2
   output: For large $N$ the set $A$ contains a progression as claimed.
   title: The progression
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Extremal/RothCorners.lean
+  declaration: Arche.Lessons.Extremal.RothCorners.roth
+  scope: Roth's theorem as stated, for subsets of {1,...,N} with at least delta N elements. The set of the pairs
+    in {1,...,2N}^2 with difference in A has at least (delta/4)(2N)^2 elements, and a corner in it gives a-h, a,
+    a+h. Only the corners theorem of this folder is used, not Mathlib's theorem of Roth.

@@ -1,0 +1,25 @@
+id: ana.interpolation.weak-inclusions
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Between the two Lorentz spaces lies the usual one
+gist: The weak size of a function is at most its p-norm, which is at most the integral over the roots of its level
+  sets, and the weak size can also be tested on sets.
+body: |-
+  Let $\mu$ be a measure on $X$, let $1\le p<\infty$, and let $f$ be measurable.
+
+  (a) $[f]_{p,\infty}\le\|f\|_p\le\|f\|_{p,1}$, where each term may be $\infty$. So $L^{p,1}(\mu)\subseteq L^p(\mu)\subseteq L^{p,\infty}(\mu)$.
+
+  (b) Let $\mu$ be $\sigma$-finite, let $p>1$ and $\frac1p+\frac1{p'}=1$. Let
+  $$|||f|||_{p,\infty}=\sup\Bigl\{\mu(E)^{-1/p'}\int_E|f|\,d\mu:\ 0<\mu(E)<\infty\Bigr\}.$$
+  Then $[f]_{p,\infty}\le|||f|||_{p,\infty}\le p'\,[f]_{p,\infty}$. So $|||\cdot|||_{p,\infty}$ is a norm on $L^{p,\infty}(\mu)$, and it is comparable to $[\,\cdot\,]_{p,\infty}$.
+
+  If $\mu(X)=0$, all terms in (b) are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.interpolation.weak-spaces
+  capability: read
+  reason: Know the two Lorentz spaces.

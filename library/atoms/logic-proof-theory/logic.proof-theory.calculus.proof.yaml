@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every sequent that is provable, with or without cuts, is true in all structures. This holds for the first rule and is passed on by the others. For the rule for $\forall$: if $\Gamma,\forall x\,A(x)$ is false in $M$, some element $m$ makes $A(x)$ false. Interpret $c$ by $m$. This does not change $\Gamma$, and $\Gamma,A(c)$ becomes false.
+  *Step 1.* Every sequent that is provable, with or without cuts, is true in all structures. This holds for the sequents of the first rule and is passed on by the others. For the rule for $\forall$: if $\Gamma,\forall x\,A(x)$ is false in $M$, some element $m$ makes $A(x)$ false. Interpret $c$ by $m$. This does not change $\Gamma$, and $\Gamma,A(c)$ becomes false.
 
-  *Step 2.* For each sequent $\Gamma$ there is a tree of sequents with $\Gamma$ at the root such that each vertex follows from its successors, and no formula disappears from below to above, with the following property. On each infinite branch, or on a branch that ends with a sequent without $P,\neg P$, let $\Theta$ be the set of all formulas that occur. If $A\land B\in\Theta$, then $A\in\Theta$ or $B\in\Theta$. If $A\lor B\in\Theta$, then $A,B\in\Theta$. If $\forall x\,A(x)\in\Theta$, then $A(c)\in\Theta$ for some $c$. If $\exists x\,A(x)\in\Theta$, then $A(t)\in\Theta$ for every closed term $t$. Number all pairs of a formula and a closed term so that each pair occurs infinitely often. In the $n$-th step look at the $n$-th pair $(F,t)$. If $F$ is in the sequent, add above it a part as the rules allow: for $A\land B$ two successors, one with $A$ and one with $B$; for $A\lor B$ both; for $\forall x\,A(x)$ the formula $A(c)$ with a new parameter; for $\exists x\,A(x)$ the formula $A(t)$. The formula $F$ itself is kept. The rules allow this, because a sequent is a set. Otherwise repeat the sequent. Stop on a branch as soon as the sequent contains some $P$ and $\neg P$.
+  *Step 2.* For each sequent $\Gamma$ there is a tree of sequents with $\Gamma$ at the root such that each vertex follows from its successors by a rule or is equal to its only successor, and no formula disappears from below to above, with the following property. On each infinite branch, or on a branch that ends with a sequent that contains neither $\top$ nor a pair $P,\neg P$, let $\Theta$ be the set of all formulas that occur. If $A\land B\in\Theta$, then $A\in\Theta$ or $B\in\Theta$. If $A\lor B\in\Theta$, then $A,B\in\Theta$. If $\forall x\,A(x)\in\Theta$, then $A(c)\in\Theta$ for some $c$. If $\exists x\,A(x)\in\Theta$, then $A(t)\in\Theta$ for every closed term $t$. Number all pairs of a formula and a closed term so that each pair occurs infinitely often. In the $n$-th step look at the $n$-th pair $(F,t)$. If $F$ is in the sequent, add above it a part as the rules allow: for $A\land B$ two successors, one with $A$ and one with $B$; for $A\lor B$ both; for $\forall x\,A(x)$ the formula $A(c)$ with a new parameter; for $\exists x\,A(x)$ the formula $A(t)$. The formula $F$ itself is kept. The rules allow this, because a sequent is a set. If $F$ is not in the sequent, or if it is $\bot$, an atom or a negated atom, the only successor is the same sequent again. Stop on a branch as soon as the sequent contains $\top$ or some $P$ and $\neg P$.
 
-  *Step 3.* If $\Gamma$ is not provable without cuts, it is false in some structure. If all branches ended with some $P,\neg P$, the tree would be finite by Kőnig's lemma, since each vertex has at most two successors, and it would be a proof. So there is an infinite branch without such a pair. Let $M$ be the set of the closed terms with parameters, where the functions act on terms in the obvious way, and let $P$ be true exactly if $P\notin\Theta$. Then all formulas in $\Theta$ are false in $M$, by induction on their length: for atoms by definition, for negated atoms because $\neg P\in\Theta$ implies $P\notin\Theta$, and for the others by the second step. So $\Gamma$ is false in $M$.
+  *Step 3.* If $\Gamma$ is not provable without cuts, it is false in some structure. If all branches ended with $\top$ or some $P,\neg P$, the tree would be finite by Kőnig's lemma, since each vertex has at most two successors. Where a sequent is followed by the same sequent again, join the two vertices. Then the tree would be a proof. So there is an infinite branch without $\top$ and without such a pair. Let $M$ be the set of the closed terms with parameters, where the functions act on terms in the obvious way, and let $P$ be true exactly if $P\notin\Theta$. Then all formulas in $\Theta$ are false in $M$, by induction on the number of the signs $\land,\lor,\forall,\exists$ in them, which is smaller for $A(t)$ than for $\exists x\,A(x)$, however long the term $t$ is: for $\bot$ in every structure, for atoms by definition, for negated atoms because $\neg P\in\Theta$ implies $P\notin\Theta$, and for the others by the second step. So $\Gamma$ is false in $M$.
 
   *Step 4.* The three parts hold. Part (a) is the first and the third step. A sequent that is provable with cuts is true in all structures by the first step, so it is provable without them by the third. Part (c) can be seen for each rule except the cut. $\blacksquare$
 
@@ -45,7 +45,8 @@ steps:
   title: Provable sequents are valid
 - id: s2
   output: For each sequent $\Gamma$ there is a tree of sequents with $\Gamma$ at the root such that each vertex
-    follows from its successors, and no formula disappears from below to above, with the following property.
+    follows from its successors by a rule or is equal to its only successor, and no formula disappears from below
+    to above, with the following property.
   title: The search
 - id: s3
   output: If $\Gamma$ is not provable without cuts, it is false in some structure.
@@ -58,3 +59,15 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/ProofTheory/Calculus.lean
+  declaration: Arche.Lessons.ProofTheory.Calculus.calculus
+  scope: 'Parts (a), (b) and (c) for every countable language with function symbols and constants and with the parameters
+    indexed by ℕ. Formulas, derivations and the relation "arises from a part by inserting closed terms" are inductive
+    definitions of our own in Sequents.lean (languages and terms are Mathlib''s); sequents are finite sets, structures
+    are nonempty, and validity quantifies over the interpretation of the parameters. Follows the four steps: soundness
+    (proved for structures in every universe), the search tree with a numbering in which each pair (formula, term)
+    occurs infinitely often, the structure of the closed terms with P true exactly if P is not on the infinite branch,
+    and (c) rule by rule. Differences: validity in (a) is about structures in one universe that contains the language,
+    and Kőnig''s lemma is used in the form that a vertex above which not all branches end has a successor of the
+    same kind.'

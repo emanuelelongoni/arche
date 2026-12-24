@@ -1,0 +1,63 @@
+id: x.ana.plane-flows.annulus.solution
+kind: solution
+cluster: ana-plane-flows
+status: draft
+title: The angle runs at constant speed
+gist: The radius grows near the origin and shrinks far away, the angle increases with speed one, and the inverse
+  square of the radius satisfies a linear equation.
+body: |-
+  *The answer*
+
+  (a) A ring $\varrho\le\sqrt{x^2+y^2}\le R$ with small $\varrho$ and large $R$ is never left, and it contains no equilibrium.
+
+  (b) The closed orbit is $x^2+y^2=\dfrac1{q(\theta)}$ with $q(\theta)=\frac32-\frac14(\cos2\theta+\sin2\theta)$, and this is the ellipse in the problem.
+
+  *The argument*
+
+  *Step 1.* For $r=\sqrt{x^2+y^2}>0$ and the angle $\theta$ of $(x,y)$ we have $rr'=r^2\bigl(1-x^2-2y^2\bigr)$ and $\theta'=1$. We compute $xx'+yy'=r^2-r^2(x^2+2y^2)$ and $xy'-yx'=x^2+y^2=r^2\theta'$. In particular $(0,0)$ is the only equilibrium.
+
+  *Step 2.* Part (a) holds. We have $r^2\le x^2+2y^2\le2r^2$. So $r$ is strictly increasing where $0<r^2<\frac12$ and strictly decreasing where $r>1$. Let $0<\varrho<\frac1{\sqrt2}$ and $R>1$. The ring $K=\{\varrho\le r\le R\}$ is positively invariant, because a solution cannot leave it through one of the circles. It is compact and contains no equilibrium. For a given starting point different from the origin choose $\varrho$ and $R$ such that the point is in $K$. The solution exists for all $t\ge0$ and stays in $K$. By [[ana.plane-flows.poincare-bendixson]] its limit set is a closed orbit.
+
+  *Step 3.* Part (b) holds. Let $q=\frac1{r^2}$ along a solution. Since $\theta'=1$, we can use $\theta$ as variable. With $x^2+2y^2=r^2(1+\sin^2\theta)$ Step 1 gives
+  $$\frac{dq}{d\theta}=-\frac{2r'}{r^3}=-2q\bigl(1-r^2(1+\sin^2\theta)\bigr)=-2q+2+2\sin^2\theta=-2q+3-\cos2\theta.$$
+  One solution is $q_0(\theta)=\frac32-\frac14(\cos2\theta+\sin2\theta)$, and every solution is $q_0(\theta)+ce^{-2\theta}$ with a constant $c$. A closed orbit goes around the origin, since $\theta$ increases. After one period $\theta$ has increased by a positive multiple of $2\pi$, and $q$ has the same value. This is possible only for $c=0$. Since $q_0\ge\frac32-\frac{\sqrt2}4>0$, the function $q_0$ belongs to a closed orbit. On it
+  $$1=q_0r^2=\frac32(x^2+y^2)-\frac14(x^2-y^2+2xy)=\frac{5x^2-2xy+7y^2}4.$$
+  Each ray from the origin meets this ellipse once and the closed orbit once, so they are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.plane-flows.annulus
+requires:
+- atom: ana.plane-flows.poincare-bendixson
+  capability: apply
+  reason: Find a closed orbit in a ring without equilibria.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $r=\sqrt{x^2+y^2}>0$ and the angle $\theta$ of $(x,y)$ we have $rr'=r^2\bigl(1-x^2-2y^2\bigr)$ and
+    $\theta'=1$.
+  title: Polar coordinates
+- id: s2
+  output: Part (a) holds.
+  title: A ring without equilibria
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The closed orbit
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Annulus.lean
+  declaration: Arche.Lessons.PlaneFlows.Annulus.annulus
+  scope: 'Part (a): a solution on [0,∞) exists through every point other than the origin, and the limit set of every
+    such solution is a closed orbit, by the certificate of the theorem of Poincaré and Bendixson in a ring. Part
+    (b): a set is a closed orbit if and only if it is the ellipse. The proof follows Steps 1 to 3: the equations
+    for the radius and the angle, the linear equation for 1/r² with the term c·exp(-2θ), and the explicit periodic
+    solution. Time takes the place of the angle as variable, which is the same since the angle grows with speed
+    one.'

@@ -1,0 +1,21 @@
+id: comb.hypergeometric.false-closed
+kind: refuted-claim
+cluster: comb-hypergeometric
+status: draft
+title: A closed form for every sum?
+gist: Perhaps the sum over products of binomial coefficients is always given by a hypergeometric term, as for the
+  first powers.
+body: Let $F(n,k)$ be a product of powers of $\binom nk$ and $\binom{n+k}k$ with exponents that are integers $\ge0$,
+  and with $\binom nk$ occurring at least once. Then the sequence $S(n)=\sum_{k=0}^nF(n,k)$ is a hypergeometric
+  term over the field $\mathbb C$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know what counts as a closed form here.
+- atom: comb.hypergeometric.zeilberger
+  capability: recognise
+  reason: Know that such sums satisfy recurrences.

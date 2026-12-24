@@ -1,0 +1,47 @@
+id: ana.unbounded.operator
+kind: definition
+cluster: ana-unbounded
+status: draft
+title: Operators that are not defined everywhere
+gist: Differential operators act on part of a Hilbert space only, and the domain belongs to the operator.
+body: |-
+  Let $H$ be a complex Hilbert space.
+
+  *Operators*
+
+  An *operator* in $H$ is a linear map $A:D(A)\to H$ on a subspace $D(A)$ of $H$, its *domain*. Two operators are equal only if they have the same domain. An operator $B$ is an *extension* of $A$, written $A\subseteq B$, if $D(A)\subseteq D(B)$ and $Bx=Ax$ for all $x\in D(A)$. The operator $A$ is *densely defined* if $D(A)$ is dense in $H$. For $\lambda\in\mathbb C$ the operator $A+\lambda$ has the domain $D(A)$.
+
+  *Graphs*
+
+  The *graph* of $A$ is $G(A)=\{(x,Ax):x\in D(A)\}\subseteq H\times H$. The space $H\times H$ is a Hilbert space with $\langle(x,y),(x',y')\rangle=\langle x,x'\rangle+\langle y,y'\rangle$. The operator $A$ is *closed* if its graph is closed. This means: if $x_n\in D(A)$, $x_n\to x$ and $Ax_n\to y$, then $x\in D(A)$ and $Ax=y$. The operator $A$ is *closable* if it has a closed extension.
+
+  *The adjoint*
+
+  Let $A$ be densely defined. The domain $D(A^*)$ consists of all $y\in H$ for which there is $z\in H$ with
+  $$\langle Ax,y\rangle=\langle x,z\rangle\qquad\text{for all }x\in D(A).$$
+  As $D(A)$ is dense, there is only one such $z$. We put $A^*y=z$. The operator $A^*$ is the *adjoint* of $A$.
+
+  *Symmetric and self-adjoint operators*
+
+  A densely defined operator $A$ is *symmetric* if $\langle Ax,y\rangle=\langle x,Ay\rangle$ for all $x,y\in D(A)$, that is, if $A\subseteq A^*$. It is *self-adjoint* if $A=A^*$, with equal domains.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know Hilbert spaces.
+relations:
+- relation: generalises
+  target: ana.semigroups.stone
+  reason: There only self-adjoint operators are defined.
+parts:
+- id: operators
+  title: Operators
+- id: graphs
+  title: Graphs
+- id: the-adjoint
+  title: The adjoint
+- id: symmetric-and-self-adjoint-operators
+  title: Symmetric and self-adjoint operators

@@ -1,0 +1,33 @@
+id: top.circle-maps.semiconjugacy
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Poincaré's theorem on irrational rotation numbers
+gist: If the rotation number is irrational, a monotone change of the variable turns the map into a rotation, and
+  it is a homeomorphism exactly if some orbit is dense.
+body: |-
+  (Poincaré) Let $F$ be a lift of $f$ such that $\alpha=\rho(F)$ is irrational.
+
+  (a) There is a continuous nondecreasing function $h:\mathbb R\to\mathbb R$ with
+  $$h(x+1)=h(x)+1\qquad\text{and}\qquad h(F(x))=h(x)+\alpha\qquad\text{for all }x.$$
+
+  (b) If $k:\mathbb R\to\mathbb R$ is nondecreasing and satisfies the same two equations, then $k-h$ is constant.
+
+  (c) The following are equivalent: some point of the circle has a dense orbit under $f$; the function $h$ is strictly increasing; there is a homeomorphism $\varphi$ of the circle with $\varphi(f(x))=\varphi(x)+\alpha$ for all $x$. In this case the orbit of every point is dense.
+
+  So the rotation by $\alpha$ is always a factor of $f$. A map as in (c) is *conjugate to a rotation*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.continuity
+  capability: read
+  reason: Know lifts and their rotation numbers.
+- atom: top.dynamics.system
+  capability: read
+  reason: Know factors, conjugate systems and orbits.
+relations:
+- relation: contrasts-with
+  target: top.dynamics.rotation-number
+  reason: For a rational rotation number there is a periodic point.

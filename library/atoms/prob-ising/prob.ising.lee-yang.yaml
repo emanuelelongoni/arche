@@ -1,0 +1,28 @@
+id: prob.ising.lee-yang
+kind: statement
+cluster: prob-ising
+status: draft
+title: The circle theorem of Lee and Yang
+gist: As a polynomial in the variable that belongs to the field, the partition function has all its zeros on the
+  unit circle.
+body: |-
+  Let $V$ be a finite nonempty set with couplings $J_{xy}\ge0$. For complex numbers $z_x$, $x\in V$, let
+  $$P(z)=\sum_{S\subseteq V}\ \prod_{x\in S,\ y\notin S}e^{-2J_{xy}}\ \prod_{x\in S}z_x.$$
+
+  (a) If $|z_x|<1$ for all $x$, then $P(z)\ne0$.
+
+  (b) Let $p(z)$ be the polynomial that arises if all $z_x$ are equal to $z$. All its complex zeros satisfy $|z|=1$.
+
+  (c) For a complex number $h$ let $Z(h)$ be the sum of $\exp\bigl(\sum J_{xy}\sigma_x\sigma_y+h\sum_x\sigma_x\bigr)$ over all configurations, where the first sum runs over all pairs. Then
+  $$Z(h)=\exp\Bigl(\sum J_{xy}+h|V|\Bigr)\,p(e^{-2h}).$$
+  So $Z(h)=0$ is possible only if the real part of $h$ is $0$.
+
+  Here $h$ contains the inverse temperature. In the model on a finite graph in [[prob.ising.model]] with the inverse temperature $\beta$ and the field $H$ the field at each point is $h=\beta H$, and the variable is $z=e^{-2\beta H}$. So for $\beta>0$ the partition function can be $0$ only if the real part of $H$ is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.ising.model
+  capability: read
+  reason: Know the partition function with couplings and fields.

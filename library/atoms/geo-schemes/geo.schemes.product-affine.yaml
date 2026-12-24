@@ -1,0 +1,21 @@
+id: geo.schemes.product-affine
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Products of affine schemes
+gist: The tensor product of rings gives the fibre product of their spectra, even among all schemes.
+body: |-
+  Let $p:X\to S$ and $q:Y\to S$ be morphisms of schemes. A *fibre product* of $X$ and $Y$ over $S$ is a scheme $X\times_SY$ with morphisms $\pi_X$ to $X$ and $\pi_Y$ to $Y$ such that $p\,\pi_X=q\,\pi_Y$, and such that for every scheme $T$ and all morphisms $u:T\to X$, $v:T\to Y$ with $pu=qv$ there is exactly one morphism $w:T\to X\times_SY$ with $\pi_Xw=u$ and $\pi_Yw=v$. If it exists, it is determined up to a unique isomorphism.
+
+  Let $A\to B$ and $A\to C$ be ring maps. The ring $B\otimes_AC$ has the product with $(b\otimes c)(b'\otimes c')=bb'\otimes cc'$. Then $\operatorname{Spec}(B\otimes_AC)$, with the morphisms that belong to $b\mapsto b\otimes1$ and $c\mapsto1\otimes c$, is a fibre product of $\operatorname{Spec}B$ and $\operatorname{Spec}C$ over $\operatorname{Spec}A$ in the category of all schemes.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.scheme
+  capability: read
+  reason: Know schemes over a base.
+- atom: mod.tensor.product
+  capability: read
+  reason: Know the tensor product.

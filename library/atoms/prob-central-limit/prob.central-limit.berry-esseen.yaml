@@ -1,0 +1,24 @@
+id: prob.central-limit.berry-esseen
+kind: statement
+cluster: prob-central-limit
+status: draft
+title: The error in the central limit theorem
+gist: With a finite third moment the distribution function of the sum differs from the normal one by at most a constant
+  over the square root of the number of summands.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables with the same distribution, $E(X_i)=m$, $E((X_i-m)^2)=s^2$ with $0<s<\infty$, and $\beta=\frac{E(|X_i-m|^3)}{s^3}<\infty$. Let $S_n=\frac{X_1+\cdots+X_n-nm}{s\sqrt n}$ and $\Phi(x)=\frac1{\sqrt{2\pi}}\int_{-\infty}^xe^{-t^2/2}dt$. Then for all $n\ge1$ and all real $x$
+  $$|P(S_n\le x)-\Phi(x)|\le\frac{48\,\beta}{\sqrt n}.$$
+
+  The number $48$ is not the best one. The order $\frac1{\sqrt n}$ cannot be improved: for $P(X_i=1)=P(X_i=-1)=\frac12$ and even $n$ the distribution function of $S_n$ has at $0$ a jump of the height $\binom n{n/2}2^{-n}\ge\frac1{2\sqrt n}$, so the error is at least $\frac1{4\sqrt n}$ somewhere.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.clt
+  capability: read
+  reason: Know the limit whose speed is measured.
+relations:
+- relation: illuminates
+  target: prob.limits.clt
+  reason: It bounds the error for every number of summands, under a stronger hypothesis.

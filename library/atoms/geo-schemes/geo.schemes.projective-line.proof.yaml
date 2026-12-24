@@ -1,0 +1,60 @@
+id: geo.schemes.projective-line.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Polynomials in a variable and in its reciprocal
+gist: A Laurent polynomial that is a polynomial both in the variable and in its reciprocal is constant.
+body: |-
+  *The idea*
+
+  A global function is a polynomial $s(x)$ and a polynomial $t(y)$ with $t(x^{-1})=s(x)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.schemes.gluing]] a global section is a pair of polynomials $s\in A[x]$ and $t\in A[y]$ with $s(x)=t(x^{-1})$ in $A[x,x^{-1}]$. The left side has no negative powers of $x$, and the right side has no positive ones. The powers of $x$ are linearly independent over $A$. So $s$ and $t$ are the same constant from $A$.
+
+  *Step 2.* Part (b) holds. If $A=0$, then $\mathbb P^1_A$ is empty and equal to $\operatorname{Spec}0$. Let $A\ne0$, and suppose that $\mathbb P^1_A$ is affine. By (a) and [[geo.schemes.functor]] the morphism $\mathbb P^1_A\to\operatorname{Spec}A$ is an isomorphism. In particular it is injective, and so is its restriction to $U$, which sends a prime ideal $P$ of $A[x]$ to $P\cap A$. Let $M$ be a maximal ideal of $A$. The kernels of the two maps $A[x]\to A/M$ with $x\mapsto0$ and $x\mapsto1$ are prime ideals. They are different, because only the first one contains $x$. Both have the intersection $M$ with $A$. This is a contradiction.
+
+  *Step 3.* Part (c) holds. The space $\operatorname{Spec}K$ has one point. So a morphism to $\mathbb P^1_K$ goes to $U$ or to $V$. By [[geo.schemes.functor]] the morphisms to $U$ over $K$ correspond to the values $a\in K$ of $x$, and those to $V$ to the values $b\in K$ of $y$. A morphism to $U$ goes to $D(x)$ exactly if $a\ne0$, and it is then the same as the morphism to $V$ with $b=a^{-1}$. Every line through $0$ in $K^2$ is spanned by exactly one vector $(a,1)$, or by $(1,0)$. It is spanned by $(1,b)$ for some $b$ exactly if it is not the line of $(0,1)$. The vectors $(a,1)$ and $(1,b)$ span the same line exactly if $ab=1$. So the correspondence is well defined and bijective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.projective-line
+requires:
+- atom: geo.schemes.gluing
+  capability: apply
+  reason: Describe sections and morphisms of the glued scheme.
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Recognise affine schemes and describe morphisms to them.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Global functions
+- id: s2
+  output: Part (b) holds.
+  title: Not affine
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Points over a field
+hypotheses:
+- hypothesis: K is a field, in part (c)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Schemes/ProjectiveLine.lean
+  declaration: Arche.Lessons.Schemes.ProjectiveLine.main
+  scope: 'The gluing of two copies of Spec A[x] along Spec A[x,1/x] by y ↦ 1/x with the images D(x), D(y), and parts
+    (a), (b), (c); in (c) an explicit bijection from the morphisms Spec K → P¹ over K to the points of Mathlib''s
+    projectivization of K², with the stated values on (a,1) and (1,b). As in the prose: comparison of coefficients
+    in s(x) = t(1/x); the kernels of the evaluations at 0 and 1 modulo a maximal ideal; the pairs with ab = 1. The
+    gluing of two pieces, its sections and its morphisms are proved in TwoCharts.lean from Mathlib''s gluing construction;
+    the functor theorem is the certificate of geo.schemes.functor.'

@@ -1,0 +1,28 @@
+id: top.hyperbolic-dynamics.global
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Small perturbations of a hyperbolic map are conjugate
+gist: Two maps that differ from the same hyperbolic linear map by small bounded terms are the same up to a continuous
+  change of coordinates.
+body: |-
+  Let $A$ be a hyperbolic $n$ by $n$ matrix, and let $|\cdot|$ be an adapted norm on $E=\mathbb R^n$ with the factor $\lambda$. Let $\varepsilon>0$ with $\lambda+\varepsilon<1$ and $\varepsilon\,\|A^{-1}\|<1$. Let $\varphi,\psi:E\to E$ be bounded maps with
+  $$|\varphi(x)-\varphi(y)|\le\varepsilon|x-y|,\qquad|\psi(x)-\psi(y)|\le\varepsilon|x-y|\qquad\text{for all }x,y\in E,$$
+  and let $f=A+\varphi$ and $g=A+\psi$.
+
+  (a) The maps $f$ and $g$ are homeomorphisms of $E$.
+
+  (b) There is exactly one bounded map $u:E\to E$ for which $h=\mathrm{id}+u$ satisfies
+  $$h\circ f=g\circ h.$$
+  This $h$ is a homeomorphism of $E$, and $|u(x)|\le\frac1{1-\lambda-\varepsilon}\sup_y|\varphi(y)-\psi(y)|$ for all $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.splitting
+  capability: read
+  reason: Know adapted norms.
+- atom: top.dynamics.system
+  capability: read
+  reason: Know what it means that two maps are conjugate.

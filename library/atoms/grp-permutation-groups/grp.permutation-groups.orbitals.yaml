@@ -1,0 +1,39 @@
+id: grp.permutation-groups.orbitals
+kind: definition
+cluster: grp-permutation-groups
+status: draft
+title: Orbitals and their graphs
+gist: The orbits of a group on ordered pairs of points are its orbitals, and each of them is the set of arrows of
+  a graph on which the group acts.
+body: |-
+  Let a group $G$ act transitively on a set $X$. Then $G$ acts on $X\times X$ by $g(x,y)=(gx,gy)$. The orbits of this action are the *orbitals* of $G$ on $X$. The set $\{(x,x):x\in X\}$ is one of them, because $G$ is transitive. It is the *trivial* orbital. The number of orbitals is the *rank* of the action, if it is finite.
+
+  *The view from one point*
+
+  Fix $x\in X$. For an orbital $O$ let $O(x)=\{y:(x,y)\in O\}$. This set is an orbit of the stabiliser $G_x$. Indeed, if $(x,y)$ and $(x,y')$ are in $O$, then some $g$ carries the first pair to the second, so $g\in G_x$ and $gy=y'$. Conversely $(x,hy)\in O$ for $h\in G_x$. Every orbital contains a pair with first entry $x$. So $O\mapsto O(x)$ is a bijection from the orbitals to the orbits of $G_x$ on $X$. The rank is the number of orbits of $G_x$. If $X$ has at least two points, the action is $2$-transitive exactly if its rank is $2$.
+
+  *The graph of an orbital*
+
+  Let $O$ be a nontrivial orbital. Its *graph* has the points of $X$ as vertices and an arrow from $x$ to $y$ for each $(x,y)\in O$. Every $g\in G$ carries arrows to arrows. The graph is *connected* if any two points are joined by a path in which arrows may be used in both directions. It is *strongly connected* if for any two points $x,y$ there is a path from $x$ to $y$ that follows the arrows.
+
+  *Pairs that can be exchanged*
+
+  The set $O^*=\{(y,x):(x,y)\in O\}$ is again an orbital. We call $O$ *self-paired* if $O^*=O$. This holds exactly if some element of $G$ exchanges two points $x\ne y$ with $(x,y)\in O$, for nontrivial $O$. The graph of a self-paired nontrivial orbital is an undirected graph: we say that $x$ and $y$ are *joined* if $(x,y)\in O$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.primitive-actions-and-blocks
+  capability: read
+  reason: Know blocks, invariant partitions, primitive and 2-transitive actions.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: read
+  reason: Know point stabilisers of a transitive action.
+parts:
+- id: the-view-from-one-point
+  title: The view from one point
+- id: the-graph-of-an-orbital
+  title: The graph of an orbital
+- id: pairs-that-can-be-exchanged
+  title: Pairs that can be exchanged

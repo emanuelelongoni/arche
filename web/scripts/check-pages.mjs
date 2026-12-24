@@ -58,7 +58,8 @@ const wrong = {
   "placeholder left": /@@[MN]\d+@@|\]\[\^|\{\{\d+\}\}/,
   undefined: />undefined<|\bNaN\b/,
 };
-const queue = ["/", ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...atoms];
+const families = readdirSync(path.join(root, "library/atoms"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `/family/${d.name}`);
+const queue = ["/", "/library", ...families, ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...atoms];
 const total = queue.length;
 const bad = [];
 const t0 = Date.now();
@@ -76,6 +77,8 @@ await Promise.all(
       // What is shown, without the scripts and without the TeX kept for screen readers.
       const seen = text.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<annotation[\s\S]*?<\/annotation>/g, "");
       if (!/\bdrafts?\b/i.test(seen)) bad.push(`${url}: does not say that it is a draft`);
+      if (url === "/library") for (const f of families) if (!seen.includes(`href="${f}"`)) bad.push(`${url}: ${f} is not there`);
+      if (url.startsWith("/family/") && !seen.includes('href="/atom/')) bad.push(`${url}: links to no atom`);
       if (gathered.includes(url)) {
         const { ids, wrongly } = early(seen);
         shown += ids.length;
@@ -96,5 +99,5 @@ await Promise.all(
   }),
 );
 for (const b of bad) console.error(b);
-console.log(`${total} pages (${devs.length} written developments, ${gathered.length} gathered with ${shown} atoms, ${chapters.size} chapters with ${entries} entries, ${inquiries.length} inquiries, ${atoms.length} atoms from ${clusters.length} clusters) in ${((Date.now() - t0) / 1000).toFixed(1)} s, slowest ${slowest} ms, ${bad.length} faults`);
+console.log(`${total} pages (${devs.length} written developments, ${gathered.length} gathered with ${shown} atoms, ${chapters.size} chapters with ${entries} entries, ${inquiries.length} inquiries, ${families.length} families, ${atoms.length} atoms from ${clusters.length} clusters) in ${((Date.now() - t0) / 1000).toFixed(1)} s, slowest ${slowest} ms, ${bad.length} faults`);
 process.exit(bad.length ? 1 : 0);

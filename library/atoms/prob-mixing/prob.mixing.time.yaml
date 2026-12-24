@@ -1,0 +1,29 @@
+id: prob.mixing.time
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Distance to equilibrium and the mixing time
+gist: Once a chain is within a quarter of its stationary distribution from every start, each further period of the
+  same length halves a bound for the distance.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$ with a stationary distribution $\pi$. The row of $P^t$ for the state $x$ is the distribution after $t$ steps if the chain starts at $x$. We write $P^t_x$ for it. For $t\ge0$ let
+  $$d(t)=\max_x\|P^t_x-\pi\|,\qquad \bar d(t)=\max_{x,y}\|P^t_x-P^t_y\|.$$
+
+  (a) $d(t)\le\bar d(t)\le2d(t)$.
+
+  (b) $\bar d(s+t)\le\bar d(s)\,\bar d(t)$ for all $s,t\ge0$, and $d(t+1)\le d(t)$.
+
+  (c) If $d(t)\le\frac14$, then $d(kt)\le2^{-k}$ for all $k\ge0$.
+
+  For $0<\varepsilon<1$ the *mixing time* $t_{\mathrm{mix}}(\varepsilon)$ is the least $t$ with $d(t)\le\varepsilon$, if there is one. The usual choice is $\varepsilon=\frac14$. By (c) every other $\varepsilon$ needs only $k$ times as many steps, where $2^{-k}\le\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.mixing.distance
+  capability: read
+  reason: Know the total variation distance.
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stochastic matrices and stationary distributions.

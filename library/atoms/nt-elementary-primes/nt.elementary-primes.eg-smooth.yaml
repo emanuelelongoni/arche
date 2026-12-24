@@ -1,0 +1,20 @@
+id: nt.elementary-primes.eg-smooth
+kind: example
+cluster: nt-elementary-primes
+status: draft
+title: Prime factors up to ten
+gist: Among the first hundred numbers the share without a large prime factor is still far from its limit.
+body: |-
+  Which numbers up to $100$ have no prime factor greater than $10=\sqrt{100}$? Every other number up to $100$ is a multiple of exactly one prime $p>10$. The primes $11,13,17,19,23$ have $9,7,5,5,4$ multiples up to $100$. The primes $29$ and $31$ have $3$ each, the four primes $37,41,43,47$ have $2$ each, and the ten primes from $53$ to $97$ have one each. Together these are
+  $$9+7+5+5+4+3+3+8+10=54$$
+  numbers. So $\Psi(100,10)=46$.
+
+  The limit for $u=2$ would suggest about $31$. The error in [[nt.elementary-primes.smooth]] is only bounded by a multiple of $\frac x{\ln x}$, and $\frac{100}{\ln100}=21.7\ldots$. The convergence is slow.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elementary-primes.smooth
+  capability: apply
+  reason: Count by the large prime factor.

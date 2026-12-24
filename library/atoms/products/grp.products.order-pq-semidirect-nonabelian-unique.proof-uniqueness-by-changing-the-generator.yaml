@@ -108,3 +108,16 @@ source:
   first: 627
   last: 627
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/OrderPQ.lean
+  declaration: Arche.Lessons.Products.OrderPQ.uniquenessByChangingTheGenerator
+  scope: 'For primes p and q and units s, t of order p modulo q, proves by the steps of the atom that exactly one
+    k in 1..p-1 has s = t^k and that the map (y, j) ↦ (y, kj) is an isomorphism between the two products, stated
+    as an equation e g = ⟨g.left, g.right ^ k⟩ with the factors written multiplicatively. Step 1 is uniqueMultiplierPower
+    with existsMultiplierPower: the units modulo q are cyclic (Mathlib''s ZMod.isCyclic_units_prime), a finite cyclic
+    group has one subgroup of each order (IsCyclic.subgroup_eq_iff_card_eq), and the powers of t below its order
+    are different (pow_inj_mod). Step 2 is the first half of pairChange: k is prime to p, and multiplication by
+    k is a bijection of Z/p (through unitAut and ZMod.unitOfCoprime). Step 3, the core step, is the second half
+    of pairChange: the two product rules of Mathlib''s SemidirectProduct are compared coordinate by coordinate,
+    with t^(kj) = (t^k)^j = s^j as the key line (key, compat). The older multiplierReindex, which goes through SemidirectProduct.congr,
+    is not used.'

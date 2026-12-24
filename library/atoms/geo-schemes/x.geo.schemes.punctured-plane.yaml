@@ -1,0 +1,27 @@
+id: x.geo.schemes.punctured-plane
+kind: problem
+cluster: geo-schemes
+status: draft
+title: The plane without its origin
+gist: A plane from which one point is removed has the same functions as before.
+body: Let $K$ be a field, and let $X$ be the open subset $D(x)\cup D(y)$ of $\operatorname{Spec}K[x,y]$. This is
+  the plane without the point $(x,y)$. Is $X$ an affine scheme?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.structure-sheaf
+  capability: read
+  reason: Know sections over basic open sets.
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Recognise affine schemes.
+exercises:
+- atom: geo.schemes.functor
+  capability: apply
+- atom: geo.schemes.structure-sheaf
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

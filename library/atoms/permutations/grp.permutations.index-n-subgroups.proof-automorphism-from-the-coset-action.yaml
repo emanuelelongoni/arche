@@ -154,3 +154,18 @@ source:
   first: 794
   last: 794
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/AutOfS6.lean
+  declaration: Arche.Lessons.Permutations.AutOfS6.automorphismFromCosetAction
+  scope: 'Proves parts 1 to 3 for Perm (Fin n) by the steps of the atom in order. Step 1 is pointFamily with pointStabilizerIndex
+    and pointStabilizerInjective. Step 2, the core step, is cosetLink (a subgroup carried onto a point stabiliser
+    by an automorphism is a point stabiliser exactly when that automorphism is inner, through stabilizerIntersections)
+    with cosetImage from faithfulCosetAction, and linkExistence for the equivalence of the two existence statements.
+    Step 3 is ordinaryDegree and ordinaryCount, quoting AutOfSn.byTranspositions, degrees 1 and 2 included. Step
+    4 is newFamily: the images Q_i of the point stabilisers under a fixed automorphism that is not inner are six
+    different subgroups of index 6, none a point stabiliser, and conjugation by g carries Q_i to Q_j with j the
+    image of i under the preimage of g. Step 5 is exhaustSix and twelve, which write a further subgroup of index
+    6 as a Q through the permutation giving the inner composite. Step 6 uses faithfulCosetAction for the isomorphism
+    with S_5 and fiveOrbit: no common fixed point, the image of a 5-cycle, one orbit. Step 7 is exchangeFamilies,
+    through the two inner composites. No step is left out. The statement''s earlier certificate indexNSubgroups
+    remains in the file and is not used here.'

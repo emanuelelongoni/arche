@@ -1,0 +1,20 @@
+id: geo.convex-bodies.difference
+kind: statement
+cluster: geo-convex-bodies
+status: draft
+title: The volume of the differences
+gist: The set of all differences of points of a convex body is not much larger than twice the body, up to a binomial
+  coefficient.
+body: |-
+  Let $n\ge1$, and let $K\subset\mathbb R^n$ be compact and convex with interior points. Let $K-K=\{x-y:x,y\in K\}$. Then
+  $$2^n\lambda(K)\le\lambda(K-K)\le\binom{2n}n\lambda(K).$$
+
+  The second inequality is due to Rogers and Shephard. If $K=-K$, then $K-K=2K$, and the first inequality is an equality.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex sets.

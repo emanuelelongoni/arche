@@ -1,0 +1,23 @@
+id: x.geo.schemes.cusp
+kind: problem
+cluster: geo-schemes
+status: draft
+title: Directions at a cusp
+gist: The tangent space of a curve is computed by solving its equation in dual numbers.
+body: Let $K$ be a field and $C=\operatorname{Spec}K[x,y]/(y^2-x^3)$. For $t\in K$ let $P_t$ be the point of $C$
+  that belongs to the ring map to $K$ with $x\mapsto t^2$ and $y\mapsto t^3$. Find the dimension of the tangent
+  space of $C$ at $P_t$ for every $t\in K$. Use dual numbers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.nilpotent
+  capability: apply
+  reason: Compute tangent spaces with dual numbers.
+exercises:
+- atom: geo.schemes.nilpotent
+  capability: apply
+cue: hinted
+difficulty:
+- idea

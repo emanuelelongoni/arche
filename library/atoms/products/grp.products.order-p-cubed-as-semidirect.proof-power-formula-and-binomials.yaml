@@ -199,3 +199,26 @@ source:
   first: 630
   last: 630
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/OrderPCubed.lean
+  declaration: Arche.Lessons.Products.OrderPCubed.powerFormulaAndBinomials
+  scope: 'Proves all four parts for a prime p (odd written as 2 < p) by the seven steps of the atom, on the coordinate
+    groups A p and B p of the file, whose product rules are proved to be the semidirect product rules for the two
+    actions (lawA, lawB). Step 1: shear, shear_pow, shear_order, cardB and noncommB (two elements that do not commute,
+    in place of the quoted criterion). Step 2: U is the upper unitriangular 3 × 3 matrix, and U_injective, theta
+    and U_mul give the bijection onto these matrices and the rule (H1), proved here. Step 3: multiplier_pow, scale,
+    scale_order, cardA, noncommA. Step 4: normalGenerator gives the order p² of (1, 0); cubeBound shows, for a non-cyclic
+    group of order p³, that every order divides p² (the order divides p³ by the repository certificate orderDividesByCyclicSubgroup,
+    and an element of order p³ would make the group cyclic, hence commutative, by Mathlib), so the exponent is p².
+    Step 5, the core step: orbitSucc, sumPowerB and sumPowerA prove the power formula with the sum over the iterates
+    of the acting automorphism by induction from the product rule (the quoted grp.products.semidirect-inverse-and-powers,
+    proved here for the two groups); sumEvalB and sumEvalA evaluate the sums with the factor 0 + 1 + … + (p − 1);
+    gaussOdd shows p divides that sum for odd p (Mathlib''s Finset.sum_range_id); hence g^p = 1 in B p, exponent
+    p, and (a, k)^p = (pa, 0). Step 6: root_iffFrom, root_countFrom, count_pFrom, count_squareFrom count the p²
+    − 1 elements of order p and the p³ − p² of order p², and A p is not isomorphic to B p because an isomorphism
+    preserves orders (MulEquiv.orderOf_eq). Step 7: 1 + 2 = −1 modulo 4 and isoA, an explicit isomorphism standing
+    for the quoted grp.products.dihedral-as-semidirect at n = 4; for B 2 the elements u and v of the prose with
+    u², u³, u⁴ and v² computed, and d4Recognition, a proof in this file of the quoted grp.zoo.d4-recognition for
+    any non-commutative group of order 8; exponent 4 through cubeBound on DihedralGroup 4. The older powA, powB
+    (closed formulas with a binomial coefficient), powA_square, no_iso and isoB are not used. Mathlib''s SemidirectProduct
+    type is not used.'

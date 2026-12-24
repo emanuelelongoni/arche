@@ -171,3 +171,19 @@ source:
   first: 678
   last: 678
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Products/CentralProductInvolutions.lean
+  declaration: Arche.Lessons.Products.CentralProductInvolutions.quadraticForm
+  scope: 'Formalises all five steps in order, for Mathlib''s DihedralGroup 4 and QuaternionGroup 2. Step 1: dCentre
+    and jCentre identify the centres of the factors, sameSquare and q descend squaring to the quotient of a factor
+    by its centre, dValues and jValues give the values on the four cosets, and factorCounts gives three zeros and
+    one 1, one zero and three 1s. Step 2: glue and shared identify the common central involution z, encode and bitAdd
+    express exponents in the field of two elements, and squaresAdd and decode prove x^2 = z^(q_G + q_H) and that
+    the value does not depend on the representative. Step 3: kill, kappa, coordinates and inCoordinates build the
+    map from the product of the two factor quotients, prove it bijective from surjectivity and equal cardinalities,
+    and carry the addition formula across. Step 4: cancelBits and zeros count n_0 m_0 + n_1 m_1, which is 10, 6,
+    10. Step 5: back doubles the zero counts, removes the identity, derives the fourth powers and the exact orders
+    from the central squares, and separate proves both non-isomorphisms. No step is left out. The quotient is by
+    the central subgroup Z; that Z is the whole centre of the product, and the closing remarks on parity and on
+    quadratic forms, are outside the certificate. The counting lemmas that both files on central products need (twice,
+    splitCount, matchCount, matching, removeOne, halve, fourth, remaining and dTable) stand in CentralProductShared.lean.'

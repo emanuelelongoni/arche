@@ -1,0 +1,28 @@
+id: prob.learning.epsilon-net
+kind: statement
+cluster: prob-learning
+status: draft
+title: A small random sample meets all large sets
+gist: For a class of finite dimension a sample whose size does not depend on the space meets every set of at least
+  a given probability.
+body: |-
+  (Haussler and Welzl) Let $(X,\mu)$ be a probability space, and let $\mathcal C$ be a nonempty countable class of measurable subsets of $X$. Let $0<\varepsilon,\delta<1$, and let $x_1,\ldots,x_m$ be independent random points with the distribution $\mu$. Consider the event $E$ that some $A\in\mathcal C$ with $\mu(A)\ge\varepsilon$ contains none of these points.
+
+  (a) If $m\ge\frac8\varepsilon$, then $P(E)\le2\,\pi_{\mathcal C}(2m)\,2^{-\varepsilon m/2}$.
+
+  (b) If $\mathcal C$ has the finite dimension $d\ge1$ and
+  $$m\ge\frac4\varepsilon\log_2\frac2\delta\qquad\text{and}\qquad m\ge\frac{8d}\varepsilon\log_2\frac{13}\varepsilon,$$
+  then $P(E)\le\delta$.
+
+  In particular let $X$ be finite, with the uniform distribution. Then for every class of subsets with dimension $d\ge1$ there is a set $N\subseteq X$ of at most $\bigl\lceil\frac{8d}\varepsilon\log_2\frac{13}\varepsilon\bigr\rceil$ points that meets every member with at least $\varepsilon|X|$ elements. The size of $X$ does not enter. To see this choose $\delta<1$ with $\log_2\frac2\delta\le2\log_2\frac{13}\varepsilon$, for example $\delta=\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.learning.shatter
+  capability: read
+  reason: Know the growth function and the dimension.
+- atom: ana.measure.probability
+  capability: read
+  reason: Know what independent points with a given distribution are.

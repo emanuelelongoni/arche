@@ -1,0 +1,60 @@
+id: ana.complex-dynamics.blow-up.proof
+kind: proof
+cluster: ana-complex-dynamics
+status: draft
+title: Two missing values make the iterates normal
+gist: If the images of a disc avoid two values, Montel's theorem applies, and a single avoided value cannot lie
+  in the Julia set.
+body: |-
+  *The idea*
+
+  At a point of $J(P)$ the iterates are not normal. By the theorem of Montel they cannot avoid two values near this point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If two numbers $\alpha\ne\beta$ are in none of the sets $P^n(U)$ with $n\ge1$, then the functions $P^n$ on $U$ avoid $\alpha$ and $\beta$. By [[ana.complex-dynamics.montel-two]] the sequence is normal at every point of $U$. This contradicts [[ana.complex-dynamics.fatou-julia]] (b).
+
+  *Step 2.* If $U$ is as in (a) and $e$ is in none of the sets $P^n(U)$ with $n\ge1$, then $e\notin J(P)$. Let $P(w)=e$. If $w=P^n(u)$ with $u\in U$ and $n\ge1$, then $e=P^{n+1}(u)$, which is excluded. So $w$ is in none of the sets either, and $w=e$ by the first step. So $e$ is the only zero of $P(z)-e$, and $P(z)=e+\alpha(z-e)^d$ with $\alpha\ne0$. Then $|P(z)-e|\le\frac12|z-e|$ if $|z-e|$ is small. So a disc around $e$ is contained in $K(P)$, and $e\notin J(P)$.
+
+  *Step 3.* Part (b) holds. As $P^{-1}(J(P))=J(P)$, the preimages of $z$ under $P^n$ are in $J(P)$. Let $z_0\in J(P)$ and let $U$ be a disc around $z_0$. By the second step $z\in J(P)$ is in some $P^n(U)$ with $n\ge1$. So $U$ contains some $w$ with $P^n(w)=z$. $\blacksquare$
+
+  *Remarks*
+
+  One value can be missing. For $P(z)=z^2$ and a small disc $U$ around $1$ the number $0$ is in no $P^n(U)$. By (b) one can draw a picture of $J(P)$: begin with one point of $J(P)$ and compute preimages again and again.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.complex-dynamics.blow-up
+requires:
+- atom: ana.complex-dynamics.montel-two
+  capability: apply
+  reason: Conclude normality from two missing values.
+- atom: ana.complex-dynamics.fatou-julia
+  capability: apply
+  reason: Use that the iterates are not normal on the Julia set and that it is invariant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: At most one missing value
+- id: s2
+  output: If $U$ is as in (a) and $e$ is in none of the sets $P^n(U)$ with $n\ge1$, then $e\notin J(P)$.
+  title: A missing value is not in the Julia set
+- id: s3
+  output: Part (b) holds.
+  title: Preimages are dense
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ComplexDynamics/BlowUp.lean
+  declaration: Arche.Lessons.ComplexDynamics.BlowUp.blow_up
+  scope: Parts (a) and (b), by the three steps of the text, with the certified theorem on two missing values. The
+    lemma missing_zero gives the first remark, for z^2 and the disc of radius 1 around 1; the remark on drawing
+    pictures is not formalised.

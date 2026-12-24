@@ -1,0 +1,29 @@
+id: comb.algorithms.karatsuba
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: Three products instead of four
+gist: One product of sums replaces two products, and repeating this lowers the exponent.
+body: |-
+  Let $R$ be a commutative ring. Two polynomials $f,g\in R[X]$ with degrees less than $n$ are given by their $n$ coefficients each, and the coefficients of $fg$ are wanted. Additions, subtractions and multiplications in $R$ are counted.
+
+  (a) For $n=2^k$ with $k\ge0$ it is enough to use $3^k$ multiplications and $6\cdot3^k-8\cdot2^k+2$ additions and subtractions.
+
+  (b) For every $n\ge1$ it is enough to use $21\,n^{\log_23}$ operations, where $\log_23<1.59$.
+
+  Multiplying every coefficient of $f$ by every coefficient of $g$ needs $n^2$ multiplications.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: read
+  reason: Count additions, subtractions and multiplications of coefficients.
+relations:
+- relation: contrasts-with
+  target: logic.complexity.polynomials
+  reason: There roots of unity give a faster method, for complex coefficients.
+- relation: same-idea-as
+  target: logic.complexity.strassen
+  reason: There seven products of blocks replace eight.

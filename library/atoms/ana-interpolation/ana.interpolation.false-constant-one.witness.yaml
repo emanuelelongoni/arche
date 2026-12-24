@@ -1,0 +1,38 @@
+id: ana.interpolation.false-constant-one.witness
+kind: witness
+cluster: ana-interpolation
+status: draft
+title: Two vectors and their diagonals
+gist: For a matrix with two rows and two columns unit vectors in the plane reach the square root of two.
+body: |-
+  Let
+  $$a=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}.$$
+  For signs we get $\frac12\bigl(s_1(t_1+t_2)+s_2(t_1-t_2)\bigr)$. One of $t_1+t_2$ and $t_1-t_2$ is $0$ and the other is $\pm2$. So the absolute value is $1$.
+
+  Now let $x_1=(1,0)$, $x_2=(0,1)$, $y_1=\frac1{\sqrt2}(1,1)$ and $y_2=\frac1{\sqrt2}(1,-1)$. These are unit vectors in the plane, and
+  $$\frac12\bigl(\langle x_1,y_1\rangle+\langle x_1,y_2\rangle+\langle x_2,y_1\rangle-\langle x_2,y_2\rangle\bigr)=\frac12\cdot\frac4{\sqrt2}=\sqrt2>1.$$
+
+  *What is true*
+
+  By [[ana.interpolation.grothendieck]] the sum is always at most $\frac\pi{2\ln(1+\sqrt2)}$, which is less than $1.79$. For vectors in a space of dimension $1$ the claim is true, since unit vectors are then signs.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.interpolation.false-constant-one
+requires:
+- atom: ana.interpolation.false-constant-one
+  capability: read
+  reason: Test the claim on a small matrix.
+- atom: ana.interpolation.grothendieck
+  capability: recognise
+  reason: See how large the constant must be.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Interpolation/FalseConstantOne.lean
+  declaration: Arche.Lessons.Interpolation.FalseConstantOne.falseConstantOne
+  scope: 'The matrix gives exactly 1 for all signs, the four unit vectors of the plane give the root of 2, and the
+    negation of the claim follows. The part on what is true is included: the bound by Krivine''s constant (from
+    Grothendieck.lean), this constant is less than 1.79, and the claim holds for spaces of dimension 1.'

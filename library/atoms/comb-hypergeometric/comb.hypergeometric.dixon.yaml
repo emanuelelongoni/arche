@@ -1,0 +1,20 @@
+id: comb.hypergeometric.dixon
+kind: statement
+cluster: comb-hypergeometric
+status: draft
+title: Dixon's identity
+gist: An alternating sum of products of three binomial coefficients is a number of arrangements of objects of three
+  kinds.
+body: |-
+  (Dixon) For all integers $a,b,c\ge0$
+  $$\sum_k(-1)^k\binom{a+b}{a+k}\binom{b+c}{b+k}\binom{c+a}{c+k}=\frac{(a+b+c)!}{a!\,b!\,c!},$$
+  where $k$ runs through all integers. In particular
+  $$\sum_{k=-n}^n(-1)^k\binom{2n}{n+k}^3=\frac{(3n)!}{n!^3}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.hypergeometric.term
+  capability: read
+  reason: Know that binomial coefficients are 0 outside their range.

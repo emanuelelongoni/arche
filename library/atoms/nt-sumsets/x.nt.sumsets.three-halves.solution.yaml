@@ -1,0 +1,52 @@
+id: x.nt.sumsets.three-halves.solution
+kind: solution
+cluster: nt-sumsets
+status: draft
+title: Count the cosets that the set meets
+gist: If the set meets two cosets of the group of periods, its sums fill at least three.
+body: |-
+  *The answer*
+
+  (a) $H$ is the group of periods of $A+A$. (b) Take $A=\{0,1\}\subset\mathbb Z$.
+
+  *The argument*
+
+  Let $H$ be the group of periods of $A+A$, and let $A$ meet exactly $k$ cosets of $H$.
+
+  *Step 1.* We have $k=1$. By [[nt.sumsets.kneser]] $|A+A|\ge2|A+H|-|H|=(2k-1)|H|$. Also $|A|\le k|H|$. So $(2k-1)|H|<\frac32k|H|$, which means $k<2$.
+
+  *Step 2.* Part (a) holds. By the first step $A\subseteq a+H$ for $a\in A$. So $A+A\subseteq2a+H$. As $A+A$ is a union of cosets of $H$, it is $2a+H$. From $|H|=|A+A|<\frac32|A|$ we get $|A|>\frac23|H|$.
+
+  *Step 3.* Part (b) holds. For $A=\{0,1\}$ in $\mathbb Z$ we have $A+A=\{0,1,2\}$ and $|A+A|=3=\frac32|A|$. The only finite subgroup of $\mathbb Z$ is $0$, so $A+A$ is not a coset of a finite subgroup. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.sumsets.three-halves
+requires:
+- atom: nt.sumsets.kneser
+  capability: apply
+  reason: Bound the number of sums by the number of cosets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $k=1$.
+  title: One coset
+- id: s2
+  output: Part (a) holds.
+  title: The number of elements
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The constant is sharp
+lean:
+  path: lean/Arche/Lessons/Sumsets/ThreeHalves.lean
+  declaration: Arche.Lessons.Sumsets.ThreeHalves.threeHalves
+  scope: 'Both parts: (a) for every abelian group, with H the group of periods of A+A and the count of the cosets
+    that A meets by Kneser''s theorem (imported from Kneser.lean); (b) the whole conclusion of (a) fails for {0,1}
+    in the integers, where |A+A| = 3/2 |A|, because the only finite subgroup is 0.'

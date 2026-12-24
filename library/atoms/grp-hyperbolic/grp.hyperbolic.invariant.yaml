@@ -1,0 +1,25 @@
+id: grp.hyperbolic.invariant
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Hyperbolicity is a property of the rough shape
+gist: Spaces with geodesics that differ by bounded factors and bounded errors are hyperbolic together.
+body: |-
+  (a) Let $X$ and $Y$ be metric spaces that have geodesics, $C\ge1$, and let $f:X\to Y$ be a map with
+  $$\tfrac1Cd(x,x')-C\le d(f(x),f(x'))\le C\,d(x,x')+C\qquad\text{for all }x,x'\in X.$$
+  If $Y$ is hyperbolic, then so is $X$.
+
+  (b) Let $G$ be a finitely generated group. Whether $G$ is hyperbolic does not depend on the finite generating set. A subgroup $H$ of finite index in $G$ is hyperbolic if and only if $G$ is.
+
+  (c) Let $X$ be a hyperbolic space in which any two points $x,y$ are joined by a geodesic with $T=[0,d(x,y)]$ or $T=\{0,1,\ldots,d(x,y)\}$. Let a group $G$ act on $X$ by isometries. Suppose that for some $o\in X$ and $R\ge0$ every point of $X$ has a distance of at most $R$ from some $go$, $g\in G$, and that for each $r$ there are only finitely many $g\in G$ with $d(o,go)\le r$. Then $G$ is hyperbolic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.space
+  capability: read
+  reason: Know hyperbolic spaces and groups.
+- atom: grp.geometric.word-metric
+  capability: read
+  reason: Know quasi-isometries.

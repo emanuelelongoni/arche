@@ -106,3 +106,20 @@ source:
   path: library/migration/source/blueprint/grp.nilpotent.yaml
   first: 580
   last: 580
+lean:
+  path: lean/Arche/Lessons/Nilpotent/FittingSolvable.lean
+  declaration: Arche.Lessons.Nilpotent.FittingSolvable.onlyOnePCoreSurvives
+  scope: 'Parts 1, 2 and 3 and the final equivalence for a finite group G and a prime p, by the steps of the atom;
+    condition (∗) is: every normal subgroup whose order is not divisible by p is trivial. Step 1, the core step:
+    the quoted grp.nilpotent.fitting-as-product-of-p-cores is used through its repository certificates, in the form
+    proved here as fittingCard (the order of F is the product of the orders of the cores over the primes dividing
+    it) and coreFacts (each core is normal, a q-group and inside F, from Fitting.sylow_fittingSubgroup_eq_pCore);
+    each core for q ≠ p has order prime to p and is trivial by (∗), and when p does not divide the order of G, (∗)
+    applied to G makes G trivial; so F = O_p(G). The product runs over the primes dividing the order of F, not of
+    G; the omitted factors are trivial. Step 2: fitting_self_centralising, the certificate of the quoted theorem.
+    Step 3: a non-trivial normal subgroup N of order prime to p contains a minimal normal subgroup M (minimalNormalBelow,
+    proved in the file for the quoted grp.series.minimal-normal-subgroup-exists), M is commutative of prime power
+    order q^a, a > 0 (minimalNormalOfSolvable, proved in the file for what is used of the quoted grp.solvable.minimal-normal-elementary-abelian;
+    that M has exponent q is not proved and not used), q ≠ p by Lagrange (repository certificate) in N, M ≤ F, and
+    q divides a power of p, a contradiction. The older p_core_self_centralising, which goes through a Sylow q-subgroup
+    of F, is not used. The examples A_5 and C_6 are not formalised.'

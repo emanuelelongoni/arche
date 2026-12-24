@@ -1,0 +1,69 @@
+id: ana.plane-flows.poincare-bendixson.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: A limit of a limit
+gist: A solution inside the limit set returns to a section at a point of the limit set, and there is only one such
+  point.
+body: |-
+  *The idea*
+
+  Start a new solution at a point of $\omega(x)$. It stays in $\omega(x)$ and comes back to a section near one of its own limit points. As $\omega(x)$ has only one point on the section, the new solution is periodic.
+
+  *The argument*
+
+  *Step 1.* The set $\omega(x)$ contains a closed orbit $\gamma$. By [[ana.plane-flows.limit-sets]] $\omega(x)$ is nonempty, compact and invariant. Take $y\in\omega(x)$, and let $\gamma$ be its orbit. The solution $t\mapsto\varphi_t(y)$ stays in $\omega(x)$. So its own limit set is nonempty and contained in $\omega(x)$. Let $z$ be one of its points. As $f(z)\ne0$, $z$ is in the interior of a section $\Sigma$ by (a) of [[ana.plane-flows.transversal]]. By the same part there are arbitrarily large times $t$ for which $\varphi_t(y)$ is in the interior of $\Sigma$. All these points are in $\omega(x)$. By (c) of [[ana.plane-flows.transversal]] they are equal. So the solution through $y$ takes one value at two different times. It is not constant, since $f(y)\ne0$. Hence $\gamma$ is a closed orbit.
+
+  *Step 2.* We have $\omega(x)=\gamma$. The set $\gamma$ is compact. We show that it is open in $\omega(x)$. Let $z\in\gamma$, and let $\Sigma$ be a section with $z$ in its interior. By (a) of [[ana.plane-flows.transversal]] each $w\in\omega(x)$ that is close enough to $z$ has a point $\varphi_t(w)$ in the interior of $\Sigma$. This point is in $\omega(x)$, and so is $z$. By (c) $\varphi_t(w)=z$, and $w\in\gamma$. As $\omega(x)$ is connected, $\omega(x)=\gamma$.
+
+  *Step 3.* The second claim holds. Let $K$ be nonempty, compact and positively invariant without equilibria, and let $x(0)\in K$. Then $\omega(x)\subseteq K$ contains no equilibrium, so it is a closed orbit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.poincare-bendixson
+requires:
+- atom: ana.plane-flows.limit-sets
+  capability: apply
+  reason: Use that the limit set is compact, connected and invariant.
+- atom: ana.plane-flows.transversal
+  capability: apply
+  reason: Use that a limit set meets a section in at most one point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $\omega(x)$ contains a closed orbit $\gamma$.
+  title: The limit set contains a closed orbit
+- id: s2
+  output: We have $\omega(x)=\gamma$.
+  title: The limit set is this orbit
+  after:
+  - s1
+- id: s3
+  output: The second claim holds.
+  title: Positively invariant sets
+  after:
+  - s2
+hypotheses:
+- hypothesis: the limit set contains no equilibrium
+  used_in:
+  - s1
+  - s2
+- hypothesis: the solution stays in a compact set
+  used_in:
+  - s1
+  - s2
+- hypothesis: the space is a plane
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/PoincareBendixson.lean
+  declaration: Arche.Lessons.PlaneFlows.PoincareBendixson.poincareBendixson
+  scope: Both claims for every open U in the plane, written as the complex numbers. Steps 1 to 3 as in the text,
+    from the certificates of the two cited statements on limit sets and on sections. A closed orbit is the image
+    of a periodic solution on the line that is not constant.

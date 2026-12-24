@@ -1,0 +1,27 @@
+id: cat.monoidal.strings
+kind: statement
+cluster: cat-monoidal
+status: draft
+title: Sliding boxes in a string diagram
+gist: Two boxes that are side by side can be moved past each other in the order of time, and the arrow does not
+  change.
+body: |-
+  Let $O$ be a set of names of *strings* and $G$ a set of names of *boxes*. To each box $g$ belong two finite words $a(g)$ and $b(g)$ in the letters $O$: the strings that enter at the top and those that leave at the bottom. A *layer* is a triple $(u,g,v)$ with a box $g$ and words $u,v$. It leads from the word $u\,a(g)\,v$ to the word $u\,b(g)\,v$. A *diagram* from a word $w$ to a word $w'$ is a finite sequence of layers for which the first one begins with $w$, each one begins with the word to which the previous one leads, and the last one leads to $w'$. For $w=w'$ the empty sequence is allowed. A *move* replaces two consecutive layers
+  $$(u,\,g,\,v\,a(h)\,w),\ (u\,b(g)\,v,\,h,\,w)\qquad\text{by}\qquad(u\,a(g)\,v,\,h,\,w),\ (u,\,g,\,v\,b(h)\,w),$$
+  or the second pair by the first one. In a picture two boxes that are side by side are moved up and down.
+
+  Let $\mathcal C$ be a strict monoidal category. Choose for every $o\in O$ an object of $\mathcal C$, and let $[w]$ be the product of the objects of the letters of a word $w$. Choose for every box $g$ an arrow $[g]:[a(g)]\to[b(g)]$. The *value* of the layer $(u,g,v)$ is $1_{[u]}\otimes[g]\otimes1_{[v]}$, and the value $[D]$ of a diagram $D$ is the composition of the values of its layers.
+
+  (a) If two diagrams can be transformed into each other by moves, they have the same value.
+
+  (b) Let $D$ be a diagram from $w$ to $w'$ and $E$ a diagram from $x$ to $x'$. Draw them side by side: first all layers of $D$ with $x$ added on the right, then all layers of $E$ with $w'$ added on the left. The value is $[D]\otimes[E]$. If one draws the layers of $E$ first, one gets a diagram that can be transformed into this one by moves.
+
+  This is a theorem about one class of pictures: all strings run downwards, they do not cross, and only the heights of the boxes change. For strings that turn back or cross one needs more moves and more structure.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.category
+  capability: read
+  reason: Know strict monoidal categories.

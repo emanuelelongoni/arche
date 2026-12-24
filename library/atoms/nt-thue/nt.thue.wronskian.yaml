@@ -1,0 +1,22 @@
+id: nt.thue.wronskian
+kind: statement
+cluster: nt-thue
+status: draft
+title: The Wronskian of polynomials
+gist: Polynomials are linearly independent exactly if a determinant of their derivatives is not zero.
+body: |-
+  Let $K$ be a field of characteristic $0$, and let $f_1,\ldots,f_n\in K[X]$ with $n\ge1$. Their *Wronskian* is the polynomial
+  $$W(f_1,\ldots,f_n)=\det\bigl(f_j^{(i-1)}\bigr)_{1\le i,j\le n},$$
+  where $f^{(i)}$ is the $i$-th derivative. For $n=2$ it is $f_1f_2'-f_1'f_2$.
+
+  The polynomials $f_1,\ldots,f_n$ are linearly independent over $K$ if and only if $W(f_1,\ldots,f_n)\ne0$.
+
+  The characteristic matters. Over a field with $p$ elements the polynomials $1$ and $X^p$ are independent, but the derivative of $X^p$ is $0$, so their Wronskian is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know linear independence.

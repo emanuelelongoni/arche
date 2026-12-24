@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  The rule $x\cup x=-x\cup x$ says only $2(x\cup x)=0$. If $2$ is invertible in $R$, the square is $0$.
+  The rule $x\cup x=-x\cup x$ in (b) of [[top.cohomology.cup]] says only $2(x\cup x)=0$. If $2$ is invertible in $R$, the square is $0$.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -26,6 +26,18 @@ requires:
 - atom: top.simplicial.projective-plane
   capability: read
   reason: Know the projective plane with six vertices.
+- atom: top.cohomology.cup
+  capability: apply
+  reason: Exchange the factors of a product.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/FalseSquare.lean
+  declaration: Arche.Lessons.SimplicialCohomology.FalseSquare.false_square
+  scope: 'The whole witness, on the complex with the vertices 0,1,2,3,4,c and the ten triangles of the text: the
+    class over ℤ/2 of the cocycle f has a square that is not 0, for every choice of directions, so the claim for
+    all finite complexes and all commutative rings is false. The proof uses the values of f, the sum of f ∪ f over
+    all triangles, and the chain of all triangles, whose boundary is 0 modulo 2. Also the two sentences under "What
+    is true", for every complex and commutative ring, from top.cohomology.cup. That the complex is the one of top.simplicial.projective-plane
+    is true by the definition of its triangles; its homology is not used.'

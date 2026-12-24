@@ -1,0 +1,35 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'A place for each coset: "Let every real number t turn a circle"'
+  claim: >-
+    Let the additive group of real numbers act on the circle, the number t by t full turns. Every point can be
+    carried to every other. The turn by t leaves a point where it is exactly when t is a whole number. For a point
+    x, the rule that sends the coset t + ℤ to the point t · x is a bijection from the cosets of ℤ to the circle.
+  lean:
+    path: lean/Arche/Developments/OrbitMapFibres/Claim1.lean
+    declaration: Arche.Developments.OrbitMapFibres.Claim1.certificate
+    scope: >-
+      The circle is the set of complex numbers of modulus one, and t acts by multiplication by exp(2πit). It is
+      proved that this is an action of the additive group ℝ, that every point can be carried to every other, that
+      the turn by t fixes a point exactly when t is an integer, and that for each point x the rule t + ℤ ↦ t · x
+      is well defined and a bijection. The route is that of the reading: two numbers carry x to one point exactly
+      when they lie in one coset.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'One solution gives them all: the note on linear equations'
+  claim: >-
+    Let A be an m × n matrix over a field K. The rule v · w = Av + w defines an action of the additive group of
+    K^n on the set K^m. For b in K^m, the vectors that carry 0 to b are the solutions of Av = b, and the
+    stabiliser of 0 is the set of all k with Ak = 0. Hence, if Av₀ = b, the solutions of Av = b are the vectors
+    v₀ + k with Ak = 0.
+  lean:
+    path: lean/Arche/Developments/OrbitMapFibres/Claim2.lean
+    declaration: Arche.Developments.OrbitMapFibres.Claim2.certificate
+    scope: >-
+      The whole claim, for every matrix with finitely many rows and columns over any field. The last sentence is
+      deduced from the others by the coset argument of the reading, for actions of additive groups.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

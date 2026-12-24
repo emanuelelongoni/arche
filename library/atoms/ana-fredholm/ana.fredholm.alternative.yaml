@@ -1,0 +1,25 @@
+id: ana.fredholm.alternative
+kind: statement
+cluster: ana-fredholm
+status: draft
+title: The Fredholm alternative with its solvability condition
+gist: An equation with the identity minus a compact operator can be solved for exactly those right sides that are
+  perpendicular to finitely many vectors.
+body: |-
+  Let $K$ be a compact operator on $H$.
+
+  (a) The kernels of $1-K$ and $1-K^*$ have the same finite dimension.
+
+  (b) For $y\in H$ the equation $x-Kx=y$ has a solution $x\in H$ if and only if $\langle y,z\rangle=0$ for all $z\in H$ with $z-K^*z=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.operator
+  capability: read
+  reason: Know compact operators and adjoints.
+relations:
+- relation: generalises
+  target: ana.hilbert.fredholm
+  reason: It adds the number of solutions of the adjoint equation and the condition for a solution.

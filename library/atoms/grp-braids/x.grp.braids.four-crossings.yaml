@@ -1,0 +1,30 @@
+id: x.grp.braids.four-crossings
+kind: problem
+cluster: grp-braids
+status: draft
+title: A closed braid with four crossings
+gist: Compute the polynomial of an alternating word with three strands and compare the knot with the trefoil.
+body: |-
+  Let $\beta=(\sigma_1\sigma_2^{-1})^2\in B_3$.
+
+  (a) Compute $P_\beta$.
+
+  (b) Show that the closed braid of $\beta$ is a knot, and that it is equivalent neither to a circle without crossings nor to a trefoil.
+
+  *Hint.* Remove the last row and the last column from $1-B(\beta)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.burau
+  capability: read
+  reason: Know how the polynomial is found from one determinant.
+exercises:
+- atom: grp.braids.burau
+  capability: apply
+- atom: grp.braids.link-polynomial
+  capability: apply
+cue: hinted
+difficulty:
+- length

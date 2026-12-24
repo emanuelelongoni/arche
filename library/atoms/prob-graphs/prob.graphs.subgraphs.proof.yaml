@@ -37,3 +37,11 @@ steps:
 - id: s2
   output: If $pn^{1/m(H)}\to\infty$, then $G(n,p)$ contains a copy of $H$ with high probability.
   title: Above the threshold
+lean:
+  path: lean/Arche/Lessons/RandomGraphs/Subgraphs.lean
+  declaration: Arche.Lessons.RandomGraphs.Subgraphs.subgraphs
+  scope: The whole statement for every finite graph H with an edge, with m(H) as the supremum over the finitely
+    many subgraphs with a vertex, and the two examples (the triangle with 1/n, four joined vertices with n^(-2/3)).
+    Below the threshold the expected number of copies of a densest part J is used. Above it the pairs of injective
+    maps are sorted by their common edges, with C = v(H)^v(H) and c = 2^(-v(H)), the variance is bounded by the
+    sum over the parts J, and the certified second moment method gives the result.

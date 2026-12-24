@@ -1,0 +1,259 @@
+import Arche.Lessons.Frobenius.Shared
+import Mathlib.FieldTheory.Minpoly.IsConjRoot
+import Mathlib.GroupTheory.Perm.Cycle.Type
+
+/-! # The Frobenius element as a permutation of the roots -/
+
+namespace Arche.Lessons.Frobenius.CycleType
+
+open Equiv.Perm in
+/-- If the fibres of `c` are the orbits of `π`, then the cycle lengths of `π`, with `1` for each
+fixed point, are the sizes of the fibres. -/
+theorem parts_of_fibres {α ι : Type*} [Fintype α] [DecidableEq α] [DecidableEq ι]
+    (π : Equiv.Perm α) (s : Finset ι) (c : α → ι) (hc : ∀ x, c x ∈ s) (sur : ∀ i ∈ s, ∃ x, c x = i)
+    (h : ∀ x y, c x = c y ↔ π.SameCycle x y) :
+    π.partition.parts = s.val.map fun i => (Finset.univ.filter fun x => c x = i).card := by
+  classical
+  let N (i : ι) : ℕ := (Finset.univ.filter fun x => c x = i).card
+  let T := s.filter fun i => 1 < N i
+  have moved (x : α) : π x ≠ x ↔ 1 < N (c x) := by
+    constructor
+    · intro hx
+      refine Finset.one_lt_card.mpr ⟨π x, ?_, x, by simp, hx⟩
+      simpa using (h (π x) x).mpr (sameCycle_apply_left.mpr (SameCycle.refl _ _))
+    · intro hN hx
+      obtain ⟨y, hy, ne⟩ := Finset.exists_mem_ne hN x
+      obtain ⟨k, hk⟩ := (h x y).mp (by simpa using (Finset.mem_filter.mp hy).2.symm)
+      exact ne (by rw [← hk]; exact zpow_apply_eq_self_of_apply_eq_self hx k)
+  have : ∀ i : s, ∃ x, c x = i := fun i => sur i i.2
+  choose x hx using this
+  have supp (i : s) (hi : 1 < N i) : (π.cycleOf (x i)).supportFinset.card = N i := by
+    have m : π (x i) ≠ x i := (moved _).mpr (by rwa [hx])
+    refine congrArg Finset.card (Finset.ext fun y => ?_)
+    rw [mem_supportFinset_cycleOf_iff' m, ← h, hx]
+    simp [eq_comm]
+  let C : Finset (Equiv.Perm α) := (Finset.univ.filter fun i : s => 1 < N i).image
+    fun i => π.cycleOf (x i)
+  have facs : π.cycleFactorsFinset = C := by
+    ext τ
+    simp only [C, Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
+    constructor
+    · intro hτ
+      obtain ⟨y, hy⟩ := (mem_cycleFactorsFinset_iff.mp hτ).1.nonempty_supportFinset
+      have e := cycle_is_cycleOf hy hτ
+      have hy' : π y ≠ y := mem_supportFinset_iff.mp (mem_cycleFactorsFinset_supportFinset_le hτ hy)
+      refine ⟨⟨c y, hc y⟩, (moved y).mp hy', ?_⟩
+      rw [e]
+      exact ((h _ _).mp (hx _)).cycleOf_eq
+    · rintro ⟨i, hi, rfl⟩
+      exact cycleOf_mem_cycleFactorsFinset_iff.mpr
+        (mem_supportFinset_iff.mpr ((moved _).mpr (by rwa [hx])))
+  have ct : π.cycleType = T.val.map N := by
+    rw [cycleType_def, facs, Finset.image_val_of_injOn, Multiset.map_map]
+    · have : T.val = (Finset.univ.filter fun i : s => 1 < N i).val.map Subtype.val := by
+        rw [← Finset.image_val_of_injOn Subtype.val_injective.injOn]
+        congr 1
+        ext i
+        simp [T, and_comm]
+      rw [this, Multiset.map_map]
+      refine Multiset.map_congr rfl fun i hi => ?_
+      exact supp i (Finset.mem_filter.mp hi).2
+    · intro i hi j hj e
+      have hi := (Finset.mem_filter.mp hi).2
+      have m : π (x i) ≠ x i := (moved _).mpr (by rwa [hx])
+      have : x i ∈ (π.cycleOf (x j)).supportFinset := by
+        have e : π.cycleOf (x i) = π.cycleOf (x j) := e
+        rw [← e, mem_supportFinset_cycleOf_iff' m]
+      have := (h _ _).mpr (mem_supportFinset_cycleOf_iff.mp this).1
+      rw [hx, hx] at this
+      exact Subtype.ext this.symm
+  -- the classes with one element
+  have one (i) (hi : i ∈ s.filter fun i => ¬ 1 < N i) : N i = 1 := by
+    obtain ⟨hi, hN⟩ := Finset.mem_filter.mp hi
+    obtain ⟨y, hy⟩ := sur i hi
+    have : 0 < N i := Finset.card_pos.mpr ⟨y, by simp [hy]⟩
+    omega
+  have tot : Fintype.card α = ∑ i ∈ s, N i := by
+    rw [← Finset.card_univ]; exact Finset.card_eq_sum_card_fiberwise fun x _ => hc x
+  have split := Finset.sum_filter_add_sum_filter_not s (fun i => 1 < N i) N
+  rw [Finset.sum_congr rfl one, Finset.sum_const, smul_eq_mul, mul_one, ← tot] at split
+  have supC : π.supportFinset.card = ∑ i ∈ T, N i := by rw [← sum_cycleType, ct]; rfl
+  rw [parts_partition, ct, supC, ← split, Nat.add_sub_cancel_left]
+  have : s.val = T.val + (s.filter fun i => ¬ 1 < N i).val :=
+    (Multiset.filter_add_not _ _).symm
+  rw [this, Multiset.map_add]
+  congr 1
+  rw [Multiset.map_congr rfl fun i hi => one i hi, Multiset.map_const']
+  rfl
+
+open NumberField Ideal Polynomial
+
+variable {L : Type*} [Field L] [NumberField L] {p : ℕ} [hp : Fact p.Prime]
+
+/-- The permutation of the roots of `f` in `L` that belongs to `σ`. -/
+def rootPerm (f : ℤ[X]) (σ : Gal(L/ℚ)) : Equiv.Perm {x : L // aeval x f = 0} :=
+  σ.toEquiv.subtypeEquiv fun x => by
+    have : aeval (σ x) f = σ (aeval x f) :=
+      aeval_algHom_apply (σ.toAlgHom.restrictScalars ℤ) x f
+    change _ ↔ aeval (σ x) f = 0
+    rw [this]
+    exact (map_eq_zero σ).symm
+
+omit [NumberField L] in
+@[simp] lemma rootPerm_coe [NumberField L] (f : ℤ[X]) (σ : Gal(L/ℚ)) (x) :
+    ((rootPerm f σ x : {x : L // aeval x f = 0}) : L) = σ x := rfl
+
+/-- nt.frobenius.cycle-type.proof. `L` is generated by the roots of the monic polynomial `f`, which
+are different, and `f` modulo `p` is the product of the different monic irreducible polynomials in
+`s`. The parts of the partition are the lengths of the cycles, with `1` for a fixed point. -/
+theorem cycleType {f : ℤ[X]} (hf : f.Monic) (hdiff : (f.map (Int.castRingHom ℚ)).Separable)
+    [split : IsSplittingField ℚ L (f.map (Int.castRingHom ℚ))]
+    [Fintype {x : L // aeval x f = 0}] [DecidableEq {x : L // aeval x f = 0}]
+    (s : Finset (ZMod p)[X]) (hs : ∀ g ∈ s, g.Monic ∧ Irreducible g)
+    (hfs : f.map (Int.castRingHom (ZMod p)) = ∏ g ∈ s, g)
+    (Q : Ideal (𝓞 L)) [Q.IsPrime] (hQ : (p : 𝓞 L) ∈ Q) :
+    Q.inertia Gal(L/ℚ) = ⊥ ∧ ∀ σ : Gal(L/ℚ), IsArithFrobAt ℤ σ Q →
+      (rootPerm f σ).partition.parts = s.val.map natDegree := by
+  classical
+  have max := Element.maximal Q hQ
+  let := Ideal.Quotient.field Q
+  let ℓ := 𝓞 L ⧸ Q
+  have p0 : ((p : ℕ) : ℓ) = 0 := by
+    rw [← map_natCast (Ideal.Quotient.mk Q)]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hQ
+  have : CharP ℓ p := (CharP.charP_iff_prime_eq_zero hp.out).mpr p0
+  let : Algebra (ZMod p) ℓ := ZMod.algebra ℓ p
+  have qb : Q ≠ ⊥ := by rintro rfl; exact hp.out.ne_zero (by simpa using hQ)
+  have : Finite ℓ := Ring.HasFiniteQuotients.finiteQuotient qb
+  let mk : 𝓞 L →+* ℓ := Ideal.Quotient.mk Q
+  let F : (𝓞 L)[X] := f.map (Int.castRingHom (𝓞 L))
+  -- the reduction of `f` over the residue field
+  have red : F.map mk = (∏ g ∈ s, g).map (algebraMap (ZMod p) ℓ) := by
+    rw [← hfs, Polynomial.map_map, Polynomial.map_map]
+    congr 1; exact RingHom.ext_int _ _
+  have cop : ∀ g ∈ s, ∀ h ∈ s, g ≠ h → IsCoprime g h := fun g hg h hh ne =>
+    ((hs g hg).2.coprime_iff_not_dvd).mpr fun d => ne
+      (eq_of_monic_of_associated (hs g hg).1 (hs h hh).1
+        ((hs g hg).2.associated_of_dvd (hs h hh).2 d))
+  -- Step 1. It has no double root.
+  have sep : (F.map mk).Separable := by
+    rw [red]
+    exact (separable_prod' (f := fun g => g) cop fun g hg =>
+      PerfectField.separable_of_irreducible (hs g hg).2).map
+  -- a root of `f`, as an algebraic integer
+  let R := {x : L // aeval x f = 0}
+  have int (x : R) : ∃ a : 𝓞 L, (a : L) = x := ⟨⟨x, f, hf, x.2⟩, rfl⟩
+  choose a ha using int
+  have aF (x : R) : F.eval (a x) = 0 := by
+    apply RingOfIntegers.coe_injective
+    rw [map_zero, ← x.2, ← ha x, eval_map, hom_eval₂, aeval_def]
+    congr 1
+  have different {u v : 𝓞 L} (hu : F.eval u = 0) (hv : F.eval v = 0) (h : mk u = mk v) : u = v :=
+    Shared.roots_stay_different mk sep hu hv h
+  have moved (σ : Gal(L/ℚ)) (x : R) : σ • a x = a (rootPerm f σ x) := by
+    apply RingOfIntegers.coe_injective
+    change σ (a x : L) = (a (rootPerm f σ x) : L)
+    rw [ha, ha]; rfl
+  refine ⟨?_, fun σ hσ => ?_⟩
+  · -- an element of the inertia group fixes all roots
+    rw [eq_bot_iff]
+    intro σ hσ
+    rw [Subgroup.mem_bot]
+    have fix (x : R) : σ x = x := by
+      have h : σ • a x - a x ∈ Q := hσ (a x)
+      rw [moved] at h
+      have := different (aF _) (aF _) (Ideal.Quotient.eq.mpr h)
+      rw [← moved] at this
+      rw [← ha x]
+      exact congrArg (algebraMap (𝓞 L) L) this
+    have : σ.toAlgHom = AlgHom.id ℚ L := by
+      apply AlgHom.ext_of_adjoin_eq_top (s := (f.map (Int.castRingHom ℚ)).rootSet L)
+        split.adjoin_rootSet
+      intro x hx
+      refine fix ⟨x, ?_⟩
+      have := aeval_eq_zero_of_mem_rootSet hx
+      rw [← this, aeval_def, aeval_def, eval₂_map]
+      congr 1; exact RingHom.ext_int _ _
+    exact AlgEquiv.ext fun x => DFunLike.congr_fun this x
+  · -- Step 2
+    let b (x : R) : ℓ := mk (a x)
+    have binj : Function.Injective b := fun x y h => by
+      have := different (aF x) (aF y) h
+      exact Subtype.ext (by rw [← ha x, ← ha y, this])
+    have frob (x : R) : b (rootPerm f σ x) = b x ^ p := by
+      have := (Element.frob_iff Q hQ σ).mp hσ (a x)
+      rw [moved] at this
+      change mk _ = mk _ ^ p
+      rw [← map_pow]; exact Ideal.Quotient.eq.mpr this
+    -- each root belongs to one factor
+    have factor (x : R) : ∃ g ∈ s, aeval (b x) g = 0 := by
+      have h : (F.map mk).eval (mk (a x)) = 0 := by rw [eval_map_apply, aF, map_zero]
+      rw [red, eval_map, ← aeval_def, map_prod] at h
+      exact Finset.prod_eq_zero_iff.mp h
+    choose c hc hcb using factor
+    have uniq (x : R) (g) (hg : g ∈ s) (h : aeval (b x) g = 0) : c x = g := by
+      by_contra ne
+      obtain ⟨u, v, e⟩ := cop _ (hc x) g hg ne
+      have := congrArg (aeval (b x)) e
+      rw [map_add, map_mul, map_mul, hcb, h, mul_zero, mul_zero, add_zero, map_one] at this
+      exact zero_ne_one this
+    -- the fibres have at most, and so exactly, as many elements as the degrees
+    have le (g) (hg : g ∈ s) : (Finset.univ.filter fun x => c x = g).card ≤ g.natDegree := by
+      calc _ ≤ (g.map (algebraMap (ZMod p) ℓ)).roots.toFinset.card := by
+            refine Finset.card_le_card_of_injOn b (fun x hx => ?_) binj.injOn
+            have hx := (Finset.mem_filter.mp hx).2
+            rw [Finset.mem_coe, Multiset.mem_toFinset, mem_roots ((hs g hg).1.map _).ne_zero,
+              IsRoot.def, eval_map, ← aeval_def, ← hx]
+            exact hcb x
+        _ ≤ _ := (Multiset.toFinset_card_le _).trans (card_roots' _)
+        _ = g.natDegree := (hs g hg).1.natDegree_map _
+    have total : Fintype.card R = ∑ g ∈ s, g.natDegree := by
+      rw [← natDegree_prod_of_monic s (fun g => g) fun g hg => (hs g hg).1, ← hfs,
+        hf.natDegree_map, ← hf.natDegree_map (Int.castRingHom ℚ), ← Nat.card_eq_fintype_card,
+        ← card_rootSet_eq_natDegree hdiff split.splits, ← Nat.card_eq_fintype_card]
+      refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
+      rw [mem_rootSet, and_iff_right (hf.map _).ne_zero, aeval_def, aeval_def, eval₂_map]
+      rw [RingHom.ext_int ((algebraMap ℚ L).comp (Int.castRingHom ℚ)) (algebraMap ℤ L)]
+    have sum : ∑ g ∈ s, (Finset.univ.filter fun x => c x = g).card = ∑ g ∈ s, g.natDegree := by
+      rw [← total, ← Finset.card_univ]
+      exact (Finset.card_eq_sum_card_fiberwise fun x _ => hc x).symm
+    have eq := (Finset.sum_eq_sum_iff_of_le le).mp sum
+    rw [parts_of_fibres (rootPerm f σ) s c hc ?_ ?_]
+    · exact Multiset.map_congr rfl eq
+    · intro g hg
+      have : 0 < (Finset.univ.filter fun x => c x = g).card := by
+        rw [eq g hg]; exact (hs g hg).2.natDegree_pos
+      obtain ⟨x, hx⟩ := Finset.card_pos.mp this
+      exact ⟨x, (Finset.mem_filter.mp hx).2⟩
+    · intro x y
+      have pow (k : ℕ) : b ((rootPerm f σ ^ k) x) = b x ^ p ^ k := by
+        induction k with
+        | zero => simp
+        | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply, frob, ih, ← pow_mul, ← pow_succ]
+      constructor
+      · -- the powers of `x ↦ x ^ p` are the Galois group of the residue field
+        intro h
+        have m (x : R) : minpoly (ZMod p) (b x) = c x :=
+          (minpoly.eq_of_irreducible_of_monic (hs _ (hc x)).2 (hcb x) (hs _ (hc x)).1).symm
+        have conj : IsConjRoot (ZMod p) (b y) (b x) := by rw [IsConjRoot, m, m, h]
+        obtain ⟨φ, hφ⟩ := isConjRoot_iff_exists_algEquiv.mp conj
+        obtain ⟨k, hk⟩ := (FiniteField.bijective_frobeniusAlgEquivOfAlgebraic_pow (ZMod p) ℓ).2 φ
+        refine ⟨(k : ℕ), binj ?_⟩
+        rw [zpow_natCast, pow, ← hφ, ← hk, AlgEquiv.coe_pow,
+          FiniteField.coe_frobeniusAlgEquivOfAlgebraic_iterate, ZMod.card]
+      · intro h
+        have step (x : R) : c (rootPerm f σ x) = c x := by
+          apply uniq _ _ (hc x)
+          rw [frob]
+          have := congrArg (· ^ p) (hcb x)
+          rw [zero_pow hp.out.ne_zero] at this
+          rw [← this]
+          have := aeval_algHom_apply (FiniteField.frobeniusAlgHom (ZMod p) ℓ) (b x) (c x)
+          simpa [FiniteField.coe_frobeniusAlgHom, ZMod.card] using this
+        obtain ⟨k, -, hk⟩ := h.exists_pow_eq'
+        rw [← hk]
+        clear hk
+        induction k with
+        | zero => simp
+        | succ k ih => rw [pow_succ', Equiv.Perm.mul_apply, step, ih]
+
+end Arche.Lessons.Frobenius.CycleType

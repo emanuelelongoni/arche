@@ -1,19 +1,14 @@
 import Mathlib
+import Arche.Lessons.Geometric.Heisenberg
+import Arche.Lessons.Geometric.FreeNotAmenable
 
 namespace Arche.Lessons.Geometric.Amenable
+open FreeNotAmenable (loss Amen average subgroup)
 
 open Finset
 open scoped Classical
 noncomputable section
 variable {G H : Type*} [Group G] [Group H]
-
--- Count the sources of edges leaving F. Translation is injective.
-def loss (F : Finset G) (k : G) : ℕ := (F.filter fun x => k*x ∉ F).card
-
-def Amen (G : Type*) [Group G] := ∀ K : Finset G, ∀ ε : ℝ, 0 < ε →
-  ∃ F : Finset G, F.Nonempty ∧ ∀ k ∈ K, (loss F k : ℝ) ≤ ε * F.card
-
-
 
 lemma loss_eq [DecidableEq G] (F : Finset G) (k : G) :
     loss F k = (F.filter fun x => k*x ∉ F).card := by
@@ -61,102 +56,6 @@ lemma integers : Amen Z := by
   rw [Int.card_Icc] at small
   rw [card,mul_comm]
   exact (Nat.cast_le.mpr (show loss F k ≤ m by omega)).trans size.le
-
-lemma average {I : Type*} (K : Finset H) (ε : ℝ) (he : 0 < ε)
-    (am : Amen G) (liftK : H → G)
-    (pieces : ∀ F : Finset G, F.Nonempty → ∃ (J : Finset I) (P : I → Finset H),
-      (∑ i ∈ J, (P i).card) = F.card ∧
-      ∀ k ∈ K, ∑ i ∈ J, loss (P i) k ≤ loss F (liftK k)) :
-    ∃ B : Finset H, B.Nonempty ∧ ∀ k ∈ K, (loss B k : ℝ) ≤ ε * B.card := by
-  by_cases hk : K.Nonempty
-  · have pos : (0 : ℝ) < K.card := by exact_mod_cast card_pos.mpr hk
-    obtain ⟨F,hF,h⟩ := am (K.image liftK) _ (div_pos he pos)
-    obtain ⟨J,P,size,bound⟩ := pieces F hF
-    have total : ∑ i ∈ J, ∑ k ∈ K, (loss (P i) k : ℝ) ≤
-        ∑ i ∈ J, ε * (P i).card := by
-      rw [sum_comm, ← mul_sum, ← Nat.cast_sum, size]
-      calc
-        _ ≤ ∑ _k ∈ K, ε / K.card * F.card := by
-          apply sum_le_sum
-          intro k hK
-          rw [← Nat.cast_sum]
-          exact (Nat.cast_le.mpr (bound k hK)).trans (h _ (mem_image_of_mem _ hK))
-        _ = _ := by rw [sum_const,nsmul_eq_mul]; field_simp
-    obtain ⟨i,hi,hn⟩ : ∃ i ∈ J, (P i).Nonempty := by
-      by_contra! h'
-      have z := sum_eq_zero (s := J) (f := fun i => (P i).card)
-        (fun i hi => card_eq_zero.mpr (h' i hi))
-      exact (card_pos.mpr hF).ne (z.symm.trans size)
-    by_contra! bad
-    apply total.not_gt
-    apply sum_lt_sum
-    · intro j hj
-      by_cases hj' : (P j).Nonempty
-      · obtain ⟨k,hk',hlt⟩ := bad _ hj'
-        exact hlt.le.trans (single_le_sum (f := fun k => (loss (P j) k : ℝ))
-          (fun _ _ => by positivity) hk')
-      · simp [not_nonempty_iff_eq_empty.mp hj',loss]
-    · obtain ⟨k,hk',hlt⟩ := bad _ hn
-      exact ⟨i,hi,hlt.trans_le (single_le_sum (f := fun k => (loss (P i) k : ℝ))
-        (fun _ _ => by positivity) hk')⟩
-  · exact ⟨{1},by simp,fun k h => (hk ⟨k,h⟩).elim⟩
-
--- Choose a representative of every right coset, and translate back.
-lemma subgroup (am : Amen G) (f : H →* G) (hf : Function.Injective f) : Amen H := by
-  let orbit := fun x : G => Set.range fun u : H => f u * x
-  let pick := fun s : Set G => if h : s.Nonempty then h.choose else 1
-  let r := fun x => pick (orbit x)
-  have hr (x : G) : ∃ u, f u * r x = x := by
-    have hrx : r x ∈ orbit x := by
-      have hn : (orbit x).Nonempty := Set.range_nonempty _
-      unfold r pick
-      split
-      · exact Exists.choose_spec _
-      · contradiction
-    obtain ⟨u,hu⟩ := hrx
-    exact ⟨u⁻¹,by rw [← hu,map_inv,inv_mul_cancel_left]⟩
-  choose p hp using hr
-  have stable (k : H) (x : G) : r (f k*x) = r x := by
-    apply congrArg pick
-    ext y
-    constructor
-    · rintro ⟨u,rfl⟩
-      exact ⟨u*k,by dsimp; rw [map_mul,mul_assoc]⟩
-    · rintro ⟨u,rfl⟩
-      exact ⟨u*k⁻¹,by dsimp; rw [map_mul,map_inv]; group⟩
-  intro K ε he
-  apply average (I := G) K ε he am f
-  intro F _
-  let D := fun i => F.filter fun x => r x = i
-  let P := fun i => (D i).image p
-  have back (i : G) {x} (hx : x ∈ D i) : f (p x)*i = x := by
-    rw [← (mem_filter.mp hx).2,hp]
-  refine ⟨F.image r,P,?_,?_⟩
-  · conv => rhs; rw [card_eq_sum_card_fiberwise (f := r) (t := F.image r)
-      (fun x hx => mem_image_of_mem _ hx)]
-    apply sum_congr rfl
-    intro i _
-    apply card_image_iff.mpr
-    intro x hx y hy e
-    exact (back i hx).symm.trans ((congrArg (fun u => f u*i) e).trans (back i hy))
-  · intro k _
-    unfold loss
-    conv => rhs; rw [card_eq_sum_card_fiberwise (f := r) (t := F.image r)
-      (fun x hx => mem_image_of_mem _ (mem_filter.mp hx).1)]
-    apply sum_le_sum
-    intro i _
-    apply card_le_card_of_injOn (fun u => f u*i) _ (fun _ _ _ _ e => hf (mul_right_cancel e))
-    intro u hu
-    obtain ⟨hu,hout⟩ := mem_filter.mp hu
-    obtain ⟨x,hx,rfl⟩ := mem_image.mp hu
-    dsimp only
-    rw [back i hx]
-    obtain ⟨hx,hi⟩ := mem_filter.mp hx
-    refine mem_filter.mpr ⟨mem_filter.mpr ⟨hx,fun h => hout ?_⟩,hi⟩
-    apply mem_image.mpr
-    refine ⟨f k*x,mem_filter.mpr ⟨h,(stable k x).trans hi⟩,hf ?_⟩
-    apply mul_right_cancel (b := r x)
-    rw [← stable k x,hp,stable,map_mul,mul_assoc,hp]
 
 omit [Group H] in
 lemma layers (S : Finset H) (w v : H → ℕ) (n : ℕ) (hw : ∀ q, w q ≤ n) :
@@ -421,125 +320,14 @@ lemma lattice (k : ℕ) : Amen (Fin k → Z) := by
   simp [size] at h
   exact_mod_cast h.trans (Nat.pow_le_pow_left (show 2*n+1 ≤ 3*n by omega) k)
 
--- Standalone upper bound from the cited growth argument.
-end
-noncomputable section
-namespace Heis
--- Coordinates (12,23,13) of an upper unitriangular integer matrix.
-@[ext] structure U where
-  a : ℤ
-  b : ℤ
-  c : ℤ
-
-instance : One U := ⟨⟨0,0,0⟩⟩
-instance : Mul U := ⟨fun p q => ⟨p.a+q.a,p.b+q.b,p.c+q.c+p.a*q.b⟩⟩
-instance : Inv U := ⟨fun p => ⟨-p.a,-p.b,-p.c+p.a*p.b⟩⟩
-lemma product (p q : U) : p*q = ⟨p.a+q.a,p.b+q.b,p.c+q.c+p.a*q.b⟩ := rfl
-lemma inverse (p : U) : p⁻¹ = ⟨-p.a,-p.b,-p.c+p.a*p.b⟩ := rfl
-lemma identityU : (1:U) = ⟨0,0,0⟩ := rfl
-instance : Group U where
-  mul_assoc := by intros; ext <;> simp only [product] <;> ring
-  one_mul := by intros; ext <;> simp only [product,identityU] <;> ring
-  mul_one := by intros; ext <;> simp only [product,identityU] <;> ring
-  inv_mul_cancel := by intros; ext <;> simp only [product,inverse,identityU] <;> ring
-
-def X (a : ℤ) : U := ⟨a,0,0⟩
-def Y (b : ℤ) : U := ⟨0,b,0⟩
-def Z (c : ℤ) : U := ⟨0,0,c⟩
-
-lemma comm (a b : ℤ) : X a * Y b * (X a)⁻¹ * (Y b)⁻¹ = Z (a*b) := by
-  ext <;> simp only [product,inverse,X,Y,Z] <;> ring
-
-lemma decomp (p : U) : Y p.b * X p.a * Z p.c = p := by
-  ext <;> simp only [product,X,Y,Z] <;> ring
-
-lemma powers {G : Type} [Group G] (f : ℤ → G) (zero : f 0 = 1)
-    (add : ∀ i j, f (i+j) = f i * f j) (i : ℤ) : f 1 ^ i = f i := by
-  induction i using Int.induction_on with
-  | zero => simp [zero]
-  | succ i ih => rw [zpow_add,zpow_one,ih,add]
-  | pred i ih =>
-    rw [zpow_sub,zpow_one,ih,eq_comm,eq_mul_inv_iff_mul_eq,← add]
-    congr 1
-    omega
-
-lemma powX (i : ℤ) : X 1 ^ i = X i :=
-  powers X rfl (by intros; ext <;> simp only [product,X] <;> ring) i
-lemma powY (i : ℤ) : Y 1 ^ i = Y i :=
-  powers Y rfl (by intros; ext <;> simp only [product,Y] <;> ring) i
-lemma powZ (i : ℤ) : Z 1 ^ i = Z i :=
-  powers Z rfl (by intros; ext <;> simp only [product,Z] <;> ring) i
-def S : Group.Generators U Bool where
-  val b := if b then X 1 else Y 1
-  closure_eq_top := by
-    let H := Subgroup.closure (Set.range fun b : Bool => if b then X 1 else Y 1)
-    have x : X 1 ∈ H := Subgroup.subset_closure ⟨true,rfl⟩
-    have y : Y 1 ∈ H := Subgroup.subset_closure ⟨false,rfl⟩
-    have z := H.mul_mem (H.mul_mem (H.mul_mem x y) (H.inv_mem x)) (H.inv_mem y)
-    rw [comm,one_mul] at z
-    apply top_unique
-    intro p _
-    change p ∈ H
-    exact decomp p ▸ (by
-      rw [← powY,← powX,← powZ]
-      exact H.mul_mem (H.mul_mem (H.zpow_mem y _) (H.zpow_mem x _)) (H.zpow_mem z _) :
-      Y p.b * X p.a * Z p.c ∈ H)
-
-def box (m : ℕ) : Finset U :=
-  let t (r : ℕ) := Finset.Icc (-(r:ℤ)) (r:ℤ)
-  ((t m) ×ˢ ((t m) ×ˢ (t (m^2)))).map
-    ⟨fun p => ⟨p.1,p.2.1,p.2.2⟩,by rintro ⟨a,b,c⟩ ⟨d,e,f⟩; simp⟩
-
-lemma size (m : ℕ) : (box m).card = (2*m+1)^2*(2*m^2+1) := by
-  have t (r : ℕ) : (Finset.Icc (-(r:ℤ)) (r:ℤ)).card = 2*r+1 := by
-    rw [Int.card_Icc]; omega
-  simp only [box,Finset.card_map,Finset.card_product,t]
-  ring
-
-lemma inBox (m : ℕ) (p : U) : p ∈ box m ↔
-    p.a.natAbs ≤ m ∧ p.b.natAbs ≤ m ∧ p.c.natAbs ≤ m^2 := by
-  obtain ⟨a,b,c⟩ := p
-  have coord (x : ℤ) (r : ℕ) : x ∈ Finset.Icc (-(r:ℤ)) (r:ℤ) ↔ x.natAbs ≤ r := by
-    rw [Finset.mem_Icc]; omega
-  simp only [box,Finset.mem_map,Finset.mem_product,coord]
-  constructor
-  · rintro ⟨⟨d,e,f⟩,h,eq⟩
-    change U.mk d e f = U.mk a b c at eq
-    cases eq
-    exact h
-  · exact fun h => ⟨(a,b,c),h,rfl⟩
-
-def ball (n : ℕ) := {p | S.wordLength p ≤ n}
-
-lemma outside (n : ℕ) : ball n ⊆ ↑(box n) := by
-  intro p hp
-  obtain ⟨w,hl,rfl⟩ := (S.wordLength_le_iff p).mp hp
-  clear hp
-  rw [Finset.mem_coe,inBox]
-  induction w using List.reverseRecOn generalizing n with
-  | nil => simp [identityU]
-  | append_singleton w a ih =>
-    simp only [List.length_append,List.length_singleton] at hl
-    obtain ⟨ha,hb,hc⟩ := ih w.length le_rfl
-    have sq : w.length^2 + w.length ≤ n^2 := by nlinarith
-    obtain ⟨i,b⟩ := a
-    rw [S.wordProd_append,S.wordProd_singleton]
-    have x : S.val true = X 1 := rfl
-    have y : S.val false = Y 1 := rfl
-    cases i <;> cases b <;>
-      simp [x,y,product,inverse,X,Y] <;> omega
-
-
-end Heis
-
-lemma heisenberg : Amen Heis.U := by
-  apply slowAmen Heis.S
+lemma heisenberg : Amen Heisenberg.U := by
+  apply slowAmen Heisenberg.S
   apply polynomial _ 27 4
   intro n hn
-  have h : ball Heis.S n ⊆ Heis.box n :=
-    fun p hp => Heis.outside n ((inside _ _ _).mp hp)
+  have h : ball Heisenberg.S n ⊆ Heisenberg.box n :=
+    fun p hp => Heisenberg.outside n ((inside _ _ _).mp hp)
   have size := card_le_card h
-  rw [Heis.size] at size
+  rw [Heisenberg.size] at size
   have b : (2*n+1)^2*(2*n^2+1) ≤ 27*n^4 := by
     calc
       _ ≤ (3*n)^2*(3*n^2) := Nat.mul_le_mul (Nat.pow_le_pow_left (by omega) _)
@@ -557,7 +345,7 @@ theorem closure :
     (∀ (A J : Type) [Group A] [Finite J] (P : Group.Generators A J),
       (Slow P → Amen A) ∧ (∀ C d : ℝ, (∀ n : ℕ, 1 ≤ n →
         ((ball P n).card : ℝ) ≤ C*(n:ℝ)^d) → Amen A)) ∧
-    (∀ k : ℕ, Amen (Fin k → Z)) ∧ Amen Heis.U :=
+    (∀ k : ℕ, Amen (Fin k → Z)) ∧ Amen Heisenberg.U :=
   ⟨fun _ _ _ => finiteGroup,integers,fun _ _ h B => subgroup h B.subtype B.subtype_injective,
     fun _ _ _ _ => quotient,fun _ _ N _ => extension N,
     fun _ _ _ _ P => ⟨slowAmen P,fun C d h => slowAmen P (polynomialReal P C d h)⟩,

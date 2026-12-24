@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $T$ is defined and $\|T\|\le\|k\|_2$. By [[ana.measure.fubini]] $\int|k(s,t)|^2dt<\infty$ for almost all $s$. For these $s$ $|(Tf)(s)|^2\le\int|k(s,t)|^2dt\cdot\|f\|^2$. Integrate over $s$.
+  *Step 1.* $T$ is defined and $\|T\|\le\|k\|_2$. By the inequality of Cauchy and Schwarz $k(s,t)f(t)$ is integrable on the square. So by [[ana.measure.fubini]] $(Tf)(s)$ is defined for almost all $s$ and is a measurable function of $s$. By the same theorem $\int|k(s,t)|^2dt<\infty$ for almost all $s$. For these $s$ $|(Tf)(s)|^2\le\int|k(s,t)|^2dt\cdot\|f\|^2$. Integrate over $s$.
 
   *Step 2.* $T$ is compact. By [[ana.measure.continuous-dense]] there is a continuous $k_1$ with $\|k-k_1\|_2\le\varepsilon$. As $k_1$ is uniformly continuous, one can divide the square into small equal squares such that $|k_1-k_2|\le\varepsilon$, where $k_2$ is constant on each small square. The operator of $k_2$ has an image in the space of the functions that are constant on finitely many intervals. By the first step it differs from $T$ by at most $2\varepsilon$ in the norm. Use [[ana.hilbert.compact]].
 
@@ -28,6 +28,9 @@ requires:
 - atom: ana.measure.continuous-dense
   capability: apply
   reason: Approximate the kernel by continuous ones.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Pass from operators of finite rank to their limits.
 parts:
 - id: idea
   title: The idea
@@ -48,3 +51,13 @@ steps:
   title: Self-adjoint
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/IntegralOperators.lean
+  declaration: Arche.Lessons.HilbertSpaces.IntegralOperators.integralOperators
+  scope: 'For k in L² of the square with real or complex values there is a bounded T on L²([0,1]), a space of classes
+    of functions, with (Tf)(s) = ∫ k(s,t) f(t) dt for almost all s and every representative of k, where the integral
+    exists for almost all s; ‖T‖ ≤ ‖k‖₂; T is compact in the sense of ana.hilbert.compact; and ⟨Tf,g⟩ = ⟨f,Tg⟩ if
+    k(t,s) is the conjugate of k(s,t) almost everywhere. The three steps of the text are followed: Tonelli and Cauchy–Schwarz
+    for almost all s (in KernelOperator.lean), a continuous kernel and a kernel constant on equal small squares
+    whose operator has its image in a space of step functions, and Fubini''s theorem. The density of the continuous
+    functions is Mathlib''s, since the certificate of ana.measure.continuous-dense is for complex values only.'

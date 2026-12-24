@@ -44,3 +44,15 @@ hypotheses:
 - hypothesis: Products of compact spaces are compact.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/CompactSpaces/TychonoffChoice.lean
+  declaration: Arche.Lessons.CompactSpaces.TychonoffChoice.kelley
+  scope: 'The statement is about set theory without choice, so the proof does not use Lean''s Classical.choice:
+    #print axioms reports propext only, and the file fails to compile if this changes. Tychonoff''s theorem for
+    all families of compact spaces is a hypothesis, with compactness (open covers) and the product topology (finite
+    boxes) defined without choice; tychonoff_iff shows that this hypothesis is Mathlib''s form of the theorem. A
+    second hypothesis, that every proposition has a truth value, stands for the classical logic and the definitions
+    by cases that ZF has without choice; Lean has them only through Classical.choice. The steps follow the prose
+    (Kelley): Y_i = X_i with one more point, its four open sets, X_i closed, and a common point of the closed sets
+    C_i. The additional point is a new symbol and not the set X_i, and the part of top.tube.fip that is used is
+    proved again without choice.'

@@ -23,6 +23,15 @@ source:
 references: []
 proves: top.haar.su-two
 requires:
+- atom: top.haar.mean
+  capability: apply
+  reason: Recognise the mean over the sphere as the invariant mean of the group.
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: See that a linear map that preserves lengths preserves the measure on the sphere.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Conjugate a matrix of the group to a diagonal one.
 - atom: ana.lebesgue.polar
   capability: apply
   reason: Integrate over the unit sphere.
@@ -52,3 +61,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Haar/SuTwo.lean
+  declaration: Arche.Lessons.Haar.SuTwo.suTwo
+  scope: 'The whole statement for the matrix group SU(2) (helpers SuTwoModel.lean, SuTwoMean.lean, SuTwoForms.lean):
+    its matrices in coordinates, class functions determined on [0,π], (a) Weyl''s formula for every functional with
+    the properties of the mean, (b) the action on homogeneous polynomials, irreducibility, dimension n+1, the character
+    as a sum and as a quotient of sines with its values and limits at 0 and π, (c) every irreducible representation
+    is isomorphic to exactly one V_n. As in the proof: the normalised sphere integral is the invariant mean, the
+    ball integral is computed by polar coordinates in R^4 and in R^3 and the plane, irreducibility follows from
+    the mean of the squared character, and completeness from the vanishing Fourier coefficients of χ(θ) sin θ.'

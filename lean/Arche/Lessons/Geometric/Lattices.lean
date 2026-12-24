@@ -1,37 +1,8 @@
 import Mathlib
+import Arche.Lessons.Geometric.Growth
 
 namespace Arche.Lessons.Geometric.Lattices
-
-abbrev L (k : ℕ) := Fin k → ℤ
-def len {k : ℕ} (x : L k) := ∑ i, (x i).natAbs
-def cube (k n : ℕ) : Finset (L k) :=
-  Fintype.piFinset fun _ => Finset.Icc (-(n:ℤ)) (n:ℤ)
-
-lemma cubeSize (k n : ℕ) : (cube k n).card = (2*n+1)^k := by
-  simp [cube,Fintype.card_piFinset,Int.card_Icc]
-  congr 1
-  omega
-
-lemma cubeMem {k n : ℕ} {x : L k} : x ∈ cube k n ↔ ∀ i, (x i).natAbs ≤ n := by
-  simp only [cube,Fintype.mem_piFinset,Finset.mem_Icc]
-  exact forall_congr' fun i => by omega
-
-lemma outer {k n : ℕ} {x : L k} (h : len x ≤ n) : x ∈ cube k n :=
-  cubeMem.mpr fun i => (Finset.single_le_sum (f := fun j => (x j).natAbs)
-    (fun _ _ => Nat.zero_le _) (Finset.mem_univ i)).trans h
-
-lemma bounds (k n : ℕ) (_hk : 1 ≤ k) :
-    (2*(n/k)+1)^k ≤ {x : L k | len x ≤ n}.ncard ∧
-    {x : L k | len x ≤ n}.ncard ≤ (2*n+1)^k := by
-  have sub : {x : L k | len x ≤ n} ⊆ ↑(cube k n) := fun _ h => outer h
-  have small : (cube k (n/k) : Set (L k)) ⊆ {x | len x ≤ n} := by
-    intro x hx
-    have h := Finset.sum_le_sum (s := Finset.univ) fun i _ => cubeMem.mp hx i
-    change len x ≤ n
-    exact h.trans (by simpa using Nat.mul_div_le n k)
-  rw [← cubeSize,← cubeSize,← Set.ncard_coe_finset,← Set.ncard_coe_finset]
-  exact ⟨Set.ncard_le_ncard small ((Finset.finite_toSet _).subset sub),
-    Set.ncard_le_ncard sub (Finset.finite_toSet _)⟩
+open Growth (L len cube outer bounds)
 
 variable {A B : Type} [AddGroup A] [AddGroup B]
 

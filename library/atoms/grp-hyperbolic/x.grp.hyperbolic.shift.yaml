@@ -1,0 +1,29 @@
+id: x.grp.hyperbolic.shift
+kind: problem
+cluster: grp-hyperbolic
+status: draft
+title: How fast is the move from pole to pole
+gist: In a free group one can see the points at infinity and calculate how many steps are needed.
+body: |-
+  Let $F$ be the free group with the basis $a,b$, with the word metric of this basis, and $g=aba^{-1}$.
+
+  (a) Which infinite reduced words are $g^+$ and $g^-$? What is $(\xi|\eta)$ for two infinite reduced words?
+
+  (b) Let $r\ge2$ be an integer. Find the least $N$ with the property in part (b) of [[grp.hyperbolic.north-south]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.north-south
+  capability: read
+  reason: Know what the powers of an element do at infinity.
+- atom: grp.hyperbolic.free
+  capability: read
+  reason: Know the boundary of a free group.
+exercises:
+- atom: grp.hyperbolic.north-south
+  capability: apply
+cue: named
+difficulty:
+- idea

@@ -16,6 +16,7 @@ import argparse
 import re
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -71,11 +72,12 @@ def problems(certificates: list[list[str]], named: frozenset[str] = frozenset())
     r = lean("lake", "build", *map(module, files))
     if r.returncode:
         return ["the build fails", (r.stdout + r.stderr)[-3000:]]
-    check = ROOT / "build/axioms.lean"
-    check.parent.mkdir(exist_ok=True)
-    check.write_text("".join(f"import {module(f)}\n" for f in files)
-                     + "".join(f"#print axioms {r[2]}\n" for r in certificates), encoding="utf-8")
-    r = lean("lake", "env", "lean", str(check))
+    # a file of its own for each run, so that two runs at once do not read each other's answers
+    with tempfile.TemporaryDirectory() as folder:
+        check = Path(folder) / "axioms.lean"
+        check.write_text("".join(f"import {module(f)}\n" for f in files)
+                         + "".join(f"#print axioms {r[2]}\n" for r in certificates), encoding="utf-8")
+        r = lean("lake", "env", "lean", str(check))
     out = r.stdout + r.stderr
     used = {x.strip() for m in re.findall(r"depends on axioms: \[([^\]]*)\]", out, re.S) for x in m.split(",")}
     answers = len(re.findall(r"depends on axioms|does not depend on any axioms", out))

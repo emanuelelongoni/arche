@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* The limit is $\frac1{|G|}$. The restriction $(\mathbb Z/n)^\times\to G$, $a\mapsto\sigma_a|_L$, is a surjective homomorphism. So exactly $\frac{\varphi(n)}{|G|}$ residues belong to $\sigma$. By [[nt.analytic.dirichlet]] each contributes $\frac1{\varphi(n)}\ln\frac1{s-1}+O(1)$. The finitely many primes that divide $n$ do not matter.
 
-  *Step 3.* The statement on squares holds. Write $d=d'k^2$ with $d'$ as in [[nt.frobenius.quadratic]]. The number $d$ is a square modulo an odd prime $p\nmid d$ exactly if $\operatorname{Fr}_p=1$ in $\mathbb Q(\sqrt{d'})$. $\blacksquare$
+  *Step 3.* The statement on squares holds. Write $d=d'k^2$ with $d'$ as in [[nt.frobenius.quadratic]]. By part (a) there $\mathbb Q(\sqrt{d'})$ is contained in a cyclotomic field. For an odd prime $p\nmid d$ we have $\operatorname{Fr}_p(\sqrt{d'})\equiv(\sqrt{d'})^p\equiv\bigl(\frac{d'}p\bigr)\sqrt{d'}$ modulo a prime ideal above $p$, by [[nt.reciprocity.euler-criterion]]. So $d$ is a square modulo $p$ exactly if $\operatorname{Fr}_p=1$ in $\mathbb Q(\sqrt{d'})$. By the second step these primes have the density $\frac12$, since the group has two elements. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -31,6 +31,15 @@ requires:
 - atom: nt.frobenius.cyclotomic
   capability: apply
   reason: Express the Frobenius element by a residue.
+- atom: nt.frobenius.element
+  capability: apply
+  reason: Restrict the Frobenius element to the smaller field.
+- atom: nt.frobenius.quadratic
+  capability: apply
+  reason: Place a quadratic field in a cyclotomic one.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Read off from the Frobenius element whether $d$ is a square.
 parts:
 - id: idea
   title: The idea
@@ -50,3 +59,11 @@ steps:
   title: Squares
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Frobenius/Density.lean
+  declaration: Arche.Lessons.Frobenius.Density.density
+  scope: 'For a Galois field L embedded in a cyclotomic field: the density 1/|G| for each element of the group,
+    infinitely many completely split primes, and density 1/2 of the primes modulo which a nonsquare integer d is
+    a square, by counting the residues that restrict to a given element. The cited theorem of Dirichlet, with its
+    bounded error term, is derived in the same file from Mathlib''s nonvanishing of L(1, χ) and the residue of the
+    principal L-function; the theorem of Chebotarev, which the atom only mentions, is not formalised.'

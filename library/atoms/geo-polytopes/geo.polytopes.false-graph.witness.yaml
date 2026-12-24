@@ -10,7 +10,7 @@ body: |-
 
   *What is true*
 
-  For simple polytopes the graph determines everything. The simplex of dimension $5$ is simple, but the cyclic polytope is not: it has $5$ edges at each vertex in dimension $4$. In dimension $3$ the graph determines the faces of every polytope, by a theorem of Whitney.
+  Among simple polytopes the graph determines which sets of vertices belong to faces, by [[geo.polytopes.kalai]]. The simplex of dimension $5$ is simple, but the cyclic polytope is not: it has $5$ edges at each vertex in dimension $4$. In dimension $3$ the graph determines the faces of every polytope, by a theorem of Whitney.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -23,6 +23,19 @@ requires:
 - atom: geo.polytopes.cyclic
   capability: apply
   reason: Find a polytope in dimension four with all possible edges.
+- atom: geo.polytopes.kalai
+  capability: state
+  reason: Say for which polytopes the graph does determine the faces.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Polytopes/FalseGraph.lean
+  declaration: Arche.Lessons.Polytopes.FalseGraph.falseGraph
+  scope: 'The hull of 0, e_1, ..., e_5 in dimension 5 and the cyclic polytope with d = 4 and n = 6 have dimensions
+    5 and 4 and six vertices each, any two vertices are joined by an edge in both, and their graphs of vertices
+    and edges are isomorphic, so the claim is false. Same route: subsets of the vertices of a simplex span faces,
+    and the second polytope comes from the certificate of geo.polytopes.cyclic. Of the part "What is true" the certificate
+    contains that the simplex is simple and that the cyclic polytope has 5 edges at each vertex and is not simple;
+    the theorem for simple polytopes is geo.polytopes.kalai, and Whitney''s theorem for dimension 3 is quoted there
+    and not formalised.'

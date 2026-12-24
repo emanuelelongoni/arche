@@ -1,0 +1,31 @@
+id: dev.lin.systems.how-many-solutions.check-04
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.read-off
+capability: apply
+form: table
+question: |-
+  Consider the reduced system
+  $$x_1 + 2x_2 + 3x_4 = 5, \qquad x_3 - x_4 = 2, \qquad 0 = 0$$
+  for the four unknowns $x_1, x_2, x_3, x_4$. Say how many unknowns are free, and find the solution with $x_2 = 1$ and $x_4 = 1$.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "Free unknowns"
+    answers: [2]
+  - label: "$x_1$ in this solution"
+    answers: [0]
+  - label: "$x_3$ in this solution"
+    answers: [3]
+explanation: |-
+  The pivots belong to $x_1$ and $x_3$. The other two unknowns, $x_2$ and $x_4$, are free. For $x_2 = x_4 = 1$ the first equation gives $x_1 = 5 - 2 - 3 = 0$ and the second gives $x_3 = 2 + 1 = 3$.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check04.lean
+  declaration: Arche.Developments.LinearSystems.Check04.certificate
+  scope: >-
+    Over every field the matrix of the system is reduced, and exactly the two columns of the second and the
+    fourth unknown have no pivot. The only solution in which both are 1 is (0, 1, 3, 1), and every choice of the
+    two gives exactly one solution.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

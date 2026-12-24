@@ -21,6 +21,12 @@ source:
 references: []
 proves: top.haar.circle
 requires:
+- atom: top.haar.mean
+  capability: apply
+  reason: Recognise the integral over one turn as the invariant mean by its three properties.
+- atom: top.haar.peter-weyl
+  capability: apply
+  reason: Turn the list of the irreducible representations into statements on uniform limits and on $L^2$.
 - atom: ring.noncomm.schur
   capability: apply
   reason: See that irreducible representations of a commutative group have dimension one.
@@ -44,3 +50,12 @@ steps:
   title: The representations
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Haar/Circle.lean
+  declaration: Arche.Lessons.Haar.Circle.circle
+  scope: 'The whole statement for the multiplicative circle group: every normalised, positive, invariant functional
+    is the integral over one turn; the powers are irreducible and pairwise not isomorphic; every irreducible representation
+    has dimension 1 and is isomorphic to a power; the powers span a dense subspace of the continuous functions and
+    are an orthonormal basis of L² for the Haar probability measure. As in the prose: the certified uniqueness of
+    the mean, the certified lemma of Schur, |ρ| = 1 from bounded powers, the certified orthogonality and Fourier
+    uniqueness against a further representation, and the certified theorem of Peter and Weyl for the last claims.'

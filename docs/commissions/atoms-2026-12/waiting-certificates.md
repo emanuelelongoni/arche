@@ -1,0 +1,30 @@
+# Proofs that still need a Lean certificate
+
+Written on 23 December 2026, when this work moved to a cloud session. It covers the families whose certificates were not given to a cloud ticket. Certify them as sections 5 and 6 of [cloud.md](cloud.md) say. An atom is done when it has a `lean:` entry, so check that first. Some of the proofs under "Begun, not finished" are also in a cloud ticket: look for a claim on GitHub before you start one.
+
+## Begun, not finished
+
+The branch `claude/unfinished-certificates` has the files of these attempts as they were left. Some contain only the first steps, and none is a certificate. A second attempt may start from them. TauCeti has material on the trefoil, SU(2) and Specht modules: use `tools/lean_search.py`.
+
+| Job | Folder | Atoms |
+|---|---|---|
+| T66b | TableauxAndPaths | `comb.tableaux.hook.proof-by-a-recursion`, `comb.tableaux.hook.proof-by-a-random-walk`, `comb.tableaux.paths.proof`, `comb.tableaux.schur.proof`, `comb.tableaux.jacobi-trudi.proof` |
+| T79a | Surfaces | `geo.surfaces.curvature.proof`, `geo.surfaces.egregium.proof`, `geo.surfaces.false-isometric.witness`, `geo.surfaces.geodesics.proof`, `x.geo.surfaces.flight.solution` |
+| T79b | Surfaces | `geo.surfaces.girard.proof`, `geo.surfaces.polyhedra.proof`, `geo.surfaces.gauss-bonnet.proof`, `geo.surfaces.minimal.proof` |
+| T82c | LebesgueMeasure | `ana.lebesgue.monotone.proof`, `ana.lebesgue.absolutely-continuous.proof`, `ana.lebesgue.brunn-minkowski.proof`, `ana.lebesgue.isoperimetric.proof` |
+| T84b | Elliptic | `ana.elliptic.addition.proof-by-a-line`, `ana.elliptic.addition.proof-by-poles`, `ana.elliptic.curve.proof`, `ana.elliptic.sigma.proof` |
+| T85a | EllipticCurves | `nt.elliptic.group.proof`, `nt.elliptic.reduction.proof`, `nt.elliptic.torsion.proof`, `nt.elliptic.singular.proof` |
+| T85b | EllipticCurves | `nt.elliptic.descent.proof`, `nt.elliptic.height.proof`, `nt.elliptic.mordell.proof` |
+| T85c | EllipticCurves | `x.nt.elliptic.four-points.solution` |
+| T86b | ModularForms | `nt.modforms.j.proof`, `nt.modforms.valence.proof`, `nt.modforms.hecke.proof` |
+| T86c | ModularForms | `nt.modforms.theta-lattices.proof`, `nt.modforms.e8.proof`, `nt.modforms.four-squares.proof` |
+| T87a | AnalyticPrimes | `nt.analytic.newman.proof` |
+| T87b | AnalyticPrimes | `nt.analytic.theta-integral.proof`, `nt.analytic.prime-number-theorem.proof`, `nt.analytic.false-density.witness`, `x.nt.analytic.first-digits.solution` |
+| T87c | AnalyticPrimes | `nt.analytic.l-one.proof-by-all-characters`, `nt.analytic.l-one.proof-by-counting-divisors`, `nt.analytic.dirichlet.proof`, `x.nt.analytic.lonely-primes.solution` |
+| T88b | Additive | `nt.additive.increment.proof`, `nt.additive.roth.proof`, `nt.additive.brun.proof` |
+| T92b | Pde | `ana.pde.perron.proof`, `ana.pde.weyl-lemma.proof`, `ana.pde.heat-kernel.proof` |
+| T92c | Pde | `ana.pde.eigenvalues.proof` |
+| T94a | Complexity | `logic.complexity.np-facts.proof`, `logic.complexity.hierarchy.proof`, `logic.complexity.cook-levin.proof`, `logic.complexity.three-sat.proof`, `logic.complexity.graphs.proof`, `logic.complexity.subset-sum.proof`, `logic.complexity.false-search.witness`, `x.logic.complexity.two-sat.solution` |
+| T94b | Complexity | `logic.complexity.savitch.proof`, `logic.complexity.immerman.proof`, `logic.complexity.strassen.proof`, `logic.complexity.polynomials.proof`, `logic.complexity.miller-rabin.proof`, `logic.complexity.oracles.proof` |
+| T96a | Knots | `top.knots.trefoil.proof`, `top.knots.linking.proof`, `top.knots.false-linking.witness`, `top.knots.unknotting.proof` |
+| T96b | Knots | `top.knots.bracket.proof`, `top.knots.jones.proof`, `top.knots.two-trefoils.proof`, `top.knots.trefoil.proof-by-polynomial`, `top.knots.alternating.proof`, `x.top.knots.hopf.solution` |

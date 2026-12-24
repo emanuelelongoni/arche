@@ -1,50 +1,18 @@
 import Mathlib
+import Arche.Lessons.Characters.Integers
+import Arche.Lessons.Characters.Shared
 
 noncomputable section
 namespace Arche.Lessons.Characters.CentralCharacter
 open Representation Finset Module
 open scoped Classical
-
-lemma integralEigen {I : Type*} [Fintype I] (M : Matrix I I ℤ) (v : I → ℂ)
-    (a : ℂ) (hv : v ≠ 0) (h : ∀ i, ∑ j, (M i j : ℂ) * v j = a * v i) :
-    IsIntegral ℤ a := by
-  let L := (M.map (algebraMap ℤ ℂ)).toLin'
-  have he : End.HasEigenvector L a v := by
-    refine ⟨End.mem_eigenspace_iff.mpr ?_, hv⟩
-    ext i : 1
-    simpa [L, Matrix.mulVec, dotProduct] using h i
-  have hr := (End.hasEigenvalue_iff_isRoot_charpoly L a).mp (End.hasEigenvalue_of_hasEigenvector he)
-  refine ⟨M.charpoly, M.charpoly_monic, ?_⟩
-  rw [← Polynomial.eval_map, ← Matrix.charpoly_map,
-    ← Matrix.charpoly_toLin']
-  exact hr
+open Shared (cl rep rep_eq conjMk same z deg_ne)
+open Integers (integralEigen)
 
 variable {G V : Type*} [Group G] [Fintype G] [AddCommGroup V] [Module ℂ V]
   [FiniteDimensional ℂ V] (ρ : Representation ℂ G V) [IsIrreducible ρ]
 
-def cl (C : ConjClasses G) := univ.filter fun g => ConjClasses.mk g = C
-def rep (C : ConjClasses G) : G := (ConjClasses.mk_surjective C).choose
-omit [Fintype G] in
-lemma rep_eq (C : ConjClasses G) : ConjClasses.mk (rep C) = C :=
-  (ConjClasses.mk_surjective C).choose_spec
-omit [Fintype G] in
-lemma conjMk (h x : G) : ConjClasses.mk (h*x*h⁻¹) = ConjClasses.mk x :=
-  (ConjClasses.mk_eq_mk_iff_isConj.mpr (isConj_iff.mpr ⟨h,rfl⟩)).symm
-
-omit [Fintype G] [FiniteDimensional ℂ V] [IsIrreducible ρ] in
-lemma same (x y : G) (h : ConjClasses.mk x = ConjClasses.mk y) :
-    ρ.character x = ρ.character y := by
-  obtain ⟨g,rfl⟩ := isConj_iff.mp (ConjClasses.mk_eq_mk_iff_isConj.mp h)
-  exact (ρ.char_conj x g).symm
-
-def z (C : ConjClasses G) := ∑ x ∈ cl C, ρ x
 def ω (C : ConjClasses G) := (cl C).card * ρ.character (rep C) / ρ.character 1
-
-omit [Fintype G] in
-lemma deg_ne : ρ.character 1 ≠ 0 := by
-  have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ G) ρ.asModule
-  rw [char_one]
-  exact_mod_cast finrank_pos.ne'
 
 lemma scalar (C : ConjClasses G) : z ρ C = ω ρ C • (1 : End ℂ V) := by
   have comm (g : G) : z ρ C * ρ g = ρ g * z ρ C := by

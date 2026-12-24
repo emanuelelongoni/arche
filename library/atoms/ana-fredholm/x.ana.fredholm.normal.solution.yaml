@@ -1,0 +1,51 @@
+id: x.ana.fredholm.normal.solution
+kind: solution
+cluster: ana-fredholm
+status: draft
+title: Map the kernel to the missing part of the image
+gist: Equal finite dimensions allow a bijection between the two defects, and a normal operator has the kernel of
+  its adjoint.
+body: |-
+  *The answer*
+
+  (a) The statement holds, and $F$ can be chosen with the rank $\dim\ker T$. (b) No, because a normal Fredholm operator has the index $0$ and the shift has the index $-1$.
+
+  *The argument*
+
+  (a) If $T+F$ is invertible, its index is $0$. As $F$ is compact, $\operatorname{ind}T=0$ by [[ana.fredholm.perturbation]] (a).
+
+  Conversely, let $\operatorname{ind}T=0$. By [[ana.fredholm.atkinson]] $TH$ is closed. Let $W$ be its perpendicular complement. Then $\dim W=\dim H/TH=\dim\ker T$. Choose a bijective linear map $J:\ker T\to W$, and let $F=JP$ with the perpendicular projection $P$ to $\ker T$. Its image is $W$, so its rank is $\dim\ker T$. Let $(T+F)x=0$. Then $Tx=-Fx$ is in $TH\cap W=0$. So $x\in\ker T$ and $JPx=Jx=0$, and $x=0$. So $T+F$ is injective. It is surjective: let $y=Tu+w$ with $w\in W$. We may choose $u$ perpendicular to $\ker T$. For $x=u+J^{-1}w$ we get $(T+F)x=Tu+w=y$. By [[ana.measure.open-mapping]] $T+F$ is invertible.
+
+  (b) The shift is injective, and its image has the codimension $1$. So it is a Fredholm operator of index $-1$. Suppose that $S=N+K$ with a normal $N$ and a compact $K$. By [[ana.fredholm.perturbation]] (a) $N=S-K$ is a Fredholm operator of index $-1$. For all $x$ we have
+  $$\|Nx\|^2=\langle N^*Nx,x\rangle=\langle NN^*x,x\rangle=\|N^*x\|^2.$$
+  So $\ker N=\ker N^*$. By [[ana.fredholm.index]] (b) $\operatorname{ind}N=\dim\ker N-\dim\ker N^*=0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.fredholm.normal
+requires:
+- atom: ana.fredholm.perturbation
+  capability: apply
+  reason: Use that compact perturbations keep the index.
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Know that the image is closed.
+- atom: ana.fredholm.index
+  capability: apply
+  reason: Express the index by the kernels of the operator and its adjoint.
+- atom: ana.measure.open-mapping
+  capability: apply
+  reason: Show that a bijective operator is invertible.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Normal.lean
+  declaration: Arche.Lessons.FredholmOperators.Normal.solution
+  scope: Both parts. In (a) the operator F = JP of the text is built from a bijection of the kernel onto the complement
+    of the image, and its rank is dim ker T. In (b) the shift is given by its components numbered from zero; it
+    is the operator T_0 of the certified file FalseStrong.lean, where its index -1 is computed, and a normal Fredholm
+    operator has the index 0 because it has the kernel of its adjoint.

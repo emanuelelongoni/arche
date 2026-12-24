@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The function $f$ can be uniformly approximated on $K$ by combinations of functions $\frac1{w-z}$ with $w\notin K$. Cover the plane by a grid of closed squares that are so small that each square which meets $K$ lies in the domain $U$ of $f$. Let $Q_1,\ldots,Q_m$ be the squares that meet $K$. If $z$ lies in the interior of $Q_j$, whether it belongs to $K$ or not, then
   $$f(z)=\frac1{2\pi i}\sum_{i=1}^m\int_{\partial Q_i}\frac{f(w)}{w-z}dw.$$
-  For $i\ne j$ the integral is $0$ by [[ana.complex.goursat]], since a square consists of two triangles. For $i=j$ the function $\frac{f(w)-f(z)}{w-z}$ has a holomorphic extension to $w=z$ by [[ana.complex.removable]], so its integral along $\partial Q_j$ is $0$ too. What remains is $f(z)\int_{\partial Q_j}\frac{dw}{w-z}$. Along each side a logarithm of $w-z$ is a primitive. Its real part returns to the same value after one turn, and its imaginary part, the angle, has grown by $2\pi$. So this integral is $2\pi i$. A side that belongs to two of the squares appears twice in opposite directions. The sides that are left do not meet $K$, because otherwise both neighbours would be among the $Q_i$. So the formula with the remaining sides $\Gamma$ holds for all $z$ in the interior of a square. Each $z\in K$ lies in some $Q_j$ and not on $\Gamma$, and it is a limit of points in the interior of $Q_j$. Both sides are continuous there, so the formula holds for $z$. The function $\frac{f(w)}{w-z}$ is uniformly continuous for $w\in\Gamma$, $z\in K$. So the integral is a uniform limit of finite sums over points $w\in\Gamma$.
+  For $i\ne j$ the integral is $0$ by [[ana.complex.goursat]], since a square consists of two triangles. For $i=j$ the function $\frac{f(w)-f(z)}{w-z}$ has a holomorphic extension to $w=z$ by [[ana.complex.removable]], so its integral along $\partial Q_j$ is $0$ too. What remains is $f(z)\int_{\partial Q_j}\frac{dw}{w-z}$. Along each side a logarithm of $w-z$ is a primitive. Its real part returns to the same value after one turn, and its imaginary part, the angle, has grown by $2\pi$. So this integral is $2\pi i$. A side that belongs to two of the squares appears twice in opposite directions. The sides that are left do not meet $K$, because otherwise both neighbours would be among the $Q_i$. So the formula with the remaining sides $\Gamma$ holds for all $z$ in the interior of one of the squares $Q_j$. Each $z\in K$ lies in some $Q_j$ and not on $\Gamma$, and it is a limit of points in the interior of $Q_j$. Both sides are continuous there, so the formula holds for $z$. The function $\frac{f(w)}{w-z}$ is uniformly continuous for $w\in\Gamma$, $z\in K$. So the integral is a uniform limit of finite sums over points $w\in\Gamma$.
 
-  *Step 2.* For each $w\notin K$ the function $\frac1{w-z}$ is a uniform limit of polynomials on $K$. Let $W$ be the set of all $w\notin K$ for which this is true. If $K$ lies in the disc $|z|\le R$ and $|w|>R$, then $\frac1{w-z}=\sum\frac{z^k}{w^{k+1}}$ converges uniformly. So $w\in W$. Let $w\in W$, let $d$ be the distance of $w$ from $K$, and $|w'-w|<\frac d2$. Then
+  *Step 2.* For each $w\notin K$ the function $\frac1{w-z}$ is a uniform limit of polynomials on $K$. We may assume that $K$ is not empty. Let $W$ be the set of all $w\notin K$ for which this is true. If $K$ lies in the disc $|z|\le R$ and $|w|>R$, then $\frac1{w-z}=\sum\frac{z^k}{w^{k+1}}$ converges uniformly. So $w\in W$. Let $w\in W$, let $d$ be the distance of $w$ from $K$, and $|w'-w|<\frac d2$. Then
   $$\frac1{w'-z}=\sum_{k\ge0}\frac{(w-w')^k}{(w-z)^{k+1}}$$
   converges uniformly on $K$. Sums and products of uniform limits of polynomials on $K$ are such limits. So $w'\in W$. This shows that $W$ is open. It is also closed in $\mathbb C\setminus K$: if $w'\notin K$ is a limit of points of $W$, there is $w\in W$ with $|w-w'|<\frac{d'}3$, where $d'$ is the distance of $w'$ from $K$, and then $d\ge\frac{2d'}3$, so $|w-w'|<\frac d2$. As $\mathbb C\setminus K$ is connected, $W=\mathbb C\setminus K$.
 
@@ -55,3 +55,13 @@ hypotheses:
 - hypothesis: The complement of $K$ is connected.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Conformal/Runge.lean
+  declaration: Arche.Lessons.Conformal.Runge.runge
+  scope: 'The whole statement for every compact K (also empty) with connected complement, every open U that contains
+    K and every f holomorphic on U. Step 1 is the theorem simple with the files SquareCauchy and GridCauchy: a grid
+    of closed squares, Goursat''s theorem for the two triangles of a square, the holomorphic extension of the quotient
+    of differences, 2πi from a logarithm along each side, the cancellation of the sides that belong to two of the
+    squares, the limit from the interior of a square to a point of K, and finite sums from uniform continuity. Step
+    2 is the file MovingPoles: the set W is not empty, open, and closed in the complement of K, with the two geometric
+    series. Step 3 joins them.'

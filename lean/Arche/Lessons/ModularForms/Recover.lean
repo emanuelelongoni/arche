@@ -37,7 +37,7 @@ lemma secondOrder (z : ℂ) (hz : z ∉ L.lattice) (hn : ℘'[L] z ≠ 0) :
     ((L.analyticOnNhd_derivWeierstrassP z hz).differentiableAt).hasDerivAt
   have e : (fun w => ℘'[L] w ^ 2) =ᶠ[𝓝 z]
       fun w => 4 * ℘[L] w ^ 3 - L.g₂ * ℘[L] w - L.g₃ := by
-    filter_upwards [ho] with w hw using cubic L w hw
+    filter_upwards [ho] with w hw using cubic L hw
   have a := h2.fun_pow 2
   have b := (((h1.fun_pow 3).const_mul 4).sub (h1.const_mul L.g₂)).sub_const L.g₃
   have h := a.unique (b.congr_of_eventuallyEq e)
@@ -140,7 +140,7 @@ lemma determined (L' : PeriodPair) (h2 : L.g₂ = L'.g₂) (h3 : L.g₃ = L'.g�
         have := h3
         simp only [PeriodPair.g₃] at this
         exact mul_left_cancel₀ (by norm_num) this
-      rw [coefficients, coefficients, h]
+      rw [Elliptic.Expansion.coefficients, Elliptic.Expansion.coefficients, h]
     have hn : (n : ℂ) * (n - 1) - 12 ≠ 0 := by
       have : (n : ℂ) * (n - 1) - 12 = ((n : ℤ) - 4 : ℤ) * ((n : ℤ) + 3 : ℤ) := by push_cast; ring
       rw [this, ← Int.cast_mul, Int.cast_ne_zero]

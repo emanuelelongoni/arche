@@ -1,0 +1,37 @@
+id: geo.integral.false-nested.witness
+kind: witness
+cluster: geo-integral
+status: draft
+title: Four plates in a cube
+gist: A stack of thin plates has a large surface in a small space.
+body: |-
+  Let $L=[0,1]^3$, and let $K$ be the union of the four plates
+  $$[0,1]^2\times\Bigl[\frac{2k}8,\frac{2k+1}8\Bigr],\qquad k=0,1,2,3.$$
+  The plates are disjoint. The border of $K$ contains the eight unit squares at the bottom and at the top of the plates. So $\alpha(\partial K)\ge8$, but $\alpha(\partial L)=6$.
+
+  *What is true*
+
+  By [[geo.integral.nested]] the claim holds for every convex body $K$, and then $L$ need not be convex. With more plates the area of $\partial K$ in the same cube becomes as large as one likes.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.integral.false-nested
+requires:
+- atom: geo.integral.false-nested
+  capability: read
+  reason: Test the claim on a set that is not convex.
+- atom: geo.integral.nested
+  capability: read
+  reason: Know the case in which the inner set is convex.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/IntegralGeometry/FalseNested.lean
+  declaration: Arche.Lessons.IntegralGeometry.FalseNested.false_nested
+  scope: 'The union K of the four plates [0,1]² × [2k/8,(2k+1)/8] is compact and lies in the unit cube, a convex
+    body; the plates are disjoint; the border of K has at least the area 8, from the eight unit squares, and the
+    border of the cube has exactly the area 6; so the claim as stated is refuted. The remark on more plates is also
+    proved: stacks of N plates in the same cube have borders of at least the area 2N. The exact area of the border
+    of K is not computed, as in the prose.'

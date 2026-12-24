@@ -1,6 +1,6 @@
 // The readings that can be placed, from library/placement and the plan. Imports only types of ours, so that
 // the simulation reads it with the same code.
-import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "yaml";
 import type { Plan, PlanInquiry, PlanReading } from "./plan";
@@ -20,10 +20,14 @@ export interface Placed {
   questions: Asked[];
 }
 
-/** What the YAML files of a folder say, one file for each tree of the plan. */
+/**
+ * The trees that the page `/next` asks about and draws. Every tree has its file in library/placement as soon as it has
+ * written readings, but the page was made and tested with one. Add a name here when it can hold another.
+ */
+const TREES = ["groups"];
+/** What the files of these trees say in a folder. */
 function files<T>(...folder: string[]): T[] {
-  const at = path.join(...folder);
-  return existsSync(at) ? readdirSync(at).filter((f) => f.endsWith(".yaml")).sort().map((f) => parse(readFileSync(path.join(at, f), "utf8")) as T) : [];
+  return TREES.map((t) => path.join(...folder, `${t}.yaml`)).filter((f) => existsSync(f)).map((f) => parse(readFileSync(f, "utf8")) as T);
 }
 
 /** Every reading that has questions, each after the readings it needs. */

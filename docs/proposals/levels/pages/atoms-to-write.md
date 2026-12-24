@@ -47,7 +47,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | statement | The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in the wreath product of $N$ by $Q$ | Which group holds every extension of one group by another? | It is what makes the wreath product the home of all extensions; nothing in the library states it. |
 | statement | A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and $Q$ is finite (Baumslag), with the lamplighter group as the first case | Which group holds every extension of one group by another? | The centre is held as a witness; the lamplighter group, which two readings on groups from afar need, is not. |
 
-### Homological algebra, Lie algebras and their relatives in iteration 4
+### Algebras in iteration 4
 
 | Kind | What | For | Why |
 |---|---|---|---|
@@ -108,7 +108,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | definition | Blocks of a group algebra and the defect group | How do the modules fall into blocks? | The last step of the inquiry: how the modules are linked. |
 | statement | Brauer's first main theorem | How do the modules fall into blocks? | What the defect groups are for. |
 
-### Homological algebra, Lie algebras and their relatives
+### Algebras
 
 | Kind | What | For | Why |
 |---|---|---|---|

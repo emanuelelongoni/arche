@@ -361,7 +361,7 @@ def pages(trees, plan):
     return out
 
 
-def ready(trees, plan, only=()):
+def to_write(trees, plan, only=()):
     """(height, tree, name, question) of every reading that is designed, has its atoms, and stands on written readings alone.
 
     The height is the number of readings one below the other that lead to it, over all trees, so the lowest come first.
@@ -412,7 +412,7 @@ def main(argv):
                 print("no such tree:", ", ".join(sorted(wrong)))
                 return 1
             if flag == "--ready":
-                for high, tree, me, question in ready(trees, plan, only):
+                for high, tree, me, question in to_write(trees, plan, only):
                     print(f"{high:3}  {tree:14} {me}: {question}")
             else:
                 for n, tree, me, out, back in joined(trees, only):

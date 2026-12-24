@@ -4,7 +4,7 @@ Which questions tell whether a reader already has what a reading gives, and whic
 
 ## The questions
 
-[groups.yaml](groups.yaml) names readings of [the plan](../../docs/proposals/levels) as `inquiry/reading`, and for each a list of questions, the most telling first:
+There is one file for each tree of the plan, `<tree>.yaml`, and one for its steps, `steps/<tree>.yaml`. The page `/next` uses the trees named in `web/lib/placed.ts`, today only groups; the others are kept ready and checked. [groups.yaml](groups.yaml) names readings of [the plan](../../docs/proposals/levels) as `inquiry/reading`, and for each a list of questions, the most telling first:
 
 - `drill: <id>`, a drill of [library/drills](../drills);
 - `check: <reading>.check-NN`, an older exercise of the reading. Only a choice, a table and a single number can be asked here.

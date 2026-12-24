@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For each $v\ne0$ in $\mathbb R^d$ the probability that $|Av|^2$ is not between $(1-\varepsilon)|v|^2$ and $(1+\varepsilon)|v|^2$ is less than $2e^{-k\varepsilon^2/12}$. Let $|v|=1$. Each coordinate of $Gv$ is a sum $\sum_jG_{ij}v_j$, which is standard Gaussian, since $\sum v_j^2=1$. Different coordinates are independent. So $|Gv|^2$ is distributed like $Q$ in [[prob.concentration.chi-square]].
 
-  *Step 2.* With positive probability $A$ is as required. There are $\frac{N(N-1)}2$ vectors $x-y$ up to the sign. So the probability that one of them is distorted too much is less than $N(N-1)e^{-k\varepsilon^2/12}\le N^2e^{-2\ln N}=1$. $\blacksquare$
+  *Step 2.* With positive probability $A$ is as required. There are $\frac{N(N-1)}2$ pairs of different points $x,y$, where the order does not matter, since $x-y$ and $y-x$ have the same length and so do their images. Apply the first step to $v=x-y$ for each pair. So the probability that one of these vectors is distorted too much is less than $N(N-1)e^{-k\varepsilon^2/12}\le N^2e^{-2\ln N}=1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -41,3 +41,11 @@ steps:
   title: All pairs
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Concentration/JohnsonLindenstrauss.lean
+  declaration: Arche.Lessons.Concentration.JohnsonLindenstrauss.johnsonLindenstrauss
+  scope: The statement for a finite set of at least two points in Euclidean space, with the bound on k free of d.
+    The map is G/√k for a random matrix G with independent standard Gaussian entries. Step 1 (theorem one) shows
+    for each vector v ≠ 0 that the coordinates of Gv/|v| are independent and standard Gaussian and applies the theorem
+    on the length of a Gaussian vector; step 2 adds up over the N(N-1)/2 pairs. The fact that a linear combination
+    of independent Gaussian variables is Gaussian is taken from Mathlib.

@@ -86,7 +86,7 @@ Note where the $a$ stands. The group acts on the left, and the map multiplies on
 
 ::check check-04
 
-The element $a$ is not the only one with $K = a^{-1}Ha$.
+The element $a$ need not be the only one with $K = a^{-1}Ha$.
 
 ::check check-03
 
@@ -141,7 +141,7 @@ Or compare the two actions themselves, and count for some element how many coset
 
 ## What to take with you
 
-- When something was found by making a choice, ask what another choice would have given. Here the choice was a point, and the other choices give the conjugates.
+- When something was found by making a choice, ask what another choice would have given. Here the choice was a point, and the other points of the same orbit give the conjugates.
 - To see whether two transitive actions are the same, compare a stabiliser in one with a stabiliser in the other. They have to be conjugate. That they are isomorphic is not enough.
 - A map that respects a transitive action is known from what it does to one point. If you know this one value, the rest is forced.
 

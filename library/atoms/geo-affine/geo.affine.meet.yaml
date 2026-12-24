@@ -1,0 +1,34 @@
+id: geo.affine.meet
+kind: statement
+cluster: geo-affine
+status: draft
+title: How two flats lie to each other
+gist: Whether two flats meet depends on one vector from the first to the second, and the dimension of the smallest
+  flat around both depends on whether they meet.
+body: |-
+  Let $X$ be an affine space with the direction $V$ over a field $K$, and let $F=P+U$ and $G=Q+W$ be two flats of $X$. We write $U+W$ for the subspace of all sums $u+w$ with $u\in U$ and $w\in W$, and $Kv$ for the subspace of all multiples of a vector $v$.
+
+  (a) $F$ and $G$ have a common point if and only if $Q-P\in U+W$. In this case $F\cap G$ is a flat with the direction $U\cap W$.
+
+  (b) Among the flats that contain $F$ and $G$ there is a smallest one. It is $P+\bigl(U+W+K(Q-P)\bigr)$. We call it the *join* of $F$ and $G$ and write $F\vee G$.
+
+  (c) Let $U$ and $W$ have finite dimension. If $F$ and $G$ have a common point, then
+  $$\dim(F\vee G)=\dim F+\dim G-\dim(U\cap W).$$
+  If they have none, then $\dim(F\vee G)$ is greater by $1$ than the number on the right.
+
+  (d) If $U+W=V$, then $F$ and $G$ have a common point. In particular, let $X$ have finite dimension, let $G$ be a hyperplane and $F$ a line. Then $F$ is parallel to $G$ or meets $G$ in exactly one point.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.flat
+  capability: read
+  reason: The two flats are given by a point and a direction each.
+- atom: lin.systems.rank
+  capability: read
+  reason: The dimension of a flat is that of its direction.
+relations:
+- relation: generalises
+  target: grp.actions.eg-linear-equation-as-a-torsor
+  reason: To ask whether two flats meet is to ask whether a linear equation has a solution.

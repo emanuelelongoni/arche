@@ -1,0 +1,43 @@
+id: geo.affine.average
+kind: definition
+cluster: geo-affine
+status: draft
+title: Averages of points
+gist: An average is the point at which the pulls towards the given points cancel.
+body: |-
+  *The average*
+
+  Let $X$ be an affine space over a field $K$. Let $P_1,\ldots,P_n$ be points of $X$, where $n\ge1$, and let $\lambda_1,\ldots,\lambda_n\in K$ be numbers with $\lambda_1+\cdots+\lambda_n=1$. By [[geo.affine.combination]] the point
+  $$\lambda_1P_1+\cdots+\lambda_nP_n:=O+\lambda_1(P_1-O)+\cdots+\lambda_n(P_n-O)$$
+  does not depend on the point $O$. It is called the *average* of the points with the *weights* $\lambda_i$. Other names are affine combination and barycentre. Weights may be $0$ or negative, and in a field such as the complex numbers they have no sign at all.
+
+  If the numbers have the sum $0$, the same symbol $\lambda_1P_1+\cdots+\lambda_nP_n$ stands for the vector $\lambda_1(P_1-O)+\cdots+\lambda_n(P_n-O)$, which does not depend on $O$ either. The simplest case is $Q-P$. For any other sum the symbol has no meaning.
+
+  *Where the pulls cancel*
+
+  The average is the only point $S$ with
+  $$\lambda_1(P_1-S)+\cdots+\lambda_n(P_n-S)=0.$$
+  For the average $S$ take $O=S$ in the definition. Conversely, if the equation holds for a point $S$, the definition with $O=S$ says that the average is $S+0$.
+
+  *Examples*
+
+  If $1+1\ne0$ in $K$, the point $\frac12A+\frac12B$ is the *midpoint* of $A$ and $B$. The point $A+B-C$ is an average too. It is the fourth corner of the parallelogram in which $C$ lies opposite to it, since $(A+B-C)-B=A-C$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.affine.combination
+  capability: apply
+  reason: The sum of the weights is 1, so the point does not depend on the origin.
+relations:
+- relation: contrasts-with
+  target: geo.convex.hull
+  reason: There the weights must also be at least 0. Here they may be any elements of the field.
+parts:
+- id: the-average
+  title: The average
+- id: where-the-pulls-cancel
+  title: Where the pulls cancel
+- id: examples
+  title: Examples

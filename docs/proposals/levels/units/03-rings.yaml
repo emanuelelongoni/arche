@@ -3,6 +3,11 @@ title: Rings
 shape: A tree whose trunk divides where commutativity is given up. A ring is known through its ideals first, then through
   its modules.
 treatises:
+  - id: rings-first-words
+    title: First words
+    about: Rings, modules, polynomials and prime ideals, from their definitions.
+    inquiries:
+      - id: ring-actions
   - id: arithmetic-of-rings
     title: Making, splitting, factoring
     about: 'The trunk: rings one can compute in.'
@@ -1020,17 +1025,19 @@ treatises:
       - id: modules-first
         question: What can a ring act on, and what do its actions say about it?
         readings:
-          - id: what-maps-quotients-modules
-            question: What are the maps and quotients of modules?
-            role: spine
+          - id: what-modules-know-of-ring
+            question: What do all modules together know of their ring?
+            role: bridge
+            joins:
+              - ring-actions
+              - morita
+              - factorise
             atoms:
-              - mod.kernel.image
-              - mod.kernel.quotient
-              - ring.seq.endomorphisms
-              - ring.seq.endomorphisms.examples
-              - ring.seq.endomorphisms.linear
-              - mod.free.coordinates
-              - mod.free.extension
+              - mod.first.natural
+              - ring.morita.centre
+              - ring.morita.theorem
+              - ring.morita.eg-matrices
+              - cat.abelian.freyd-mitchell
           - id: what-tensor-product-keep-what
             question: What does a tensor product keep, and what does it destroy?
             role: spine

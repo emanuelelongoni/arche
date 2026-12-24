@@ -1,0 +1,25 @@
+id: lin.spaces.cosets-are-solutions
+kind: statement
+cluster: lin-spaces
+status: draft
+title: Which sets are solution sets of linear equations
+gist: The solution sets that are not empty are exactly the shifted subspaces.
+body: |-
+  Let $V$ be a vector space over a field $K$ and let $S$ be a nonempty subset of $V$. The following are equivalent.
+
+  (a) There are a vector space $Y$ over $K$, a linear map $T\colon V\to Y$ and a vector $b\in Y$ with $S=\{v\in V:T(v)=b\}$.
+
+  (b) There are a subspace $W$ of $V$ and a vector $v_0\in V$ with $S=v_0+W$.
+
+  If they hold, then $W=\{s-s':s,s'\in S\}$. So $W$ is determined by $S$, while $v_0$ can be any vector of $S$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.spaces.solutions
+  capability: read
+  reason: Know what the solutions of one linear equation look like.
+- atom: lin.spaces.quotient
+  capability: read
+  reason: Know what a coset of a subspace is.

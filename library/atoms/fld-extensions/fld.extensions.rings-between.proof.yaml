@@ -1,0 +1,41 @@
+id: fld.extensions.rings-between.proof
+kind: proof
+cluster: fld-extensions
+status: draft
+title: Test one element at a time
+gist: Whether inverses exist inside a ring is decided in the rings that single elements generate.
+body: |-
+  *The argument*
+
+  *Step 1.* If $L/K$ is algebraic, then every ring $A$ with $K\subseteq A\subseteq L$ is a field. Let $a\in A$ and $a\ne0$. Then $K[a]\subseteq A$, because $A$ is closed under sums and products. Since $a$ is algebraic over $K$, the ring $K[a]$ is a field by [[fld.extensions.one-element]]. So $a^{-1}\in K[a]\subseteq A$.
+
+  *Step 2.* If every ring $A$ with $K\subseteq A\subseteq L$ is a field, then $L/K$ is algebraic. Let $a\in L$. The ring $K[a]$ is one of these rings, so it is a field. By [[fld.extensions.one-element]] $a$ is algebraic over $K$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: fld.extensions.rings-between
+requires:
+- atom: fld.extensions.one-element
+  capability: apply
+  reason: The ring $K[a]$ is a field exactly if $a$ is algebraic over $K$.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L/K$ is algebraic, then every ring $A$ with $K\subseteq A\subseteq L$ is a field.
+  title: In an algebraic extension the rings in between are fields
+- id: s2
+  output: If every ring $A$ with $K\subseteq A\subseteq L$ is a field, then $L/K$ is algebraic.
+  title: If the rings in between are fields, the extension is algebraic
+hypotheses:
+- hypothesis: $L$ is a field that contains $K$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/First/W7Extensions/RingsBetween.lean
+  declaration: Arche.Lessons.First.W7Extensions.RingsBetween.rings_between
+  scope: The equivalence, with the rings in between taken as the subrings of L that contain the image of K, by the
+    two steps of the prose applied to K[a]. The examples in the statement atom are not formalised.

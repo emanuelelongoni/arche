@@ -3,7 +3,7 @@ kind: solution
 cluster: foundations
 status: draft
 body: |-
-  Split the factors of $(p - 1)!$ into $1, \dots, h$ and $h + 1, \dots, p - 1$. The second group is $p - h, \dots, p - 1$, that is, the numbers $p - j$ for $j = h, h - 1, \dots, 1$, and $p - j \equiv -j \pmod p$. So
+  Split the factors of $(p - 1)!$ into $1, \dots, h$ and $h + 1, \dots, p - 1$. The second part is $p - h, \dots, p - 1$, since $h + 1 = p - h$. These are the numbers $p - j$ for $j = h, h - 1, \dots, 1$, and $p - j \equiv -j \pmod p$. So
 
   $$(p - 1)! \equiv \prod_{j=1}^{h} j \cdot \prod_{j=1}^{h} (-j) = (-1)^h (h!)^2 \pmod p .$$
 
@@ -13,7 +13,7 @@ body: |-
 
   Values: $p = 5$: $2! = 2$, and $2^2 = 4 \equiv -1$. $p = 7$: $3! = 6 \equiv -1$. $p = 11$: $5! = 120 = 10 \cdot 11 + 10 \equiv -1$. $p = 13$: $6! = 720 = 55 \cdot 13 + 5 \equiv 5$, and $5^2 = 25 \equiv -1$.
 
-  For $p \equiv 3 \pmod 4$ there is no square root of $-1$ at all: one would be an element of order $4$ in a group of order $p - 1$, and $4$ does not divide $p - 1$ ([[grp.foundations.order-divides-group-order]]).
+  For $p \equiv 3 \pmod 4$ there is no square root of $-1$ at all: if $x^2 \equiv -1$, then $x^4 \equiv 1$ and $x^2 \not\equiv 1$, so $x$ would have order $4$ in the group of the $p - 1$ residues $1, \dots, p - 1$, and $4$ does not divide $p - 1$ ([[grp.foundations.order-divides-group-order]]).
 source:
   path: lessons/groups/foundations/15-mixed-sheet.md
   first: 895

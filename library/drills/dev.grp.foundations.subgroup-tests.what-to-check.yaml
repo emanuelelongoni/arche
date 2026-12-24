@@ -26,10 +26,11 @@ piles:
     explanation: The sums are $8, 4, 0$, then $9, 6, 3, 0$, then $10, 8, 6, 4, 2, 0$. For $7$ they are all twelve hours.
       Each time $0$ comes last, and after it the same hours come again.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.hours_by_sums
-      scope: To be written.
+      scope: The least numbers of hours are 3, 4, 6 and 12, among all sets that contain the hour given and all sums. The
+        lists of the explanation are right, with 0 last, and after 0 the same hours come again.
   - id: dev.grp.foundations.subgroup-tests.what-to-check/sums-but-no-negatives
     marks: {purpose: closed-but-no-group, capability: apply, about: [grp.foundations.subgroup-tests], needs: [], world: integers,
       load: 1, belief: A set that contains all sums contains the negatives too.}
@@ -56,10 +57,11 @@ piles:
       Neither set contains a negative number. The even integers and the set $\lbrace 0 \rbrace$ contain sums and negatives.
       The odd integers contain the negatives, but $1 + 1$ is even.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.sums_but_no_negatives
-      scope: To be written.
+      scope: Of the five sets exactly the positive integers and the integers from 10 on contain all sums but not all negatives.
+        What the explanation says of the other three sets is proved too.
 - name: one-condition
   title: One condition for three
   show: 2
@@ -93,10 +95,12 @@ piles:
       = c^{-2} = c$. And every set $\lbrace c \rbrace$ satisfies the fourth one. If $c \neq e$, it does not contain $e$
       and is no subgroup.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.other_single_conditions
-      scope: To be written.
+      scope: In every group, finite or not, the first two conditions make a non-empty subset a subgroup. The set {c} satisfies
+        the third condition if c³ = e, always satisfies the fourth, and is not a subgroup if c ≠ e; such a c with c³ = e
+        exists.
   - id: dev.grp.foundations.subgroup-tests.what-to-check/own-inverses
     marks: {purpose: one-condition-tests, capability: recognise, about: [grp.foundations.subgroup-tests], needs: [], world: any,
       load: 2, belief: The square of a product is the product of the squares.}
@@ -113,10 +117,12 @@ piles:
       and $a$. The claim is false among the permutations of $1, 2, 3$: two different exchanges have square $e$, but their
       product is a rotation of order $3$. In an abelian group the argument is correct.'
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.own_inverses
-      scope: To be written.
+      scope: The first two lines hold in every group, and the last would follow from the third. The third fails among the
+        permutations of three points, where the claim is false; it holds for a and b exactly when a and b⁻¹ can be exchanged.
+        In an abelian group the claim is true.
 - name: which-sets
   title: Products in a finite set
   show: 2
@@ -143,10 +149,11 @@ piles:
     explanation: If $n$ is the order of $a$ and $n \ge 2$, then $n - 1$ terms are needed. The orders of $3$, $8$, $6$ and
       $1$ are $4$, $3$, $2$ and $12$. For example $3 + 3 + 3 = 9$, and $9 + 3$ is $0$ on the clock.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.negatives_as_sums
-      scope: To be written.
+      scope: The smallest numbers of terms are 3, 2, 1 and 11, and the orders are 4, 3, 2 and 12. In every group an element
+        of order n ≥ 2 needs n - 1 terms.
   - id: dev.grp.foundations.subgroup-tests.what-to-check/subgroups-modulo-seven
     marks: {purpose: which-finite-sets, capability: apply, about: [grp.foundations.finite-subgroup-test], needs: [], world: remainders,
       load: 2, belief: A set of numbers that follow a rule is a subgroup.}
@@ -173,10 +180,11 @@ piles:
       6$ are $1$. For $1, 2, 4$ one has $2 \cdot 2 = 4$, $2 \cdot 4 = 1$ and $4 \cdot 4 = 2$. But $3 \cdot 3 = 2$ is missing
       in the third set, and $2 \cdot 4 = 1$ in the fourth.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.subgroups_modulo_seven
-      scope: To be written.
+      scope: Of the five sets exactly {1, 6}, {1, 2, 4} and {1} are subgroups of the group of the residues 1 to 6 modulo
+        7. In every group a finite non-empty subset with all products is a subgroup.
 - name: what-comes-with-it
   title: What must be there, and how many there are
   show: 2
@@ -203,10 +211,11 @@ piles:
     explanation: From $4$ and $6$ one gets $6 - 4 = 2$, and so all even hours. From $8$ and $9$ one gets $1$, and so all
       hours. The hours $4$ and $8$ need only $0$ beside them. And $9$ alone brings $6$, $3$ and $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.hours_in_a_subgroup
-      scope: To be written.
+      scope: The least numbers of elements of a subgroup with the two hours are 6, 12, 3 and 4. The steps of the explanation
+        hold for every such subgroup.
   - id: dev.grp.foundations.subgroup-tests.what-to-check/count-the-subgroups
     marks: {purpose: list-all-subgroups, capability: apply, about: [grp.foundations.eg-subgroups-of-small-groups], needs: [],
       world: small, load: 2, belief: A larger group has more subgroups.}
@@ -226,10 +235,11 @@ piles:
       a subgroup together with $e$. Two of them bring the third. With $\lbrace e \rbrace$ and the whole group this makes
       five.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.count_the_subgroups
-      scope: To be written.
+      scope: The numbers of subgroups are 2, 4 and 5, the last for every group with four different elements e, a, b, c and
+        these products, and there is such a group. The subgroups are those that the explanation lists.
 - name: together
   title: In both, or in one of them
   show: 3
@@ -261,10 +271,11 @@ piles:
       even number is such a sum. The union contains $4$ and $6$, but not $10$. The set of the numbers in $H$ that are not
       in $K$ does not contain $0$.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.fours_and_sixes
-      scope: To be written.
+      scope: The numbers in both sets are the multiples of 12, and the sums are the even numbers; both sets are subgroups.
+        The union lacks 10, and the numbers in H and not in K lack 0, so these are not subgroups.
   - id: dev.grp.foundations.subgroup-tests.what-to-check/one-outside
     marks: {purpose: where-a-product-lies, capability: apply, about: [grp.foundations.union-of-two-subgroups], needs: [],
       world: any, load: 2, belief: The product of elements of two subgroups lies outside both.}
@@ -285,10 +296,11 @@ piles:
     explanation: If $hk$ were in $K$, then $h = (hk)k^{-1}$ would be in $K$. Nothing more is sure. If $k = e$, then $hk
       = h$ lies in $H$. If $k$ does not lie in $H$, then $hk$ does not either, for otherwise $k = h^{-1}(hk)$ would.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.one_outside
-      scope: To be written.
+      scope: In every group hk is not in K, and it is in H exactly when k is. So the second and third options fail for k
+        = e, and the fourth fails whenever k is not in H, which occurs among the permutations of three points.
   - id: dev.grp.foundations.subgroup-tests.what-to-check/growing-subgroups
     marks: {purpose: intersection-or-union, capability: apply, about: [grp.foundations.subgroup-tests], needs: [], world: any,
       load: 2, belief: A union of subgroups is never a subgroup.}
@@ -300,7 +312,8 @@ piles:
       two. So $ab^{-1}$ lies there, and in the union. Of two subgroups in the list one contains the other, and this is why
       nothing can go wrong.
     lean:
-      status: open
+      status: certified
       path: lean/Arche/Drills/Items/WhatToCheck.lean
       declaration: Arche.Drills.Items.WhatToCheck.growing_subgroups
-      scope: To be written.
+      scope: In every group the union of a sequence of subgroups, each contained in the next, is a subgroup. Of any two
+        of them one contains the other, and ab⁻¹ lies in the larger one.

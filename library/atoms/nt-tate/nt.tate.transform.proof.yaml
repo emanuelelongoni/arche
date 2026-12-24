@@ -101,3 +101,13 @@ hypotheses:
 - hypothesis: $a$ is an idele
   used_in:
   - s7
+lean:
+  path: lean/Arche/Lessons/TateThesis/Transform.lean
+  declaration: Arche.Lessons.TateThesis.Transform.transform
+  scope: 'All of (a) to (d) for every number field, on Mathlib''s adele ring, with the definitions of nt.tate.schwartz:
+    the integral over the finite adeles is the finite sum over the cosets of Î in Ĵ with the factor 1/(√|d| N(I)),
+    and 𝒮(𝔸) is the span of the products f_∞ φ. Steps 1 to 5 (approximation and the index of Î in Ĵ, the character,
+    the dual ideal by the matrix of the traces, the annihilator, independence of the ideals with translations and
+    stretching) are in Finite.lean, Steps 6 and 7 in Transform.lean, in the order of the prose. The classical inversion
+    on K_∞ is taken from Mathlib''s transform in several real variables at once, not one variable after the other,
+    with the substitution x ↦ 2x̄ at the complex places (Infinite.lean).'

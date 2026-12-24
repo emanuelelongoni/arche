@@ -109,3 +109,15 @@ hypotheses:
   used_in:
   - s3
   note: For the symmetric form at an even negative number one takes limits.
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/Continuation.lean
+  declaration: Arche.Lessons.ExplicitFormula.Continuation.continuation
+  scope: 'All of (a) to (e), stated for Mathlib''s Complex.Gamma and riemannZeta (with the point 1 excluded, where
+    Mathlib''s value has no meaning) and for the Euler–Mascheroni constant. The five steps are followed, without
+    Mathlib''s functional equation or its values of zeta: the product converges to an entire function that agrees
+    with 1/Γ for x > 0 by the Bohr–Mollerup limit (GammaProduct.lean); the periodic Bernoulli functions and repeated
+    integration by parts give an explicit continuation, which equals riemannZeta outside 1, and the bound (d) (Growth.lean);
+    the real formulas are carried to the plane by the identity theorem, and the zeros and their orders are read
+    off (Symmetry.lean); the limit s → 0 of the logarithmic derivative gives (e). Differences: the holomorphy of
+    F_k and of the integral of ω is taken from Mathlib''s theorem on Mellin transforms, and the convergence of the
+    product is stated for its partial products.'

@@ -69,3 +69,12 @@ hypotheses:
 - hypothesis: $a$ is an idele
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/TateThesis/Poisson.lean
+  declaration: Arche.Lessons.TateThesis.Poisson.poisson
+  scope: Both formulas with absolute convergence, for every number field, every function in 𝒮(𝔸) and every idele.
+    Step 1 makes the function periodic in the coordinates of a basis of I, computes its Fourier coefficients as
+    integrals over ℝⁿ with the dual basis, and uses that a continuous function on the torus with summable coefficients
+    is its Fourier series (Mathlib, in several variables at once; the periodisation is in Torus.lean). Step 2 reduces
+    to functions that are 1 on c + Î with c in K, and Step 3 applies the first formula to f(ax). The covolume of
+    I is Mathlib's.

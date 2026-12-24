@@ -94,3 +94,13 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/Formula.lean
+  declaration: Arche.Lessons.ExplicitFormula.Formula.formula
+  scope: 'Both parts, for Mathlib''s riemannZeta and Λ; the zeros are different points weighted by their orders,
+    and ⟨x⟩ is the distance to the set of the prime powers other than x. The five steps are followed: Perron''s
+    formula summed over n with the bounds for far and near n (FormulaSum.lean), the height T'' without zeros nearby,
+    the shift to Re s = -U with U odd and U → ∞, and the residues (FormulaShift.lean), then the zeros between T
+    and T'' and the limit. Differences: the near terms are counted by the integers n, not only by the prime powers
+    among them, and T'' is chosen by the pigeonhole principle among the middles of n+1 equal parts of [T,T+1], not
+    as the middle of a longest part between zeros; the residue theorem for rectangles is the one proved in Shared.lean.'

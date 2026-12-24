@@ -9,6 +9,11 @@ import Arche.Lessons.EllipticCurves.Rank
 import Arche.Lessons.EllipticCurves.RankSix
 import Arche.Lessons.EllipticCurves.SumDifference
 import Arche.Lessons.EllipticCurves.ThreeRanks
+import Arche.Lessons.ExplicitFormula.Continuation
+import Arche.Lessons.ExplicitFormula.Formula
+import Arche.Lessons.ExplicitFormula.Perron
+import Arche.Lessons.ExplicitFormula.RiemannHypothesis
+import Arche.Lessons.ExplicitFormula.Zeros
 import Arche.Lessons.GenusTheory.Classes
 import Arche.Lessons.GenusTheory.Composition
 import Arche.Lessons.GenusTheory.TwoDiscriminants
@@ -16,5 +21,12 @@ import Arche.Lessons.ModularForms.Eigenforms
 import Arche.Lessons.ModularForms.Petersson
 import Arche.Lessons.ModularForms.SelfAdjoint
 import Arche.Lessons.ModularForms.WeightTwentyFour
+import Arche.Lessons.TateThesis.Dedekind
+import Arche.Lessons.TateThesis.FunctionalEquation
+import Arche.Lessons.TateThesis.Measure
+import Arche.Lessons.TateThesis.NegativeIntegers
+import Arche.Lessons.TateThesis.Poisson
+import Arche.Lessons.TateThesis.Transform
+import Arche.Lessons.TateThesis.Volumes
 
 /-! The certificates of the missing number theory atoms (pull request 1177). `tools/lean_accept.py --attach MissingNumbers` adds the imports. -/

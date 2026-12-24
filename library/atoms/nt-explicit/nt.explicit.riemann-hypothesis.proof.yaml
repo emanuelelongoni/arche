@@ -80,3 +80,13 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/RiemannHypothesis.lean
+  declaration: Arche.Lessons.ExplicitFormula.RiemannHypothesis.equivalent
+  scope: 'The equivalence of (a) to (d), for Mathlib''s riemannZeta, Chebyshev function ψ and prime counting function,
+    with li(x) the integral of 1/ln u from 2 to x; the implications are those of the prose. (a) to (b) uses the
+    explicit formula with T = x and the zeros grouped by the integer part of |γ|; the partial summations between
+    ψ, ϑ, π and li in Steps 2 and 3 are carried out in PartialSums.lean; Step 4 integrates the series term by term,
+    and the symmetry of the zeros ends the proof. Difference: in Step 4 the identity theorem is applied after multiplication
+    by (s-1)ζ(s), so it is used on the whole half-plane Re s > a and not on the half-plane without 1 and the zeros;
+    the pole at a zero then gives the contradiction as in the prose. The final remark on a single zero is not formalised.'

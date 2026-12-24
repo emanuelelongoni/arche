@@ -16,7 +16,7 @@ body: |-
 
   Let $r_1=0$ and $r_2=1$, let $h$ be the class number and $w$ the number of roots of unity in $K$. Then $K_\infty^1$ is the unit circle. With $t=r^2$ the measure is
   $$\frac{2r\,dr\,d\theta}{r^2}=\frac{dt}t\,d\theta,$$
-  so the circle has the measure $2\pi$. Let $U$ be the subgroup of $J^1$ of the elements with $b_f\in\widehat{\mathcal O}^\times$. It is $K_\infty^1\times\widehat{\mathcal O}^\times$ and has the measure $2\pi$. The quotient $J^1/U$ is the group of the fractional ideals. So $J^1$ is the union of $h$ sets $K^\times g_iU$, one for each ideal class. Two elements of $g_iU$ belong to the same coset of $K^\times$ if and only if they differ by an element of $K^\times\cap U=\mathcal O^\times$. The units of $\mathcal O$ are the $w$ roots of unity. A subset of $g_iU$ that contains one element of each class modulo these $w$ units has the measure $\frac{2\pi}w$. So
+  so the circle has the measure $2\pi$. Let $U$ be the subgroup of $J^1$ of the elements with $b_f\in\widehat{\mathcal O}^\times$. It is $K_\infty^1\times\widehat{\mathcal O}^\times$ and has the measure $2\pi$. The quotient $J^1/U$ is the group of the fractional ideals. So $J^1$ is the union of $h$ sets $K^\times g_iU$, one for each ideal class. Two elements of $g_iU$ belong to the same coset of $K^\times$ if and only if they differ by an element of $K^\times\cap U=\mathcal O^\times$. The units of $\mathcal O$ are the $w$ roots of unity. They rotate the circle $K_\infty^1$ by the multiples of $\frac{2\pi}w$. So an arc of this length, closed at one end and open at the other, gives a Borel subset of $g_iU$ with one element of each class modulo the units. Any Borel subset of $g_iU$ that contains one element of each class modulo these $w$ units has the measure $\frac{2\pi}w$. So
   $$\kappa=\frac{2\pi h}w,\qquad\text{and the residue of }\zeta_K\text{ at }1\text{ is }\frac{2\pi h}{w\sqrt{|d|}}.$$
 
   For $K=\mathbb Q(i)$ we have $h=1$, $w=4$ and $d=-4$, and the residue is $\frac\pi4=1-\frac13+\frac15-\cdots$.
@@ -43,3 +43,12 @@ parts:
   title: The rational numbers
 - id: imaginary-quadratic-fields
   title: Imaginary quadratic fields
+lean:
+  path: lean/Arche/Lessons/TateThesis/Volumes.lean
+  declaration: Arche.Lessons.TateThesis.Volumes.volumes
+  scope: 'Both kinds of fields by the route of the example: for ℚ the two points of K_∞¹, the form qu of the finite
+    ideles, F = {1} × Ẑ^×, κ = 1 and the residue 1 (RationalVolume.lean); for r₁ = 0, r₂ = 1 the measure 2π of the
+    circle and of each g_iU, parts of measure 2π/w with one element for each class modulo the units, their union
+    over the h ideal classes as the set F, κ = 2πh/w and the residue 2πh/(w√|d|) (ImaginaryQuadratic.lean). The
+    existence of the measurable parts, which the prose assumes, is proved. For ℚ(i), given as a cyclotomic field
+    of order 4, the facts h = 1, w = 4, d = -4 and the series for π/4 are taken from Mathlib.'

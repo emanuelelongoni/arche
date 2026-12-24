@@ -101,3 +101,13 @@ hypotheses:
 - hypothesis: $s$ keeps the distance $\frac14$ from the trivial zeros
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/ExplicitFormula/Zeros.lean
+  declaration: Arche.Lessons.ExplicitFormula.Zeros.zerosControl
+  scope: 'All of (a), (b), (c) with one constant, for Mathlib''s riemannZeta; the zeros are different points weighted
+    by their orders. The five steps are followed: Jensen''s formula on a circle of radius between 5.5 and 6 without
+    zeros, division by the zeros with the factors of absolute value 1 on the circle and the maximum principle, a
+    logarithm of the quotient with the lemma of Schwarz and Cauchy''s estimate (Steps 1 to 3, for a general function
+    on the disc, are in LocalZeros.lean), then the passage to the zeros with |γ-T| ≤ 1, and the logarithmic derivative
+    of the functional equation with the bounds for the cotangent, the Gamma function and the series. The logarithm
+    is taken on the open disc |z| < 4, not on a slightly larger one, which suffices.'

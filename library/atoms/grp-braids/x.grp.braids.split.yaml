@@ -1,0 +1,28 @@
+id: x.grp.braids.split
+kind: problem
+cluster: grp-braids
+status: draft
+title: Strands that never meet
+gist: Find the polynomial of a closed braid that falls into two separate parts.
+body: |-
+  Let $1\le k<n$, and let $\beta\in B_n$ be a product of generators $\sigma_j$ with $j\ne k$ and their inverses.
+
+  (a) Show that $P_\beta=0$.
+
+  (b) Show that the Hopf link, the closed braid of $\sigma_1^2\in B_2$, is not equivalent to the closed braid of any such $\beta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.link-polynomial
+  capability: read
+  reason: Know that the polynomial belongs to the link.
+exercises:
+- atom: grp.braids.burau
+  capability: apply
+- atom: grp.braids.link-polynomial
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

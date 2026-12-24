@@ -1,0 +1,68 @@
+id: grp.braids.link-group.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Carry the generators through the braid
+gist: Behind each crossing the names of the strands change by the automorphism of this crossing.
+body: |-
+  *The argument*
+
+  Let $w$ have the letters $w_1,\ldots,w_m$.
+
+  *Step 1.* The group $\pi(D_w)$ has the following presentation: the generators are $a_{k,j}$ for $0\le k\le m$ and $1\le j\le n$, and the relations are those listed here. If $w_k=\sigma_i$, then
+  $$a_{k,i}=a_{k-1,i+1},\qquad a_{k,i+1}=a_{k-1,i+1}\,a_{k-1,i}\,a_{k-1,i+1}^{-1}.$$
+  If $w_k=\sigma_i^{-1}$, then
+  $$a_{k,i+1}=a_{k-1,i},\qquad a_{k,i}=a_{k-1,i}^{-1}\,a_{k-1,i+1}\,a_{k-1,i}.$$
+  In both cases $a_{k,j}=a_{k-1,j}$ for $j\ne i,i+1$. Moreover $a_{m,j}=a_{0,j}$ for all $j$. Here $a_{k,j}$ belongs to the piece of the diagram in the position $j$ between the letters $w_k$ and $w_{k+1}$. An arc of $D_w$ consists of such pieces, and two neighbouring pieces belong to the same arc if the strand passes above at the letter between them, or does not take part in the crossing. These are the relations in which one generator is equal to another one. The other relations are those of [[top.knots.group]]. At $\sigma_i$ the upper strand comes from the position $i+1$ and the lower one goes from $i$ to $i+1$, and the crossing is positive. At $\sigma_i^{-1}$ the upper strand comes from the position $i$ and the lower one goes from $i+1$ to $i$, and the crossing is negative.
+
+  *Step 2.* Let $\iota$ be the automorphism of $F_n$ with $\iota(x_j)=x_j^{-1}$ for all $j$, let $\alpha:F_n\to H$ be a homomorphism to a group $H$, and let $a_{k-1,j}=\alpha(x_j)$ for all $j$; then the relations at the letter $w_k$ say that $a_{k,j}=\alpha(\iota w_k\iota(x_j))$ for all $j$, where $w_k$ also denotes its automorphism. For $w_k=\sigma_i$ we have $\sigma_i(x_i)=x_{i+1}$ and $\sigma_i(x_{i+1})=x_{i+1}^{-1}x_ix_{i+1}$. So $\iota\sigma_i\iota$ maps $x_i$ to $x_{i+1}$ and $x_{i+1}$ to $x_{i+1}x_ix_{i+1}^{-1}$. For $w_k=\sigma_i^{-1}$ we have $\sigma_i^{-1}(x_{i+1})=x_i$ and $\sigma_i^{-1}(x_i)=x_ix_{i+1}x_i^{-1}$. So $\iota\sigma_i^{-1}\iota$ maps $x_{i+1}$ to $x_i$ and $x_i$ to $x_i^{-1}x_{i+1}x_i$. These are the relations of the first step.
+
+  *Step 3.* Part (a) holds. By the second step the relations at the letters express all generators by $a_{0,1},\ldots,a_{0,n}$, and no relation between these arises. For the free group $F_n$ with $a_{0,j}=x_j$ they give $a_{m,j}=\iota w_1\iota\,\iota w_2\iota\cdots\iota w_m\iota(x_j)=\iota\beta\iota(x_j)$. So
+  $$\pi(D_w)\cong\langle x_1,\ldots,x_n\mid\iota\beta\iota(x_j)=x_j\text{ for all }j\rangle.$$
+  Apply $\iota$. The relation becomes $\beta(x_j^{-1})=x_j^{-1}$, which is equivalent to $\beta(x_j)=x_j$. So $a_{0,j}\mapsto x_j^{-1}$ defines an isomorphism to $G_\beta$.
+
+  *Step 4.* Part (b) holds. We have $\beta(x_1)\beta(x_2)\cdots\beta(x_n)=x_1x_2\cdots x_n$ in $F_n$. If $\beta(x_j)=x_j$ holds in a quotient of $F_n$ for all $j<n$, then these factors can be cancelled, and $\beta(x_n)=x_n$ holds as well. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.link-group
+requires:
+- atom: grp.braids.automorphisms
+  capability: apply
+  reason: Compare the change of names at a crossing with the automorphism of a generator.
+- atom: top.knots.group
+  capability: apply
+  reason: Use the relations at the crossings.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'The group $\pi(D_w)$ has the following presentation: the generators are $a_{k,j}$ for $0\le k\le m$ and
+    $1\le j\le n$, and the relations are those listed here.'
+  title: Names for the pieces ;
+- id: s2
+  output: Let $\iota$ be the automorphism of $F_n$ with $\iota(x_j)=x_j^{-1}$ for all $j$, let $\alpha:F_n\to H$
+    be a homomorphism to a group $H$, and let $a_{k-1,j}=\alpha(x_j)$ for all $j$; then the relations at the letter
+    $w_k$ say that $a_{k,j}=\alpha(\iota w_k\iota(x_j))$ for all $j$, where $w_k$ also denotes its automorphism.
+  title: One crossing
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The whole braid
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: A superfluous relation ;
+lean:
+  path: lean/Arche/Lessons/Braids/LinkGroup.lean
+  declaration: Arche.Lessons.Braids.LinkGroup.link_group
+  scope: 'Both parts for every n and every word. D_w is a diagram in the sense of the certificate of top.knots.group:
+    its generators are the pieces a_{k,j} of step 1, a crossing gives the relation of that atom, and neighbouring
+    pieces of one arc are set equal. That this list of crossings describes the drawing is step 1 of the prose and
+    is the definition here. The isomorphism sends the left end i to x_i⁻¹ and every piece to a conjugate of some
+    x_j⁻¹; steps 2 and 3 use the automorphism ι as in the prose. In (b) each of the n relations, not only the last
+    one, is shown to follow from the others.'

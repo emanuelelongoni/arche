@@ -1,0 +1,65 @@
+id: top.cells.extension.proof
+kind: proof
+cluster: top-cells
+status: draft
+title: Cell by cell
+gist: Everything is reduced to the ball, where one projects from a point.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that a compact set $C$ contains points $x_1,x_2,\ldots$ in different open cells. Let $T$ be a subset of $\{x_1,x_2,\ldots\}$. We show by induction on $n$ that $T\cap X^n$ is closed in $X^n$. For a cell of dimension $n$ the preimage of $T$ under $\Phi_\alpha$ consists of a set that is closed in $S^{n-1}$ by the induction, and of at most one more point. So it is closed. So every subset $T$ is closed in $X$. Then $\{x_1,x_2,\ldots\}$ is an infinite closed discrete subset of the compact set $C$, which is impossible. So $C$ meets only finitely many cells.
+
+  *Step 2.* There is a continuous map $r:D^n\times[0,1]\to D^n\times\{0\}\cup S^{n-1}\times[0,1]$ that is the identity on the smaller set. Project from the point $(0,2)\in\mathbb R^n\times\mathbb R$: the ray from this point through $(x,t)$ leaves $D^n\times[0,1]$ in a point of the smaller set, and this is $r(x,t)$.
+
+  *Step 3.* Part (b) holds. We define $H$ on $(A\cup X^n)\times[0,1]$ by induction on $n$, starting with $H=h$ on $A\times[0,1]$. On a cell $e_\alpha$ of dimension $n$ that is not in $A$ the maps $f\Phi_\alpha$ on $D^n\times\{0\}$ and $H\circ(\Phi_\alpha\times\mathrm{id})$ on $S^{n-1}\times[0,1]$ fit together. Compose them with $r$. The union of these maps is continuous on each $\Phi_\alpha(D^n)\times[0,1]$, so on $X\times[0,1]$, because this is a CW complex whose cells are contained in these sets.
+
+  *Step 4.* Part (c) holds for one cell: let $Z\cup_\varphi e^j$ arise from a space $Z$ by attaching a cell with $j>i$, and let $g:D^i\to Z\cup_\varphi e^j$ be continuous. Then there is a homotopy from $g$ to a map into $Z$ that is constant at all points $x$ with $g(x)\in Z$. Identify $e^j$ with the open unit ball in $\mathbb R^j$. The set $M=\{x:g(x)\in e^j,|g(x)|\le\frac34\}$ is compact. By [[top.compact.stone-weierstrass]] there is a map $p:\mathbb R^i\to\mathbb R^j$ with polynomial components and $|p(x)-g(x)|<\frac18$ for $x\in M$. Let $\chi:[0,1]\to[0,1]$ be continuous with $\chi=1$ on $[0,\frac12]$ and $\chi=0$ on $[\frac34,1]$. On $M$ let $g_s(x)=g(x)+s\,\chi(|g(x)|)\,(p(x)-g(x))$, and let $g_s=g$ outside $M$. This is a homotopy from $g$ to a map $g_1$. If $|g_1(x)|<\frac14$, then $|g(x)|<\frac12$, so $g_1(x)=p(x)$. As $i<j$, the set $p(D^i)$ has measure zero in $\mathbb R^j$. So there is a point $q$ with $|q|<\frac14$ that is not in the image of $g_1$. Now move the points of $e^j\setminus\{q\}$ along the rays from $q$ to the border. This gives a homotopy from $g_1$ to a map into $Z$. Both homotopies are constant where $g(x)\in Z$.
+
+  *Step 5.* Part (c) holds. Let $g:P\to X$ be given. We construct homotopies for the cells of $P$ by induction on their dimension $i\le n$. Suppose that $g$ maps $Q\cup P^{i-1}$ into $X^n$. For a cell of dimension $i$ outside $Q$ the image of $g\Phi_\alpha:D^i\to X$ is compact. So by (a) it meets only finitely many cells of dimension greater than $n$. Let $e^j$ be one of the largest dimension $j$ among them. The image lies in $Z\cup e^j$, where $Z$ consists of $X^{j-1}$ and the other cells of dimension $j$ that it meets. As $i\le n<j$, the fourth step moves the image into $Z$. After finitely many such steps the image lies in $X^{j-1}$, and we go on until it lies in $X^n$. We get a homotopy from $g\Phi_\alpha$ to a map into $X^n$, constant on $S^{i-1}$. All these homotopies together form a homotopy on $Q\cup P^i$ that is constant on $Q\cup P^{i-1}$. By (b) it extends to $P$. After the step $i=n$ we have reached $P$, and finitely many homotopies are carried out one after the other.
+
+  *Step 6.* The first claim in (d) holds. Let $\eta:S^{n-1}\times[0,1]\to Y$ be a homotopy from $\varphi$ to $\psi$. Let $\kappa_\eta:Y\cup_\psi e^n\to Y\cup_\varphi e^n$ be the identity on $Y$ and on the cell
+  $$\kappa_\eta(x)=\begin{cases}2x&\text{for }|x|\le\frac12,\\\eta\bigl(\tfrac x{|x|},2|x|-1\bigr)&\text{for }|x|\ge\frac12.\end{cases}$$
+  The two lines agree for $|x|=\frac12$, since a border point $z$ of the cell is $\varphi(z)=\eta(z,0)$, and for $|x|=1$ we get $\psi(x)$. So $\kappa_\eta$ is continuous. Let $\overline\eta$ be the reverse homotopy. The map $\kappa_\eta\kappa_{\overline\eta}$ is $x\mapsto4x$ for $|x|\le\frac14$, and outside this ball it runs on each ray through $\eta(z,t)$, first with $t$ from $0$ to $1$ and then back to $0$. If one runs only to $t=s$ and back, for $s$ from $1$ to $0$, one gets a homotopy to the map that is $4x$ for $|x|\le\frac14$ and $\varphi(x/|x|)$ outside, and this map is homotopic to the identity through $x\mapsto cx$ for $c|x|\le1$ and $x\mapsto\varphi(x/|x|)$ for $c|x|\ge1$, with $c$ from $4$ to $1$. All this is constant on $Y$. The same holds for $\kappa_{\overline\eta}\kappa_\eta$. So $\kappa_{\overline\eta}:Y\cup_\varphi e^n\to Y\cup_\psi e^n$ is a homotopy equivalence.
+
+  *Step 7.* The second claim in (d) holds. Let $u':Y'\to Y$ be a homotopy inverse of $u$. The map $u$ extends to $\widehat u:Y\cup_\varphi e^n\to Y'\cup_{u\varphi}e^n$ and $u'$ to $\widehat{u'}:Y'\cup_{u\varphi}e^n\to Y\cup_{u'u\varphi}e^n$ by the identity on the cell. Let $k_t:Y\to Y$ be a homotopy from $k_0=\mathrm{id}$ to $k_1=u'u$, and let $\kappa=\kappa_\eta:Y\cup_{u'u\varphi}e^n\to Y\cup_\varphi e^n$ for the homotopy $\eta(z,t)=k_t\varphi(z)$. Then $\kappa\,\widehat{u'}\,\widehat u$ is $u'u$ on $Y$ and $\kappa_\eta$ on the cell. For $s\in[0,1]$ the maps
+  $$y\mapsto k_s(y),\qquad x\mapsto\begin{cases}(1+s)x&\text{for }(1+s)|x|\le1,\\k_{(1+s)|x|-1}\,\varphi(x/|x|)&\text{for }(1+s)|x|\ge1\end{cases}$$
+  fit together at $|x|=1$, and they form a homotopy from the identity to $\kappa\,\widehat{u'}\,\widehat u$. So $\widehat{u'}$ has the right inverse $\widehat u\kappa$ up to homotopy, because $\kappa$ is a homotopy equivalence. The same argument for $u'$ and the attaching map $u\varphi$ shows that $\widehat{u'}$ has a left inverse up to homotopy. So $\widehat{u'}$ is a homotopy equivalence. As $\kappa\widehat{u'}\widehat u\simeq\mathrm{id}$, also $\widehat u$ is one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.cells.extension
+requires:
+- atom: top.cells.complex
+  capability: apply
+  reason: A map is continuous if it is continuous on every cell.
+- atom: geo.manifolds.sard
+  capability: apply
+  reason: The image of a polynomial map from a space of smaller dimension has measure zero.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Polynomials approximate a continuous map on a compact set.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: There is a continuous map $r:D^n\times[0,1]\to D^n\times\{0\}\cup S^{n-1}\times[0,1]$ that is the identity
+    on the smaller set.
+- id: s3
+  output: Part (b) holds.
+- id: s4
+  output: 'Part (c) holds for one cell: let $Z\cup_\varphi e^j$ arise from a space $Z$ by attaching a cell with
+    $j>i$, and let $g:D^i\to Z\cup_\varphi e^j$ be continuous.'
+- id: s5
+  output: Part (c) holds.
+- id: s6
+  output: The first claim in (d) holds.
+- id: s7
+  output: The second claim in (d) holds.
+hypotheses:
+- hypothesis: $P$ has dimension $\le n$
+  used_in:
+  - s4

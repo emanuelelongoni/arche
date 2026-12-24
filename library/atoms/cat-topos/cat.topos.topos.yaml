@@ -1,0 +1,35 @@
+id: cat.topos.topos
+kind: definition
+cluster: cat-topos
+status: draft
+title: Elementary toposes
+gist: A category in which one can take products and equalisers, form sets of functions and describe parts by truth
+  values.
+body: |-
+  An *elementary topos* is a category $\mathcal T$ such that
+
+  1. $\mathcal T$ has all finite limits,
+  2. for any two objects $Y$ and $Z$ there is an exponential $Z^Y$,
+  3. $\mathcal T$ has a subobject classifier $\top:1\to\Omega$.
+
+  By [[cat.power-objects.give-exponentials]] one may replace 2 and 3 by one condition: every object $Y$ has a power object $PY$. In a topos $PY=\Omega^Y$.
+
+  *Examples.* The category of sets, with $\Omega=\{\top,\bot\}$. The finite sets, with the same $\Omega$. The directed multigraphs, the sets with an action of a group, and the sheaves on a topological space are treated in [[cat.topos.examples]]. The category with one object and one arrow is a topos too.
+
+  *Why the name of a logic.* A subobject of $X$ is the same as an arrow $X\to\Omega$, a statement about the elements of $X$. The operations "and", "or", "implies" and "for all" on subobjects become arrows between powers of $\Omega$. So each topos has a language in which its objects can be treated as if they were sets. The rules valid for all toposes are those of intuitionistic logic. The law that a statement or its negation is true holds in some toposes and fails in others.
+
+  *Non-examples.* The category of groups has no subobject classifier. The category of topological spaces has none either and is not Cartesian closed.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.classifiers.classifier
+  capability: read
+  reason: It defines the object of truth values.
+- atom: cat.closed.category
+  capability: read
+  reason: It defines categories in which arrows between two objects form an object.
+- atom: cat.power-objects.give-exponentials
+  capability: read
+  reason: It replaces the last two conditions by the existence of power objects.

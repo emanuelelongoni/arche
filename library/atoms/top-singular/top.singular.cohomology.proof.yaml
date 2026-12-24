@@ -1,0 +1,59 @@
+id: top.singular.cohomology.proof
+kind: proof
+cluster: top-singular
+status: draft
+title: Exact complexes of free modules stay exact
+gist: Statements on homology carry over to cohomology, because the chain modules are free.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $\iota:C'\to C$ be an injective map of complexes of free modules that are $0$ in negative degrees, let $C/C'$ consist of free modules, and let $\iota$ induce isomorphisms on homology. Then every restriction $\operatorname{Hom}(C,R)\to\operatorname{Hom}(C',R)$ induces isomorphisms on cohomology. The complex $Q=C/C'$ has no homology. As its modules are free, there are maps $s:Q_n\to Q_{n+1}$ with $\partial s+s\partial=\mathrm{id}$: if $s$ is defined in degrees $<n$, then for a basis element $q$ of $Q_n$ the element $q-s\partial q$ is a cycle, and one chooses $sq$ with $\partial sq=q-s\partial q$. So $\operatorname{Hom}(Q,R)$ has no cohomology either. It is the kernel of the restriction, which is surjective. Now use the long exact sequence.
+
+  *Step 2.* Part (c) holds. If $P$ is the chain homotopy in [[top.singular.homotopy.proof]] for homotopic maps $\varphi$ and $\psi$, then $\psi^*f-\varphi^*f=\delta(f\circ P)+(\delta f)\circ P$. This also holds for pairs. The sequence $0\to C^n(X,A)\to C^n(X,B)\to C^n(A,B)\to0$ is exact, since a function on the simplices of $A$ can be extended by $0$. For excision and the last sequence let $\mathcal U$ consist of $X\setminus Z$ and $A$, or of $U$ and $V$. By [[top.singular.excision]] (b) and the first step we may replace $C(X)$ by $C^{\mathcal U}(X)$; here $C(X)/C^{\mathcal U}(X)$ is free on the other simplices. For excision $C(X\setminus Z)/C(A\setminus Z)\cong C^{\mathcal U}(X)/C(A)$. For the last sequence $0\to\operatorname{Hom}(C^{\mathcal U}(X),R)\to C^n(U)\oplus C^n(V)\to C^n(U\cap V)\to0$ is exact.
+
+  *Step 3.* Part (a) holds. In $(\delta f\cup g)(\sigma)$ with $\sigma$ of dimension $p+q+1$ the corners $e_0,\ldots,e_{p+1}$ of the first factor are left out in turn, and in $(-1)^p(f\cup\delta g)(\sigma)$ the corners $e_p,\ldots,e_{p+q+1}$ of the second factor. The last term of the first sum and the first term of the second one are both $f(\sigma[e_0,..,e_p])g(\sigma[e_{p+1},..,e_{p+q+1}])$, with the signs $(-1)^{p+1}$ and $(-1)^p$. They cancel, and the rest is $(f\cup g)(\partial\sigma)$. The other rules are clear from the formula. If $f$ is $0$ on $A$ and $g$ is $0$ on $B$, then $f\cup g$ is $0$ on the simplices in $A$ and on those in $B$. For open $A$ and $B$ the cochains with this property have by the first step and [[top.singular.excision]] (b) for $A\cup B$ and $\{A,B\}$ the same cohomology as $C(X,A\cup B)$: compare the long sequences for the restrictions to $C(A)+C(B)$ and to $C(A\cup B)$.
+
+  *Step 4.* Part (b) holds. For a simplex $\sigma$ of dimension $n$ let $\rho(\sigma)=\varepsilon_n\,\sigma\circ[e_n,e_{n-1},\ldots,e_0]$ with $\varepsilon_n=(-1)^{n(n+1)/2}$. Leaving out the $i$-th corner after the reversal means leaving out $e_{n-i}$ before it, and $\varepsilon_n(-1)^n=\varepsilon_{n-1}$. So $\partial\rho=\rho\partial$. There are maps $D:C_n(X)\to C_{n+1}(X)$ for all $X$ with $\partial D+D\partial=\rho-\mathrm{id}$ and $\varphi_\#D=D\varphi_\#$. To define $D$ in degree $n$, consider the simplex $\mathrm{id}$ of $\Delta^n$. The chain $(\rho-\mathrm{id}-D\partial)(\mathrm{id})$ in $\Delta^n$ is a cycle, for $n=0$ it is $0$. As $\Delta^n$ is convex, it is $\partial$ of a chain, which we take as $D(\mathrm{id})$, and we let $D\sigma=\sigma_\#D(\mathrm{id})$. So $\rho^*$ induces the identity on cohomology, also for pairs. For $f$ and $g$ of the degrees $p$ and $q$ the definitions give
+  $$\rho^*f\cup\rho^*g=\varepsilon_p\varepsilon_q\varepsilon_{p+q}\,\rho^*(g\cup f),\qquad\varepsilon_p\varepsilon_q\varepsilon_{p+q}=(-1)^{pq}.$$
+  On classes this is $x\cup y=(-1)^{pq}y\cup x$.
+
+  *Step 5.* The parts (d) and (e) hold. In the first sequence let the cocycle $f$ on $A$ represent $x$, let $\widehat f$ be an extension to $X$, and let $g$ represent $y$. Then $\widehat f\cup g$ extends $f\cup g|_A$, and $\delta(\widehat f\cup g)=\delta\widehat f\cup g$, since $\delta g=0$. In the last sequence choose cochains $f_U$ on $U$ and $f_V$ on $V$ with the difference $f$ on $U\cap V$, and use the products with $g$ in the same way. The complex of a point is $R$ in each degree, and $\delta$ is $0$ or an isomorphism in turn, so its cohomology is as stated. For the pair $(\mathbb R^m,\mathbb R^m\setminus\{0\})$ the relative chain complex $C$ has only one homology module that is not $0$, by [[top.singular.excision]] (e). Let $z$ be a cycle of degree $m$ whose class generates it, and let $C'$ be the complex with $R$ in degree $m$ only. The map $C'\to C$ that sends $1$ to $z$ induces isomorphisms on homology. Its mapping cone is an exact complex of free modules, so as in the first step the dual of the cone is exact, and the cohomology of $C$ is that of $C'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.singular.cohomology
+requires:
+- atom: top.singular.excision
+  capability: apply
+  reason: It gives the isomorphisms for homology.
+- atom: top.singular.homotopy
+  capability: apply
+  reason: It gives the chain homotopy between homotopic maps.
+- atom: mod.exact.long
+  capability: apply
+  reason: The long exact sequences come from short ones.
+- atom: top.singular.homology
+  capability: read
+  reason: It contains the chains of a pair and of a point.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\iota:C'\to C$ be an injective map of complexes of free modules that are $0$ in negative degrees,
+    let $C/C'$ consist of free modules, and let $\iota$ induce isomorphisms on homology.
+- id: s2
+  output: Part (c) holds.
+- id: s3
+  output: Part (a) holds.
+- id: s4
+  output: Part (b) holds.
+- id: s5
+  output: The parts (d) and (e) hold.
+hypotheses:
+- hypothesis: $A$ and $B$ are open
+  used_in:
+  - s3
+  - s4
+  note: It is needed for the product, because small simplices must be enough for $A\cup B$.

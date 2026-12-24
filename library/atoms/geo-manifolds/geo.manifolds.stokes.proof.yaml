@@ -1,0 +1,56 @@
+id: geo.manifolds.stokes.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Only the charts at the boundary contribute
+gist: With a partition of unity the theorem becomes the fundamental theorem of calculus in one variable.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let the support of $\omega$ lie in the domains of the positive charts $\varphi$ and $\psi$, and let $\gamma=\psi\circ\varphi^{-1}$ and $(\psi^{-1})^*\omega=g\,dx_1\wedge\cdots\wedge dx_m$. Then $(\varphi^{-1})^*\omega=\gamma^*(g\,dx_1\wedge\cdots\wedge dx_m)=(g\circ\gamma)\det D\gamma\;dx_1\wedge\cdots\wedge dx_m$. As $\det D\gamma>0$, both integrals agree by [[ana.lebesgue.change-of-variables]]. The boundary of a half space has measure $0$. For two partitions of unity $(\rho_i)$ and $(\rho'_j)$ both sums are equal to $\sum_{i,j}\int\rho_i\rho'_j\omega$. Only finitely many terms are not $0$, because the support of $\omega$ is compact.
+
+  *Step 2.* Part (b) holds. Both sides are linear in $\omega$, and $\omega=\sum_i\rho_i\omega$ is a finite sum. So let the support of $\omega$ lie in the domain of one positive chart. Turn the chart so that $M$ becomes an open subset of $\{x:x_1\le0\}$; the change $(x_1,\ldots,x_m)\mapsto(-x_m,x_1,\ldots,x_{m-1})$ does this, and if it changes the orientation, change the sign of one coordinate among $x_2,\ldots,x_m$. For $m=1$ the chart may also be onto a subset of $\{x_1\ge0\}$; we return to this at the end. Then $\frac{\partial}{\partial x_1}$ points out of $M$ at the boundary, and $x_2,\ldots,x_m$ are positive coordinates of $\partial M$. Extend the coefficients of $\omega=\sum_ih_i\,dx_1\wedge\cdots\widehat{dx_i}\cdots\wedge dx_m$ by $0$ to $\{x_1\le0\}$. We have
+  $$d\omega=\sum_i(-1)^{i-1}\frac{\partial h_i}{\partial x_i}\,dx_1\wedge\cdots\wedge dx_m.$$
+  For $i\ge2$ the integral of $\frac{\partial h_i}{\partial x_i}$ over $x_i\in\mathbb R$ is $0$, because $h_i$ has compact support. For $i=1$ the integral over $x_1\in(-\infty,0]$ is $h_1(0,x_2,\ldots,x_m)$. So $\int_Md\omega=\int h_1(0,x_2,\ldots,x_m)\,dx_2\cdots dx_m$. On $\partial M$ we have $dx_1=0$. So the pullback of $\omega$ is $h_1(0,x_2,\ldots,x_m)\,dx_2\wedge\cdots\wedge dx_m$, and its integral is the same. If the domain of the chart does not meet $\partial M$, the same computation over all of $\mathbb R^m$ gives $0$. For $m=1$ and $\{x_1\ge0\}$ the integral of $h'$ over $[0,\infty)$ is $-h(0)$, and the point has the sign $-1$.
+
+  *Step 3.* Part (c) holds. In a positive chart choose a smooth function $g\ge0$ with compact support and the integral $1$; it exists by [[geo.manifolds.partition]]. The form $g\,dx_1\wedge\cdots\wedge dx_m$, extended by $0$, has the integral $1$. It is closed, since there are no forms of degree $m+1$ other than $0$. If it were $d\eta$, its integral would be $0$ by (b).
+
+  *Step 4.* Part (d) holds. Suppose that there is such a map $r$. The manifold $\partial M$ is compact and oriented. First let $m\ge2$. By (c) there is a form $\omega$ of degree $m-1$ on $\partial M$ with the integral $1$. Then $r^*\omega\in\Omega^{m-1}(M)$ has the pullback $\omega$ to $\partial M$, because $r$ is the identity there. So by (b)
+  $$1=\int_{\partial M}\omega=\int_Md(r^*\omega)=\int_Mr^*(d\omega)=0,$$
+  because $d\omega$ is a form of degree $m$ on a manifold of dimension $m-1$. This is a contradiction. For $m=1$ let $p\in\partial M$ and let $\omega$ be the function on $\partial M$ that is $1$ at $p$ and $0$ at the other points. The same computation gives $\pm1=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: geo.manifolds.stokes
+requires:
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: It shows that the integral does not depend on the chart.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: It cuts the form into pieces that lie in one chart.
+- atom: geo.manifolds.forms
+  capability: apply
+  reason: It gives the rules for the derivative.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: Part (b) holds.
+- id: s3
+  output: Part (c) holds.
+- id: s4
+  output: Part (d) holds.
+hypotheses:
+- hypothesis: $\omega$ has compact support
+  used_in:
+  - s1
+  - s2
+- hypothesis: $M$ is oriented
+  used_in:
+  - s1
+  note: The change of variables contains the absolute value of the determinant.

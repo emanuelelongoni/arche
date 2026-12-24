@@ -1,0 +1,49 @@
+id: geo.manifolds.forms.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: The derivative commutes with changes of charts
+gist: On open sets the derivative commutes with every smooth map, in particular with a change of coordinates.
+body: |-
+  *The argument*
+
+  If $M$ has a boundary, a form on an open subset of $H^m$ is smooth if its coefficients are. At points of the boundary the partial derivatives are the continuous extensions from the inside. So all rules for forms on open sets hold there too.
+
+  *Step 1.* Part (a) holds. In the domain $W$ of a chart $\varphi$ we must have $d\omega=\varphi^*d\bigl((\varphi^{-1})^*\omega\bigr)$. So there is at most one such family. For another chart $\psi$ let $g=\psi\circ\varphi^{-1}$ and $\beta=(\psi^{-1})^*\omega$. Then $(\varphi^{-1})^*\omega=g^*\beta$, and by [[ana.forms.derivative]] (c)
+  $$\varphi^*d(g^*\beta)=\varphi^*g^*d\beta=(g\varphi)^*d\beta=\psi^*d\beta.$$
+  So the formula gives the same form in the common domain. It defines $d\omega$ on $M$.
+
+  *Step 2.* Part (b) holds. All equations can be checked in charts, and there they are the rules in [[ana.forms.derivative]].
+
+  *Step 3.* Part (c) holds. Let $d'$ be linear maps with these properties. Let $p\in M$. First suppose that $\omega=0$ in a neighbourhood $V$ of $p$. By [[geo.manifolds.partition]] there is a smooth function $\chi$ with the support in $V$ and $\chi(p)=1$. Then $\chi\omega=0$, and so $0=d'(\chi\omega)=d\chi\wedge\omega+\chi\,d'\omega$. At $p$ this gives $(d'\omega)_p=0$. So $(d'\omega)_p$ depends only on $\omega$ near $p$. Let $x_1,\ldots,x_m$ be the coordinates of a chart around $p$, and multiply them and the coefficients of $\omega$ by a function that is $1$ near $p$ and whose support lies in the domain of the chart. So near $p$ the form $\omega$ is a sum of products $h\,dx_{i_1}\wedge\cdots\wedge dx_{i_k}$ of functions that are defined on $M$. As $d'(dx_i)=d'(d'x_i)=0$, the product rule gives $d'\omega=\sum dh\wedge dx_{i_1}\wedge\cdots\wedge dx_{i_k}=d\omega$ at $p$.
+
+  *Step 4.* Part (d) holds. In a chart let $\omega=\sum_ih_i\,dx_i$, $X=\sum X_i\partial_i$ and $Y=\sum Y_i\partial_i$. Then $\omega(Y)=\sum_ih_iY_i$, so
+  $$X(\omega(Y))-Y(\omega(X))=\sum_i\bigl((Xh_i)Y_i-(Yh_i)X_i\bigr)+\sum_ih_i(XY_i-YX_i).$$
+  By [[geo.manifolds.bracket]] the last sum is $\omega([X,Y])$. The first one is $\sum_i(dh_i\wedge dx_i)(X,Y)=d\omega(X,Y)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: geo.manifolds.forms
+requires:
+- atom: ana.forms.derivative
+  capability: apply
+  reason: It proves the rules on open sets.
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: It extends functions and forms from a neighbourhood of a point to the manifold.
+- atom: geo.manifolds.bracket
+  capability: apply
+  reason: It gives the coordinates of the bracket.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: Part (b) holds.
+- id: s3
+  output: Part (c) holds.
+- id: s4
+  output: Part (d) holds.

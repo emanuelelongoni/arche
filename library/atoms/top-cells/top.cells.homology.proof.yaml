@@ -1,0 +1,50 @@
+id: top.cells.homology.proof
+kind: proof
+cluster: top-cells
+status: draft
+title: The skeletons one after the other
+gist: Attaching cells of dimension n changes the homology only in the dimensions n and n minus one.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $Y\subseteq X^n$ be $X^n$ without the centres of all cells of dimension $n$. It can be deformed to $X^{n-1}$ along the rays from the centres. So $H_k(X^n,X^{n-1})\cong H_k(X^n,Y)$. Cut out the closed set $X^{n-1}$, which lies in the open set $Y$. What remains is the disjoint union of the open balls, and the union of the open balls without their centres. So $H_k(X^n,Y)$ is the direct sum over the cells of the modules $H_k(\mathbb R^n,\mathbb R^n\setminus\{0\})$. The same steps for $(D^n,S^{n-1})$ show that $\Phi_\alpha$ gives an isomorphism from $H_k(D^n,S^{n-1})$ onto the summand of $e_\alpha$.
+
+  *Step 2.* We have $H_k(X^n)=0$ for $k>n$, and the inclusion gives $H_k(X^n)\cong H_k(X)$ for $k<n$. By (a) and the sequence of the pair $(X^n,X^{n-1})$ the map $H_k(X^{n-1})\to H_k(X^n)$ is an isomorphism for $k\notin\{n-1,n\}$. So $H_k(X^n)\cong H_k(X^{n-1})\cong\cdots\cong H_k(X^{-1})=0$ for $k>n$, and $H_k(X^n)\cong H_k(X^{n+1})\cong\cdots$ for $k<n$. A cycle in $X$, and a chain with a given boundary, uses finitely many simplices, whose images are compact. So by [[top.cells.extension]] (a) they lie in some $X^N$. So $H_k(X)$ is also equal to these groups.
+
+  *Step 3.* Part (b) holds. Let $j_n:H_n(X^n)\to H_n(X^n,X^{n-1})$ be the natural map and $\partial_n:H_n(X^n,X^{n-1})\to H_{n-1}(X^{n-1})$, so $d_n=j_{n-1}\partial_n$. As $\partial_nj_n=0$, we have $d_nd_{n+1}=j_{n-1}\partial_nj_n\partial_{n+1}=0$. By the second step $H_n(X^{n-1})=0$, so $j_n$ is injective, for every $n$. So $\ker d_n=\ker\partial_n=j_n(H_n(X^n))\cong H_n(X^n)$, and the image of $d_{n+1}$ corresponds to the image of $\partial_{n+1}$. The sequence of $(X^{n+1},X^n)$ with $H_n(X^{n+1},X^n)=0$ gives $H_n(X^n)/\operatorname{im}\partial_{n+1}\cong H_n(X^{n+1})\cong H_n(X)$.
+
+  *Step 4.* Part (c) holds. Let $g_n$ be the chosen generator of $H_n(D^n,S^{n-1})$. The element $d(e_\alpha)$ is the image of $(\varphi_\alpha)_*\partial g_n$ in $H_{n-1}(X^{n-1},X^{n-2})$. Let $\pi:X^{n-1}\to S=X^{n-1}/(X^{n-1}\setminus e_\beta)$, and let $s\in S$ be the point that comes from $X^{n-1}\setminus e_\beta$. The map $\pi$ sends $X^{n-2}$ and all other cells to $s$. So $\pi_*:H_{n-1}(X^{n-1},X^{n-2})\to H_{n-1}(S,\{s\})$ sends the basis vectors of the other cells to $0$. By (a) for the CW complex $S$ with the cells $\{s\}$ and $\pi(e_\beta)$ it sends $e_\beta$ to a generator. For $n\ge2$ we have $H_{n-1}(S,\{s\})=\widetilde H_{n-1}(S)\cong\mathbb Z$. So the coefficient is the number $c$ such that $(\pi\varphi_\alpha)_*\partial g_n$ is $c$ times the image of $g_{n-1}$. Here $\partial g_n$ is a generator of $\widetilde H_{n-1}(S^{n-1})$. The homeomorphism $D^{n-1}/S^{n-2}\to S^{n-1}$ is chosen once for each $n$, so the comparison of the two generators gives a sign that depends only on $n$.
+
+  *Step 5.* The parts (d) and (e) hold. In (d) the module $C^{\mathrm{cell}}_n(X)$ has the dimension $c_n$. So its subquotient $H_n(X)$ has at most this dimension, and by [[mod.exact.euler]] the alternating sums agree. In (e) the complex $C^{\mathrm{cell}}(\mathbb{CP}^n)$ is $R$ in the degrees $0,2,\ldots,2n$ and $0$ in the others. So $d=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.cells.homology
+requires:
+- atom: top.singular.excision
+  capability: apply
+  reason: It reduces a pair of skeletons to balls and their borders.
+- atom: top.singular.homotopy
+  capability: apply
+  reason: A ball without its centre can be pushed to the border.
+- atom: top.cells.extension
+  capability: apply
+  reason: A cycle lies in a compact set, so in a skeleton.
+- atom: mod.exact.euler
+  capability: apply
+  reason: It counts dimensions in the cellular complex.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: We have $H_k(X^n)=0$ for $k>n$, and the inclusion gives $H_k(X^n)\cong H_k(X)$ for $k<n$.
+- id: s3
+  output: Part (b) holds.
+- id: s4
+  output: Part (c) holds.
+- id: s5
+  output: The parts (d) and (e) hold.

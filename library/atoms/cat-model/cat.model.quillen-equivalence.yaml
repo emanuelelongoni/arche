@@ -1,0 +1,29 @@
+id: cat.model.quillen-equivalence
+kind: statement
+cluster: cat-model
+status: draft
+title: Spaces and simplicial sets have the same homotopy theory
+gist: Realisation and singular simplices are inverse to each other up to weak equivalence.
+body: |-
+  Let $|\cdot|:\widehat\Delta\to\mathbf{Top}$ be the realisation and $\operatorname{Sing}:\mathbf{Top}\to\widehat\Delta$ the functor of singular simplices, with the adjunction $\mathbf{Top}(|X|,T)\cong\widehat\Delta(X,\operatorname{Sing}T)$. Here $\widehat\Delta$ is the category of simplicial sets.
+
+  (a) The *unit* $\eta_X:X\to\operatorname{Sing}|X|$ sends $x\in X_n$ to the map $|\Delta^n|\to|X|$, $t\mapsto[(x,t)]$. The *counit* $\varepsilon_T:|\operatorname{Sing}T|\to T$ sends $[(\sigma,t)]$ to $\sigma(t)$.
+
+  (b) *Quoted* (Quillen, Milnor). The counit $\varepsilon_T$ induces bijections on path components and isomorphisms on all homotopy groups, for every space $T$. The realisation of $\eta_X$ is a homotopy equivalence for every simplicial set $X$.
+
+  (c) So realisation and $\operatorname{Sing}$ induce equivalences, inverse to each other, between the category of simplicial sets with the maps $f$ inverted for which $|f|$ is a homotopy equivalence, and the category of spaces with the maps inverted that induce bijections on path components and isomorphisms on homotopy groups.
+
+  One calls such an adjunction between model categories a *Quillen equivalence*. In general it is an adjunction $F\dashv G$ for which $F$ preserves cofibrations and trivial cofibrations, and for which $FA\to X$ is a weak equivalence exactly if the corresponding $A\to GX$ is one, for cofibrant $A$ and fibrant $X$.
+
+  *What it means.* For homotopy theory a space may be replaced by the simplicial set of its singular simplices, a combinatorial object without topology. For example the groups $\pi_n(T,t)$ can be computed in $\operatorname{Sing}T$, as [[cat.simplicial.fundamental-group]] shows for $n=1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.simplicial.realisation
+  capability: read
+  reason: It constructs the two functors and the adjunction between them.
+- atom: cat.model.homotopy-category
+  capability: read
+  reason: The comparison takes place between homotopy categories.

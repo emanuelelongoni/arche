@@ -1,0 +1,28 @@
+id: top.knots.genus-additive
+kind: statement
+cluster: top-knots
+status: draft
+title: The genus of a sum of knots
+gist: If a knot is cut by a sphere into two knots, the genus is the sum of the two genera.
+body: |-
+  Let $K$ be a knot in $\mathbb R^3$, and let $S$ be a sphere made of finitely many triangles that meets $K$ in exactly two points, where $K$ passes through $S$. Let $\alpha$ be a simple path on $S$ between these two points. The parts of $K$ inside and outside $S$, each closed by $\alpha$, are knots $K_1$ and $K_2$. We say that $K$ is a *sum* of $K_1$ and $K_2$. Two paths $\alpha$ give equivalent knots $K_1$, and equivalent knots $K_2$, because one path can be moved to the other on $S$.
+
+  (a) $g(K)=g(K_1)+g(K_2)$.
+
+  (b) A sum of two knots is trivial only if both are trivial. So no knot can be undone by adding another knot.
+
+  (c) Call a knot *prime* if it is not trivial, and if in every way to write it as a sum one of the two summands is trivial. Every knot that is not trivial is a sum of finitely many, at most $g(K)$, prime knots. A knot with $g(K)=1$ is prime.
+
+  Schubert proved that the prime summands are unique up to their order. This is not a consequence of (a), and we only quote it.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.knots.seifert
+  capability: state
+  reason: It defines spanning surfaces and the genus.
+relations:
+- relation: uses
+  target: top.simplicial.euler
+  reason: The genus is computed from the Euler characteristic of pieces.

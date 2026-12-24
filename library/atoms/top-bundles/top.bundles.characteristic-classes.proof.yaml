@@ -1,0 +1,56 @@
+id: top.bundles.characteristic-classes.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Two relations on disjoint sets
+gist: The relation of each summand vanishes on one of two disjoint sets of lines, so the product of the relations
+  vanishes everywhere.
+body: |-
+  *The argument*
+
+  *Step 1.* The classes are well defined, and part (a) holds. As $X$ is compact, finitely many open sets with frames cover it. So [[top.bundles.projective-bundle]] (c) can be used, and $a_E^k$ has unique coefficients. An isomorphism $E\cong F$ gives a homeomorphism $P(E)\cong P(F)$ over $X$ that carries $L_E$ to $L_F$. For $f:X'\to X$ the map $\widehat f:P(f^*E)\to P(E)$ satisfies $\widehat f^*L_E\cong L_{f^*E}$. So $\widehat f^*a_E=a_{f^*E}$. If one applies $\widehat f^*$ to the relation for $E$, one gets a relation for $f^*E$ with the coefficients $f^*c_i(E)$. By uniqueness they are $c_i(f^*E)$.
+
+  *Step 2.* Part (b) holds. If one rank is $0$, there is nothing to prove. Let $E$ and $F$ have the ranks $k,l\ge1$, and let $P=P(E\oplus F)$ with the projection $\pi$ and $a=a_{E\oplus F}$. The sets $P(E)$ and $P(F)$ are disjoint closed subsets of $P$, and $a$ restricts to $a_E$ and $a_F$ on them. Let
+  $$\omega=\sum_i\pi^*c_i(E)\cup a^{k-i},\qquad\omega'=\sum_j\pi^*c_j(F)\cup a^{l-j}.$$
+  The open set $U=P\setminus P(F)$ can be deformed to $P(E)$: send the line through $(e,f)$ with $e\ne0$ to that through $(e,(1-t)f)$. The class $\omega$ is $0$ on $P(E)$, so it is $0$ on $U$, and it comes from an element of $H^{dk}(P,U)$. In the same way $\omega'$ comes from an element of $H^{dl}(P,V)$ with $V=P\setminus P(E)$. So $\omega\cup\omega'$ comes from $H^{d(k+l)}(P,U\cup V)$, and $U\cup V=P$. So $\omega\cup\omega'=0$. By [[top.singular.cohomology]] (b) the powers of $a$ commute with all classes, because $d=2$ or $R=\mathbb F_2$. So
+  $$\sum_{i,j}\pi^*\bigl(c_i(E)\cup c_j(F)\bigr)\cup a^{k+l-i-j}=0.$$
+  By uniqueness the coefficient of $a^{k+l-n}$, that is, $\sum_{i+j=n}c_i(E)\cup c_j(F)$, is $c_n(E\oplus F)$.
+
+  *Step 3.* Part (c) holds. For a line bundle $L$ we have $P(L)=X$, $L_L=L$ and $a_L=-c_1(L)$ with the class of [[top.bundles.line-classes]]; in $\mathbb F_2$ the sign does not matter. The relation is $a_L+c_1=0$. So $c_1$ is this class. For $\gamma$ over $\mathbb{RP}^n=P(\mathbb R^{n+1})$ it is $a$ by definition, and $a$ generates $H^1$ by [[top.bundles.projective-bundle]] (b). A trivial bundle is a pullback from a point, where $H^i=0$ for $i\ge1$.
+
+  *Step 4.* Part (d) holds. We use induction on the rank $k$. For $k=1$ it is assumed. Let $k\ge2$. The space $P(E)$ is compact and Hausdorff. The bundle $\pi^*E$ can be embedded in a trivial bundle by [[top.bundles.complement]]. With the scalar product of the trivial bundle let $Q$ consist of the vectors in $\pi^*E$ that are perpendicular to $L_E$. This is a vector bundle of rank $k-1$, and $\pi^*E\cong L_E\oplus Q$. By the induction
+  $$\pi^*c'(E)=c'(\pi^*E)=c'(L_E)\cup c'(Q)=c(L_E)\cup c(Q)=c(\pi^*E)=\pi^*c(E).$$
+  As $\pi^*$ is injective, $c'(E)=c(E)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.bundles.characteristic-classes
+requires:
+- atom: top.bundles.projective-bundle
+  capability: apply
+  reason: It says that the coefficients of a relation are unique.
+- atom: top.singular.cohomology
+  capability: apply
+  reason: It gives the product of relative classes.
+- atom: top.bundles.complement
+  capability: apply
+  reason: It embeds a bundle in a trivial one, which gives orthogonal complements.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The classes are well defined, and part (a) holds.
+- id: s2
+  output: Part (b) holds.
+- id: s3
+  output: Part (c) holds.
+- id: s4
+  output: Part (d) holds.
+hypotheses:
+- hypothesis: $X$ is compact and Hausdorff
+  used_in:
+  - s1
+  - s4
+  note: Finitely many sets with frames cover it, and complements exist.

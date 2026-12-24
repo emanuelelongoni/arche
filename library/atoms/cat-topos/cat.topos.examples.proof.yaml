@@ -1,0 +1,55 @@
+id: cat.topos.examples.proof
+kind: proof
+cluster: cat-topos
+status: draft
+title: Truth is the set of all stages at which it holds
+gist: Yoneda's lemma tells what the exponential and the object of truth values must be, and one checks that this
+  choice works.
+body: |-
+  *The argument*
+
+  *Step 1.* Graphs form a topos. The empty product is the graph with one vertex and one loop, products and equalisers are formed on vertices and on edges, so all finite limits exist. The other two conditions are [[cat.exponentials.graphs]] and [[cat.classifiers.graphs]].
+
+  *Step 2.* Sets with an action of $G$ form a topos. Limits are formed as for sets. For a $G$-set $X$ a function $f:X\times Y\to Z$ corresponds to $\hat f:X\to Z^Y$, $\hat f(x)(y)=f(x,y)$. We have $f(gx,gy)=gf(x,y)$ for all $g,x,y$ if and only if $\hat f(gx)(y)=g\hat f(x)(g^{-1}y)$, which says $\hat f(gx)=g\hat f(x)$. A subobject of $X$ is a subset $S$ that is stable under $G$. Then $S$ is a union of orbits, so its characteristic function $X\to\{\top,\bot\}$ is constant on orbits. Conversely the inverse image of $\top$ under such a function is stable. So $\{\top,\bot\}$ with the trivial action is a classifier.
+
+  *Step 3.* Functors $\mathcal C^{op}\to\mathbf{Set}$ form a topos. Limits are formed at each object of $\mathcal C$. If $\Omega$ is a classifier, Yoneda's lemma says that $\Omega(c)$ must be the set of the subfunctors of $\mathcal C(\cdot,c)$, and these are the sieves on $c$. For $g:d\to c$ let $g^*S=\{f:gf\in S\}$, a sieve on $d$. So $\Omega$ is a functor. Let $\top_c$ be the sieve of all arrows with target $c$. For a subfunctor $S\subseteq X$ and $x\in X(c)$ let
+  $$\chi(x)=\{f:d\to c\mid X(f)(x)\in S(d)\}.$$
+  This is a sieve, and $\chi$ is natural. We have $\chi(x)=\top_c$ if and only if $x\in S(c)$. If $\chi'$ is another natural transformation with this property, then $f\in\chi'(x)$ means $f^*\chi'(x)=\top$, that is $\chi'(X(f)(x))=\top$, and this means $X(f)(x)\in S(d)$. So $\chi'=\chi$. For the exponential let $Z^Y(c)$ be the set of the natural transformations $\mathcal C(\cdot,c)\times Y\to Z$. A natural transformation $f:X\times Y\to Z$ corresponds to $\hat f$ with $\hat f_c(x)(g,y)=f(X(g)(x),y)$ for $g:d\to c$, $y\in Y(d)$. From $\hat f$ one recovers $f(x,y)=\hat f_c(x)(1_c,y)$, and both assignments are inverse to each other by naturality.
+
+  *Step 4.* Sheaves on $X$ form a topos. Let $\mathcal C$ be the ordered set of the open subsets of $X$. Limits of sheaves are formed on each open set, and the condition of gluing is inherited. If $Z$ is a sheaf and $Y$ any functor $\mathcal C^{op}\to\mathbf{Set}$, then $Z^Y$ of Step 3 is a sheaf: $Z^Y(U)$ is the set of the natural transformations between the restrictions of $Y$ and $Z$ to the open subsets of $U$. If such transformations are given on the sets $U_i$ of a cover of $U$ and agree on the intersections, their values on $y\in Y(V)$ with $V\subseteq U$ are sections of $Z$ over the sets $V\cap U_i$ that agree on intersections. They are glued to one section over $V$, in exactly one way. So exponentials exist.
+
+  Let $\Omega(U)$ be the set of the open subsets of $U$. It is a sheaf, since open subsets of the $U_i$ that agree on the intersections have a union that restricts to them. Let $S\subseteq F$ be a subsheaf and $x\in F(U)$. Let $\chi(x)$ be the union of all open $V\subseteq U$ with $x|_V\in S(V)$. As $S$ is a sheaf, $x|_{\chi(x)}\in S(\chi(x))$. So $x\in S(U)$ if and only if $\chi(x)=U$, the element $\top_U$. The map $\chi$ is compatible with restriction, and it is the only one with this property, because $V\subseteq\chi'(x)$ means $\chi'(x|_V)=V$, that is, $x|_V\in S(V)$. Every monic arrow of sheaves is injective on each $U$, since its two projections from the kernel pair are equal. So $\Omega$ is a classifier.
+
+  *Step 5.* The assertion on Boolean algebras holds. In (b) the complement of a stable subset is stable. In (d) the subsheaves of the terminal sheaf correspond to the open sets $W\subseteq X$, with union and intersection. The largest open set that does not meet $\mathbb R\setminus\{0\}$ is empty, and $\mathbb R\setminus\{0\}$ is not $\mathbb R$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.topos.examples
+requires:
+- atom: cat.classifiers.graphs
+  capability: apply
+  reason: It proves the third condition for graphs.
+- atom: cat.exponentials.graphs
+  capability: apply
+  reason: It proves the second condition for graphs.
+- atom: cat.yoneda.core
+  capability: apply
+  reason: It determines the values of the objects that are to be constructed.
+- atom: top.sheaves.sheaf
+  capability: apply
+  reason: The gluing of sections is used for the last example.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Graphs form a topos.
+- id: s2
+  output: Sets with an action of $G$ form a topos.
+- id: s3
+  output: Functors $\mathcal C^{op}\to\mathbf{Set}$ form a topos.
+- id: s4
+  output: Sheaves on $X$ form a topos.
+- id: s5
+  output: The assertion on Boolean algebras holds.

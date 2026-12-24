@@ -1,0 +1,37 @@
+id: top.cells.homology
+kind: statement
+cluster: top-cells
+status: draft
+title: Homology from cells
+gist: The homology of a cell complex is computed from a complex with one basis vector for each cell.
+body: |-
+  Let $X$ be a CW complex and $R$ a commutative ring.
+
+  (a) $H_k(X^n,X^{n-1})=0$ for $k\ne n$, and $H_n(X^n,X^{n-1})$ is a free $R$-module with one basis vector for each cell of dimension $n$, the image of a fixed generator of $H_n(D^n,S^{n-1})\cong R$ under the characteristic map.
+
+  (b) Let $C^{\mathrm{cell}}_n(X)=H_n(X^n,X^{n-1})$ with $X^{-1}=\emptyset$, and let $d$ be the composite
+  $$H_n(X^n,X^{n-1})\xrightarrow{\ \partial\ }H_{n-1}(X^{n-1})\to H_{n-1}(X^{n-1},X^{n-2}).$$
+  Then $dd=0$, and the homology of this complex in degree $n$ is isomorphic to $H_n(X)$.
+
+  (c) Let $n\ge2$, and take $R=\mathbb Z$. The coefficient of $d(e_\alpha)$ at a cell $e_\beta$ of dimension $n-1$ is up to a sign that depends only on $n$ the degree of the map
+  $$S^{n-1}\xrightarrow{\varphi_\alpha}X^{n-1}\to X^{n-1}/(X^{n-1}\setminus e_\beta)\cong S^{n-1},$$
+  that is, the number by which it multiplies in $H_{n-1}(S^{n-1};\mathbb Z)\cong\mathbb Z$.
+
+  (d) Let $X$ be finite with $c_n$ cells of dimension $n$, and let $R$ be a field. Then $\dim H_n(X)\le c_n$ and $\sum_n(-1)^nc_n=\sum_n(-1)^n\dim H_n(X)$.
+
+  (e) $H_k(\mathbb{CP}^n)\cong R$ for $k=0,2,\ldots,2n$, and $H_k(\mathbb{CP}^n)=0$ for all other $k$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.cells.complex
+  capability: state
+  reason: It defines cells and skeletons.
+- atom: top.singular.excision
+  capability: read
+  reason: It contains the sequence of a pair and the homology of spheres.
+relations:
+- relation: generalises
+  target: top.simplicial.euler
+  reason: The Euler characteristic can be counted with cells.

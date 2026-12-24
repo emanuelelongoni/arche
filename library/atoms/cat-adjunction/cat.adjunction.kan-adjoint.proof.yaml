@@ -1,0 +1,51 @@
+id: cat.adjunction.kan-adjoint.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Universal arrows for all functors at once
+gist: The universal property of a single extension is what is needed to define an adjoint on arrows.
+body: |-
+  *The argument*
+
+  *Step 1.* The functor $K^*$ has a left adjoint with the values stated in (a). Let $F:\mathcal A\to\mathcal E$, and let $L_F$ be the functor constructed in [[cat.adjunction.kan]]. The bijection between the transformations $L_F\Rightarrow H$ and $F\Rightarrow HK$ is natural in $H$. So it is given by composition with one transformation $\eta_F:F\Rightarrow L_FK$, the image of the identity of $L_F$. This means that $\eta_F$ is a universal arrow from $F$ to $K^*$. If each $F$ has a universal arrow, then $K^*$ has a left adjoint with the values $L_F$, by [[cat.adjunction.four-forms]].
+
+  *Step 2.* The functor $K^*$ has a right adjoint with the values stated in (b). Apply Step 1 to $K^{op}:\mathcal A^{op}\to\mathcal B^{op}$ and $\mathcal E^{op}$. A colimit in $\mathcal E^{op}$ is a limit in $\mathcal E$, the arrows $Ka\to b$ in $\mathcal B^{op}$ are the arrows $b\to Ka$ in $\mathcal B$, and a left adjoint between opposite categories is a right adjoint.
+
+  *Step 3.* The assertions (c) and (d) hold. Right adjoints preserve limits and left adjoints preserve colimits by [[cat.adjunction.limits]]. The functor $K^*$ is a right adjoint in case (a) and a left adjoint in case (b). The composition $\operatorname{Lan}_{K'}\operatorname{Lan}_K$ is left adjoint to $K^*K'^*=(K'K)^*$, and so is $\operatorname{Lan}_{K'K}$. By [[cat.adjunction.unique]] they are isomorphic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: cat.adjunction.kan-adjoint
+requires:
+- atom: cat.adjunction.kan
+  capability: apply
+  reason: It gives the bijection of natural transformations for each functor F.
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: A universal arrow for each object gives a left adjoint.
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: Right adjoints preserve limits, and left adjoints colimits.
+- atom: cat.adjunction.unique
+  capability: apply
+  reason: Two left adjoints of one functor are isomorphic.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor $K^*$ has a left adjoint with the values stated in (a).
+- id: s2
+  output: The functor $K^*$ has a right adjoint with the values stated in (b).
+- id: s3
+  output: The assertions (c) and (d) hold.
+hypotheses:
+- hypothesis: $\mathcal A$ is small
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\mathcal E$ has all small colimits, or all small limits
+  used_in:
+  - s1
+  - s2

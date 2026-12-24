@@ -1,0 +1,38 @@
+id: top.knots.alexander
+kind: statement
+cluster: top-knots
+status: draft
+title: The Alexander polynomial
+gist: If the colours at a crossing are mixed with a variable weight, the diagram has a determinant that depends
+  only on the knot.
+body: |-
+  Let $\Lambda=\mathbb Z[t,t^{-1}]$ be the ring of the polynomials in $t$ and $t^{-1}$. Its units are $\pm t^k$ with $k\in\mathbb Z$. Let $D$ be an oriented diagram. At a crossing let $x$ be the upper arc, and let the lower strand come from the arc $y$ and go on as $z$. Let $A(D)$ be the $\Lambda$-module with one generator for each arc and the relations
+  $$z=ty+(1-t)x\ \text{ at a positive crossing},\qquad y=tz+(1-t)x\ \text{ at a negative crossing}.$$
+
+  (a) Equivalent oriented diagrams have isomorphic modules $A(D)$.
+
+  (b) Let $D$ be a knot diagram with $c\ge1$ crossings. Then it has $c$ arcs, and the relations form a $c$ by $c$ matrix $B$ over $\Lambda$. All determinants that arise from $B$ by leaving out one row and one column are equal up to units of $\Lambda$. Let $\Delta(t)$ be one of them, and for a circle without crossings let $\Delta=1$. Equivalent diagrams have the same $\Delta$ up to units. This is the *Alexander polynomial* of the knot.
+
+  (c) $\Delta(1)=\pm1$. So $\Delta\ne0$.
+
+  (d) Let $p$ be a prime number. The knot has a $p$-colouring that is not constant if and only if $p$ divides $\Delta(-1)$.
+
+  (e) The trefoil has $\Delta=t^2-t+1$. This is not a unit, so the trefoil is not trivial.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: state
+  reason: It defines diagrams, arcs and Reidemeister's moves.
+- atom: top.knots.colouring
+  capability: read
+  reason: It contains the special case in which the weight is minus one.
+relations:
+- relation: generalises
+  target: top.knots.colouring
+  reason: For t equal to minus one the condition at a crossing is that of colourings.
+- relation: uses
+  target: top.knots.group
+  reason: The rule at a crossing is the rule for the group, written additively with a weight.

@@ -1,0 +1,52 @@
+id: top.singular.homotopy.proof
+kind: proof
+cluster: top-singular
+status: draft
+title: The prism
+gist: The product of a simplex with an interval is cut into simplices, and its boundary consists of the top, the
+  bottom and the sides.
+body: |-
+  *The idea*
+
+  The prism $\Delta^n\times[0,1]$ has $n+1$ corners $v_i=(e_i,0)$ below and $n+1$ corners $w_i=(e_i,1)$ above. It is cut into the simplices with the corners $v_0,\ldots,v_i,w_i,\ldots,w_n$.
+
+  *The argument*
+
+  *Step 1.* The chain $p_n=\sum_{i=0}^n(-1)^i[v_0,\ldots,v_i,w_i,\ldots,w_n]$ in $\Delta^n\times[0,1]$ satisfies
+  $$\partial p_n=[w_0,\ldots,w_n]-[v_0,\ldots,v_n]-\sum_{j=0}^n(-1)^j(\delta_j\times\mathrm{id})_\#\,p_{n-1},\qquad p_{-1}=0.$$
+  In $\partial p_n$ consider first the terms in which one of the corners $v_i,w_i$ of the $i$-th simplex is left out. Leaving out $v_i$ gives $(-1)^i(-1)^i[v_0,\ldots,v_{i-1},w_i,\ldots,w_n]$, and leaving out $w_i$ gives $(-1)^i(-1)^{i+1}[v_0,\ldots,v_i,w_{i+1},\ldots,w_n]$. The second term for $i$ cancels the first term for $i+1$. What remains is the first term for $i=0$ and the second one for $i=n$, that is, $[w_0,\ldots,w_n]-[v_0,\ldots,v_n]$. Now leave out a corner with the number $j\ne i$. For $j<i$ the corner $v_j$ has the sign $(-1)^j$, and for $j>i$ the corner $w_j$ has the sign $(-1)^{j+1}$. So for fixed $j$ these terms are
+  $$\sum_{i>j}(-1)^{i+j}[v_0,..,\widehat{v_j},..,v_i,w_i,..,w_n]-\sum_{i<j}(-1)^{i+j}[v_0,..,v_i,w_i,..,\widehat{w_j},..,w_n].$$
+  In $(\delta_j\times\mathrm{id})_\#p_{n-1}$ the simplex with the number $i<j$ is the one in the second sum with the sign $(-1)^i$, and the simplex with the number $i-1\ge j$ is the one in the first sum with the sign $(-1)^{i-1}$. So the terms for $j$ are $-(-1)^j(\delta_j\times\mathrm{id})_\#p_{n-1}$.
+
+  *Step 2.* Part (a) holds. For a singular simplex $\sigma:\Delta^n\to X$ let $P\sigma=(F\circ(\sigma\times\mathrm{id}))_\#\,p_n\in C_{n+1}(Y)$. By the first step
+  $$\partial P\sigma=g\circ\sigma-f\circ\sigma-P\partial\sigma.$$
+  So $\partial P+P\partial=g_\#-f_\#$. If $\sigma$ lies in $A$, then $P\sigma$ lies in $B$. So $P$ is also defined on $C(X)/C(A)$. For a cycle $z$ of this quotient we get $g_\#z-f_\#z=\partial Pz$. So $f_*=g_*$.
+
+  *Step 3.* The parts (b) and (c) hold. If $h:Y\to X$ is a homotopy inverse of $f$, then $h_*f_*=(hf)_*=\mathrm{id}$ and $f_*h_*=\mathrm{id}$ by (a) with $A=B=\emptyset$. In (c) let $x$ be the value of the constant map. The space $\{x\}$ with the inclusion and the constant map is homotopy equivalent to $X$. So $H_n(X)\cong H_n(\{x\})$, and this isomorphism is compatible with $\varepsilon$. The reduced homology of a point is $0$. A nonempty convex set is contracted to one of its points $x$ by $F(y,s)=(1-s)y+sx$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.singular.homotopy
+requires:
+- atom: top.singular.homology
+  capability: apply
+  reason: The computation takes place in the singular chains.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The chain $p_n=\sum_{i=0}^n(-1)^i[v_0,\ldots,v_i,w_i,\ldots,w_n]$ in $\Delta^n\times[0,1]$ satisfies $\partial
+    p_n=[w_0,\ldots,w_n]-[v_0,\ldots,v_n]-\sum_{j=0}^n(-1)^j(\delta_j\times\mathrm{id})_\#\,p_{n-1},\qquad p_{-1}=0$.
+- id: s2
+  output: Part (a) holds.
+- id: s3
+  output: The parts (b) and (c) hold.
+hypotheses:
+- hypothesis: $F(A\times[0,1])\subseteq B$
+  used_in:
+  - s2
+  note: It is used only for pairs with $A\ne\emptyset$.

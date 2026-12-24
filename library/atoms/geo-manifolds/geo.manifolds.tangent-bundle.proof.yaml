@@ -1,0 +1,42 @@
+id: geo.manifolds.tangent-bundle.proof
+kind: proof
+cluster: geo-manifolds
+status: draft
+title: Changes of charts are linear on the fibres
+gist: The change between two charts is a smooth map in the point and linear in the vector.
+body: |-
+  *The argument*
+
+  *Step 1.* The changes of charts are smooth. Let $\varphi:W\to\mathbb R^m$ and $\psi:W'\to\mathbb R^m$ be charts of $M$, and let $g=\psi\circ\varphi^{-1}:\varphi(W\cap W')\to\psi(W\cap W')$. By the chain rule
+  $$T\psi\circ(T\varphi)^{-1}(x,v)=(g(x),Dg(x)v),\qquad T^*\psi\circ(T^*\varphi)^{-1}(x,y)=\bigl(g(x),(Dg(x)^{-1})^{\mathsf T}y\bigr).$$
+  For the second formula let $\partial_i$ and $\partial_i'$ belong to $\varphi$ and $\psi$. Then $\partial_i=\sum_jDg(x)_{ji}\,\partial_j'$, so $y=Dg(x)^{\mathsf T}y'$ for the coordinates $y_i=\alpha(\partial_i)$ and $y'_j=\alpha(\partial'_j)$. Both maps are smooth, since the entries of an inverse matrix are quotients of polynomials in the entries.
+
+  *Step 2.* Part (a) holds. Call a subset $O$ of $TM$ open if $T\varphi(O\cap\pi^{-1}(W))$ is open in $\mathbb R^m\times\mathbb R^m$ for all charts $\varphi$. This is a topology. By the first step $T\varphi$ is a homeomorphism from the open set $\pi^{-1}(W)$ onto $\varphi(W)\times\mathbb R^m$, and it is the only topology with this property. Countably many charts of $M$ cover $M$, and each $\varphi(W)\times\mathbb R^m$ has a countable base. So $TM$ has one. Two points $(p,v)$ and $(q,w)$ with $p\ne q$ are separated by the preimages of disjoint neighbourhoods of $p$ and $q$. If $p=q$, both lie in the domain of one $T\varphi$ and are separated there. So $TM$ is a manifold with the atlas of all $T\varphi$. In these charts $\pi$ is $(x,v)\mapsto x$, a submersion. The maps $(p,v)\mapsto(T\varphi)^{-1}(\varphi(p),v)$ on $W\times\mathbb R^m$ are homeomorphisms that are linear on each fibre, so they are frames. The same words prove the claim for $T^*M$.
+
+  *Step 3.* The parts (b) and (c) hold. In charts $Tf$ is $(x,v)\mapsto(F(x),DF(x)v)$, where $F$ is $f$ in charts. This is smooth, and the rules are the chain rule. In a chart a map $X$ with $\pi\circ X=\mathrm{id}$ is $x\mapsto(x,(X_1(x),\ldots,X_m(x)))$ with the components of $X$. So it is smooth if and only if the components are. In a chart $p\mapsto(p,Df(p))$ is $x\mapsto(x,\nabla F(x))$ for $F=f\circ\varphi^{-1}$.
+
+  *Step 4.* Part (d) holds. Let $\xi$ have the coordinates $(\dot q,\dot y)$ in the chart $T^*\varphi$. Then $D\pi\,\xi=\sum_i\dot q_i\partial_i$. So $\lambda(\xi)=\sum_i\dot q_i\,\alpha(\partial_i)=\sum_iy_i\dot q_i$. The definition of $\lambda$ does not use a chart. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: geo.manifolds.tangent-bundle
+requires:
+- atom: geo.manifolds.tangent
+  capability: apply
+  reason: The chain rule gives the change of charts on tangent vectors.
+- atom: top.bundles.bundle
+  capability: read
+  reason: It says what has to be checked for a vector bundle.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The changes of charts are smooth.
+- id: s2
+  output: Part (a) holds.
+- id: s3
+  output: The parts (b) and (c) hold.
+- id: s4
+  output: Part (d) holds.

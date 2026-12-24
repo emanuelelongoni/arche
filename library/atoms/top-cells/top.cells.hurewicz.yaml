@@ -1,0 +1,29 @@
+id: top.cells.hurewicz
+kind: statement
+cluster: top-cells
+status: draft
+title: The first homotopy group that is not trivial
+gist: In the lowest dimension where a space has something to show, homotopy and homology show the same.
+body: |-
+  Let $X$ be a path connected space, $x\in X$ and $n\ge1$. All homology is with coefficients in $\mathbb Z$. Suppose that $\pi_k(X,x)=0$ for $1\le k<n$. Fix a homeomorphism from the cube $I^n$ to $\Delta^n$ that preserves the orientation. So a map $\sigma:\Delta^n\to X$ that is constant with the value $x$ on the border $\partial\Delta^n$ has a class $[\sigma]\in\pi_n(X,x)$. Let $h[\sigma]\in H_n(X)$ be the class of the cycle $\sigma-c_n$, where $c_n:\Delta^n\to X$ is constant with the value $x$.
+
+  (a) $\widetilde H_k(X)=0$ for $k<n$.
+
+  (b) (Hurewicz) $h$ is well defined. For $n\ge2$ it is an isomorphism $\pi_n(X,x)\to H_n(X)$. For $n=1$ it is a surjective homomorphism $\pi_1(X,x)\to H_1(X)$ whose kernel is the commutator subgroup.
+
+  (c) If $X$ is a CW complex with trivial $\pi_1(X,x)$ and $\widetilde H_k(X)=0$ for all $k$, then $X$ is homotopy equivalent to a point.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.singular.homology
+  capability: state
+  reason: It defines singular chains and homology.
+- atom: top.fibrations.groups
+  capability: state
+  reason: It defines the homotopy groups.
+relations:
+- relation: illuminates
+  target: top.fibrations.pi-n
+  reason: The n-th homotopy group of the n-sphere is its n-th homology group.

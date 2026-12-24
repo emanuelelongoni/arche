@@ -1,0 +1,38 @@
+id: geo.manifolds.tangent-bundle
+kind: statement
+cluster: geo-manifolds
+status: draft
+title: The tangent bundle and the cotangent bundle
+gist: All tangent vectors of a manifold together form a manifold of twice the dimension, and so do all linear functions
+  on tangent vectors.
+body: |-
+  Let $M$ be a manifold of dimension $m$. Let $TM$ be the set of all pairs $(p,v)$ with $p\in M$ and $v\in T_pM$, and $T^*M$ the set of all pairs $(p,\alpha)$ where $p\in M$ and $\alpha:T_pM\to\mathbb R$ is linear. Let $\pi$ be the projection to $M$ in both cases. For a chart $\varphi:W\to\mathbb R^m$ of $M$ let
+  $$T\varphi:\pi^{-1}(W)\to\varphi(W)\times\mathbb R^m,\qquad T\varphi(p,v)=\bigl(\varphi(p),D\varphi(p)v\bigr),$$
+  $$T^*\varphi:\pi^{-1}(W)\to\varphi(W)\times\mathbb R^m,\qquad T^*\varphi(p,\alpha)=\bigl(\varphi(p),(\alpha(\partial_1),\ldots,\alpha(\partial_m))\bigr),$$
+  where $\partial_i\in T_pM$ is the vector with $D\varphi(p)\partial_i=e_i$.
+
+  (a) There is exactly one structure of a manifold of dimension $2m$ on $TM$ for which all $T\varphi$ are charts, and exactly one on $T^*M$ for which all $T^*\varphi$ are charts. In both cases $\pi$ is a smooth submersion, and it is a real vector bundle of rank $m$ over $M$.
+
+  (b) For a smooth map $f:M\to N$ the map $Tf:TM\to TN$, $(p,v)\mapsto(f(p),Df(p)v)$ is smooth. We have $T(g\circ f)=Tg\circ Tf$ and $T(\mathrm{id})=\mathrm{id}$.
+
+  (c) The smooth vector fields on $M$ are the smooth maps $X:M\to TM$ with $\pi\circ X=\mathrm{id}$. For a smooth function $f:M\to\mathbb R$ the map $p\mapsto(p,Df(p))$ is a smooth map $M\to T^*M$.
+
+  (d) On $T^*M$ each tangent vector $\xi$ at the point $(p,\alpha)$ has the value $\lambda(\xi)=\alpha(D\pi\,\xi)$. In the coordinates $(q,y)=T^*\varphi$ this is $\lambda=\sum_iy_i\,dq_i$. So the coordinates $y_i$ that belong to a chart depend on the chart, but the sum does not.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: geo.manifolds.tangent
+  capability: state
+  reason: It defines tangent vectors and the derivative of a smooth map.
+- atom: cat.internal.manifolds
+  capability: state
+  reason: It defines manifolds, charts and smooth maps.
+- atom: geo.manifolds.bracket
+  capability: read
+  reason: It defines vector fields by their components in charts.
+relations:
+- relation: generalises
+  target: top.bundles.tangent
+  reason: There the tangent bundle of a sphere is a subset of a product.

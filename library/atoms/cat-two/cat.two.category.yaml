@@ -1,0 +1,39 @@
+id: cat.two.category
+kind: definition
+cluster: cat-two
+status: draft
+title: Two-categories
+gist: Besides objects and arrows there are arrows between arrows, which can be composed in two directions.
+body: |-
+  A *two-category* $\mathcal K$ consists of
+
+  - *objects* $A,B,\ldots$;
+  - for any two objects a category $\mathcal K(A,B)$. Its objects are called *arrows* $f:A\to B$, and its arrows $\alpha:f\Rightarrow g$ are called *two-cells*. The composition in this category is called *vertical* and written $\beta\cdot\alpha$, and the identity two-cell of $f$ is written $1_f$;
+  - for any three objects a functor $\mathcal K(B,C)\times\mathcal K(A,B)\to\mathcal K(A,C)$, the *horizontal* composition, written $gf$ on arrows and $\beta*\alpha$ on two-cells;
+  - for each object an arrow $1_A:A\to A$.
+
+  The horizontal composition is associative, and the $1_A$ with their identity two-cells are neutral for it. In particular the objects and arrows alone form a category.
+
+  *The interchange law.* That horizontal composition is a functor means $1_g*1_f=1_{gf}$ and
+  $$(\beta'\cdot\beta)*(\alpha'\cdot\alpha)=(\beta'*\alpha')\cdot(\beta*\alpha)$$
+  for $\alpha:f\Rightarrow f'$, $\alpha':f'\Rightarrow f''$ in $\mathcal K(A,B)$ and $\beta:g\Rightarrow g'$, $\beta':g'\Rightarrow g''$ in $\mathcal K(B,C)$. So a diagram of four two-cells, two next to each other and two on top of each other, has one value.
+
+  *Examples*
+
+  - $\mathbf{Cat}$: small categories, functors and natural transformations. For $\alpha:F\Rightarrow F'$ between functors $\mathcal A\to\mathcal B$ and $\beta:G\Rightarrow G'$ between functors $\mathcal B\to\mathcal C$ one has $(\beta*\alpha)_a=\beta_{F'a}\,G(\alpha_a)$. This is shown in [[cat.two.interchange]].
+  - Every category, with only identity two-cells.
+  - Ordered sets with the maps that preserve the order, where there is one two-cell $f\Rightarrow g$ if $f(x)\le g(x)$ for all $x$, and none otherwise.
+  - Topological spaces with continuous maps and with homotopies as two-cells, where two homotopies are identified if they can be deformed into each other with fixed ends.
+
+  *What can be said in it.* An *adjunction* in $\mathcal K$ consists of arrows $f:A\to B$, $u:B\to A$ and two-cells $\eta:1_A\Rightarrow uf$, $\varepsilon:fu\Rightarrow1_B$ with $(\varepsilon*1_f)\cdot(1_f*\eta)=1_f$ and $(1_u*\varepsilon)\cdot(\eta*1_u)=1_u$. In $\mathbf{Cat}$ these are the adjoint functors. An *equivalence* is a pair of arrows with invertible two-cells $1_A\cong uf$ and $fu\cong1_B$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.equivalence
+  capability: recognise
+  reason: Equivalence of categories is a notion that belongs to the two-category of categories.
+parts:
+- id: examples
+  title: Examples

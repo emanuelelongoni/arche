@@ -1,0 +1,59 @@
+id: top.bundles.projective-bundle.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: The top power is a product of hyperplanes
+gist: The class of a hyperplane can be concentrated near each coordinate hyperplane, and these meet in one point.
+body: |-
+  *The argument*
+
+  Let $K^*=K\setminus\{0\}$, and let $u$ be a generator of $H^d(K,K^*)\cong R$.
+
+  *Step 1.* Let $B\subseteq Y$ be open. The map $y\mapsto y\cup u$ (with pullbacks to $Y\times K$) is an isomorphism
+  $$H^n(Y,B)\to H^{n+d}\bigl(Y\times K,\ B\times K\cup Y\times K^*\bigr).$$
+  Let $K=\mathbb R$, for any ring $R$, and first let $B=\emptyset$. The set $\mathbb R^*$ consists of the two half lines $\mathbb R_+$ and $\mathbb R_-$. So the restriction $H^n(Y\times\mathbb R)\to H^n(Y\times\mathbb R^*)$ is the map $H^n(Y)\to H^n(Y)\oplus H^n(Y)$, $y\mapsto(y,y)$. It is injective for all $n$. So the sequence of the pair shows that $\delta$ gives an isomorphism from the elements $(y,0)$ to $H^{n+1}(Y\times\mathbb R,Y\times\mathbb R^*)$. Let $1_+\in H^0(\mathbb R^*)$ be the function that is $1$ on $\mathbb R_+$ and $0$ on $\mathbb R_-$, and $u_1=\delta1_+$. The case where $Y$ is a point shows that $u_1$ is a generator. Then $\delta(y,0)=\delta(1_+\cup y)=u_1\cup y$ by [[top.singular.cohomology]] (d), and this is $\pm y\cup u_1$. Now let $B$ be any open set, and $W=B\times\mathbb R\cup Y\times\mathbb R^*$. The set $(Y\setminus B)\times\mathbb R^*$ is closed in $W$ and lies in the open set $Y\times\mathbb R^*$. So by excision $H^n(W,Y\times\mathbb R^*)\cong H^n(B\times\mathbb R,B\times\mathbb R^*)$. Compare the sequence of $B\subseteq Y$ with the sequence of $Y\times\mathbb R^*\subseteq W\subseteq Y\times\mathbb R$. By (d) in [[top.singular.cohomology]] the product with $u_1$ commutes with the maps up to signs. So the claim follows from the first case and [[mod.exact.five]].
+
+  For $K=\mathbb C=\mathbb R^2$ use this twice. The result is the isomorphism $y\mapsto y\cup u_2$, where $u_2$ is the product of the two pullbacks of $u_1$ in $H^2(\mathbb R^2,\mathbb R^*\times\mathbb R\cup\mathbb R\times\mathbb R^*)$, and $\mathbb R^*\times\mathbb R\cup\mathbb R\times\mathbb R^*=\mathbb R^2\setminus\{0\}$. The case of a point shows that $u_2$ is a generator, so $u=\pm u_2$.
+
+  If one uses the claim $m$ times, one sees that $y\mapsto y\cup u^{(m)}$ is an isomorphism $H^n(Y)\to H^{n+dm}(Y\times K^m,Y\times(K^m\setminus\{0\}))$, where $u^{(m)}=\mathrm{pr}_0^*u\cup\cdots\cup\mathrm{pr}_{m-1}^*u$ generates $H^{dm}(K^m,K^m\setminus\{0\})$.
+
+  *Step 2.* Let $m\ge1$, let $x_0,\ldots,x_m$ be the coordinates on $P=K\mathbb P^m$ and $q=[0:\cdots:0:1]$. There is an element $v\in H^{dm}(P,P\setminus\{q\})$ that is sent to $a^m\in H^{dm}(P)$ and whose restriction to the chart $\{x_m\ne0\}\cong K^m$ is $\pm u^{(m)}$. For $i<m$ let $O_i=\{x_i\ne0\}$. This is an open set homeomorphic to $K^m$. As $P$ is path connected, the sequence of the pair shows that $H^d(P,O_i)\to H^d(P)$ is an isomorphism; for $d=1$ note that $H^0(P)\to H^0(O_i)$ is one. Let $\alpha_i$ be the element that is sent to $a$. The union of $O_0,\ldots,O_{m-1}$ is $P\setminus\{q\}$. So $v=\alpha_0\cup\cdots\cup\alpha_{m-1}$ lies in $H^{dm}(P,P\setminus\{q\})$, and it is sent to $a^m$. The restriction of $\alpha_i$ to the chart $K^m$ lies in $H^d(K^m,\{x_i\ne0\})$. This pair can be deformed to the $i$-th axis. So the restriction is $\mathrm{pr}_i^*$ of its restriction to this axis $(K,K^*)$. The axis with the point at infinity is the projective line $P_i$ where only $x_i$ and $x_m$ are not $0$, and $O_i\cap P_i=P_i\setminus\{q\}$. In
+  $$H^d(K,K^*)\leftarrow H^d(P_i,P_i\setminus\{q\})\to H^d(P_i)$$
+  the first map is an isomorphism by excision and the second one because $P_i\setminus\{q\}\cong K$. The restriction of $\alpha_i$ is sent on the right to the class $a$ of the projective line, which is a generator by [[top.bundles.line-classes]] (b) and (c). So on the left it is $\pm u$.
+
+  *Step 3.* The parts (a) and (b) hold. We prove (a) by induction on $m$. For $m=0$ there is nothing to prove. Let $m\ge1$, and let $P'=\{x_m=0\}\cong K\mathbb P^{m-1}$. By $[x_0:\cdots:x_{m-1}:tx_m]$ the space $P\setminus\{q\}$ can be deformed to $P'$. The class $a$ of $P$ restricts to that of $P'$. By the induction every element of $H^n(Y\times P')$ is a unique sum $\sum_{i<m}b_i\cup a^i$. So the restriction $H^n(Y\times P)\to H^n(Y\times P')$ is surjective for all $n$, and the sequence of the pair shows
+  $$0\to H^n(Y\times P,Y\times(P\setminus\{q\}))\to H^n(Y\times P)\to H^n(Y\times P')\to0.$$
+  By excision of $Y\times P'$ the first module is isomorphic to $H^n(Y\times K^m,Y\times(K^m\setminus\{0\}))$. By the first two steps its elements are $b\cup v$ with unique $b\in H^{n-dm}(Y)$, and they are sent to $b\cup a^m$. So every element of $H^n(Y\times P)$ is a unique sum $\sum_{i\le m}b_i\cup a^i$. For (b) let $Y$ be a point. Then $H^{di}(P)=R\,a^i$ for $i\le m$, and all other modules are $0$. So $a^{m+1}=0$.
+
+  *Step 4.* Part (c) holds. Let $U_1,\ldots,U_r$ be open sets over which $E$ is trivial, and $X=U_1\cup\cdots\cup U_r$. We use induction on $r$. For $r=1$ a frame gives $P(E)\cong X\times K\mathbb P^{k-1}$, and $L_E$ corresponds to the pullback of $\gamma$. So this is (a). Let $r\ge2$, $U=U_1\cup\cdots\cup U_{r-1}$ and $V=U_r$. The set $U\cap V$ is covered by $r-1$ of the sets $U_i\cap U_r$. So the claim holds for $E$ over $U$, over $V$ and over $U\cap V$. Compare the sequence for $X=U\cup V$, taken $k$ times with the degrees shifted by $di$, with that for $P(E)=\pi^{-1}(U)\cup\pi^{-1}(V)$. The maps $(b_i)\mapsto\sum\pi^*b_i\cup a_E^i$ commute with the restrictions, and with $\delta$ by [[top.singular.cohomology]] (d). So [[mod.exact.five]] gives the claim for $X$. For $\pi^*$ take $b_i=0$ for $i\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.bundles.projective-bundle
+requires:
+- atom: top.singular.cohomology
+  capability: apply
+  reason: It gives products of relative classes and the long exact sequences.
+- atom: top.bundles.line-classes
+  capability: apply
+  reason: It gives the generator on the projective line.
+- atom: mod.exact.five
+  capability: apply
+  reason: It passes from two open sets to their union.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $B\subseteq Y$ be open.
+- id: s2
+  output: Let $m\ge1$, let $x_0,\ldots,x_m$ be the coordinates on $P=K\mathbb P^m$ and $q=[0:\cdots:0:1]$.
+- id: s3
+  output: The parts (a) and (b) hold.
+- id: s4
+  output: Part (c) holds.
+hypotheses:
+- hypothesis: finitely many open sets over which $E$ is trivial cover $X$
+  used_in:
+  - s4

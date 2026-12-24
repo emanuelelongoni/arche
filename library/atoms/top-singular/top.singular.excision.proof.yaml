@@ -1,0 +1,71 @@
+id: top.singular.excision.proof
+kind: proof
+cluster: top-singular
+status: draft
+title: Simplices are cut until they are small
+gist: Repeated subdivision makes every simplex small and changes a cycle only by a boundary.
+body: |-
+  *The idea*
+
+  A simplex is cut into the cones over its subdivided faces, with the apex in its centre. The pieces are smaller than the simplex by a fixed factor.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The sequences $0\to C(A)\to C(X)\to C(X)/C(A)\to0$ and $0\to C(A)/C(B)\to C(X)/C(B)\to C(X)/C(A)\to0$ are exact, and [[mod.exact.long]] gives the long sequences with the stated $\partial$. If $A\ne\emptyset$, one may put $R$ in the degree $-1$ of the first two complexes.
+
+  *Step 2.* There are linear maps $S:C_n(X)\to C_n(X)$ and $T:C_n(X)\to C_{n+1}(X)$ for all spaces $X$ with
+  $$\partial S=S\partial,\qquad\partial T+T\partial=\mathrm{id}-S,\qquad f_\#S=Sf_\#,\qquad f_\#T=Tf_\#$$
+  for all continuous $f$. First consider chains of affine simplices in a convex set $Q$. For $b\in Q$ let $b\cdot[w_0,\ldots,w_n]=[b,w_0,\ldots,w_n]$. Then $\partial(b\cdot c)=c-b\cdot\partial c$ for a chain $c$ of degree $\ge1$, and $\partial(b\cdot c)=c-\varepsilon(c)[b]$ in degree $0$. For an affine simplex $\lambda=[w_0,\ldots,w_n]$ let $b_\lambda=\frac1{n+1}\sum w_i$. Define $S\lambda=\lambda$ and $T\lambda=0$ for $n=0$, and for $n\ge1$ by induction
+  $$S\lambda=b_\lambda\cdot S\partial\lambda,\qquad T\lambda=b_\lambda\cdot(\lambda-S\lambda-T\partial\lambda).$$
+  For $n\ge1$ we get $\partial S\lambda=S\partial\lambda-b_\lambda\cdot\partial S\partial\lambda=S\partial\lambda$; for $n=1$ note that $\varepsilon(S\partial\lambda)=0$. The chain $c=\lambda-S\lambda-T\partial\lambda$ has the boundary $\partial\lambda-S\partial\lambda-(\partial\lambda-S\partial\lambda-T\partial\partial\lambda)=0$. So $\partial T\lambda=c$, which is the second equation. The formulas are preserved by affine maps. For a singular simplex $\sigma:\Delta^n\to X$ let $S\sigma=\sigma_\#S\iota$ and $T\sigma=\sigma_\#T\iota$ with the identity $\iota=[e_0,\ldots,e_n]$ of $\Delta^n$. As $\sigma\delta_i$ is the image of an affine simplex under $\sigma_\#$, the equations hold in $X$, and $S$ and $T$ commute with all $f_\#$.
+
+  *Step 3.* The simplices in $S\lambda$ have a diameter of at most $\frac n{n+1}$ times that of $\lambda$. The diameter of an affine simplex is the largest distance of two of its corners. Consider a simplex in $S\lambda$. If two of its corners lie in a face of $\lambda$, they are corners of a simplex in the subdivision of this face, and the claim follows by induction, since $\frac{n-1}n\le\frac n{n+1}$. Otherwise one of the corners is $b_\lambda$, and its distance to any point of $\lambda$ is at most the largest $|b_\lambda-w_i|=\bigl|\frac1{n+1}\sum_j(w_j-w_i)\bigr|$, which is at most $\frac n{n+1}$ times the diameter.
+
+  *Step 4.* Part (b) holds. For $m\ge1$ let $T_m=T(\mathrm{id}+S+\cdots+S^{m-1})$. Then $\partial T_m+T_m\partial=\mathrm{id}-S^m$. For a singular simplex $\sigma$ the interiors of the sets $\sigma^{-1}(U)$ with $U\in\mathcal U$ cover the compact space $\Delta^n$. So there is a number $\eta>0$ such that each subset of diameter less than $\eta$ lies in one of them. By the third step $S^m\sigma\in C^{\mathcal U}(X)$ for large $m$. If $c\in C^{\mathcal U}(X)$, then also $Sc,Tc\in C^{\mathcal U}(X)$, since $S\sigma$ and $T\sigma$ lie in the image of $\sigma$. Let $z$ be a cycle in $C(X)$. For large $m$ we have $S^mz\in C^{\mathcal U}(X)$ and $z-S^mz=\partial T_mz$. So the map on homology is surjective. Let $z\in C^{\mathcal U}(X)$ be a cycle with $z=\partial c$ for $c\in C(X)$. For large $m$ we have $S^mc\in C^{\mathcal U}(X)$ and $z=\partial T_mz+\partial S^mc$, where $T_mz\in C^{\mathcal U}(X)$. So the map is injective.
+
+  *Step 5.* The parts (c) and (d) hold. For (c) let $\mathcal U$ consist of $X\setminus Z$ and $A$. The interior of $X\setminus Z$ is the complement of the closure of $Z$. So the interiors cover $X$. We have $C^{\mathcal U}(X)=C(X\setminus Z)+C(A)$, and $C(X\setminus Z)\cap C(A)=C(A\setminus Z)$. So $C(X\setminus Z)/C(A\setminus Z)\cong C^{\mathcal U}(X)/C(A)$. Compare the long sequences of $C(A)\subseteq C^{\mathcal U}(X)$ and $C(A)\subseteq C(X)$. By (b) and [[mod.exact.five]] the map $C^{\mathcal U}(X)/C(A)\to C(X)/C(A)$ induces isomorphisms on homology. For (d) let $\mathcal U=\{U,V\}$. The sequence
+  $$0\to C(U\cap V)\to C(U)\oplus C(V)\to C^{\mathcal U}(X)\to0$$
+  with the maps $c\mapsto(c,-c)$ and $(c,c')\mapsto c+c'$ is exact. Its long sequence with (b) is the claim. For reduced homology add $0\to R\to R\oplus R\to R\to0$ in the degree $-1$.
+
+  *Step 6.* Part (e) holds. The sphere $S^0$ consists of two points, so $\widetilde H_0(S^0)\cong R$, and the other modules are $0$. For $n\ge1$ let $U$ and $V$ be $S^n$ without the north pole and without the south pole. Both are homeomorphic to $\mathbb R^n$, so their reduced homology is $0$. The equator $S^{n-1}$ is a deformation retract of $U\cap V$. So (d) gives $\widetilde H_k(S^n)\cong\widetilde H_{k-1}(S^{n-1})$, and the first claim follows by induction. For $n\ge1$ the sequence of the pair $(D^n,S^{n-1})$ gives $H_k(D^n,S^{n-1})\cong\widetilde H_{k-1}(S^{n-1})$, since $D^n$ is convex. For $n=0$ the pair is a point with the empty set. The same holds for $(\mathbb R^n,\mathbb R^n\setminus\{0\})$, since $S^{n-1}$ is a deformation retract of $\mathbb R^n\setminus\{0\}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.singular.excision
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: All sequences come from short exact sequences of complexes.
+- atom: mod.exact.five
+  capability: apply
+  reason: It compares the sequences of small and of all simplices.
+- atom: top.singular.homotopy
+  capability: apply
+  reason: The parts of a sphere are deformed into simpler spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: There are linear maps $S:C_n(X)\to C_n(X)$ and $T:C_n(X)\to C_{n+1}(X)$ for all spaces $X$ with $\partial
+    S=S\partial,\qquad\partial T+T\partial=\mathrm{id}-S,\qquad f_\#S=Sf_\#,\qquad f_\#T=Tf_\#$.
+- id: s3
+  output: The simplices in $S\lambda$ have a diameter of at most $\frac n{n+1}$ times that of $\lambda$.
+- id: s4
+  output: Part (b) holds.
+- id: s5
+  output: The parts (c) and (d) hold.
+- id: s6
+  output: Part (e) holds.
+hypotheses:
+- hypothesis: the interiors of the sets in $\mathcal U$ cover $X$
+  used_in:
+  - s4
+- hypothesis: the closure of $Z$ lies in the interior of $A$
+  used_in:
+  - s5

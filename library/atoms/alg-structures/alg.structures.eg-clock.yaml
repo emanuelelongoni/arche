@@ -1,0 +1,44 @@
+id: alg.structures.eg-clock
+kind: example
+cluster: alg-structures
+status: draft
+title: Twelve hours seen as four
+gist: On a clock face the hours can be put into four heaps of three, and the heaps can be added.
+body: |-
+  *A relation that lets one add*
+
+  Let $A=\mathbb Z/12$, the hours $0,1,\ldots,11$ with addition modulo $12$, and let $a\mathrel\alpha b$ mean that $a-b$ is divisible by $4$. The classes are
+  $$\{0,4,8\},\quad\{1,5,9\},\quad\{2,6,10\},\quad\{3,7,11\}.$$
+  If $a\mathrel\alpha b$, then $(a+c)-(b+c)=a-b$ is divisible by $4$, so $a+c\mathrel\alpha b+c$. In the same way $-a\mathrel\alpha-b$. So $\alpha$ is a congruence.
+
+  *Calculating with heaps*
+
+  To add the classes of $3$ and $2$ take any member of each: $3+2=5$, $7+10=17=5$, $11+6=17=5$. Other members give $1$ or $9$, for example $3+6=9$. All of these lie in the class of $1$. So the classes form the group $\mathbb Z/4$.
+
+  *One heap tells all*
+
+  The class of $0$ is $N=\{0,4,8\}$. The class of $a$ is $a+N$: the heap of $1$ is $\{1,5,9\}$. All heaps have three elements, because adding $1$ moves each onto the next.
+
+  *A relation that does not*
+
+  Put $0,\ldots,5$ into one heap and $6,\ldots,11$ into another. Then $1$ and $4$ are in one heap, but $1+4=5$ and $4+4=8$ are not. So "morning half plus morning half" has no answer, and the relation is not a congruence.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.structures.quotient
+  capability: apply
+  reason: Test a relation in one place at a time and calculate with classes.
+- atom: alg.structures.one-class
+  capability: apply
+  reason: Read the whole relation off from the class of the neutral element.
+parts:
+- id: a-relation-that-lets-one-add
+  title: A relation that lets one add
+- id: calculating-with-heaps
+  title: Calculating with heaps
+- id: one-heap-tells-all
+  title: One heap tells all
+- id: a-relation-that-does-not
+  title: A relation that does not

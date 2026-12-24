@@ -1,0 +1,55 @@
+id: top.knots.code
+kind: definition
+cluster: top-knots
+status: draft
+title: The code of a diagram
+gist: A list that says which ends of the crossings are joined describes a diagram without a picture.
+body: |-
+  *Reading a diagram*
+
+  Let $D$ be a link diagram with $n$ crossings, named $1,\ldots,n$. At each crossing four *ends* begin. We name those at the crossing $i$ in counterclockwise order $(i,0),(i,1),(i,2),(i,3)$ and may begin with any of them. The second entry is taken modulo $4$. So $(i,0)$ and $(i,2)$ belong to one strand, and $(i,1)$ and $(i,3)$ to the other one. Let $\varepsilon_i=0$ if the first of these strands is the upper one, and $\varepsilon_i=1$ otherwise.
+
+  An *edge* is a piece of a component from one crossing to the next one. It has two ends, also if it begins and ends at the same crossing. Let $e$ be the map that sends each end to the other end of the same edge. A component without crossings is called a *free circle*, and $z$ is the number of the free circles.
+
+  The *code* of $D$ consists of $n$, $e$, $\varepsilon$ and $z$. In general a code consists of numbers $n,z\ge0$, a map $e$ of the set of the $4n$ ends to itself with $e(e(h))=h\ne e(h)$ for all $h$, and $\varepsilon\in\{0,1\}^n$. Not every code belongs to a diagram. We do not distinguish two codes if one becomes the other when the crossings get other names, or when the ends of a crossing $i$ are counted from another one. If one begins with $(i,1)$ instead of $(i,0)$, then $\varepsilon_i$ is exchanged.
+
+  *Walks around the faces*
+
+  Let $r(i,k)=(i,k+1)$. The place directly beside a crossing between the ends $h$ and $r(h)$ is the *corner* of $h$. The *walk* starting at the corner of $h$ goes along the edge of $r(h)$ to its other end and comes there to the corner of $w(h)=e(r(h))$. During this the edge lies on the left. The cycles of the permutation $w$ are the *face walks*. Two ends belong to the same *connected part* of the code if one comes from the other by steps $e$ and $r$.
+
+  *Listed moves*
+
+  Two codes are *related* if one becomes the other by finitely many of the following steps and their reverses.
+
+  (K) *Kink.* Let $h$ and $h'=e(h)$ be the ends of an edge. A new crossing $c$ is added, and the edge is replaced by the edges
+  $$h-(c,0),\qquad h'-(c,1),\qquad (c,2)-(c,3).$$
+  The number $\varepsilon_c$ is arbitrary.
+
+  (C) *Clasp.* Let $p,p'=e(p)$ and $q,q'=e(q)$ be the ends of two different edges. The corners of $p'$ and $q$ belong to the same face walk, or $p$ and $q$ belong to different connected parts. Two new crossings $a$ and $b$ are added, and the two edges are replaced by
+  $$p-(a,0),\quad q-(a,1),\quad p'-(b,3),\quad q'-(b,2),\quad (a,2)-(b,1),\quad (a,3)-(b,0).$$
+  Here $\varepsilon_b=1-\varepsilon_a$, so the same strand is the upper one at $a$ and $b$.
+
+  (T) *Triangle.* Let $a,b,c$ be three crossings with the edges
+  $$(a,2)-(b,0),\qquad (b,1)-(c,3),\qquad (a,1)-(c,0),$$
+  and let one of the three strands be above both others. Then these edges are replaced by
+  $$(b,2)-(c,0),\qquad (a,1)-(b,3),\qquad (a,2)-(c,3),$$
+  and the six other ends at the three crossings, which lead to the outside, get new names:
+  $$(a,3)\to(a,0),\quad(a,0)\to(b,0),\quad(c,1)\to(b,1),\quad(c,2)\to(c,1),\quad(b,2)\to(c,2),\quad(b,3)\to(a,3).$$
+  The numbers $\varepsilon_a$ and $\varepsilon_c$ are exchanged.
+
+  In (K) and (C) a free circle may take the place of an edge. Then $z$ becomes smaller by one, and the two new ends that would be joined to $h$ and $h'$ are joined to each other. In (C) this is allowed for one of the edges or for both, without a condition on the corners.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Know diagrams, crossings and components.
+parts:
+- id: reading-a-diagram
+  title: Reading a diagram
+- id: walks-around-the-faces
+  title: Walks around the faces
+- id: listed-moves
+  title: Listed moves

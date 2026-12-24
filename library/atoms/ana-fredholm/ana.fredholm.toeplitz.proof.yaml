@@ -1,0 +1,77 @@
+id: ana.fredholm.toeplitz.proof
+kind: proof
+cluster: ana-fredholm
+status: draft
+title: Deform the symbol to a power
+gist: The operator with the inverse symbol is an inverse up to compact operators, and a path of symbols leads to
+  a shift.
+body: |-
+  *The argument*
+
+  *Step 1.* If $f$ is continuous without zeros, $T_f$ is a Fredholm operator. The function $g=\frac1f$ is continuous. By [[ana.fredholm.toeplitz-products]] $T_gT_f-1$ and $T_fT_g-1$ are compact. Apply [[ana.fredholm.atkinson]].
+
+  *Step 2.* There is a continuous function $g:S^1\to\mathbb C$ with $f(z)=z^ne^{g(z)}$ for all $z\in S^1$. By [[top.loops.path-lifting]] there is a continuous function $\theta:[0,1]\to\mathbb R$ with
+  $$\frac{f(e^{2\pi it})}{|f(e^{2\pi it})|}=e^{2\pi i\theta(t)},$$
+  and $\theta(1)-\theta(0)=n$ by the definition of the degree. The function $t\mapsto\ln|f(e^{2\pi it})|+2\pi i(\theta(t)-nt)$ has the same value at $0$ and at $1$. So it is $g(e^{2\pi it})$ with a continuous function $g$ on $S^1$.
+
+  *Step 3.* We have $\operatorname{ind}T_f=-n$. For $s\in[0,1]$ let $f_s(z)=z^ne^{sg(z)}$. These functions are continuous and have no zeros. So all $T_{f_s}$ are Fredholm operators by the first step. The function $e^{sg(z)}$ is uniformly continuous in $(s,z)$. So $\max|f_s-f_t|\to0$ for $t\to s$, and $\|T_{f_s}-T_{f_t}\|\to0$. By [[ana.fredholm.perturbation]] (c) $T_f=T_{f_1}$ has the same index as $T_{f_0}$. As $f_0(z)=z^n$, this index is $-n$ by [[ana.fredholm.toeplitz-products]] (c). $\blacksquare$
+
+  *Remarks*
+
+  By the theorem the index does not depend on the size of $f$, only on the way in which its values run around $0$. For $f(z)=2+z$ the winding number is $0$, and for $f(z)=1+2z$ it is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.fredholm.toeplitz
+requires:
+- atom: ana.fredholm.toeplitz-products
+  capability: apply
+  reason: Multiply Toeplitz operators up to compact ones and know the index for powers.
+- atom: ana.fredholm.atkinson
+  capability: apply
+  reason: Recognise a Fredholm operator by an inverse up to compact operators.
+- atom: ana.fredholm.perturbation
+  capability: apply
+  reason: Use that the index is constant along a path.
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Choose a continuous angle along a loop.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $f$ is continuous without zeros, $T_f$ is a Fredholm operator.
+  title: Fredholm
+- id: s2
+  output: There is a continuous function $g:S^1\to\mathbb C$ with $f(z)=z^ne^{g(z)}$ for all $z\in S^1$.
+  title: A logarithm
+- id: s3
+  output: We have $\operatorname{ind}T_f=-n$.
+  title: The path
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ has no zero
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $f$ is continuous
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/FredholmOperators/Toeplitz.lean
+  declaration: Arche.Lessons.FredholmOperators.Toeplitz.index_eq
+  scope: 'The whole statement for a continuous f without zeros on the unit circle. The operator is that of the certificate
+    of ana.fredholm.toeplitz-products.proof for the symbol t ↦ f(exp(2πit)) on ℝ/ℤ. The winding number is the degree
+    of f/|f| in the certificate of top.loops.degree-homotopy.proof: θ(1) - θ(0) for a continuous angle θ on [0,1]
+    with exp(2πiθ(s)) = (f/|f|)(exp(2πis)). The three steps are followed: 1/f gives an inverse up to compact operators;
+    f = z^n e^g with g built from ln|f| + 2πi(θ(t) - nt); and the path z^n e^{sg}, whose continuity for the maximum
+    norm is taken from the continuity in (s,z) on a compact space, with the certified constancy of the index along
+    paths. The two examples in the remarks are not formalised.'

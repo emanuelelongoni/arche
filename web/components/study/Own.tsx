@@ -28,6 +28,13 @@ export function Own() {
           </svg>
         </button>
       )}
+      {path !== "/find" && (
+        <Link href="/find" prefetch={false} aria-label="Find something in the library" title="Find">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M16.5 10.5a6 6 0 1 1-12 0a6 6 0 0 1 12 0M15 15l5 5" />
+          </svg>
+        </Link>
+      )}
       {path !== "/desk" && (
         <Link href="/desk" prefetch={false} aria-label="Your desk" title="Your desk">
           <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">

@@ -1,0 +1,23 @@
+id: comb.boolean.kkl
+kind: statement
+cluster: comb-boolean
+status: draft
+title: The theorem of Kahn, Kalai and Linial
+gist: Among n coordinates of a yes-no function one has an influence that exceeds the average guaranteed by the variance
+  by a factor of the order of log n.
+body: |-
+  Let $n\ge1$ and $f:\{-1,1\}^n\to\{-1,1\}$. Then there is a coordinate $i$ with
+  $$\operatorname{Inf}_i(f)\ge\frac{\ln n}{9n}\operatorname{Var}(f).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influences
+  capability: read
+  reason: Know the influence of a coordinate.
+relations:
+- relation: contrasts-with
+  target: comb.boolean.influence
+  reason: The bound by the variance gives a coordinate of influence at least the variance divided by the number
+    of coordinates, without the logarithm.

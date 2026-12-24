@@ -1,0 +1,31 @@
+id: nt.computation.collision
+kind: statement
+cluster: nt-computation
+status: draft
+title: When a random map returns to an old value
+gist: Repeated application of a random map on n points meets an old point after about the square root of n steps.
+body: |-
+  Let $S$ be a set with $n\ge1$ elements and let $x_0\in S$. Choose a map $f:S\to S$ uniformly among all $n^n$ maps, and put $x_{i+1}=f(x_i)$ for $i\ge0$. Let $R$ be the number of different elements in the sequence $x_0,x_1,x_2,\ldots$.
+
+  (a) The elements $x_0,\ldots,x_{R-1}$ are different, and $x_R$ is one of them.
+
+  (b) For every integer $k\ge0$
+  $$P(R>k)=\prod_{i=1}^k\Bigl(1-\frac in\Bigr).$$
+
+  (c) The expectation of $R$ satisfies
+  $$E(R)=\sum_{k=0}^{n-1}\prod_{i=1}^k\Bigl(1-\frac in\Bigr)\le1+\sqrt{\frac{\pi n}2}.$$
+
+  For $n=2$ the formula gives $E(R)=1+\frac12$. In fact half of all maps have $f(x_0)=x_0$.
+
+  This is a theorem about a map chosen at random. For one given map, such as $x\mapsto x^2+1$ modulo an integer, the sequence often behaves in a similar way. That is an observation and does not follow from the theorem.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know what a uniformly chosen map and an expectation are.
+- atom: prob.finite.birthday
+  capability: recognise
+  reason: See the same product of probabilities for people and birthdays.

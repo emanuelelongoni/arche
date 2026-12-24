@@ -1,0 +1,35 @@
+id: cat.topos.examples
+kind: statement
+cluster: cat-topos
+status: draft
+title: Graphs, actions and sheaves form toposes
+gist: In each of the examples the truth values are the different ways in which an element can belong to a part.
+body: |-
+  The following categories are elementary toposes.
+
+  (a) The category of directed multigraphs.
+
+  (b) Let $G$ be a group. The category of the sets with an action of $G$ from the left. The exponential $Z^Y$ consists of all functions $u:Y\to Z$, with $(gu)(y)=g\,u(g^{-1}y)$, and $\Omega=\{\top,\bot\}$ with the trivial action.
+
+  (c) Let $\mathcal C$ be a small category. The category of the functors $\mathcal C^{op}\to\mathbf{Set}$. Here $\Omega(c)$ is the set of the *sieves* on $c$: the sets $S$ of arrows with target $c$ such that $f\in S$ implies $fg\in S$ whenever $fg$ is defined.
+
+  (d) Let $X$ be a topological space. The category of the sheaves of sets on $X$. Here $\Omega(U)$ is the set of the open subsets of $U$, restricted to $V\subseteq U$ by $W\mapsto W\cap V$.
+
+  In (b) and in the category of sets the subobjects of an object form a Boolean algebra. In (d) for $X=\mathbb R$ they do not: the subsheaf given by $W=\mathbb R\setminus\{0\}$ has the negation $\varnothing$, and the union of both is not everything.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.topos.topos
+  capability: read
+  reason: It says which three conditions are checked.
+- atom: cat.classifiers.graphs
+  capability: state
+  reason: It has the truth values for graphs.
+- atom: cat.exponentials.graphs
+  capability: state
+  reason: It has the exponentials for graphs.
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: The last example concerns the sheaves defined there, with sets as values.

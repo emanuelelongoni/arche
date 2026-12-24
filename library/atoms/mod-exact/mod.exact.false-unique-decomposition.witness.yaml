@@ -1,0 +1,60 @@
+id: mod.exact.false-unique-decomposition.witness
+kind: witness
+cluster: mod-exact
+status: draft
+title: Twice an ideal is twice the ring
+gist: An ideal that is not principal becomes free when it is taken twice, and an explicit matrix shows it.
+body: |-
+  Let $w=\sqrt{-5}$, $R=\mathbb Z[w]$ and $I=(2,1+w)$. We show that
+  $$I\oplus I\cong R\oplus R,$$
+  that $I$ and $R$ are indecomposable, and that $I\not\cong R$. Both modules are finitely generated: $I$ has two generators. The ring is Noetherian, because it is the free abelian group with the basis $1,w$. So every ideal is finitely generated already as an abelian group.
+
+  *The isomorphism*
+
+  Let
+  $$M=\frac12\begin{pmatrix}2&1+w\\1-w&2\end{pmatrix},\qquad M'=\begin{pmatrix}-2&1+w\\1-w&-2\end{pmatrix}.$$
+  The products of two of the generators $2$ and $1+w$ are $4$, $2(1+w)$ and $(1+w)^2=2(-2+w)$. So $I\cdot I\subseteq2R$. All entries of $2M$ and of $M'$ lie in $I$, since $1-w=2-(1+w)$. Hence $M$ maps columns in $I\oplus I$ to $R\oplus R$, and $M'$ maps $R\oplus R$ to $I\oplus I$. Since $(1+w)(1-w)=6$,
+  $$MM'=\frac12\begin{pmatrix}-4+6&0\\0&6-4\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix},$$
+  and in the same way $M'M=1$. So the two maps are inverse to each other.
+
+  *Both modules are indecomposable*
+
+  $R$ is a domain. Two nonzero submodules $U,U'$ of $R$ contain $uu'\ne0$ for $u\in U$, $u'\in U'$ different from $0$. So no nonzero ideal of $R$ is a direct sum of two nonzero submodules. This applies to $R$ and to $I$.
+
+  *They are not isomorphic*
+
+  An isomorphism $R\to I$ would make $I=(c)$ principal. Write $c=x+yw$ and $N(c)=c\bar c=x^2+5y^2$, which is multiplicative. As $2$ and $1+w$ are multiples of $c$, the number $N(c)$ divides $4$ and $6$. So $N(c)$ is $1$ or $2$. The equation $x^2+5y^2=2$ has no solution in integers. If $N(c)=1$, then $c=\pm1$ and $1\in I$. But the map $R\to\mathbb Z/2$, $x+yw\mapsto x+y$, is a homomorphism of rings, since $w^2=-5$ is odd, and it sends both generators of $I$ to $0$. So $1\notin I$.
+
+  *What is true*
+
+  For modules of finite length the decomposition is unique by [[cat.abelian.krull-schmidt]]. What the proof uses is that in the endomorphism ring of an indecomposable summand the sum of two elements that are not invertible is not invertible. Here $\operatorname{End}(R)=R$, where $3$ and $-2$ are not invertible and their sum is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+refutes: mod.exact.false-unique-decomposition
+requires:
+- atom: ring.valuations.steinitz
+  capability: recognise
+  reason: The theorem of Steinitz predicts the example; the matrices here prove it directly.
+relations:
+- relation: contrasts-with
+  target: cat.abelian.krull-schmidt
+  reason: There local endomorphism rings make the decomposition unique.
+parts:
+- id: the-isomorphism
+  title: The isomorphism
+- id: both-modules-are-indecomposable
+  title: Both modules are indecomposable
+- id: they-are-not-isomorphic
+  title: They are not isomorphic
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/Morita/Decomposition.lean
+  declaration: Arche.Lessons.Morita.Decomposition.witness
+  scope: The ring is Mathlib's ℤ√(-5) and I is the ideal (2, 1+w). The matrices 2M and M' give the isomorphism I
+    ⊕ I ≅ R ⊕ R by the inclusion I·I ⊆ 2R (M is written as half of 2M), nonzero ideals are indecomposable by the
+    element uu', I is not principal by the norm and the map to ℤ/2, and the refuted claim is stated in full and
+    disproved. End(R) ≅ R, with 3 and -2 not invertible and their sum 1, is included; the theorem of Krull and Schmidt,
+    which the last part cites, is not.

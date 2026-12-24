@@ -1,0 +1,33 @@
+id: ring.lie-structure.weyl-character
+kind: statement
+cluster: ring-lie-structure
+status: draft
+title: Weyl's character formula
+gist: The multiplicities of all weights of an irreducible representation are given by one quotient of two alternating
+  sums.
+body: |-
+  Let $L$, $H$, $\Phi^+$, $\alpha_i$ and $h_i$ be as in [[ring.lie-structure.highest-weight]], and let $W$ be the Weyl group with $\operatorname{sgn}(w)=\det w$. Let $\rho=\frac12\sum_{\alpha\in\Phi^+}\alpha$. It satisfies $\rho(h_i)=1$ for all $i$.
+
+  For $\mu\in H^*$ let $e^\mu$ be a symbol, with $e^\mu e^\nu=e^{\mu+\nu}$. The *character* of a representation $V$ with weight spaces $V_\mu$ of finite dimension is $\operatorname{ch}V=\sum_\mu(\dim V_\mu)e^\mu$. For a dominant $\lambda$
+
+  (a) (Weyl)
+  $$\operatorname{ch}V(\lambda)\cdot\sum_{w\in W}\operatorname{sgn}(w)e^{w\rho}=\sum_{w\in W}\operatorname{sgn}(w)e^{w(\lambda+\rho)},\qquad\sum_{w\in W}\operatorname{sgn}(w)e^{w\rho}=e^\rho\prod_{\alpha\in\Phi^+}(1-e^{-\alpha}).$$
+
+  (b) $\displaystyle\dim V(\lambda)=\prod_{\alpha\in\Phi^+}\frac{(\lambda+\rho,\alpha)}{(\rho,\alpha)}.$
+
+  (c) Let $L=\mathfrak{sl}_n(\mathbb C)$ with $n\ge2$ and the diagonal matrices as $H$, let $\varepsilon_i$ be the $i$-th diagonal entry and $x_i=e^{\varepsilon_i}$, so $x_1\cdots x_n=1$. Let the positive roots be $\varepsilon_i-\varepsilon_j$ with $i<j$. The dominant weights are $\lambda=\sum\lambda_i\varepsilon_i$ with integers $\lambda_1\ge\cdots\ge\lambda_n=0$, and
+  $$\operatorname{ch}V(\lambda)=\frac{\det\bigl(x_i^{\lambda_j+n-j}\bigr)}{\det\bigl(x_i^{n-j}\bigr)}=s_\lambda(x_1,\ldots,x_n),$$
+  the Schur polynomial. So the multiplicity of a weight is a number of semistandard tableaux of the shape $\lambda$.
+
+  *Example.* For $\mathfrak{sl}_2$ and $\lambda(h)=m$, with $x=e^{\varepsilon_1}$, the formula reads $x^m+x^{m-2}+\cdots+x^{-m}=(x^{m+1}-x^{-m-1})/(x-x^{-1})$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: ring.lie-structure.highest-weight
+  capability: read
+  reason: The formula concerns the irreducible representations classified there.
+- atom: grp.root-systems.weyl-group
+  capability: read
+  reason: The sums run over the Weyl group.

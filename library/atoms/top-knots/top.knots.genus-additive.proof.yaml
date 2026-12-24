@@ -1,0 +1,48 @@
+id: top.knots.genus-additive.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: A surface is cut along a sphere
+gist: Circles in which the surface meets the sphere are removed by cutting and capping, and one path remains.
+body: |-
+  *The argument*
+
+  We work in $\mathbb R^3$ with one point $\infty$ added, which is a sphere of dimension 3. All surfaces, paths and maps are piecewise linear, that is, linear on each of finitely many pieces, in suitable coordinates also near $\infty$. A bijection of this kind that keeps the orientation carries spanning surfaces to spanning surfaces of the same genus. If a surface contains $\infty$, a small motion away from $K$ moves it off this point. We quote four facts.
+
+  1. (Alexander) $S$ cuts the sphere of dimension 3 into two closed balls $B_1$ and $B_2$, each with the border $S$.
+  2. If two balls meet a knot $J$ each in one path that has only its two ends on the border of the ball, both paths have a common piece, and each path is parallel in its ball to a path on the border, then an orientation-preserving piecewise linear homeomorphism carries $J$ to itself and one ball to the other. (Both balls are regular neighbourhoods of paths in $J$.)
+  3. Two simple paths on a sphere of dimension 2 with the same ends can be carried to each other by a motion of the sphere that fixes the ends.
+  4. Two surfaces can be brought into general position by an arbitrarily small motion of one of them, which is constant on a closed set near which they already are in general position.
+
+  *Step 1.* We have $g(K)\le g(K_1)+g(K_2)$. Let $K_1=(K\cap B_1)\cup\alpha$, and let $F_1$ be a spanning surface of $K_1$ of the smallest genus $g_1$. We construct a surface $F_1'\subseteq B_1$ of genus $g_1$ with $F_1'\cap S=\alpha$ and the border $K_1$. Let $B_2'$ be $B_2$ together with a thin layer of $B_1$ along $S$ in which $K$ consists of two segments that go from $S$ to the other side of the layer. The ball $B_2'$ meets $K_1$ in $\alpha$ and these two segments, a path that is parallel to a path on the border, by the strip that $\alpha$ sweeps out in the layer. Let $N$ be a thin neighbourhood of $\alpha$, a ball that meets $K_1$ in a path a little longer than $\alpha$ and meets $F_1$ in a disc, whose border consists of this path and of a path $\beta$ on the border of $N$. By the second fact there is a bijection that carries $K_1$ to itself and $N$ to $B_2'$. It carries the part of $F_1$ outside $N$ to a surface in $B_1$ without the layer. This surface has the genus $g_1$, since only a disc along the border was removed, and it meets the border of $B_2'$ in a simple path $\beta'$, the image of $\beta$. By the third fact, applied to the spheres in the layer one after the other, the path $\beta'$ can be joined to $\alpha$ by a strip in the layer that meets each of these spheres in a path between the two points of $K$. The surface with this strip is $F_1'$. In the same way there is a surface $F_2'\subseteq B_2$ of genus $g_2=g(K_2)$ with $F_2'\cap S=\alpha$ and the border $K_2$. The union $F_1'\cup F_2'$ has the border $K$. It is connected, and it is orientable, because the two orientable parts have only the path $\alpha$ in common. Its Euler characteristic is $(1-2g_1)+(1-2g_2)-1=1-2(g_1+g_2)$. So it is a spanning surface of $K$ of genus $g_1+g_2$.
+
+  *Step 2.* There is a spanning surface $F$ of $K$ of genus $g(K)$ that meets $S$ only in one simple path between the two points of $K\cap S$. Take a spanning surface $F$ of genus $g(K)$. First we change $F$ near the two points of $K\cap S$. Let $x$ be one of them, and take a small ball around $x$ that consists of segments from $x$ to its border $\Sigma$, such that $S$, $K$ and $F$ in this ball consist of such segments. Then $S$ meets $\Sigma$ in a simple closed curve $\lambda$, $K$ meets it in two points on different sides of $\lambda$, because $K$ passes through $S$, and $F$ meets it in a simple path $\mu$ between these two points, because $x$ lies on the border of $F$. There is a simple path between the two points that meets $\lambda$ in only one point and crosses it there. By the third fact a motion of $\Sigma$ that fixes the two points carries $\mu$ to this path. Carry out this motion on the spheres around $x$ between $\Sigma$ and a smaller one, starting with the identity on $\Sigma$, and inside the smaller one use its end on every sphere. This is a bijection of the ball that fixes $K$ and the border of the ball. We replace $F$ by its image. Now near $x$ the set $F\cap S$ is one segment that starts at $x$, and $F$ and $S$ cross along it. Elsewhere $K$ does not meet $S$. So by the fourth fact we can move $F$ a little, keeping it fixed near $K$, such that $F\cap S$ consists of finitely many disjoint simple closed curves and simple paths, and the ends of the paths are the two points of $K\cap S$. So there is exactly one path $\beta$. Suppose that there is a closed curve. Each closed curve on $S$ bounds a disc on $S$ that does not meet $\beta$, because $\beta$ is connected. Choose a closed curve $C$ whose disc $E$ contains no other one. So $E\cap F=C$. Cut $F$ along $C$, and close the two new borders by two parallel copies of $E$, on the two sides of $E$. This increases the Euler characteristic by $2$. If the result $F'$ is connected, it is a spanning surface of $K$ with genus $g(K)-1$, a contradiction. So it has two components. One of them has the border $K$, and the other one $F''$ is a closed orientable surface with $\chi(F'')\le2$. So the first one has the Euler characteristic $\ge1-2g(K)+2-2$, that is, a genus $\le g(K)$, so it is equal to $g(K)$. Replace $F$ by the first component. It meets $S$ in fewer closed curves, since the copies of $E$ do not meet $S$. It is unchanged near $K$. After finitely many steps there is no closed curve.
+
+  *Step 3.* Part (a) holds. Take $F$ and the path $\beta=F\cap S$ from the second step. The parts $F_1$ and $F_2$ of $F$ inside and outside $S$ have the borders $K_1$ and $K_2$, formed with $\alpha=\beta$. Each is connected: a component without points of $K_1$ in its border would be a closed surface, and $F$ is connected with border $K$. So they are spanning surfaces, and $1-2g(K)=\chi(F)=\chi(F_1)+\chi(F_2)-1=1-2g(F_1)-2g(F_2)$. So $g(K)=g(F_1)+g(F_2)\ge g(K_1)+g(K_2)$. With the first step this is (a).
+
+  *Step 4.* The parts (b) and (c) hold. By [[top.knots.seifert]] (b) a knot is trivial exactly if its genus is $0$. A sum of numbers $\ge0$ is $0$ only if both are $0$. This is (b). For (c) use induction on $g(K)\ge1$. If $K$ is not prime, it is a sum of two knots that are not trivial, so their genera are positive and smaller than $g(K)$, and their sum is $g(K)$. By induction they are sums of at most $g(K_1)$ and at most $g(K_2)$ prime knots. If $g(K)=1$, one summand has the genus $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.knots.genus-additive
+requires:
+- atom: top.knots.seifert
+  capability: apply
+  reason: It gives spanning surfaces of smallest genus.
+- atom: top.surfaces.classification
+  capability: read
+  reason: It says that the Euler characteristic determines the genus.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $g(K)\le g(K_1)+g(K_2)$.
+- id: s2
+  output: There is a spanning surface $F$ of $K$ of genus $g(K)$ that meets $S$ only in one simple path between
+    the two points of $K\cap S$.
+- id: s3
+  output: Part (a) holds.
+- id: s4
+  output: The parts (b) and (c) hold.

@@ -1,0 +1,20 @@
+id: ring.morita.progenerator
+kind: definition
+cluster: ring-morita
+status: draft
+title: Progenerators
+gist: A module from which every other module can be built, and which is itself small and projective.
+body: |-
+  Let $R$ be a ring with $1$. Modules here are right modules, and $\operatorname{Mod}R$ is their category. A module $P$ is a *generator* if there are $n\ge1$ and a surjective linear map $P^n\to R$. As $R$ is projective, this means that $R$ is isomorphic to a direct summand of some $P^n$. A *progenerator* is a generator that is finitely generated and projective.
+
+  Let $S=\operatorname{End}_R(P)$, with the composition of maps as multiplication. Then $P$ is a left $S$-module by $sp=s(p)$, and it is an $(S,R)$-bimodule. For a right $R$-module $M$ the group $\operatorname{Hom}_R(P,M)$ is a right $S$-module by $(us)(p)=u(s(p))$.
+
+  *Examples.* $R^n$ is a progenerator for $n\ge1$. Its endomorphism ring is the ring $M_n(R)$ of matrices, which act on columns from the left. Over a field every vector space of finite dimension $n\ge1$ is one. The module $0$ is a progenerator only over the zero ring. Over $R=k\times k$ with a field $k$ the ideal $k\times0$ is finitely generated and projective, but it is not a generator: every linear map to $R$ has its image in $k\times0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.projective
+  capability: read
+  reason: It gives the equivalent descriptions of projective modules.

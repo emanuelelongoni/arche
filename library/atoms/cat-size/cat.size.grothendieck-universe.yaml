@@ -1,0 +1,57 @@
+id: cat.size.grothendieck-universe
+kind: definition
+cluster: cat-size
+status: draft
+title: Universes
+gist: A universe is a set so large that ordinary mathematics can be done inside it, and so it serves as a line between
+  small and large.
+body: |-
+  *The definition*
+
+  A *Grothendieck universe* is a set $U$ with the following properties.
+
+  1. If $x\in U$ and $y\in x$, then $y\in U$.
+  2. If $x,y\in U$, then $\{x,y\}\in U$.
+  3. If $x\in U$, then the set of all subsets of $x$ is in $U$.
+  4. If $I\in U$ and $x_i\in U$ for each $i\in I$, then $\bigcup_{i\in I}x_i\in U$.
+  5. The set of natural numbers is in $U$.
+
+  A set is *$U$-small* if it is an element of $U$. By 1 to 4 subsets, pairs, products, sets of functions and unions of small sets with a small index set are small. For example, a subset $y$ of $x\in U$ is an element of the set of all subsets of $x$, so it lies in $U$ by 3 and 1. So the groups, spaces and functors that one builds from small sets are small. The set $U$ itself is not small: otherwise $r=\{x\in U:x\notin x\}$, a subset of $U$, would be an element of $U$, and $r\in r$ would hold exactly if $r\notin r$.
+
+  *What it costs*
+
+  The usual axioms of set theory, ZFC, do not prove that a universe exists, if they are consistent: all axioms of ZFC hold in a universe, so its existence would prove that ZFC is consistent, which Gödel's second theorem forbids. One adds the *axiom of universes*: every set is an element of some universe. A universe is then a set $V_\kappa$ of the cumulative hierarchy with a strongly inaccessible uncountable cardinal $\kappa$. We quote these facts.
+
+  *Three conventions, and what they allow*
+
+  - *Sets and classes.* Only sets are elements of something. The category $\mathbf{Set}$ has a class of objects. One may speak of all sets or all groups, and prove statements about each large category. But one cannot form the category of all functors between two large categories, since such a functor is itself a class.
+  - *One universe.* Small means $U$-small. $\mathbf{Set}$ is the category of the small sets, and it is a set. All functors $\mathbf{Set}\to\mathbf{Set}$ form a category, which is not small. A theorem on $\mathbf{Set}$ says something about small sets only.
+  - *Many universes.* With the axiom of universes each category is small for some universe. So the category of all $U$-small categories, categories of functors, and their localisations are allowed without restriction. One must say with respect to which universe a limit is small, and check that a construction does not depend on it.
+
+  *Where it matters*
+
+  The condition that a category has all *small* limits, and not all limits, is needed: a small category with all products indexed by the set of its arrows is a preorder. Freyd's theorem on adjoints [[cat.adjunction.freyd]] contains a condition that a certain family is a set. In a derived category it has to be proved that the arrows between two objects form a set. The Lean certificates of this library use a sequence of universes $\mathrm{Type}\,0:\mathrm{Type}\,1:\cdots$, which is close to the third convention, except that there is no universe above all of them.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.size.small
+  capability: read
+  reason: The convention with two levels of types used in the library is one form of the same idea.
+- atom: cat.size.russell
+  capability: recognise
+  reason: It shows why some line must be drawn.
+relations:
+- relation: illuminates
+  target: cat.adjunction.freyd
+  reason: That theorem needs the distinction between small and large.
+parts:
+- id: the-definition
+  title: The definition
+- id: what-it-costs
+  title: What it costs
+- id: three-conventions-and-what-they-allow
+  title: Three conventions, and what they allow
+- id: where-it-matters
+  title: Where it matters

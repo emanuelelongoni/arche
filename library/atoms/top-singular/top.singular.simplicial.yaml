@@ -1,0 +1,30 @@
+id: top.singular.simplicial
+kind: statement
+cluster: top-singular
+status: draft
+title: Simplicial and singular homology agree
+gist: For a finite simplicial complex the few simplices of the complex and all continuous simplices give the same
+  homology.
+body: |-
+  Let $K$ be a finite simplicial complex, $L$ a subcomplex, and $R$ a commutative ring. Choose a total order of the vertices of $K$. For $v_0<\cdots<v_n$ let $\theta[v_0,\ldots,v_n]\in C_n(|K|)$ be the affine simplex $\Delta^n\to|K|$ that sends $e_i$ to the vertex $v_i$.
+
+  (a) $\theta$ induces isomorphisms $H_n(K)\to H_n(|K|)$ and $H_n(C(K)/C(L))\to H_n(|K|,|L|)$ for all $n$.
+
+  (b) These isomorphisms do not depend on the order. For a simplicial map $\varphi:K\to K'$ and the map $|\varphi|(x)(w)=\sum_{\varphi(v)=w}x(v)$ of the spaces the diagram with $\varphi_*$ and $|\varphi|_*$ commutes.
+
+  (c) If $|K|$ and $|K'|$ are homeomorphic, or only homotopy equivalent, then $H_n(K)\cong H_n(K')$ for all $n$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: state
+  reason: It defines the complex, its space and its homology.
+- atom: top.singular.homology
+  capability: state
+  reason: It defines the homology of the space.
+relations:
+- relation: illuminates
+  target: top.cohomology.subdivision
+  reason: Subdivision changes nothing because the space is the same.

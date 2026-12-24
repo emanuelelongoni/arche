@@ -1,0 +1,27 @@
+id: cat.derived.roofs
+kind: statement
+cluster: cat-derived
+status: draft
+title: Fractions of complexes can be composed
+gist: A map and a quasi-isomorphism can always be exchanged, so every morphism of the derived category is a single
+  fraction.
+body: |-
+  Let $\mathcal A$ be an abelian category.
+
+  (a) Let $f:X\to Y$ and $s:Y'\to Y$ be maps of complexes, and let $s$ be a quasi-isomorphism. There are a complex $X'$, a quasi-isomorphism $t:X'\to X$ and a map $f':X'\to Y'$ such that $ft$ and $sf'$ are homotopic.
+
+  (b) Let $f:X\to Y$ be a map of complexes and let $s:Y\to Y'$ be a quasi-isomorphism with $sf$ homotopic to $0$. There is a quasi-isomorphism $t:X'\to X$ with $ft$ homotopic to $0$.
+
+  (c) So two roofs $X\leftarrow X'\to Y$ and $Y\leftarrow Y'\to Z$ have a composition that is again a roof, and every morphism of $D(\mathcal A)$ is a roof. A map $f$ becomes $0$ in $D(\mathcal A)$ if and only if $ft$ is homotopic to $0$ for some quasi-isomorphism $t$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.derived.category
+  capability: read
+  reason: It defines roofs and the homotopy category.
+relations:
+- relation: contrasts-with
+  target: cat.abelian.quotients
+  reason: There too arrows with a small kernel and cokernel are made invertible, and the same kind of rules is needed.

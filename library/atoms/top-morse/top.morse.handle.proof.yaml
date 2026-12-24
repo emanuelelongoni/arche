@@ -1,0 +1,92 @@
+id: top.morse.handle.proof
+kind: proof
+cluster: top-morse
+status: draft
+title: Flowing down, except near a critical point
+gist: Away from critical points one flows down, and near a critical point a small change of the function makes the
+  flow possible.
+body: |-
+  *The idea*
+
+  (Milnor) Near a critical point of index $k$ the function is $c-|x|^2+|y|^2$ with $x\in\mathbb R^k$. The disc $|x|^2\le\varepsilon$, $y=0$ of dimension $k$ meets the set below the level $c-\varepsilon$ exactly in its border, a sphere of dimension $k-1$. This sphere is empty for $k=0$, where a new component appears, and it consists of two points for $k=1$. The larger set can be deformed to the smaller one together with this disc.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Each point of the open set $M'$ of the points that are not critical has a neighbourhood with a smooth vector field $Y$ with $Yf=-1$, because $Df(p)\ne0$: take a constant field in a chart and divide it by $-Yf$ where this is not $0$. A partition of unity on $M'$ joins these fields to one field $Y$ on $M'$ with $Yf=-1$. Let $\chi$ be a smooth function with compact support in $M'$ that is $1$ on the compact set $f^{-1}([a,b])$. The field $X=\chi Y$, extended by $0$, has a flow $\varphi_t$ for all times by [[geo.manifolds.flow]] (e). As long as $\varphi_t(p)$ lies in $f^{-1}([a,b])$ the derivative of $f(\varphi_t(p))$ is $-1$. For $p$ with $a\le f(p)\le b$ let $r_t(p)=\varphi_{t(f(p)-a)}(p)$, and let $r_t(p)=p$ for $f(p)\le a$. This is continuous, and $f(r_1(p))=a$ in the first case.
+
+  *Step 2.* There is a smooth function $G:M\to\mathbb R$ with $G\le f$ that differs from $f$ only near $p_1,\ldots,p_s$, has the same critical points as $f$ in $f^{-1}([c-\varepsilon,c+\varepsilon])$, satisfies $G(p_j)<c-\varepsilon$, and has the same set $\{G\le c+\varepsilon\}=M_{c+\varepsilon}$. By [[top.morse.lemma]] there are disjoint charts around the $p_j$ with coordinates $(x,y)\in\mathbb R^{k_j}\times\mathbb R^{m-k_j}$ in which $f=c-\xi+\eta$ with $\xi=|x|^2$ and $\eta=|y|^2$. Let $\varepsilon<\varepsilon_0$ be so small that the images of the charts contain the balls $\xi+\eta\le3\varepsilon$. Choose a smooth function $\mu:[0,\infty)\to\mathbb R$ with $\mu(0)>\varepsilon$, $\mu(r)=0$ for $r\ge2\varepsilon$, and $-1<\mu'\le0$. Let $G=f-\mu(\xi+2\eta)$ in these charts and $G=f$ elsewhere. The two functions differ only for $\xi+2\eta<2\varepsilon$, and there $f=c-\xi+\eta\le c+\frac12\xi+\eta\le c+\varepsilon$. So the sets $\{G\le c+\varepsilon\}$ and $\{f\le c+\varepsilon\}$ agree. In the chart $dG=(-1-\mu')\,d\xi+(1-2\mu')\,d\eta$ with $-1-\mu'<0$ and $1-2\mu'\ge1$. So $dG=0$ only where $d\xi=d\eta=0$, at $p_j$. And $G(p_j)=c-\mu(0)<c-\varepsilon$.
+
+  *Step 3.* The set $\{G\le c-\varepsilon\}$ is a deformation retract of $M_{c+\varepsilon}$. The set $G^{-1}([c-\varepsilon,c+\varepsilon])$ is a closed subset of $f^{-1}([c-\varepsilon,c+\varepsilon])$, since $f\ge G$ and by the equality of the sets in the second step. So it is compact, and it contains no critical point of $G$. So part (a) for $G$ gives the claim.
+
+  *Step 4.* Part (b) holds. Let $e_j$ be the set of the points of the $j$-th chart with $\xi<\varepsilon$ and $y=0$. Its closure is a closed ball of dimension $k_j$, whose border $\xi=\varepsilon$, $y=0$ lies in $f^{-1}(c-\varepsilon)$. On $e_j$ we have $f=c-\xi>c-\varepsilon$, and $G\le G(p_j)<c-\varepsilon$, since $G$ decreases in $\xi$. So $M_{c-\varepsilon}\cup\bigcup e_j$ arises from $M_{c-\varepsilon}$ by attaching cells, and it is a subset of $\{G\le c-\varepsilon\}$. We deform the larger set to the smaller one, and by the third step this is enough. Outside the charts and for $\xi+2\eta\ge2\varepsilon$ both sets agree, and nothing is moved. Inside a chart let $t$ go from $1$ to $0$, and let a point $(x,y)$ with $G(x,y)\le c-\varepsilon$ go to
+
+  - $(x,ty)$ if $\xi\le\varepsilon$,
+  - $(x,s_ty)$ with $s_t=t+(1-t)\sqrt{(\xi-\varepsilon)/\eta}$ if $\varepsilon\le\xi\le\eta+\varepsilon$ and $\eta>0$,
+  - $(x,y)$ if $\xi\ge\eta+\varepsilon$, that is, if $f(x,y)\le c-\varepsilon$.
+
+  For $\xi=\varepsilon$ the first two rules agree, and for $\xi=\eta+\varepsilon$ the last two. If $(x,y)$ tends to a point with $\eta=0$ and $\xi=\varepsilon$, then $s_ty\to0$. So the rules form a continuous map. For $t=0$ the first rule leads into $e_j$ or its border, and the second to $\eta'=\xi-\varepsilon$, so to $f=c-\varepsilon$. During the deformation $\eta$ does not increase, and $G$ increases in $\eta$. So the points stay in $\{G\le c-\varepsilon\}$. The points of $M_{c-\varepsilon}$ and of $e_j$ are not moved.
+
+  *Step 5.* Part (c) holds. By [[top.morse.lemma]] each nondegenerate critical point has a neighbourhood without other critical points. The set of the critical points is closed in the compact $M$. So it is finite. Let $a_1<\cdots<a_l$ be the critical values. For $a<a_1$ the set $M_a$ is empty, because a minimum is a critical value. Suppose that $u:M_{a_i-\varepsilon}\to K$ is a homotopy equivalence to a finite CW complex with the right numbers of cells. By (b) $M_{a_i+\varepsilon}$ is homotopy equivalent to $M_{a_i-\varepsilon}$ with the cells $e_1,\ldots,e_s$ attached. By [[top.cells.extension]] (d), used for one cell after the other, this is homotopy equivalent to $K$ with cells attached by the maps $u\varphi_j:S^{k_j-1}\to K$. By part (c) there each of these maps is homotopic to a map into the skeleton $K^{k_j-1}$, and by part (d) we may replace it by this map. The result is a CW complex with one more cell of dimension $k_j$ for each $j$. By (a) $M_{a_{i+1}-\varepsilon}$ is homotopy equivalent to $M_{a_i+\varepsilon}$. After the last critical value we have $M$.
+
+  *Step 6.* Part (d) holds. Homotopy equivalent spaces have isomorphic homology. So this is [[top.cells.homology]] (d) for the complex in (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+proves: top.morse.handle
+requires:
+- atom: geo.manifolds.partition
+  capability: apply
+  reason: It joins local vector fields along which the function decreases.
+- atom: geo.manifolds.flow
+  capability: apply
+  reason: A field with compact support can be followed for all times.
+- atom: top.morse.lemma
+  capability: apply
+  reason: It gives coordinates in which the function is a sum of squares.
+- atom: top.cells.extension
+  capability: apply
+  reason: Cells may be attached by homotopic maps, and into the skeleton.
+- atom: top.cells.homology
+  capability: apply
+  reason: The number of cells bounds the homology.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+- id: s2
+  output: There is a smooth function $G:M\to\mathbb R$ with $G\le f$ that differs from $f$ only near $p_1,\ldots,p_s$,
+    has the same critical points as $f$ in $f^{-1}([c-\varepsilon,c+\varepsilon])$, satisfies $G(p_j)<c-\varepsilon$,
+    and has the same set $\{G\le c+\varepsilon\}=M_{c+\varepsilon}$.
+- id: s3
+  output: The set $\{G\le c-\varepsilon\}$ is a deformation retract of $M_{c+\varepsilon}$.
+- id: s4
+  output: Part (b) holds.
+- id: s5
+  output: Part (c) holds.
+- id: s6
+  output: Part (d) holds.
+hypotheses:
+- hypothesis: $f^{-1}([a,b])$ is compact
+  used_in:
+  - s1
+  note: Without it one could reach the end of $M$ before the level $a$.
+- hypothesis: the critical points are nondegenerate
+  used_in:
+  - s2
+  - s4
+lean:
+  path: lean/Arche/Lessons/ManifoldForms/Handle.lean
+  declaration: Arche.Lessons.ManifoldForms.Handle.certificate
+  scope: 'Parts (a) to (d) for a Hausdorff, second countable smooth manifold M (in the lowest universe) without
+    boundary, by the prose''s six steps: the flow of a field with df(Y) = -1 (Descend), the function G and the retraction
+    to the cells (Lower, Join), the coordinates of Morse''s lemma, proved here from the Hessian in a chart (Morse,
+    Index), and the induction over the critical values with cells attached by maps moved into the skeleton (AddCell,
+    Handle). The index is the number of negative eigenvalues of the Hessian in some chart; c_k counts the critical
+    points for any choice k(p) of such an index, so its independence of the chart (top.morse.lemma) is not restated.
+    In Step 5 the set below the first critical value is empty by part (a) instead of by the remark that a minimum
+    is critical.'

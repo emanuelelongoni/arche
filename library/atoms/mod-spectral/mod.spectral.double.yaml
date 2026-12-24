@@ -1,0 +1,30 @@
+id: mod.spectral.double
+kind: statement
+cluster: mod-spectral
+status: draft
+title: Two ways to read a double complex
+gist: Taking homology first along the columns or first along the rows gives two sequences of pages with the same
+  limit.
+body: |-
+  A *double complex* consists of modules $C^{p,q}$ for $p,q\in\mathbb Z$ and linear maps
+  $$d':C^{p,q}\to C^{p+1,q},\qquad d'':C^{p,q}\to C^{p,q+1},\qquad d'd'=0,\quad d''d''=0,\quad d'd''+d''d'=0.$$
+  If instead the squares commute, one replaces $d''$ by $(-1)^pd''$. Suppose that for each $n$ only finitely many $C^{p,q}$ with $p+q=n$ are different from $0$. The *total complex* has $\operatorname{Tot}^n=\bigoplus_{p+q=n}C^{p,q}$ and the differential $d=d'+d''$.
+
+  (a) There is a spectral sequence with
+  $$E_1^{p,q}=H^q(C^{p,\bullet},d''),\qquad E_2^{p,q}=H^p\bigl(H^q(C,d''),d'\bigr)\Rightarrow H^{p+q}(\operatorname{Tot}).$$
+
+  (b) There is a second one with
+  $$'\!E_2^{p,q}=H^p\bigl(H^q(C,d'),d''\bigr)\Rightarrow H^{p+q}(\operatorname{Tot}),$$
+  where $q$ is now the degree for $d'$ and $p$ the degree for $d''$.
+
+  (c) Suppose that $C^{p,q}=0$ for $q<0$ and that $H^q(C^{p,\bullet},d'')=0$ for all $q\ne0$ and all $p$. Let $A^p=\ker(d'':C^{p,0}\to C^{p,1})$, with the differential $d'$. Then the inclusion $A\to\operatorname{Tot}$ induces isomorphisms $H^n(A)\cong H^n(\operatorname{Tot})$.
+
+  (d) Suppose that $C^{p,q}=0$ for $q>0$ and that $H^q(C^{p,\bullet},d'')=0$ for all $q\ne0$ and all $p$. Let $A^p=C^{p,0}/d''C^{p,-1}$, with the differential induced by $d'$. Then the projection $\operatorname{Tot}\to A$ induces isomorphisms $H^n(\operatorname{Tot})\cong H^n(A)$.
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: mod.spectral.sequence
+  capability: state
+  reason: Both spectral sequences belong to filtrations of the total complex.

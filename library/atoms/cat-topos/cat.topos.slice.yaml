@@ -1,0 +1,28 @@
+id: cat.topos.slice
+kind: statement
+cluster: cat-topos
+status: draft
+title: A slice of a topos is a topos
+gist: Families of objects indexed by an object of a topos form a topos again, and changing the index has adjoints
+  on both sides.
+body: |-
+  Let $\mathcal T$ be an elementary topos and $X$ an object of $\mathcal T$.
+
+  (a) The slice $\mathcal T/X$, whose objects are the arrows $y:Y\to X$, is an elementary topos. Its terminal object is $1_X$, its products are pullbacks over $X$, and its subobject classifier is the projection $X\times\Omega\to X$ with the arrow $(1_X,\top_X)$.
+
+  (b) For $f:X\to X'$ the *pullback* functor $f^*:\mathcal T/X'\to\mathcal T/X$ has a left adjoint $\Sigma_f$, the composition with $f$, and a right adjoint $\Pi_f$.
+
+  So $f^*$ preserves all limits and colimits that exist, and with them the interpretation of finite limits and unions.
+
+  In sets an object of $\mathcal T/X$ is a family of sets $(Y_x)_{x\in X}$. Then $f^*$ changes the index, $\Sigma_f$ forms the disjoint union over each fibre of $f$, and $\Pi_f$ the product over each fibre of $f$. In the language of logic these are "there is" and "for all".
+source:
+  path: docs/commissions/atoms-2026-12/l-topology-categories.md
+  original: true
+references: []
+requires:
+- atom: cat.topos.topos
+  capability: read
+  reason: The statement is about the categories defined there.
+- atom: cat.slices.slice-laws
+  capability: read
+  reason: It defines the category of the arrows into a fixed object.

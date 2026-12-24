@@ -17,7 +17,7 @@ What can be decided by finitely many cases.
 2. **How many solutions must there be?** 4 atoms.
    - *Needs, traced:* [Why are the units modulo a prime cyclic?](groups.md#cyclic) · [What does equal dimension buy?](linear.md#dimension) · [Why is there one field for every prime power?](fields.md#finite-fields) · [What are Gauss and Jacobi sums?](#gauss-sums) · [Which numbers are squares?](#reciprocity) · [What do powers do modulo $n$?](#remainders)
 3. **What does a sum of $n$ of them know?** *(tangent)* 3 atoms.
-   - *Needs, traced:* [Why must six people contain three?](combinatorics.md#ramsey)
+   - *Needs, traced:* [What does one learn by counting the same thing twice?](combinatorics.md#counting-means)
 4. **Which congruences hold better than they should?** *(tangent)* 2 atoms.
    - *Needs, traced:* [What does a prime see of a group action?](groups.md#fixed-points) · [What do powers do modulo $n$?](#remainders)
 

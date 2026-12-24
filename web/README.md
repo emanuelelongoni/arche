@@ -35,6 +35,8 @@ The garden, the developments, the inquiries and the chapters are made at build; 
 
 **A third tree** needs no code: an entry in `trees` (with `chapters` if it has an index like that of `library/index/R`, and `overview` for the document whose table the roots cite), and its inquiries with `tree` and `map`. Without a `place` an inquiry is put in tiers by what it needs, which is orderly and not beautiful.
 
+**Names of families.** `data/subjects.json` names the subjects, by the first part of a cluster's id, and those families whose cluster is not named as a reader would say it. A new cluster needs nothing: it stands under its subject with a name made from its own (`top-knots` becomes "Knots"), and a line there gives it a better one.
+
 ## Checks
 
 ```sh
@@ -50,4 +52,13 @@ npm run check:pages -- http://localhost:3100
 
 ## Not here
 
-Accounts, progress, search, comments, analytics, dark mode, deployment. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md). The root `vercel.json` still turns off automatic Git deployments. To deploy to Vercel, the project's Root Directory must be `web`, and the server needs `library/` at run time, which has not been set up.
+Accounts, progress, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
+
+## Online
+
+The site is the Vercel project `arche`, at <https://www.arche.academy>; <https://arche.academy> leads there. The project's Root Directory is `web`.
+
+- **What is deployed.** Every push to `main`, and nothing else: [`vercel.json`](vercel.json) says so, and previews are also off in the project's settings, because most branches change only the library and a day has 100 deployments. If a build fails, the site stays as it was.
+- **How it finds the library.** The pages made at build read the library as they do here. The server that makes atom pages has no `library/atoms`: `npm run build` first writes all atoms into two files in `web/.pack` (`writePack` in `lib/repo.ts`), and `outputFileTracingIncludes` in `next.config.ts` names these and the few other files read at run time. A page that needs another file at run time needs it named there. Where `library/atoms` exists, the pack is never read.
+- **Atom pages** are kept by Vercel's cache from the first visit until the next deployment.
+- **Search engines** are asked not to list the site. One value decides this, `SEARCH_ENGINES_MAY_LIST` in [`lib/site.ts`](lib/site.ts): set it to `true` and deploy to undo it. There is deliberately no `robots.txt` that keeps crawlers out; the file says why.

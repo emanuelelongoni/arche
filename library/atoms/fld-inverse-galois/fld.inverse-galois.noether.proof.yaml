@@ -1,0 +1,81 @@
+id: fld.inverse-galois.noether.proof
+kind: proof
+cluster: fld-inverse-galois
+status: draft
+title: A fractional linear map of order three
+gist: The map that sends x to minus one over one plus x permutes the roots, and every generator of a cyclic group
+  of order three acts like this on a suitable element.
+body: |-
+  *The idea*
+
+  Let $\varphi(x)=-\frac1{1+x}$. Then $\varphi(\varphi(x))=-\frac{1+x}x$ and $\varphi(\varphi(\varphi(x)))=x$. We look for an element on which a generator of the Galois group acts as $\varphi$.
+
+  *The argument*
+
+  *Step 1.* If $f_a$ is irreducible over $K$ with the root $\alpha$, then $\alpha$, $\varphi(\alpha)$, $\varphi(\varphi(\alpha))$ are three different roots of $f_a$, and $K(\alpha)/K$ is Galois of degree $3$. We have $f_a(0)=-1$ and $f_a(-1)=1$, so $\alpha\ne0$ and $\alpha\ne-1$. Let $s=1+\alpha$. Then
+  $$f_a(\alpha)=f_a(s-1)=s^3-(a+3)s^2+as+1,\qquad s^3f_a\Bigl(-\frac1s\Bigr)=-1-as+(a+3)s^2-s^3.$$
+  The two right sides are opposite, and so $\varphi(\alpha)$ is a root too. In the same way $\varphi(\varphi(\alpha))$ is one. If $\varphi(\alpha)=\alpha$, then $\alpha^2+\alpha+1=0$, which is impossible because $\alpha$ has degree $3$ over $K$. So $\varphi$ has no fixed point among the three elements. As $\varphi$ permutes them in a circle, they are different. All of them lie in $K(\alpha)$. So $K(\alpha)$ is a splitting field of the separable polynomial $f_a$, and it is Galois by [[fld.galois.equivalent]].
+
+  *Step 2.* Let $L/K$ be Galois of degree $3$ and $\sigma\ne1$ an element of its group; then there is $\theta\in L$ with $\theta\notin K$, $\theta\ne-1$ and $\sigma(\theta)=\varphi(\theta)$. The map $x\mapsto x+\sigma(x)+\sigma^2(x)$ is linear over $K$ from $L$ to $K$. Its kernel $U$ has at least the dimension $2$. For $\lambda\in K$ let $U_\lambda=\{x\in L:\sigma(x)=\lambda x\}$. If $x,y\in U_\lambda$ and $y\ne0$, then $\frac xy$ is fixed by $\sigma$, so it is in $K$. So $\dim U_\lambda\le1$. If $x\in U$ is different from $0$ and in $U_\lambda$, then $(1+\lambda+\lambda^2)x=0$, so $\lambda$ is a root of $1+z+z^2$. There are at most two such $\lambda$. A vector space of dimension at least $2$ is not the union of two subspaces of dimension at most $1$. So there is $x\in U$ that is in no $U_\lambda$. In particular $x\ne0$. Let $\theta=\frac x{\sigma(x)}$. Then $\theta\notin K$, since otherwise $\sigma(x)=\theta^{-1}x$. So $\theta\ne-1$. As $\sigma^2(x)=-x-\sigma(x)$,
+  $$\sigma(\theta)=\frac{\sigma(x)}{\sigma^2(x)}=-\frac{\sigma(x)}{x+\sigma(x)}=-\frac1{\theta+1}.$$
+
+  *Step 3.* If $L/K$ is Galois of degree $3$, there is $a\in K$ such that $f_a$ is irreducible over $K$ and has a root $\alpha$ with $L=K(\alpha)$. Take $\theta$ from the second step, and let $a=\theta+\varphi(\theta)+\varphi(\varphi(\theta))$. This is the sum of $\theta$, $\sigma(\theta)$ and $\sigma^2(\theta)$, so $a\in K$. The product of the three elements is $\theta\cdot\bigl(-\frac1{1+\theta}\bigr)\cdot\bigl(-\frac{1+\theta}\theta\bigr)=1$. The sum of their products in pairs is
+  $$-\frac\theta{1+\theta}+\frac1\theta-(1+\theta).$$
+  Add $a=\theta-\frac1{1+\theta}-1-\frac1\theta$. The result is $-\frac{\theta+1}{1+\theta}-2=-3$. So the sum of the products in pairs is $-(a+3)$, and the three elements are the roots of $f_a$. As $[L:K]=3$ is a prime and $\theta\notin K$, $L=K(\theta)$. So the minimal polynomial of $\theta$ has the degree $3$ and is $f_a$.
+
+  *Step 4.* The polynomial $f_t$ is irreducible over $K(t)$. Otherwise it has a root in $K(t)$. The ring $K[t]$ has unique factorisation, and the leading coefficient of $f_t$ is $1$. So the root is a polynomial in $t$ that divides the last coefficient $-1$. So it is a constant $c\in K$. Then $c^3-tc^2-(t+3)c-1=0$. The coefficient of $t$ gives $c^2+c=0$, so $c=0$ or $c=-1$. But $f_t(0)=-1$ and $f_t(-1)=1$. $\blacksquare$
+
+  *Remarks*
+
+  Emmy Noether asked for each finite group for a family of polynomials with parameters that gives all extensions with this group. For the cyclic group of order $3$ one parameter is enough. For $K=\mathbb Q$ and $a=0$ we get $x^3-3x-1$, and its roots are $2\cos20^\circ$, $2\cos140^\circ$ and $2\cos260^\circ$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.inverse-galois.noether
+requires:
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Recognise a Galois extension by its degree and as a splitting field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $f_a$ is irreducible over $K$ with the root $\alpha$, then $\alpha$, $\varphi(\alpha)$, $\varphi(\varphi(\alpha))$
+    are three different roots of $f_a$, and $K(\alpha)/K$ is Galois of degree $3$.
+  title: The roots
+- id: s2
+  output: Let $L/K$ be Galois of degree $3$ and $\sigma\ne1$ an element of its group; then there is $\theta\in L$
+    with $\theta\notin K$, $\theta\ne-1$ and $\sigma(\theta)=\varphi(\theta)$.
+  title: A suitable element
+- id: s3
+  output: If $L/K$ is Galois of degree $3$, there is $a\in K$ such that $f_a$ is irreducible over $K$ and has a
+    root $\alpha$ with $L=K(\alpha)$.
+  title: Every extension occurs
+  after:
+  - s2
+- id: s4
+  output: The polynomial $f_t$ is irreducible over $K(t)$.
+  title: The generic polynomial
+hypotheses:
+- hypothesis: $f_a$ is irreducible in part (a)
+  used_in:
+  - s1
+- hypothesis: $L/K$ is Galois of degree $3$ in part (b)
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/InverseGalois/Noether.lean
+  declaration: Arche.Lessons.InverseGalois.Noether.noether
+  scope: 'All three parts, over every field and in every characteristic; in (c) K(t) is Mathlib''s field RatFunc
+    K with its variable. The four steps are followed: the substitution s = 1 + α shows that φ permutes the roots,
+    a fixed point would have degree at most 2, and K(α) is a splitting field of a separable polynomial; the kernel
+    of 1 + σ + σ² is not covered by two eigenspaces, and θ = x/σ(x); f_a is recovered from the symmetric functions
+    of θ, φ(θ), φ(φ(θ)); a root in K(t) is a polynomial dividing −1, hence a constant, and the coefficients of t
+    exclude it. The remarks are not formalised.'

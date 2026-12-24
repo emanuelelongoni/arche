@@ -209,6 +209,9 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
               </Link>
             ) : null}
           </div>
+          <Link className="btn btn--quiet top__all" href="/library" prefetch={false}>
+            All subjects
+          </Link>
           <button type="button" className="btn btn--quiet" aria-expanded={listed} onClick={() => setListed(!listed)}>
             {listed ? "As a tree" : "As a list"}
           </button>

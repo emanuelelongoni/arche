@@ -1,0 +1,68 @@
+id: cat.abelian.elements.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: A pullback is a kernel
+gist: The pullback of two morphisms is the kernel of their difference on the direct sum, and this shows that an
+  epimorphism stays one after a pullback.
+body: |-
+  *The idea*
+
+  The pullback turns the question for a preimage of $y$ under $f$ into a morphism. It exists on a new source $P$, and $P$ is large enough because $P\to T$ is an epimorphism.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $d:X\oplus Y\to Z$ be the morphism that is $f$ on $X$ and $-g$ on $Y$, and let $j:P\to X\oplus Y$ be a kernel of $d$ with the components $p$ and $q$. A morphism to $X\oplus Y$ with the components $a,b$ satisfies $d(a,b)=fa-gb$. So $P$ with $p$ and $q$ is a pullback of $f$ and $g$. Let $f$ be an epimorphism. If $td=0$, then $tf=0$, so $t=0$. So $d$ is an epimorphism, and hence a cokernel of $j$. Let $uq=0$ for a morphism $u:Y\to U$. The morphism $X\oplus Y\to U$ that is $0$ on $X$ and $u$ on $Y$ kills $j$. So it is $vd$ for some $v:Z\to U$. On $X$ this gives $vf=0$, so $v=0$ and $u=0$. So $q$ is an epimorphism. Any other pullback is isomorphic to this one. The statements on pushouts follow in the opposite category by [[cat.pushouts.dual]].
+
+  *Step 2.* Part (b) holds. The first statement is part (a) of [[cat.abelian.exactness]]. Let $f$ be an epimorphism and $y:T\to Y$. In a pullback of $f$ and $y$ the morphism $p:S\to T$ is an epimorphism by the first step, and the other morphism $x:S\to X$ satisfies $fx=yp$. Conversely, apply the condition to $y=1_Y$. Then $fx=p$ is an epimorphism, and therefore $f$ is one.
+
+  *Step 3.* Part (c) holds. Let the sequence be exact, $f=me$ the factorisation through the image, and $gb=0$. The image $m$ is equivalent to the kernel of $g$, so $b=mb'$ for some $b'$. By the second step there are an epimorphism $p$ and $a$ with $ea=b'p$. Then $fa=mb'p=bp$. Conversely, let the condition hold, and let $k:K\to B$ be a kernel of $g$. As $gf=0$, there is $f'$ with $f=kf'$. The condition for $b=k$ gives an epimorphism $p$ and $a$ with $kf'a=kp$, so $f'a=p$, and $f'$ is an epimorphism. So $f=kf'$ is the factorisation through the image, and the image is $k$.
+
+  *Step 4.* Part (d) holds. Let $n$ be a kernel of $q$. From $qn=0$ we get $hn=0$. As $q$ is a cokernel of $n$, there is exactly one $\bar h$ with $\bar hq=h$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.elements
+requires:
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Write epimorphisms as cokernels and factor morphisms through images.
+- atom: cat.biproduct.comparison
+  capability: apply
+  reason: Use the projections and injections of a direct sum.
+- atom: cat.pullback.corner
+  capability: apply
+  reason: Recognise the pullback by its universal property.
+- atom: cat.pushouts.dual
+  capability: apply
+  reason: Pass from pullbacks to pushouts in the opposite category.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Pullbacks of epimorphisms
+- id: s2
+  output: Part (b) holds.
+  title: Monomorphisms and epimorphisms
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Exact sequences
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Morphisms out of a quotient
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/Elements.lean
+  declaration: Arche.Lessons.AbelianCategories.Elements.elements
+  scope: Parts (a) to (d). The pullback is the kernel of the difference on the direct sum, and this gives that epimorphisms
+    are kept, as in the text; pushouts come from the opposite category. Mathlib's lemmas on refinements and on pullbacks
+    of epimorphisms are not used.

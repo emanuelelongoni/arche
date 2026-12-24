@@ -1,0 +1,26 @@
+id: fld.inverse-galois.noether
+kind: statement
+cluster: fld-inverse-galois
+status: draft
+title: One polynomial for all cyclic cubic extensions
+gist: A family of cubic polynomials with one parameter gives every Galois extension of degree three of every field.
+body: |-
+  For an element $a$ of a field let
+  $$f_a=x^3-ax^2-(a+3)x-1.$$
+  Let $K$ be a field.
+
+  (a) Let $a\in K$ be such that $f_a$ is irreducible over $K$, and let $\alpha$ be a root of $f_a$ in an extension of $K$. Then $f_a$ has the three different roots
+  $$\alpha,\quad-\frac1{1+\alpha},\quad-\frac{1+\alpha}\alpha,$$
+  and $K(\alpha)/K$ is a Galois extension of degree $3$.
+
+  (b) For every Galois extension $L/K$ of degree $3$ there is $a\in K$ such that $f_a$ is irreducible over $K$ and $L=K(\alpha)$ for a root $\alpha$ of $f_a$.
+
+  (c) Over the field $K(t)$ of rational functions in one variable $t$ the polynomial $f_t$ is irreducible.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know Galois extensions and their groups.

@@ -1,0 +1,76 @@
+id: nt.elementary-primes.mertens.proof
+kind: proof
+cluster: nt-elementary-primes
+status: draft
+title: Compare the primes with all integers
+gist: The sum over the primes up to the exponential of t and the harmonic sum up to t differ by an almost constant
+  amount, and a weighted mean reveals the constant.
+body: |-
+  *The idea*
+
+  By the second theorem $\sum_{p\le x}\frac1p=\ln\ln x+B+o(1)$ with some constant $B$. For $x=e^t$ the main term is $\ln t$, as in the harmonic sum up to $t$. So the two sums can be compared. In a weighted mean they become $\ln\zeta(1+\delta)$, up to a convergent series, and $\ln\frac1{1-e^{-\delta}}$, and both are known for small $\delta$.
+
+  *The argument*
+
+  For $t\ge0$ let $S(t)=\sum_{p\le e^t}\frac1p$, let $H(t)=\sum_{1\le n\le t}\frac1n$, and let $D(t)=S(t)-H(t)$. By [[nt.analytic.mertens]] and [[nt.functions.harmonic-sum]] $D(t)\to B-\gamma$ for $t\to\infty$. Let $\delta>0$.
+
+  *Step 1.* We have $\sum_pp^{-1-\delta}-\ln\frac1{1-e^{-\delta}}\to B-\gamma$ for $\delta\to0$. Since $\delta\int_{\ln p}^\infty e^{-\delta t}dt=p^{-\delta}$ and $\delta\int_n^\infty e^{-\delta t}dt=e^{-\delta n}$, the difference on the left is
+  $$\sum_p\frac{p^{-\delta}}p-\sum_{n\ge1}\frac{e^{-\delta n}}n=\delta\int_0^\infty D(t)e^{-\delta t}dt.$$
+  The function $D$ is bounded, and $\delta\int_0^\infty e^{-\delta t}dt=1$. For every $T$ the part of the integral up to $T$ tends to $0$ with $\delta$. So the limit is the limit of $D$.
+
+  *Step 2.* We have $\ln\zeta(1+\delta)-\ln\frac1{1-e^{-\delta}}\to0$ for $\delta\to0$. Comparison with $\int_1^\infty t^{-1-\delta}dt=\frac1\delta$ gives $\frac1\delta\le\zeta(1+\delta)\le1+\frac1\delta$. So $\delta\,\zeta(1+\delta)\to1$, and also $\frac\delta{1-e^{-\delta}}\to1$.
+
+  *Step 3.* We have $B+Q=\gamma$ for $Q=\sum_p\sum_{k\ge2}\frac1{kp^k}$. By Euler's product in [[nt.analytic.zeta]]
+  $$\ln\zeta(1+\delta)=\sum_p-\ln\bigl(1-p^{-1-\delta}\bigr)=\sum_pp^{-1-\delta}+\sum_p\sum_{k\ge2}\frac1{kp^{k(1+\delta)}}.$$
+  The double series $Q$ converges, because the sum over $k$ is at most $\frac1{2p(p-1)}$. So the last double sum tends to $Q$ for $\delta\to0$. Subtract the results of the first two steps. This gives $0=(B-\gamma)+Q$.
+
+  *Step 4.* The limit of the theorem is $e^{-\gamma}$. We have
+  $$-\ln\prod_{p\le x}\Bigl(1-\frac1p\Bigr)=\sum_{p\le x}\frac1p+\sum_{p\le x}\sum_{k\ge2}\frac1{kp^k}=\ln\ln x+B+Q+o(1)=\ln\ln x+\gamma+o(1).$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.elementary-primes.mertens
+requires:
+- atom: nt.analytic.mertens
+  capability: apply
+  reason: Know the sum of the reciprocals of the primes up to a small error.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Know the harmonic sum up to a small error.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: Write the zeta function as a product over the primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_pp^{-1-\delta}-\ln\frac1{1-e^{-\delta}}\to B-\gamma$ for $\delta\to0$.
+  title: Weighted means
+- id: s2
+  output: We have $\ln\zeta(1+\delta)-\ln\frac1{1-e^{-\delta}}\to0$ for $\delta\to0$.
+  title: The zeta function near one
+- id: s3
+  output: We have $B+Q=\gamma$ for $Q=\sum_p\sum_{k\ge2}\frac1{kp^k}$.
+  title: The constant
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The limit of the theorem is $e^{-\gamma}$.
+  title: The product
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/Mertens.lean
+  declaration: Arche.Lessons.ElementaryPrimes.Mertens.mertens
+  scope: 'The limit over real x is exp(-γ) with Mathlib''s Euler constant, and 0.561 < exp(-γ) < 0.562. The proof
+    follows the four steps of the prose: the weighted means of D(t) with the exchange of sum and integral, the bounds
+    1/δ ≤ ζ(1+δ) ≤ 1 + 1/δ by comparison with an integral, Euler''s product from the certificate of nt.analytic.zeta
+    with B + Q = γ, and the product. The higher terms of the logarithm series are bounded by 2/p² instead of 1/(2p(p-1));
+    the decimals come from the harmonic numbers at 2047 and 2048.'

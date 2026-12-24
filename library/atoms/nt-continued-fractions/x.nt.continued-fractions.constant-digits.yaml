@@ -1,0 +1,31 @@
+id: x.nt.continued-fractions.constant-digits
+kind: problem
+cluster: nt-continued-fractions
+status: draft
+title: All digits equal
+gist: The numbers with one repeated digit are found from an equation, and their approximations can be controlled
+  exactly.
+body: |-
+  Let $a\ge1$ be an integer and $\alpha=[a;a,a,a,\ldots]$.
+
+  (a) Compute $\alpha$.
+
+  (b) For which real numbers $c>0$ are there infinitely many pairs of integers $p$ and $q\ge1$ with
+  $$\Bigl|\alpha-\frac pq\Bigr|<\frac1{c\,q^2}\ ?$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.continued-fractions.every-sequence
+  capability: read
+  reason: Know the number with given digits.
+exercises:
+- atom: nt.continued-fractions.error
+  capability: apply
+- atom: nt.continued-fractions.hurwitz.proof
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea
+- length

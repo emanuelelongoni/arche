@@ -56,12 +56,14 @@ steps:
     R(A)+M$.
   title: Effective divisors
   after:
+  - s1
   - s2
 - id: s4
   output: Let $D$ be any divisor and let $r\in R$ satisfy $\langle r,\omega\rangle=0$ for all $\omega\in I(D)$;
     then $r\in R(D)+M$.
   title: All divisors
   after:
+  - s1
   - s2
   - s3
 - id: s5
@@ -78,3 +80,11 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/GeoRiemannRoch/Serre.lean
+  declaration: Arche.Lessons.GeoRiemannRoch.Serre.serre
+  scope: The pairing by residues between H¹(D) and I(D) is perfect, both spaces have finite dimension, dim H¹(D)
+    = i(D), and ℓ(D) − dim H¹(D) = deg D + 1 − g. H¹(D) is the quotient of the families of local meromorphic functions;
+    families are not identified as germs, which changes nothing because the subspace divided out contains the families
+    that are 0 near each point. Steps 1 to 5 follow the prose, with R(A)/R(D) described by Laurent coefficients.
+    Parts (a) to (c) of the Riemann–Roch theorem, which the proof cites, are proved in RiemannRoch.lean.

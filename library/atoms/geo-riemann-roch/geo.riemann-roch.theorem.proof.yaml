@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $D\ge0$, then $\ell(D)$ is finite and $\ell(D)-i(D)=\deg D+1-g$. For each $x$ with $D(x)>0$ choose a chart $z$ at $x$. Let $P$ be the space of the families $(r_x)$ with $r_x=\sum_{n=1}^{D(x)}c_{x,n}z^{-n}$. Its dimension is $\deg D$. Sending a function to its principal parts defines a linear map $L(D)\to P$. Its kernel consists of the holomorphic functions, that is, of the constants. By [[geo.riemann-roch.principal-parts]] (a) its image consists of the $(r_x)$ with $\sum_x\operatorname{Res}_x(r_x\omega)=0$ for all $\omega\in\Omega(X)$. A form $\omega\in\Omega(X)$ gives the zero condition on $P$ exactly if the coefficients of $1,z,\ldots,z^{D(x)-1}$ in $\omega$ vanish at each $x$, that is, if $\omega\in I(D)$. As $D\ge0$, we have $I(D)\subseteq\Omega(X)$. So there are exactly $g-i(D)$ linearly independent conditions, and $\ell(D)-1=\deg D-(g-i(D))$.
 
-  *Step 2.* There is a meromorphic form $\omega_0\ne0$ on $X$, and $\deg K=2g-2$ for every canonical divisor $K$. There is a nonconstant meromorphic function $f$ by [[geo.riemann-roch.principal-parts]], and $df\ne0$. As canonical divisors are equivalent, they have the same degree. Let $g\ge1$ and choose $\omega_0\in\Omega(X)$, $\omega_0\ne0$. Then $K=(\omega_0)\ge0$, and Step 1 applies. $L(K)$ is isomorphic to $I(0)=\Omega(X)$, so $\ell(K)=g$. A form $\omega\in I(K)$ is $f\omega_0$ with a holomorphic function $f$, so $i(K)=1$. This gives $g-1=\deg K+1-g$. Now let $g=0$, and let $x$ be a point. By Step 1 for $D=x$ we have $\ell(x)=2+i(x)=2$. So there is a function whose only pole is a simple one at $x$. It is a map $X\to\widehat{\mathbb C}$ of degree $1$ and so an isomorphism, by [[geo.riemann-surfaces.degree]]. By [[geo.riemann-surfaces.canonical]] (b) $\deg K=-2$.
+  *Step 2.* There is a meromorphic form $\omega_0\ne0$ on $X$, and $\deg K=2g-2$ for every canonical divisor $K$. There is a nonconstant meromorphic function $u$ by [[geo.riemann-roch.principal-parts]], and $du\ne0$. As canonical divisors are equivalent, they have the same degree. Let $g\ge1$ and choose $\omega_0\in\Omega(X)$, $\omega_0\ne0$. Then $K=(\omega_0)\ge0$, and Step 1 applies. $L(K)$ is isomorphic to $I(0)=\Omega(X)$, so $\ell(K)=g$. A form $\omega\in I(K)$ is $f\omega_0$ with a holomorphic function $f$, so $i(K)=1$. This gives $g-1=\deg K+1-g$. Now let $g=0$, and let $x$ be a point. By Step 1 for $D=x$ we have $\ell(x)=2+i(x)=2$. So there is a function whose only pole is a simple one at $x$. It is a map $X\to\widehat{\mathbb C}$ of degree $1$ and so an isomorphism, by [[geo.riemann-surfaces.degree]]. By [[geo.riemann-surfaces.canonical]] (b) $\deg K=-2$.
 
   *Step 3.* For every divisor $D$ the number $\ell(D)$ is finite and $\ell(D)\ge\deg D+1-g$. Write $D=A-B$ with $A,B\ge0$. The space $L(A)$ has a finite dimension, and $L(D)$ consists of the functions in $L(A)$ that satisfy $\deg B$ further linear conditions: at each point certain coefficients of the Laurent series must vanish. So $\ell(D)\ge\ell(A)-\deg B\ge\deg A+1-g-\deg B$ by Step 1.
 
@@ -26,7 +26,7 @@ body: |-
 
   Finally let $\ell(D)=\ell(K-D)=0$. Step 3 for $D$ gives $\deg D\le g-1$, and for $K-D$ it gives $2g-2-\deg D\le g-1$. So $\deg D=g-1$, and both sides of the equation are $0$.
 
-  *Step 5.* Parts (b), (c) and (d) hold. (b) is Step 2 and Step 4. If $f\in L(D)$, $f\ne0$, then $0=\deg(f)\ge-\deg D$. So $\ell(D)=0$ for $\deg D<0$. If $\deg D\ge2g-1$, then $\deg(K-D)<0$, so $i(D)=0$. For (d) let $f:X\to\widehat{\mathbb C}$ be a nonconstant meromorphic function. By [[geo.riemann-surfaces.riemann-hurwitz]] the preimages of the triangles of a suitable division of the sphere divide $X$ into triangles with $\chi(X)=2\deg f-\sum(e_p-1)$. By [[geo.riemann-surfaces.canonical]] (b) and (c) $\deg K=-2\deg f+\sum(e_p-1)$. So $\chi(X)=-\deg K=2-2g$. $\blacksquare$
+  *Step 5.* Parts (b) and (c) hold. (b) is Step 2 and Step 4. If $f\in L(D)$, $f\ne0$, then $0=\deg(f)\ge-\deg D$. So $\ell(D)=0$ for $\deg D<0$. If $\deg D\ge2g-1$, then $\deg(K-D)<0$, so $i(D)=0$ and (a) gives the claim. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/n-missing-geometry.md
   original: true
@@ -42,9 +42,6 @@ requires:
 - atom: geo.riemann-surfaces.canonical
   capability: apply
   reason: Know the degree of a form on the sphere.
-- atom: geo.riemann-surfaces.riemann-hurwitz
-  capability: apply
-  reason: Compare the degree of a form with the number of triangles.
 parts:
 - id: idea
   title: The idea
@@ -72,7 +69,7 @@ steps:
   - s2
   - s3
 - id: s5
-  output: Parts (b), (c) and (d) hold.
+  output: Parts (b) and (c) hold.
   title: Consequences
   after:
   - s2
@@ -85,3 +82,10 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/GeoRiemannRoch/RiemannRoch.lean
+  declaration: Arche.Lessons.GeoRiemannRoch.RiemannRoch.riemann_roch
+  scope: 'Parts (a), (b) and (c) for every divisor on a compact connected surface, with finite dimensions of L(D)
+    and I(D). The steps are those of the prose: principal parts for effective divisors, the degree of a canonical
+    divisor, the inequality for all divisors, and the three cases. Meromorphic functions and forms are given by
+    their coefficients in all charts.'

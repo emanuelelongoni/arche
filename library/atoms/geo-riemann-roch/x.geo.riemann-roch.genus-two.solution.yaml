@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $\dim\Omega(X)\ge1$, no meromorphic function on $X$ has the degree $1$. Such a function is an isomorphism to the sphere. A nonzero form on the sphere has the degree $-2$, so it has poles, and there are no holomorphic forms except $0$.
+  *Step 1.* The answer to (c) is no: if $\dim\Omega(X)\ge1$, no meromorphic function on $X$ has the degree $1$. Such a function is an isomorphism to the sphere. A nonzero form on the sphere has the degree $-2$, so it has poles, and there are no holomorphic forms except $0$.
 
   *Step 2.* Part (a) holds. Let $\omega_1,\omega_2$ be a basis of $\Omega(X)$ and $f=\frac{\omega_2}{\omega_1}$. It is not constant. The form $\omega_1$ has $2g-2=2$ zeros, counted with orders, so $f$ has at most $2$ poles. So its degree is $1$ or $2$, and $1$ is excluded.
 
@@ -35,7 +35,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: If $\dim\Omega(X)\ge1$, no meromorphic function on $X$ has the degree $1$.
+  output: 'The answer to (c) is no: if $\dim\Omega(X)\ge1$, no meromorphic function on $X$ has the degree $1$.'
   title: Degree one
 - id: s2
   output: Part (a) holds.
@@ -47,3 +47,10 @@ steps:
   title: Ramification
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/GeoRiemannRoch/GenusTwo.lean
+  declaration: Arche.Lessons.GeoRiemannRoch.GenusTwo.genus_two
+  scope: 'Answers (a), (b) and (c). The degree of a function is its number of poles with orders, and degree_value
+    shows that every value is taken as often. Two differences from the prose: a function of degree 1 is excluded
+    because its differential would have the degree −2 on X itself, without the isomorphism to the sphere; and the
+    ramification formula is not cited but derived from the degree 2g − 2 of df.'

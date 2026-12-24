@@ -7,7 +7,7 @@ gist: A divisor prescribes at finitely many points which poles are allowed and w
 body: |-
   Let $X$ be a compact Riemann surface. A *divisor* $D$ on $X$ is a function $X\to\mathbb Z$ that is $0$ outside a finite set. We write it as a sum $\sum_xD(x)\,x$. Divisors are added value by value. The *degree* is $\deg D=\sum_xD(x)$. We write $D\ge D'$ if $D(x)\ge D'(x)$ for all $x$, and call $D$ *effective* if $D\ge0$.
 
-  A meromorphic function $f\ne0$ has the divisor $(f)=\sum_x\operatorname{ord}_x(f)\,x$, and a meromorphic form $\omega\ne0$ has the divisor $(\omega)=\sum_x\operatorname{ord}_x(\omega)\,x$. Divisors of functions are called *principal*. Their degree is $0$. Two divisors are *equivalent* if their difference is principal. Let
+  A meromorphic function $f\ne0$ has the divisor $(f)=\sum_x\operatorname{ord}_x(f)\,x$, and a meromorphic form $\omega\ne0$ has the divisor $(\omega)=\sum_x\operatorname{ord}_x(\omega)\,x$. Divisors of functions are called *principal*. Their degree is $0$ by [[geo.riemann-surfaces.residues]], since it is the sum of the residues of $\frac{df}f$. Two divisors are *equivalent* if their difference is principal. Let
   $$L(D)=\{f:f=0\text{ or }(f)\ge-D\},\qquad I(D)=\{\omega:\omega=0\text{ or }(\omega)\ge D\},$$
   where $f$ runs through the meromorphic functions and $\omega$ through the meromorphic forms on $X$. Both are vector spaces. Let $\ell(D)=\dim L(D)$ and $i(D)=\dim I(D)$.
 
@@ -22,3 +22,6 @@ requires:
 - atom: geo.riemann-surfaces.form
   capability: read
   reason: Know the order of a function or a form at a point.
+- atom: geo.riemann-surfaces.residues
+  capability: read
+  reason: Know that the residues of a form add up to zero.

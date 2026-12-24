@@ -56,6 +56,8 @@ steps:
 - id: s2
   output: Almost surely $\delta_n=\max_{0\le k\le n}\bigl|\frac{T_k}n-\frac kn\bigr|\to0$.
   title: The times are nearly right
+  after:
+  - s1
 - id: s3
   output: For every $\varepsilon>0$ we have $P(\|W_n-B^{(n)}\|\ge\varepsilon)\to0$, where $B^{(n)}$ is restricted
     to $[0,1]$.
@@ -86,3 +88,11 @@ hypotheses:
 - hypothesis: $F$ is bounded and almost surely continuous at $B$
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/ProbDonsker/Donsker.lean
+  declaration: Arche.Lessons.ProbDonsker.Donsker.donsker_theorem
+  scope: 'Both statements, for any Brownian motion with continuous paths on any probability space: E(F(W_n)) → E(F(B))
+    for bounded Borel F almost surely continuous at B, and convergence in distribution of Φ(W_n). All five steps
+    follow the prose, with the embedding, the strong law, the modulus of continuity on [0,2] and the oscillation
+    m_ε; W_n is defined by a formula and shown to have the prescribed values at k/n and to be linear in between.
+    The path space is C([0,1]) with its Borel sets.'

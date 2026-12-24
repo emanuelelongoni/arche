@@ -47,10 +47,14 @@ steps:
 - id: s3
   output: If $\int\eta\wedge\omega=0$ for all $\omega\in\Omega(X)$, there is a smooth $h$ with $\bar\partial h=\eta$.
   title: The condition is sufficient
+  after:
+  - s2
 - id: s4
   output: Part (c) holds.
   title: Closed forms
   after:
+  - s1
+  - s2
   - s3
 hypotheses:
 - hypothesis: $X$ is compact
@@ -59,3 +63,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/GeoRiemannRoch/Dbar.lean
+  declaration: Arche.Lessons.GeoRiemannRoch.Dbar.dbar_equation
+  scope: All parts (a), (b) and (c). A form of degree one is given by its coefficients of dz and dz̄ in each chart
+    with the rules for a change of coordinates, and Stokes' theorem on the surface is proved in Forms.lean. Step
+    1 (Finite.lean) is the argument with an infinite orthonormal sequence, means over discs and Montel's theorem;
+    Steps 2 to 4 follow the prose. The element ω₂ in Step 4 is found by the representation of linear functions in
+    a space of finite dimension with an inner product.

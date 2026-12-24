@@ -41,7 +41,16 @@ steps:
 - id: s2
   output: For $x\ge0$ we have $P(M\le x)=\sqrt{\frac2\pi}\int_0^xe^{-s^2/2}ds$, and the claim follows.
   title: Its distribution
+  after:
+  - s1
 hypotheses:
 - hypothesis: The steps are independent with the same distribution, mean $0$ and variance $1$
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/ProbDonsker/Maximum.lean
+  declaration: Arche.Lessons.ProbDonsker.Maximum.maximum
+  scope: The limit of P(max S_k ≤ x√n) for every x ≥ 0, by Donsker's theorem for the 1-Lipschitz function max and
+    the law of |B_1|. The equality P(M ≥ a) = P(|B_1| ≥ a), which the prose cites, is derived from the Markov property
+    at the first visit to a; the passage to distribution functions is Mathlib's portmanteau theorem. The remarks
+    are not formalised.

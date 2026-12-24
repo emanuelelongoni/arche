@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  The function must be continuous at almost all paths of $B$. The function $F$ here is continuous at no point: near each continuous function there are functions of finite and of infinite length.
+  The theorem assumes that the function is continuous at almost all paths of $B$. The function $F$ here is continuous at no point: near each continuous function there are functions of finite and of infinite length.
 source:
   path: docs/commissions/atoms-2026-12/n-missing-geometry.md
   original: true
@@ -25,3 +25,10 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/ProbDonsker/Functionals.lean
+  declaration: Arche.Lessons.ProbDonsker.Functionals.witness
+  scope: The function F of the prose is bounded and Borel, E(F(W_n)) = 1 for all n, E(F(B)) = 0, and F is continuous
+    at no point, with functions of finite and of infinite length near each one. The negation of the claim, with
+    normal steps, is Functionals.refuted. That L(B) = ∞ almost surely, which the prose cites, is proved from the
+    mean and the variance of the sums of distances.

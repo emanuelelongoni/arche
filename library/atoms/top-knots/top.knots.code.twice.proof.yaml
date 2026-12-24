@@ -47,8 +47,12 @@ lean:
     and `circleTwice` of `LocalPicture`: each is the list of edges of the atom, `lists_exist` gives a code with
     it, and every such code is related to the old one by the steps (K), (C), (T), their reverses and new names,
     which are the generators of TauCeti''s `ReidemeisterEquiv`. As in the prose, (a) exchanges the two ends of the
-    edge and (b) and (c) use a kink on a kink. The theorem contains more than the atom: it treats in the same way
-    the other lists that arise from moves I, II and III (clasps of two edges under the condition on the corners,
-    of an edge and a free circle in both positions and of two free circles, and the triangle with its six outer
-    ends), and chains of all of these. It is about lists of edges, not about drawings: that a move of a drawing
-    gives such a list is argued in top.knots.code.moves.proof and is not formalised.'
+    edge and (b) and (c) use a kink on a kink. One more argument is needed for a free circle: TauCeti gives it one
+    of two direction labels, the theorem allows either label for the old circle whatever the direction of the new
+    edges is, and a kink with renamed ends (`CodeRename.circle_reverse`) shows that both labels give related codes.
+    So the relation is proved for either label, but no point of the removed circle is followed. The theorem contains
+    more than the atom: it treats in the same way the other lists that arise from moves I, II and III (clasps of
+    two edges under the condition on the corners, of an edge and a free circle in both positions and of two free
+    circles, and the triangle with its six outer ends), and chains of all of these. It is about lists of edges,
+    not about drawings: that a move of a drawing gives such a list is argued in top.knots.code.moves.proof and is
+    not formalised.'

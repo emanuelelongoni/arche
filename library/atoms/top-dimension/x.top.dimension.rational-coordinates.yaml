@@ -1,0 +1,32 @@
+id: x.top.dimension.rational-coordinates
+kind: problem
+cluster: top-dimension
+status: draft
+title: The fewest parts of dimension zero
+gist: Divide the space of n coordinates into sets of dimension zero, and show that n sets are not enough.
+body: |-
+  Let $n\ge1$.
+
+  (a) Show that $\mathbb R^n$ is a union of $n+1$ subsets of dimension $0$. (Count the rational coordinates of a point.)
+
+  (b) Show that $\mathbb R^n$ is not a union of $n$ subsets of dimension $0$.
+
+  (c) Let $S$ be the set of all points of $\mathbb R^n$ with only rational coordinates. Show that $\dim(\mathbb R^n\setminus S)=n-1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dimension.subspace
+  capability: read
+  reason: Know the dimension of a union.
+exercises:
+- atom: top.dimension.subspace
+  capability: apply
+- atom: top.dimension.sum
+  capability: apply
+- atom: top.dimension.zero
+  capability: apply
+cue: hinted
+difficulty:
+- idea

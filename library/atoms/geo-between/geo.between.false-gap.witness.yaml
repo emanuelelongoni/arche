@@ -1,0 +1,45 @@
+id: geo.between.false-gap.witness
+kind: witness
+cluster: geo-between
+status: draft
+title: A half-plane and a branch of a hyperbola
+gist: Two closed sets can come closer and closer to each other without meeting, and then only one line fits between
+  them.
+body: |-
+  Let $A=\{(x,y):y\le0\}$ and $B=\{(x,y):x>0,\ xy\ge1\}$ in $\mathbb R^2$. Both sets are closed, and $A$ is convex. They have no common point, since $y>0$ on $B$. The set $B$ is convex, too. If $(x,y)$ and $(x',y')$ are in $B$, then $xy'+x'y\ge2\sqrt{xy\,x'y'}\ge2$. So for $0\le t\le1$ and $s=1-t$
+  $$(sx+tx')(sy+ty')=s^2xy+st(xy'+x'y)+t^2x'y'\ge s^2+2st+t^2=1.$$
+
+  Suppose that $f(x,y)=ax+by+c$ is negative on $A$ and positive on $B$. On $A$ we have $f(x,0)=ax+c<0$ for all $x\in\mathbb R$. So $a=0$ and $c<0$. On $B$ we have $f\bigl(x,\frac1x\bigr)=\frac bx+c>0$ for all $x>0$. But for $x>\frac{|b|}{-c}$ this number is negative. This is a contradiction.
+
+  *Where the argument breaks*
+
+  There are points of $A$ and $B$ at any small distance, for example $(x,0)$ and $\bigl(x,\frac1x\bigr)$ for large $x$. The set of the differences $b-a$ is not closed: it does not contain $0$, but points as close to $0$ as one likes.
+
+  *What is true*
+
+  The line $y=0$ separates $A$ and $B$, as part (a) of [[geo.between.separation]] says, but it lies in $A$. If one of the two sets is bounded, there is a hyperplane that meets neither of them, by part (b).
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: geo.between.false-gap
+requires:
+- atom: geo.between.sides
+  capability: apply
+  reason: Compute the signs of an affine function on both sets.
+relations:
+- relation: illuminates
+  target: geo.between.separation
+  reason: In part (b) one of the sets must be compact.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/First/G1Between/Gap.lean
+  declaration: Arche.Lessons.First.G1Between.Gap.false_gap
+  scope: Both sets are closed, convex, non-empty and disjoint, and no affine function is negative on the first and
+    positive on the second, by the values on the line y=0 and on the curve y=1/x. Also proved are the points at
+    any small distance, that the set of differences is not closed, that the line y=0 separates the sets, and the
+    strict separation in every dimension if one of the two sets is bounded.

@@ -1,0 +1,17 @@
+id: geo.between.false-gap
+kind: refuted-claim
+cluster: geo-between
+status: draft
+title: Is there room between two closed convex sets?
+gist: Closed sets contain their border, so one may expect that disjoint closed convex sets lie strictly on the two
+  sides of a wall.
+body: If $A$ and $B$ are closed convex sets in $\mathbb R^n$ that are not empty and have no common point, there
+  is an affine function $f$ with $f<0$ on $A$ and $f>0$ on $B$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: geo.between.sides
+  capability: read
+  reason: Know the sides of a hyperplane.

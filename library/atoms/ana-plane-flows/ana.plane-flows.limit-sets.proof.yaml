@@ -1,0 +1,50 @@
+id: ana.plane-flows.limit-sets.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: Follow nearby solutions
+gist: Compactness gives limit points, and continuous dependence moves a limit point along its own solution.
+body: |-
+  *The idea*
+
+  If $x(t_k)$ is close to $y$, then $x(t_k+s)$ is close to $\varphi_s(y)$.
+
+  *The argument*
+
+  *Step 1.* The set $\omega(x)$ is nonempty and compact, and the distance from $x(t)$ to it tends to $0$. The sequence $x(1),x(2),\ldots$ in $K$ has a convergent subsequence, so $\omega(x)\ne\emptyset$. We have $\omega(x)=\bigcap_{T\ge0}\overline{\{x(t):t\ge T\}}$, which is a closed subset of $K$. If the distance did not tend to $0$, there would be $\varepsilon>0$ and $t_k\to\infty$ with distance at least $\varepsilon$. A subsequence of $x(t_k)$ would converge to a point of $\omega(x)$, a contradiction.
+
+  *Step 2.* The set $\omega(x)$ is connected. Suppose that $\omega(x)=A\cup B$ with disjoint nonempty compact sets. Let $3d>0$ be their distance. For all large $t$ the point $x(t)$ has a distance less than $d$ from $A$ or from $B$, but not from both. Both cases occur for arbitrarily large $t$. This contradicts the continuity of $x$, because the set of large $t$ is an interval, and it would be a disjoint union of two nonempty open subsets.
+
+  *Step 3.* Part (b) holds. Let $x(t_k)\to y$ with $t_k\to\infty$, and let $\varphi_s(y)$ exist for some real $s$. By the continuity of the flow $x(t_k+s)=\varphi_s(x(t_k))\to\varphi_s(y)$, where $k$ is so large that $t_k+s\ge0$. So $\varphi_s(y)\in\omega(x)\subseteq K$. As the solution through $y$ stays in $K$ as long as it exists, it exists for all real times. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.limit-sets
+requires:
+- atom: ana.plane-flows.flow
+  capability: apply
+  reason: Use the continuity of the flow and that solutions in a compact set last forever.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $\omega(x)$ is nonempty and compact, and the distance from $x(t)$ to it tends to $0$.
+  title: Compact and attracting
+- id: s2
+  output: The set $\omega(x)$ is connected.
+  title: Connected
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Invariant
+hypotheses:
+- hypothesis: the solution stays in a compact subset of U
+  used_in:
+  - s1
+  - s2
+  - s3

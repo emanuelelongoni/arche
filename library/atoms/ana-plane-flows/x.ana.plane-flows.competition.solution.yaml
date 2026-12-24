@@ -1,0 +1,51 @@
+id: x.ana.plane-flows.competition.solution
+kind: solution
+cluster: ana-plane-flows
+status: draft
+title: Divide by the product of the two sizes
+gist: After division by the product of the variables the field has a negative divergence, and then a limit set without
+  equilibrium is impossible.
+body: |-
+  *The answer*
+
+  For (a) one takes the factor $\frac1{xy}$. For (b) all solutions are bounded, and a limit set without equilibria would be a closed orbit.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $U$ be the open quadrant and $f$ the field. Take $b(x,y)=\frac1{xy}$ as the factor. We have
+  $$\frac\partial{\partial x}\Bigl(\frac{1-x-ay}y\Bigr)+\frac\partial{\partial y}\Bigl(\frac{1-bx-y}x\Bigr)=-\frac1y-\frac1x<0.$$
+  The complement of $U$ is connected and unbounded. So (b) of [[ana.plane-flows.bendixson]] applies.
+
+  *Step 2.* Each solution that starts in $U$ stays in $U$, exists for all $t\ge0$ and is bounded. The points with $x=0$ form an invariant set, and so do those with $y=0$. So a solution that starts in $U$ does not reach them. If $x>1$, then $x'<0$, and if $y>1$, then $y'<0$. So $x\le\max(1,x(0))$ and $y\le\max(1,y(0))$ for all $t\ge0$. The solution stays in a compact set, and so it exists for all $t\ge0$.
+
+  *Step 3.* Part (b) holds. We consider the system on the whole plane. The limit set is contained in the closed quadrant. If it contained no equilibrium, it would be a closed orbit $\gamma$ by [[ana.plane-flows.poincare-bendixson]]. If $\gamma$ met a coordinate axis, it would be contained in it, because the axes are invariant. But a solution on a line is monotone or constant and has no closed orbit. So $\gamma$ would be in $U$, which contradicts (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.plane-flows.competition
+requires:
+- atom: ana.plane-flows.bendixson
+  capability: apply
+  reason: Exclude closed orbits.
+- atom: ana.plane-flows.poincare-bendixson
+  capability: apply
+  reason: Conclude that the limit set contains an equilibrium.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: No closed orbits
+- id: s2
+  output: Each solution that starts in $U$ stays in $U$, exists for all $t\ge0$ and is bounded.
+  title: Solutions are bounded
+- id: s3
+  output: Part (b) holds.
+  title: The limit set
+  after:
+  - s1
+  - s2

@@ -1,0 +1,54 @@
+id: ana.plane-flows.oscillation.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: The logarithmic derivative explodes
+gist: A solution without zeros has a logarithmic derivative that satisfies a quadratic equation, and this forces
+  it to become infinite in finite time.
+body: |-
+  *The idea*
+
+  Let $w=\frac{y'}y$. Then $w'=-q-w^2$. If the integral of $q$ is large, then $w$ becomes very negative, and then $-w^2$ drives it to $-\infty$ in finite time.
+
+  *The argument*
+
+  *Step 1.* Suppose that $y$ has only finitely many zeros. Then there are $t_1\ge1$ and a continuous function $w$ on $[t_1,\infty)$ with $w(t)<-\int_{t_1}^tw(s)^2\,ds$ for all $t\ge t_1$, if the integral of $q$ tends to $\infty$. Let $t_0$ be such that $y$ has no zero for $t\ge t_0$, and let $w=\frac{y'}y$ there. Then $w'=\frac{y''}y-\frac{y'^2}{y^2}=-q-w^2$. So
+  $$w(t)=w(t_0)-\int_{t_0}^tq\,ds-\int_{t_0}^tw^2\,ds.$$
+  Choose $t_1\ge t_0$ such that $\int_{t_0}^tq\,ds>w(t_0)$ for all $t\ge t_1$. Then the claim holds, as $\int_{t_0}^tw^2\ge\int_{t_1}^tw^2$.
+
+  *Step 2.* Part (a) holds. Suppose that $y$ has only finitely many zeros, and take $w$ and $t_1$ from Step 1. Let $R(t)=\int_{t_1}^tw(s)^2\,ds$. Then $w(t)<-R(t)\le0$. So $R'(t)=w(t)^2>R(t)^2$ and $R(t)>0$ for $t>t_1$. Let $t_2>t_1$. For $t\ge t_2$ the function $-\frac1R$ has the derivative $\frac{R'}{R^2}>1$, so $-\frac1{R(t)}\ge-\frac1{R(t_2)}+(t-t_2)$. The left side is negative, but the right side is positive for large $t$. This is a contradiction.
+
+  *Step 3.* Part (b) holds. The function $z(t)=\sqrt t$ satisfies $z''+\frac1{4t^2}z=0$ and has no zeros. Suppose that $y$ has two zeros. The zeros of $y$ are isolated, since $y$ and $y'$ are never $0$ at the same time. So there are two neighbouring zeros. By (b) of [[ana.ode.sturm]] with $Q=\frac1{4t^2}\ge q$ the function $z$ has a zero between them, or $z$ is a multiple of $y$ there and has zeros at them. Both are impossible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.oscillation
+requires:
+- atom: ana.ode.sturm
+  capability: apply
+  reason: Compare with an equation that has a positive solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Suppose that $y$ has only finitely many zeros.
+  title: No zeros gives a quadratic equation
+- id: s2
+  output: Part (a) holds.
+  title: The contradiction
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Comparison with a square root
+hypotheses:
+- hypothesis: the integral of q tends to infinity, in part (a)
+  used_in:
+  - s2
+- hypothesis: q is at most one divided by four t squared, in part (b)
+  used_in:
+  - s3

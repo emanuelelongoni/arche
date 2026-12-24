@@ -1,0 +1,62 @@
+id: ana.plane-flows.hopf.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: The inverse square of the distance
+gist: The inverse of the squared distance from zero satisfies a linear equation, which is solved exactly.
+body: |-
+  *The idea*
+
+  The equation is the same after a rotation. So the distance from $0$ satisfies an equation of its own.
+
+  *The argument*
+
+  *Step 1.* Let $z$ be a solution with $z(0)\ne0$ and $q=\frac1{|z|^2}$. Then $q'=-2\mu q-2a$. So
+  $$q(t)=\Bigl(q(0)+\frac a\mu\Bigr)e^{-2\mu t}-\frac a\mu\quad(\mu\ne0),\qquad q(t)=q(0)-2at\quad(\mu=0).$$
+  Let $s=|z|^2$. Then $s'=2\operatorname{Re}(\bar zz')=2\mu s+2as^2$, since $i\beta$ and $ib$ give no real part. A solution with $z(0)\ne0$ is never $0$. So $q'=-\frac{s'}{s^2}=-2\mu q-2a$.
+
+  *Step 2.* Part (a) holds. Let $\mu<0$. Then $\frac a\mu>0$, and $q(t)\ge q(0)$ for $t\ge0$ with $q(t)\to\infty$. For $\mu=0$ the same is true, since $-2a>0$. So $|z(t)|\le|z(0)|$ for $t\ge0$ and $z(t)\to0$. The solution stays in a compact set, so it exists for all $t\ge0$. This also gives asymptotic stability.
+
+  *Step 3.* Let $\mu>0$. Then $q(t)\to-\frac a\mu=\frac1{\varrho^2}$ for $t\to\infty$, and every solution with $z(0)\ne0$ satisfies $|z(t)|\to\varrho$. The number $q(t)$ lies between $q(0)$ and $\frac1{\varrho^2}$ for all $t\ge0$. So $|z(t)|$ stays between two positive numbers, and the solution exists for all $t\ge0$. As solutions that start arbitrarily close to $0$ come close to the circle $|z|=\varrho$, the point $0$ is unstable.
+
+  *Step 4.* Part (b) holds. Along a closed orbit $q$ is periodic. By Step 1 this is possible only for $q(0)=-\frac a\mu$, so $|z|=\varrho$ for all times. On this circle $\mu+a\varrho^2=0$, and the equation is $z'=i(\beta+b\varrho^2)z$. Its solutions are $z(0)e^{i(\beta+b\varrho^2)t}$. If $\beta+b\varrho^2\ne0$, they run through the circle with the period $\frac{2\pi}{|\beta+b\varrho^2|}$. Otherwise they are constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.hopf
+requires:
+- atom: ana.plane-flows.flow
+  capability: apply
+  reason: Use that a solution in a compact set exists for all later times.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $z$ be a solution with $z(0)\ne0$ and $q=\frac1{|z|^2}$.
+  title: A linear equation
+- id: s2
+  output: Part (a) holds.
+  title: The parameter is not positive
+  after:
+  - s1
+- id: s3
+  output: Let $\mu>0$.
+  title: The parameter is positive
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: Closed orbits
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: a is negative
+  used_in:
+  - s2
+  - s3
+  - s4

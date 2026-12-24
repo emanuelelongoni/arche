@@ -1,0 +1,27 @@
+id: ana.plane-flows.averaging
+kind: statement
+cluster: ana-plane-flows
+status: draft
+title: Averaging over the fast time
+gist: If a slowly changing quantity is driven by a periodic influence, then over long times it follows the equation
+  with the average of this influence, up to a small error.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open and $T>0$. Let $f:\mathbb R\times U\to\mathbb R^n$ be continuous with $f(t+T,x)=f(t,x)$, and let the partial derivatives of $f$ with respect to the coordinates of $x$ exist and be continuous on $\mathbb R\times U$. Let
+  $$\bar f(x)=\frac1T\int_0^Tf(t,x)\,dt.$$
+  Let $L>0$, and let $\xi:[0,L]\to U$ be a solution of $\xi'(\tau)=\bar f(\xi(\tau))$. Then there are $\varepsilon_0>0$ and $C$ such that for $0<\varepsilon\le\varepsilon_0$ the solution of
+  $$x'(t)=\varepsilon f(t,x(t)),\qquad x(0)=\xi(0)$$
+  exists for $0\le t\le\frac L\varepsilon$ and satisfies
+  $$|x(t)-\xi(\varepsilon t)|\le C\varepsilon\qquad\text{for }0\le t\le\frac L\varepsilon.$$
+
+  The time $\frac L\varepsilon$ is long: in it $x$ can change by an amount that does not become small with $\varepsilon$. The theorem says that the changes of $f$ within one period have only an effect of the size $\varepsilon$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.gronwall
+  capability: read
+  reason: Know how small errors in an equation grow.
+- atom: ana.contract.picard
+  capability: read
+  reason: Know that a differential equation has a solution for a short time.

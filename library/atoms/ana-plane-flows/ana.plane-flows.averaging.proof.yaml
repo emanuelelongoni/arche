@@ -1,0 +1,69 @@
+id: ana.plane-flows.averaging.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: Add the small oscillation by hand
+gist: A small periodic correction of the averaged solution satisfies the original equation up to an error of second
+  order, and Gronwall's inequality compares the two.
+body: |-
+  *The idea*
+
+  Within one period $x$ oscillates around the averaged motion with an amplitude of the size $\varepsilon$. If we add this oscillation to $\xi$, the result almost solves the equation.
+
+  *The argument*
+
+  Let $K$ be the compact set $\xi([0,L])$. Choose $\varrho>0$ such that the set $K_\varrho$ of all points with a distance of at most $\varrho$ from $K$ is contained in $U$. The function $f$ and its derivatives with respect to $x$ are bounded on $\mathbb R\times K_\varrho$, because they are continuous and periodic in $t$. Let $\Lambda>0$ be such that $|f(t,x)-f(t,y)|\le\Lambda|x-y|$ for all $t$ and all $x,y$ on a segment in $K_\varrho$.
+
+  *Step 1.* Let $u(t,x)=\int_0^t\bigl(f(s,x)-\bar f(x)\bigr)\,ds$. There is $C_1$ with $|u(t,x)|\le C_1$ and $|D_xu(t,x)|\le C_1$ for all real $t$ and all $x\in K$. The integral of $f(s,x)-\bar f(x)$ over a period is $0$. So $u$ is periodic in $t$. It is continuous and has continuous derivatives with respect to $x$. So it is enough to consider $0\le t\le T$ and the compact set $K$.
+
+  *Step 2.* Let $y(t)=\xi(\varepsilon t)+\varepsilon u(t,\xi(\varepsilon t))$ for $0\le t\le\frac L\varepsilon$, and let $\varepsilon C_1\le\frac\varrho2$. Then $y(t)$ has a distance of at most $\frac\varrho2$ from $K$, and there is $C_2$, which does not depend on $\varepsilon$, with $|y'(t)-\varepsilon f(t,y(t))|\le C_2\varepsilon^2$. The first claim is Step 1. With $\xi=\xi(\varepsilon t)$ we have
+  $$y'(t)=\varepsilon\bar f(\xi)+\varepsilon\bigl(f(t,\xi)-\bar f(\xi)\bigr)+\varepsilon^2D_xu(t,\xi)\bar f(\xi)=\varepsilon f(t,\xi)+\varepsilon^2D_xu(t,\xi)\bar f(\xi).$$
+  The segment from $\xi$ to $y(t)$ is in $K_\varrho$. So $|f(t,\xi)-f(t,y(t))|\le\Lambda\varepsilon C_1$. This gives the claim with $C_2=\Lambda C_1+C_1\max_K|\bar f|$.
+
+  *Step 3.* The theorem holds. Let $C_3=\frac{C_2}\Lambda\bigl(e^{\Lambda L}-1\bigr)$, and let $\varepsilon_0$ be so small that $\varepsilon_0C_1\le\frac\varrho2$ and $\varepsilon_0C_3<\frac\varrho2$. As long as $|x-y|\le\frac\varrho2$, the segment from $x(t)$ to $y(t)$ is in $K_\varrho$. As $x(0)=y(0)$, we have
+  $$|x(t)-y(t)|\le\int_0^t\bigl(\varepsilon\Lambda|x-y|+C_2\varepsilon^2\bigr)ds.$$
+  Add $\frac{C_2\varepsilon}\Lambda$ to both sides and use [[ana.contract.gronwall]] for $|x-y|+\frac{C_2\varepsilon}\Lambda$. We get $|x(t)-y(t)|\le\frac{C_2\varepsilon}\Lambda(e^{\varepsilon\Lambda t}-1)\le C_3\varepsilon<\frac\varrho2$. So the solution does not reach the distance $\frac\varrho2$ from $y$ for $t\le\frac L\varepsilon$. It stays in the compact set $K_\varrho$ and exists up to this time. Finally $|x(t)-\xi(\varepsilon t)|\le|x(t)-y(t)|+\varepsilon C_1\le(C_3+C_1)\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.averaging
+requires:
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Bound the difference of two solutions.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Continue a solution as long as it stays in a compact set.
+- atom: ana.deriv.mean-inequality
+  capability: recognise
+  reason: Bound differences of f by its derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $u(t,x)=\int_0^t\bigl(f(s,x)-\bar f(x)\bigr)\,ds$.
+  title: The correction
+- id: s2
+  output: Let $y(t)=\xi(\varepsilon t)+\varepsilon u(t,\xi(\varepsilon t))$ for $0\le t\le\frac L\varepsilon$, and
+    let $\varepsilon C_1\le\frac\varrho2$.
+  title: An approximate solution
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: Comparison
+  after:
+  - s2
+hypotheses:
+- hypothesis: f is periodic in t
+  used_in:
+  - s1
+- hypothesis: f has continuous derivatives with respect to x
+  used_in:
+  - s1
+  - s2
+  - s3

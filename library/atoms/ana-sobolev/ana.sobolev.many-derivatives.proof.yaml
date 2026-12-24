@@ -1,0 +1,66 @@
+id: ana.sobolev.many-derivatives.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: The transform decreases fast enough to be integrable
+gist: Weak derivatives make the Fourier transform small at high frequencies, and an integrable transform belongs
+  to a continuous function.
+body: |-
+  *The idea*
+
+  For $v\in\mathcal D(\mathbb R^n)$ the largest value is at most the integral of $|\hat v|$, and this integral is bounded by the Cauchy–Schwarz inequality if $\hat v$ has enough weight at high frequencies.
+
+  *The argument*
+
+  *Step 1.* There is $C$ with $|\partial^\alpha v(x)|\le C\|v\|_{H^k(\mathbb R^n)}$ for all $v\in\mathcal D(\mathbb R^n)$, $x\in\mathbb R^n$ and $|\alpha|\le m$. By [[ana.multipliers.transform]] (a) and (b) $|\partial^\alpha v(x)|\le\int|(2\pi\xi)^\alpha\hat v(\xi)|\,d\xi\le(2\pi)^m\int(1+|\xi|^2)^{m/2}|\hat v(\xi)|\,d\xi$. By the Cauchy–Schwarz inequality this is at most
+  $$(2\pi)^m\Bigl(\int(1+|\xi|^2)^{m-k}\,d\xi\Bigr)^{1/2}\Bigl(\int(1+|\xi|^2)^k|\hat v(\xi)|^2\,d\xi\Bigr)^{1/2}.$$
+  The first integral is finite, because $2(k-m)>n$. The polynomial $(1+|\xi|^2)^k$ is a sum of terms $c_\beta\xi^{2\beta}$ with $|\beta|\le k$. So by part (c) of the same statement the second integral is at most a constant times $\sum_{|\beta|\le k}\|\partial^\beta v\|_2^2$.
+
+  *Step 2.* Part (a) holds. Let $V\Subset U$ be open, and let $\chi\in\mathcal D(U)$ be $1$ on $V$. Then $g=\chi f$, extended by $0$, is in $H^k(\mathbb R^n)$ by [[ana.sobolev.higher]]. Let $g_j=g*\rho_{1/j}\in\mathcal D(\mathbb R^n)$. As the derivatives of $g_j$ are $(\partial^\beta g)*\rho_{1/j}$, we have $g_j\to g$ in $H^k(\mathbb R^n)$. By the first step the sequences $\partial^\alpha g_j$ with $|\alpha|\le m$ are Cauchy sequences for the largest value of the absolute value. By [[ana.contract.sup-norm]] they converge uniformly to continuous functions. So the limit of the $g_j$ has continuous partial derivatives up to the order $m$. It agrees with $g$ almost everywhere, and so with $f$ almost everywhere on $V$. Two continuous functions that agree almost everywhere on an open set are equal there. So the functions for different $V$ fit together to one function on $U$. This function does not depend on $m$ either, and this gives the second claim.
+
+  *Step 3.* Parts (b) and (c) hold. A function $F$ with continuous partial derivatives of all orders is in $H^k_{loc}(U)$ for all $k$. By [[ana.sobolev.interior-regularity]] $u\in H^{k+2}_{loc}(U)$ for all $k$, and (a) applies. In (c) $u\in H^0_{loc}(U)$. If $u\in H^k_{loc}(U)$, then the right side $\mu u$ is in this space too, and so $u\in H^{k+2}_{loc}(U)$. By induction $u\in H^k_{loc}(U)$ for all $k$, and (a) applies. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.sobolev.many-derivatives
+requires:
+- atom: ana.multipliers.transform
+  capability: apply
+  reason: Write derivatives as factors and invert the transform.
+- atom: ana.sobolev.interior-regularity
+  capability: apply
+  reason: Raise the order by two again and again.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Pass to a uniform limit of continuous functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $C$ with $|\partial^\alpha v(x)|\le C\|v\|_{H^k(\mathbb R^n)}$ for all $v\in\mathcal D(\mathbb
+    R^n)$, $x\in\mathbb R^n$ and $|\alpha|\le m$.
+  title: A bound for test functions
+- id: s2
+  output: Part (a) holds.
+  title: Continuous derivatives
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Solutions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $k>m+\frac n2$
+  used_in:
+  - s1
+- hypothesis: $f\in H^k_{loc}(U)$
+  used_in:
+  - s2
+- hypothesis: $-\Delta u=F$, or $-\Delta u=\mu u$
+  used_in:
+  - s3

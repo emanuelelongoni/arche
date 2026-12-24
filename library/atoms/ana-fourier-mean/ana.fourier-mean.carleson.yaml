@@ -1,0 +1,46 @@
+id: ana.fourier-mean.carleson
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: Carleson's theorem
+gist: The Fourier series of a square integrable function converges to it at almost every point; the library quotes
+  this and does not prove it.
+body: |-
+  For a periodic function $f:\mathbb R\to\mathbb C$ with the period $1$ that is integrable over $[0,1]$ let $\hat f(n)=\int_0^1f(x)e^{-2\pi inx}dx$ and $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$.
+
+  (Carleson 1966 for $p=2$, Hunt 1968 for the other $p$) Let $1<p\le\infty$ and $f\in L^p([0,1])$. Then for almost every $x$
+  $$S_Nf(x)\to f(x)\qquad(N\to\infty).$$
+
+  This theorem is quoted here without proof. All known proofs are long. In particular the Fourier series of a continuous function converges almost everywhere, although it may diverge at some points.
+
+  *What is proved in the library*
+
+  - For $1<p<\infty$ the partial sums converge in the mean: $\int_0^1|S_Nf-f|^p\to0$. This is the theorem of M. Riesz, part (b) of [[ana.hardy.conjugate]]. It gives convergence almost everywhere for a subsequence of the partial sums that depends on $f$.
+  - Carleson's theorem follows from a bound for the largest partial sum, by [[ana.fourier-mean.maximal]]. The proof of this bound is the difficult part.
+
+  *The exponent one*
+
+  For $p=1$ both statements fail. There are integrable functions whose partial sums do not converge in the mean: see [[ana.fourier-mean.false-integrable]]. Kolmogorov found an integrable function whose Fourier series diverges almost everywhere (1923), and one for which it diverges at every point (1926). These two results are quoted without proof too.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know the partial sums of a Fourier series.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the spaces with exponent p on an interval of length one.
+relations:
+- relation: illuminates
+  target: ana.hardy.conjugate
+  reason: That theorem gives convergence in the mean, which is weaker at single points and much easier to prove.
+- relation: contrasts-with
+  target: ana.fourier.divergence
+  reason: At a single point the series of a continuous function may diverge.
+parts:
+- id: what-is-proved-in-the-library
+  title: What is proved in the library
+- id: the-exponent-one
+  title: The exponent one

@@ -1,0 +1,31 @@
+id: ana.sobolev.many-derivatives
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Many weak derivatives make a smooth function
+gist: A function with enough square integrable weak derivatives has continuous derivatives in the ordinary sense,
+  and so a smooth right side gives a smooth solution.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, and let $m,k\ge0$ be integers with $k>m+\frac n2$.
+
+  (a) Every $f\in H^k_{loc}(U)$ agrees almost everywhere with a function that has continuous partial derivatives up to the order $m$. So if $f\in H^k_{loc}(U)$ for all $k$, then $f$ agrees almost everywhere with a function that has continuous partial derivatives of all orders.
+
+  (b) Let $u\in L^2_{loc}(U)$ with $-\Delta u=F$ in the sense of distributions. If $F$ has continuous partial derivatives of all orders, then so has $u$, after a change on a set of measure $0$.
+
+  (c) If $u\in L^2_{loc}(U)$ and $-\Delta u=\mu u$ in the sense of distributions with a number $\mu$, then the conclusion of (b) holds. So the eigenfunctions in [[ana.sobolev.dirichlet]] are smooth in the interior.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.higher
+  capability: read
+  reason: Know the spaces with several weak derivatives.
+- atom: ana.sobolev.interior-regularity
+  capability: read
+  reason: Know how the smoothness of the right side passes to the solution.
+relations:
+- relation: generalises
+  target: ana.pde.weyl-lemma
+  reason: For square integrable functions that lemma is the case of the right side zero, apart from the mean value
+    property.

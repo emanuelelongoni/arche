@@ -1,0 +1,28 @@
+id: ana.sobolev.interior-regularity
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Solutions gain two derivatives
+gist: Inside the region a weak solution of the equation with the Laplacian has two more square integrable derivatives
+  than the right side, whatever happens at the boundary.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open and $k\ge0$ an integer. Let $u\in L^2_{loc}(U)=H^0_{loc}(U)$ and $F\in H^k_{loc}(U)$, and let $-\Delta u=F$ in the sense of distributions, which means
+  $$-\int_Uu\,\Delta\varphi=\int_UF\varphi\qquad\text{for all }\varphi\in\mathcal D(U).$$
+  Then $u\in H^{k+2}_{loc}(U)$. For open sets $V\Subset W\Subset U$ there is a number $C$ that depends only on $n,k,V,W$ with
+  $$\|u\|_{H^{k+2}(V)}\le C\bigl(\|F\|_{H^k(W)}+\|u\|_{L^2(W)}\bigr).$$
+
+  In particular this holds for the weak solution of the Dirichlet problem in [[ana.sobolev.dirichlet]], which is only known to be in $H^1_0(U)$ at first.
+
+  Among the functions with the same $F$ there are the harmonic functions added to $u$. They may be large on $V$ although $F=0$. So the term $\|u\|_{L^2(W)}$ cannot be left out.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.higher
+  capability: read
+  reason: Know the spaces with several weak derivatives.
+relations:
+- relation: illuminates
+  target: ana.pde.weyl-lemma
+  reason: There the right side is zero, and the solution is smooth.

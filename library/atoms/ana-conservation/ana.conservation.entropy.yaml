@@ -1,0 +1,39 @@
+id: ana.conservation.entropy
+kind: definition
+cluster: ana-conservation
+status: draft
+title: Entropy solutions
+gist: Among the weak solutions one selects those that satisfy an inequality for the distance to every constant.
+body: |-
+  (Kruzhkov) Let $f:\mathbb R\to\mathbb R$ be continuously differentiable and $u_0:\mathbb R\to\mathbb R$ bounded and measurable. For real $a,b$ let $\operatorname{sgn}(a)$ be $1$, $0$ or $-1$ for $a>0$, $a=0$, $a<0$, and
+  $$q(a,b)=\operatorname{sgn}(a-b)\,\bigl(f(a)-f(b)\bigr).$$
+  A bounded measurable $u:\mathbb R\times(0,\infty)\to\mathbb R$ is an *entropy solution* of $u_t+f(u)_x=0$ with the initial values $u_0$ if
+
+  (a) for every $k\in\mathbb R$ and every $\varphi\in\mathcal D(\mathbb R\times(0,\infty))$ with $\varphi\ge0$
+  $$\int_0^\infty\int_{\mathbb R}\bigl(|u-k|\,\varphi_t+q(u,k)\,\varphi_x\bigr)\,dx\,dt\ge0,\quad\text{and}$$
+
+  (b) there is a set $N\subset(0,\infty)$ of measure $0$ such that $\int_{-R}^R|u(x,t)-u_0(x)|\,dx\to0$ for $t\to0$, $t\notin N$, for each $R>0$.
+
+  *An entropy solution is a weak solution*
+
+  Take $k\ge\sup u$. Then $|u-k|=k-u$ and $q(u,k)=f(k)-f(u)$. The constants contribute $0$, since the integrals of $\varphi_t$ and $\varphi_x$ are $0$. So (a) says $\int\int(u\varphi_t+f(u)\varphi_x)\le0$. With $k\le\inf u$ one gets $\ge0$. So the integral is $0$ for all $\varphi\ge0$. Every real test function $\varphi$ is a difference of two test functions $\ge0$, namely $\varphi+C\chi$ and $C\chi$, where $\chi\ge0$ is a test function that is $1$ on the support of $\varphi$ and $C$ is large. Together with (b) this gives the weak form by the remark on initial values in [[ana.conservation.weak]].
+
+  *The meaning*
+
+  The amount $\int|u-k|\,dx$ may decrease in the course of time, but it is not created. For a smooth solution there is equality. For limits of solutions of $u_t+f(u)_x=\varepsilon u_{xx}$ with $\varepsilon\to0$ one gets the inequality: a small viscosity smooths $u$ and can only make the distance to a constant smaller. Which jumps are allowed is said by [[ana.conservation.entropy-jump]], and that there is at most one entropy solution by [[ana.conservation.kruzhkov]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.weak
+  capability: read
+  reason: Know weak solutions and why the initial values can be understood in the mean.
+- atom: ana.conservation.false-unique
+  capability: recognise
+  reason: See why a further condition is needed.
+parts:
+- id: an-entropy-solution-is-a-weak-solution
+  title: An entropy solution is a weak solution
+- id: the-meaning
+  title: The meaning

@@ -1,0 +1,51 @@
+id: ana.sobolev.false-continuous-source.witness
+kind: witness
+cluster: ana-sobolev
+status: draft
+title: A mixed derivative that grows like the logarithm of a logarithm
+gist: Multiplying the harmonic polynomial xy by a very slowly growing function keeps the Laplacian continuous and
+  makes a mixed derivative unbounded.
+body: |-
+  Let $U$ be the disc $r<\frac12$ in the plane, where $r=\sqrt{x^2+y^2}$, and let
+  $$u(x,y)=xy\,g(r)\ \text{ for }r>0,\qquad u(0,0)=0,\qquad g(r)=\ln(-\ln r).$$
+  For $0<r<\frac12$ we have $-\ln r>\ln2>0$, and $g(r)\to\infty$ for $r\to0$, but more slowly than every power of $\frac1r$.
+
+  *The Laplacian away from the origin*
+
+  For $r>0$ the function is smooth. As $\Delta(xy)=0$ and $\nabla(xy)\cdot\nabla g=\frac{g'}r\,(xy+yx)$,
+  $$\Delta u=xy\Bigl(g''+\frac{g'}r\Bigr)+2\cdot\frac{2xy}rg'=xy\Bigl(g''+\frac{5g'}r\Bigr).$$
+  With $g'=\frac1{r\ln r}$ and $g''=-\frac{\ln r+1}{r^2(\ln r)^2}$ this is
+  $$\Delta u=\frac{xy}{r^2}\Bigl(\frac4{\ln r}-\frac1{(\ln r)^2}\Bigr).$$
+  As $|xy|\le r^2$, this tends to $0$ for $r\to0$. So $F=-\Delta u$ with $F(0,0)=0$ is continuous on $U$.
+
+  *The equation at the origin*
+
+  The first derivatives of $u$ are at most $r|g|+r^2|g'|$ in absolute value for $r>0$. So they tend to $0$, and $u$ is continuously differentiable on $U$ with $\nabla u(0,0)=0$. Let $\varphi\in\mathcal D(U)$. Integrate by parts twice on $r>\varepsilon$. The boundary terms on the circle $r=\varepsilon$ contain $u$ or $\nabla u$ and a factor that is bounded, and the length of the circle is $2\pi\varepsilon$. So they tend to $0$, and $\int u\,\Delta\varphi=\int(\Delta u)\varphi=-\int F\varphi$.
+
+  *The mixed derivative*
+
+  For $0<|y|<\frac12$ we have $\frac{\partial u}{\partial x}(0,y)=y\,g(|y|)$, and $\frac{\partial u}{\partial x}(0,0)=0$. So
+  $$\frac1y\Bigl(\frac{\partial u}{\partial x}(0,y)-\frac{\partial u}{\partial x}(0,0)\Bigr)=g(|y|)\to\infty\qquad(y\to0).$$
+  So $\frac{\partial^2u}{\partial y\,\partial x}(0,0)$ does not exist.
+
+  *What remains true*
+
+  As $F$ is square integrable on smaller discs, $u\in H^2_{loc}(U)$ by [[ana.sobolev.interior-regularity]]. The second derivatives are functions, but they are not bounded.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+refutes: ana.sobolev.false-continuous-source
+requires:
+- atom: ana.distributions.distribution
+  capability: apply
+  reason: Check the equation at the origin with test functions.
+parts:
+- id: the-laplacian-away-from-the-origin
+  title: The Laplacian away from the origin
+- id: the-equation-at-the-origin
+  title: The equation at the origin
+- id: the-mixed-derivative
+  title: The mixed derivative
+- id: what-remains-true
+  title: What remains true

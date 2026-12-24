@@ -1,0 +1,26 @@
+id: ana.conservation.kruzhkov
+kind: statement
+cluster: ana-conservation
+status: draft
+title: Entropy solutions do not move apart
+gist: The distance in the mean between two entropy solutions does not grow, so the initial values determine the
+  solution.
+body: |-
+  (Kruzhkov) Let $f:\mathbb R\to\mathbb R$ be continuously differentiable, and let $u$ and $v$ be entropy solutions of $u_t+f(u)_x=0$ with the initial values $u_0$ and $v_0$. Let $|u|,|v|\le M$, and let $L$ be the maximum of $|f'|$ on $[-M,M]$. Then for almost every $t>0$ and all $R>0$
+  $$\int_{-R}^R|u(x,t)-v(x,t)|\,dx\le\int_{-R-Lt}^{R+Lt}|u_0(x)-v_0(x)|\,dx.$$
+
+  In particular, for every bounded measurable $u_0$ there is at most one entropy solution, up to a set of measure $0$. The values of $u$ on $[-R,R]$ at the time $t$ depend only on $u_0$ on $[-R-Lt,R+Lt]$: information travels at most with the speed $L$.
+
+  It is also true that there is an entropy solution for every bounded measurable $u_0$. This is quoted here without proof.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.entropy
+  capability: read
+  reason: Know what an entropy solution is.
+relations:
+- relation: contrasts-with
+  target: ana.conservation.false-unique
+  reason: Without the entropy condition there can be several solutions.

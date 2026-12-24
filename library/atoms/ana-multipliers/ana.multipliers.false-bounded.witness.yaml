@@ -1,0 +1,57 @@
+id: ana.multipliers.false-bounded.witness
+kind: witness
+cluster: ana-multipliers
+status: draft
+title: A wave packet that spreads out
+gist: The multiplier with a quadratic phase turns a narrow bell curve into a wide one with the same mean square,
+  and this changes every other norm.
+body: |-
+  The claim fails for $m(\xi)=e^{-\pi i\xi^2}$ and every $p\ne2$ with $1<p<\infty$.
+
+  *Bell curves with a complex width*
+
+  For $z\in\mathbb C$ with $\operatorname{Re}z>0$ let $z^{-1/2}$ be the holomorphic function that is positive for $z>0$. We have
+  $$\int_{\mathbb R}e^{-\pi z\xi^2}e^{2\pi ix\xi}\,d\xi=z^{-1/2}e^{-\pi x^2/z}.$$
+  For $z>0$ this is [[ana.transform.rules]] (b) and (c). For fixed $x$ both sides are holomorphic in $z$. So the formula holds for all $z$ with $\operatorname{Re}z>0$ by [[ana.complex.identity]].
+
+  *The family of multipliers*
+
+  For real $s$ let $m_s(\xi)=e^{-\pi is\xi^2}$ and $g(x)=e^{-\pi x^2}$. The transform of $T_{m_s}g$ is $e^{-\pi(1+is)\xi^2}$. So $T_{m_s}g(x)=(1+is)^{-1/2}e^{-\pi x^2/(1+is)}$. As $\operatorname{Re}\frac1{1+is}=\frac1{1+s^2}$, we get $|T_{m_s}g(x)|=(1+s^2)^{-1/4}e^{-\pi x^2/(1+s^2)}$ and
+  $$\frac{\|T_{m_s}g\|_p}{\|g\|_p}=(1+s^2)^{\frac1{2p}-\frac14}.$$
+
+  *One multiplier is enough*
+
+  Let $s>0$. Suppose that $\|T_mf\|_p\le C\|f\|_p$ for all $f\in\mathcal S$, for $m=m_1$. For $f\in\mathcal S$ let $f_s(x)=f(\sqrt s\,x)$. The transform of $f_s$ is $\frac1{\sqrt s}\hat f\bigl(\frac\xi{\sqrt s}\bigr)$, and $m_1(\xi)=m_s\bigl(\frac\xi{\sqrt s}\bigr)$. So $T_{m_1}f_s=(T_{m_s}f)_s$. The norm of $f_s$ is $s^{-1/(2p)}\|f\|_p$ for every $f$. So $\|T_{m_s}f\|_p\le C\|f\|_p$ for all $s>0$ with the same $C$.
+
+  *The contradiction*
+
+  If $p<2$, take $f=g$. The quotient of the norms is $(1+s^2)^{\frac1{2p}-\frac14}$ with a positive exponent. It is not bounded for $s\to\infty$.
+
+  If $p>2$, take $f=T_{m_{-s}}g$, which belongs to $\mathcal S$. Then $T_{m_s}f=g$, since $m_sm_{-s}=1$. The quotient is $\frac{\|g\|_p}{\|T_{m_{-s}}g\|_p}=(1+s^2)^{\frac14-\frac1{2p}}$, and this is not bounded either.
+
+  *Where the condition on the derivatives fails*
+
+  We have $|m'(\xi)|=2\pi|\xi|$, and the condition of Mikhlin would ask for a bound by a constant times $\frac1{|\xi|}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+refutes: ana.multipliers.false-bounded
+requires:
+- atom: ana.transform.rules
+  capability: apply
+  reason: Use the transform of the bell curve and of a stretched function.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Extend the transform of the bell curve to a complex width.
+parts:
+- id: bell-curves-with-a-complex-width
+  title: Bell curves with a complex width
+- id: the-family-of-multipliers
+  title: The family of multipliers
+- id: one-multiplier-is-enough
+  title: One multiplier is enough
+- id: the-contradiction
+  title: The contradiction
+- id: where-the-condition-on-the-derivatives-fails
+  title: Where the condition on the derivatives fails

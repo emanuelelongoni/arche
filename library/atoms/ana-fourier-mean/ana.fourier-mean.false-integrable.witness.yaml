@@ -1,0 +1,38 @@
+id: ana.fourier-mean.false-integrable.witness
+kind: witness
+cluster: ana-fourier-mean
+status: draft
+title: Concentrated functions are spread out by the partial sums
+gist: The averages of the Dirichlet kernels have mean one, but their partial sums come close to the Dirichlet kernels,
+  whose means grow without bound.
+body: |-
+  *The means of the partial sums are not bounded together*
+
+  Let $D_N(x)=\sum_{|n|\le N}e^{2\pi inx}$, and for $M\ge1$
+  $$F_M(x)=\frac1M\sum_{N=0}^{M-1}D_N(x)=\sum_{|n|<M}\Bigl(1-\frac{|n|}M\Bigr)e^{2\pi inx}.$$
+  If $x$ is not an integer, then $D_N(x)\sin^2\pi x=\sin((2N+1)\pi x)\sin\pi x=\frac12\bigl(\cos2N\pi x-\cos2(N+1)\pi x\bigr)$, and the sum gives $F_M(x)=\frac{1-\cos2M\pi x}{2M\sin^2\pi x}\ge0$. So $\int_0^1|F_M|=\int_0^1F_M=1$.
+
+  For fixed $N$ the coefficients of $S_NF_M$ tend to those of $D_N$ for $M\to\infty$. So $S_NF_M\to D_N$ uniformly, and $\int_0^1|S_NF_M|\to\int_0^1|D_N|$. By the second step of [[ana.fourier.divergence.proof]]
+  $$\int_0^1|D_N(x)|\,dx\ge\frac4{\pi^2}\sum_{k=1}^N\frac1k,$$
+  and this is not bounded.
+
+  *One function*
+
+  Consider $S_N$ as a linear map from $L^1([0,1])$ to itself. It is continuous, since $|\hat f(n)|\le\|f\|_1$. The norm of $S_N$ is at least $\int_0^1|S_NF_M|$ for every $M$, and so at least $\int_0^1|D_N|$. So the norms of the maps $S_N$ are not bounded. The space $L^1([0,1])$ is complete. By [[ana.fourier.uniform-boundedness]] there is $f\in L^1([0,1])$ for which the numbers $\|S_Nf\|_1$ are not bounded. So $S_Nf$ does not converge in $L^1([0,1])$, neither to $f$ nor to another function.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+refutes: ana.fourier-mean.false-integrable
+requires:
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Find one function for which the means of the partial sums are not bounded.
+- atom: ana.fourier.divergence.proof
+  capability: apply
+  reason: Use that the integrals of the absolute values of the Dirichlet kernels are unbounded.
+parts:
+- id: the-means-of-the-partial-sums-are-not-bounded-together
+  title: The means of the partial sums are not bounded together
+- id: one-function
+  title: One function

@@ -1,0 +1,33 @@
+id: ana.multipliers.kernel
+kind: statement
+cluster: ana-multipliers
+status: draft
+title: Convolutions with kernels that vary slowly
+gist: A convolution operator that is bounded on square integrable functions is bounded for all exponents between
+  one and infinity, if the kernel changes little under small shifts.
+body: |-
+  (Calderón, Zygmund, Hörmander) Let $n\ge1$, $K\in L^1(\mathbb R^n)$, and let $A,B\ge0$ be numbers with
+
+  - $|\hat K(\xi)|\le A$ for all $\xi$, and
+  - $\displaystyle\int_{|x|\ge2|y|}|K(x-y)-K(x)|\,dx\le B$ for all $y\in\mathbb R^n$ with $y\ne0$.
+
+  (a) There is a number $C_1$ that depends only on $n,A,B$ with $\lambda(|K*f|>t)\le\frac{C_1}t\|f\|_1$ for all $f\in L^1(\mathbb R^n)$ and $t>0$.
+
+  (b) Let $1<p<\infty$. There is a number $C$ that depends only on $n,p,A,B$ with $\|K*f\|_p\le C\|f\|_p$ for all $f\in L^p(\mathbb R^n)$.
+
+  The point is that the numbers do not depend on $\|K\|_1$. With $\|K\|_1$ in place of $C$ the bound in (b) is easy and needs no condition. So the result can be used for limits of kernels whose integrals of $|K|$ grow without bound.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.multipliers.transform
+  capability: read
+  reason: Know the transform of a convolution.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norms with exponent p.
+relations:
+- relation: generalises
+  target: ana.sobolev.hilbert-transform
+  reason: There the kernel is that of the Hilbert transform, cut off near zero and far away.

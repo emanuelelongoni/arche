@@ -1,0 +1,24 @@
+id: ana.fourier-mean.maximal
+kind: statement
+cluster: ana-fourier-mean
+status: draft
+title: A bound for the largest partial sum gives convergence almost everywhere
+gist: To prove that Fourier series converge almost everywhere it is enough to bound the supremum of the partial
+  sums, and only for trigonometric polynomials.
+body: |-
+  For a periodic function $f$ with the period $1$ that is integrable over $[0,1]$ let $S_Nf(x)=\sum_{|n|\le N}\hat f(n)e^{2\pi inx}$ and
+  $$S^*f(x)=\sup_{N\ge0}|S_Nf(x)|\in[0,\infty].$$
+  Let $\lambda$ be the length on $[0,1]$. Let $1\le p<\infty$ and suppose that there is a number $C$ with
+  $$\lambda(S^*u>t)\le\Bigl(\frac{C\|u\|_p}t\Bigr)^p\qquad\text{for all trigonometric polynomials }u\text{ and all }t>0.$$
+  Then the same bound holds for all $f\in L^p([0,1])$, and $S_Nf\to f$ almost everywhere for all $f\in L^p([0,1])$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know partial sums and trigonometric polynomials.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norm with exponent p.

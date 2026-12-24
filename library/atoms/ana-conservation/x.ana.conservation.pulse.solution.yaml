@@ -1,0 +1,63 @@
+id: x.ana.conservation.pulse.solution
+kind: solution
+cluster: ana-conservation
+status: draft
+title: A fan that eats up the pulse
+gist: The left edge opens into a fan and the right edge is a jump, and when the fan reaches the jump the pulse becomes
+  a triangle of constant area.
+body: |-
+  *The answer*
+
+  For $0<t\le2$
+  $$u(x,t)=\frac xt\ \text{ for }0<x<t,\qquad u(x,t)=1\ \text{ for }t<x<1+\frac t2,\qquad u(x,t)=0\ \text{ for all other }x,$$
+  and for $t\ge2$
+  $$u(x,t)=\frac xt\ \text{ for }0<x<\sqrt{2t},\qquad u(x,t)=0\ \text{ for all other }x.$$
+  The largest value tends to $0$ like $\sqrt{\frac2t}$. It is $1$ until the time $2$.
+
+  *The argument*
+
+  *Step 1.* The formula for $0<t\le2$ satisfies the equation away from the jump, and the jump condition. The flux is strictly convex. So by [[ana.conservation.entropy-jump]] the edge at $0$, where the values go up, cannot remain a jump, and a fan $\frac xt$ takes its place. It satisfies the equation, because $-\frac x{t^2}+\frac xt\cdot\frac1t=0$. The edge at $1$ goes down from $1$ to $0$, and by [[ana.conservation.jump]] it moves with the speed $\frac12$. The fan ends at $x=t$. It meets the jump when $t=1+\frac t2$, so at $t=2$ in the point $2$.
+
+  *Step 2.* For $t\ge2$ the jump is at $s(t)=\sqrt{2t}$. On its left side the value is $\frac{s(t)}t$, on its right side it is $0$. So the jump condition is $s'=\frac s{2t}$. The solution with $s(2)=2$ is $s(t)=\sqrt{2t}$, since then $s'=\frac1{\sqrt{2t}}=\frac s{2t}$. The largest value is $\frac{\sqrt{2t}}t=\sqrt{\frac2t}$. The area is $\frac12\sqrt{2t}\cdot\sqrt{\frac2t}=1$, the same as at the beginning.
+
+  *Step 3.* The function $u$ is the entropy solution. It is continuous for $t>0$ except at the jump, where it goes down. So by [[ana.conservation.entropy-jump]] the entropy inequality holds for test functions whose support meets at most one of the lines $x=0$, $x=t$ and the curve of the jump. On the two lines $u$ is continuous, and there the difference between the two sides is $0$. A test function is a finite sum of such functions, except near the point $(2,2)$, where two of the lines meet. To treat this point multiply the test function by a smooth function that is $0$ on the disc with the radius $\delta$ around the point, $1$ outside of the disc with the radius $2\delta$, and has derivatives of size at most $\frac c\delta$. The error is at most a constant times $\delta^2\cdot\frac1\delta$ and tends to $0$. For $t\to0$ the function $u$ differs from $u_0$ only on a set of length at most $2t$. So both conditions of [[ana.conservation.entropy]] hold, and by [[ana.conservation.kruzhkov]] there is no other entropy solution. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+solves: x.ana.conservation.pulse
+requires:
+- atom: ana.conservation.jump
+  capability: apply
+  reason: Find the equation for the position of the jump.
+- atom: ana.conservation.entropy-jump
+  capability: apply
+  reason: Decide which edge becomes a jump and which one a fan.
+- atom: ana.conservation.entropy
+  capability: apply
+  reason: Check the inequality and the initial values.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula for $0<t\le2$ satisfies the equation away from the jump, and the jump condition.
+  title: Until the fan reaches the jump
+- id: s2
+  output: For $t\ge2$ the jump is at $s(t)=\sqrt{2t}$.
+  title: Afterwards
+  after:
+  - s1
+- id: s3
+  output: The function $u$ is the entropy solution.
+  title: It is the entropy solution
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $u_0$ is $1$ on $(0,1)$ and $0$ elsewhere
+  used_in:
+  - s1
+  - s2

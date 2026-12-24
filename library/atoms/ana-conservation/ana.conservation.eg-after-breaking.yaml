@@ -1,0 +1,58 @@
+id: ana.conservation.eg-after-breaking
+kind: example
+cluster: ana-conservation
+status: draft
+title: What happens after the wave has broken
+gist: After the smooth solution breaks, a jump takes over and moves with the mean of the two values.
+body: |-
+  Let $f(u)=\frac{u^2}2$ and
+  $$u_0(x)=1\ \text{ for }x\le0,\qquad u_0(x)=1-x\ \text{ for }0\le x\le1,\qquad u_0(x)=0\ \text{ for }x\ge1.$$
+
+  *Before the breaking*
+
+  Each value $c$ travels with the speed $c$. The value $1-y$ starts at $y$ and is at time $t$ at the point $y+t(1-y)$. For $0\le t<1$ this gives
+  $$u(x,t)=1\ \text{ for }x\le t,\qquad u(x,t)=\frac{1-x}{1-t}\ \text{ for }t\le x\le1,\qquad u(x,t)=0\ \text{ for }x\ge1.$$
+  In the middle $u_t=\frac{1-x}{(1-t)^2}$ and $u\,u_x=-\frac{1-x}{(1-t)^2}$, so the equation holds. At the lines $x=t$ and $x=1$ the function is continuous, and [[ana.conservation.jump]] (b) holds because both sides are $0$.
+
+  *At the time 1*
+
+  All values between $0$ and $1$ arrive at the point $1$ at the time $1$. There remains the value $1$ for $x<1$ and the value $0$ for $x>1$.
+
+  *After the breaking*
+
+  By [[ana.conservation.jump]] a jump from $1$ to $0$ moves with the speed $\frac{1+0}2=\frac12$. So for $t\ge1$ let
+  $$u(x,t)=1\ \text{ for }x<1+\frac{t-1}2,\qquad u(x,t)=0\ \text{ for }x>1+\frac{t-1}2.$$
+
+  *The pieces fit together*
+
+  For $t\to1$ from either side $\int_{-R}^R|u(x,t)-u(x,1)|\,dx\to0$. As in the remark on initial values in [[ana.conservation.weak]], a cut-off in time near $t=1$ gives two additional terms that cancel. So $u$ is a weak solution for all times.
+
+  *A check by counting*
+
+  The quantity in $[-10,10]$ is $10+\frac12$ at the time $0$. During a unit of time $f(1)-f(0)=\frac12$ is added. At the time $3$ the jump is at $2$, and the quantity is $12=10+\frac12+\frac32$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+requires:
+- atom: ana.conservation.jump
+  capability: apply
+  reason: Find the speed of the jump.
+- atom: ana.conservation.weak
+  capability: apply
+  reason: Check that pieces for different times fit together.
+relations:
+- relation: illuminates
+  target: ana.pde.burgers
+  reason: There the solution ends at the time of breaking.
+parts:
+- id: before-the-breaking
+  title: Before the breaking
+- id: at-the-time-1
+  title: At the time 1
+- id: after-the-breaking
+  title: After the breaking
+- id: the-pieces-fit-together
+  title: The pieces fit together
+- id: a-check-by-counting
+  title: A check by counting

@@ -1,0 +1,58 @@
+id: ana.fourier-mean.maximal.proof
+kind: proof
+cluster: ana-fourier-mean
+status: draft
+title: The bad set does not see a polynomial
+gist: Subtracting a trigonometric polynomial does not change the set of divergence, and makes the function small.
+body: |-
+  *The idea*
+
+  For a trigonometric polynomial the partial sums are eventually equal to it. These functions are dense. A bound for the supremum carries the convergence from the dense set to all functions.
+
+  *The argument*
+
+  *Step 1.* The bound $\lambda(S^*f>t)\le(C\|f\|_p/t)^p$ holds for all $f\in L^p([0,1])$ and $t>0$. By [[ana.measure.continuous-dense]] there are trigonometric polynomials $u_j$ with $\|f-u_j\|_p\to0$. Then $\int_0^1|f-u_j|\to0$, because the mean of a function on $[0,1]$ is at most its norm with exponent $p$. So $\hat u_j(n)\to\hat f(n)$ for each $n$, and $S_Nu_j\to S_Nf$ uniformly for each $N$. Let $M\ge0$ and $A=\{\max_{N\le M}|S_Nf|>t\}$. For each $x\in A$ we have $\max_{N\le M}|S_Nu_j(x)|>t$ for all large $j$. So by [[ana.measure.fatou]], used for the functions that are $1$ on the sets $\{S^*u_j>t\}$ and $0$ elsewhere,
+  $$\lambda(A)\le\liminf_j\lambda(S^*u_j>t)\le\liminf_j\Bigl(\frac{C\|u_j\|_p}t\Bigr)^p=\Bigl(\frac{C\|f\|_p}t\Bigr)^p.$$
+  The sets $A$ increase with $M$, and their union is $\{S^*f>t\}$.
+
+  *Step 2.* For each $f\in L^p([0,1])$ we have $S_Nf\to f$ almost everywhere. Let $\Omega f(x)=\limsup_N|S_Nf(x)-f(x)|$. If $u$ is a trigonometric polynomial, then $S_Nu=u$ for large $N$, so $\Omega f=\Omega(f-u)\le S^*(f-u)+|f-u|$. So for $t>0$ the first step and the inequality $\lambda(|g|>s)\le s^{-p}\|g\|_p^p$ give
+  $$\lambda(\Omega f>t)\le\lambda\bigl(S^*(f-u)>\tfrac t2\bigr)+\lambda\bigl(|f-u|>\tfrac t2\bigr)\le\frac{2^p(C^p+1)}{t^p}\|f-u\|_p^p.$$
+  By [[ana.measure.continuous-dense]] $\|f-u\|_p$ can be made as small as we like. So $\lambda(\Omega f>t)=0$ for all $t>0$, and $\Omega f=0$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.fourier-mean.maximal
+requires:
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate a function in the norm by trigonometric polynomials.
+- atom: ana.measure.fatou
+  capability: apply
+  reason: Pass to the limit in the measure of a set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The bound $\lambda(S^*f>t)\le(C\|f\|_p/t)^p$ holds for all $f\in L^p([0,1])$ and $t>0$.
+  title: The bound holds for all functions
+- id: s2
+  output: For each $f\in L^p([0,1])$ we have $S_Nf\to f$ almost everywhere.
+  title: Convergence almost everywhere
+  after:
+  - s1
+hypotheses:
+- hypothesis: The bound holds for trigonometric polynomials
+  used_in:
+  - s1
+- hypothesis: $f\in L^p([0,1])$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p<\infty$
+  used_in:
+  - s1
+  - s2

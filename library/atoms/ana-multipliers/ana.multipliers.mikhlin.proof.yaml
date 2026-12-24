@@ -1,0 +1,77 @@
+id: ana.multipliers.mikhlin.proof
+kind: proof
+cluster: ana-multipliers
+status: draft
+title: Cut the frequencies into shells
+gist: On each shell the kernel is concentrated at the scale of the shell, and a short or a long shift costs a geometric
+  factor.
+body: |-
+  *The idea*
+
+  Let $m_j$ be the part of $m$ near $|\xi|=2^j$. Its inverse transform $K_j$ lives essentially on $|x|\le2^{-j}$. A shift by $y$ changes $K_j$ little if $|y|<2^{-j}$. If $|y|>2^{-j}$, the points with $|x|\ge2|y|$ are far out, where $K_j$ is small.
+
+  *The argument*
+
+  Let $\psi$ be a smooth function on $\mathbb R^n$ that is $0$ outside of $\frac12\le|\xi|\le2$, with $0\le\psi\le1$ and $\sum_{j\in\mathbb Z}\psi(2^{-j}\xi)=1$ for $\xi\ne0$. One gets it from a smooth $\eta$ with values in $[0,1]$, which is $1$ for $|\xi|\le1$ and $0$ for $|\xi|\ge2$, as $\psi(\xi)=\eta(\xi)-\eta(2\xi)$, if $\eta$ depends only on $|\xi|$ and does not increase with it. Let $m_j(\xi)=\psi(2^{-j}\xi)m(\xi)$ and $K_j(x)=\int m_j(\xi)e^{2\pi ix\cdot\xi}\,d\xi$. We write $c$ for numbers that depend only on $n,k$ and the choice of $\psi$, and $a=2^j$.
+
+  *Step 1.* We have $\displaystyle\int|K_j(x)|^2(1+a|x|)^{2k}\,dx\le cM^2a^n$, and the same bound with the factor $a^2$ on the right side holds for each $\partial_lK_j$ in place of $K_j$. The derivatives of $\psi(2^{-j}\xi)$ of the order $i$ are at most $ca^{-i}$. The product rule and the condition on the two shells that make up $\frac a2<|\xi|<2a$ give $\|\partial^\alpha m_j\|_2\le cMa^{n/2-|\alpha|}$ for $|\alpha|\le k$. Integration by parts shows that the inverse transform of $\partial^\alpha m_j$ is $(-2\pi ix)^\alpha K_j(x)$. So $\|x^\alpha K_j\|_2\le cMa^{n/2-|\alpha|}$ by [[ana.multipliers.transform]] (c). As $(1+a|x|)^{2k}\le c\sum_{|\alpha|\le k}a^{2|\alpha|}|x^\alpha|^2$, the first bound follows. The function $\partial_lK_j$ is the inverse transform of $2\pi i\xi_lm_j$. On the shell $|\xi_l|\le2a$, so by the product rule $\|\partial^\alpha(\xi_lm_j)\|_2\le cMa\cdot a^{n/2-|\alpha|}$, and the second bound follows in the same way.
+
+  *Step 2.* We have $\int|K_j|\le cM$, $\int|K_j(x-y)-K_j(x)|\,dx\le cMa|y|$ for all $y$, and $\int_{|x|\ge r}|K_j|\le cM(ar)^{n/2-k}$ for $r>0$. By the Cauchy–Schwarz inequality and the first step
+  $$\int|K_j|\le\Bigl(\int|K_j|^2(1+a|x|)^{2k}\Bigr)^{1/2}\Bigl(\int(1+a|x|)^{-2k}dx\Bigr)^{1/2}\le cMa^{n/2}\cdot ca^{-n/2},$$
+  because $2k>n$. In the same way $\int|\partial_lK_j|\le cMa$. As $K_j(x-y)-K_j(x)=-\int_0^1y\cdot\nabla K_j(x-sy)\,ds$, the second bound follows. For the third one integrate only over $|x|\ge r$. There the second factor is at most $\bigl(\int_{|x|\ge r}(a|x|)^{-2k}dx\bigr)^{1/2}=ca^{-k}r^{n/2-k}$.
+
+  *Step 3.* The kernels $K^N=\sum_{|j|\le N}K_j$ satisfy the two conditions of [[ana.multipliers.kernel]] with $A=B=cM$ for all $N$, and $|m|\le cM$. By the second step $K_j\in L^1$. Its transform is $m_j$, since both are continuous and [[ana.multipliers.transform]] (c) holds. So $|m_j|\le\|K_j\|_1\le cM$. At each $\xi\ne0$ at most two of the $m_j$ are not $0$. So $|m|\le cM$, and the transform of $K^N$, which is $\sum_{|j|\le N}m_j$, satisfies the same bound. For the integral condition let $y\ne0$. If $a|y|\le1$, we use the second bound of the second step. If $a|y|>1$, then $|x-y|\ge|y|$ for $|x|\ge2|y|$, and the third bound with $r=|y|$ gives $\int_{|x|\ge2|y|}|K_j(x-y)-K_j(x)|\,dx\le cM(a|y|)^{n/2-k}$. So
+  $$\int_{|x|\ge2|y|}|K^N(x-y)-K^N(x)|\,dx\le cM\sum_{2^j|y|\le1}2^j|y|+cM\sum_{2^j|y|>1}(2^j|y|)^{n/2-k}.$$
+  Both are geometric series, and the second one converges because $k>\frac n2$. The sum is at most $cM$.
+
+  *Step 4.* The bound $\|T_mf\|_p\le C\|f\|_p$ holds. By [[ana.multipliers.kernel]] $\|K^N*f\|_p\le C\|f\|_p$ with $C$ independent of $N$. The transform of $K^N*f$ is $\hat f\sum_{|j|\le N}m_j$. It tends to $m\hat f$ in $L^2$ for $N\to\infty$ by dominated convergence. So $K^N*f\to T_mf$ in $L^2$, and almost everywhere for a subsequence. By Fatou's lemma $\|T_mf\|_p\le C\|f\|_p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.multipliers.mikhlin
+requires:
+- atom: ana.multipliers.kernel
+  capability: apply
+  reason: Bound the operators for finitely many shells by a number that does not depend on how many there are.
+- atom: ana.multipliers.transform
+  capability: apply
+  reason: Translate derivatives of the multiplier into weights on the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\displaystyle\int|K_j(x)|^2(1+a|x|)^{2k}\,dx\le cM^2a^n$, and the same bound with the factor
+    $a^2$ on the right side holds for each $\partial_lK_j$ in place of $K_j$.
+  title: The size of a piece
+- id: s2
+  output: We have $\int|K_j|\le cM$, $\int|K_j(x-y)-K_j(x)|\,dx\le cMa|y|$ for all $y$, and $\int_{|x|\ge r}|K_j|\le
+    cM(ar)^{n/2-k}$ for $r>0$.
+  title: Integrals of a piece
+  after:
+  - s1
+- id: s3
+  output: The kernels $K^N=\sum_{|j|\le N}K_j$ satisfy the two conditions of [[ana.multipliers.kernel]] with $A=B=cM$
+    for all $N$, and $|m|\le cM$.
+  title: The sums of pieces satisfy both conditions
+  after:
+  - s2
+- id: s4
+  output: The bound $\|T_mf\|_p\le C\|f\|_p$ holds.
+  title: The theorem
+  after:
+  - s3
+hypotheses:
+- hypothesis: $k>\frac n2$
+  used_in:
+  - s2
+  - s3
+- hypothesis: The integral condition on $\partial^\alpha m$ for $|\alpha|\le k$
+  used_in:
+  - s1
+- hypothesis: $1<p<\infty$
+  used_in:
+  - s4

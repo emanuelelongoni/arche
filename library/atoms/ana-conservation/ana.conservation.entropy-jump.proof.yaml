@@ -1,0 +1,70 @@
+id: ana.conservation.entropy-jump.proof
+kind: proof
+cluster: ana-conservation
+status: draft
+title: The boundary terms for the distance to a constant
+gist: The computation that gives the jump condition is repeated with the distance to a constant, and what is left
+  is the gap between the graph and the chord.
+body: |-
+  *The idea*
+
+  On both sides of the curve $u$ is smooth, and there the inequality is an equation. So everything happens on the curve.
+
+  *The argument*
+
+  Let $q(a,k)=\operatorname{sgn}(a-k)(f(a)-f(k))$.
+
+  *Step 1.* For $\varphi\in\mathcal D(V)$ the integral in (a) is $\int_\alpha^\beta b_k(t)\varphi(s(t),t)\,dt$ with
+  $$b_k=\bigl(q(u_-,k)-s'|u_--k|\bigr)-\bigl(q(u_+,k)-s'|u_+-k|\bigr).$$
+  For $\delta>0$ let $\eta(a)=\sqrt{(a-k)^2+\delta^2}$ and $Q(a)=\int_k^a\eta'(r)f'(r)\,dr$. On each side $\eta(u)_t+Q(u)_x=\eta'(u)(u_t+f'(u)u_x)=0$. So the second step of [[ana.conservation.jump.proof]], with $\eta(u)$ and $Q(u)$ in place of $u$ and $f(u)$, gives
+  $$\int\int_V\bigl(\eta(u)\varphi_t+Q(u)\varphi_x\bigr)dx\,dt=\int_\alpha^\beta\Bigl(\bigl(Q(u_-)-s'\eta(u_-)\bigr)-\bigl(Q(u_+)-s'\eta(u_+)\bigr)\Bigr)\varphi(s(t),t)\,dt.$$
+  For $\delta\to0$ we have $\eta(a)\to|a-k|$ and $Q(a)\to\int_k^a\operatorname{sgn}(r-k)f'(r)\,dr=q(a,k)$, uniformly for $a$ in a bounded set.
+
+  *Step 2.* Part (a) holds. As $b_k$ is continuous in $t$, the integral is $\ge0$ for all $\varphi\ge0$ exactly if $b_k(t)\ge0$ for all $t$. If $k\ge u_-$ and $k\ge u_+$, then $b_k=-\bigl(f(u_-)-s'u_-\bigr)+\bigl(f(u_+)-s'u_+\bigr)=0$ by the jump condition. In the same way $b_k=0$ if $k\le u_-$ and $k\le u_+$. In particular $b_k=0$ if $u_-=u_+$. Now let $u_-<k<u_+$. Then
+  $$b_k=-f(u_-)+f(k)-s'(k-u_-)-f(u_+)+f(k)+s'(u_+-k).$$
+  As $\ell(k)=f(u_-)+s'(k-u_-)=f(u_+)-s'(u_+-k)$, this is $2(f(k)-\ell(k))$. For $u_+<k<u_-$ all signs change, and $b_k=2(\ell(k)-f(k))$. This proves (a).
+
+  *Step 3.* Part (b) holds. If $f$ is strictly convex, then $f(k)<\ell(k)$ for every $k$ strictly between $u_-$ and $u_+$. So the condition in (a) is satisfied if $u_->u_+$ and violated if $u_-<u_+$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-analysis.md
+  original: true
+references: []
+proves: ana.conservation.entropy-jump
+requires:
+- atom: ana.conservation.jump.proof
+  capability: apply
+  reason: Use the same coordinates and the same integration by parts.
+- atom: ana.conservation.entropy
+  capability: read
+  reason: Use the notation for the flux that belongs to the distance.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\varphi\in\mathcal D(V)$ the integral in (a) is $\int_\alpha^\beta b_k(t)\varphi(s(t),t)\,dt$ with
+    $b_k=\bigl(q(u_-,k)-s'|u_--k|\bigr)-\bigl(q(u_+,k)-s'|u_+-k|\bigr)$.
+  title: The integral over both sides
+- id: s2
+  output: Part (a) holds.
+  title: The gap to the chord
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Convex flux
+  after:
+  - s2
+hypotheses:
+- hypothesis: The equation holds on both sides
+  used_in:
+  - s1
+- hypothesis: The jump condition holds
+  used_in:
+  - s2
+- hypothesis: $f$ is strictly convex
+  used_in:
+  - s3
+  note: This is assumed in (b) only.

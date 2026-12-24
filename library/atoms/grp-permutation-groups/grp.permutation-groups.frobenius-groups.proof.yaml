@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Let $H=G_x$. Then $H\ne1$, and $H\ne G$ because $G$ is transitive and $n\ge2$. For $g\notin H$ the group $gHg^{-1}$ is the stabiliser of $gx\ne x$, so $H\cap gHg^{-1}=1$. An element fixes a point exactly if it lies in some $gHg^{-1}$. So $N$ is the set in [[grp.induction.frobenius-kernel]], and this theorem says that $N$ is a normal subgroup with $G=NH$ and $N\cap H=1$. From $G=NH$ we get $Nx=Gx=X$, so $N$ is transitive. No element of $N$ other than $1$ fixes a point. So $N$ is regular.
 
-  *Step 3.* Part (c) holds. By Step 2 $N$ is a regular normal subgroup, so (a) of [[grp.permutation-groups.multiply]] applies. The group $G_x$ is transitive on $X\setminus\{x\}$, and only $1$ in it fixes a further point. So $|G_x|=n-1$ and $|G|=n(n-1)$. $\blacksquare$
+  *Step 3.* Part (c) holds. By Step 2 $N$ is a regular normal subgroup, and $G$ is 2-transitive, so (a) of [[grp.permutation-groups.multiply]] applies. Since $G$ is 2-transitive, $G_x$ is transitive on $X\setminus\{x\}$, and only $1$ in it fixes a further point. So $|G_x|=n-1$ and $|G|=n(n-1)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -65,6 +65,9 @@ hypotheses:
 - hypothesis: the stabiliser is not trivial
   used_in:
   - s2
+- hypothesis: G is 2-transitive, in part (c)
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/PermutationGroups/FrobeniusGroups.lean
   declaration: Arche.Lessons.PermutationGroups.FrobeniusGroups.frobenius

@@ -1,0 +1,50 @@
+id: ana.near.false-extends.witness
+kind: witness
+cluster: ana-near
+status: draft
+title: A jump that the rational numbers do not notice
+gist: A function on the rational numbers can jump at the square root of two and still be continuous at every rational
+  number.
+body: |-
+  Let $X=\mathbb Q$ and $Y=\mathbb R$ with the distance $|x-y|$. Every real number is a limit of rational numbers, and $\mathbb R$ is complete, so $\mathbb R$ is a completion of $\mathbb Q$. For $x\in\mathbb Q$ let $f(x)=1$ if $x>0$ and $x^2>2$, and $f(x)=0$ otherwise.
+
+  *It is continuous*
+
+  Let $x\in\mathbb Q$. Since $x\ne\sqrt2$, the number $\delta=|x-\sqrt2|$ is positive. All rational numbers at a distance less than $\delta$ from $x$ lie on the same side of $\sqrt2$ as $x$, so $f$ has the same value at all of them.
+
+  *It has no continuous extension*
+
+  Suppose that $F:\mathbb R\to\mathbb R$ is continuous with $F=f$ on $\mathbb Q$. There are rational numbers $a_n<\sqrt2<b_n$ that converge to $\sqrt2$. Then $F(a_n)=0$ for all $n$ and $F(b_n)=1$ for all large $n$. So $F(\sqrt2)$ would be $0$ and $1$.
+
+  *Where the argument breaks*
+
+  One wants to define $F(\sqrt2)$ as the limit of $f(x_n)$ for rational $x_n\to\sqrt2$. Continuity at the points of $\mathbb Q$ says nothing about such a sequence, since its limit is not in $\mathbb Q$. No single $\delta$ serves for all points of $\mathbb Q$, because it would have to be smaller than all the distances $|x-\sqrt2|$.
+
+  *What is true*
+
+  Uniformly continuous maps into a complete space extend, by [[ana.near.completion-arrows]].
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.near.false-extends
+requires:
+- atom: ana.near.false-extends
+  capability: read
+  reason: Find a bounded continuous function with no extension.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: No rational number has the square 2.
+relations:
+- relation: contrasts-with
+  target: ana.near.completion-arrows
+  reason: Uniformly continuous maps extend.
+parts:
+- id: it-is-continuous
+  title: It is continuous
+- id: it-has-no-continuous-extension
+  title: It has no continuous extension
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

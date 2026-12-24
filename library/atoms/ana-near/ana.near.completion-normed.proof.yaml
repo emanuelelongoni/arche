@@ -1,0 +1,74 @@
+id: ana.near.completion-normed.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Equations on a dense set
+gist: Both sides of each law are continuous, and they agree on a dense set.
+body: |-
+  *The idea*
+
+  If $i(v_n)\to y$ and $i(w_n)\to z$, then $y+z$ can only be the limit of $i(v_n+w_n)$. The estimates that make this work are the inequalities for a norm.
+
+  *The argument*
+
+  On $Y\times Y$ use the distance $\max(d(y,y'),d(z,z'))$. The pairs of points of $i(V)$ are dense in $Y\times Y$.
+
+  *Step 1.* There are continuous maps $Y\times Y\to Y$, $(y,z)\mapsto y+z$, and $Y\to Y$, $y\mapsto ty$ for each $t\in K$, with $i(v)+i(w)=i(v+w)$ and $t\,i(v)=i(tv)$. For $v,v',w,w'\in V$ we have $\|(v+w)-(v'+w')\|\le\|v-v'\|+\|w-w'\|\le2\max(\|v-v'\|,\|w-w'\|)$. So $(i(v),i(w))\mapsto i(v+w)$ is uniformly continuous on a dense subset of $Y\times Y$. Since $\|tv-tv'\|=|t|\,\|v-v'\|$, the map $i(v)\mapsto i(tv)$ is uniformly continuous on $i(V)$. Both extend by [[top.compact.extension]].
+
+  *Step 2.* With these operations $Y$ is a vector space with the zero $i(0)$. Take the law $(y+z)+u=y+(z+u)$. Choose $v_n,w_n,u_n\in V$ with $i(v_n)\to y$, $i(w_n)\to z$ and $i(u_n)\to u$. The law holds for $i(v_n),i(w_n),i(u_n)$, because it holds in $V$. Both sides converge, since the operations are continuous, and limits are unique. All other laws are proved in the same way. The negative of $y$ is $(-1)y$.
+
+  *Step 3.* The function $\|y\|=d(y,i(0))$ is a norm on $Y$, and $d(y,z)=\|y-z\|$. For $y=i(v)$ and $z=i(w)$ we have $d(y,z)=\|v-w\|=d(i(v-w),i(0))=\|y-z\|$. Both sides are continuous in $(y,z)$, so the equation holds on $Y\times Y$. In the same way $\|ty\|=|t|\,\|y\|$ and $\|y+z\|\le\|y\|+\|z\|$ pass from $V$ to $Y$. If $\|y\|=0$, then $y=i(0)$, since $d$ is a distance. As a metric space $Y$ is complete, so it is a Banach space.
+
+  *Step 4.* There is no other structure of this kind. In every normed space addition and the scaling by $t$ are continuous. If $i$ is linear, they are prescribed on $i(V)$, which is dense, so they are determined on $Y$. The norm is determined by $\|y\|=d(y,0)$, and $0=i(0)$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.completion-normed
+requires:
+- atom: top.compact.extension
+  capability: apply
+  reason: Extend addition and scaling from a dense subset.
+- atom: ana.near.limits
+  capability: apply
+  reason: Limits are unique, and distances pass to the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are continuous maps $Y\times Y\to Y$, $(y,z)\mapsto y+z$, and $Y\to Y$, $y\mapsto ty$ for each $t\in
+    K$, with $i(v)+i(w)=i(v+w)$ and $t\,i(v)=i(tv)$.
+  title: Sums and multiples extend
+- id: s2
+  output: With these operations $Y$ is a vector space with the zero $i(0)$.
+  title: The laws of a vector space hold
+  after:
+  - s1
+- id: s3
+  output: The function $\|y\|=d(y,i(0))$ is a norm on $Y$, and $d(y,z)=\|y-z\|$.
+  title: The norm
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is no other structure of this kind.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $V$ is a normed space
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $i(V)$ is dense in $Y$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $Y$ is complete
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,44 @@
+id: ana.near.norm
+kind: definition
+cluster: ana-near
+status: draft
+title: Normed spaces
+gist: A length for the vectors of a real or complex vector space, and with it a distance between any two of them.
+body: |-
+  Let $K$ be $\mathbb R$ or $\mathbb C$, and let $V$ be a vector space over $K$. A *norm* on $V$ is a function that assigns to every $v\in V$ a real number $\|v\|\ge0$, such that for all $v,w\in V$ and $t\in K$
+
+  (a) $\|v\|=0$ only for $v=0$;
+
+  (b) $\|tv\|=|t|\,\|v\|$;
+
+  (c) $\|v+w\|\le\|v\|+\|w\|$.
+
+  A *normed space* is a vector space with a norm. It is a metric space with the distance $d(v,w)=\|v-w\|$. Here (c) gives the triangle inequality, since $u-w=(u-v)+(v-w)$. All words for metric spaces are used for normed spaces with this distance. The set of all $v$ with $\|v\|\le1$ is the *unit ball*.
+
+  A *Banach space* is a normed space that is complete.
+
+  *Examples*
+
+  On $K^n$ with the vectors $v=(v_1,\ldots,v_n)$ and $n\ge1$ three norms are
+  $$\|v\|_1=|v_1|+\cdots+|v_n|,\qquad\|v\|_2=\sqrt{|v_1|^2+\cdots+|v_n|^2},\qquad\|v\|_\infty=\max(|v_1|,\ldots,|v_n|).$$
+  For the second one (c) follows from the inequality of Cauchy and Schwarz. If $S$ is a nonempty set, the bounded functions $f:S\to K$ form a vector space with the norm $\|f\|=\sup_{s\in S}|f(s)|$, called the *supremum norm*.
+
+  *Two norms on one space*
+
+  Two norms $\|\cdot\|$ and $\|\cdot\|'$ on $V$ are *equivalent* if there are numbers $c,C>0$ with $c\|v\|\le\|v\|'\le C\|v\|$ for all $v\in V$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: A norm is defined on a vector space.
+- atom: top.baire.complete
+  capability: read
+  reason: A Banach space is a normed space that is complete.
+parts:
+- id: examples
+  title: Examples
+- id: two-norms-on-one-space
+  title: Two norms on one space

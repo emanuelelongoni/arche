@@ -1,0 +1,69 @@
+id: ana.near.finite-dimension.proof-by-compactness
+kind: proof
+cluster: ana-near
+status: draft
+title: A shortest vector among those with coordinate sum one
+gist: Vectors of fixed size in the coordinates cannot become arbitrarily short, because some of them would accumulate
+  at a vector of length zero.
+body: |-
+  *The idea*
+
+  If (a) failed, there would be vectors with coordinates of fixed size and with lengths that tend to $0$. Bounded sequences of numbers have convergent subsequences. So some of these vectors would approach a vector that is not zero and has the length $0$.
+
+  *The argument*
+
+  For $v=t_1b_1+\cdots+t_nb_n$ write $|v|_1=|t_1|+\cdots+|t_n|$. This is a norm on $V$. For $n=0$ we have $V=\{0\}$ and all claims are clear, so let $n\ge1$.
+
+  *Step 1.* With $C=\max(\|b_1\|,\ldots,\|b_n\|)$ we have $\|v\|\le C|v|_1$ for all $v\in V$. By the triangle inequality $\|v\|\le|t_1|\|b_1\|+\cdots+|t_n|\|b_n\|$.
+
+  *Step 2.* Part (a) holds. Otherwise for each $k\ge1$ there is a vector $v_k$ with $\|v_k\|<\frac1k|v_k|_1$. It is not $0$, and after division by $|v_k|_1$ we may assume $|v_k|_1=1$, so $\|v_k\|<\frac1k$. All coordinates of the $v_k$ have absolute value at most $1$. By [[ana.line.bolzano-weierstrass]] there is a subsequence for which the first coordinate converges, and a subsequence of this one for which the second converges too, and so on. Over $\mathbb C$ treat real and imaginary parts one after the other. In the end all coordinates converge along one subsequence. Let $v$ be the vector whose coordinates are the limits. Then $|v_k-v|_1\to0$ along the subsequence, and $|v|_1=1$. But $\|v\|\le\|v-v_k\|+\|v_k\|\le C|v-v_k|_1+\frac1k$, and the right side tends to $0$ along the subsequence. So $\|v\|=0$ and $v=0$, against $|v|_1=1$.
+
+  *Step 3.* Parts (b), (c) and (d) follow. By the first two steps $c|v|_1\le\|v\|\le C|v|_1$. For a second norm there are such numbers $c',C'$, so $\frac{c'}C\|v\|\le\|v\|'\le\frac{C'}c\|v\|$. This is (b). A sequence converges for $\|\cdot\|$ to $v$ if and only if it converges for $|\cdot|_1$ to $v$, and this says that each coordinate converges to that of $v$. This is (c). For a Cauchy sequence in $V$ each coordinate is a Cauchy sequence in $K$ by (a). It has a limit by [[ana.line.cauchy]], and by (c) the sequence converges. $\blacksquare$
+
+  *Remarks*
+
+  The argument shows that a shortest vector exists and does not find it. It uses that bounded sequences of scalars have convergent subsequences.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.finite-dimension
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Choose a subsequence for which every coordinate converges.
+- atom: ana.near.norm
+  capability: apply
+  reason: Estimate a vector by its coordinates with the triangle inequality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: With $C=\max(\|b_1\|,\ldots,\|b_n\|)$ we have $\|v\|\le C|v|_1$ for all $v\in V$.
+  title: The easy inequality
+- id: s2
+  output: Part (a) holds.
+  title: The difficult inequality
+  after:
+  - s1
+- id: s3
+  output: Parts (b), (c) and (d) follow.
+  title: The other parts
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The basis is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The scalars are $\mathbb R$ or $\mathbb C$
+  used_in:
+  - s2
+  - s3

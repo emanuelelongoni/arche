@@ -1,0 +1,36 @@
+id: ana.near.false-lipschitz.witness
+kind: witness
+cluster: ana-near
+status: draft
+title: The square root at zero
+gist: A graph that starts vertically is uniformly continuous and obeys no bound in proportion.
+body: |-
+  Let $f(x)=\sqrt x$ for $0\le x\le1$.
+
+  *It is uniformly continuous*
+
+  For $0\le x\le y$ we have $(\sqrt x+\sqrt{y-x})^2\ge x+(y-x)=y$, so $\sqrt y-\sqrt x\le\sqrt{y-x}$. Hence $|f(x)-f(y)|\le\sqrt{|x-y|}$ for all $x,y$. For $\varepsilon>0$ the number $\delta=\varepsilon^2$ serves everywhere.
+
+  *It is not a Lipschitz map*
+
+  Suppose that $|f(x)-f(0)|\le L|x-0|$ for all $x\in[0,1]$ with a number $L$. For $x=\frac1{n^2}$ this says $\frac1n\le\frac L{n^2}$, so $n\le L$ for every $n\ge1$. No number $L$ does this.
+
+  *Where the argument breaks*
+
+  Uniform continuity gives for each $\varepsilon$ some $\delta$, and says nothing about how $\delta$ depends on $\varepsilon$. For a Lipschitz map $\delta$ can be taken in proportion to $\varepsilon$. Here $\delta$ has to shrink like $\varepsilon^2$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.near.false-lipschitz
+requires:
+- atom: ana.near.false-lipschitz
+  capability: read
+  reason: Find a function with small changes that are not in proportion.
+parts:
+- id: it-is-uniformly-continuous
+  title: It is uniformly continuous
+- id: it-is-not-a-lipschitz-map
+  title: It is not a Lipschitz map
+- id: where-the-argument-breaks
+  title: Where the argument breaks

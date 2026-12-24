@@ -1,0 +1,57 @@
+id: ana.near.nested.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Points from sets and sets from points
+gist: A point chosen in each set gives a Cauchy sequence, and the closed tails of a Cauchy sequence are shrinking
+  sets.
+body: |-
+  *The idea*
+
+  A Cauchy sequence and a chain of shrinking sets are two ways to describe a point without naming it. Each can be turned into the other.
+
+  *The argument*
+
+  *Step 1.* If $X$ is complete and the sets $A_n$ are as in (b), then some point lies in all $A_n$. Choose $x_n\in A_n$ for each $n$. For $m,n\ge N$ both $x_m$ and $x_n$ lie in $A_N$, so $d(x_m,x_n)$ is at most the diameter of $A_N$. So $(x_n)$ is a Cauchy sequence. Let $p$ be its limit. For each $N$ all $x_n$ with $n\ge N$ lie in the closed set $A_N$, so $p\in A_N$ by [[top.baire.closed-limit]].
+
+  *Step 2.* Two points $p,q$ that lie in all $A_n$ are equal. The distance $d(p,q)$ is at most the diameter of each $A_n$, and these tend to $0$.
+
+  *Step 3.* If (b) holds, then $X$ is complete. Let $(x_n)$ be a Cauchy sequence. Let $T_n=\{x_n,x_{n+1},\ldots\}$, and let $A_n$ be its *closure*, the set of all limits of sequences in $T_n$, which is the smallest closed set that contains $T_n$. The sets $A_n$ are nonempty and closed, and $A_n\supseteq A_{n+1}$. If all distances in $T_n$ are at most $\varepsilon$, then so are all distances in $A_n$, because the distance passes to the limit by [[ana.near.limits]]. So the diameters of the $A_n$ tend to $0$. Let $p$ be a point in all $A_n$. Then $d(x_n,p)$ is at most the diameter of $A_n$, and so $x_n\to p$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.nested
+requires:
+- atom: top.baire.closed-limit
+  capability: apply
+  reason: A closed set contains the limit of a sequence in it.
+- atom: ana.near.limits
+  capability: apply
+  reason: The distance passes to the limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $X$ is complete and the sets $A_n$ are as in (b), then some point lies in all $A_n$.
+  title: From completeness to a common point
+- id: s2
+  output: Two points $p,q$ that lie in all $A_n$ are equal.
+  title: At most one point
+- id: s3
+  output: If (b) holds, then $X$ is complete.
+  title: From sets to completeness
+hypotheses:
+- hypothesis: The sets are closed
+  used_in:
+  - s1
+- hypothesis: The diameters tend to $0$
+  used_in:
+  - s1
+  - s2
+- hypothesis: The sets are not empty
+  used_in:
+  - s1

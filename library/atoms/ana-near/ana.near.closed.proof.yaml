@@ -1,0 +1,50 @@
+id: ana.near.closed.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: A limit in the large space, a limit in the small one
+gist: A sequence in the subset that converges in the space is a Cauchy sequence in the subset, and limits are unique.
+body: |-
+  *The idea*
+
+  Being a Cauchy sequence depends only on the distances between the members, not on the space around them. Only the limit may lie in one space and not in the other.
+
+  *The argument*
+
+  *Step 1.* If $A$ is complete, then $A$ is closed in $X$. Let $p\in X$ be a point such that every ball around $p$ meets $A$. For each $n\ge1$ choose $a_n\in A$ with $d(a_n,p)<\frac1n$. Then $a_n\to p$ in $X$, so $(a_n)$ is a Cauchy sequence by [[ana.near.limits]]. As $A$ is complete, it converges to some $q\in A$. Limits are unique, so $p=q\in A$. So every point outside $A$ has a ball around it that does not meet $A$, which means that the complement of $A$ is open.
+
+  *Step 2.* If $X$ is complete and $A$ is closed in $X$, then $A$ is complete. A Cauchy sequence in $A$ has a limit $p$ in $X$. By [[top.baire.closed-limit]] the closed set $A$ contains $p$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.closed
+requires:
+- atom: ana.near.limits
+  capability: apply
+  reason: Convergent sequences are Cauchy sequences, and limits are unique.
+- atom: top.baire.closed-limit
+  capability: apply
+  reason: A closed set contains the limits of its sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is complete, then $A$ is closed in $X$.
+  title: Complete subsets are closed
+- id: s2
+  output: If $X$ is complete and $A$ is closed in $X$, then $A$ is complete.
+  title: Closed subsets of a complete space are complete
+hypotheses:
+- hypothesis: $A$ is complete, in (a)
+  used_in:
+  - s1
+- hypothesis: $X$ is complete and $A$ is closed, in (b)
+  used_in:
+  - s2
+- hypothesis: $X$ is complete
+  used_in: []
+  note: Not needed for (a). A complete subset is closed in every space that contains it.

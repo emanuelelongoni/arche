@@ -1,0 +1,63 @@
+id: ana.near.limits.proof
+kind: proof
+cluster: ana-near
+status: draft
+title: Go through a third point
+gist: Every part uses the triangle inequality with a cleverly chosen point in the middle.
+body: |-
+  *The idea*
+
+  To compare two points, compare both with a third one that is close to each. The triangle inequality adds the two errors.
+
+  *The argument*
+
+  *Step 1.* If $x_n\to p$ and $x_n\to q$, then $p=q$. For each $\varepsilon>0$ there is $n$ with $d(x_n,p)<\varepsilon$ and $d(x_n,q)<\varepsilon$. So $d(p,q)\le d(p,x_n)+d(x_n,q)<2\varepsilon$. This holds for every $\varepsilon>0$, so $d(p,q)=0$ and $p=q$.
+
+  *Step 2.* If $x_n\to p$, then $(x_n)$ is a Cauchy sequence. For $\varepsilon>0$ choose $N$ with $d(x_n,p)<\frac\varepsilon2$ for all $n\ge N$. For $m,n\ge N$ we get $d(x_m,x_n)\le d(x_m,p)+d(p,x_n)<\varepsilon$.
+
+  *Step 3.* If $(x_n)$ is a Cauchy sequence and $a\in X$, then the numbers $d(x_n,a)$ are bounded. There is $N$ with $d(x_n,x_N)<1$ for all $n\ge N$. So $d(x_n,a)\le1+d(x_N,a)$ for these $n$. The finitely many numbers $d(x_n,a)$ with $n<N$ have a largest one.
+
+  *Step 4.* If $(x_n)$ is a Cauchy sequence and a subsequence converges to $p$, then $x_n\to p$. For $\varepsilon>0$ choose $N$ with $d(x_m,x_n)<\frac\varepsilon2$ for $m,n\ge N$. The subsequence has a member $x_m$ with $m\ge N$ and $d(x_m,p)<\frac\varepsilon2$. So $d(x_n,p)\le d(x_n,x_m)+d(x_m,p)<\varepsilon$ for all $n\ge N$.
+
+  *Step 5.* For all points $|d(x,y)-d(x',y')|\le d(x,x')+d(y,y')$, and this gives (e). From $d(x,y)\le d(x,x')+d(x',y')+d(y',y)$ we get $d(x,y)-d(x',y')\le d(x,x')+d(y,y')$. Exchange the two pairs for the other sign. If $x_n\to x$ and $y_n\to y$, then $|d(x_n,y_n)-d(x,y)|\le d(x_n,x)+d(y_n,y)\to0$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: ana.near.limits
+requires:
+- atom: top.base.metric
+  capability: apply
+  reason: The triangle inequality is used in every step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x_n\to p$ and $x_n\to q$, then $p=q$.
+  title: One limit at most
+- id: s2
+  output: If $x_n\to p$, then $(x_n)$ is a Cauchy sequence.
+  title: Convergent sequences are Cauchy
+- id: s3
+  output: If $(x_n)$ is a Cauchy sequence and $a\in X$, then the numbers $d(x_n,a)$ are bounded.
+  title: Cauchy sequences are bounded
+- id: s4
+  output: If $(x_n)$ is a Cauchy sequence and a subsequence converges to $p$, then $x_n\to p$.
+  title: One convergent subsequence is enough
+- id: s5
+  output: For all points $|d(x,y)-d(x',y')|\le d(x,x')+d(y,y')$, and this gives (e).
+  title: The distance passes to the limit
+hypotheses:
+- hypothesis: $d$ is a distance on $X$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: The space is complete
+  used_in: []
+  note: Not assumed. A Cauchy sequence need not have a limit, and (d) says when it has one.

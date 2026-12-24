@@ -1,0 +1,38 @@
+id: ana.near.false-one-nearness.witness
+kind: witness
+cluster: ana-near
+status: draft
+title: Tall and thin
+gist: A continuous function can have the height one and an area as small as one likes.
+body: |-
+  Let $V=C([0,1])$ be the space of the continuous functions $[0,1]\to\mathbb R$, with
+  $$\|f\|=\max_{0\le x\le1}|f(x)|,\qquad\|f\|'=\int_0^1|f(x)|\,dx.$$
+  Both are norms. For the second one note that a continuous function with $|f(x_0)|>0$ at some point is different from $0$ on an interval around it, so the integral is positive.
+
+  For $f_n(x)=x^n$ we have $\|f_n\|=1$ and $\|f_n\|'=\frac1{n+1}$. If $\|v\|\le C\|v\|'$ held for all $v$, then $1\le\frac C{n+1}$ for all $n\ge1$, which is impossible.
+
+  *Where the argument breaks*
+
+  In finite dimension one takes vectors $v_k$ of size $1$ for one norm and with small size for the other, and chooses a subsequence that converges for the first norm. Here the functions $x^n$ have size $1$ in the maximum norm, but no subsequence converges in this norm. The limit at each point is $0$ for $x<1$ and $1$ for $x=1$, and this is not a continuous function.
+
+  *What is true*
+
+  One inequality does hold here: $\|f\|'\le\|f\|$. So convergence in the maximum norm implies convergence for the integral, and not conversely.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: ana.near.false-one-nearness
+requires:
+- atom: ana.near.false-one-nearness
+  capability: read
+  reason: Find a space where two norms disagree.
+relations:
+- relation: contrasts-with
+  target: ana.near.finite-dimension
+  reason: There the dimension is finite.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

@@ -2,8 +2,8 @@ id: ana.cstar.identity
 kind: statement
 cluster: ana-cstar
 status: draft
-title: The algebra determines the norm
-gist: In a C*-algebra the norm can be computed from products, conjugates and inverses, so there is no choice.
+title: The algebra with its adjoints determines the norm
+gist: In a C*-algebra the norm can be computed from products, adjoints and inverses, so there is no choice.
 body: |-
   A *homomorphism of $C^*$-algebras* is here a linear map $\pi:A\to B$ between $C^*$-algebras with $\pi(ab)=\pi(a)\pi(b)$, $\pi(a^*)=\pi(a)^*$ and $\pi(1)=1$. Nothing is assumed about its continuity.
 
@@ -15,7 +15,7 @@ body: |-
 
   (c) If $\pi$ is injective, then $\|\pi(a)\|=\|a\|$ for all $a\in A$, and $\pi(A)$ is closed in $B$.
 
-  The map $a\mapsto a^*$ is part of the data. The algebra alone, without this map, does not determine the norm.
+  The map $a\mapsto a^*$ is part of the data. The algebra alone, without this map, does not determine the norm. For example let $A$ be the algebra of complex $2\times2$ matrices with the operator norm and the usual adjoint, and let $D$ be the diagonal matrix with the entries $2,1$. The map $\alpha(x)=DxD^{-1}$ is an automorphism of the algebra. So $x\mapsto\alpha^{-1}(\alpha(x)^*)$ and $x\mapsto\|\alpha(x)\|$ also make $A$ a $C^*$-algebra. The matrix $E_{12}$ with the entry $1$ in the first row and second column, and $0$ elsewhere, has the norm $1$. Its new norm is $\|2E_{12}\|=2$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* The space $H_u$ is mapped to itself by $V$ and $V^*$, and $V$ is unitary on it. Since $V^{n+1}(H)\subseteq V^n(H)$, $V$ maps $H_u$ into itself. Let $x\in H_u$ and $n\ge0$. Then $x=V^{n+1}y$ for some $y$, and $V^*x=V^ny\in V^n(H)$. So $V^*x\in H_u$, and $x=VV^*x$, because $x\in V(H)$. So $V$ maps $H_u$ onto itself.
 
-  *Step 4.* The space $H_s$ is mapped to itself by $V$ and $V^*$, and $V$ acts on it as the shift of the sequences in $L$. By the third step the orthogonal complement of $H_u$ is mapped to itself by $V^*$ and $V$. An element of an orthogonal sum of closed subspaces is a sum of its components in exactly one way [[ana.hilbert.orthonormal]]. The component in $V^n(L)$ is $V^nl_n$ with exactly one $l_n\in L$, and $\|V^nl_n\|=\|l_n\|$. Then $V\sum V^nl_n=\sum V^{n+1}l_n$. If $L=0$, then $H=V(H)$ and $V$ is unitary. If $V$ is unitary, then $V^*$ is injective and $L=0$. For $l\in L$ of length $1$ the vectors $V^nl$ are orthonormal by the first step. $\blacksquare$
+  *Step 4.* The space $H_s$ is mapped to itself by $V$ and $V^*$, and $V$ acts on it as the shift of the sequences in $L$. By the third step the orthogonal complement of $H_u$ is mapped to itself by $V^*$ and $V$. Let $x\in H_s$, and let $x_n$ be its perpendicular projection to the closed subspace $V^n(L)$ [[ana.measure.projection]]. The $x_n$ are pairwise orthogonal, and $x-(x_0+\cdots+x_{n-1})$ is perpendicular to $x_0,\ldots,x_{n-1}$. So $\sum_{k<n}\|x_k\|^2\le\|x\|^2$ for every $n$, and the sum $\sum x_n$ converges in $H_s$. The vector $x-\sum x_n$ is in $H_s$ and perpendicular to every $V^n(L)$. So it is perpendicular to $H_s$, and it is $0$. If $x=\sum y_n$ with $y_n\in V^n(L)$, then $y_n$ is the projection $x_n$. So the sum is unique. We have $x_n=V^nl_n$ with exactly one $l_n\in L$, and $\|x_n\|=\|l_n\|$. Then $V\sum V^nl_n=\sum V^{n+1}l_n$. If $L=0$, then $H=V(H)$ and $V$ is unitary. If $V$ is unitary, then $V^*$ is injective and $L=0$. For $l\in L$ of length $1$ the vectors $V^nl$ are orthonormal by the first step. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -30,9 +30,9 @@ requires:
 - atom: ana.cstar.wold
   capability: read
   reason: Know the two parts.
-- atom: ana.hilbert.orthonormal
+- atom: ana.measure.projection
   capability: apply
-  reason: Decompose a Hilbert space into orthogonal closed subspaces.
+  reason: Project on each of the orthogonal closed subspaces.
 parts:
 - id: idea
   title: The idea

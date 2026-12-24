@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $T\in M''$ and $x\in H$, then $Tx$ is in the closure $E$ of $\{Sx:S\in M\}$. Since $M$ is closed under products, every $S\in M$ maps $E$ into $E$. If $y$ is perpendicular to $E$, then $\langle Sy,z\rangle=\langle y,S^*z\rangle=0$ for $z\in E$. So $S$ maps the orthogonal complement of $E$ into itself. Let $P$ be the perpendicular projection on $E$ [[ana.hilbert.orthonormal]]. Then $SP=PS$ for all $S\in M$, so $P\in M'$ and $TP=PT$. As $1\in M$, we have $x\in E$. So $Tx=TPx=PTx\in E$.
+  *Step 1.* If $T\in M''$ and $x\in H$, then $Tx$ is in the closure $E$ of $\{Sx:S\in M\}$. Since $M$ is closed under products, every $S\in M$ maps $E$ into $E$. If $y$ is perpendicular to $E$, then $\langle Sy,z\rangle=\langle y,S^*z\rangle=0$ for $z\in E$. So $S$ maps the orthogonal complement of $E$ into itself. Let $P$ be the perpendicular projection on $E$ [[ana.measure.projection]]. Then $SP=PS$ for all $S\in M$, so $P\in M'$ and $TP=PT$. As $1\in M$, we have $x\in E$. So $Tx=TPx=PTx\in E$.
 
   *Step 2.* Condition (a) implies (b). Let $T\in M''$ and $x_1,\ldots,x_n\in H$. On the Hilbert space $H^n$ let $\hat S(y_1,\ldots,y_n)=(Sy_1,\ldots,Sy_n)$ for every bounded operator $S$ on $H$. The set $\hat M$ of all $\hat S$ with $S\in M$ satisfies the hypotheses of the theorem. A bounded operator $R$ on $H^n$ is a matrix $(R_{ij})$ of bounded operators on $H$. It commutes with $\hat S$ if and only if all $R_{ij}$ commute with $S$. So $R\in\hat M'$ if and only if all $R_{ij}\in M'$. Then $T$ commutes with all $R_{ij}$, and $\hat T$ commutes with $R$. Hence $\hat T\in\hat M''$. By the first step for the vector $(x_1,\ldots,x_n)$ there is $S\in M$ with $\sum_i\|Tx_i-Sx_i\|^2<\varepsilon^2$.
 
@@ -30,7 +30,7 @@ requires:
 - atom: ana.cstar.bicommutant
   capability: read
   reason: Know the three conditions.
-- atom: ana.hilbert.orthonormal
+- atom: ana.measure.projection
   capability: apply
   reason: Project perpendicularly on a closed subspace.
 parts:

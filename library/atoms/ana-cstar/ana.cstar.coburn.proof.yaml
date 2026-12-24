@@ -16,9 +16,9 @@ body: |-
 
   *Step 2.* For all numbers $c_{mn}$, almost all $0$, and $q(z)=\sum_{m,n}c_{mn}z^{m-n}$ we have $\max_{|z|=1}|q(z)|\le\|p(S)\|$. Let $e_0,e_1,\ldots$ be the standard basis of $\ell^2$, so $Se_k=e_{k+1}$, and let $N$ be larger than all $n$ with some $c_{mn}\ne0$. For $k\ge N$ we have $S^mS^{*n}e_k=e_{k+m-n}$. Let $|z|=1$ and $r\ge1$, and let $x=\frac1{\sqrt r}\sum_{k=N}^{N+r-1}z^{-k}e_k$. Then $\|x\|=1$, and
   $$\langle p(S)x,x\rangle=\sum_{m,n}c_{mn}\,z^{m-n}\,\frac{\max(0,r-|m-n|)}r.$$
-  For $r\to\infty$ the right side converges to $q(z)$, and the left side is at most $\|p(S)\|$.
+  For $r\to\infty$ the right side converges to $q(z)$, and the absolute value of the left side is at most $\|p(S)\|$.
 
-  *Step 3.* For every isometry $V$ we have $\|p(V)\|\le\|p(S)\|$, with equality if $V$ is not unitary. By [[ana.cstar.wold]] $H=H_u\oplus H_s$, and $p(V)$ maps both parts to themselves. So $\|p(V)\|$ is the larger one of the norms on the two parts. On $H_u$ the operator $V$ is a unitary operator $U$. If $H_u\ne0$, then $p(U)=\sum c_{mn}U^{m-n}=q(U)$. The spectrum of $U$ lies on the circle $|z|=1$, because $\|U\|=\|U^{-1}\|=1$. So $\|q(U)\|\le\max_{|z|=1}|q(z)|\le\|p(S)\|$ by [[ana.banach-algebras.calculus]] and the second step. The space $H_s$ consists of the square summable sequences in $L$, and $V$ acts on it as the shift. Let $(b_i)$ be an orthonormal basis of $L$. Then $H_s$ is the orthogonal sum of the spaces with the orthonormal bases $b_i,Vb_i,V^2b_i,\ldots$. On each of them $p(V)$ acts as $p(S)$ on $\ell^2$. So the norm of $p(V)$ on $H_s$ is $\|p(S)\|$ if $L\ne0$, and $V$ is not unitary if and only if $L\ne0$.
+  *Step 3.* For every isometry $V$ we have $\|p(V)\|\le\|p(S)\|$, with equality if $V$ is not unitary. By [[ana.cstar.wold]] $H=H_u\oplus H_s$, and $p(V)$ maps both parts to themselves. So $\|p(V)\|$ is the larger one of the norms on the two parts. On $H_u$ the operator $V$ is a unitary operator $U$. If $H_u\ne0$, then $p(U)=\sum c_{mn}U^{m-n}=q(U)$. The spectrum of $U$ lies on the circle $|z|=1$, because $\|U\|=\|U^{-1}\|=1$. So $\|q(U)\|\le\max_{|z|=1}|q(z)|\le\|p(S)\|$ by [[ana.banach-algebras.calculus]] and the second step. The space $H_s$ consists of the square summable sequences in $L$, and $V$ acts on it as the shift. Let $(b_i)$ be a maximal orthonormal family in $L$, which exists by Zorn's lemma. The closure of its span is $L$: otherwise there is a vector of length $1$ in $L$ that is perpendicular to this closure [[ana.measure.projection]], and the family is not maximal. Then $H_s$ is the orthogonal sum of the spaces with the orthonormal bases $b_i,Vb_i,V^2b_i,\ldots$. On each of them $p(V)$ acts as $p(S)$ on $\ell^2$. So the norm of $p(V)$ on $H_s$ is $\|p(S)\|$ if $L\ne0$, and $V$ is not unitary if and only if $L\ne0$.
 
   *Step 4.* There is exactly one homomorphism $C^*(S)\to C^*(V)$ with $S\mapsto V$, and it is an isomorphism that preserves the norm if $V$ is not unitary. By the third step $p(S)=0$ implies $p(V)=0$. So $p(S)\mapsto p(V)$ is well defined, and by the first step it respects sums, products and adjoints. It does not increase the norm, so it extends to the closure $C^*(S)$. It is the only one, since homomorphisms are continuous and the elements $p(S)$ are dense. If $V$ is not unitary, the map preserves the norm. So its image is closed and contains all $p(V)$, and it is $C^*(V)$. $\blacksquare$
 source:
@@ -36,6 +36,9 @@ requires:
 - atom: ana.banach-algebras.calculus
   capability: apply
   reason: Compute the norm of a function of a unitary operator.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Show that a maximal orthonormal family spans a dense subspace.
 parts:
 - id: idea
   title: The idea

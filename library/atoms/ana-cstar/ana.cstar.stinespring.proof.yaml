@@ -84,5 +84,7 @@ lean:
     two minimal triples, and phi(1) = 1 if and only if V preserves the inner product, for every triple. The remark
     on H = C is the theorem complex_case. Steps 2 to 4 are in StinespringSpace.lean: the form on functions A ->
     H of finite support, its completion, the bound by the square root of |c|^2 - c*c, and Vx = [1, x]. Mathlib''s
-    completion of a space with a semi-inner product replaces W/N and its completion. No library version of Stinespring''s
-    theorem or of completely positive maps is used.'
+    completion of a space with a semi-inner product replaces W/N and its completion. That |c|^2 - c*c is positive
+    and has a self-adjoint square root is taken from Mathlib (star_mul_le_algebraMap_norm_sq and the lemmas on CFC.sqrt);
+    the bound for the action is proved here. No library version of Stinespring''s theorem or of completely positive
+    maps is used.'

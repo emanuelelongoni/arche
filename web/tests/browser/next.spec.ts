@@ -85,6 +85,9 @@ test("what the reader says about themselves counts, and so does what they want t
   await expect(first).not.toHaveAttribute("href", second!);
   await page.locator(".next__goal select").selectOption("sylow");
   await expect(page.locator("[data-first] .why")).toContainText("It is on the way to");
+  // Each thing said carries its time.
+  const said = await page.evaluate(() => JSON.parse(localStorage.getItem("arche-next")!) as { set: Record<string, number> });
+  expect(Object.keys(said.set).sort()).toEqual(["from", "goal", "later", "says"]);
 });
 
 test("what was answered some time ago comes back, with a question not asked last", async ({ page }) => {

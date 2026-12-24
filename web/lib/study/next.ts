@@ -46,13 +46,16 @@ export interface Said {
   later: Record<string, number>;
   /** The inquiry they want to reach. */
   goal: string | null;
+  /** When each of the fields above was last changed, in milliseconds, so that two devices can be joined. */
+  set: Partial<Record<Field, number>>;
 }
-const nothing = (): Said => ({ v: 1, from: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null });
+type Field = Exclude<keyof Said, "v" | "set">;
+const nothing = (): Said => ({ v: 1, from: null, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null, set: {} });
 
 export function said(): Said {
   try {
     const s = JSON.parse(localStorage.getItem(NEXT) ?? "null") as Said | null;
-    if (s?.v === 1) return s;
+    if (s?.v === 1) return { ...nothing(), ...s };
   } catch {
     // A private window, or something unreadable: begin anew.
   }
@@ -60,7 +63,9 @@ export function said(): Said {
 }
 export function say(change: (s: Said) => void): Said {
   const s = said();
+  const before = said();
   change(s);
+  for (const f of Object.keys(s) as (keyof Said)[]) if (f !== "v" && f !== "set" && JSON.stringify(s[f]) !== JSON.stringify(before[f])) s.set[f] = Date.now();
   try {
     localStorage.setItem(NEXT, JSON.stringify(s));
   } catch {

@@ -49,7 +49,7 @@ The code is written and waits for two settings. This is billed to an organisatio
 
 **What it may cost.** An estimate, not a measurement: with Claude Sonnet 5.6, at $2 and $10 per million tokens, about 5 cents a review. `node scripts/eval-review.mjs --go` will say what it is.
 
-**What happens to a reader's work.** What was typed goes to Anthropic with the exercise and without the reader's name or address, and the page says so at the button. How long Anthropic keeps it has to be looked up and told to readers before anyone but the owner has reviews.
+**What happens to a reader's work.** What was typed goes to Anthropic with the exercise and without the reader's name or address, and the page says so at the button. Handwriting goes there as a picture when the reader has it read, about 2 cents each time by our estimate. How long Anthropic keeps it has to be looked up and told to readers before anyone but the owner has reviews.
 
 ## 4. When that is done
 
@@ -57,7 +57,7 @@ Tell the agent: "the three parts of `web/SETUP.md` are done", with the region an
 
 - **Deploying.** Done. `regions` in `web/vercel.json` should be the region beside the database; it is Frankfurt now, and nobody has checked it against Neon's.
 - **Accounts** and **keeping the work.** Done; see "Accounts" in [README.md](README.md). Open: deleting the account itself, not only what is in it, and the sender and limits named at the end of part 2.
-- **Reviews.** Done, for typed answers and the readers named in the settings; see "Reviews" in [README.md](README.md). Open: handwriting, and opening them to more readers once the reviewer has passed the test in [docs/proposals/ai-review](../docs/proposals/ai-review/README.md).
+- **Reviews.** Done, for typed and handwritten answers and the readers named in the settings; see "Reviews" and "Handwriting" in [README.md](README.md). Open: measuring how well handwriting is read, and opening them to more readers once the reviewer has passed the test in [docs/proposals/ai-review](../docs/proposals/ai-review/README.md).
 
 ## Sources
 

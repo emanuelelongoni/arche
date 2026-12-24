@@ -1,6 +1,6 @@
 # Atoms that the proposed readings miss: logic, dynamics, computation, nature
 
-The design of the levels 1 to 6 (pull request 1169) lists 187 atoms that its readings need and the library does not hold. This file is the selection for its four sections "Logic and sets", "Dynamics", "Computation" and "Mathematics of nature": 31 items. Opus 5.6 made the selection on 24 December 2026 at the owner's request. An item becomes one or several statements, each with its proof.
+The design of the levels 1 to 6 (pull request 1169) lists 187 atoms that its readings need and the library does not hold. This file is the selection for its sections "Logic and sets", "Dynamics" and "Mathematics of nature": 24 items. The items of the section "Computation" have a selection of their own. Opus 5.6 made the selection on 24 December 2026 at the owner's request. An item becomes one or several statements, each with its proof.
 
 | Item of the list | Atoms |
 |---|---|
@@ -8,3 +8,12 @@ The design of the levels 1 to 6 (pull request 1169) lists 187 atoms that its rea
 | The Lorentz group, its components, its double cover | `geo.spacetime.lorentz` |
 | Addition of velocities, time dilation, the reversed triangle inequality | `geo.spacetime.velocities`, `geo.spacetime.eg-twins` |
 | Connection, curvature, Maxwell's equations | `ana.forms.connection`, `ana.forms.curvature`, `ana.forms.maxwell` |
+| Period doubling in a one-parameter family | `top.dynamics.period-doubling`, `top.dynamics.eg-first-doubling` |
+| The kneading sequence decides the order of the quadratic family | `top.dynamics.kneading` (order and first cases, proved), `top.dynamics.quadratic-order` (monotonicity, quoted) |
+| Furstenberg's correspondence principle | `ana.ergodic.correspondence`, `x.ana.ergodic.differences` |
+| The variational principle for entropy | `top.dynamics.variational-principle` |
+| The Mandelbrot set is connected | `ana.conformal.proper`, `ana.conformal.boettcher`, `ana.conformal.mandelbrot-connected` |
+| Mahler's compactness criterion | `geo.lattice.mahler` |
+| Dani's correspondence | `geo.lattice.dani` |
+| Siegel's theorem on linearisation | `ana.conformal.siegel`, `ana.conformal.false-siegel` |
+| Kolmogorov, Arnold and Moser for the standard map | `geo.mechanics.kam` (quoted) |

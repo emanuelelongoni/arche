@@ -1,0 +1,48 @@
+id: top.dynamics.eg-first-doubling
+kind: example
+cluster: top-dynamics
+status: draft
+title: The first doubling of the quadratic family
+gist: For the maps ax(1-x) the orbit of period two can be written down, and one sees where it is born and where
+  it stops attracting.
+body: |-
+  Let $f(a,x)=ax(1-x)$ with $1<a\le4$.
+
+  *The fixed point*
+
+  The fixed point different from $0$ is $p=1-\frac1a$, and the derivative there is $\lambda=a(1-2p)=2-a$. It is $-1$ for $a=3$, and it decreases as $a$ grows.
+
+  *The numbers of the theorem*
+
+  We move the point $(3,\frac23)$ to $(0,0)$ and apply [[top.dynamics.period-doubling]]. At this point the second derivative with respect to $x$ is $-6$ and the third is $0$. So $c=\frac12\cdot36=18>0$, and $\lambda'=-1$. The theorem says that an attracting orbit of period $2$ appears for $a$ slightly greater than $3$, where the fixed point is no longer attracting.
+
+  *The orbit*
+
+  A computation confirms this. We have
+  $$f(a,f(a,x))-x=-x\,(ax-a+1)\,\bigl(a^2x^2-a(a+1)x+a+1\bigr).$$
+  The last factor has two different real zeros exactly if $a^2(a+1)^2-4a^2(a+1)>0$, so if $a>3$. They are
+  $$x_\pm=\frac{a+1\pm\sqrt{(a+1)(a-3)}}{2a}.$$
+  Neither of them is a fixed point, since the fixed point $1-\frac1a$ gives the last factor the value $3-a$. So they form an orbit of period $2$. Their distance is $\frac1a\sqrt{(a+1)(a-3)}$, which grows like a square root.
+
+  *Where it attracts*
+
+  The derivative of the second iterate at both points is
+  $$a(1-2x_+)\cdot a(1-2x_-)=a^2\bigl(1-2(x_++x_-)+4x_+x_-\bigr)=a^2-2a(a+1)+4(a+1)=4+2a-a^2.$$
+  It is $1$ for $a=3$ and $-1$ for $a=1+\sqrt6$. For $3<a<1+\sqrt6\approx3.449$ the orbit is attracting. At $1+\sqrt6$ the derivative of the second iterate passes through $-1$, and the same theorem can be tried for the second iterate.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.period-doubling
+  capability: recognise
+  reason: Compare the computed orbit with the theorem at the parameter 3.
+parts:
+- id: the-fixed-point
+  title: The fixed point
+- id: the-numbers-of-the-theorem
+  title: The numbers of the theorem
+- id: the-orbit
+  title: The orbit
+- id: where-it-attracts
+  title: Where it attracts

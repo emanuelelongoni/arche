@@ -1,0 +1,31 @@
+id: ana.ergodic.correspondence
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Furstenberg's correspondence principle
+gist: Every set of integers with positive density is the list of the visiting times of a point, in a system that
+  preserves a measure and in which the visited set has the same density.
+body: |-
+  For $S\subseteq\mathbb N=\{0,1,2,\ldots\}$ let
+  $$\overline d(S)=\limsup_{N\to\infty}\frac{|S\cap\{0,\ldots,N-1\}|}N$$
+  be its *upper density*, and let $S-n=\{s\in\mathbb N:s+n\in S\}$ for $n\ge0$.
+
+  (a) For every $S\subseteq\mathbb N$ there are a compact metric space $X$, a continuous map $T:X\to X$, a measure $\mu$ on the Borel sets of $X$ with $\mu(X)=1$ that $T$ preserves, and a set $A\subseteq X$ that is open and closed, such that $\mu(A)=\overline d(S)$ and
+  $$\mu\bigl(T^{-n_1}A\cap\cdots\cap T^{-n_k}A\bigr)\le\overline d\bigl((S-n_1)\cap\cdots\cap(S-n_k)\bigr)$$
+  for all $k\ge1$ and $n_1,\ldots,n_k\ge0$.
+
+  (b) For each $k\ge1$ the following two statements are equivalent.
+
+  1. Every $S\subseteq\mathbb N$ with $\overline d(S)>0$ contains $k+1$ numbers $a,a+n,\ldots,a+kn$ with $n\ge1$.
+  2. If $T$ preserves a measure $\mu$ with $\mu(X)=1$ and $\mu(A)>0$, then there is $n\ge1$ with
+  $$\mu(A\cap T^{-n}A\cap\cdots\cap T^{-kn}A)>0.$$
+
+  The first statement is Szemerédi's theorem, and the second is Furstenberg's theorem on multiple recurrence. Here we prove only that they are equivalent. For $k=1$ both are easy.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.recurrence
+  capability: read
+  reason: Use the notion of a map that preserves a measure.

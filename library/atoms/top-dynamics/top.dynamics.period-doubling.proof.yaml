@@ -1,0 +1,103 @@
+id: top.dynamics.period-doubling.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Divide by the solution one knows
+gist: The points of period two are the zeros of one function of two variables, which can be solved for the parameter
+  but not for the point.
+body: |-
+  *The idea*
+
+  A point of period $2$ solves $f(a,f(a,x))=x$. The fixed point solves this equation too. We move the fixed point to $0$ and divide by $x$. What is left has only the points of period $2$ as zeros.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and we may assume that $p(a)=0$ for all $a$. The function $F(a,x)=f(a,x)-x$ has $F(0,0)=0$ and $\frac{\partial F}{\partial x}(0,0)=-2\ne0$. So [[ana.contract.implicit-function]] gives intervals $|a|<\eta$, $|x|<\delta$ and a continuously differentiable $p$ as in (a), with
+  $$p'(a)=-\frac{F_a(a,p(a))}{F_x(a,p(a))}.$$
+  The partial derivatives of $F$ are twice continuously differentiable. So if $p$ is $k$ times continuously differentiable with $k\le2$, the right side is too, and $p$ is $k+1$ times continuously differentiable. Now let $g(a,x)=f(a,p(a)+x)-p(a)$. This function is three times continuously differentiable near $(0,0)$, and $g(a,0)=0$. Adding $p(a)$ carries the orbits of $g(a,\cdot)$ to those of $f(a,\cdot)$. We have $g_x(a,0)=\lambda(a)$, and at $(0,0)$ the derivatives $g_{xx}$ and $g_{xxx}$ are those of $f$. So it is enough to prove (b) and (c) for $g$, with $p=0$. The condition $|x|<\delta$ is moved by $p(a)$, which tends to $0$ with $a$. So if the claims hold for $g$ with some $\delta$, they hold for $f$ with $\frac\delta2$ and a smaller $\eta$, because the points $x_\pm$ also tend to $0$.
+
+  *Step 2.* Let $h(a,x)=g(a,g(a,x))$ and
+  $$k(a,x)=\int_0^1\bigl(h_x(a,tx)-1\bigr)\,dt.$$
+  Then $h(a,x)-x=x\,k(a,x)$, the function $k$ is twice continuously differentiable near $(0,0)$, and at $(0,0)$ we have $k=0$, $k_a=-2\lambda'(0)$, $k_x=0$, $k_{xx}=-2c$. The first claim holds because $h(a,0)=0$. The second holds because $h_x$ is twice continuously differentiable, and one may differentiate under the integral. By the chain rule $h_x(a,0)=\lambda(a)^2$. So $k(a,0)=\lambda(a)^2-1$, which is $0$ for $a=0$ and has the derivative $2\lambda(0)\lambda'(0)=-2\lambda'(0)$ there. Write $g',g'',g'''$ for the derivatives of $g(0,\cdot)$ at $0$, with $g'=-1$. Differentiating $g(g(x))$ twice and three times at $0$ gives
+  $$h_{xx}=g''(g')^2+g'g''=0,\qquad h_{xxx}=g'''(g')^3+3g''g'g''+g'g'''=-2g'''-3(g'')^2=-6c.$$
+  From the integral $k_x(0,0)=\int_0^1t\,h_{xx}\,dt=\frac12h_{xx}=0$ and $k_{xx}(0,0)=\int_0^1t^2h_{xxx}\,dt=\frac13h_{xxx}=-2c$.
+
+  *Step 3.* There are $\delta,\eta>0$ and a twice continuously differentiable function $\alpha$ on $(-\delta,\delta)$ such that for $|x|<\delta$ and $|a|<\eta$ we have $k(a,x)=0$ exactly if $a=\alpha(x)$, and $\alpha(0)=0$, $\alpha'(0)=0$, $\alpha''(0)=-\frac c{\lambda'(0)}$. As $k_a(0,0)\ne0$, [[ana.contract.implicit-function]] can be used with the roles of the variables exchanged. It gives $\alpha$, first continuously differentiable, with $\alpha'=-k_x/k_a$ along the curve, and so twice. So $\alpha'(0)=0$. Differentiating $k(\alpha(x),x)=0$ twice at $0$ and using $\alpha'(0)=0$ gives $k_a\alpha''(0)+k_{xx}=0$.
+
+  *Step 4.* Part (b) holds. We make $\delta$ so small that $\alpha''$ has no zero on $(-\delta,\delta)$. Then $\alpha'$ is strictly monotone with $\alpha'(0)=0$. So $\alpha$ is strictly monotone on $[0,\delta)$ and on $(-\delta,0]$, and for $x\ne0$ the number $\alpha(x)$ has the sign of $\alpha''(0)$, which is the sign of $-c\lambda'(0)$. A point $x$ with $|x|<\delta$ whose orbit has the least period $2$ is not $0$ and satisfies $k(a,x)=0$, so $a=\alpha(x)$. If $c\lambda'(0)a>0$, this is impossible.
+
+  Let $c\lambda'(0)a<0$. Choose $\delta'\le\delta$ and $\eta'\le\eta$ with $|g(a,x)|<\delta$ for $|x|<\delta'$ and $|a|<\eta'$, and with $\eta'\le|\alpha(\pm\frac{\delta'}2)|$. For $0<|a|<\eta'$ the equation $\alpha(x)=a$ then has exactly one solution $x_+$ in $(0,\delta)$ and exactly one solution $x_-$ in $(-\delta,0)$, and $|x_\pm|<\delta'$. They tend to $0$ for $a\to0$, because $\alpha$ is strictly monotone on both sides and continuous. The point $y=g(a,x_+)$ satisfies $|y|<\delta$ and $g(a,y)=x_+$. So $y\ne0$ and $h(a,y)=y$, and therefore $y\in\{x_+,x_-\}$. For small $\eta'$ the only fixed point of $g(a,\cdot)$ in $(-\delta,\delta)$ is $0$, by the first step. So $y=x_-$. This is an orbit with the least period $2$, and there is no other one.
+
+  *Step 5.* Part (c) holds. As $\lambda(0)=-1$, for small $a\ne0$ we have $|\lambda(a)|>1$ exactly if $\lambda'(0)a<0$. If $c>0$, this is the side on which the orbit exists, and if $c<0$, it is the other one. The derivative of $h(a,\cdot)$ at $x=x_\pm$ is $1+k(a,x)+x\,k_x(a,x)=1+x\,k_x(\alpha(x),x)$. The function $x\mapsto k_x(\alpha(x),x)$ is $0$ at $0$ and has there the derivative $k_{xa}\alpha'(0)+k_{xx}=-2c$. So the derivative of $h(a,\cdot)$ is
+  $$1-2cx^2+x^2r(x)\qquad\text{with }r(x)\to0\text{ for }x\to0.$$
+  For small $x\ne0$ this lies between $0$ and $1$ if $c>0$, and it is greater than $1$ if $c<0$. We make $\eta$ so small that $x_\pm$ is small enough. $\blacksquare$
+
+  *Remarks*
+
+  The equation $h(a,x)=x$ cannot be solved for $x$ near $(0,0)$, because the derivative of $h(a,x)-x$ with respect to $x$ is $0$ there. After the division it can be solved for $a$. The curve $a=\alpha(x)$ is close to a parabola, so the two points move apart like the square root of $|a|$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: top.dynamics.period-doubling
+requires:
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Solve for the fixed point, and then for the parameter as a function of the point of period two.
+- atom: ana.deriv.taylor
+  capability: apply
+  reason: Compare a function that has a second derivative at 0 with its quadratic part.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds, and we may assume that $p(a)=0$ for all $a$.
+  title: The fixed point
+- id: s2
+  output: Let $h(a,x)=g(a,g(a,x))$ and $k(a,x)=\int_0^1\bigl(h_x(a,tx)-1\bigr)\,dt$.
+  title: The quotient
+  after:
+  - s1
+- id: s3
+  output: There are $\delta,\eta>0$ and a twice continuously differentiable function $\alpha$ on $(-\delta,\delta)$
+    such that for $|x|<\delta$ and $|a|<\eta$ we have $k(a,x)=0$ exactly if $a=\alpha(x)$, and $\alpha(0)=0$, $\alpha'(0)=0$,
+    $\alpha''(0)=-\frac c{\lambda'(0)}$.
+  title: The curve of the points of period two
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Counting
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The derivative along the orbit
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: f is three times continuously differentiable near (0,0)
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: f(0,0) = 0 and the derivative there is -1
+  used_in:
+  - s1
+  - s2
+- hypothesis: the derivative of λ at 0 is not 0
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: c is not 0
+  used_in:
+  - s3
+  - s4
+  - s5

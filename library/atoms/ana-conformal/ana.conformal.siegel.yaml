@@ -1,0 +1,27 @@
+id: ana.conformal.siegel
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Siegel's theorem on linearisation
+gist: Near a fixed point whose rotation number is not too close to fractions, a holomorphic map is a rotation in
+  a suitable coordinate.
+body: |-
+  Let $\alpha\in\mathbb R$, and suppose that there are $\kappa>0$ and an integer $\tau\ge1$ with
+  $$|q\alpha-p|\ge\frac\kappa{q^\tau}\qquad\text{for all integers }q\ge1\text{ and }p.$$
+  Such a number is called *Diophantine*. Let $\lambda=e^{2\pi i\alpha}$, and let $f$ be holomorphic in a neighbourhood of $0$ with $f(0)=0$ and $f'(0)=\lambda$.
+
+  (a) There is exactly one function $h$ that is holomorphic in a disc around $0$, with $h(0)=0$, $h'(0)=1$ and
+  $$f(h(z))=h(\lambda z)$$
+  for all $z$ near $0$.
+
+  (b) So every neighbourhood of $0$ contains an open set around $0$ that $f$ maps bijectively to itself.
+
+  (c) Almost every real number is Diophantine: the numbers that are not Diophantine form a set of measure $0$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.power-series
+  capability: read
+  reason: Use the power series of a holomorphic function.

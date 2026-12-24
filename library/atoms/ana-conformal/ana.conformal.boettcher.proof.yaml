@@ -1,0 +1,116 @@
+id: ana.conformal.boettcher.proof
+kind: proof
+cluster: ana-conformal
+status: draft
+title: Take the roots of the iterates and pull them back
+gist: Near infinity the coordinate is an infinite product, and each preimage under the map doubles the region in
+  which it is defined until the critical point is met.
+body: |-
+  *The idea*
+
+  We look for $\varphi$ with $\varphi\circ f_c=\varphi^2$. Then $\varphi(z)^{2^n}=\varphi(f_c^n(z))\approx f_c^n(z)$. So $\varphi(z)$ should be the limit of the roots of order $2^n$ of $f_c^n(z)$. For large $|z|$ the right root can be chosen by a formula. From there we go back: $\varphi(z)$ is a square root of $\varphi(f_c(z))$. A square root can be chosen continuously as long as the critical point $0$ does not come into play.
+
+  *The argument*
+
+  We write $f=f_c$ and $G=G_c$ while $c$ is fixed.
+
+  *Step 1.* Part (a) holds, and for each $A>0$ there is $M$ with $|G_c(z)-\log^+|z||\le M$ for $|c|\le A$ and all $z$. We first show that $e(c,z)=\log^+|z^2+c|-2\log^+|z|$ satisfies $|e|\le M$ for $|c|\le A$. From $|z^2+c|\le(1+A)\max(1,|z|)^2$ follows $e\le\ln(1+A)$. If $|z|^2\ge2A$ and $|z|\ge1$, then $|z^2+c|\ge\frac12|z|^2$ and $e\ge-\ln2$. Otherwise $|z|^2\le1+2A$ and $e\ge-\ln(1+2A)$. So $M=\ln(2+2A)$ is enough. Now
+  $$2^{-n-1}\log^+|f^{n+1}(z)|-2^{-n}\log^+|f^n(z)|=2^{-n-1}e(c,f^n(z)).$$
+  So the sequence in (a) converges uniformly for $|c|\le A$ and $z\in\mathbb C$, its limit is continuous, and it differs from $\log^+|z|$ by at most $M\sum2^{-n-1}=M$. The equation $G(f(z))=2G(z)$ follows from the definition. If $f^n(z)$ is bounded, $G(z)=0$. If $G(z)=0$, then $G(f^n(z))=0$ for all $n$, so $\log^+|f^n(z)|\le M$.
+
+  *Step 2.* Let $A>0$ and $R=2+2A$. For $|c|\le A$ and $|z|>R$ the product
+  $$\varphi_c(z)=z\prod_{k=0}^\infty\Bigl(1+\frac c{f^k(z)^2}\Bigr)^{2^{-k-1}}$$
+  converges, where the powers are formed with the principal value of the logarithm. It is continuous in $(c,z)$, holomorphic in $z$ and in $c$, and we have $\varphi_c(f(z))=\varphi_c(z)^2$, $\frac{\varphi_c(z)}z\to1$ for $|z|\to\infty$, and $\ln|\varphi_c(z)|=G_c(z)$. Moreover $G_c(z)>G_c(0)$ for these $z$. For $|z|>R$ we have $|z^2+c|\ge|z|^2-A\ge2|z|-A>|z|$. So $f$ maps the set $|z|>R$ to itself, and $\left|\frac c{f^k(z)^2}\right|\le\frac A{R^2}<\frac12$. The logarithms of the factors are at most $2^{-k-1}$ in absolute value, because $|\ln(1+t)|\le2|t|$ for $|t|\le\frac12$. So the series of the logarithms converges uniformly, and by [[ana.complex.morera]] its sum is holomorphic in each variable. For $|z|\to\infty$ each term tends to $0$, so the sum does. The square of $\varphi_c(z)$ is
+  $$z^2\Bigl(1+\frac c{z^2}\Bigr)\prod_{k=1}^\infty\Bigl(1+\frac c{f^k(z)^2}\Bigr)^{2^{-k}}=f(z)\prod_{k=0}^\infty\Bigl(1+\frac c{f^k(f(z))^2}\Bigr)^{2^{-k-1}}=\varphi_c(f(z)).$$
+  The absolute value of the product of the first $n$ factors with $z$ is $|f^n(z)|^{2^{-n}}$, because $|1+c/f^k(z)^2|=|f^{k+1}(z)|/|f^k(z)|^2$. Since $|f^n(z)|>1$, this gives $\ln|\varphi_c(z)|=G_c(z)$. The sum of the logarithms of the factors is at most $2\frac A{R^2}\le\frac18$ in absolute value, so $G_c(z)\ge\ln R-\frac18$. On the other hand $|z^2+c|+1+A\le(|z|+1+A)^2$ for every $z$, so $G_c(z)\le\ln(|z|+1+A)$, and $G_c(0)\le\ln(1+A)=\ln R-\ln2$.
+
+  *Step 3.* Fix $c$, take $A\ge|c|$ and $R$ from the second step, and let $\ln r>\ln R+M$. Then $\varphi=\varphi_c$ is a bijection from $V_r=\{z:G(z)>\ln r\}$ to $\{|w|>r\}$ with a holomorphic inverse. If $G(z)>\ln r$, then $\log^+|z|>\ln R$ by the first step, so $V_r$ lies in the set $|z|>R$. Let $W=\{u:u=0\text{ or }\frac1u\in V_r\}$ and $\Psi(u)=\frac1{\varphi(1/u)}$, $\Psi(0)=0$. The set $W$ is open, because $V_r$ is open and contains all $z$ with large $|z|$. For $u\to0$ we have $\frac{\Psi(u)}u\to1$. So $\Psi$ is holomorphic at $0$ too, by [[ana.complex.removable]], and it has there a zero of order $1$. It has no other one. For $0<s<\frac1r$ the set $\{u\in W:|\Psi(u)|\le s\}$ consists of $0$ and the $u$ with $G(\frac1u)\ge\ln\frac1s$. It is closed in $\mathbb C$, because $G$ is continuous and a point $u\ne0$ in its closure has the same property. It is bounded, because $V_r$ has a positive distance from $0$. So it is compact. By [[ana.conformal.proper]] $\Psi$ is a bijection from $W$ to the disc of radius $\frac1r$.
+
+  *Step 4.* Let $r\ge1$ with $\ln r\ge G(c)$, and let $\varphi$ be a bijective holomorphic map from $V_r$ to $\{|w|>r\}$ with $\ln|\varphi|=G$ and $\frac{\varphi(z)}z\to1$ for $|z|\to\infty$. Then there is a bijective holomorphic map $\varphi_1$ from $V_{\sqrt r}$ to $\{|w|>\sqrt r\}$ with $\varphi_1(z)^2=\varphi(f(z))$, $\ln|\varphi_1|=G$ and $\frac{\varphi_1(z)}z\to1$. As $G(f(z))=2G(z)$, we have $z\in V_{\sqrt r}$ exactly if $f(z)\in V_r$. The point $c$ is not in $V_r$. So $q(w)=\frac{\varphi(\zeta)}{\zeta-c}$ with $\zeta=\varphi^{-1}(\frac1w)$ is holomorphic without zeros for $0<|w|<\frac1r$, and $q(w)\to1$ for $w\to0$. By [[ana.complex.removable]] it extends to the disc with $q(0)=1$. By [[ana.conformal.star]] it is the square of a holomorphic function, and we choose the sign such that this function is $1$ at $0$. In terms of $\zeta$ this gives a holomorphic $s$ on $V_r$ with $s(\zeta)^2=\frac{\varphi(\zeta)}{\zeta-c}$ and $s(\zeta)\to1$ for $|\zeta|\to\infty$. Let
+  $$\varphi_1(z)=z\,s(z^2+c)\qquad\text{for }z\in V_{\sqrt r}.$$
+  Then $\varphi_1(z)^2=z^2\,\frac{\varphi(f(z))}{z^2}=\varphi(f(z))$, where $z\ne0$, because $f(0)=c\notin V_r$. So $\ln|\varphi_1(z)|=\frac12G(f(z))=G(z)$, and $\frac{\varphi_1(z)}z\to1$. We have $\varphi_1(-z)=-\varphi_1(z)$.
+
+  The map $\varphi_1$ is injective: if $\varphi_1(z)=\varphi_1(z')$, then $\varphi(f(z))=\varphi(f(z'))$, so $z^2=z'^2$. If $z'=-z$, then $\varphi_1(z)=-\varphi_1(z)$, which is impossible, because $\varphi_1(z)\ne0$. It is surjective: for $|w|>\sqrt r$ there is $\zeta\in V_r$ with $\varphi(\zeta)=w^2$. Choose $z$ with $z^2+c=\zeta$. Then $\varphi_1(z)=\pm w$, and $z$ or $-z$ has the value $w$. The inverse is holomorphic by [[ana.conformal.injective]].
+
+  *Step 5.* Part (b) holds. If $G(0)>0$, we start in the third step with $\ln r=2^NG(0)$ for a large $N$ and apply the fourth step $N$ times, for $\ln r=2^NG(0),\ldots,2G(0)$. This is allowed, because $G(c)=2G(0)$. If $G(0)=0$, then $G(c)=0$, and the fourth step can be applied without end, starting with any large $r$. In each application the new map agrees with the old one on the smaller region $V_r$: there both are holomorphic, and by the equation $\varphi(f(z))=\varphi(z)^2$ for the old one their squares are equal. Their quotient is $1$ or $-1$ at each point, it is continuous, it tends to $1$ for $|z|\to\infty$, and $V_r$ is connected. In the same way the equation $\varphi_1(f(z))=\varphi_1(z)^2$ holds on the larger region, because $\varphi_1(f(z))=\varphi(f(z))$. So we obtain $\varphi_c$ on $U_c$, in the case $G(0)=0$ on the union of the regions. It is a bijection to $\{|w|>\rho_c\}$, because $\ln|\varphi_c|=G$.
+
+  For the uniqueness let $\psi$ have the two properties. The function $\frac{\psi}{\varphi_c}$ tends to $1$ for $|z|\to\infty$. The equations give $\frac\psi{\varphi_c}(z)^{2^n}=\frac\psi{\varphi_c}(f^n(z))$ for $z\in U_c$. For $|z|$ large and all $n$ the right side is near $1$, so all the powers with the exponents $2^n$ of the number $\frac\psi{\varphi_c}(z)$ are near $1$. This is only possible if the number is $1$. So $\psi=\varphi_c$ for large $|z|$, and by [[ana.complex.identity]] on the connected set $U_c$.
+
+  *Step 6.* Part (c) holds. The set is open, because $G_c(z)-G_c(0)$ is continuous in $(c,z)$. Let $z_0\in U_{c_0}$, and let $A=|c_0|+1$ and $R=2+2A$. The set $U_{c_0}$ is open and connected and contains all points with a large absolute value. So there is a continuous path $\gamma:[0,1]\to U_{c_0}$ from $z_0$ to a point with $|\gamma(1)|>R+1$. For a small $\varepsilon\in(0,1)$ all $(c,\gamma(t)+v)$ with $|c-c_0|\le\varepsilon$ and $|v|\le\varepsilon$ belong to the open set, because the path is compact, and $G_c(\gamma(t)+v)\ge\beta$ for some $\beta>0$. By the first step there is $n$ with $|f_c^n(\gamma(t)+v)|>R$ for all these $c,t,v$. On the set $Q$ of the $(c,v,t)$, which is convex and compact, the function
+  $$F(c,v,t)=\varphi_c\bigl(f_c^n(\gamma(t)+v)\bigr)=\varphi_c(\gamma(t)+v)^{2^n}$$
+  is continuous without zeros, by the second step. For points with $|z|>R$ the $\varphi_c$ of part (b) is given by the product of the second step, because both agree for large $|z|$ and are holomorphic on the connected set $|z|>R$, which lies in $U_c$. So it has a continuous logarithm $F=e^\Lambda$. Let $g=e^{2^{-n}\Lambda}$. This is a continuous function on $Q$ with $g^{2^n}=F$. The quotient of $\varphi_c(\gamma(t)+v)$ and $g(c,v,t)$ is a root of unity of order $2^n$. For fixed $c$ and $v$ it is continuous in $t$, so it does not depend on $t$. For $t=1$ it is continuous in $(c,v)$ by the second step, since $|\gamma(1)+v|>R$. So it is constant on $Q$. For $t=0$ this shows that $\varphi_c(z_0+v)$ is continuous in $(c,v)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.conformal.boettcher
+requires:
+- atom: ana.conformal.proper
+  capability: apply
+  reason: Show that the coordinate is a bijection near infinity.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a holomorphic square root of a function without zeros on a disc.
+- atom: ana.complex.removable
+  capability: apply
+  reason: Extend a bounded function to the point that corresponds to infinity.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Obtain that the inverse of the extended coordinate is holomorphic.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Compare two coordinates that agree far away.
+- atom: ana.complex.morera
+  capability: apply
+  reason: Conclude that a locally uniform limit of holomorphic functions is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and for each $A>0$ there is $M$ with $|G_c(z)-\log^+|z||\le M$ for $|c|\le A$ and all
+    $z$.
+  title: The rate of escape
+- id: s2
+  output: Let $A>0$ and $R=2+2A$.
+  title: The coordinate near infinity
+  after:
+  - s1
+- id: s3
+  output: Fix $c$, take $A\ge|c|$ and $R$ from the second step, and let $\ln r>\ln R+M$.
+  title: It is a bijection near infinity
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Let $r\ge1$ with $\ln r\ge G(c)$, and let $\varphi$ be a bijective holomorphic map from $V_r$ to $\{|w|>r\}$
+    with $\ln|\varphi|=G$ and $\frac{\varphi(z)}z\to1$ for $|z|\to\infty$.
+  title: One step back
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+- id: s6
+  output: Part (c) holds.
+  title: Part (c)
+  after:
+  - s1
+  - s2
+  - s5
+hypotheses:
+- hypothesis: c is any complex number
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+  - s6

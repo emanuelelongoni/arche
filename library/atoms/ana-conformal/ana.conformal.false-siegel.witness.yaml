@@ -1,0 +1,41 @@
+id: ana.conformal.false-siegel.witness
+kind: witness
+cluster: ana-conformal
+status: draft
+title: Periodic points at every distance (Cremer)
+gist: If the rotation number is extremely close to fractions, the quadratic map has periodic points arbitrarily
+  near the fixed point, and a rotation has none.
+body: |-
+  *The example*
+
+  Let $n_1=1$, $q_k=2^{n_k}$ and $n_{k+1}=n_k+4^{q_k}$ for $k\ge1$, and let
+  $$\alpha=\sum_{k\ge1}2^{-n_k},\qquad\lambda=e^{2\pi i\alpha},\qquad f(z)=\lambda z+z^2.$$
+
+  *The number is irrational and close to fractions*
+
+  In base $2$ the number $\alpha$ has the digit $1$ exactly at the places $n_k$. The gaps between these places grow without bound, so the digits are not periodic from some place on, and $\alpha$ is irrational. Let $q=q_k$. Then $q\alpha$ differs from an integer by
+  $$\sum_{j>k}2^{n_k-n_j}\le2\cdot2^{n_k-n_{k+1}}=2\cdot2^{-4^q},\qquad\text{so}\qquad|\lambda^q-1|\le4\pi\cdot2^{-4^q}.$$
+
+  *Periodic points near zero*
+
+  The polynomial $f^q(z)-z$ has the degree $2^q$ and the leading coefficient $1$. It is $z$ times a polynomial whose constant term is $\lambda^q-1$. This is not $0$, since $\alpha$ is irrational. So the $2^q-1$ zeros of the second factor are different from $0$, and the product of their absolute values is $|\lambda^q-1|$. At least one of them, $z_k$, satisfies
+  $$|z_k|\le|\lambda^q-1|^{1/(2^q-1)},\qquad\text{hence}\qquad\ln|z_k|\le\frac{\ln(4\pi)-4^q\ln2}{2^q-1}\longrightarrow-\infty.$$
+  So $z_k\to0$, $z_k\ne0$ and $f^{q_k}(z_k)=z_k$.
+
+  *No linearisation*
+
+  Suppose that $h$ exists. Then $h$ is injective on a disc $\Delta$ around $0$ on which the equation holds. For large $k$ we have $z_k=h(u)$ with $u\in\Delta$, $u\ne0$. As $|\lambda|=1$, all $\lambda^ju$ lie in $\Delta$, and $f^j(h(u))=h(\lambda^ju)$ by induction. For $j=q_k$ we get $h(\lambda^{q_k}u)=h(u)$, so $\lambda^{q_k}u=u$ and $\lambda^{q_k}=1$. This is impossible for an irrational $\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+refutes: ana.conformal.false-siegel
+parts:
+- id: the-example
+  title: The example
+- id: the-number-is-irrational-and-close-to-fractions
+  title: The number is irrational and close to fractions
+- id: periodic-points-near-zero
+  title: Periodic points near zero
+- id: no-linearisation
+  title: No linearisation

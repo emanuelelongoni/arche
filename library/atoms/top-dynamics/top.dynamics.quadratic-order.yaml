@@ -1,0 +1,38 @@
+id: top.dynamics.quadratic-order
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The quadratic family is ordered by its kneading sequences
+gist: As the parameter grows, the kneading sequence never moves back, so periodic orbits are born and never destroyed.
+body: |-
+  For $0<a\le4$ let $q_a(x)=ax(1-x)$ on $[0,1]$, with the kneading sequence $K(q_a)$ and the order $\prec$ of [[top.dynamics.kneading]].
+
+  (a) If $a<b$, then $K(q_a)=K(q_b)$ or $K(q_a)\prec K(q_b)$.
+
+  (b) For each $n\ge1$ the number of the points $x\in[0,1]$ with $q_a^n(x)=x$ does not decrease if $a$ increases.
+
+  (c) The entropy $h(q_a)$ does not decrease if $a$ increases.
+
+  *What is quoted*
+
+  The theorem is due to Milnor and Thurston, and to Douady, Hubbard and Sullivan. We quote it without proof. The proofs leave the real line. One of them uses that $q_a$ is conjugate to $z\mapsto z^2+c$ with $c=\frac a2-\frac{a^2}4$, and that two such maps with the same finite kneading sequence $\ldots C$ have the same $c$. For families of maps that are not polynomials the statement can fail.
+
+  *What can be seen by hand*
+
+  The first cases are proved in [[top.dynamics.kneading]]: as $a$ grows from $0$ to $4$, the kneading sequences $L^\infty$, $C$, $R^\infty$, $RC$, $RLC$ and $RL^\infty$ occur in this order.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.kneading
+  capability: read
+  reason: Use the kneading sequence and the order of the sequences.
+- atom: top.dynamics.entropy
+  capability: read
+  reason: Use the entropy of an interval map.
+parts:
+- id: what-is-quoted
+  title: What is quoted
+- id: what-can-be-seen-by-hand
+  title: What can be seen by hand

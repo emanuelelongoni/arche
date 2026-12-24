@@ -3,8 +3,8 @@ kind: proof
 cluster: geo-rigidity
 status: draft
 title: Count the changes of sign around the vertices
-gist: A stress would change its sign at least four times around each vertex, and there are not enough faces for
-  so many changes.
+gist: A stress would change its sign at least four times around each vertex at which it is not zero, and the convex
+  hull of these vertices has not enough faces for so many changes.
 body: |-
   *The idea*
 
@@ -32,7 +32,7 @@ body: |-
 
   *Remarks*
 
-  If a facet has more than three sides, the framework is flexible, because then $E<3V-6$. A cube made of twelve rods collapses. It becomes rigid if one diagonal is added in each face. We quote this without proof.
+  If a facet has more than three sides, then $E<3V-6$, and there is an infinitesimal motion that is not trivial. In general this does not mean that the framework can really move, as [[geo.rigidity.eg-flat-triangle]] shows. Here it can. By the third step the only stress is $0$. So the derivative of the map that sends the positions of the $V$ joints to the squares of the $E$ lengths is surjective. By [[ana.contract.implicit-function]] the positions near the given one with the same lengths depend on $3V-E$ free parameters. This is more than $6$, and the positions that arise by moving the whole space have only $6$ parameters. For example, a cube made of twelve rods collapses. It becomes rigid if one diagonal is added in each face. We quote this last fact without proof.
 
   Cauchy proved in 1813 a theorem about finite changes. Two convex polyhedra whose faces are congruent and put together in the same way are congruent. The count of changes of sign is taken from his proof.
 source:

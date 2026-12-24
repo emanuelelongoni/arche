@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* If the rows of $R(G,p)$ are linearly independent, then $i_G(W)\le2|W|-3$ for all sets $W$ of at least two vertices. The rows that belong to edges inside $W$ are, up to columns of zeros, the rows of the matrix of a framework with the joints $W$. They are independent, so by the first step their number is at most $2|W|-3$.
 
-  *Step 3.* If the rows of $R(G,q)$ are linearly independent for some $q$, then there is a $p$ such that the rows of $R(G,p)$ are linearly independent, any two joints are at different places, and no three joints are on a line. By [[lin.rank.minors]] some determinant formed with all rows and as many columns of $R(G,q)$ is not $0$. This determinant is a polynomial $F_1$ in the coordinates of the joints, and $F_1\ne0$. For three vertices $x,y,z$ the determinant of $p(y)-p(x)$ and $p(z)-p(x)$ is a polynomial that is not $0$, and for two vertices $x,y$ the difference of their first coordinates is one too. The product of $F_1$ and all these polynomials is not the zero polynomial. So it is not $0$ at some point $p$.
+  *Step 3.* If the rows of $R(G,q)$ are linearly independent for some $q$, then there is a $p$ such that the rows of $R(G,p)$ are linearly independent, any two joints are at different places, and no three joints are on a line. By [[lin.rank.minors]] some determinant formed with all rows and as many columns of $R(G,q)$ is not $0$. This determinant is a polynomial $F_1$ in the coordinates of the joints, and $F_1\ne0$. For three vertices $x,y,z$ the determinant of $p(y)-p(x)$ and $p(z)-p(x)$ is a polynomial that is not $0$, and for two vertices $x,y$ the difference of their first coordinates is one too. The product of $F_1$ and all these polynomials is not the zero polynomial. By [[ring.poly.grid]] it is not $0$ at some point $p$.
 
   *Step 4.* Let $G$ arise from $G'$ by the first move, and let $p'$ be a position with linearly independent rows of $R(G',p')$ and $p'(a)\ne p'(b)$; if $z$ is placed outside the line through $p'(a)$ and $p'(b)$, the rows of $R(G,p)$ are linearly independent. Let $\omega$ be a stress of $(G,p)$. The balance at $z$ is $\omega_{za}(p(z)-p(a))+\omega_{zb}(p(z)-p(b))=0$. The two vectors are linearly independent, so $\omega_{za}=\omega_{zb}=0$. So $\omega$ is a stress of $(G',p')$, and this is $0$.
 
@@ -26,7 +26,7 @@ body: |-
 
   *Step 6.* For every Laman graph $G$ there is a $p$ such that the rows of $R(G,p)$ are linearly independent. We use induction along the construction in [[geo.rigidity.henneberg]]. For two vertices and one edge take two different points. Suppose that $G$ arises from $G'$ by a move and that the claim holds for $G'$. By the third step there is a position for $G'$ that satisfies the conditions of the fourth and the fifth step. Apply the one that belongs to the move.
 
-  *Step 7.* The statements (a), (b) and (c) are equivalent. Let (a) hold. By the first step the rank is $2n-3$. Choose $2n-3$ linearly independent rows. The graph with all vertices and the edges that belong to these rows is a Laman graph by the second step. This is (b). Let (b) hold. By the sixth step there is a $p$ for which the rows of $R(G,p)$ that belong to the edges of the Laman graph are linearly independent. By [[lin.rank.minors]] there are $2n-3$ columns such that the determinant $F$ of this part of the matrix is not $0$ at $p$. It is a polynomial with integer coefficients in the coordinates of the joints, and $F\ne0$. Wherever $F$ is not $0$, the rank is at least $2n-3$, and by the first step the framework is infinitesimally rigid. This is (c). A polynomial $F\ne0$ is not $0$ at some point, so (c) implies (a). $\blacksquare$
+  *Step 7.* The statements (a), (b) and (c) are equivalent. Let (a) hold. By the first step the rank is $2n-3$. Choose $2n-3$ linearly independent rows. The graph with all vertices and the edges that belong to these rows is a Laman graph by the second step. This is (b). Let (b) hold. By the sixth step there is a $p$ for which the rows of $R(G,p)$ that belong to the edges of the Laman graph are linearly independent. By [[lin.rank.minors]] there are $2n-3$ columns such that the determinant $F$ of this part of the matrix is not $0$ at $p$. It is a polynomial with integer coefficients in the coordinates of the joints, and $F\ne0$. Wherever $F$ is not $0$, the rank is at least $2n-3$, and by the first step the framework is infinitesimally rigid. This is (c). By [[ring.poly.grid]] a polynomial $F\ne0$ is not $0$ at some point, so (c) implies (a). $\blacksquare$
 
   *Remarks*
 
@@ -46,6 +46,9 @@ requires:
 - atom: lin.rank.minors
   capability: apply
   reason: Express the rank by a determinant, which is a polynomial in the coordinates.
+- atom: ring.poly.grid
+  capability: apply
+  reason: Find a position at which a polynomial that is not zero does not vanish.
 parts:
 - id: idea
   title: The idea

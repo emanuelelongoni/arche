@@ -174,6 +174,28 @@ lemma crossing : ∃ X, X ∈ openSegment ℝ (A t) (turn (B t)) ∧
   rw [mem_singleton_iff, ← hy, hq, hp]
 end
 
+/-- Each corner moves continuously for `1 < t < 2`. -/
+lemma cornerContinuousOn (v : Fin 3 × Bool) : ContinuousOn (fun t => corner t v) (Ioo 1 2) := by
+  have t0 : ∀ t ∈ Ioo (1 : ℝ) 2, t ≠ 0 := fun t ht => by linarith [ht.1]
+  have t2 : ∀ t ∈ Ioo (1 : ℝ) 2, 2 * t ≠ 0 := fun t ht => mul_ne_zero two_ne_zero (t0 t ht)
+  have sq0 : ∀ t ∈ Ioo (1 : ℝ) 2, t ^ 2 ≠ 0 := fun t ht => pow_ne_zero 2 (t0 t ht)
+  have hr : Continuous r := by unfold r; fun_prop
+  have hs : Continuous s := by unfold s; fun_prop
+  have hc : ContinuousOn c (Ioo 1 2) := by unfold c; fun_prop (disch := assumption)
+  have ht : Continuous turn := by unfold turn; fun_prop
+  have hA : ContinuousOn A (Ioo 1 2) := by
+    refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.mpr fun i => ?_)
+    fin_cases i <;> simp <;> fun_prop (disch := assumption)
+  have hB : ContinuousOn B (Ioo 1 2) := by
+    refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.mpr fun i => ?_)
+    fin_cases i <;> simp <;> fun_prop (disch := assumption)
+  have hC : ContinuousOn C (Ioo 1 2) := by
+    refine (PiLp.continuous_toLp 2 _).comp_continuousOn (continuousOn_pi.mpr fun i => ?_)
+    fin_cases i <;> simp <;> fun_prop (disch := assumption)
+  obtain ⟨i, e⟩ := v
+  fin_cases i <;> cases e
+  exacts [hA, ht.comp_continuousOn hA, hB, ht.comp_continuousOn hB, hC, ht.comp_continuousOn hC]
+
 /-- Step 3: the distance `AA'` decreases strictly, with the limits `√8 + √3` and `√5`. -/
 lemma shape : StrictAntiOn (fun t => dist (A t) (turn (A t))) (Ioo 1 2) ∧
     Tendsto (fun t => dist (A t) (turn (A t))) (𝓝[Ioo 1 2] 1) (𝓝 (√8 + √3)) ∧
@@ -199,7 +221,7 @@ lemma shape : StrictAntiOn (fun t => dist (A t) (turn (A t))) (Ioo 1 2) ∧
 /-- geo.rigidity.bricard.proof. The first four parts are (a): there are twelve edges, two of
 them have the length `2` and the other ten the length `3`, and a face with the corners
 `A` or `A'`, `B` or `B'`, `C` or `C'` has the sides `2, 3, 3` or `3, 3, 3`, four times each.
-Then follow (b) and (c). -/
+Then follow the continuity of the motion of each corner, (b) and (c). -/
 theorem bricard :
     edges.card = 12 ∧
     (∀ v w, s(v, w) ∈ edges ↔ v.1 ≠ w.1) ∧
@@ -212,6 +234,7 @@ theorem bricard :
       dist (corner t (1, f)) (corner t (2, g)) = 3) ∧
     ((Finset.univ.filter fun p : Bool × Bool × Bool => p.1 = p.2.1).card = 4 ∧
       (Finset.univ.filter fun p : Bool × Bool × Bool => p.1 ≠ p.2.1).card = 4) ∧
+    (∀ v, ContinuousOn (fun t => corner t v) (Ioo 1 2)) ∧
     (StrictAntiOn (fun t => dist (corner t (0, false)) (corner t (0, true))) (Ioo 1 2) ∧
       Tendsto (fun t => dist (corner t (0, false)) (corner t (0, true)))
         (𝓝[Ioo 1 2] 1) (𝓝 (√8 + √3)) ∧
@@ -234,7 +257,7 @@ theorem bricard :
       rw [← turnDist, turnTurn]
     cases e <;> cases f <;> cases g <;>
       simp [corner, flip, turnTurn, d1, d2, d3, d4, d5, d6]
-  refine ⟨by decide, mem, ?_, faces, ⟨by decide, by decide⟩, shape,
+  refine ⟨by decide, mem, ?_, faces, ⟨by decide, by decide⟩, cornerContinuousOn, shape,
     fun t h1 h2 => ⟨cornerInjective h1 h2, crossing h1 h2⟩⟩
   intro t h1 h2 v w h
   have ne := (mem v w).mp h

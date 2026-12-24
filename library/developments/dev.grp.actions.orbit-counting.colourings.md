@@ -15,7 +15,7 @@ assumes:
 
 Write the numbers from $1$ to $6$ on the faces of a cube, each number once. How many different dice can you make? Two dice are the same if one can be turned so that it looks like the other.
 
-There are $6! = 720$ ways to write the numbers on a cube that is held fixed. And a cube can be turned in $24$ ways. All these turns make a numbered cube look different. So each die has been counted $24$ times, and there are $720/24 = 30$ dice.
+There are $6! = 720$ ways to write the numbers on a cube that is held fixed. And a cube can be turned in $24$ ways: each of the $6$ faces can come to the top, and then each of $4$ faces to the front. All these turns make a numbered cube look different. So each die has been counted $24$ times, and there are $720/24 = 30$ dice.
 
 Now paint the faces of a cube black or white. There are $2^6 = 64$ ways to do it on a fixed cube.
 
@@ -34,15 +34,12 @@ Let a finite group $G$ act on a finite set $X$, for instance on the faces of a c
 The number of orbits is the average, over all $g$ in $G$, of the number of colourings that $g$ leaves unchanged. So we need this number for each $g$.
 
 :::pause
-Six beads lie on a ring. Turn the ring by two places. Which colourings look the same afterwards?
+Six beads lie on a ring, numbered $0$ to $5$. Turn the ring by two places. Which colourings look the same afterwards?
 +++
 Each bead must have the colour of the bead two places before it. If one goes on from bead to bead in this way, one comes back after three steps. So beads $0$, $2$, $4$ must have one colour, and beads $1$, $3$, $5$ must have one colour. With $k$ colours there are $k^2$ such colourings.
 :::
 
-A permutation divides the points into [cycles][^cycles]. A point that does not move is a cycle by itself. Let $c(g)$ be the number of cycles of $g$ on $X$, all of them counted.
-
-[^cycles]: ![cycles]
-  A ring of six beads, turned by one, two and three places. Each kind of dot is one cycle.
+A permutation divides the points into *cycles*. A point that does not move is a cycle by itself. Let $c(g)$ be the number of cycles of $g$ on $X$, all of them counted.
 
 :::atom grp.actions.colouring-count | One colour for each cycle
 Let a finite group $G$ act on a finite set $X$, and let there be $k$ colours.
@@ -58,7 +55,10 @@ The colouring is unchanged exactly when $g \cdot x$ has the same colour as $x$, 
 So one chooses a colour for each cycle, and the choices do not depend on each other. That makes $k^{c(g)}$ colourings. The second part is the average.
 :::
 
-So only the number of cycles matters. All that follows is counting cycles.
+So for the total number it matters only [how many cycles][^cycles] each symmetry has.
+
+[^cycles]: ![cycles]
+  A ring of six beads, turned by one, two and three places. In each ring, dots of one kind form a cycle.
 
 The number of colourings up to symmetry is a polynomial in $k$. Its highest term comes from the elements that move no point.
 
@@ -72,7 +72,7 @@ There are twelve beads. How many cycles has the turn by $8$ places, and how long
 From $0$ one goes to $8$, to $16 = 4$, and then to $12 = 0$. So this cycle has three beads. From every other bead it is the same, only shifted. So there are $12/3 = 4$ cycles.
 :::
 
-In general all cycles of a turn are equally long, and the length is the order $d$ of the turn. So there are $n/d$ cycles. And how many of the $n$ turns have the order $d$? The turns form a cyclic group. For each divisor $d$ of $n$ it has $\varphi(d)$ elements of order $d$. Here $\varphi(d)$ is Euler's function, the number of integers from $1$ to $d$ that have no common divisor with $d$ except $1$.
+In general all cycles of a turn are equally long, and the length is the order $d$ of the turn. So there are $n/d$ cycles. And how many of the $n$ turns have the order $d$? The turns form a cyclic group. For each divisor $d$ of $n$ it has $\varphi(d)$ elements of order $d$: the turns by $\frac nd \cdot a$ places, where $1 \le a \le d$ and $a$ has no common divisor with $d$ except $1$. Here $\varphi(d)$ is Euler's function, the number of integers from $1$ to $d$ that have no common divisor with $d$ except $1$.
 
 :::atom grp.actions.necklace-count | The number of necklaces
 The number of necklaces with $n$ beads in $k$ colours is
@@ -96,17 +96,17 @@ The formula for a prime says something else on the side. The number of necklaces
 
 ## Bracelets
 
-A *bracelet* may be turned over as well. So the group now consists of the $n$ turns and $n$ reflections.
+A *bracelet* may be turned over as well. Let $n \ge 3$. The group now consists of the $n$ turns and $n$ reflections.
 
-A reflection exchanges beads in pairs and leaves some where they are. So its cycles have length $2$ or $1$, and we only have to know how many beads stay.
+A reflection exchanges beads in pairs and may leave some where they are. So its cycles have length $2$ or $1$, and we only have to know how many beads stay.
 
 :::pause
 How many beads can lie on the axis of a reflection? Distinguish whether $n$ is odd or even.
 +++
-Let $n \ge 3$. If $n$ is odd, each axis goes through one bead and through the middle between the two beads opposite to it. So one bead stays. If $n$ is even, half of the axes go through two opposite beads, and the other half go between the beads. So two beads stay, or none.
+If $n$ is odd, each axis goes through one bead and through the middle between the two beads opposite to it. So one bead stays. If $n$ is even, half of the axes go through two opposite beads, and the other half go between the beads. So two beads stay, or none.
 :::
 
-So for odd $n$ each reflection has $1 + \frac{n - 1}{2} = \frac{n + 1}{2}$ cycles. For even $n$ half of them have $2 + \frac{n - 2}{2} = \frac{n}{2} + 1$ cycles, and the others have $\frac{n}{2}$. That is all one needs.
+So for odd $n$ each reflection has $1 + \frac{n - 1}{2} = \frac{n + 1}{2}$ cycles. For even $n$ half of them have $2 + \frac{n - 2}{2} = \frac{n}{2} + 1$ cycles, and the others have $\frac{n}{2}$. The turns leave $n \cdot N(n, k)$ colourings unchanged, all together. Add what the reflections leave unchanged, and divide by $2n$.
 
 :::atom grp.actions.bracelet-count | The number of bracelets
 Let $n \ge 3$. The number of bracelets with $n$ beads in $k$ colours is
@@ -121,7 +121,7 @@ Here is what this gives for two colours:
 | necklaces | $4$ | $6$ | $8$ | $14$ |
 | bracelets | $4$ | $6$ | $8$ | $13$ |
 
-For up to five beads nothing is gained by turning over. Every necklace can then be turned into its mirror image. With six beads there is one pair of necklaces that are [mirror images of each other][^mirror], and no turn carries one to the other.
+With two colours and up to five beads it changes nothing that one may turn the ring over. Every necklace can then be turned into its mirror image. With six beads in two colours there is one pair of necklaces that are [mirror images of each other][^mirror], and no turn carries one to the other.
 
 [^mirror]: ![mirror]
   Two necklaces with six beads that make only one bracelet.
@@ -147,7 +147,7 @@ How many cycles has each kind of turn on the six faces? Take a box in your hand.
 A quarter turn leaves two faces where they are and carries the other four round: $3$ cycles. The half turn about the same axis leaves two faces and exchanges the others in pairs: $4$ cycles. A turn about an axis through corners carries the three faces at each of the two corners round: $2$ cycles. A half turn about an axis through edges leaves no face where it is. It exchanges them in pairs: $3$ cycles.
 :::
 
-In the same way one finds the cycles on the corners and on the edges.
+In the same way one finds the cycles on the corners and on the edges. The last three columns of the table give the number of cycles.
 
 | turns | how many | faces | corners | edges |
 |---|---|---|---|---|
@@ -180,7 +180,7 @@ Can you find the ten by hand? It is a good test for the formula, and for you.
 And the dice? They fit in as well.
 
 :::atom grp.actions.distinct-colourings | All colours different
-Let $X$ have $n$ points, and suppose that only the identity of $G$ leaves every point where it is. Let $k \ge n$. The colourings that give different colours to different points fall into
+Let a finite group $G$ act on a set $X$ with $n$ points, and suppose that only the identity of $G$ leaves every point where it is. Let $k \ge n$. The colourings that give different colours to different points fall into
 
 $$\frac{k(k - 1) \cdots (k - n + 1)}{|G|}$$
 
@@ -200,6 +200,8 @@ Now let $g$ be a symmetry. A cycle of length $i$ that has a single colour contri
 :::atom grp.actions.polya-enumeration | Pólya's count
 Let a finite group $G$ act on a finite set $X$, and let there be the colours $1, \ldots, k$ with the variables $y_1, \ldots, y_k$. For each $g$ in $G$ take the product of the factors $y_1^i + \cdots + y_k^i$, one for each cycle of $g$, where $i$ is its length. The average of these products over $G$ is a polynomial. The coefficient of $y_1^{m_1} \cdots y_k^{m_k}$ in it is the number of colourings up to symmetry that use colour $j$ exactly $m_j$ times, for each $j$.
 :::
+
+The reason is the same as before. A symmetry does not change how often each colour is used. So one may take the average only over the colourings with the given numbers $m_1, \ldots, m_k$. And how many of these does $g$ leave unchanged? One chooses a colour for each cycle. So this is the coefficient of $y_1^{m_1} \cdots y_k^{m_k}$ in the product for $g$.
 
 If one puts $1$ for every variable, each factor becomes $k$, and we are back at the first count.
 
@@ -226,9 +228,9 @@ The term $b^3w^3$ occurs $20$ times in $(b + w)^6$. It does not occur in the sec
 
 ## Problems
 
-In the second problem the faces are coloured, and two colourings are the same if a turn of the cube carries one to the other. In the last one the beads are black or white. It asks you to look, to guess and then to prove. A *gap* is the number of white beads between a black bead and the next black one.
+In the second problem two colourings are the same if a turn of the cube carries one to the other. Its part (c) is our first question, and it helps with part (d). In the last problem the beads are black or white. For six beads you know the answer already. The problem asks you to look, to guess and then to prove. A *gap* is the number of white beads between a black bead and the next black one.
 
-::problem x.grp.actions.colourings.02
+::problem x.grp.actions.colourings.09
 
 ::problem x.grp.actions.colourings.07
 

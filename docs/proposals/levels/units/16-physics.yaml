@@ -1,0 +1,191 @@
+id: physics
+title: Mathematics of nature
+shape: 'A shore: the places where the other trees meet something that was not made by mathematicians.'
+treatises:
+  - id: motion
+    title: Motion
+    about: Paths that make something stationary.
+    inquiries:
+      - id: action
+        question: Why does a motion make its action stationary?
+        after:
+          - contraction
+          - symplectic
+        readings:
+          - id: what-equation-euler-lagrange-say
+            question: What does the equation of Euler and Lagrange say of a falling body?
+            role: spine
+            atoms:
+              - ana.variations.euler-lagrange
+              - ana.variations.brachistochrone
+              - ana.variations.chain
+              - ana.variations.jacobi
+          - id: what-phase-space
+            question: What is phase space?
+            role: spine
+            atoms:
+              - geo.mechanics.hamilton
+              - geo.mechanics.flow
+              - geo.mechanics.poisson
+              - geo.mechanics.squeezing
+            missing:
+              - kind: statement
+                what: The Legendre transform carries the Lagrangian equations to Hamilton's
+                why: Both sides are held and the passage is not.
+      - id: conserved
+        question: What stays constant while everything moves?
+        after:
+          - best-function
+        readings:
+          - id: why-symmetry-conserve-something
+            question: Why does a symmetry conserve something?
+            role: spine
+            atoms:
+              - ana.variations.noether
+              - ana.variations.energy
+              - geo.mechanics.poisson
+          - id: why-planets-move-on-ellipses
+            question: Why do planets move on ellipses?
+            role: spine
+            atoms:
+              - ana.ode.kepler
+              - geo.mechanics.velocity-circle
+              - geo.mechanics.virial
+              - geo.conics.focal
+          - id: how-coupled-things-oscillate
+            question: How do coupled things oscillate?
+            role: spine
+            atoms:
+              - geo.mechanics.oscillators
+              - geo.mechanics.rigid
+              - ana.ode.boundary
+  - id: quantum-t
+    title: Small things
+    about: Hilbert space as a place where things happen.
+    inquiries:
+      - id: measurement
+        question: What can a measurement find?
+        after:
+          - fourier-transform
+          - spectral-ana
+        readings:
+          - id: what-states-observables
+            question: What are states and observables?
+            role: spine
+            atoms:
+              - ana.quantum.uncertainty
+              - ana.quantum.kochen-specker
+              - lin.spectral.real-spectral
+              - ana.unbounded.spectral
+          - id: why-can-position-momentum-not
+            question: Why can position and momentum not both be sharp?
+            role: spine
+            atoms:
+              - ana.hilbert.uncertainty
+              - ring.noncomm.weyl
+              - ring.lie.wintner
+          - id: why-matter-not-collapse
+            question: Why does matter not collapse?
+            role: spine
+            atoms:
+              - ana.unbounded.hardy
+              - ana.unbounded.hydrogen
+              - ana.unbounded.kato-rellich
+      - id: entangled
+        question: What can two distant particles share?
+        readings:
+          - id: what-entanglement
+            question: What is entanglement?
+            role: spine
+            atoms:
+              - ana.quantum.schmidt
+              - ana.quantum.peres
+              - ana.quantum.kraus
+          - id: what-bell-s-inequality-exclude
+            question: What does Bell's inequality exclude?
+            role: spine
+            atoms:
+              - ana.quantum.bell
+              - ana.quantum.tsirelson
+          - id: what-can-done-with-shared
+            question: What can be done with a shared pair?
+            role: tangent
+            atoms:
+              - ana.quantum.no-cloning
+              - ana.quantum.teleportation
+      - id: spin
+        question: Why must a full turn sometimes be made twice?
+        readings:
+          - id: what-quaternions-know-about-rotation
+            question: What do quaternions know about rotation?
+            role: bridge
+            joins:
+              - rotations
+              - clifford
+            atoms:
+              - geo.quaternions.rotation
+              - geo.quaternions.four
+              - grp.linear.su2-covers-so3
+              - ring.clifford.spin
+              - ring.clifford.exceptional
+              - ring.clifford.dirac
+  - id: matter
+    title: Large numbers of things
+    about: Statistics and fields.
+    inquiries:
+      - id: heat
+        question: How does heat arise from motion that can be reversed?
+        readings:
+          - id: why-everything-come-back-yet
+            question: Why does everything come back and yet look as if it did not?
+            role: spine
+            atoms:
+              - ana.measure.recurrence
+              - prob.chains.kac
+              - prob.entropy.second-law
+          - id: what-temperature
+            question: What is a temperature?
+            role: spine
+            atoms:
+              - prob.entropy.gibbs
+              - prob.ising.curie-weiss
+              - prob.deviations.varadhan
+      - id: relativity
+        question: What follows if light has the same speed for everyone?
+        missing:
+          - kind: statement
+            what: The Lorentz group as the isometries of the form $t^2 - x^2 - y^2 - z^2$, its components, and its
+              double cover by $\mathrm{SL}_2(\mathbb{C})$
+            why: Forms, spinors and Möbius maps are held; the example that joins them is absent.
+          - kind: statement
+            what: Addition of velocities, time dilation and the reversed triangle inequality
+            why: The physical content.
+        readings:
+          - id: what-four-vectors-circles-spinors
+            question: What do four-vectors, circles and spinors share?
+            role: bridge
+            joins:
+              - circles
+              - clifford
+              - rotations
+              - quadratic
+            atoms:
+              - geo.inversion.moebius
+              - ring.clifford.spin
+              - grp.linear.su2-covers-so3
+              - lin.forms.inertia
+      - id: gauge
+        question: What is a force, if it is a way of comparing directions?
+        readings:
+          - id: what-parallel-transport-measure
+            question: What does parallel transport measure?
+            role: spine
+            atoms:
+              - geo.riemannian.parallel
+              - geo.riemannian.curvature
+              - top.bundles.cocycles
+            missing:
+              - kind: definition
+                what: A connection on a vector bundle, its curvature, and Maxwell's equations as $dF = 0$, $d{\star}F
+                  = J$
+                why: The question of the inquiry.

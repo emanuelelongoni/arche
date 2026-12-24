@@ -37,3 +37,5 @@ records of their proofs stale. No Lean source changed. Each new text was compare
   `import Arche` and without the imports from TauCeti, which it does not use. Exit code 0. Four records renewed.
 
 Run by Opus 5.6.
+- `tests/rail.lean`: compiled in the same way when the definitions of an inner product, of length and of orthogonal
+  vectors were written out. Exit code 0. One record renewed.

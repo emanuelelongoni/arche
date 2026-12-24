@@ -401,22 +401,79 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 
 ### What is the nearest point of a subspace?
 
-1. **How is the shadow of a vector computed?** 7 atoms.
-   - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
-2. **What does Gram and Schmidt's procedure give?** 4 atoms.
-   - *Needs, traced:* [What does a determinant say where one cannot divide?](#determinant) · [How is the shadow of a vector computed?](#nearest) · [What is the adjoint of an operator?](#spectral) · [What is the square root of a positive operator?](#spectral) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
-3. **Which solution is best when none exists?** 2 atoms.
-   - *Needs, traced:* [How is the shadow of a vector computed?](#nearest) · [Which axes does a map prefer?](#svd)
+A form that gives a number for two vectors decides what perpendicular means, and in finite dimension it is described by a matrix. If only the zero vector has the product zero with itself, every subspace of finite dimension and its perpendicular space together make up the whole. If the product of every nonzero vector with itself is positive, there are lengths too, and the foot of the perpendicular is the one nearest point. It can be computed from an orthonormal basis, and it gives the best answer to a system that has none.
+
+*What belongs here.* A reading belongs if it is about perpendicular vectors, lengths or nearest points in a vector space with a form. Operators and their adjoints belong with spectral. The classification of forms belongs with quadratic and symplectic, and nearest points in spaces of functions with hilbert.
+
+1. **What does a form say without lengths?** 2 atoms.
+   - *Answer:* Which vectors are perpendicular. On a space of finite dimension over any field, a bilinear form is given by a matrix, its values at pairs of basis vectors, and a change of basis multiplies this matrix on both sides. If nothing except zero is perpendicular to everything, a subspace and its perpendicular space have dimensions that add up to the whole. But the two may overlap, and a line may even be perpendicular to itself.
+   - *Opening:* Multiply lists of zeros and ones entry by entry and add, with $1+1=0$. The list $(1,1)$ has the product zero with itself. What does perpendicular mean here, and what can still be proved?
+   - *Afterwards the reader can* write a form as a matrix, and change the basis
+   - *Afterwards the reader can* find the space perpendicular to a given one, and predict its dimension
+   - *Afterwards the reader can* decide whether a subspace and its perpendicular space make up the whole
+   - *Afterwards the reader can* give a nondegenerate form and a line that is its own perpendicular space
+   - *Needs* [Why is the row rank the column rank?](#rank): A table has as many independent rows as columns.
+   - *Helped by* [What does a subspace become among the measurements?](#dual): A nondegenerate form turns each vector into a linear map to the numbers, a measurement.
+   - *Leads to* [How is a form made diagonal?](#quadratic): A symmetric form has a basis of vectors that are perpendicular to each other, if $1+1\ne0$.
+   - *Leads to* [Why are there only even dimensions?](#symplectic): If every vector is perpendicular to itself and only zero is perpendicular to everything, there is a basis whose vectors come in pairs.
+   - *Leads to* [What does a subspace become among the measurements?](#dual): The perpendicular space is the space of measurements that are zero on the subspace, carried back by the form. This is a theorem and an example of duality.
+   - *For the writer:* The picture shows the hyperbola $xy=1$ with the two axes, each perpendicular to itself for its form. The idea of duality is met here: taking the perpendicular space reverses inclusions, and doing it twice gives the subspace back, if the form is nondegenerate and the dimension finite. The page explains the sign $\oplus$. Problem x.lin.nearest.self-perpendicular belongs here and leads to codes that correct errors.
+2. **What does positivity add?** 3 atoms.
+   - *Answer:* Lengths. If the product of every nonzero vector with itself is positive, its square root behaves like a length: it obeys the triangle inequality, because the product of two vectors is at most the product of their lengths. The lengths know the whole product. Over the complex numbers the product must be conjugated in one place, or it could not be positive. Not every notion of length comes from such a product.
+   - *Opening:* The numbers $x$, $y$, $z$ satisfy $x^2+y^2+z^2=1$. How large can $x+2y+2z$ be? The answer is 3, and one line proves it once the sum is read as a product of two vectors.
+   - *Afterwards the reader can* prove bounds for sums by reading them as inner products, and say when they are reached
+   - *Afterwards the reader can* compute an inner product from lengths alone
+   - *Afterwards the reader can* show with one parallelogram that a length does not come from an inner product
+   - *Afterwards the reader can* bound the trace of a matrix by the sum of the squares of its entries
+   - *Needs* [What does a form say without lengths?](#nearest): Symmetric bilinear forms.
+   - *Leads to* [How is a product of sums bounded?](analysis.md#inequalities-ana): The inequality for lists of real numbers, with other proofs and with other exponents.
+   - *Leads to* [When does repeating a step lead to a solution?](analysis.md#contraction): The distance of two vectors obeys the triangle inequality, so an inner product space is a metric space. The theorem there also needs that there are no gaps, which holds in finite dimension.
+   - *For the writer:* The picture shows a parallelogram with its two diagonals, once for the usual length and once for the larger coordinate. The page says which argument is linear, since authors differ. Part (c) of the problem on traces, x.lin.nearest.traces, belongs here, and part (b) waits for the next page.
+3. **How is the shadow of a vector computed?** 1 atoms.
+   - *Answer:* Add the parts along the vectors of an orthonormal basis of the subspace. What remains is perpendicular to the subspace, and by the theorem of Pythagoras every other point is farther away. This needs a basis of finite size for the subspace only, and the whole space may be as large as one likes. For a subspace of infinite dimension there may be no nearest point.
+   - *Opening:* Light falls straight down on a table, and a stick has a shadow. The end of the shadow is the point of the table nearest to the end of the stick. How is it computed from the coordinates?
+   - *Afterwards the reader can* compute the nearest point of a line, and of a subspace with a given orthonormal basis
+   - *Afterwards the reader can* prove that a point is nearest by checking finitely many products, for example a symmetric matrix
+   - *Afterwards the reader can* recognise an orthogonal projection $P$ by the equations $P^2=P$ and $\langle Pv,w\rangle=\langle v,Pw\rangle$
+   - *Afterwards the reader can* give a subspace without a nearest point, and say which step of the proof fails
+   - *Needs* [What does positivity add?](#nearest): Lengths and the theorem of Pythagoras.
+   - *Needs* [What does one equation tell about an operator?](#annihilate): The equation $P^2=P$ describes the projections.
+   - *Leads to* [Which operators are almost finite?](analysis.md#compact-operators): With a condition on the subspace and on the space the theorem holds in infinite dimension.
+   - *Leads to* [What is a martingale?](probability.md#fair-games): The guess of a random number from partial knowledge with the least average square of the error is the nearest point in a space of random numbers.
+   - *For the writer:* The picture is the triangle with the vector, its shadow and the difference, and a second point of the subspace with its longer distance. The page proves the converse of (c) in a line, since $\langle v-Pv,Pw\rangle=\langle Pv-P^2v,w\rangle=0$, and says that the next page finds an orthonormal basis for every subspace of finite dimension. The form that sees only $v_1-2v_2$ shows that without positivity for all nonzero vectors a nearest point may exist and not be unique.
+4. **What does the procedure of Gram and Schmidt give?** 3 atoms.
+   - *Answer:* An orthonormal basis, and with it all that was assumed so far. From each new vector subtract its shadow on the span of the earlier ones. If something is left, it is perpendicular to them, and divided by its length it is the next basis vector. The lengths of what is left multiply to a volume. So the determinant is at most the product of the lengths of its columns.
+   - *Opening:* Which line $a+bx$ is nearest to the parabola $x^2$ between $-1$ and $1$, if the square of the difference is averaged? The answer is a horizontal line, and finding it is one step of a procedure that uses only inner products, subtraction and division, and a square root when lengths are made 1.
+   - *Afterwards the reader can* make an orthonormal basis from a finite basis, or from one that is listed as a sequence, also in a space of polynomials
+   - *Afterwards the reader can* extend an orthonormal list to an orthonormal basis
+   - *Afterwards the reader can* find the best approximation of a polynomial by polynomials of smaller degree
+   - *Afterwards the reader can* decide by one determinant of products whether vectors are independent
+   - *Needs* [How is the shadow of a vector computed?](#nearest): What is subtracted in each step.
+   - *Needs* [Why are all volumes multiples of one?](#determinant): Adding a multiple of one column to another does not change a determinant.
+   - *Leads to* [Which axes does a map prefer?](#svd): The best orthonormal bases for a given map.
+   - *Leads to* [How is a large system solved by walking downhill?](#numerics): The procedure written as a factorisation of matrices.
+   - *For the writer:* The picture shows a slanted box in the plane and the rectangle of the same area that is left when the shadow is subtracted. The page proves the statement on products for independent vectors in one line: if a combination of them is perpendicular to all of them, it is perpendicular to itself. Conversely a relation between the vectors is a relation between the rows. The page explains the conjugate transpose $A^*$: transpose and conjugate every entry, so that $A^*A$ holds the products of the columns.
+5. **Which solution is best when none exists?** 2 atoms.
+   - *Answer:* The one whose image is nearest to the given right side. The images fill a subspace, so the nearest one is the foot of a perpendicular, and the condition to be perpendicular to all columns is again a system of linear equations, one that always has a solution. If there are several best solutions, one of them is shortest, and a single matrix finds it for every right side.
+   - *Opening:* Three points are measured, and they do not lie on a line. Which line fits them best?
+   - *Afterwards the reader can* fit a line, or any combination of given functions, to measured points
+   - *Afterwards the reader can* write down and solve the normal equations, and say when the solution is unique
+   - *Afterwards the reader can* recognise the matrix that gives the shortest best solution
+   - *Needs* [How is the shadow of a vector computed?](#nearest): The foot of the perpendicular.
+   - *Needs* [What does the procedure of Gram and Schmidt give?](#nearest): Every subspace of finite dimension has an orthonormal basis.
+   - *Leads to* [Which axes does a map prefer?](#svd): The same matrix, read from the axes that the map prefers.
+   - *For the writer:* The picture shows the three points with the best line and the three vertical errors, beside the same errors as one vector perpendicular to two columns. The page recalls $A^*$ and proves the one equation it uses, $\langle Ay,z\rangle=\langle y,A^*z\rangle$. The solution is unique exactly when the columns are independent, since two solutions differ by a vector of the kernel. The other proof about the pseudo-inverse needs the axes of the next inquiry but one, so the page takes the one by projections.
 
 <a id="spectral"></a>
 
 ### Which operators have perpendicular eigenvectors?
 
 1. **What is the adjoint of an operator?** 7 atoms.
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](#nearest)
 2. **Why has a symmetric matrix an orthonormal basis of eigenvectors?** 8 atoms.
    - *Needs, traced:* [What is the adjoint of an operator?](#spectral)
 3. **What does an orthogonal map look like?** 4 atoms.
-   - *Needs, traced:* [What may a map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [How is the shadow of a vector computed?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
+   - *Needs, traced:* [What may a map do on a basis?](#basis) · [Why are characters orthogonal?](groups.md#characters) · [What does equal dimension buy?](#dimension) · [How many invertible matrices are there?](groups.md#gl) · [What does the procedure of Gram and Schmidt give?](#nearest) · [Which finite groups turn a sphere?](groups.md#rotations) · [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 4. **What is the square root of a positive operator?** 3 atoms.
    - *Needs, traced:* [Why has a symmetric matrix an orthonormal basis of eigenvectors?](#spectral)
 
@@ -425,7 +482,7 @@ What an inner product adds: a nearest point, an adjoint, a spectrum.
 ### What does a linear map do to the unit sphere?
 
 1. **Which axes does a map prefer?** 4 atoms.
-   - *Needs, traced:* [How is the shadow of a vector computed?](#nearest) · [How does an extremal principle find an eigenvalue?](#perturb) · [What is the square root of a positive operator?](#spectral)
+   - *Needs, traced:* [What does the procedure of Gram and Schmidt give?](#nearest) · [How does an extremal principle find an eigenvalue?](#perturb) · [What is the square root of a positive operator?](#spectral)
 2. **How well can a matrix be compressed?** 10 atoms.
 
 <a id="perturb"></a>
@@ -542,6 +599,6 @@ Linear algebra over an ordered field.
 1. **How are errors enlarged?** 2 atoms.
    - *Needs, traced:* [Which axes does a map prefer?](#svd)
 2. **How can eigenvalues be found at all?** 2 atoms.
-   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [How is the shadow of a vector computed?](#nearest)
+   - *Needs, traced:* [What do the powers of a matrix do in the long run?](#exponential) · [When is there a basis of eigenvectors?](#invariant) · [What does the procedure of Gram and Schmidt give?](#nearest)
 3. **How is a large system solved by walking downhill?** 3 atoms.
    - *Needs, traced:* [What does the slope promise?](analysis.md#optimise) · [Where should one sample a function?](analysis.md#orthogonal-polys)

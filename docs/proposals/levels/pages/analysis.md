@@ -369,7 +369,7 @@ Linear algebra with limits.
 ### Which operators on a Hilbert space have enough eigenvectors?
 
 1. **Which operators are almost finite?** 4 atoms.
-   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [How is the shadow of a vector computed?](linear.md#nearest)
+   - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [May one integrate in either order?](#limit-integral) · [What does the procedure of Gram and Schmidt give?](linear.md#nearest)
 2. **What can be known about an operator by counting solutions?** 5 atoms.
    - *Needs, traced:* [Are there enough continuous linear measurements?](#banach) · [Which operators are almost finite?](#compact-operators) · [What does an invertible derivative give?](#implicit)
 3. **What does the index count?** *(tangent)* 6 atoms.

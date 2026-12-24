@@ -4,22 +4,22 @@
 
 | Level | Unit | Here |
 |---|---|---:|
-| 0 | Atom | 5,339 statements used, 189 atoms [still to be written](pages/atoms-to-write.md) |
-| 1 | Reading: one question, answered on a page | 1,210, of which 40 are written |
+| 0 | Atom | 5,351 statements used, 188 atoms [still to be written](pages/atoms-to-write.md) |
+| 1 | Reading: one question, answered on a page | 1,214, of which 40 are written |
 | 2 | Inquiry: a few readings round one question | 365 |
 | 3 | Treatise: inquiries that belong together | 86 |
 | 4 | Tree: a field with its own shape | 16 |
 | 5 | [Arc](pages/arcs.md): one idea carried through several trees | 14 |
 | 6 | [Atlas](pages/arcs.md#the-seven-turns-of-the-atlas): all the trees, and seven questions that turn them | 1 |
 
-Of the 1,210 readings, 1,083 have every atom written, on this branch or on an open pull request. 1,013 stand on the spine of their inquiry, 141 are tangents and 56 are bridges, which hold atoms of several inquiries on purpose.
+Of the 1,214 readings, 1,088 have every atom written, on this branch or on an open pull request. 1,014 stand on the spine of their inquiry, 144 are tangents and 56 are bridges, which hold atoms of several inquiries on purpose.
 
 ## Outline and design
 
 An inquiry stands here in one of two states.
 
 - **An outline** is a question with readings under it, and a reading is a question with a list of statements. It lives in `units/`. It says that a place is wanted. It is not enough to write from.
-- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6. GPT-6.3 Astra has reviewed them, and they were corrected after it.
+- **A design** says what the inquiry teaches and what each page does. It lives in a file of its own, `designs/<inquiry>.yaml`, and `units/` keeps only its place. Nothing is written before its inquiry is designed and the design has been reviewed. [Why is something counted the same number of times over every point?](designs/fibres.yaml) is the model. The fifteen inquiries that already hold readings are designed, all by Opus 5.6. GPT-6.3 Astra has reviewed them, and they were corrected after it. The four inquiries of [First words](pages/groups.md#first-words) are designed too, because the first page on cosets builds on them. Those four wait for a review.
 
 A designed inquiry has a `title` of a few words, an `answer`, and says what `belongs` to it. Each of its readings has:
 
@@ -51,7 +51,7 @@ A statement may stand in several readings. Its home is the first reading on a sp
 
 | Tree | Treatises | Inquiries | Readings | Atoms to write |
 |---|---:|---:|---:|---:|
-| [Groups](pages/groups.md) | 14 | 61 | 286 | 43 |
+| [Groups](pages/groups.md) | 14 | 61 | 290 | 42 |
 | [Linear algebra](pages/linear.md) | 7 | 25 | 67 | 13 |
 | [Rings](pages/rings.md) | 6 | 27 | 98 | 14 |
 | [Fields](pages/fields.md) | 5 | 14 | 48 | 13 |
@@ -82,15 +82,15 @@ The first draft went from the atoms upwards. Then each level was used to correct
 
 ## The order of building
 
-The owner chose on 24 December to complete the inquiries that already hold readings before new fields are opened. Whole inquiries show whether the form works, and its mistakes are cheap to correct while there are 89 readings. After that the sizes follow the ruling that work grows three to five times after each success.
+The owner chose on 24 December to complete the inquiries that already hold readings before new fields are opened. Whole inquiries show whether the form works, and its mistakes are cheap to correct while there are 90 readings. After that the sizes follow the ruling that work grows three to five times after each success.
 
 | Iteration | Adds | Readings in all | Atoms it needs first |
 |---|---|---:|---:|
 | 1 | The seven readings already proposed | 7 | 0 |
-| 2 | The fifteen inquiries that already hold readings, complete. 40 of the 89 readings are written, 22 of them in the old form | 89 | 3 |
-| 3 | The first arc from end to end, with inquiries on pieces and averages | 134 | 6 |
-| 4 | The rest of seventeen treatises, the first level 3 units | 315 | 21 |
-| 5 and later | Everything else | 1,210 | 159 |
+| 2 | The fifteen inquiries that already hold readings, complete. 40 of the 90 readings are written, 22 of them in the old form | 90 | 3 |
+| 3 | The first arc from end to end, with inquiries on pieces and averages | 135 | 6 |
+| 4 | The rest of seventeen treatises, the first level 3 units | 319 | 20 |
+| 5 and later | Everything else | 1,214 | 159 |
 
 The seven readings of iteration 1 belong to inquiries that iteration 2 completes, and are counted there. Iterations 3 and later are outlines, and will be drawn again when iteration 2 has been studied.
 

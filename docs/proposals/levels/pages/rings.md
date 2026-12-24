@@ -17,7 +17,7 @@ The trunk: rings one can compute in.
    - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings)
 3. **What rings do sequences form?** 11 atoms.
 4. **What does a one-sided inverse allow?** 11 atoms.
-   - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings)
+   - *Needs, traced:* [Which laws survive in matrices, functions and residues?](#first-rings) · [What do adding, shuffling and turning have in common?](groups.md#group-laws)
 5. **What is the characteristic?** 10 atoms.
 6. **What does a finite ring know by counting?** 9 atoms.
 7. **What can be said from one side only?** *(tangent)* 8 atoms.

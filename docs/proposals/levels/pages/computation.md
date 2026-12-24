@@ -68,7 +68,7 @@ Good methods and the proofs that there are no better ones.
 ### Does tossing coins help a machine?
 
 1. **How can one test with chance?** 4 atoms.
-   - *Needs, traced:* [How is the cyclic structure of the units modulo n found?](groups.md#cyclic)
+   - *Needs, traced:* [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic)
 2. **What does a function with yes and no look like as waves?** 4 atoms.
    - *Needs, traced:* [How does entropy count?](probability.md#entropy) · [Why may expectations always be added?](probability.md#independence)
 3. **Which coordinates matter?** 4 atoms.

@@ -97,6 +97,31 @@ readings:
       grp.cosets.normal-intersections-and-joins: Part of the statement on intersections and products.
       grp.cosets.normal-lattice-modular: Dedekind's law for normal subgroups.
 
+  - id: one-way
+    question: Can a subgroup be conjugated into itself without filling itself?
+    role: tangent
+    answer: >-
+      Only in an infinite group. The elements $x$ with $xHx^{-1} \subseteq H$ are closed under products and contain
+      $e$, but not always inverses. If $x$ and $x^{-1}$ both pass, then $xHx^{-1} = H$. So the test on generators is
+      safe as soon as the set of generators contains the inverses.
+    opening: >-
+      The maps $t \mapsto 2^k t + b$ of the line, with $k$ an integer and $b$ a fraction whose denominator is a power
+      of two, form a group. Let $H$ be the translations by integers. Conjugate $H$ by doubling, and then by halving.
+      What becomes of it?
+    able:
+      - give a subgroup that is conjugated properly into itself
+      - decide which inclusion of cosets says that an element passes
+      - repair a normality test that looks at generators only
+    needs:
+      quotient-group/testing-normality: The test on generators.
+      group-laws/doing-and-undoing: The elements of a monoid that can be undone form a group.
+    atoms: [grp.cosets.one-way-sides, grp.cosets.one-way-monoid, grp.cosets.one-way-inverse, grp.cosets.one-way-generators, grp.cosets.one-way-units]
+    shows:
+      terms: [grp.cosets.one-way-test]
+      proofs: [grp.cosets.one-way-monoid.proof, grp.cosets.one-way-generators.proof]
+      examples: [grp.order.eg-conjugating-into-is-a-monoid]
+      refutes: [grp.order.false-conjugate-inside-is-equal]
+
   - id: lifting
     question: When may an argument pass from the quotient to the group?
     role: spine

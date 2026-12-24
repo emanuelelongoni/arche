@@ -29,7 +29,7 @@ Degrees, roots and what a drawing can reach.
 2. **Which lengths are out of reach?** 7 atoms.
    - *Needs, traced:* [How do degrees multiply?](#adjoin)
 3. **Which polygons can be drawn?** 3 atoms.
-   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [How is the cyclic structure of the units modulo n found?](groups.md#cyclic) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
+   - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible) · [Which lengths are out of reach?](#constructible) · [For which $n$ are the units modulo $n$ cyclic?](groups.md#cyclic) · [Why is nothing lost in either direction?](#galois) · [Which fields are made of roots of unity?](#kummer) · [How many subgroups of each order are there?](groups.md#p-groups)
 4. **What can one tool do alone?** *(tangent)* 5 atoms.
    - *Needs, traced:* [What does each stroke of the pencil solve?](#constructible)
 
@@ -117,7 +117,7 @@ Where one automorphism generates everything, and what continuity adds.
 ### Which finite fields are there, and how do they sit inside one another?
 
 1. **Why is there one field for every prime power?** 7 atoms.
-   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What is the characteristic?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings)
+   - *Needs, traced:* [How do degrees multiply?](#adjoin) · [What is the characteristic?](rings.md#first-rings) · [What does a finite ring know by counting?](rings.md#first-rings) · [Why does the order of an element divide the order of the group?](groups.md#order-of-element)
 2. **Which contains which?** 5 atoms.
    - *Needs, traced:* [Why is there one field for every prime power?](#finite-fields)
 3. **What do the orbits of Frobenius count?** 3 atoms.

@@ -1,0 +1,162 @@
+title: The laws of a group
+question: What do the laws of a group already force?
+answer: >-
+  A group is what one gets by collecting steps that can be undone. Three laws describe it: brackets may be moved, one
+  element changes nothing, and every element has an inverse. They force more than they say. Every equation $ax = b$
+  has exactly one solution, so each row of the table contains each element once. The identity and the inverses are
+  unique. And $a^n$ makes sense for every integer $n$.
+belongs: >-
+  A reading belongs if it works with the operation alone: with elements, equations and the table. As soon as it looks
+  at the powers of one element, at a subset or at a map between groups, it belongs to one of the next inquiries.
+readings:
+  - id: doing-and-undoing
+    question: What do adding, shuffling and turning have in common?
+    role: spine
+    answer: >-
+      Two steps make a third, it does not matter how three steps are bracketed, one step changes nothing, and every
+      step can be undone. A set with such an operation is a group. Groups are found by looking for what can be undone:
+      in any monoid the invertible elements form a group.
+    opening: >-
+      Add five hours to the time on a clock. Turn a square by a quarter turn. Shuffle a deck of cards by a fixed rule.
+      Each can be followed by another step of its kind, and each can be undone. If two steps are done one after the
+      other, how is the pair undone?
+    able:
+      - decide whether a set with an operation is a group, and name a law that fails if it is not
+      - find the invertible elements among residues, maps or matrices, and say why they form a group
+      - undo a product in the right order
+    atoms: [grp.foundations.units-of-a-monoid, grp.foundations.inverse-in-a-monoid-unique, grp.foundations.neutral-element-unique,
+      grp.foundations.inverse-of-product, grp.foundations.units-mod-n-form-a-group]
+    shows:
+      terms: [grp.foundations.group, grp.foundations.monoid, grp.foundations.neutral-element, grp.foundations.invertible-element,
+        grp.foundations.abelian-group, grp.foundations.order-of-group]
+      proofs: [grp.foundations.neutral-element-unique.proof-evaluate-the-product-of-the-two,
+        grp.foundations.inverse-in-a-monoid-unique.proof-bracket-three-factors-two-ways,
+        grp.foundations.units-of-a-monoid.proof-invertibles-are-closed, grp.foundations.units-mod-n-form-a-group.proof-bezout]
+      examples: [grp.foundations.eg-residues-under-addition, grp.foundations.eg-bijections-of-a-set, grp.foundations.eg-invertible-matrices,
+        grp.foundations.eg-integers-under-multiplication]
+      refutes: [grp.foundations.false-every-monoid-is-a-group, grp.foundations.false-inverse-of-product-keeps-the-order]
+    leaves:
+      grp.foundations.identity-and-inverse-unique-left-identity: A special case of the comparison of a left and a right neutral element.
+      grp.foundations.identity-and-inverse-unique-right-identity: The same on the other side.
+      grp.foundations.identity-and-inverse-unique-left-inverse: A special case of the comparison of a left and a right inverse.
+      grp.foundations.identity-and-inverse-unique-right-inverse: The same on the other side.
+    leads:
+      homs/isomorphism: Three groups with different elements can be the same group under other names.
+
+  - id: table
+    question: Why does each element stand once in every row of a group table?
+    role: spine
+    answer: >-
+      Because $ax = b$ has exactly one solution, $x = a^{-1}b$. So multiplying by $a$ from the left moves the elements
+      about without losing or doubling any, and the row of $a$ is the list of where they go. The table shows whether
+      the group is abelian, and two groups are the same up to names exactly when they can be written with one table.
+      But a square in which each symbol stands once in every row and column need not be the table of a group.
+    opening: >-
+      Four symbols $e, a, b, c$. The row and the column of $e$ repeat the labels, and every symbol must stand once in
+      each row and each column. Complete the table in every possible way. Do all your tables belong to groups?
+    able:
+      - solve $ax = b$ and $ya = b$ in a group, and keep the two sides apart
+      - complete small tables, and read from a table whether the group is abelian
+      - show by one failing triple that a square with an identity is not a group table
+    needs:
+      group-laws/doing-and-undoing: What a group is.
+    atoms: [grp.foundations.translations-are-bijections, grp.foundations.cancellation-left, grp.foundations.cancellation-solve-left,
+      grp.foundations.idempotent-is-identity, grp.foundations.cayley-table-latin, grp.foundations.cayley-table-symmetric, grp.foundations.same-table]
+    shows:
+      terms: [grp.foundations.cayley-table, grp.foundations.isomorphic-groups]
+      proofs: [grp.foundations.translations-are-bijections.proof-write-down-the-inverse-map, grp.foundations.cayley-table-latin.proof,
+        grp.foundations.same-table.proof]
+      examples: [grp.foundations.eg-tables-of-order-at-most-four]
+      refutes: [grp.foundations.false-latin-square-is-a-group-table, grp.foundations.false-same-order-isomorphic]
+    leaves:
+      grp.foundations.cancellation-right: The mirror image of cancelling on the left.
+      grp.foundations.cancellation-solve-right: The mirror image of solving on the left.
+      grp.foundations.cayley-table-identity: How to recognise the identity in a table. Said in the opening.
+      grp.foundations.translations-are-bijections-finite: The finite case, which is what the table shows.
+    leads:
+      fibres/equal-cosets: The same translations carry a subgroup onto each of its cosets.
+      homs/isomorphism: Which facts can be read from the table whatever the names are?
+
+  - id: brackets
+    question: Why may brackets be forgotten?
+    role: spine
+    answer: >-
+      Because the law for three factors, used again and again, turns every bracketing of a product into any other. So
+      $a_1 a_2 \cdots a_n$ has a meaning, and so has $a^n$, for every integer $n$ once inverses are there. The laws
+      $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$ follow. The order of the factors is another matter: $(ab)^n = a^n
+      b^n$ is safe only when $a$ and $b$ commute.
+    opening: >-
+      A product of five factors can be bracketed in fourteen ways. The law of a group speaks of three factors only.
+      Why should all fourteen give the same element?
+    able:
+      - prove a statement about products of any length by induction on the number of factors
+      - compute with integer powers, negative ones included
+      - give two permutations with $(ab)^2 \ne a^2b^2$
+    needs:
+      group-laws/doing-and-undoing: The law for three factors, and inverses for negative powers.
+    atoms: [grp.foundations.generalised-associativity, grp.foundations.powers-in-a-monoid, grp.foundations.laws-of-exponents]
+    shows:
+      terms: [grp.foundations.associativity, grp.foundations.integer-powers]
+      proofs: [grp.foundations.generalised-associativity.proof-induction-on-the-last-product,
+        grp.foundations.laws-of-exponents.proof-shift-the-exponent-by-one]
+      examples: [grp.foundations.eg-subtraction, grp.foundations.eg-power-laws-in-s3]
+      refutes: [grp.foundations.false-commutative-implies-associative, grp.foundations.false-square-of-product]
+    leads:
+      order-of-element/come-back: All powers of one element are now defined. When do two of them agree?
+
+  - id: less
+    question: How little must one assume to have a group?
+    role: tangent
+    answer: >-
+      Of the identity and the inverses one side is enough, if it is the same side for both: an associative operation
+      with a left identity and left inverses is a group. One can also ask that all equations $ax = b$ and $ya = b$
+      have solutions. In a finite set that is not empty, associativity and cancellation on both sides suffice, and the
+      identity need not be mentioned.
+    opening: >-
+      On a set with two elements let $xy = y$ for all $x$ and $y$. The operation is associative, and every element is
+      a left identity. With respect to any of them every element has a right inverse. Why is this not a group, when it
+      seems to satisfy half of every law?
+    able:
+      - derive the right inverse from the left one
+      - decide which short lists of axioms give groups, and give an example against the others
+      - explain what finiteness replaces
+    needs:
+      group-laws/table: Cancellation, and translations that lose nothing.
+    atoms: [grp.foundations.one-sided-axioms, grp.foundations.division-characterisation, grp.foundations.finite-cancellative-semigroup,
+      grp.foundations.finite-cancellative-monoid]
+    shows:
+      terms: [grp.foundations.semigroup]
+      proofs: [grp.foundations.one-sided-axioms.proof-left-inverse-of-the-left-inverse,
+        grp.foundations.finite-cancellative-semigroup.proof-translations-injective-hence-surjective]
+      refutes: [grp.foundations.false-left-identity-with-right-inverses, grp.foundations.false-cancellative-semigroup-is-group,
+        grp.foundations.false-one-sided-cancellation-suffices, grp.foundations.false-one-sided-division]
+    leaves:
+      grp.foundations.idempotent-in-finite-semigroup: Another way to find the identity of a finite semigroup, among the powers of an element.
+      grp.order.one-sided-inverses: The same question for maps, where one side means injective and the other surjective.
+    leads:
+      subgroups/test: For the same reason a finite subset closed under products is already a subgroup.
+
+  - id: every-set
+    question: Can every set be made into a group?
+    role: tangent
+    answer: >-
+      Every set that is not empty can be made into a monoid, by a simple rule. To make it into a group one needs the
+      axiom of choice, and if every set that is not empty is a group for some operation, the axiom of choice follows.
+    opening: >-
+      A set with $n$ elements becomes a group if one numbers its elements and adds modulo $n$. What can one do with a
+      set whose elements nobody can put in a list?
+    able:
+      - write down an operation that makes a given set a monoid
+      - carry a group structure over to a set along a bijection
+      - explain how a group operation on a larger set lets one choose
+    needs:
+      group-laws/doing-and-undoing: What a monoid and a group are.
+      choice/how-many-forms-choice-appear: The axiom of choice, and that it lets every set be well ordered.
+    atoms: [grp.foundations.every-nonempty-set-a-monoid, grp.order.every-set-a-group]
+    shows:
+      proofs: [grp.foundations.every-nonempty-set-a-monoid.proof-first-factor-that-counts,
+        grp.order.every-set-a-group.proof-finite-subsets-under-symmetric-difference,
+        grp.order.every-set-a-group.proof-multiply-into-a-well-ordered-part]
+    leaves:
+      grp.order.choice-implies-group-structures: One half of the theorem.
+      grp.order.group-structures-imply-choice: The other half.

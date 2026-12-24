@@ -63,7 +63,7 @@ The quotient by the ideal that the equation generates. More becomes zero than wa
    - *Afterwards the reader can* show that two roots of the same irreducible polynomial generate isomorphic fields, by an isomorphism that fixes $F$
    - *Needs* [What is a polynomial ring for?](#kill): The new element is chosen freely first.
    - *Needs* [Which maps leave a quotient, and which ideals does it have?](#kill): If $f$ is irreducible and $a$ is a root of $f$, evaluation at $a$ passes through the quotient and maps it isomorphically onto $F(a)$.
-5. **What can a ring map do to units and identities?** *(tangent)* 4 atoms.
+5. **What can a ring map do to units and identities?** *(tangent)* **Exists:** `dev.ring.quotient.kill.units`. 4 atoms.
    - *Answer:* It sends units to units and $1$ to $1$, so a map out of a field is injective unless it goes to the zero ring. It may fail to be onto and still leave no freedom: a ring map out of $\mathbb{Q}$ is determined by what it does to $\mathbb{Z}$.
    - *Opening:* The integers are a small part of the rationals. Yet two ring maps from $\mathbb{Q}$ that agree on the integers agree everywhere.
    - *Afterwards the reader can* use units to show that an ideal is the whole ring

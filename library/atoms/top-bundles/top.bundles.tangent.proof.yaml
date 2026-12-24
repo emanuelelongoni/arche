@@ -1,0 +1,56 @@
+id: top.bundles.tangent.proof
+kind: proof
+cluster: top-bundles
+status: draft
+title: Add the normal line
+gist: The normal line has the point itself as a basis, and a trivial tangent bundle would give a field of tangent
+  vectors without zeros.
+body: |-
+  *The argument*
+
+  *Step 1.* $TS^n$ is a real vector bundle of rank $n$, and $TS^n\oplus1\cong n+1$. For $x\in S^n$, written as a column, let $q(x)=xx^{\mathsf T}$. This is the orthogonal projection onto the line $\mathbb Rx$. The family $p=1-q$ is continuous, and $TS^n=E_p$. By [[top.bundles.projections]] (a) it is a vector bundle, and $E_p\oplus E_q\cong n+1$. The bundle map $S^n\times\mathbb R\to E_q$ with $(x,c)\mapsto(x,cx)$ is bijective on each fibre. By [[top.bundles.cocycles]] (a) $E_q\cong1$.
+
+  *Step 2.* If $n$ is even, $TS^n$ is not trivial. Suppose that $\psi:S^n\times\mathbb R^n\to TS^n$ is an isomorphism. Let $e_1$ be the first standard basis vector, and let $\psi(x,e_1)=(x,v(x))$. Then $v$ is continuous with $v(x)\cdot x=0$ and $v(x)\ne0$ for all $x$. By [[top.degree.hairy-ball]] $n$ is odd, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.bundles.tangent
+requires:
+- atom: top.bundles.projections
+  capability: apply
+  reason: Split a trivial bundle by a family of projections.
+- atom: top.bundles.cocycles
+  capability: apply
+  reason: Show that the normal line is a trivial bundle.
+- atom: top.degree.hairy-ball
+  capability: apply
+  reason: Know for which spheres there is a tangent field without zeros.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $TS^n$ is a real vector bundle of rank $n$, and $TS^n\oplus1\cong n+1$.
+  title: The normal line
+- id: s2
+  output: If $n$ is even, $TS^n$ is not trivial.
+  title: Not trivial
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge1$
+  used_in:
+  - s2
+  note: The theorem on tangent fields is used for these spheres.
+- hypothesis: $n$ is even in part (b)
+  used_in:
+  - s2
+  note: For $n=1$ the field $(x_1,x_2)\mapsto(-x_2,x_1)$ shows that $TS^1$ is trivial.
+lean:
+  path: lean/Arche/Lessons/VectorBundles/Tangent.lean
+  declaration: Arche.Lessons.VectorBundles.Tangent.tangent
+  scope: Both parts for every n ≥ 1. TSⁿ is the set of the pairs (x,v) with v·x = 0 as a subspace of Sⁿ × ℝ^(n+1),
+    and it is E_p for p = 1 - xxᵀ; the normal line is trivial by (x,c) ↦ (x,cx), and the sum is that of the projections
+    p and 1 - p. The rank n is read off from TSⁿ⊕1 ≅ n+1. In step 2 the image of the first basis vector is a field
+    without zeros, against the certified top.degree.hairy-ball.

@@ -1,0 +1,160 @@
+title: Algebras of every kind
+question: What have groups, rings and lattices in common?
+answer: >-
+  Each is a set with named operations. This alone fixes what a part, a map, a quotient and a product are, and it is enough to prove the
+  isomorphism theorems once for all. What it does not give is the kernel as a single class: for that a group must be hidden among the operations.
+  In general one divides by a relation, and in a lattice nothing shorter will do.
+belongs: >-
+  A reading belongs if it treats an algebra through its operations alone, whatever laws they satisfy. What it means to satisfy a law is the next inquiry.
+  Statements that need the neutral element of a group belong to the quotients of groups and rings.
+readings:
+  - id: named-operations
+    question: What does one have to name before one can speak of a part?
+    role: spine
+    answer: >-
+      The operations. A signature lists them with their numbers of places. A part must be closed under them and a map must respect them, and then maps can be
+      composed and undone, and carry parts to parts in both directions. The same set with other operations named has other parts.
+    opening: >-
+      Is $\mathbb N$ a part of $\mathbb Z$? If one may only add, yes. As soon as one may also take negatives, no. The set $\mathbb Z$ has not changed.
+    able:
+      - write down a signature for a given structure, and say why a field has none that suits it
+      - decide whether a subset is a subalgebra and whether a map is a homomorphism
+      - prove that a bijective homomorphism can be undone, and show where the same argument breaks for ordered sets
+      - show that two homomorphisms are equal by comparing them on a few elements
+    helps:
+      subgroups/test: The first case in which one asks which subsets are parts.
+      group-laws/less: How much of the structure of a group must be named.
+    atoms: [alg.structures.homomorphisms]
+    shows:
+      terms: [alg.universal.variety]
+      proofs: [alg.structures.homomorphisms.proof]
+      examples: [alg.structures.eg-signatures, grp.order.false-monotone-bijection-is-isomorphism.witness]
+      refutes: [grp.order.false-monotone-bijection-is-isomorphism]
+    leads:
+      arrows-first/what-arrows-allowed: There the maps are given and nothing is said of elements. Composition is all that is kept.
+      truth/why-consistent-theory-have-model: Relations are named beside the operations, and sentences are built from both.
+    note: >-
+      Show only the part "Algebras" of the definition. Terms come in the next inquiry and congruences in the next reading. The page may use from
+      elsewhere: sets, maps, injective, surjective, bijective, image and inverse image, the product of a family of sets (lane w1; the library has them as
+      grp.order.cartesian-product and grp.order.family), and the axioms of a group and a ring. A subalgebra may be empty if no element is named. Say it, since it surprises.
+      Picture: $\mathbb Z$ as a row of points, with the arrows of $+$ and of $-$. The points to the right of $0$ are closed under one kind of arrow and not under the other.
+      The refuted claim is about orders: the tempting argument applies the inverse map to the output of an operation, and a comparison has no output.
+
+  - id: classes-that-calculate
+    question: Which equivalence relations let the classes calculate?
+    role: spine
+    answer: >-
+      The congruences: related inputs must give related outputs, and it is enough to change one input at a time. In a group, a ring or a module the class of the neutral
+      element is a subset that tells the whole relation, and all classes have its size. In a lattice one class tells next to nothing.
+    opening: >-
+      Glue together the upper two of three points on a chain. "Smaller" and "larger" still make sense for the two heaps, and the lowest point has not noticed anything.
+    able:
+      - test whether an equivalence relation is a congruence, one place at a time
+      - pass between congruences and normal subgroups, two-sided ideals or submodules
+      - find all congruences of a small lattice or of a set with one operation
+      - say which feature of groups makes all classes equally large
+    needs:
+      structures/named-operations: Operations and homomorphisms, since a quotient is a homomorphism that is onto.
+    helps:
+      quotient-group/blocks-that-multiply: The case of one operation, with the normal subgroup as the block of $e$.
+      kill/what-else-becomes-zero: The case of a ring, where an ideal is the class of $0$.
+    atoms: [alg.structures.quotient, alg.structures.one-class, grp.order.congruence-on-group]
+    shows:
+      proofs: [alg.structures.quotient.proof, alg.structures.one-class.proof]
+      examples: [alg.structures.false-one-class.witness]
+      refutes: [alg.structures.false-one-class]
+    leads:
+      fibres/equal-cosets: Equal classes, counted. They are equal because a group moves one onto the other.
+      gluing-spaces/what-topology-construction-deserve: Points are set equal in a space. Any equivalence relation is allowed there, and it is the open sets that must be chosen.
+    note: >-
+      Problems: x.alg.structures.cycle (one step round a circle; the congruences are the divisors) and x.alg.structures.diamond (chains and $M_3$). The page may use from elsewhere:
+      equivalence relations, their classes and the map to the classes (lane w1; grp.order.equivalence-relation, grp.order.equivalence-and-partition). Name the idea of a quotient here: a map is
+      determined, up to renaming its values, by which inputs it does not tell apart. Picture: the chain $0<1<2$ with a loop round $1,2$, and beside it $\mathbb Z/12$ on a circle with the classes
+      modulo $4$ in four colours. In the refuted claim the tempting argument moves a class back to $0$ by an operation that can be undone, and a lattice has none.
+      The lattice is given by its two operations, and grp.order.lattice shows that these are the same as an order.
+
+  - id: once-for-all
+    question: Why need the isomorphism theorems be proved only once?
+    role: spine
+    answer: >-
+      Because they never use a law. A homomorphism is constant on the classes of its kernel, so it passes to them, and what is left is its image. The other two theorems are this one,
+      applied to the projection restricted to a subalgebra and to the projection to a coarser quotient.
+    opening: >-
+      Put side by side the first isomorphism theorems for groups, for rings and for modules. Cover the words "normal subgroup", "ideal" and "submodule" with your thumb. Can you still tell which is which?
+    able:
+      - define a homomorphism on a quotient, and say when this is allowed
+      - identify a quotient by finding a surjective homomorphism with the right kernel
+      - derive the theorems on $HN/N$ and on $(G/N)/(M/N)$ from the general ones
+      - list the congruences of a quotient from those of the algebra
+    needs:
+      structures/classes-that-calculate: Congruences, and the algebra of their classes.
+    helps:
+      homs/dividing-out-the-kernel: The same theorem with the kernel as a subgroup.
+    atoms: [alg.structures.first, alg.structures.second, alg.structures.third]
+    shows:
+      proofs: [alg.structures.first.proof, alg.structures.second.proof, alg.structures.third.proof]
+    leads:
+      varieties/why-isomorphism-theorems-hold-everywhere: What is special about groups after all. Any two of their congruences permute, and one term with three places says so.
+      uniqueness/why-products-unique-what-sense: A thing described by the maps out of it. Here it is a quotient, there a product, by the maps into it.
+    note: >-
+      Name the universal property when it is met: a map out of $A/\alpha$ is a map out of $A$ that does not separate what $\alpha$ relates. Picture: the factorisation of $f$ through $A/\ker f$ as heaps of points over
+      their values, drawn twice, once for a homomorphism of groups with heaps of one size and once for a map of chains with heaps of different sizes. The second theorem is seen in the same drawing: which heaps does the subset $B$ touch?
+
+  - id: two-quotients
+    question: When is a thing the product of two of its quotients?
+    role: spine
+    answer: >-
+      When the two congruences share no pair except the trivial ones, and one step of the first followed by one step of the second leads from any element to any other. It is not enough that many steps do.
+      Then each pair of classes meets in exactly one element.
+    opening: >-
+      Twelve is four times three and also six times two. The remainders by four and three tell you a number up to twelve. The remainders by six and two do not, although there are twelve pairs for twelve numbers.
+    able:
+      - map an algebra into a product by giving the components
+      - decide whether two given congruences split an algebra, and which half fails if they do not
+      - find an element with two prescribed classes, or show that there is none
+      - explain why three elements cannot be split by two congruences, even if together they connect everything
+    needs:
+      structures/classes-that-calculate: Congruences and their classes.
+    helps:
+      structures/once-for-all: The kernel of a map into a product is computed there and used here.
+    atoms: [alg.structures.product, alg.structures.two-factors]
+    shows:
+      proofs: [alg.structures.product.proof, alg.structures.two-factors.proof]
+      examples: [alg.structures.eg-divisors, alg.structures.false-join-suffices.witness]
+      refutes: [alg.structures.false-join-suffices]
+    leads:
+      split-ring/which-remainders-occur: The case of rings, where two ideals must add up to everything.
+      direct/from-inside: The case of groups, where two normal subgroups take the place of the congruences.
+      uniqueness/why-products-unique-what-sense: The property that decides what maps into a product are, taken as a definition.
+    note: >-
+      Picture: a rectangle of points, whose rows are the classes of one congruence and whose columns are those of the other. The elements of $A$ sit in some of the cells: at most one in each cell, or none empty, or both. For the refuted claim draw the chain
+      of three points in a square of four cells. The tempting argument goes from $a$ to $c$ in a zigzag and forgets that surjectivity asks for one corner. The condition holds for groups as soon as the weaker one does, because their congruences permute.
+
+  - id: smallest-pieces
+    question: Which algebras cannot be taken apart any further?
+    role: spine
+    answer: >-
+      Those with a least identification: whatever one glues, one particular pair is glued too. Every algebra is made of such pieces, sitting inside their product with each component filled. For distributive lattices the only
+      piece is the chain with two elements, and that is why one may calculate in them as with sets.
+    opening: >-
+      Two laws are proposed for "and" and "or". To find out whether one follows from the distributive law, must one search through all distributive lattices? One look at $0$ and $1$ is enough.
+    able:
+      - represent an algebra inside a product by congruences that meet in equality
+      - decide whether an algebra is subdirectly irreducible by looking for a least congruence
+      - find the irreducible ones among finite abelian groups and among vector spaces
+      - test an equation for distributive lattices by a table of zeros and ones
+    needs:
+      structures/once-for-all: The congruences of a quotient are those above the one divided out.
+      structures/two-quotients: Maps into a product, and what makes them injective.
+    atoms: [alg.structures.irreducible-pieces, alg.structures.distributive]
+    shows:
+      terms: [alg.structures.subdirect]
+      proofs: [alg.structures.irreducible-pieces.proof, alg.structures.distributive.proof]
+    leads:
+      lattices/which-pictures-forbidden: Which lattices are distributive can be seen in a picture.
+      lattices/which-lattices-come-from-boolean: For Boolean algebras the set can be made into a space, and the algebra is found again in it.
+      spectrum/which-functions-vanish-everywhere: A commutative ring without nilpotent elements sits in a product of domains, one for each prime ideal.
+    note: >-
+      Problem: x.alg.structures.irreducible-groups. The page may use from elsewhere Zorn's lemma (grp.order.zorn; one line on what it says and why unions of chains must be checked), the distributive law and its dual (grp.order.distributive-lattice), and the structure of finite abelian
+      groups for the problem. Picture: a distributive lattice drawn inside a cube, for instance the chain $0<1<2$ as three corners of a square. The heart of the page is the proof with $x\wedge a$ and $x\vee a$: say beforehand
+      that both maps forget something and that together they forget nothing.

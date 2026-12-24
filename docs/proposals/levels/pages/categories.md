@@ -70,7 +70,7 @@ One pattern, met as product, kernel, gluing and limit.
 ### How is something made by setting things equal?
 
 1. **What does it cost to force an agreement?** 8 atoms.
-   - *Needs, traced:* [When are two objects the same?](#forgetting) · [Which subgroups are kernels?](groups.md#homs) · [Why do the isomorphism theorems hold everywhere?](algebra.md#varieties)
+   - *Needs, traced:* [When are two objects the same?](#forgetting) · [Which subgroups are kernels?](groups.md#homs)
 2. **What is glued along what?** 8 atoms.
    - *Needs, traced:* [How are all colimits built?](#gluing-cats) · [What does it cost to force an agreement?](#gluing-cats)
 3. **How are all colimits built?** 9 atoms.

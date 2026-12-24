@@ -8,13 +8,13 @@ gist: Small squares inside the domain provide many functions with little energy,
 body: |-
   *The idea*
 
-  To see that there are many tones, put small squares into $\Omega$ and use the known tones of a square. To see that there are not more, look at the Fourier transforms of the eigenfunctions. A function with energy below $\lambda$ has its waves mostly in the disc $|\xi|^2<\lambda$, and an orthonormal system of functions that live on $\Omega$ can fill each frequency only up to the bound $\frac{|\Omega|}{4\pi^2}$.
+  To see that there are many tones, put small squares into $\Omega$ and use the known tones of a square. To see that there are not more, look at the Fourier transforms of the eigenfunctions. The energy of a normed function is the mean of $|\xi|^2$ over its waves. So the amount by which it stays below $\lambda$ is at most the integral of $\lambda-|\xi|^2$ over the waves in the disc $|\xi|^2<\lambda$. And an orthonormal system of functions that live on $\Omega$ can fill each frequency only up to the bound $\frac{|\Omega|}{4\pi^2}$.
 
   *The argument*
 
   *Step 1.* $\displaystyle\liminf_{\lambda\to\infty}\frac{N(\lambda)}\lambda\ge\frac{|\Omega|}{4\pi}$. Let $\delta>0$. As $\Omega$ is open, there are finitely many disjoint open squares $Q_1,\ldots,Q_m\subseteq\Omega$ with total area at least $|\Omega|-\delta$: take all squares of a sufficiently fine grid that lie in $\Omega$. For a square $Q$ with side $s$ and corner $p$ the functions $\sin\frac{j\pi(x_1-p_1)}s\sin\frac{l\pi(x_2-p_2)}s$ with $j,l\ge1$, extended by $0$, lie in $H^1_0(\Omega)$. They are orthogonal both for $\int uv$ and for $a$, and $a(u,u)=\mu\int u^2$ with $\mu=\frac{\pi^2(j^2+l^2)}{s^2}$. Let $E$ be spanned by those of all squares $Q_i$ for which $\mu\le\lambda$. Functions for different squares are orthogonal too. So $a(u,u)\le\lambda\int u^2$ on $E$, and $N(\lambda)\ge\dim E$ by [[geo.drums.tones]] (b). By [[ana.pde.eigenvalues]] (b) with $n=2$ the number of these functions for $Q_i$ is $\frac{|Q_i|}{4\pi}\lambda$ up to an error that is small compared with $\lambda$. So the lower limit is at least $\frac{|\Omega|-\delta}{4\pi}$ for every $\delta>0$.
 
-  *Step 2.* Part (a) holds. Extend each eigenfunction $e_k$ by $0$ to $\mathbb R^2$. As a limit of test functions on $\Omega$ it lies in $H^1(\mathbb R^2)$. Let $\hat e_k(\xi)=\frac1{2\pi}\int_\Omega e_k(x)e^{-i\langle\xi,x\rangle}dx$. By [[ana.transform.plancherel]], applied in one variable after the other,
+  *Step 2.* Part (a) holds. Extend each eigenfunction $e_k$ by $0$ to $\mathbb R^2$. As a limit of test functions on $\Omega$ it lies in $H^1(\mathbb R^2)$. Let $\hat e_k(\xi)=\frac1{2\pi}\int_\Omega e_k(x)e^{-i\langle\xi,x\rangle}dx$. By [[ana.transform.plancherel]], applied in one variable after the other to test functions and their derivatives, and by passing to the limit in $H^1$,
   $$\int|\hat e_k|^2d\xi=1,\qquad\int|\xi|^2|\hat e_k|^2d\xi=\int|\nabla e_k|^2=\lambda_k.$$
   We write $t_+=\max(t,0)$. So
   $$\lambda-\lambda_k=\int(\lambda-|\xi|^2)|\hat e_k(\xi)|^2d\xi\le\int(\lambda-|\xi|^2)_+|\hat e_k(\xi)|^2d\xi.$$

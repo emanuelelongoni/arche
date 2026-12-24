@@ -2,7 +2,7 @@
 
 # Atoms still to be written
 
-190 atoms that the proposed readings need and the library does not hold: 137 statement, 18 definition, 12 example, 12 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
+176 atoms that the proposed readings need and the library does not hold: 128 statement, 17 definition, 9 example, 11 proof, 4 construction, 4 refuted-claim, 2 comparison, 1 explanation.
 
 They are grouped by the iteration that needs them first. Nobody has checked the wording but its author: check each statement before an atom is written from it.
 
@@ -99,7 +99,7 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 
 ## Later
 
-161 atoms.
+147 atoms.
 
 ### Groups
 
@@ -151,25 +151,6 @@ They are grouped by the iteration that needs them first. Nobody has checked the 
 | example | A tensor that is not simple, shown by rank, and the rank of the matrix multiplication tensor of $2\times2$ matrices is at most $7$ | What is a tensor? | Joins tensors to Strassen's algorithm. |
 | construction | Schur functors in characteristic $0$: from a partition and a vector space to a vector space, with dimensions by semistandard tableaux | What do permutations of the factors see? | The bridge uses them without a name. |
 | statement | The unshifted QR iteration for an invertible complex matrix whose eigenvalues have distinct absolute values, under the usual condition on the leading minors of the inverse eigenvector matrix: the entries below the diagonal tend to $0$ and the diagonal tends to the eigenvalues, while the entries above it may keep changing phase | How can eigenvalues be found at all? | The library has the power method only. |
-
-### Rings
-
-| Kind | What | For | Why |
-|---|---|---|---|
-| statement | The spectrum of a ring is quasi-compact and sober, and idempotents are its open and closed subsets | What do open sets mean? | The atlas's turn from ring to space. The library gives axioms and functions but not these three facts. |
-| example | The spectrum of $\mathbb{Z}[x]$, with its primes over each prime number | What do open sets mean? | The picture a reader needs and cannot find. |
-| proof | The theorem of Hopkins and Levitzki: a ring with the descending chain condition on left ideals has the ascending one | What if ideals cannot descend either? | `ring.chains.hopkins` states it and quotes the proof. |
-| statement | Primary decomposition in a Noetherian ring: existence, and the uniqueness of the associated primes and isolated components | What replaces prime factorisation for an ideal that is not a product of primes? | The reading's theorem. Only associated primes are in the library. |
-| example | An ideal with two different minimal primary decompositions, $(x^2, xy)$ | What replaces prime factorisation for an ideal that is not a product of primes? | Shows what is not unique. |
-| statement | Matlis duality over a complete local ring | When does a ring have a duality with itself? | The duality of dimension zero in general form; the reading has one theorem and needs the reason. |
-| definition | The Grothendieck group $K_0$ of a ring | What measures the failure to be free? | Named in the question and absent. |
-| statement | $K_0$ of a Dedekind domain is $\mathbb{Z} \oplus \mathrm{Cl}(R)$ | What measures the failure to be free? | Joins this inquiry to class groups. |
-| statement | The theorem of Quillen and Suslin (statement; proof in two variables or over a principal ideal domain by patching) | What measures the failure to be free? | Says which projective modules must be free. |
-| statement | Over a field of characteristic $0$ the Weyl algebra has the basis $x^i \partial^j$, is Noetherian and is not Artinian | Why can position and momentum not be matrices? | ring.noncomm.weyl proves that it is simple; its size and its chain conditions are absent. |
-| statement | Bernstein's inequality in characteristic $0$: a nonzero finitely generated module over the $n$th Weyl algebra has dimension at least $n$ | Why can position and momentum not be matrices? | First theorem about its modules. |
-| statement | The condition of Ore: a domain has a division ring of left fractions exactly when any two nonzero left ideals meet | When can fractions be formed without commutativity? | Nothing in the library touches this inquiry. |
-| example | The free algebra on two letters fails Ore's condition and the Weyl algebra satisfies it | When can fractions be formed without commutativity? | The two cases that make the condition visible. |
-| statement | Goldie's theorem (statement, and the proof for prime rings) | When can fractions be formed without commutativity? | What the condition becomes with zero divisors. |
 
 ### Fields
 

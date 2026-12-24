@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Along the orbit $f(x(t))=x'(t)\ne0$. The curve $x:[0,P]\to\mathbb R^2$ is closed and injective on $[0,P)$, and $x'(P)=x'(0)$. With the arc length as parameter the direction of the tangent does not change. By [[geo.curves.rotation-index]] the angle of the tangent changes by $2\pi$ or $-2\pi$.
 
-  *Step 2.* If $f$ has no zero in $D$, then there is a field $g=(g_1,g_2)$ whose components are polynomials, without zeros on $D\cup\gamma$, whose angle along $\gamma$ changes by the same amount as the angle of $f$. The set $D\cup\gamma$ is compact, and $f$ has no zero on it. Let $m>0$ be the minimum of $|f|$ there. Choose polynomials with $|g-f|<m$ on $D\cup\gamma$. Then $\langle g,f\rangle>0$ on this set, since $|g-f|^2<|f|^2$. So $g$ has no zero there. Let $\theta$ and $\theta_1$ be continuous angles of $f$ and $g$ along $\gamma$. We can choose them with $|\theta-\theta_1|<\frac\pi2$ at $t=0$, and then this holds for all $t$. The difference of the two changes is a multiple of $2\pi$ of absolute value less than $\pi$, so it is $0$.
+  *Step 2.* If $f$ has no zero in $D$, then there is a field $g=(g_1,g_2)$ whose components are polynomials, without zeros on $D\cup\gamma$, whose angle along $\gamma$ changes by the same amount as the angle of $f$. The set $D\cup\gamma$ is compact, and $f$ has no zero on it. Let $m>0$ be the minimum of $|f|$ there. The polynomials in $x_1,x_2$ with real coefficients contain the constants and separate the points of $D\cup\gamma$. By (a) of [[top.compact.stone-weierstrass]] there are polynomials $g_1,g_2$ with $|g_j-f_j|\le\frac m3$ on $D\cup\gamma$, so $|g-f|<m$ there. Then $\langle g,f\rangle>0$ on this set, since $|g-f|^2<|f|^2$. So $g$ has no zero there. Let $\theta$ and $\theta_1$ be continuous angles of $f$ and $g$ along $\gamma$. We can choose them with $|\theta-\theta_1|<\frac\pi2$ at $t=0$, and then this holds for all $t$. The difference of the two changes is a multiple of $2\pi$ of absolute value less than $\pi$, so it is $0$.
 
   *Step 3.* The angle of $g$ along $\gamma$ changes by $0$. On an open set that contains $D\cup\gamma$ let
   $$\alpha_j=\frac1{|g|^2}\Bigl(g_1\frac{\partial g_2}{\partial x_j}-g_2\frac{\partial g_1}{\partial x_j}\Bigr)\qquad(j=1,2).$$
@@ -33,9 +33,9 @@ requires:
 - atom: ana.plane-flows.inside
   capability: apply
   reason: Turn a line integral into an integral over the inside.
-- atom: ana.integral.weierstrass
-  capability: recognise
-  reason: Approximate continuous functions by polynomials, which is possible in two variables in the same way.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous functions on a compact set of the plane by polynomials.
 parts:
 - id: idea
   title: The idea

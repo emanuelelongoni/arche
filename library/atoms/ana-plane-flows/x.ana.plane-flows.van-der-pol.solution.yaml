@@ -8,11 +8,11 @@ gist: The friction has the shape that the theorem on one limit cycle needs, and 
 body: |-
   *The answer*
 
-  For (a) use $F(x)=\mu\bigl(\frac{x^3}3-x\bigr)$ in the theorem of Liénard. For (b) the coordinates $p,q$ change slowly, and on the line $q=0$ the averaged equation is the equation for $r$. The averaged amplitude $r(\tau)$ tends to $2$ for $\tau\to\infty$.
+  For (a) use $F(x)=\mu\bigl(\frac{x^3}3-x\bigr)$ in the theorem of Liénard. For (b) the coordinates $p,q$ change slowly, and on the line $q=0$ the averaged equation is the equation for $r$. The averaged amplitude $r(\tau)$ tends to $2$ for $\tau\to\infty$, since it is monotone and its limit is positive and a zero of the right side.
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $F(x)=\mu\bigl(\frac{x^3}3-x\bigr)$. Then $F'(x)=-\mu(1-x^2)$. The function $F$ is odd, negative for $0<x<\sqrt3$ and positive for $x>\sqrt3$. It is increasing for $x\ge1$ and tends to $\infty$. So [[ana.plane-flows.lienard]] applies with $a=\sqrt3$ to the system $x'=y-F(x)$, $y'=-x$. The map $(x,x')\mapsto(x,x'+F(x))$ is continuous and bijective with a continuous inverse, and it carries the solutions of the equation to the solutions of this system. So closed orbits and limit sets correspond to each other. By (a) of [[ana.plane-flows.limit-sets]] the distance from a solution to its limit set tends to $0$.
+  *Step 1.* Part (a) holds. Let $F(x)=\mu\bigl(\frac{x^3}3-x\bigr)$. Then $F'(x)=-\mu(1-x^2)$. The function $F$ is odd, negative for $0<x<\sqrt3$ and positive for $x>\sqrt3$. It is increasing for $x\ge1$ and tends to $\infty$. So [[ana.plane-flows.lienard]] applies with $a=\sqrt3$ to the system $x'=y-F(x)$, $y'=-x$. The map $(x,x')\mapsto(x,x'+F(x))$ is continuous and bijective with a continuous inverse, and it carries the solutions of the equation to the solutions of this system. So closed orbits and limit sets correspond to each other. It remains to show that the distance $d(t)$ from a solution to its limit set $\gamma$ tends to $0$. Suppose that there is $\varepsilon>0$ with $d(t)\ge\varepsilon$ for arbitrarily large $t$. There are also arbitrarily large $t$ with $d(t)<\varepsilon$, because $\gamma$ is the limit set. As $d$ is continuous, there are $t_k\to\infty$ with $d(t_k)=\varepsilon$. The points at the distance $\varepsilon$ from the compact set $\gamma$ form a compact set. So a subsequence of these points of the solution converges to a point at the distance $\varepsilon$ from $\gamma$. This point is in the limit set by the definition in [[ana.plane-flows.flow]], a contradiction.
 
   *Step 2.* For $p$ and $q$ as in the hint the equation is equivalent to
   $$p'=-\mu\,g\sin t,\qquad q'=\mu\,g\cos t,\qquad g=(1-x^2)\,x',$$
@@ -30,7 +30,7 @@ requires:
 - atom: ana.plane-flows.lienard
   capability: apply
   reason: Get one closed orbit for every strength of the friction.
-- atom: ana.plane-flows.limit-sets
+- atom: ana.plane-flows.flow
   capability: apply
   reason: Conclude that the solutions come close to the closed orbit.
 - atom: ana.plane-flows.averaging
@@ -61,5 +61,4 @@ lean:
     for all t ≥ 0, has it as limit set and has a distance to it that tends to 0. (b) The function r exists on [0,
     ∞), and for every L > 0 there are C and μ₀ with |x_μ(t) - r(μt) cos t| ≤ Cμ as stated. The proof follows the
     three steps and rests on the certificates of Liénard's theorem and of the averaging theorem; that the distance
-    tends to 0 is an added short argument. The remark in the answer that the closed orbit is close to the circle
-    with the radius 2 is not formalised.
+    tends to 0 is proved as in the text. The remark in the answer that r tends to 2 is not formalised.

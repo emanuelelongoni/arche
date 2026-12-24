@@ -30,7 +30,8 @@ interface RawEntry {
 }
 interface Front {
   status?: string;
-  reading?: string;
+  /** The reading that leads here, or, for a definition, each reading built around it with the question it answers. */
+  reading?: string | { id: string; says: string }[];
   says?: string;
   needs?: string;
   techniques?: RawEntry[];
@@ -53,8 +54,10 @@ export interface PageView {
   sections: Section[];
   techniques: Entry[];
   neighbours: { title: string; note: string; items: Entry[] }[];
-  /** The reading that leads to the atom step by step. */
+  /** The reading that leads to the atom step by step, linked at the end. */
   reading?: { id: string; title: string };
+  /** The readings built around a definition, linked near the top. */
+  readings: { id: string; title: string; says: string }[];
   /** The claims that the page makes in its own words, by name. */
   claims: Map<string, { name: string; lean: LeanRecord }>;
   /** Atoms and problems that the page itself names, so that the lists below need not name them again. */
@@ -67,13 +70,15 @@ export function pageOf(id: string): PageView | null {
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(readFileSync(file, "utf8"));
   if (!m) throw new Error(`library/pages/${id}.md has no front matter`);
   const front = parse(m[1]) as Front;
-  const { blocks, sections } = readingOf({ id, title: atomTitle(id), source: m[2], figuresOf: front.reading });
+  const around = Array.isArray(front.reading) ? front.reading : [];
+  const devs = Array.isArray(front.reading) ? around.map((r) => r.id) : front.reading ? [front.reading] : [];
+  const { blocks, sections } = readingOf({ id, title: atomTitle(id), source: m[2], figuresOf: devs });
   const entry = ({ atom, name, says, how, more }: RawEntry): Entry => ({ atom: atom && hasAtom(atom) ? atom : undefined, name: inline(name), says: inline(says), how: how ? inline(how) : "", more });
   const groups = (Object.keys(GROUPS) as (keyof typeof GROUPS)[]).flatMap((k) => {
     const g = front.neighbours?.[k];
-    return g ? [{ title: GROUPS[k], note: g.note ? teachHtml(g.note, figures(front.reading ?? id)) : "", items: g.items.map(entry) }] : [];
+    return g ? [{ title: GROUPS[k], note: g.note ? teachHtml(g.note, figures(devs)) : "", items: g.items.map(entry) }] : [];
   });
-  const dev = front.reading ? developments().get(front.reading) : undefined;
+  const dev = typeof front.reading === "string" ? developments().get(front.reading) : undefined;
   const maths = path.join(DIR, `${id}.mathematics.yaml`);
   const claims = existsSync(maths) ? (parse(readFileSync(maths, "utf8")) as { id: string; place: string; lean: LeanRecord }[]) : [];
   // The atoms that a sentence, a table or a claim links to.
@@ -86,6 +91,10 @@ export function pageOf(id: string): PageView | null {
     techniques: (front.techniques ?? []).map(entry),
     neighbours: groups,
     reading: dev && { id: dev.id, title: inline(dev.title) },
+    readings: around.flatMap(({ id: r, says }) => {
+      const d = developments().get(r);
+      return d ? [{ id: r, title: inline(d.title), says: inline(says) }] : [];
+    }),
     claims: new Map(claims.map((c) => [c.id, { name: inline(c.place), lean: c.lean }])),
     named: new Set([...linked, ...groups.flatMap((g) => g.items.flatMap((i) => [i.atom, i.more])), ...blocks.map((b) => (b.type === "problem" ? b.id : undefined))].filter((x) => x !== undefined)),
   };

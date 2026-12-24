@@ -15,3 +15,12 @@ The design of the levels 1 to 6 (pull request 1169) lists 187 atoms that its rea
 | Interactive and zero-knowledge proofs, non-isomorphism, three-colouring | `logic.complexity.interactive-proof`, `logic.complexity.graph-non-isomorphism`, `logic.complexity.zero-knowledge`, `logic.complexity.three-colouring` |
 | The sum-check protocol | `logic.complexity.sum-check` |
 | Shor's algorithm | `ana.quantum.fourier-gates`, `ana.quantum.period-finding`, `ana.quantum.factor-from-order`, `ana.quantum.eg-fifteen` |
+| Period doubling | `top.dynamics.period-doubling` |
+| The kneading sequence and the quadratic family | `top.dynamics.kneading` (the monotonicity in the parameter is quoted) |
+| Furstenberg's correspondence principle | `ana.ergodic.correspondence` |
+| The variational principle | `top.dynamics.variational` (quoted), `top.dynamics.variational-subshift` (proved) |
+| The Mandelbrot set is connected | `ana.conformal.mandelbrot-connected` (quoted; the cluster of complex dynamics is still on pull request 1136) |
+| Mahler's compactness criterion | `geo.lattice.mahler` |
+| Dani's correspondence | `geo.lattice.dani` |
+| Siegel's linearisation theorem | `ana.conformal.siegel` (quoted) |
+| The theorem of Kolmogorov, Arnold and Moser | `geo.mechanics.kam` (quoted) |

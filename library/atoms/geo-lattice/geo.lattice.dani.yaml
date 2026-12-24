@@ -1,0 +1,26 @@
+id: geo.lattice.dani
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Badly approximable numbers and bounded orbits of lattices
+gist: A number is badly approximable exactly when the lattice that it defines never acquires short vectors under
+  a flow that stretches one axis and shrinks the other.
+body: |-
+  Let $\alpha$ be a real number. For $t\ge0$ let $\Lambda_t$ be the lattice in $\mathbb R^2$ of all vectors
+  $$\bigl(e^t(q\alpha-p),\ e^{-t}q\bigr)\qquad(p,q\in\mathbb Z).$$
+  It has the covolume $1$. Call $\alpha$ *badly approximable* if it is irrational and there is $c>0$ with $|q\alpha-p|\ge\frac cq$ for all integers $p$ and $q\ge1$.
+
+  (Dani) $\alpha$ is badly approximable if and only if there is $\varepsilon>0$ with $\lambda(\Lambda_t)\ge\varepsilon$ for all $t\ge0$.
+
+  By [[geo.lattice.mahler]] the second condition says that the lattices $\Lambda_t$, $t\ge0$, lie in a set whose sequences have convergent subsequences. Numbers with bounded partial quotients of the continued fraction, such as $\frac{1+\sqrt5}2$, are badly approximable; this is quoted here.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.mahler
+  capability: read
+  reason: Read bounded orbits as orbits whose lattices have no short vectors.
+- atom: nt.approx.criterion
+  capability: read
+  reason: Know how well an irrational number can be approximated by fractions.

@@ -1,0 +1,23 @@
+id: geo.mechanics.kam
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Invariant circles that survive a disturbance
+gist: 'Kolmogorov, Arnold and Moser showed that many of the invariant circles of a twist map persist when it is
+  slightly disturbed: those whose rotation number is badly approximable.'
+body: |-
+  On the cylinder of the points $(x,y)$ with $x\in\mathbb R/\mathbb Z$ and $y\in\mathbb R$ consider the *standard map*
+  $$T_\varepsilon(x,y)=\bigl(x+y+\varepsilon\sin(2\pi x)/(2\pi),\ y+\varepsilon\sin(2\pi x)/(2\pi)\bigr)\quad\text{read modulo }1\text{ in }x.$$
+  It keeps the area. For $\varepsilon=0$ every circle $y=\omega$ is invariant, and $T_0$ turns it by $\omega$.
+
+  (Kolmogorov, Arnold, Moser; quoted) Let $\omega$ be Diophantine as in [[ana.conformal.siegel]]. There is $\varepsilon_0>0$, depending on $\omega$, such that for $|\varepsilon|<\varepsilon_0$ the map $T_\varepsilon$ has an invariant curve that is the graph of a continuous function of $x$, close to $y=\omega$, on which $T_\varepsilon$ is conjugate to the rotation by $\omega$.
+
+  Moser's version of the theorem needs only finitely many derivatives. For rational $\omega$ the circle breaks up for every $\varepsilon\ne0$ into finitely many periodic orbits and chaotic layers around them. An invariant curve that winds once around the cylinder separates it, so the $y$-coordinate of an orbit between two such curves stays bounded for all time.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.conformal.siegel
+  capability: read
+  reason: Know how small divisors arise and how a Diophantine condition controls them.

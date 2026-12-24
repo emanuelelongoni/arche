@@ -1,0 +1,25 @@
+id: top.dynamics.variational
+kind: statement
+cluster: top-dynamics
+status: draft
+title: The variational principle
+gist: The topological entropy of a system is the largest entropy that an invariant measure can see.
+body: |-
+  Let $X$ be a compact metric space, $T:X\to X$ continuous, and let $h(T)$ be its topological entropy, as in [[top.dynamics.entropy]]. For a Borel probability measure $\mu$ with $\mu(T^{-1}B)=\mu(B)$ for all Borel sets $B$ let $h_\mu(T)$ be the entropy of [[ana.ergodic.entropy]]. Such measures exist by [[ana.ergodic.invariant-mean]] and the theorem of Riesz.
+
+  (Goodwyn, Dinaburg, Goodman; quoted, in the form of Misiurewicz's proof)
+  $$h(T)=\sup_\mu h_\mu(T),$$
+  where $\mu$ runs over all invariant Borel probability measures.
+
+  For a subshift the inequality $h_\mu(\sigma)\le h(\sigma)$ is proved in [[top.dynamics.variational-subshift]], and for the full shift on $k$ symbols the uniform product measure attains the supremum $\ln k$. A measure that attains it is called a *measure of maximal entropy*. It need not exist in general, but it exists for subshifts.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.entropy
+  capability: read
+  reason: Know the topological entropy.
+- atom: ana.ergodic.entropy
+  capability: read
+  reason: Know the entropy of a map that preserves a measure.

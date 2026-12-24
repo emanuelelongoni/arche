@@ -1,0 +1,67 @@
+id: ana.ergodic.correspondence.proof
+kind: proof
+cluster: ana-ergodic
+status: draft
+title: The set as one point of the shift
+gist: The indicator of the set is a point of the space of zero-one sequences, and averages of its shifts over the
+  densest intervals converge to an invariant mean.
+body: |-
+  *The idea*
+
+  All that is known about $E$ is how its translates meet. In the space of all sequences of zeros and ones the translates of $E$ are shifts of one point, and the question "is $m$ in $E-n$" becomes the value of a continuous function at a shift of this point.
+
+  *The argument*
+
+  *Step 1.* Let $X=\{0,1\}^{\mathbb Z}$ with the shift $T=\sigma$, $(\sigma\omega)(m)=\omega(m+1)$, let $x\in X$ with $x(m)=1$ exactly for $m\in E$, and let $A=\{\omega:\omega(0)=1\}$; then $A$ is open and closed, and $\mathbf 1_A(T^mx)=\mathbf 1_E(m)$ and $\mathbf 1_A(T^{m+n}x)=\mathbf 1_{E-n}(m)$. By [[top.symbolic.subshift]] $X$ is a compact metric space and $T$ a homeomorphism. Two sequences that agree at $0$ have a distance less than $1$, and two that do not have the distance $1$. So $A$ is open and closed. The formulas follow from $(T^mx)(0)=x(m)$.
+
+  *Step 2.* There are integers $a_j$ and $N_j\to\infty$ with $\frac1{N_j}|E\cap\{a_j,\ldots,a_j+N_j-1\}|\to d^*(E)$. This is the definition of the upper limit, with $a_j$ chosen to attain the maximum for $N_j$. The maximum exists, since the quotients are numbers $\frac iN$ with $0\le i\le N$.
+
+  *Step 3.* After passing to a subsequence, the averages
+  $$I(f)=\lim_{j\to\infty}\frac1{N_j}\sum_{m=a_j}^{a_j+N_j-1}f(T^mx)$$
+  exist for all continuous $f$, and $I$ is an invariant mean. Apply [[ana.ergodic.invariant-mean]] (a) to the points $x_j=T^{a_j}x$ and the numbers $N_j$.
+
+  *Step 4.* $I(\mathbf 1_A)=d^*(E)$. By the first step the average for $f=\mathbf 1_A$ is $\frac1{N_j}|E\cap\{a_j,\ldots,a_j+N_j-1\}|$, and by the second step its limit is $d^*(E)$.
+
+  *Step 5.* The inequality for the intersections holds. Let $F=E\cap(E-n_1)\cap\cdots\cap(E-n_k)$ and $f=\mathbf 1_A\cdot\mathbf 1_A\circ T^{n_1}\cdots\mathbf 1_A\circ T^{n_k}$. By the first step $f(T^mx)=\mathbf 1_F(m)$. So the average for $f$ is $\frac1{N_j}|F\cap\{a_j,\ldots,a_j+N_j-1\}|$, which is at most $\max_a\frac1{N_j}|F\cap\{a,\ldots,a+N_j-1\}|$. Since $N_j\to\infty$, the limit is at most $d^*(F)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.ergodic.correspondence
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: Pass to a subsequence of averages that converges for every continuous function.
+- atom: top.symbolic.subshift
+  capability: apply
+  reason: Use the compact space of two-sided sequences and the shift.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $X=\{0,1\}^{\mathbb Z}$ with the shift $T=\sigma$, $(\sigma\omega)(m)=\omega(m+1)$, let $x\in X$ with
+    $x(m)=1$ exactly for $m\in E$, and let $A=\{\omega:\omega(0)=1\}$; then $A$ is open and closed, and $\mathbf
+    1_A(T^mx)=\mathbf 1_E(m)$ and $\mathbf 1_A(T^{m+n}x)=\mathbf 1_{E-n}(m)$.
+  title: The system ;
+- id: s2
+  output: There are integers $a_j$ and $N_j\to\infty$ with $\frac1{N_j}|E\cap\{a_j,\ldots,a_j+N_j-1\}|\to d^*(E)$.
+  title: Densest intervals ;
+- id: s3
+  output: After passing to a subsequence, the averages $I(f)=\lim_{j\to\infty}\frac1{N_j}\sum_{m=a_j}^{a_j+N_j-1}f(T^mx)$.
+  title: The mean
+  after:
+  - s1
+  - s2
+- id: s4
+  output: $I(\mathbf 1_A)=d^*(E)$.
+  title: The value at the set
+  after:
+  - s3
+- id: s5
+  output: The inequality for the intersections holds.
+  title: The intersections
+  after:
+  - s3

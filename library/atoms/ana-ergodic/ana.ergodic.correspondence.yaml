@@ -1,0 +1,35 @@
+id: ana.ergodic.correspondence
+kind: statement
+cluster: ana-ergodic
+status: draft
+title: Dense sets of integers as measure-preserving systems
+gist: A set of integers with positive density becomes a set of positive measure in a system with an invariant measure,
+  so that recurrence in the system gives patterns in the set.
+body: |-
+  For $E\subseteq\mathbb Z$ let
+  $$d^*(E)=\limsup_{N\to\infty}\ \max_{a\in\mathbb Z}\frac{|E\cap\{a,a+1,\ldots,a+N-1\}|}N,$$
+  the *upper Banach density*. For $n\in\mathbb Z$ let $E-n=\{m:m+n\in E\}$.
+
+  (Furstenberg) Let $E\subseteq\mathbb Z$. There are a compact metric space $X$, a homeomorphism $T$ of $X$, a set $A\subseteq X$ that is open and closed, and an invariant mean $I$ on the continuous real functions on $X$ (as in [[ana.ergodic.invariant-mean]]) such that $I(\mathbf 1_A)=d^*(E)$ and for all $k\ge1$ and all integers $n_1,\ldots,n_k$
+  $$d^*\bigl(E\cap(E-n_1)\cap\cdots\cap(E-n_k)\bigr)\ge I\bigl(\mathbf 1_A\cdot\mathbf 1_A\circ T^{n_1}\cdots\mathbf 1_A\circ T^{n_k}\bigr).$$
+  Here $\mathbf 1_A$ is $1$ on $A$ and $0$ elsewhere; it is continuous because $A$ is open and closed. The function on the right is the indicator of $A\cap T^{-n_1}A\cap\cdots\cap T^{-n_k}A$.
+
+  By the theorem of Riesz on positive functionals, quoted here, $I$ is the integral with respect to a Borel probability measure $\mu$ with $\mu(T^{-1}B)=\mu(B)$ for Borel sets $B$. In this form the right side is $\mu(A\cap T^{-n_1}A\cap\cdots\cap T^{-n_k}A)$, and $\mu(A)=d^*(E)$.
+
+  *What it is for*
+
+  Furstenberg proved, and this is quoted here, that for a measure-preserving system with $\mu(A)>0$ there is $n\ge1$ with $\mu(A\cap T^{-n}A\cap\cdots\cap T^{-kn}A)>0$. With the correspondence, every set $E$ with $d^*(E)>0$ contains an arithmetic progression $m,m+n,\ldots,m+kn$ with $n\ge1$. This is Szemerédi's theorem.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.ergodic.invariant-mean
+  capability: apply
+  reason: Obtain an invariant mean as a limit of averages along an orbit.
+- atom: top.symbolic.subshift
+  capability: read
+  reason: Know the space of two-sided sequences and the shift.
+parts:
+- id: what-it-is-for
+  title: What it is for

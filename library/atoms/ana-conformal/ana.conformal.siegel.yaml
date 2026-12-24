@@ -1,0 +1,28 @@
+id: ana.conformal.siegel
+kind: statement
+cluster: ana-conformal
+status: draft
+title: Siegel's linearisation theorem
+gist: A holomorphic map that turns a fixed point by an irrational angle is, near the point, a rotation in a suitable
+  coordinate when the angle is badly enough approximable.
+body: |-
+  Let $f(z)=\lambda z+a_2z^2+a_3z^3+\cdots$ converge near $0$, with $\lambda=e^{2\pi i\theta}$ and $\theta$ irrational. Suppose $\theta$ is *Diophantine*: there are $c>0$ and $\nu\ge2$ with $|\theta-\frac pq|\ge\frac c{q^\nu}$ for all integers $p$ and $q\ge1$.
+
+  (Siegel, 1942; quoted) There is a holomorphic $h$ near $0$ with $h(0)=0$, $h'(0)=1$ and
+  $$h(\lambda z)=f(h(z))$$
+  near $0$. So near $0$ the map $f$ is conjugate to the rotation $z\mapsto\lambda z$, and its orbits near $0$ lie on closed invariant curves.
+
+  *Where the difficulty lies*
+
+  If $h(z)=z+\sum_{k\ge2}b_kz^k$, comparing coefficients gives $(\lambda^k-\lambda)b_k=P_k$, a polynomial in $a_2,\ldots,a_k$ and $b_2,\ldots,b_{k-1}$. So the coefficients are determined, but the divisors $\lambda^k-\lambda$ come arbitrarily close to $0$: these are the *small divisors*. Siegel's proof shows that for Diophantine $\theta$ their effect on the growth of $b_k$ is at most geometric. Brjuno and Yoccoz later found the exact condition on $\theta$. For some irrational $\theta$, and some $f$, no such $h$ exists (Cremer).
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.power-series
+  capability: read
+  reason: Compare coefficients of power series.
+parts:
+- id: where-the-difficulty-lies
+  title: Where the difficulty lies

@@ -1,0 +1,106 @@
+id: top.dynamics.period-doubling.proof
+kind: proof
+cluster: top-dynamics
+status: draft
+title: Divide by the fixed point and solve for the parameter
+gist: After division by x the equation for points of period two has a nonzero derivative in the parameter, and the
+  theorem on implicit functions gives the curve.
+body: |-
+  *The idea*
+
+  The points with $f_\mu(f_\mu(x))=x$ include the fixed point $0$ for every $\mu$. Dividing the equation by $x$ removes it. What remains can be solved for $\mu$, because the slope of the second iterate at $0$ moves with $\mu$.
+
+  *The argument*
+
+  Let $g(x,\mu)=f(f(x,\mu),\mu)$. It has continuous partial derivatives up to the order $4$.
+
+  *Step 1.* We have $g(0,\mu)=0$, $\frac{\partial g}{\partial x}(0,\mu)=\bigl(\frac{\partial f}{\partial x}(0,\mu)\bigr)^2$, and at $\mu=0$
+  $$g(x,0)=x-2cx^3+O(x^4).$$
+  The first two follow from (1) and the chain rule. By [[ana.integral.taylor]] $f(x,0)=-x+Ax^2+Bx^3+O(x^4)$. Insert this into itself: $f(f(x,0),0)=-f(x,0)+Af(x,0)^2+Bf(x,0)^3+O(x^4)$, and $f(x,0)^2=x^2-2Ax^3+O(x^4)$, $f(x,0)^3=-x^3+O(x^4)$. So $g(x,0)=x-Ax^2-Bx^3+Ax^2-2A^2x^3-Bx^3+O(x^4)$.
+
+  *Step 2.* There is a function $h$ with continuous partial derivatives up to the order $3$ such that $g(x,\mu)-x=x\,h(x,\mu)$, and $h(0,0)=0$, $\frac{\partial h}{\partial\mu}(0,0)=-2a$. Let
+  $$h(x,\mu)=\int_0^1\Bigl(\frac{\partial g}{\partial x}(tx,\mu)-1\Bigr)dt.$$
+  Since $g(0,\mu)=0$, the fundamental theorem of calculus gives $g(x,\mu)-x=x\,h(x,\mu)$. We quote that an integral over $[0,1]$ may be differentiated under the integral sign when the integrand has continuous partial derivatives; so $h$ has continuous partial derivatives up to the order $3$. By the first step $h(0,\mu)=\bigl(\frac{\partial f}{\partial x}(0,\mu)\bigr)^2-1$. At $\mu=0$ this is $0$, and its derivative in $\mu$ is $2\cdot(-1)\cdot a$.
+
+  *Step 3.* There are $r,s>0$ and a function $m:(-r,r)\to(-s,s)$ with continuous second derivative such that for $|x|<r$ and $|\mu|<s$ we have $h(x,\mu)=0$ exactly if $\mu=m(x)$. By the second step and $a\ne0$, [[ana.contract.implicit-function]] applies to $h$ at $(0,0)$ and gives $m$ with a continuous first derivative and $m'(x)=-\frac{\partial h/\partial x}{\partial h/\partial\mu}(x,m(x))$. The right side has a continuous first derivative, so $m$ has a continuous second one. As $h(0,0)=0$, we have $m(0)=0$.
+
+  *Step 4.* $m'(0)=0$ and $m''(0)=-\frac{2c}a$. For $x\ne0$ we have $h(x,0)=\frac{g(x,0)-x}x=-2cx^2+O(x^3)$ by the first step, and $h$ is continuous. So $\frac{\partial h}{\partial x}(0,0)=0$ and $\frac{\partial^2h}{\partial x^2}(0,0)=-4c$. This gives $m'(0)=0$. Differentiate $h(x,m(x))=0$ twice at $x=0$. Since $m'(0)=0$, the terms with $m'$ vanish, and $\frac{\partial^2h}{\partial x^2}(0,0)+\frac{\partial h}{\partial\mu}(0,0)\,m''(0)=0$. So $-4c-2a\,m''(0)=0$.
+
+  *Step 5.* After making $r$ and $s$ smaller, $f_\mu(x)\ne x$ for $0<|x|<r$ and $|\mu|<s$. In the same way as in the second step, $f(x,\mu)-x=x\,k(x,\mu)$ with a continuous $k$ and $k(0,0)=\frac{\partial f}{\partial x}(0,0)-1=-2$. So $k\ne0$ near $(0,0)$.
+
+  *Step 6.* Parts (a) and (b) hold. For $x\ne0$ the equation $g(x,\mu)=x$ says $h(x,\mu)=0$, and the third and fifth steps give (a). Since $m''(0)\ne0$ and $m''$ is continuous, after making $r$ smaller $m''$ has the sign of $-\frac ca$ on $(-r,r)$. So $m$ is strictly monotone on $[0,r)$ and on $(-r,0]$, with the value $0$ at $0$ and values of the sign of $-\frac ca$ elsewhere. For $\mu$ of this sign and small $|\mu|$ there is exactly one $x\in(0,r)$ and exactly one $x\in(-r,0)$ with $m(x)=\mu$, and for the other sign there is none. Let $x$ be one of them and $y=f_\mu(x)$. Then $y\ne x$, $f_\mu(y)=g(x,\mu)=x$, and $y$ is close to $0$ when $x$ and $\mu$ are, since $f$ is continuous and $f(0,0)=0$. So $y$ is the other point. $\blacksquare$
+
+  *Remarks*
+
+  For $f(x,\mu)=-(1+\mu)x+x^2$ we have $a=-1$, $A=1$, $B=0$, $c=1$, and $m(x)\approx x^2$: the orbit appears for $\mu>0$, that is, when the slope has passed below $-1$. The proof uses only the second iterate. The same argument applied to $f_\mu^{2^k}$ at a point of period $2^k$ gives the later doublings, when their conditions hold.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: top.dynamics.period-doubling
+requires:
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: Solve the reduced equation for the parameter as a function of x.
+- atom: ana.integral.taylor
+  capability: apply
+  reason: Write a function that vanishes at 0 as x times an integral, and expand the second iterate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $g(0,\mu)=0$, $\frac{\partial g}{\partial x}(0,\mu)=\bigl(\frac{\partial f}{\partial x}(0,\mu)\bigr)^2$,
+    and at $\mu=0$ $g(x,0)=x-2cx^3+O(x^4)$.
+  title: The second iterate near zero ;
+- id: s2
+  output: There is a function $h$ with continuous partial derivatives up to the order $3$ such that $g(x,\mu)-x=x\,h(x,\mu)$,
+    and $h(0,0)=0$, $\frac{\partial h}{\partial\mu}(0,0)=-2a$.
+  title: Divide by x
+  after:
+  - s1
+- id: s3
+  output: There are $r,s>0$ and a function $m:(-r,r)\to(-s,s)$ with continuous second derivative such that for $|x|<r$
+    and $|\mu|<s$ we have $h(x,\mu)=0$ exactly if $\mu=m(x)$.
+  title: Solve for the parameter
+  after:
+  - s2
+- id: s4
+  output: $m'(0)=0$ and $m''(0)=-\frac{2c}a$.
+  title: The derivatives of the curve
+  after:
+  - s1
+  - s3
+- id: s5
+  output: After making $r$ and $s$ smaller, $f_\mu(x)\ne x$ for $0<|x|<r$ and $|\mu|<s$.
+  title: No fixed points but zero ;
+- id: s6
+  output: Parts (a) and (b) hold.
+  title: Two points of period two
+  after:
+  - s3
+  - s4
+  - s5
+hypotheses:
+- hypothesis: zero is fixed for all parameters
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: the slope at zero is minus one
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: a is not zero
+  used_in:
+  - s3
+  - s4
+- hypothesis: c is not zero
+  used_in:
+  - s4
+  - s6

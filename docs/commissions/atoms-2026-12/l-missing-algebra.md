@@ -38,6 +38,6 @@ The 38 items of the list "atoms to write" (draft pull request 1169) under linear
 - Jacobson's correspondence: `fld.inseparable.derivations`, `fld.inseparable.jacobson`, `fld.inseparable.eg-two-variables`. Corrected: the Lie algebras of derivations must be subspaces over the large field.
 - Liouville: `fld.liouville.elementary`, `fld.liouville.poles`, `fld.liouville.theorem`, `fld.liouville.exponential-times-rational`, `fld.liouville.eg-gaussian`.
 - Arnold's argument, both items: `fld.parameter.loops`, `fld.parameter.no-formula`, `fld.parameter.false-formula`, `fld.parameter.abel-ruffini`.
-- Hilbert's irreducibility theorem: `fld.parameter.hilbert`.
+- Hilbert's irreducibility theorem: `fld.parameter.hilbert`, `fld.parameter.eg-specialise`.
 - Riemann's existence theorem: `fld.parameter.riemann-existence`, `fld.parameter.complex-groups`.
-- Kronecker and Weber: `nt.kronecker-weber`. Changed: the proof works with ramification groups over $\mathbb Q$ and not through Lubin–Tate extensions, whose completeness the library only quotes.
+- Kronecker and Weber: `nt.kronecker-weber.theorem`, with `nt.kronecker-weber.ramification`, `nt.kronecker-weber.inertia`, `nt.kronecker-weber.prime-degree` and the example `nt.kronecker-weber.eg-cubic`. Changed: the proof works with ramification groups over $\mathbb Q$ and not through Lubin–Tate extensions, whose completeness the library only quotes.

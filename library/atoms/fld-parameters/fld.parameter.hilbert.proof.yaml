@@ -1,0 +1,107 @@
+id: fld.parameter.hilbert.proof
+kind: proof
+cluster: fld-parameters
+status: draft
+title: An algebraic function rarely takes integer values
+gist: The high derivatives of a root are small but not zero, and this keeps the arguments with integer values far
+  apart.
+body: |-
+  *The idea*
+
+  (The argument is due to Dörge.) If $f(a,x)$ is reducible, then a sum of products of the roots of $f(a,x)$ is an integer. As a function of $a$ this is an algebraic function that is not a polynomial. Its graph is so smooth for large $a$ that it cannot pass through many points with integer coordinates.
+
+  *The argument*
+
+  For $T>0$ let $U_T$ be the set of all $s\in\mathbb C$ with $|s|>T$ and $\operatorname{Re}s>0$. The logarithm maps it to a convex set, so it is simply connected.
+
+  *Step 1.* Let $\varphi$ be holomorphic on $U_T$ and algebraic over the field $\mathbb C(s)$, and not constantly $0$. Then $\varphi$ has finitely many zeros, and its derivatives are algebraic over $\mathbb C(s)$. Let $\varphi^k+c_1\varphi^{k-1}+\cdots+c_k=0$ be the minimal equation. Then $c_k\ne0$. A zero of $\varphi$ is a zero of $c_k$ or a pole of some $c_i$. Differentiate the equation. As the minimal polynomial has only simple roots, the factor of $\varphi'$ is not zero, so $\varphi'$ is a rational expression in $s$ and $\varphi$. Repeat this for the higher derivatives.
+
+  *Step 2.* Let $\varphi$ be as in the first step, with $|\varphi(s)|\le C|s|^m$ on $U_T$ for some $C$ and an integer $m\ge1$, and suppose that $\varphi$ is not a polynomial. Let $k=m+1$. There are $C'$ and $T'\ge2T$ with
+  $$0<|\varphi^{(k)}(s)|\le\frac{C'}s\qquad\text{for all real }s\ge T'.$$
+  As $\varphi$ is not a polynomial, $\varphi^{(k)}\ne0$, and by the first step it has finitely many zeros. For a real $s>2T$ the disc around $s$ with the radius $\frac s2$ lies in $U_T$, and on it $|\varphi|\le C\bigl(\frac{3s}2\bigr)^m$. Differentiate the formula of [[ana.complex.cauchy-formula]] $k$ times, for radii slightly smaller than $\frac s2$. This gives $|\varphi^{(k)}(s)|\le k!\,\bigl(\frac2s\bigr)^kC\bigl(\frac{3s}2\bigr)^m$, which is a constant times $s^{m-k}=s^{-1}$.
+
+  *Step 3.* Let $\varphi$ be holomorphic on $U_T$ and algebraic over $\mathbb C(s)$ with $|\varphi(s)|\le C|s|^m$, and suppose that $\varphi$ is not a polynomial with rational coefficients. Then the set $A$ of all integers $a>T$ with $\varphi(a)\in\mathbb Z$ is thinly spread. If $\varphi$ is a polynomial, $A$ is finite: a polynomial with rational values at infinitely many integers has rational coefficients, by interpolation. So let $\varphi$ not be a polynomial. The function $\varphi^*(s)=\overline{\varphi(\bar s)}$ is also holomorphic on $U_T$ and algebraic. At points of $A$ it agrees with $\varphi$. If $\varphi\ne\varphi^*$, then $A$ is finite by the first step for $\varphi-\varphi^*$. So let $\varphi=\varphi^*$, that is, $\varphi$ is real for real $s$. Take $k=m+1\ge2$, $C'$ and $T'$ from the second step. Let $a_0<a_1<\cdots<a_k$ be elements of $A$ with $a_0\ge T'$. Let $q$ be the polynomial of degree at most $k$ with $q(a_i)=\varphi(a_i)$ for all $i$. Its coefficient at $s^k$ is
+  $$u=\sum_{i=0}^k\frac{\varphi(a_i)}{\prod_{j\ne i}(a_i-a_j)}.$$
+  The function $\varphi-q$ has $k+1$ zeros, so by [[ana.deriv.rolle]], used $k$ times, its $k$th derivative has a zero $\xi$ between $a_0$ and $a_k$. So $k!\,u=\varphi^{(k)}(\xi)$, and $0<|u|\le\frac{C'}{a_0}$. Let $V=\prod_{i<j}(a_j-a_i)$. The number $uV$ is an integer, because each denominator divides $V$. It is not $0$, so
+  $$1\le|uV|\le\frac{C'}{a_0}\,(a_k-a_0)^{k(k+1)/2}.$$
+  With $\delta=\frac2{k(k+1)}<1$ and some $c>0$ this says $a_k-a_0\ge c\,a_0^\delta$. So among the integers from $M$ to $2M$, where $M\ge T'$, there are at most $k\bigl(\frac{M}{cM^\delta}+1\bigr)$ elements of $A$. Add this for $M=\frac N2,\frac N4,\ldots$. The sum is at most a constant times $N^{1-\delta}$.
+
+  *Step 4.* Let $f\in\mathbb Z[t][x]$ be monic in $x$ of degree $n\ge1$ and irreducible over $\mathbb Q(t)$. Then there are finitely many functions $\varphi_1,\ldots,\varphi_r$ as in the third step, on some $U_T$, such that for each integer $a>T$ for which $f(a,x)$ is reducible at least one $\varphi_j(a)$ is an integer. The polynomial $f$ has no multiple root over $\mathbb Q(t)$, so its discriminant is a nonzero polynomial in $t$. Let $T$ be larger than the absolute values of its zeros, and $T\ge1$. Over $U_T$ the roots of $f(s,x)$ form a covering with $n$ sheets. As $U_T$ is simply connected, there are continuous functions $y_1,\ldots,y_n$ on $U_T$ whose values at each $s$ are the $n$ roots, by [[top.coverings.homotopy-lifting]]. They are holomorphic, because near $s_0$ we have $y_i(s)=\frac1{2\pi i}\int x\,\frac{\partial_xf(s,x)}{f(s,x)}\,dx$ over a small circle around $y_i(s_0)$. A root of a monic polynomial is at most $1$ plus the sum of the absolute values of the coefficients. So $|y_i(s)|$ is at most a constant times a power of $|s|$. For each set $I\subset\{1,\ldots,n\}$ with $I\ne\emptyset$ and $I\ne\{1,\ldots,n\}$ consider
+  $$p_I=\prod_{i\in I}(x-y_i).$$
+  Not all of its coefficients are polynomials in $s$ over $\mathbb Q$. Otherwise $p_I$ would be a factor of $f$ over $\mathbb Q(s)$. Let $\varphi_I$ be a coefficient that is not such a polynomial. It is algebraic over $\mathbb C(s)$, as a polynomial in the $y_i$. Now let $a>T$ be an integer for which $f(a,x)$ is reducible over $\mathbb Q$. By [[ring.content.gauss]] it is a product of two nonconstant monic polynomials with integer coefficients. One of them is $\prod_{i\in I}(x-y_i(a))$ for some $I$. So $\varphi_I(a)\in\mathbb Z$.
+
+  *Step 5.* Part (a) holds. Multiply $f$ by a nonzero polynomial in $t$, such that $f=c_0x^n+c_1x^{n-1}+\cdots+c_n$ with $c_i\in\mathbb Z[t]$ and $c_0\ne0$. This changes $f(a,x)$ only by a rational factor, except for finitely many $a$. Then $g=c_0^{n-1}f(t,x/c_0)$ is monic with coefficients in $\mathbb Z[t]$, and it is irreducible over $\mathbb Q(t)$. For $c_0(a)\ne0$ the polynomial $f(a,x)$ is irreducible exactly if $g(a,x)$ is. By the fourth step the exceptions for $g$ lie in a finite union of sets as in the third step, together with the integers up to $T$.
+
+  *Step 6.* Part (b) holds. As in the fifth step we may assume that $f$ is monic with coefficients in $\mathbb Z[t]$: the roots are only multiplied by $c_0$. Let $G=\operatorname{Gal}(L/\mathbb Q(t))$, let $x_1,\ldots,x_n\in L$ be the roots of $f$, and let $S$ be the integral closure of $\mathbb Q[t]$ in $L$. It contains the $x_i$. By [[fld.galois.primitive]] there is $\theta$ with $L=\mathbb Q(t)(\theta)$. Such a $\theta$ can be chosen in $\mathbb Q[t][x_1,\ldots,x_n]$, since a nonzero factor from $\mathbb Q[t]$ does not matter. Its minimal polynomial $h$ over $\mathbb Q(t)$ has the degree $|G|$ and coefficients in $\mathbb Q[t]$, as this ring is integrally closed. By part (a) $h(a,x)$ is irreducible over $\mathbb Q$ for all positive integers $a$ outside of a thinly spread set. Let $a$ be one of these, let $Q$ be a prime ideal of $S$ over the ideal $(t-a)$ of $\mathbb Q[t]$, and let $\ell=S/Q$. This is an extension of $\mathbb Q[t]/(t-a)=\mathbb Q$. The image of $\theta$ in $\ell$ is a root of $h(a,x)$. So the images $\bar x_1,\ldots,\bar x_n$ generate a field $\ell_0\subseteq\ell$ with $[\ell_0:\mathbb Q]\ge|G|$. By [[ring.valuations.galois]] $[\ell:\mathbb Q]\le|G|$, with equality only if the decomposition group of $Q$ is $G$ and its inertia group is trivial, and then $\operatorname{Gal}(\ell/\mathbb Q)\cong G$. So $\ell_0=\ell$, and this isomorphism holds. As $f(a,x)=\prod(x-\bar x_i)$, the field $\ell_0$ is the splitting field of $f(a,x)$.
+
+  The last sentence of the statement follows, because a Galois extension of $\mathbb Q(t)$ is the splitting field of a polynomial, and there are positive integers outside of a thinly spread set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: fld.parameter.hilbert
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Bound the derivatives of a holomorphic function by its values.
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: Express a divided difference by a derivative.
+- atom: ring.valuations.galois
+  capability: apply
+  reason: Compare the Galois group with that of the residue field.
+- atom: ring.content.gauss
+  capability: apply
+  reason: Factor integer polynomials with integer factors.
+- atom: fld.galois.primitive
+  capability: apply
+  reason: Generate the splitting field by one element.
+- atom: top.coverings.homotopy-lifting
+  capability: apply
+  reason: Follow the roots over a region without holes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\varphi$ be holomorphic on $U_T$ and algebraic over the field $\mathbb C(s)$, and not constantly
+    $0$.
+  title: Algebraic functions
+- id: s2
+  output: Let $\varphi$ be as in the first step, with $|\varphi(s)|\le C|s|^m$ on $U_T$ for some $C$ and an integer
+    $m\ge1$, and suppose that $\varphi$ is not a polynomial.
+  title: Small derivatives
+  after:
+  - s1
+- id: s3
+  output: Let $\varphi$ be holomorphic on $U_T$ and algebraic over $\mathbb C(s)$ with $|\varphi(s)|\le C|s|^m$,
+    and suppose that $\varphi$ is not a polynomial with rational coefficients.
+  title: Integer values are far apart
+  after:
+  - s2
+- id: s4
+  output: Let $f\in\mathbb Z[t][x]$ be monic in $x$ of degree $n\ge1$ and irreducible over $\mathbb Q(t)$.
+  title: The factors of the polynomial
+  after:
+  - s3
+- id: s5
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s5
+hypotheses:
+- hypothesis: $f$ is irreducible over $\mathbb Q(t)$.
+  used_in:
+  - s4
+  - s5
+- hypothesis: The values of the parameter are integers.
+  used_in:
+  - s3
+  - s5

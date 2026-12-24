@@ -1,0 +1,90 @@
+id: nt.kronecker-weber.theorem.proof
+kind: proof
+cluster: nt-kronecker-weber
+status: draft
+title: Remove one ramified prime after the other
+gist: Exchange the ramification at each prime for that of a cyclotomic field, until so few fields remain that they
+  can be named.
+body: |-
+  *The idea*
+
+  Let $\zeta_n=e^{2\pi i/n}$. If a prime $q$ ramifies in $K$, multiply with a subfield of $\mathbb Q(\zeta_q)$ that has the same ramification at $q$. In the larger field one can then find a field without ramification at $q$ that is just as good as $K$.
+
+  *The argument*
+
+  Call a field *cyclotomic* here if it lies in some $\mathbb Q(\zeta_n)$. If $K_1$ and $K_2$ are cyclotomic, so is $K_1K_2$, because $\mathbb Q(\zeta_m)\mathbb Q(\zeta_n)\subseteq\mathbb Q(\zeta_{mn})$. All fields are subfields of $\mathbb C$.
+
+  *Step 1.* We may assume that $[K:\mathbb Q]$ is a power of a prime $p$. The commutative group $G$ of $K$ is the product of its Sylow subgroups $G_p$. Let $K_p$ be the fixed field of the product of the other ones. It has the group $G_p$. The fields $K_p$ generate $K$, since only $1$ fixes all of them. So it is enough to treat the $K_p$.
+
+  *Step 2.* We may also assume that no prime other than $p$ is ramified in $K$. Let $q\ne p$ be ramified in $K$, and let $I$ be its inertia group, $e=|I|$. Its subgroup $V_1$ is a $q$-group in a $p$-group, so it is trivial. By [[nt.kronecker-weber.ramification]] $I$ is cyclic and $e$ divides $q-1$. Let $F$ be the subfield of $\mathbb Q(\zeta_q)$ with $[F:\mathbb Q]=e$. Its group is cyclic. By [[nt.frobenius.cyclotomic]] only $q$ is ramified in it, and its inertia group is the whole group. Let $M=KF$. Its group is commutative, and its order is a power of $p$, because it is mapped injectively to the product of the groups of $K$ and $F$. Let $J$ be the inertia group of $q$ in $M$. It is cyclic for the same reason as $I$. By [[nt.kronecker-weber.inertia]] its images in the groups of $K$ and $F$ are $I$ and $\operatorname{Gal}(F/\mathbb Q)$. Both have the order $e$, so $\sigma^e=1$ for all $\sigma\in J$, and since $J$ is cyclic, $|J|\le e$. So $J\to\operatorname{Gal}(F/\mathbb Q)$ is an isomorphism. Let $K'$ be the fixed field of $J$ in $M$. In $K'$ the prime $q$ is unramified, and no prime is ramified that is not ramified in $K$. An element of the group of $M$ that fixes $K'$ and $F$ lies in $J$ and has the trivial image in $\operatorname{Gal}(F/\mathbb Q)$, so it is $1$. So $K'F=M\supseteq K$. If $K'$ is cyclotomic, so is $K$. Repeat this for the finitely many ramified primes.
+
+  *Step 3.* The theorem holds if $[K:\mathbb Q]=p^m$ with $p$ odd and only $p$ ramified. A finite commutative $p$-group that is not cyclic has a quotient isomorphic to $(\mathbb Z/p)^2$. By [[nt.kronecker-weber.prime-degree]] there is no field with this group in which only $p$ is ramified. So every Galois extension of $\mathbb Q$ with a commutative group of $p$-power order in which only $p$ is ramified is cyclic. Let $E$ be the subfield of degree $p^m$ of $\mathbb Q(\zeta_{p^{m+1}})$. It exists, as the group is cyclic of the order $p^m(p-1)$. The field $KE$ is again of this kind, by [[nt.kronecker-weber.inertia]]. So its group is cyclic. A cyclic group has only one subgroup of each index, so $K=E$.
+
+  *Step 4.* The only quadratic fields in which no odd prime is ramified are $\mathbb Q(i)$, $\mathbb Q(\sqrt2)$ and $\mathbb Q(\sqrt{-2})$. Let $d$ be an integer without square factors, and let $q$ be an odd prime that divides $d$. In the ring of integers of $\mathbb Q(\sqrt d)$ the ideal $(q,\sqrt d)$ has the square $(q^2,q\sqrt d,d)=q\cdot(q,\sqrt d,\frac dq)=(q)$, since $q$ and $\frac dq$ are coprime. So $q$ is ramified. So $d\in\{-1,2,-2\}$, as $d\ne1$.
+
+  *Step 5.* The theorem holds if $[K:\mathbb Q]$ is a power of $2$ and only $2$ is ramified. The field $K(i)$ has the same properties. Let $K^+=K(i)\cap\mathbb R$. This is the fixed field of complex conjugation, so $K(i)=K^+(i)$. Let $[K^+:\mathbb Q]=2^r$. If $r=0$, then $K\subseteq\mathbb Q(i)$. Let $r\ge1$. Every quadratic subfield of a real field in which only $2$ is ramified is $\mathbb Q(\sqrt2)$, by the fourth step. So the group of such a field, if it is commutative and of $2$-power order, has at most one subgroup of index $2$, and it is cyclic. Let $E=\mathbb Q(\zeta_{2^{r+2}})\cap\mathbb R$. This field has the degree $\frac12\cdot2^{r+1}=2^r$. The field $K^+E$ is real, and only $2$ is ramified in it. So its group is cyclic, and $K^+=E$ as in the third step. So $K\subseteq E(i)\subseteq\mathbb Q(\zeta_{2^{r+2}})$. $\blacksquare$
+
+  *Remarks*
+
+  The other usual proof first shows the theorem for the fields of $p$-adic numbers, where Lubin–Tate extensions can be used, and then joins the primes by the inertia groups, as here. Over other number fields roots of unity are not enough. The field $L=\mathbb Q(i,\sqrt{1+2i})$ has a commutative group over $\mathbb Q(i)$. It does not contain $\sqrt{1-2i}$, because neither $1-2i$ nor $(1-2i)(1+2i)=5$ is a square in $\mathbb Q(i)$. So $L$ is not a Galois extension of $\mathbb Q$, but every subfield of $\mathbb Q(\zeta_n)$ is one. Which numbers take the place of the roots of unity is the subject of class field theory.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+proves: nt.kronecker-weber.theorem
+requires:
+- atom: nt.kronecker-weber.ramification
+  capability: apply
+  reason: Bound the inertia groups at primes that do not divide the degree.
+- atom: nt.kronecker-weber.inertia
+  capability: apply
+  reason: Follow inertia groups to subfields and composites.
+- atom: nt.kronecker-weber.prime-degree
+  capability: apply
+  reason: Exclude fields that are ramified at one odd prime only and are not cyclic.
+- atom: nt.frobenius.cyclotomic
+  capability: apply
+  reason: Know which primes ramify in cyclotomic fields.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We may assume that $[K:\mathbb Q]$ is a power of a prime $p$.
+  title: Degree a power of a prime
+- id: s2
+  output: We may also assume that no prime other than $p$ is ramified in $K$.
+  title: Other primes
+  after:
+  - s1
+- id: s3
+  output: The theorem holds if $[K:\mathbb Q]=p^m$ with $p$ odd and only $p$ ramified.
+  title: Odd degree
+  after:
+  - s2
+- id: s4
+  output: The only quadratic fields in which no odd prime is ramified are $\mathbb Q(i)$, $\mathbb Q(\sqrt2)$ and
+    $\mathbb Q(\sqrt{-2})$.
+  title: Quadratic fields
+- id: s5
+  output: The theorem holds if $[K:\mathbb Q]$ is a power of $2$ and only $2$ is ramified.
+  title: Degree a power of two
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: The Galois group is commutative.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: The ground field is $\mathbb Q$.
+  used_in:
+  - s3
+  - s5
+  note: Over other fields unramified extensions exist, and the inertia groups need not generate the group.

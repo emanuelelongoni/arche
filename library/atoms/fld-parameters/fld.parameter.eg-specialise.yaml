@@ -1,0 +1,47 @@
+id: fld.parameter.eg-specialise
+kind: example
+cluster: fld-parameters
+status: draft
+title: One family without exceptions and one with many
+gist: A cubic family keeps its cyclic group at every integer, and the square root of the parameter loses its group
+  at the squares.
+body: |-
+  *Square roots*
+
+  Let $f=x^2-t$. It is irreducible over $\mathbb Q(t)$, and the group has two elements. For a positive integer $a$ the polynomial $x^2-a$ is reducible exactly if $a$ is a square. Up to $N$ there are $\lfloor\sqrt N\rfloor$ exceptions. So in the theorem one cannot do better than $\delta=\frac12$ in general.
+
+  *A cubic family*
+
+  Let $f=x^3-tx^2-(t+3)x-1$. A computation gives the discriminant
+  $$(t^2+3t+9)^2.$$
+  For an integer $a$ a rational root of $f(a,x)$ would be an integer that divides $1$. But $f(a,1)=-2a-3\ne0$, since $2a$ is even, and $f(a,-1)=1$. So $f(a,x)$ is irreducible over $\mathbb Q$ for every integer $a$. Its group permutes the three roots transitively, and all its elements are even, because the discriminant is a square, and it is not $0$. So the group is cyclic of order $3$, for every integer $a$. There are no exceptions among the integers. For $a=0$ the polynomial is $x^3-3x-1$ with the discriminant $81$.
+
+  *Rational values*
+
+  For rational values of $t$ there are exceptions in this family too. For $t=-\frac32$ the number $1$ is a root, and
+  $$x^3+\tfrac32x^2-\tfrac32x-1=(x-1)(x+2)\bigl(x+\tfrac12\bigr).$$
+  The group is trivial there.
+
+  *A caution*
+
+  The theorem speaks of the group as a whole. For the values outside of the thinly spread set the group is the same, but the fields are in general different. In the first family there is a different field for each squarefree $a$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.parameter.hilbert
+  capability: apply
+  reason: Compare the exceptions with the bound of the theorem.
+- atom: ring.roots.discriminant
+  capability: apply
+  reason: Decide with the discriminant whether the group of a cubic is cyclic.
+parts:
+- id: square-roots
+  title: Square roots
+- id: a-cubic-family
+  title: A cubic family
+- id: rational-values
+  title: Rational values
+- id: a-caution
+  title: A caution

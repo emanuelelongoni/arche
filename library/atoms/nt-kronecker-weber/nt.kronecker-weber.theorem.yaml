@@ -1,0 +1,21 @@
+id: nt.kronecker-weber.theorem
+kind: statement
+cluster: nt-kronecker-weber
+status: draft
+title: The theorem of Kronecker and Weber
+gist: Every number field with a commutative Galois group consists of combinations of roots of unity.
+body: |-
+  (Kronecker, Weber) Let $K\subset\mathbb C$ be a finite Galois extension of $\mathbb Q$ whose Galois group is commutative. Then there is $n\ge1$ with
+  $$K\subseteq\mathbb Q(e^{2\pi i/n}).$$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-algebra.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.correspondence
+  capability: read
+  reason: Know Galois extensions and their groups.
+relations:
+- relation: generalises
+  target: nt.frobenius.quadratic
+  reason: The quadratic fields are the case of a group with two elements.

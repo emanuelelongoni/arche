@@ -18,7 +18,7 @@ Let $H$ and $K$ be subgroups of a group, and let $g$ be an element of $HK$. In h
 
 But who chose the first way?
 
-::check check-01
+::drills three-origins
 
 Each of the three calls itself $e$, and gives other labels to the others. None is the first by right. And yet the three together are more than three loose things. From wherever one looks, one sees a copy of $H \cap K$.
 
@@ -46,7 +46,7 @@ Look at the rule again. From $(h, k)$ and $x$ we made $(hx, x^{-1}k)$. For this 
 
 Do these moves form an action of the group $H \cap K$? If $y$ moves first and then $x$, the result should be what $xy$ does.
 
-::check check-02
+::drills which-moves
 
 The first rule puts them together in the wrong order. So we write the inverse on the other side, and let $x$ carry $(h, k)$ to $(hx^{-1}, xk)$. From any way one can get to any other by such a move, and [only one move will do][^one]. This is what was hidden behind the labels, and it has a name.
 
@@ -64,9 +64,9 @@ Let $x$ in $H \cap K$ carry $(h, k)$ to $(hx^{-1}, xk)$. With this action, $F_g$
 
 The simplest torsor is a group $G$ itself. Forget how its elements are multiplied, and remember only how each $g$ moves them all, by $x \mapsto gx$. There is exactly one $g$ that carries $x$ to $y$, namely $yx^{-1}$. In this set the element $e$ is a point like any other.
 
-::check check-03
+::drills two-definitions
 
-::check check-04
+::drills is-it-a-torsor
 
 ## Differences without positions
 
@@ -82,12 +82,14 @@ $$\delta(z, y)\,\delta(y, x) = \delta(z, x) .$$
 Go back: $\delta(x, y) = \delta(y, x)^{-1}$.
 :::
 
+::drills differences
+
 To give each moment a number one must first say which is zero. In the same way, choose a point $x_0$ of a torsor $X$. Then every point is $g \cdot x_0$ for exactly one $g$. Call this $g$ the *coordinate* of the point. The [chosen point is the origin][^origin], and it has the coordinate $e$. What becomes of the coordinates if someone else chooses another origin?
 
 [^origin]: ![origin]
   The same points, moved about by the integers. The two filled ones are the origins. Above, the coordinates from one origin, and below, from another. They differ by the same number everywhere.
 
-::check check-05
+::drills new-origin
 
 :::atom grp.actions.torsor-choice-of-origin | What an origin does
 Let $X$ be a $G$-torsor.
@@ -106,7 +108,7 @@ Could a torsor have a point that is better than the others, if one looked closel
 
 Let a group act on some set, and let $h$ carry $x$ to $y$. All the elements that do so form the coset $hG_x$. Any one of them could have been taken as $h$.
 
-::check check-07
+::drills who-moves
 
 So the elements that carry $x$ to $y$ form a torsor for $G_y$, which moves them by $g \mapsto ag$. They form one for $G_x$ as well, by $g \mapsto gb^{-1}$. One group moves after arriving, the other before setting out.
 
@@ -162,9 +164,7 @@ Let $p \colon E \to B$ be a family of $D$-torsors, and let $s$ be a section.
 
 The second statement is the change of origin, made in each fibre separately. For the cosets of a subgroup, a section chooses one element from every coset.
 
-::check check-08
-
-::check check-09
+::drills sections
 
 The sections are themselves alike in the way we began with. Two sections have a difference, and it is a function from $B$ to $D$. Such functions can be multiplied value by value, so they form a group. The sections, as soon as there is one, are a torsor for it. We wanted to choose an origin in every fibre, and if there is more than one way to do this, the action again does not single one out.
 
@@ -173,6 +173,20 @@ The sections are themselves alike in the way we began with. Two sections have a 
 - Keep of a group only how it moves its own elements, and you have a torsor: points, and exactly one move from any point to any other. When no point is the first, ask what moves them.
 - In a torsor, differences come first. A position is a difference from an origin, and somebody has chosen the origin.
 - When someone says "choose a representative" or "take a particular solution", ask what changes if the choice does.
+
+:::write whole-proof proof | An origin, with nothing in front of you
+Let $X$ be a torsor for a group $G$, and let $x_0$ be a point of $X$. Prove that $g \mapsto g \cdot x_0$ is a bijection from $G$ to $X$. Then let $x_1 = a \cdot x_0$ be another origin, and find how the coordinate of a point from $x_1$ gives its coordinate from $x_0$.
++++ hint
+For the first part read the definition with $x_0$ in the place of $x$.
++++
+Let $y$ be a point. By the definition of a torsor there is exactly one $g$ with $g \cdot x_0 = y$. That there is one says that the map reaches $y$. That there is only one says that it takes the value $y$ once. So the map is a bijection.
+
+Let $y$ have the coordinate $g$ from $x_1$. Then
+
+$$y = g \cdot x_1 = g \cdot (a \cdot x_0) = (ga) \cdot x_0 .$$
+
+So its coordinate from $x_0$ is $ga$. The factor $a$ is the same for all points, and it stands on the right.
+:::
 
 ## Problems
 

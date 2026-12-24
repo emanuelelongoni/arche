@@ -112,21 +112,21 @@ Whether a system of linear equations over a field has a solution, and what all s
    - *Afterwards the reader can* count solutions over a finite field from the rank
    - *Afterwards the reader can* find the average number of solutions without solving anything
    - *Helped by* [Why do all the cosets of a subgroup have the same size?](groups.md#fibres): The solution sets are cosets of the solutions for zero.
-2. **What prevents a system from being solvable?** 1 atoms.
+2. **What prevents a system from being solvable?** **Exists:** `dev.lin.systems.obstruction.no-solution`. 1 atoms.
    - *Answer:* One thing only: a combination of the equations that says $0 = 1$. If no combination does, there is a solution. Elimination finds one or the other. In terms of rank, the right side, added as a last column, brings one more pivot exactly when the reduced system contains such a row.
    - *Opening:* The equations $x + y = 1$ and $x + y = 2$ contradict each other, and subtracting shows it. In a system of a hundred equations nobody sees the contradiction. Must there be one that can be shown?
    - *Afterwards the reader can* prove that a system has no solution by exhibiting one combination
    - *Afterwards the reader can* decide solvability by comparing the rank of the matrix with that of the matrix and right side together
    - *Afterwards the reader can* show that the rank of the matrix alone does not decide it
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): The reduced form, and that it has the same solutions.
-3. **Why does every road lead to the same reduced matrix?** 5 atoms.
+3. **Why does every road lead to the same reduced matrix?** **Exists:** `dev.lin.pivot.unique.same-form`. 5 atoms.
    - *Answer:* Because the matrix in reduced row echelon form can be described without the road. Its rows are determined by the space that the rows span, and row operations do not change that space. So for a given shape the reduced matrices classify all matrices up to row operations.
    - *Opening:* Two people reduce, over the rationals, the matrix with rows $(1,2)$ and $(3,4)$. After one step one of them has the rows $(1,2)$ and $(0,-2)$, the other $(0,\frac23)$ and $(3,4)$. Must they agree in the end?
    - *Afterwards the reader can* prove uniqueness from the row space
    - *Afterwards the reader can* decide whether two matrices can be turned into one another by row operations
    - *Afterwards the reader can* replace a sequence of operations by one invertible matrix
    - *Needs* [How many solutions does a system of linear equations have?](#elimination): Reduction to that form.
-4. **When is elimination a factorisation?** 9 atoms.
+4. **When is elimination a factorisation?** **Exists:** `dev.lin.pivot.lu.factorisation`. 9 atoms.
    - *Answer:* When no rows need to be exchanged. Then the steps collect into a lower triangular matrix $L$ with ones on the diagonal, and $A = LU$. For an invertible matrix this happens exactly when all its leading principal minors are nonzero. Taking the pivots out of $U$ gives $LDU$, with ones on the diagonals of $L$ and $U$, and these factors are unique. If rows must be exchanged, a permutation $P$ collects the exchanges and $PA = LU$, but there may be several such $P$.
    - *Opening:* To solve $Av = b$ for a thousand different $b$ one need not eliminate a thousand times. The steps can be written down once, as a matrix.
    - *Afterwards the reader can* find the $LU$ factorisation of an invertible matrix, or say from a minor why there is none

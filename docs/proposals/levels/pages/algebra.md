@@ -1,6 +1,6 @@
 <!-- made by tools/levels.py from the files in units/ and arcs.yaml; change those -->
 
-# Homological algebra, Lie algebras and their relatives
+# Algebras
 
 A row of young trees that share a root: linear algebra with extra structure.
 

@@ -7,7 +7,7 @@ body: |-
 
   *The centre.* If $a \equiv 1$ then $G_a$ is abelian and its centre has order $2n$. If $a \not\equiv 1$, then by [[grp.products.semidirect-centre]] an element $(x, j)$ is central exactly when $ax \equiv x$ and multiplication by $a^j$ is the identity, that is $j = 0$. The congruence $(a - 1)x \equiv 0 \pmod n$ has $\gcd(n, a - 1)$ solutions. So
 
-  $$|Z(G_a)| = 2n \ \text{ if } a \equiv 1, \qquad |Z(G_a)| = \gcd(n, a - 1) \le n \ \text{ otherwise.}$$
+  $$|Z(G_a)| = \begin{cases} 2n & \text{if } a \equiv 1, \\ \gcd(n, a - 1) \le n & \text{otherwise.} \end{cases}$$
 
   For $a \equiv 1$ also $\gcd(n, a - 1) = n$. So $|Z(G_a)|$ determines whether $a \equiv 1$, and in all cases it determines $g_-(a) = \gcd(n, a - 1)$.
 

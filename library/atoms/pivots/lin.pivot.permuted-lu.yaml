@@ -1,0 +1,33 @@
+id: lin.pivot.permuted-lu
+kind: statement
+cluster: pivots
+status: draft
+title: Exchange rows first, then factor
+gist: Every invertible matrix has an LU factorisation after a suitable reordering of its rows.
+body: |-
+  Let $A$ be an invertible $n$ by $n$ matrix over a field $K$, with $n\ge1$. A *permutation matrix* has exactly one $1$ in each row and in each column, and zeros elsewhere. If $P$ is one, then $PA$ has the rows of $A$ in another order.
+
+  (a) There is a permutation matrix $P$ such that $PA=LU$ with $L$ unit lower triangular and $U$ upper triangular.
+
+  (b) In this case $\det A=\pm u_{11}u_{22}\cdots u_{nn}$. The sign is $+$ if $P$ is made from the identity matrix by an even number of exchanges of two rows, and $-$ if it is made by an odd number.
+
+  (c) In general $P$ is not unique. For example,
+  $$\begin{pmatrix}1&0\\1&1\end{pmatrix}=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&0\\0&1\end{pmatrix}\quad\text{and}\quad\begin{pmatrix}1&1\\1&0\end{pmatrix}=\begin{pmatrix}1&0\\1&1\end{pmatrix}\begin{pmatrix}1&1\\0&-1\end{pmatrix}.$$
+source:
+  path: docs/proposals/levels/designs/elimination.yaml
+  original: true
+references: []
+requires:
+- atom: lin.pivot.lu
+  capability: read
+  reason: Read the shapes of the factors $L$ and $U$.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Read the hypothesis on $A$.
+- atom: lin.pivot.product
+  capability: read
+  reason: See that $PA$ has the rows of $A$ in another order.
+relations:
+- relation: contrasts-with
+  target: lin.pivot.blocked
+  reason: The matrix there has no factorisation as it stands, and one exchange of rows gives the identity matrix.

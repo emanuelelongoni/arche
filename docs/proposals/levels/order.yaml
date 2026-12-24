@@ -1636,8 +1636,8 @@ coverings/where-coverings-come-from:
 coverings/what-coverings-field-extensions-actions:
   coset-actions/conjugate-subgroups: grp.actions.coset-actions-isomorphic-iff-conjugate uses grp.actions.stabilisers-conjugate, and 1 more
   coset-actions/every-transitive-action: grp.actions.coset-actions-isomorphic-iff-conjugate uses grp.actions.coset-action, and 1 more
-  coverings/how-coverings-match-subgroups: top.coverings.classification uses top.coverings.fibre-action, and 1 more
-  coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 1 more
+  coverings/how-coverings-match-subgroups: top.coverings.classification uses top.coverings.fibre-action, and 2 more
+  coverings/what-can-lifted: top.coverings.classification uses top.coverings.criterion, and 2 more
 coverings/what-coverings-for-curved-spaces:
   coverings/how-coverings-match-subgroups: geo.riemann-surfaces.monodromy uses top.coverings.classification, and 2 more
   coverings/what-can-lifted: geo.riemannian.cartan-hadamard uses top.coverings.criterion, and 2 more
@@ -1651,6 +1651,11 @@ homology/how-holes-computed-from-two:
 homology/what-follows-from-bare-fact:
   banach/there-enough-continuous-linear-measurements: top.simplicial.brouwer uses ana.measure.projection
   degree/how-often-map-cover-sphere: top.degree.invariance uses top.degree.essential
+homology/why-count-ignores-triangles:
+  exact/what-chasing-diagram-really-prove: top.singular.excision uses mod.exact.five, and 1 more
+  extensions-modules/what-tor-ext-continue: top.singular.excision uses mod.exact.long
+  homology/how-holes-computed-from-two: top.singular.simplicial uses top.cohomology.carriers
+  homology/why-has-boundary-no-boundary: top.singular.simplicial uses top.simplicial.cone
 euler/why-count-not-depend-on:
   count-first/what-inclusion-exclusion-undo: top.simplicial.hall uses comb.order.mobius
   cycles/what-sign: comb.graphs.genus uses grp.permutations.cycle-as-transpositions
@@ -1666,14 +1671,13 @@ cohomology/what-can-multiplied:
   homology/why-has-boundary-no-boundary: top.cohomology.torus uses top.simplicial.cone
   pid-modules/which-matrices-equivalent-over-integers: top.cohomology.universal uses mod.pid.smith
 cohomology/why-closed-manifold-look-same:
-  cohomology/what-can-multiplied: top.cohomology.duality uses top.cohomology.cup
-  homology/how-holes-computed-from-two: top.cohomology.duality uses top.cohomology.subdivision
-  homology/why-has-boundary-no-boundary: top.cohomology.alexander uses top.simplicial.cone, and 1 more
+  cohomology/what-can-multiplied: top.cohomology.duality uses top.cohomology.cup, and 1 more
+  exact/what-chasing-diagram-really-prove: top.cohomology.duality-all-dimensions uses mod.exact.five
+  exact/what-exact-sequence-say: top.cohomology.duality-all-dimensions uses mod.exact.euler
+  homology/how-holes-computed-from-two: top.cohomology.duality uses top.cohomology.subdivision, and 1 more
+  homology/why-count-ignores-triangles: top.cohomology.duality-all-dimensions uses top.singular.excision
+  homology/why-has-boundary-no-boundary: top.cohomology.alexander uses top.simplicial.cone, and 2 more
   symplectic/why-there-only-even-dimensions: top.cohomology.duality uses lin.forms.alternating
-cohomology/what-can-integrals-differential-forms:
-  holomorphic/what-complex-differentiability-say-about: ana.forms.homotopy uses ana.complex.cauchy-riemann
-  loops-first/how-one-measure-angle-along: ana.forms.winding uses top.loops.path-lifting
-  riemann-integral/why-area-slope-inverse-each: ana.forms.stokes uses ana.integral.fundamental-two
 sheaves/where-surjectivity-lost:
   continuation/what-functions-with-given-zeros: top.sheaves.exponential uses ana.conformal.star
   sheaves/what-sheaf: top.sheaves.exact uses top.sheaves.stalks
@@ -1706,16 +1710,29 @@ morse/what-pass-look-like:
 morse/how-many-critical-points-must:
   euler/why-count-not-depend-on: top.morse.inequalities uses top.simplicial.euler
   homology/why-has-boundary-no-boundary: top.morse.surfaces uses top.simplicial.components
+morse/what-happens-when-height-passed:
+  fibrations/what-homotopy-groups-know: top.morse.handle uses top.cells.homology
+  functions-enough/how-local-functions-added-up: top.morse.handle uses geo.manifolds.partition
+  manifolds/how-vector-field-move-points: top.morse.handle uses geo.manifolds.flow
+  morse/what-pass-look-like: top.morse.handle uses top.morse.lemma
 manifolds/how-vector-field-move-points:
   contraction/when-law-change-fix-future: geo.manifolds.flow uses ana.contract.picard, and 1 more
   manifolds/what-charts-for: geo.manifolds.flow-smooth uses geo.manifolds.partition, and 1 more
 manifolds/what-true-almost-every-value:
   manifolds/what-charts-for: geo.manifolds.ehresmann uses geo.manifolds.local-form, and 3 more
+manifolds/what-can-be-integrated:
+  manifolds/what-charts-for: geo.manifolds.forms uses geo.manifolds.partition, and 1 more
+  measure/what-determinant-volume: geo.manifolds.stokes uses ana.lebesgue.change-of-variables
 bundles/what-clutching-map-glue:
   bundles/where-all-bundles-come-from: top.bundles.homotopy uses top.bundles.complement, and 1 more
   compact/what-compactness-mean-for-distance: top.bundles.homotopy uses top.compact.closed-projection
   continuity/why-no-value-skipped: top.bundles.homotopy uses ana.cont.intermediate
   degree/how-often-map-cover-sphere: top.bundles.tangent uses top.degree.hairy-ball
+bundles/how-twist-measured:
+  bundles/what-clutching-map-glue: top.bundles.bott uses top.bundles.clutching, and 1 more
+  bundles/where-all-bundles-come-from: top.bundles.bott uses top.bundles.complement, and 1 more
+  exact/what-chasing-diagram-really-prove: top.bundles.line-classes uses mod.exact.five, and 1 more
+  homology/why-count-ignores-triangles: top.bundles.line-classes uses top.singular.excision
 fibrations/what-hopf-map-show:
   degree/how-often-map-cover-sphere: top.fibrations.hopf uses top.degree.essential
   degree/when-two-curves-linked: top.intersections.hopf-invariant uses top.intersections.linking
@@ -1728,8 +1745,12 @@ fibrations/what-maps-between-spheres-count:
   bracket/how-group-matrices-become-vector: top.fibrations.pi-n uses grp.lie.polar
   degree/how-often-map-cover-sphere: top.fibrations.pi-n uses top.degree.degree
   dimension/what-equal-dimension-buy: top.fibrations.low-spheres uses lin.dimension.union, and 1 more
+fibrations/what-homotopy-groups-know:
+  exact/what-chasing-diagram-really-prove: top.cells.homology uses mod.exact.five
+  exact/what-exact-sequence-say: top.cells.homology uses mod.exact.euler
+  homology/why-count-ignores-triangles: top.cells.homology uses top.singular.excision, and 1 more
 knots/how-many-crossings-must-changed:
-  knots/what-colouring-diagram-prove: top.knots.unknotting uses top.knots.colouring
+  knots/what-colouring-diagram-prove: top.knots.alexander uses top.knots.colouring, and 2 more
 knots/why-have-two-presentations-trefoil:
   presentations/what-largest-group-obeys-given: grp.free.trefoil-presentation-isomorphism uses grp.free.consequence-of-relations, and 1 more
   presentations/when-two-presentations-same-group: grp.free.trefoil-presentation-isomorphism uses grp.free.finite-generator-elimination-by-tietze-moves, and 1 more

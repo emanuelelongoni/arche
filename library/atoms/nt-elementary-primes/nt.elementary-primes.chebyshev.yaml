@@ -13,6 +13,8 @@ body: |-
 
   (c) If $n\ge2$, then the number $\pi(n)$ of primes up to $n$ satisfies
   $$\pi(n)\ge\ln2\cdot\frac{n-2}{\ln n}.$$
+
+  Part (c) counts all primes up to $n$ and says nothing on where they lie. By [[nt.primes.bertrand]] there is a prime $p$ with $n<p\le2n$ for every $n\ge1$. An interval of fixed length is not enough: by [[nt.primes.gaps]] there are arbitrarily many consecutive composite numbers, so the gaps between consecutive primes are not bounded.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -25,3 +27,9 @@ relations:
 - relation: same-idea-as
   target: nt.functions.chebyshev-order
   reason: Both bound the number of primes from below by a large number with small prime powers.
+- relation: contrasts-with
+  target: nt.primes.bertrand
+  reason: That statement finds a prime in one interval instead of counting all primes up to a number.
+- relation: contrasts-with
+  target: nt.primes.gaps
+  reason: Many primes up to a number do not prevent long intervals without primes.

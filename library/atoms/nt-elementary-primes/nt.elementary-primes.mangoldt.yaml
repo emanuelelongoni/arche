@@ -6,7 +6,7 @@ title: Weighted counts of the primes
 gist: Counting prime powers with the logarithm of the prime as weight gives sums that are easier to handle than
   the number of primes.
 body: |-
-  The *von Mangoldt function* $\Lambda$ is defined for integers $n\ge1$ by $\Lambda(n)=\ln p$ if $n=p^k$ with a prime $p$ and $k\ge1$, and $\Lambda(n)=0$ otherwise. If $n=\prod p_i^{k_i}$, then $\sum_{d\mid n}\Lambda(d)=\sum k_i\ln p_i=\ln n$. So $\Lambda*\mathbf 1=\ln$.
+  The *von Mangoldt function* $\Lambda$ is defined for integers $n\ge1$ by $\Lambda(n)=\ln p$ if $n=p^k$ with a prime $p$ and $k\ge1$, and $\Lambda(n)=0$ otherwise. This is the function $\Lambda$ of [[nt.analytic.zeta]], where it gives the coefficients of $-\zeta'/\zeta$. Here we need only finite sums. If $n=\prod p_i^{k_i}$, then $\sum_{d\mid n}\Lambda(d)=\sum k_i\ln p_i=\ln n$. So $\Lambda*\mathbf 1=\ln$.
 
   For a real number $x>0$ let
   $$\vartheta(x)=\sum_{p\le x}\ln p,\qquad\psi(x)=\sum_{n\le x}\Lambda(n),\qquad M(x)=\sum_{n\le x}\mu(n).$$
@@ -25,3 +25,7 @@ requires:
 - atom: nt.functions.arithmetic-function
   capability: read
   reason: Know the convolution of two arithmetic functions.
+relations:
+- relation: same-idea-as
+  target: nt.analytic.zeta
+  reason: The same weights appear there as the coefficients of a series.

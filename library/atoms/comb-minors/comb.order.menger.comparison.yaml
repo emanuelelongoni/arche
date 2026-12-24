@@ -1,0 +1,28 @@
+id: comb.order.menger.comparison
+kind: comparison
+cluster: comb-minors
+status: draft
+title: A flow or an induction
+gist: The proof by flows also finds the paths quickly, while the proof by contraction needs nothing but graphs.
+body: |-
+  *What each proof uses*
+
+  [[comb.order.menger.proof]] divides each vertex into an entrance and an exit and applies the theorem on largest flows. The separating set is read off from a cut. The hard part is in the theorem on flows, which is used for a special network.
+
+  [[comb.order.menger.proof-by-contraction]] uses only induction on the number of edges. It proves more than was asked, namely a statement on two sets of vertices that may have common elements. Without this freedom the induction would not close: the separating set $X$ that is found on the way becomes one of the two sets in the smaller problems.
+
+  *What each proof gives*
+
+  The proof by flows is a method. One improves the flow step by step, and this finds the paths and the separating set in a number of steps that is polynomial in the size of the graph. The induction shows that the paths exist. It would find them too, but the number of smaller problems grows quickly.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- comb.order.menger.proof
+- comb.order.menger.proof-by-contraction
+parts:
+- id: what-each-proof-uses
+  title: What each proof uses
+- id: what-each-proof-gives
+  title: What each proof gives

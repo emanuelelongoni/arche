@@ -1,0 +1,26 @@
+id: x.comb.minors.chordal-colours
+kind: problem
+cluster: comb-minors
+status: draft
+title: Colours of chordal graphs
+gist: For chordal graphs the obvious lower bound for the number of colours is exact.
+body: Let $G$ be a chordal graph with at least one vertex, and let $\omega$ be the largest number of vertices of
+  $G$ any two of which are neighbours. Show that the least number of colours in a colouring of $G$, in which neighbours
+  have different colours, is $\omega$. Show by an example that this can fail if $G$ is not chordal.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.chordal
+  capability: apply
+  reason: Order the vertices in a good way.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know the chromatic number.
+exercises:
+- atom: comb.minors.chordal
+  capability: apply
+cue: hinted
+difficulty:
+- idea

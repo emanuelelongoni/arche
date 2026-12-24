@@ -58,6 +58,14 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: $f$ and $s$ are continuously differentiable
+  used_in:
+  - s1
+  - s2
+- hypothesis: $u$ is continuously differentiable on both sides and has limits at the curve
+  used_in:
+  - s1
+  - s2
 - hypothesis: The equation holds on both sides
   used_in:
   - s1
@@ -68,3 +76,10 @@ hypotheses:
   used_in:
   - s3
   note: This is assumed in (b) only.
+lean:
+  path: lean/Arche/Lessons/ConservationLaws/EntropyJump.lean
+  declaration: Arche.Lessons.ConservationLaws.EntropyJump.entropy_jump
+  scope: Parts (a) and (b), in the situation of the jump condition. As in the prose, the boundary terms are computed
+    for √((a-k)²+δ²) and its flux with the second step of the proof of the jump condition, then δ → 0 gives b_k,
+    and b_k is 0 or twice the gap between graph and chord. The limit δ → 0 is taken by dominated convergence on
+    the support of the test function in place of uniform convergence.

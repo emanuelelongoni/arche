@@ -17,7 +17,7 @@ body: |-
   $$\int\int_{V_-}\bigl(u\varphi_t+f(u)\varphi_x\bigr)dx\,dt=\int_\alpha^\beta\bigl(f(u_-)-s'u_-\bigr)\varphi(s(t),t)\,dt.$$
   Let $y=x-s(t)$, $w(y,t)=u(y+s(t),t)$ and $\Phi(y,t)=\varphi(y+s(t),t)$. Then $\Phi_y=\varphi_x$ and $\Phi_t=\varphi_t+s'\varphi_x$, and in the same way for $w$. So (a) becomes $w_t+(f(w)-s'w)_y=0$, and
   $$u\varphi_t+f(u)\varphi_x=w\Phi_t+(f(w)-s'w)\Phi_y=(w\Phi)_t+\bigl((f(w)-s'w)\Phi\bigr)_y.$$
-  Integrate over $y<-\varepsilon$, where all functions are continuously differentiable near the support of $\Phi$. The integral of the first term over $t$ is $0$. The second term gives $\int(f(w)-s'w)\Phi\,dt$ at $y=-\varepsilon$. For $\varepsilon\to0$ the functions converge uniformly on the support of $\Phi$, and the claim follows. In the same way the integral over $V_+$ is $-\int_\alpha^\beta(f(u_+)-s'u_+)\varphi(s(t),t)\,dt$.
+  Integrate over $y<-\varepsilon$, where $w\Phi$ is continuously differentiable, and $(f(w)-s'w)\Phi$ is continuous with a continuous derivative in $y$. The integral of the first term over $t$ is $0$. The second term gives $\int(f(w)-s'w)\Phi\,dt$ at $y=-\varepsilon$. For $\varepsilon\to0$ the functions converge uniformly on the support of $\Phi$, and the claim follows. In the same way the integral over $V_+$ is $-\int_\alpha^\beta(f(u_+)-s'u_+)\varphi(s(t),t)\,dt$.
 
   *Step 3.* The integral is $0$ for all $\varphi\in\mathcal D(V)$ if and only if (a) and (b) hold. By the first step (a) is necessary. If (a) holds, the second step says that the integral is $\int_\alpha^\beta b(t)\varphi(s(t),t)\,dt$ with
   $$b=\bigl(f(u_-)-s'u_-\bigr)-\bigl(f(u_+)-s'u_+\bigr).$$
@@ -54,10 +54,25 @@ steps:
   - s1
   - s2
 hypotheses:
+- hypothesis: $f$ is continuously differentiable
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: $u$ is continuously differentiable on both sides and has limits at the curve
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: $s$ is continuously differentiable
   used_in:
   - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/ConservationLaws/Jump.lean
+  declaration: Arche.Lessons.ConservationLaws.Jump.jump
+  scope: 'The full equivalence, for a continuously differentiable flux and curve, an open V and a function u that
+    is continuously differentiable on both sides with limits at the curve. The three steps follow the prose: integration
+    by parts and a test function near a point, the coordinates that move with the jump with the limit from y < -ε
+    (theorems `left` and `right` in Boundary.lean), and the sign of the boundary term b(t). The set of times may
+    be any open set, not only an interval. The remark on the flux u²/2 is the theorem `burgers_speed`.'

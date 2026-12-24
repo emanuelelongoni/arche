@@ -106,3 +106,14 @@ hypotheses:
   - s1
   - s3
   note: 'Only the curvature is used: the second derivative of the function whose graph is the arc is never $0$.'
+lean:
+  path: lean/Arche/Lessons/Multipliers/SteinTomas.lean
+  declaration: Arche.Lessons.Multipliers.SteinTomas.stein_tomas
+  scope: 'Parts (a) and (b), with the circle parametrised by the angle t in (-pi, pi] at the point (sin t, cos t),
+    so that arc length is the measure dt (as in the certificate of ana.restriction.knapp). Steps 1 to 6 follow the
+    prose: four rotations, the bilinear expression (Arc.lean), van der Corput, Plancherel and Riesz-Thorin on the
+    slices (Slices.lean), fractional integration by the maximal function (Fractional.lean), Hölder, duality. Differences:
+    the bound of (a) is proved at once for all functions in L1, so the two approximations by Schwartz functions
+    in steps 5 and 6 are not needed; approximating functions with finitely many values satisfy |h_i| <= 2|h| instead
+    of |h_i| <= |h| (Interpolation.lean). The theorems of Marcinkiewicz and Riesz-Thorin are cited from TauCeti.
+    The remark on other dimensions, which the atom quotes without proof, is not formalised.'

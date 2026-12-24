@@ -75,3 +75,13 @@ hypotheses:
 - hypothesis: $1<p<\infty$
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Multipliers/Mikhlin.lean
+  declaration: Arche.Lessons.Multipliers.Mikhlin.mikhlin
+  scope: 'The whole statement for every n ≥ 1 and k > n/2: m is bounded, the bound for T_m f on Schwartz functions
+    with C chosen from n, k, p, M before m, the condition of Mikhlin implies the integral condition with a number
+    chosen before m, and it holds for smooth m that are constant on rays. Steps 1 to 4 follow the prose: the product
+    rule on a shell (Shells.lean), integration by parts and Plancherel, Cauchy-Schwarz and the fundamental theorem
+    (PieceKernel.lean), the two geometric series (ShellSums.lean), dominated convergence and Fatou''s lemma; the
+    kernel theorem is our own certificate Kernel.kernel. The weight (1+(a|x|)²)^k is used instead of (1+a|x|)^(2k),
+    which differs by a factor of at most 2^k, and M may be negative, so that the bounds contain |M|.'

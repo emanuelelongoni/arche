@@ -26,7 +26,7 @@ body: |-
 
   *Step 4.* Part (b) holds for $2<p<\infty$. Let $\frac1p+\frac1{p'}=1$, so that $1<p'<2$. Let $\check K(x)=K(-x)$. Its transform is $\hat K(-\xi)$, and the substitution $x\to-x$ shows that it satisfies the integral condition with the same $B$. So by the third step $\|\check K*h\|_{p'}\le C\|h\|_{p'}$, where $C$ depends only on $n,p,A,B$. Let first $f$ be bounded and $0$ outside of a ball. Then $K*f$ is bounded and integrable. Let $h$ be bounded and $0$ outside of a ball. By Fubini's theorem and Hölder's inequality
   $$\Bigl|\int(K*f)\,h\,dx\Bigr|=\Bigl|\int f\,(\check K*h)\,dx\Bigr|\le C\|f\|_p\|h\|_{p'}.$$
-  Take $h=|K*f|^{p-2}\,\overline{K*f}$ on a large ball where $K*f\ne0$, and $h=0$ elsewhere. The left side is the integral $J$ of $|K*f|^p$ over the ball, and $\|h\|_{p'}=J^{1-1/p}$. So $J^{1/p}\le C\|f\|_p$. Let the ball grow. For any $f\in L^p(\mathbb R^n)$ choose functions $f_j$ of this kind with $|f_j|\le|f|$ and $f_j\to f$ almost everywhere. Dominated convergence gives $(K*f_j)(x)\to(K*f)(x)$ for almost all $x$, namely where $|K|*|f|$ is finite. By Fatou's lemma $\|K*f\|_p\le C\|f\|_p$. $\blacksquare$
+  Take $h=|K*f|^{p-2}\,\overline{K*f}$ on a large ball where $K*f\ne0$, and $h=0$ elsewhere. The left side is the integral $J$ of $|K*f|^p$ over the ball, and $\|h\|_{p'}=J^{1-1/p}$. So $J^{1/p}\le C\|f\|_p$. Let the ball grow. For any $f\in L^p(\mathbb R^n)$ choose functions $f_j$ of this kind with $|f_j|\le|f|$ and $f_j\to f$ almost everywhere. Dominated convergence gives $(K*f_j)(x)\to(K*f)(x)$ for almost all $x$, namely where $|K|*|f|$ is finite. This is so almost everywhere: the part of $f$ where $|f|>1$ is in $L^1(\mathbb R^n)$, the rest is in $L^\infty(\mathbb R^n)$, and the convolution of $|K|$ with each of them is finite almost everywhere. By Fatou's lemma $\|K*f\|_p\le C\|f\|_p$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/l-missing-analysis.md
   original: true
@@ -84,3 +84,12 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Multipliers/Kernel.lean
+  declaration: Arche.Lessons.Multipliers.Kernel.kernel
+  scope: 'Parts (a) and (b) for every n ≥ 1, with numbers C₁ and C chosen before the kernel K, so that they depend
+    only on n, p, A, B; (b) includes that K*f exists almost everywhere. The four steps follow the prose: the good
+    part by Plancherel''s theorem, with C₁ = 2^(n+2)A² + C_n + 4B, the bad part with the balls of radius √n l_j,
+    the interpolation on L¹ + L², and for p > 2 the duality with K(-x) and the functions h, then cutting off and
+    Fatou''s lemma. The cited decomposition of Calderón and Zygmund and the cited theorem of Marcinkiewicz are taken
+    from TauCeti (the first is moved to the Euclidean space in Cubes.lean).'

@@ -40,10 +40,9 @@ requires:
 - atom: ana.distributions.distribution
   capability: apply
   reason: Check the equation at the origin with test functions.
-relations:
-- relation: illuminates
-  target: ana.sobolev.interior-regularity
-  reason: The function has two square integrable derivatives, as that theorem says, and not two continuous ones.
+- atom: ana.sobolev.interior-regularity
+  capability: apply
+  reason: See that the second derivatives are still square integrable functions.
 parts:
 - id: the-laplacian-away-from-the-origin
   title: The Laplacian away from the origin
@@ -53,3 +52,14 @@ parts:
   title: The mixed derivative
 - id: what-remains-true
   title: What remains true
+lean:
+  path: lean/Arche/Lessons/Multipliers/ContinuousSource.lean
+  declaration: Arche.Lessons.Multipliers.ContinuousSource.witness
+  scope: 'On the disc r < 1/2 the function u = x y ln(-ln r) has continuous first partial derivatives, F = -(xy/r²)(4/ln
+    r - 1/(ln r)²) is continuous, and -Δu = F holds against all real test functions, but the derivative of ∂u/∂x
+    in the direction of y does not exist at the origin (the theorem `mixed` says that the quotients of differences
+    tend to ∞). So the claim is false. All parts follow the prose: the Laplacian for r > 0, Green''s identity for
+    r > ε with the integral over the circle r = ε tending to 0, and the mixed derivative. Green''s identity comes
+    from Archē''s divergence theorem for balls. The last part, that u is in H²_loc by interior regularity and that
+    its second derivatives are not bounded, is the theorem Arche.Lessons.Multipliers.SourceRegularity.remains in
+    SourceRegularity.lean.'

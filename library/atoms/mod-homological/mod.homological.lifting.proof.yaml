@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* Part (a) holds. If $f_{i-1}$ and $f_{i-2}$ are found, then $\partial f_{i-1}\partial=f_{i-2}\partial\partial=0$ on $P_i$. So $f_{i-1}\partial$ has its values in the kernel of $\partial$ on $Q_{i-1}$, which is the image of $Q_i$. As $P_i$ is projective, there is $f_i$ with $\partial f_i=f_{i-1}\partial$. For $i=0$ this uses that $Q_0\to N$ is surjective.
 
-  *Step 2.* Part (b) holds. Let $d_i=f_i-g_i$, so $d_{-1}=0$. If $h_{i-1}$ is found with $d_{i-1}=\partial h_{i-1}+h_{i-2}\partial$, then $\partial(d_i-h_{i-1}\partial)=d_{i-1}\partial-\partial h_{i-1}\partial=h_{i-2}\partial\partial=0$. So $d_i-h_{i-1}\partial$ has its values in the image of $Q_{i+1}$, and it can be lifted to $h_i$.
+  *Step 2.* Part (b) holds. Let $d_i=f_i-g_i$, so $d_{-1}=0$. Put $h_{-1}=0$. For $i=0$ we have $\partial d_0=d_{-1}\partial=0$, so $d_0$ has its values in the image of $Q_1$ and can be lifted to $h_0$. Let $i\ge1$. If $h_{i-1}$ is found with $d_{i-1}=\partial h_{i-1}+h_{i-2}\partial$, then $\partial(d_i-h_{i-1}\partial)=d_{i-1}\partial-\partial h_{i-1}\partial=h_{i-2}\partial\partial=0$. So $d_i-h_{i-1}\partial$ has its values in the image of $Q_{i+1}$, and it can be lifted to $h_i$.
 
   *Step 3.* The modules do not depend on the resolution. Let $P_\bullet$ and $P'_\bullet$ be resolutions of $M$. Part (a) for the identity of $M$ gives maps $P_\bullet\to P'_\bullet$ and back. By (b) both compositions are homotopic to the identity. This remains true after $-\otimes N$ and $\operatorname{Hom}(-,N)$. Homotopic maps induce the same map on homology. So the induced maps are inverse to each other. In the same way a map $M\to M'$ induces well-defined maps. $\blacksquare$
 source:

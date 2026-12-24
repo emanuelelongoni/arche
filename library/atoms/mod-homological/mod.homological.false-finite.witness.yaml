@@ -7,11 +7,11 @@ gist: Over the integers modulo four the module with two elements needs a resolut
 body: |-
   Let $R=\mathbb Z/4$ and $M=\mathbb Z/2$, with $R$ acting through the reduction modulo $2$. The kernel of $R\to M$ is $2R=\{0,2\}$, and this is also the kernel and the image of the multiplication by $2$ on $R$. So
   $$\cdots\xrightarrow{2}R\xrightarrow{2}R\xrightarrow{2}R\to M\to0$$
-  is a free resolution. After $-\otimes M$ all modules are $\mathbb Z/2$, and all maps are $0$. So $\operatorname{Tor}_n(M,M)\cong\mathbb Z/2\ne0$ for all $n\ge0$. A resolution of the length $m$ would give $\operatorname{Tor}_n(M,M)=0$ for $n>m$.
+  is a free resolution. Leave out $M$ and form $-\otimes M$. Then all modules are $\mathbb Z/2$, and all maps are $0$. So $\operatorname{Tor}_n(M,M)\cong\mathbb Z/2\ne0$ for all $n\ge0$. A resolution of the length $m$ would give $\operatorname{Tor}_n(M,M)=0$ for $n>m$.
 
   *What is true*
 
-  Over a principal ideal domain there are always resolutions of length $1$, and over a polynomial ring in $n$ variables over a field there are resolutions of length $n$.
+  Over a principal ideal domain there are always resolutions of length $1$, and over a polynomial ring in $n$ variables over a field every module has a projective resolution of length $n$, by [[mod.homological.polynomial]].
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -24,6 +24,9 @@ requires:
 - atom: mod.homological.lifting
   capability: apply
   reason: Know that Tor does not depend on the resolution.
+- atom: mod.homological.polynomial
+  capability: recognise
+  reason: Compare with polynomial rings, where resolutions end.
 parts:
 - id: what-is-true
   title: What is true
@@ -34,4 +37,4 @@ lean:
     n ≥ 0 because all maps become 0 after - ⊗ M, the non-existence of a projective resolution of any finite length
     by the independence of Tor from the resolution, and the negation of the refuted claim. Of the closing remark,
     resolutions of length 1 over a principal ideal domain are proved (submodules of free modules are free, from
-    TauCeti); the remark on polynomial rings is the syzygy theorem and is not formalised here.
+    TauCeti); the remark on polynomial rings is mod.homological.polynomial and is not formalised here.

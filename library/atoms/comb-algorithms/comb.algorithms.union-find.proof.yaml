@@ -20,7 +20,7 @@ body: |-
 
   *Step 4.* With $L=\log^*n$, every rank belongs to exactly one of the $L$ groups $G_0=\{0,1\}$ and $G_j=\{t_{j-1}+1,\ldots,t_j\}$ with $1\le j\le L-1$. Since $n\ge2$, we have $L\ge1$. From $n\le t_L=2^{t_{L-1}}$ we get $\log_2n\le t_{L-1}$, and no rank is larger than $\log_2n$.
 
-  *Step 5.* In all finds together, at most $mL$ steps lead to a root or to an element whose rank is in a higher group. In one find a single step leads to the root. The ranks increase along the path, so at most $L-1$ steps lead from one group to a higher one.
+  *Step 5.* In all finds together, at most $mL$ steps lead to a root or to an element whose rank is in a higher group. In one find at most one step leads to the root, and there is none if the find begins at the root. The ranks increase along the path, so at most $L-1$ steps lead from one group to a higher one.
 
   *Step 6.* All other steps together are at most $n+\frac{(L-1)n}2$. Such a step leads from an element $x$ to a parent that is not a root and has its rank in the same group as $x$. The rank of $x$ is then fixed. After the find $x$ has a parent of larger rank. So each time $x$ makes such a step, the rank of its parent is another element of the group, larger than all earlier ones and larger than the rank of $x$.
 

@@ -16,7 +16,7 @@ body: |-
   *Step 2.* For $1\le j\le r$ the coins with values $c_1,\ldots,c_{j-1}$ are together worth less than $c_j$. By the first step they are worth at most
   $$\sum_{i=1}^{j-1}\Bigl(\frac{c_{i+1}}{c_i}-1\Bigr)c_i=\sum_{i=1}^{j-1}(c_{i+1}-c_i)=c_j-c_1<c_j.$$
 
-  *Step 3.* Every payment with the smallest number of coins is the greedy payment. A payment with the smallest number exists, since $A$ coins of value $1$ are one way to pay. List its coins from the largest to the smallest. Let $A'$ be the rest that is to be paid when some of the coins in this list have been taken, and let $c_j$ be the next coin. Then $c_j\le A'$. If $j<r$, all coins that are still to be taken have values among $c_1,\ldots,c_j$, so $A'<c_{j+1}$ by the second step. So $c_j$ is the largest coin that is not larger than the rest, and the greedy rule takes the same coin. This holds at every point of the list. So there is only one payment with the smallest number of coins, and it is the greedy one. $\blacksquare$
+  *Step 3.* Every payment with the smallest number of coins is the greedy payment. A payment with the smallest number exists, since $A$ is an integer with $A\ge0$, and $A$ coins of value $1$ are one way to pay. List its coins from the largest to the smallest. Let $A'$ be the rest that is to be paid when some of the coins in this list have been taken, and let $c_j$ be the next coin. Then $c_j\le A'$. If $j<r$, all coins that are still to be taken have values among $c_1,\ldots,c_j$, so $A'<c_{j+1}$ by the second step. So $c_j$ is the largest coin that is not larger than the rest, and the greedy rule takes the same coin. This holds at every point of the list. So there is only one payment with the smallest number of coins, and it is the greedy one. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -54,6 +54,9 @@ hypotheses:
 - hypothesis: $c_1=1$.
   used_in:
   - s2
+  - s3
+- hypothesis: The amount is an integer and at least $0$.
+  used_in:
   - s3
 lean:
   path: lean/Arche/Lessons/Algorithms/Coins.lean

@@ -1,0 +1,29 @@
+id: geo.coordinates.rigid
+kind: statement
+cluster: geo-coordinates
+status: draft
+title: How a dilatation is determined
+gist: Two images fix a dilatation, one image fixes a translation, and translations in two directions make all translations
+  commute.
+body: |-
+  Let $\mathcal A$ be an affine plane.
+
+  (a) Every line has at least two points, and through every point pass at least three lines. A dilatation sends each line onto a parallel line.
+
+  (b) Two dilatations that agree at two different points are equal. So a dilatation different from the identity has at most one fixed point.
+
+  (c) A dilatation maps each of its traces onto itself. If $\tau\ne1$ is a translation, all its traces are parallel. The class of these parallel lines is called the *direction* of $\tau$.
+
+  (d) Two translations that agree at one point are equal.
+
+  (e) The translations form a normal subgroup $T$ of the group of all dilatations. For a class $\pi$ of parallel lines the identity and the translations with the direction $\pi$ form a subgroup $T_\pi$ of $T$. If $\sigma$ is a dilatation and $\tau\in T_\pi$, then $\sigma\tau\sigma^{-1}\in T_\pi$.
+
+  (f) If there are two translations different from $1$ with different directions, then $T$ is commutative.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.coordinates.dilatation
+  capability: read
+  reason: Know dilatations, translations and traces.

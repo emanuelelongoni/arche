@@ -1,5 +1,7 @@
 # The map of iteration 1: the same number over every point
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: written by Opus 5.6 on 22 December 2026. Read once by GPT-6.3 Astra on 22 December, on the writer's brief, and corrected: it found no false labelled statement, one missing qualification (A5), and several atoms that the library already held. The corrections have not been read again. On 22 December the owner approved the seven titles.** It is steps 1 and 2 of [the course of our work](../../proposals/course-of-work.md) for its first iteration. No reading, atom or ticket was written for it.
 
 Section 1 is for the owner. Sections 2 to 6 say what each reading states, what the library holds, and what is missing, so that every statement can be checked before anything is written.

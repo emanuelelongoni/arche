@@ -1,0 +1,49 @@
+id: logic.interactive.repetition.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: Fix the past
+gist: Whatever has been said before, in the next conversation the prover is only one of the provers for a single
+  conversation.
+body: |-
+  *The idea*
+
+  The prover may learn from the earlier conversations. But the bound for one conversation holds for every prover, so also for one who has learned something.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Use the given prover in each conversation. Each of the $t$ conversations is accepted with probability $1$, so all together are.
+
+  *Step 2.* Part (b) holds. Let $A_i$ be the event that the first $i$ conversations are accepted, and let $A_0$ always occur. We show $P(A_i)\le\varepsilon^i$ by induction. This is clear for $i=0$. Let $1\le i\le t$. Fix all random choices of the first $i-1$ conversations such that these are accepted. Then all their messages are fixed, and the behaviour of the prover in conversation $i$ is that of some prover for a single conversation. The choices of $V$ in conversation $i$ are independent of the fixed ones. So this conversation is accepted with probability at most $\varepsilon$. This holds for all values that were fixed, so $P(A_i)\le\varepsilon P(A_{i-1})\le\varepsilon^i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.repetition
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Part (a)
+- id: s2
+  output: Part (b) holds.
+  title: Part (b)
+hypotheses:
+- hypothesis: The random choices of different conversations are independent
+  used_in:
+  - s2
+- hypothesis: The bound holds for every prover
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/ZeroKnowledge/Repetition.lean
+  declaration: Arche.Lessons.ZeroKnowledge.Repetition.repetition
+  scope: 'Both parts, for a verifier about a fixed word whose random choices come from any discrete distribution
+    and who computes his next message or his verdict from these choices and the answers so far; a prover is an arbitrary
+    deterministic function of all that has been said, in the t conversations also of all earlier transcripts. Part
+    (b) is the induction of the prose: fix the choices of the first i-1 conversations, then the prover is one of
+    the provers for a single conversation. That the verifier runs in polynomial time is not used and not formalised.'

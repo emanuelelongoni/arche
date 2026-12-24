@@ -1,0 +1,2624 @@
+id: groups
+title: Groups
+shape: 'A tree whose root is the action. Everything above the root is an answer to one of two questions: what does a group
+  look like through what it acts on, and how is it put together from smaller ones.'
+treatises:
+  - id: first-words
+    title: First words
+    about: From a multiplication table to every cyclic group. The only prerequisites are integers and proof.
+    inquiries:
+      - id: group-laws
+      - id: order-of-element
+      - id: cyclic
+      - id: subgroups
+  - id: uniform-fibres
+    title: The same number over every point
+    about: 'Cosets, orbits and fixed points: one map with equal fibres, met again and again. The first inquiry of the library
+      lives here.'
+    inquiries:
+      - id: fibres
+      - id: coset-actions
+      - id: orbit-counting
+      - id: index
+      - id: fixed-points
+  - id: quotients
+    title: What may be set equal to one
+    about: Homomorphisms, normal subgroups and the maps that a quotient forces.
+    inquiries:
+      - id: quotient-group
+      - id: homs
+      - id: aut
+        question: What are the symmetries of a group itself?
+        readings:
+          - id: what-conjugations-contribute
+            question: What do conjugations contribute?
+            role: spine
+            atoms:
+              - grp.homs.conjugation-automorphism
+              - grp.homs.inner-automorphisms
+              - grp.homs.central-quotient-is-inner-automorphisms
+              - grp.homs.inn-not-cyclic
+              - grp.homs.n-over-c
+              - grp.homs.outer-automorphism-group-properties
+              - grp.homs.automorphism-group-closed-under-group-operations
+            nearby:
+              - grp.classification.twist-is-unit-and-has-order-dividing-conjugator-order
+              - grp.nilpotent.central-automorphism-properties
+              - grp.nilpotent.central-automorphisms
+              - grp.order.conjugates-by-finite-order-elements
+          - id: which-subgroups-every-symmetry-keep
+            question: Which subgroups does every symmetry keep?
+            role: spine
+            atoms:
+              - grp.homs.centre-characteristic
+              - grp.homs.centre-is-characteristic
+              - grp.homs.characteristic-equivalent-forms
+              - grp.homs.characteristic-implies-normal
+              - grp.homs.characteristic-in-normal
+              - grp.homs.characteristic-transitive
+              - grp.homs.normal-hall-characteristic
+              - grp.homs.power-subgroup-fully-invariant
+              - grp.solvable.derived-series-fully-invariant
+            nearby:
+              - grp.solvable.abelian-normal-subgroup-from-ambient-derived-series
+              - grp.solvable.abelian-normal-subgroup-inside-normal
+          - id: what-automorphisms-smallest-groups
+            question: What are the automorphisms of the smallest groups?
+            role: spine
+            atoms:
+              - grp.homs.aut-of-cyclic
+              - grp.homs.aut-of-s3
+              - grp.homs.aut-of-v4
+              - grp.homs.automorphisms-of-v4-permute-nonidentity
+              - grp.homs.inversion-automorphism
+              - grp.zoo.d4-automorphisms
+              - grp.zoo.q8-automorphisms
+              - grp.zoo.quaternion-eight-automorphism-group-s4
+              - grp.zoo.v4-automorphisms
+              - grp.zoo.s3-automorphisms
+          - id: what-automorphism-without-fixed-points
+            question: What does an automorphism without fixed points force?
+            role: tangent
+            atoms:
+              - grp.homs.fixed-point-free-automorphism
+              - grp.homs.fixed-point-free-automorphism-bijection
+              - grp.homs.automorphisms-permute-classes
+  - id: together
+    title: Putting together
+    about: Products, complements, extensions and the class that measures a bad choice.
+    inquiries:
+      - id: direct
+      - id: complements
+      - id: wreath
+        question: What does a group acting on copies of another group look like?
+        readings:
+          - id: what-symmetries-set-blocks
+            question: What are the symmetries of a set in blocks?
+            role: spine
+            atoms:
+              - grp.products.hyperoctahedral
+              - grp.products.hyperoctahedral-centre-and-rotations
+              - grp.products.centraliser-as-wreath
+              - grp.products.iterated-wreath-of-cp
+          - id: what-largest-group-which-group
+            question: What is the largest group in which a group is normal and regular?
+            role: tangent
+            atoms:
+              - grp.products.holomorph-as-normaliser
+              - grp.products.holomorph-of-complete-group
+              - grp.products.holomorph-of-cyclic
+              - grp.products.holomorph-of-elementary-abelian
+              - grp.products.centre-of-holomorph
+              - grp.products.normaliser-of-left-translations
+              - grp.products.normaliser-of-regular-subgroup
+              - grp.products.centraliser-of-regular-representation
+            nearby:
+              - grp.permutations.cayley
+              - grp.products.left-and-right-translations
+              - grp.products.translation-centralisers
+          - id: which-group-holds-every-extension
+            question: Which group holds every extension of one group by another?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'The universal embedding theorem of Krasner and Kaloujnine: every extension of $N$ by $Q$ embeds in
+                  the wreath product of $N$ by $Q$'
+                why: It is what makes the wreath product the home of all extensions; nothing in the library states it.
+              - kind: statement
+                what: A wreath product $A \wr Q$ with $A \ne 1$ is finitely presented only if $A$ is finitely presented and
+                  $Q$ is finite (Baumslag), with the lamplighter group as the first case
+                why: The centre is held as a witness; the lamplighter group, which two readings on groups from afar need,
+                  is not.
+      - id: cocycle
+        question: What does a choice of representatives leave behind when it is not a homomorphism?
+        readings:
+          - id: what-section-fail-by
+            question: What does a section fail by?
+            role: spine
+            atoms:
+              - grp.extensions.factor-set
+              - grp.extensions.free-quotient-splits
+              - grp.extensions.equivalence-is-isomorphism
+              - grp.extensions.split-iff-class-zero
+              - grp.extensions.fixed-space-dimension
+              - grp.extensions.cyclic-extension-lift-and-norm-formulas
+              - grp.sections.action
+              - grp.sections.change
+              - grp.sections.cocycle
+              - grp.sections.sign
+            nearby:
+              - grp.carry.change
+              - grp.extensions.count-classes-on-a-middle-group
+              - grp.extensions.group-from-cocycle
+              - grp.extensions.outer-action
+              - grp.extensions.split-iff-complement
+              - grp.extensions.twisted-classes
+          - id: when-may-better-choice-made
+            question: When may a better choice be made?
+            role: spine
+            atoms:
+              - grp.extensions.commuting-maps-common-eigenvector
+              - grp.extensions.finite-derived-finitely-generated
+              - grp.extensions.complements-and-h1
+              - grp.extensions.h1-of-cyclic
+              - grp.products.crossed-homomorphisms-parametrise-complements
+            nearby:
+              - grp.extensions.first-cohomology-from-derivations
+          - id: why-coprime-orders-always-split
+            question: Why do coprime orders always split?
+            role: spine
+            atoms:
+              - grp.extensions.schur-zassenhaus-abelian-kernel
+              - grp.extensions.normalised-cochains-compute-second-cohomology
+              - grp.solvable.schur-zassenhaus
+              - grp.solvable.schur-zassenhaus-abelian-case
+              - grp.solvable.schur-zassenhaus-conjugacy
+              - grp.cohomology.order
+            nearby:
+              - grp.extensions.order-kills-cohomology
+              - grp.solvable.complement-of-normal-hall-subgroup-by-order
+          - id: what-group-law-cohomology-add
+            question: What does the group law of cohomology add up?
+            role: spine
+            atoms:
+              - grp.cohomology.long-sequence
+              - grp.cohomology.complex
+              - grp.cohomology.corestriction
+              - grp.cohomology.shapiro
+              - grp.cohomology.cyclic
+              - grp.extensions.h2-of-cyclic
+              - grp.extensions.normal-two-complement-for-cyclic-sylow
+          - id: which-groups-cover-given-group
+            question: Which groups cover a given group centrally?
+            role: spine
+            atoms:
+              - grp.extensions.central-coprime-is-direct
+              - grp.extensions.central-extensions-of-c2-by-v4
+              - grp.extensions.central-extensions-of-cyclic
+              - grp.extensions.c2-by-v4-quadratic-forms-classify-central-extensions
+              - grp.extensions.schur-centre-finite-index
+              - grp.extensions.schur-finite-derived-order-and-exponent
+              - grp.extensions.split-central-is-direct
+              - grp.cohomology.multiplier
+            nearby:
+              - grp.extensions.commutator-pairing
+              - grp.extensions.commutator-power-shortens
+              - grp.extensions.derived-exponent-divides-index
+              - grp.extensions.retraction-gives-direct-product
+            missing:
+              - kind: statement
+                what: Universal central extensions exist exactly for perfect groups, and the kernel is the Schur multiplier
+                why: The last reading stops at examples without it.
+              - kind: statement
+                what: The formula of Hopf for the second homology of a group given by a presentation
+                why: Joins extensions to presentations; the bridge is drawn in the atlas and nothing carries it.
+  - id: apart
+    title: Taking apart
+    about: Series, their factors, and what the factors do and do not decide.
+    inquiries:
+      - id: jordan-holder
+        question: What is left when a group has been taken apart as far as it will go?
+        readings:
+          - id: two-complete-dismantlings-give-same
+            question: Do two complete dismantlings give the same pieces?
+            role: spine
+            atoms:
+              - grp.series.jordan-holder
+              - grp.series.jordan-holder-finite
+              - grp.series.refine-to-composition-series
+              - grp.series.composition-iff-unrefinable
+              - grp.series.composition-series-exists
+              - grp.series.equivalence-ignores-trivial-factors
+            nearby:
+              - grp.homs.maximal-normal-subgroup
+              - grp.series.maximal-normal-subgroup
+              - grp.series.two-maximal-normal-subgroups
+          - id: how-two-series-refined-until
+            question: How are two series refined until they agree?
+            role: spine
+            atoms:
+              - grp.series.schreier-refinement
+              - grp.series.refinement-of-normal-series
+              - grp.series.butterfly-grid
+              - grp.homs.butterfly
+              - grp.homs.butterfly-body-meets-wings
+              - grp.homs.butterfly-normality
+            nearby:
+              - grp.series.chief-series-equivariant-factor-equivalence
+          - id: what-pieces-count
+            question: What do the pieces count?
+            role: spine
+            atoms:
+              - grp.series.arithmetic-from-jordan-holder
+              - grp.series.dimension-from-jordan-holder
+              - grp.series.length-additive
+              - grp.series.order-from-factors
+              - grp.series.cancellation-and-roots
+              - grp.series.composition-series-of-cyclic-groups
+              - grp.series.counting-composition-series
+              - grp.series.counting-composition-series-flags-and-shuffles
+            nearby:
+              - grp.homs.simple-abelian-iff-cyclic-prime-order
+              - grp.order.product-of-coprime-lattices
+              - grp.series.groups-with-given-small-factors
+          - id: what-can-stop-dismantling-from
+            question: What can stop the dismantling from ending?
+            role: spine
+            atoms:
+              - grp.series.composition-series-iff-chain-conditions
+              - grp.series.composition-series-imply-subnormal-chain-conditions
+              - grp.series.chain-conditions-closure
+              - grp.series.chain-conditions-preserved-by-quotients-and-extensions
+              - grp.series.max-forces-subgroups-finitely-generated
+              - grp.series.max-iff-subgroups-finitely-generated
+              - grp.series.max-normal-implies-hopfian
+              - grp.series.max-survives-extensions
+              - grp.series.max-and-min-are-independent
+          - id: what-composition-factors-groups-we
+            question: What are the composition factors of the groups we know?
+            role: spine
+            atoms:
+              - grp.series.composition-factors-of-abelian-and-dihedral-groups
+              - grp.series.composition-factors-of-products
+              - grp.series.composition-factors-of-symmetric-groups
+              - grp.series.composition-series-of-sn-and-an-for-n-at-least-five
+              - grp.series.cyclic-composition-series-count
+              - grp.series.abelian-composition-series
+              - grp.series.composition-series-through-a-normal-subgroup
+              - grp.series.groups-with-composition-factors-of-two-distinct-prime-orders
+            nearby:
+              - grp.series.series-with-factors-in-a-class
+              - grp.series.splicing-series
+          - id: which-groups-can-taken-apart
+            question: Which groups can be taken apart in only one way?
+            role: tangent
+            atoms:
+              - grp.series.unique-composition-series
+              - grp.series.unique-composition-series-forced-descent
+              - grp.series.unique-composition-series-subnormal-chain
+              - grp.series.indecomposable-cyclic-groups
+              - grp.series.composition-series-of-cyclic-groups
+          - id: how-same-argument-used-for
+            question: How is the same argument used for modules and for groups?
+            role: bridge
+            joins:
+              - exact
+            atoms:
+              - grp.series.operator-composition-series-induced-by-normal-subgroup
+              - grp.series.operator-isomorphism-theorems
+              - grp.series.operator-jordan-holder
+              - grp.series.operator-jordan-holder-equivalence
+              - grp.series.operator-normal-subgroup-and-quotient
+              - grp.series.special-cases-of-operators
+              - mod.exact.euler
+              - ring.artinian.dimension
+            nearby:
+              - grp.series.characteristic-series
+            missing:
+              - kind: comparison
+                what: 'Jordan–Hölder for groups with operators, for modules and for subspaces: the same refinement, with what
+                  each instance adds'
+                why: The bridge reading would otherwise invent the comparison in prose.
+      - id: indecomposables
+        question: Is a decomposition into indecomposable factors unique?
+        readings:
+          - id: what-endomorphism-long-run
+            question: What does an endomorphism do in the long run?
+            role: spine
+            atoms:
+              - grp.series.fitting-lemma
+              - grp.series.fitting-lemma-with-operators
+              - grp.series.endomorphism-chains-stabilise
+              - grp.series.endomorphisms-under-chain-conditions
+              - grp.series.fitting-decomposition-of-a-linear-map
+              - grp.series.sum-of-nilpotent-normal-endomorphisms
+              - grp.series.sum-of-endomorphisms
+            nearby:
+              - grp.series.finite-group-fitting-direct-decomposition
+              - grp.series.normal-endomorphism-properties
+          - id: why-indecomposable-factors-determined
+            question: Why are the indecomposable factors determined?
+            role: spine
+            atoms:
+              - grp.series.krull-remak-schmidt
+              - grp.series.exchange-property
+              - grp.series.direct-decomposition-exists
+              - grp.series.indecomposable-normal-endomorphisms
+              - grp.series.remak-decompositions-and-central-automorphisms
+              - grp.series.unique-decomposition-without-central-automorphisms
+              - grp.series.unique-remak-decomposition-of-centreless-group
+              - grp.series.unique-remak-decomposition-without-homs-to-centre
+              - grp.series.krull-remak-schmidt-for-finite-abelian-groups
+            nearby:
+              - grp.products.internal-product-of-many
+              - grp.series.central-automorphism
+              - grp.series.sum-of-several-normal-endomorphisms
+          - id: which-familiar-groups-not-split
+            question: Which familiar groups do not split?
+            role: tangent
+            atoms:
+              - grp.series.decomposition-of-dihedral-groups
+              - grp.series.dihedral-decomposable-iff-degree-is-two-mod-four
+              - grp.series.dihedral-decomposition-classification
+              - grp.series.indecomposability-criteria
+              - grp.series.symmetric-quaternion-and-a4-indecomposable
+              - grp.series.unique-maximal-normal-implies-indecomposable
+              - grp.products.sn-indecomposable
+            nearby:
+              - grp.products.centre-of-product
+              - grp.products.quotient-of-internal-product
+          - id: when-normal-subgroup-split-off
+            question: When does a normal subgroup split off by itself?
+            role: tangent
+            atoms:
+              - grp.series.complete-normal-subgroup-is-a-direct-factor
+              - grp.series.complete-normal-subgroup-splits-off-centraliser
+              - grp.series.direct-factors-and-normality
+              - grp.series.direct-factors-and-idempotents
+              - grp.series.direct-factors-compose
+              - grp.series.finite-cancellation-and-roots
+      - id: minimal-normal
+        question: What are the smallest normal subgroups made of?
+        readings:
+          - id: why-minimal-normal-subgroup-power
+            question: Why is a minimal normal subgroup a power of a simple group?
+            role: spine
+            atoms:
+              - grp.series.minimal-normal-is-characteristically-simple
+              - grp.series.minimal-normal-subgroup
+              - grp.series.minimal-normal-subgroup-exists
+              - grp.series.minimal-normal-subgroups-commute
+              - grp.series.finite-minimal-normal-simple-power
+              - grp.series.characteristically-simple-group
+              - grp.series.abelian-or-centreless-minimal-normal
+          - id: what-chief-series-see
+            question: What does a chief series see?
+            role: spine
+            atoms:
+              - grp.series.chief-factor-structure
+              - grp.series.chief-iff-minimal-normal-factors
+              - grp.series.chief-jordan-holder
+              - grp.series.chief-series-exists
+              - grp.series.chief-factor-centraliser-properties
+              - grp.series.finite-normal-series-refine-to-chief-series
+              - grp.nilpotent.chief-factors-central
+            nearby:
+              - grp.homs.simple-abelian
+              - grp.series.chief-jordan-holder-finite
+              - grp.series.length-inequalities
+          - id: what-generated-by-minimal-normal
+            question: What is generated by the minimal normal subgroups?
+            role: spine
+            atoms:
+              - grp.series.socle
+              - grp.series.completely-reducible-groups
+              - grp.series.finite-complete-reducibility-equivalences
+              - grp.series.normal-subgroups-are-products-of-simple-factors
+              - grp.series.normal-subgroups-of-products-of-simple-groups
+          - id: how-subnormal-subgroups-behave
+            question: How do subnormal subgroups behave?
+            role: tangent
+            atoms:
+              - grp.series.join-of-subnormals-finite
+              - grp.series.minimal-normal-normalises-subnormal
+              - grp.series.normal-closure-series
+              - grp.series.normal-closure-series-reaches-subnormal-subgroup
+              - grp.series.subnormal-closure-properties
+              - grp.series.subnormal-coprime-index-normal
+              - grp.series.subnormal-times-normal
+              - grp.series.composition-length-bounds-subnormal-chains
+      - id: solvable
+        question: What controls a soluble group from within?
+        readings:
+          - id: what-commutators-measure
+            question: What do commutators measure?
+            role: spine
+            atoms:
+              - grp.solvable.abelianisation-universal-property
+              - grp.solvable.abelian-quotient-criterion
+              - grp.solvable.commutator-identities
+              - grp.solvable.commutator-subgroup-criteria
+              - grp.solvable.commutator-trivial-iff-commute
+              - grp.solvable.derived-series-descends-fastest
+              - grp.solvable.derived-series-fully-invariant
+              - grp.solvable.derived-series-functorial
+            nearby:
+              - grp.solvable.central-commutator-powers
+              - grp.solvable.nonsolvable-section-criterion
+              - grp.solvable.normal-subgroup-without-commutators-central
+              - grp.solvable.power-of-product-with-central-commutator
+              - grp.solvable.triangular-matrices-solvable
+          - id: which-groups-built-from-abelian
+            question: Which groups are built from abelian layers?
+            role: spine
+            atoms:
+              - grp.solvable.solvable-equivalent-definitions
+              - grp.solvable.closure-properties
+              - grp.solvable.derived-length-and-abelian-series
+              - grp.solvable.solvable-simple-is-prime-order
+              - grp.solvable.simple-solvable-iff-cyclic-prime-order
+              - grp.solvable.products-of-solvable-groups
+              - grp.solvable.solvable-radical
+              - grp.solvable.solvable-residual
+            nearby:
+              - grp.solvable.finite-direct-product-solvability-and-length-bounds
+              - grp.solvable.odd-order-equivalent-forms
+              - grp.solvable.sn-not-solvable
+              - grp.solvable.triangular-matrices-derived-length-at-most-size
+          - id: which-orders-make-every-group
+            question: Which orders make every group soluble?
+            role: tangent
+            atoms:
+              - grp.solvable.solvable-orders-reduce-to-simple
+              - grp.solvable.order-below-60-solvable
+              - grp.solvable.smallest-nonsolvable-group
+              - grp.solvable.orders-pq-p2q-pqr-solvable
+          - id: what-chief-factors-maximal-subgroups
+            question: What are the chief factors and maximal subgroups of a soluble group?
+            role: spine
+            atoms:
+              - grp.solvable.chief-factors-elementary-abelian
+              - grp.solvable.maximal-subgroup-index-in-finite-solvable-group
+              - grp.solvable.maximal-subgroup-prime-power-index
+              - grp.solvable.minimal-normal-elementary-abelian
+              - grp.solvable.nontrivial-normal-p-subgroup
+              - grp.solvable.maximal-subgroup-complements-minimal-normal
+              - grp.solvable.minimal-normal-irreducible-action
+              - grp.solvable.abelian-minimal-normal-prime-exponent
+          - id: for-which-sets-primes-group
+            question: For which sets of primes does a group have a subgroup of exactly that part of its order?
+            role: spine
+            atoms:
+              - grp.solvable.hall-existence
+              - grp.solvable.hall-containment
+              - grp.solvable.hall-converse
+              - grp.solvable.hall-frattini-argument
+              - grp.solvable.hall-subgroups-from-p-complements
+              - grp.solvable.hall-subgroups-in-normal-subgroups-and-quotients
+              - grp.solvable.sylow-systems-exist
+          - id: what-mean-every-chief-factor
+            question: What does it mean that every chief factor is cyclic?
+            role: tangent
+            atoms:
+              - grp.solvable.supersolvable-chief-factors
+              - grp.solvable.supersolvable-closure
+              - grp.solvable.supersolvable-derived-subgroup
+              - grp.solvable.supersolvable-maximal-subgroups-prime-index
+              - grp.solvable.supersolvable-subgroups-of-every-order
+              - grp.solvable.supersolvable-sylow-tower
+              - grp.solvable.p-groups-supersolvable
+              - grp.solvable.huppert-converse
+              - grp.solvable.maximal-normal-prime-index
+            missing:
+              - kind: proof
+                what: 'Huppert: a finite group whose maximal subgroups all have prime index is supersolvable'
+                why: '`grp.solvable.huppert-converse` proves two steps and leaves the last case.'
+      - id: nilpotent
+        question: How far is a group from commuting, and how is the distance measured?
+        readings:
+          - id: what-two-central-series-count
+            question: What do the two central series count?
+            role: spine
+            atoms:
+              - grp.nilpotent.central-series
+              - grp.nilpotent.central-series-central-factors
+              - grp.nilpotent.central-series-termination-equivalence
+              - grp.nilpotent.lower-central-series-properties
+              - grp.nilpotent.upper-central-series-properties
+              - grp.nilpotent.lower-against-upper
+              - grp.nilpotent.lower-centralises-upper
+              - grp.nilpotent.central-quotient-criterion
+              - grp.nilpotent.dihedral-nilpotent
+            nearby:
+              - grp.nilpotent.central-modulo-n
+              - grp.nilpotent.class-bound-for-p-groups
+              - grp.nilpotent.class-via-inner-automorphisms
+              - grp.nilpotent.dihedral-nilpotence-and-class
+              - grp.nilpotent.finite-p-group-sharp-class-bound
+              - grp.nilpotent.grun-lemma
+              - grp.nilpotent.maximal-class-series
+              - grp.nilpotent.nilpotent-implies-solvable
+              - grp.nilpotent.nilpotent-subgroup-subnormal-chain
+              - grp.nilpotent.normal-meets-centre
+              - grp.nilpotent.p-groups-nilpotent
+              - grp.nilpotent.series-of-products
+              - grp.nilpotent.series-terms-characteristic
+              - grp.nilpotent.unitriangular-nilpotency-class
+              - grp.nilpotent.unitriangular-nilpotent
+              - grp.nilpotent.unitriangular-over-integers
+          - id: how-many-ways-can-finite
+            question: In how many ways can a finite group be nilpotent?
+            role: spine
+            atoms:
+              - grp.nilpotent.finite-characterisation
+              - grp.nilpotent.direct-product-of-sylows
+              - grp.nilpotent.maximal-subgroups-normal
+              - grp.nilpotent.normaliser-condition
+              - grp.nilpotent.finite-chain-stability-prime-support
+              - grp.nilpotent.finite-coprime-orders-in-nilpotent-groups
+              - grp.nilpotent.converse-of-lagrange
+              - grp.nilpotent.p-nilpotent-for-all-p
+            nearby:
+              - grp.nilpotent.coprime-orders-commute-finite
+              - grp.nilpotent.cyclic-abelianisation
+              - grp.nilpotent.fitting-as-product-of-p-cores
+              - grp.nilpotent.no-proper-supplement-of-derived
+              - grp.nilpotent.subgroups-split-over-primes
+              - grp.nilpotent.subgroups-subnormal
+          - id: what-commutators-commutators-obey
+            question: What do commutators of commutators obey?
+            role: spine
+            atoms:
+              - grp.nilpotent.hall-witt
+              - grp.nilpotent.three-subgroups-lemma
+              - grp.nilpotent.commutator-subgroup-basics
+              - grp.nilpotent.commutators-of-series-terms
+              - grp.nilpotent.commutator-of-normal-products
+              - grp.nilpotent.frattini-product-lower-inclusion
+              - grp.nilpotent.lower-factors-from-generators
+              - grp.nilpotent.class-two-identities
+            nearby:
+              - grp.nilpotent.derived-length-bound
+          - id: what-normal-nilpotent-subgroups-generate
+            question: What do the normal nilpotent subgroups generate?
+            role: spine
+            atoms:
+              - grp.nilpotent.fitting-subgroup
+              - grp.nilpotent.fitting-subgroup-characteristic
+              - grp.nilpotent.fitting-subgroup-nilpotent
+              - grp.nilpotent.fitting-theorem
+              - grp.nilpotent.fitting-centralises-chief-factors
+              - grp.nilpotent.fitting-self-centralising
+              - grp.nilpotent.fitting-of-frattini-free
+              - grp.nilpotent.quotient-by-fitting-embeds
+            nearby:
+              - grp.nilpotent.closure-properties
+              - grp.nilpotent.p-core-self-centralising
+              - grp.nilpotent.two-generator-criterion
+          - id: what-may-left-out-every
+            question: What may be left out of every generating set?
+            role: spine
+            atoms:
+              - grp.nilpotent.frattini-subgroup
+              - grp.nilpotent.frattini-supplement
+              - grp.nilpotent.frattini-nilpotent
+              - grp.nilpotent.frattini-of-nilpotent
+              - grp.nilpotent.frattini-of-normal-subgroup
+              - grp.nilpotent.frattini-of-product
+              - grp.nilpotent.frattini-of-quotient
+              - grp.nilpotent.generators-modulo-derived
+              - grp.nilpotent.generators-modulo-frattini
+              - grp.nilpotent.nilpotent-modulo-frattini
+            nearby:
+              - grp.nilpotent.finitely-generated-frattini-no-supplement
+              - grp.nilpotent.frattini-subgroup-definition-characteristic
+              - grp.nilpotent.primes-of-frattini-quotient
+          - id: what-group-almost-nilpotent-look
+            question: What does a group that is almost nilpotent look like?
+            role: tangent
+            atoms:
+              - grp.nilpotent.schmidt-minimal-non-nilpotent
+              - grp.nilpotent.proper-subgroups-nilpotent-implies-solvable
+              - grp.nilpotent.wielandt-derived-in-frattini
+              - grp.nilpotent.nilpotent-chief-factors-central
+            nearby:
+              - grp.nilpotent.coprime-orders-commute
+          - id: what-fixes-every-layer-chain
+            question: What fixes every layer of a chain?
+            role: tangent
+            atoms:
+              - grp.nilpotent.stability-group-coprime
+              - grp.nilpotent.stability-group-nilpotent
+              - grp.nilpotent.stability-group-of-two-steps
+              - grp.nilpotent.stability-group-properties
+              - grp.nilpotent.finite-chain-stability-prime-support
+              - grp.nilpotent.frattini-action-prime-support
+          - id: what-can-computed-by-hand
+            question: What can be computed by hand in class two?
+            role: tangent
+            atoms:
+              - grp.linear.heisenberg-over-prime-fields
+              - grp.linear.heisenberg-over-the-integers
+              - grp.linear.heisenberg-power-formula
+              - grp.linear.heisenberg-triple-laws
+              - grp.nilpotent.class-two-inner-automorphisms
+              - grp.nilpotent.class-two-square-central-quotient
+              - grp.nilpotent.generalised-heisenberg
+              - grp.pgroups.class-two-product-powers-nonnegative
+              - grp.zoo.heisenberg-p-data-sheet
+              - grp.zoo.heisenberg-p-exponent
+            nearby:
+              - grp.nilpotent.dedekind-groups
+          - id: how-large-must-abelian-normal
+            question: How large must an abelian normal subgroup be?
+            role: tangent
+            atoms:
+              - grp.nilpotent.abelian-normal-self-centralising
+              - grp.nilpotent.abelian-normal-complemented
+              - grp.nilpotent.centre-index-square
+              - grp.nilpotent.maximal-abelian-square-central-index
+              - grp.pgroups.maximal-normal-abelian-self-centralising
+              - grp.pgroups.centre-index-at-least-p-squared
+              - grp.pgroups.order-p-fourth-abelian-subgroup
+            nearby:
+              - grp.pgroups.normal-of-order-p-squared
+  - id: abelian
+    title: Abelian groups
+    about: A complete answer in the finitely generated case, and the first signs of where it stops.
+    inquiries:
+      - id: fg-abelian
+        question: What is an abelian group made of, and where does the description stop?
+        readings:
+          - id: how-matrix-describe-abelian-group
+            question: How does a matrix describe an abelian group?
+            role: spine
+            atoms:
+              - grp.abelian.smith-form-unimodular
+              - grp.abelian.smith-normal-form
+              - grp.abelian.smith-form-diagonal-unique
+              - grp.abelian.aligned-bases
+              - grp.abelian.bases-and-unimodular-matrices
+              - grp.abelian.generators-and-invariant-factors
+              - grp.abelian.index-is-determinant
+              - mod.present.colours
+              - mod.present.diagonal
+              - mod.present.reduce
+              - mod.present.transport
+            nearby:
+              - grp.factors.linear
+          - id: what-exponent-which-element-has
+            question: What is the exponent, and which element has it?
+            role: spine
+            atoms:
+              - grp.abelian.exponent
+              - grp.abelian.maximal-order-and-exponent
+              - grp.abelian.element-of-lcm-order
+              - grp.abelian.exponent-finite
+              - grp.abelian.roots-in-a-cyclic-subgroup-of-maximal-order
+              - grp.abelian.unique-subgroup-of-order-p-cyclic
+              - grp.abelian.primary-decomposition-unique-finite
+              - grp.abelian.all-abelian-groups-of-order-n-cyclic
+              - grp.abelian.order-divides-power-of-exponent
+            nearby:
+              - grp.abelian.cauchy-abelian
+              - grp.abelian.coprime-splitting
+          - id: why-every-finite-abelian-group
+            question: Why is every finite abelian group a sum of cyclic groups?
+            role: spine
+            atoms:
+              - grp.abelian.finite-structure
+              - grp.abelian.primary-decomposition
+              - grp.abelian.primary-decomposition-unique
+              - grp.abelian.p-group-product-of-cyclics
+              - grp.abelian.cyclic-of-maximal-order-is-direct-factor
+              - grp.abelian.lift-cosets-mod-exponent-element
+              - grp.abelian.type-of-p-group-unique
+            nearby:
+              - grp.abelian.order-p-squared
+              - grp.abelian.product-of-all-elements-sharp
+          - id: when-two-lists-cyclic-groups
+            question: When are two lists of cyclic groups the same group?
+            role: spine
+            atoms:
+              - grp.abelian.finitely-generated-invariants-unique
+              - grp.abelian.invariant-factor-chain
+              - grp.abelian.invariant-factor-generator-count
+              - grp.abelian.invariant-factors
+              - grp.abelian.isomorphism-criterion
+              - grp.abelian.smith-normal-form-unique
+              - grp.abelian.number-of-abelian-groups
+              - grp.abelian.cyclic-sum-criteria
+              - grp.abelian.product-of-cyclics-covers
+          - id: what-subgroups-free-abelian-group
+            question: What are the subgroups of a free abelian group?
+            role: spine
+            atoms:
+              - grp.abelian.subgroups-of-free-abelian
+              - grp.abelian.subgroups-of-n-generated
+              - grp.abelian.finitely-generated-torsion-free-is-free
+              - grp.abelian.rank-well-defined
+              - grp.abelian.kernel-of-a-surjection-to-z
+              - grp.abelian.surjection-onto-free-splits
+              - grp.abelian.free-abelian-universal-property
+          - id: which-subgroups-quotients-finite-abelian
+            question: Which subgroups and quotients does a finite abelian group have?
+            role: spine
+            atoms:
+              - grp.abelian.subgroup-and-quotient-isomorphism-types
+              - grp.abelian.subgroup-and-quotient-type-bounds
+              - grp.abelian.subgroup-and-quotient-types
+              - grp.abelian.subgroups-and-quotients-match
+              - grp.abelian.converse-of-lagrange
+              - grp.abelian.size-of-killed-subgroup
+            nearby:
+              - grp.abelian.intermediate-subgroups
+          - id: how-many-subgroups-have
+            question: How many subgroups does it have?
+            role: bridge
+            joins:
+              - gl
+            atoms:
+              - grp.abelian.subgroup-and-quotient-types
+              - grp.products.subgroups-of-cp-squared
+              - grp.linear.counting-subspaces
+            missing:
+              - kind: definition
+                what: 'The Hall polynomial: the number of subgroups of type $\mu$ with quotient of type $\nu$ in a finite
+                  abelian $p$-group of type $\lambda$'
+                why: The bridge to symmetric functions; the library counts subgroups case by case.
+              - kind: statement
+                what: 'Hall''s algebra: the products of types under Hall polynomials are associative and commutative'
+                why: Carries the bridge from abelian groups to partitions and tableaux.
+      - id: infinite-abelian
+        question: What can happen in an abelian group without finitely many generators?
+        readings:
+          - id: which-abelian-groups-can-always
+            question: Which abelian groups can always be divided?
+            role: spine
+            atoms:
+              - grp.abelian.divisible-closure
+              - grp.abelian.divisible-structure
+              - grp.abelian.divisible-subgroup-is-summand
+              - grp.abelian.divisible-p-group-is-sum-of-prufer-groups
+              - grp.abelian.embeds-in-divisible
+              - grp.abelian.homomorphisms-into-divisible-extend
+              - grp.abelian.divisible-and-reduced-parts
+              - grp.abelian.torsion-free-divisible-is-rational-vector-space
+            nearby:
+              - grp.abelian.divisibility-prime-criterion
+              - grp.abelian.extend-by-one-element
+              - grp.order.inductive-properties-of-subgroups
+          - id: what-group-all-roots-unity
+            question: What is the group of all roots of unity of prime power order?
+            role: spine
+            atoms:
+              - grp.abelian.prufer-group-from-a-chain-of-roots
+              - grp.abelian.prufer-group-models
+              - grp.abelian.subgroups-of-prufer
+              - grp.abelian.roots-of-roots-of-unity
+              - grp.zoo.pruefer-group-subgroups
+              - grp.zoo.pruefer-proper-subgroups-are-layers
+              - grp.zoo.q-mod-z-torsion
+          - id: what-subgroups-rational-numbers
+            question: What are the subgroups of the rational numbers?
+            role: spine
+            atoms:
+              - grp.abelian.finitely-generated-subgroups-of-q
+              - grp.abelian.noncyclic-rational-subgroups-not-cyclic-sums
+              - grp.abelian.q-not-sum-of-cyclics
+              - grp.zoo.q-ascending-union
+              - grp.zoo.q-divisibility-consequences
+              - grp.zoo.q-finitely-generated-cyclic-by-pairwise-gcd
+              - grp.zoo.q-finitely-generated-subgroups-cyclic
+              - grp.zoo.q-is-not-finitely-generated
+              - grp.zoo.q-mod-z-torsion
+              - grp.zoo.q-no-minimal-or-maximal-subgroup
+              - grp.zoo.q-not-finitely-generated
+              - grp.zoo.q-subgroup-classification
+              - grp.zoo.q-subgroup-invariants
+          - id: when-group-fail-sum
+            question: When does a group fail to be a sum?
+            role: spine
+            atoms:
+              - grp.abelian.baer-specker
+              - grp.abelian.baer-specker-product-nonfree
+              - grp.abelian.prime-product-torsion-nonsummand
+              - grp.abelian.torsion-need-not-split
+              - grp.abelian.infinitely-divisible-element-obstruction
+              - grp.abelian.quotient-from-the-diagonal
+            nearby:
+              - grp.abelian.properties-of-sums-of-cyclics
+            missing:
+              - kind: statement
+                what: Ulm's theorem for countable abelian $p$-groups (statement, Ulm invariants, and the case of finite length)
+                why: Says how far the description does reach; without it the inquiry has no end.
+          - id: what-elements-finite-order-form
+            question: What do the elements of finite order form?
+            role: spine
+            atoms:
+              - grp.abelian.torsion-subgroup
+              - grp.abelian.torsion-subgroup-properties
+              - grp.abelian.torsion-primary-decomposition
+              - grp.abelian.primary-component-properties
+              - grp.abelian.primary-decomposition-finite-components
+              - grp.abelian.primary-decomposition-finite-product
+              - grp.abelian.power-and-torsion-subgroups
+              - grp.abelian.torsion-generators-finite
+            nearby:
+              - grp.abelian.coprime-splitting-finite
+      - id: duality-ab
+        question: What do its maps to the circle know about an abelian group?
+        readings:
+          - id: how-many-characters-has-finite
+            question: How many characters has a finite abelian group?
+            role: spine
+            atoms:
+              - grp.abelian.dual-group
+              - grp.abelian.dual-of-cyclic
+              - grp.abelian.dual-of-product
+              - grp.abelian.character-extension
+              - grp.abelian.character-group-properties
+          - id: why-double-dual-give-group
+            question: Why does the double dual give the group back?
+            role: spine
+            atoms:
+              - grp.abelian.double-dual
+              - grp.abelian.double-annihilator
+              - grp.abelian.annihilator-correspondence
+              - ana.finfourier.bidual-natural
+          - id: what-orthogonality-relations-for
+            question: What are the orthogonality relations for?
+            role: spine
+            atoms:
+              - grp.abelian.orthogonality-relations
+              - ana.finfourier.characters-basis
+              - ana.finfourier.convolution
+              - ana.finfourier.poisson
+            nearby:
+              - ana.finfourier.circulant
+  - id: at-a-prime
+    title: One prime at a time
+    about: What the primes in the order show, and what a single prime power can hide.
+    inquiries:
+      - id: sylow
+      - id: fusion
+        question: What does a prime see of conjugacy in the whole group?
+        readings:
+          - id: when-normal-complement-at-prime
+            question: When does a normal complement at a prime exist?
+            role: spine
+            atoms:
+              - grp.extensions.burnside-fusion
+              - grp.extensions.burnside-normal-complement
+              - grp.extensions.normal-p-complement-structure-and-uniqueness
+              - grp.extensions.cyclic-sylow-smallest-prime
+              - grp.extensions.normal-two-complement-for-cyclic-sylow
+              - grp.extensions.simple-group-order-restriction
+            missing:
+              - kind: statement
+                what: Frobenius's criterion for a normal $p$-complement
+                why: The library has Burnside's; the reading compares them.
+          - id: what-transfer-map-compute
+            question: What does the transfer map compute?
+            role: spine
+            atoms:
+              - grp.extensions.transfer
+              - grp.extensions.transfer-cycle-formula
+              - grp.extensions.transfer-homomorphism-and-transversal-independence
+              - grp.extensions.transfer-into-central-subgroup
+              - grp.extensions.focal-subgroup
+          - id: what-groups-whose-sylow-subgroups
+            question: What are the groups whose Sylow subgroups are all cyclic?
+            role: tangent
+            atoms:
+              - grp.extensions.all-sylow-cyclic
+              - grp.extensions.z-group-converse
+              - grp.extensions.z-group-is-solvable
+              - grp.extensions.z-group-isomorphism
+              - grp.extensions.cyclic-derived-and-abelianisation-orders-are-coprime-for-z-groups
+              - grp.extensions.cyclic-sylow-in-or-out-of-derived
+              - grp.extensions.coprime-automorphism-of-cyclic-p-group
+            nearby:
+              - grp.solvable.derived-subgroup-functorial
+          - id: where-is-conjugacy-decided
+            question: Where is the conjugacy of $p$-elements decided?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'Alperin''s fusion theorem: conjugation of subsets of a Sylow subgroup is a chain of conjugations in
+                  normalisers of its subgroups'
+                why: The atlas asks whether the pattern can be studied without the group. This is the first theorem of that
+                  study.
+              - kind: definition
+                what: A fusion system on a finite $p$-group, with the fusion system of a group
+                why: Needed to state the question of the inquiry at all.
+      - id: dimension-subgroups
+        question: What does linear algebra see of a group of prime power order?
+        readings:
+          - id: when-p-group-vector-space
+            question: When is a $p$-group a vector space?
+            role: spine
+            atoms:
+              - grp.pgroups.elementary-abelian
+              - grp.pgroups.elementary-abelian-automorphisms
+              - grp.pgroups.elementary-abelian-classification
+              - grp.pgroups.elementary-abelian-complement-exists
+              - grp.pgroups.elementary-abelian-complements
+              - grp.pgroups.elementary-abelian-subgroup-count
+              - grp.abelian.size-of-killed-subgroup
+              - grp.zoo.elementary-abelian-automorphisms
+              - grp.zoo.elementary-abelian-line-count
+              - grp.zoo.elementary-abelian-subgroup-count
+              - grp.zoo.elementary-abelian-subgroups-are-subspaces
+              - grp.products.aut-of-elementary-abelian
+          - id: how-code-correct-error
+            question: How does a code correct an error?
+            role: bridge
+            joins:
+              - p-groups
+              - noisy
+            atoms:
+              - grp.pgroups.binary-code-closed-under-addition
+              - grp.pgroups.correct-one-or-detect-two
+              - grp.pgroups.hamming-code
+              - grp.pgroups.linear-code-distance-is-weight
+              - grp.pgroups.nearest-codeword-most-likely
+              - grp.pgroups.unique-near-codeword
+              - prob.codes.hamming
+            nearby:
+              - grp.zoo.binary-words-hamming-weight
+          - id: what-p-th-power-map
+            question: What does the $p$-th power map do?
+            role: spine
+            atoms:
+              - grp.pgroups.omega-and-p-th-powers
+              - grp.pgroups.p-th-power-map-class-two
+              - grp.pgroups.frattini-equals-squares
+              - grp.nilpotent.power-map-in-class-two
+              - grp.nilpotent.class-two-product-powers
+          - id: what-bracket-commutators-leave
+            question: What bracket do commutators leave on the layers?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'The Lie ring attached to a central series: the commutator induces a bracket on the sum of the factors'
+                why: Carries "linear algebra sees" beyond elementary abelian groups; also the bridge to Lie algebras.
+          - id: how-long-can-series-be
+            question: How slowly can a central series descend?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: A $p$-group of maximal class of order $p^n$ is generated by two elements and has exactly one normal
+                  subgroup of each index $p^k$ with $2 \le k \le n$
+                why: A place to see that the sorting never becomes a list.
+      - id: p-groups
+        question: Can the groups of prime power order be sorted at all?
+        readings:
+          - id: what-maximal-subgroups-p-group
+            question: What do the maximal subgroups of a $p$-group meet in?
+            role: spine
+            atoms:
+              - grp.pgroups.frattini-generators-and-nongenerators
+              - grp.pgroups.frattini-of-p-group
+              - grp.pgroups.burnside-basis
+              - grp.pgroups.maximal-subgroups
+              - grp.pgroups.maximal-subgroup-count
+              - grp.pgroups.aut-acts-on-frattini-quotient
+              - grp.pgroups.coprime-automorphism-faithful-on-frattini-quotient
+              - grp.pgroups.unique-subgroup-of-order-p
+            nearby:
+              - grp.nilpotent.action-on-frattini-quotient
+              - grp.pgroups.abelian-unique-subgroup-of-order-p
+              - grp.pgroups.cyclic-iff-one-maximal
+              - grp.pgroups.generalised-quaternion-properties
+              - grp.pgroups.homomorphism-onto-c-p
+              - grp.pgroups.subgroups-subnormal
+          - id: how-many-subgroups-each-order
+            question: How many subgroups of each order are there?
+            role: spine
+            atoms:
+              - grp.pgroups.counting-subgroups
+              - grp.pgroups.counting-subgroups-containing
+              - grp.pgroups.elementary-subgroup-count-congruence
+              - grp.pgroups.counting-elements-of-order-p
+              - grp.pgroups.counting-normal-subgroups
+              - grp.pgroups.subgroups-of-every-order
+              - grp.pgroups.quotients-of-every-order
+              - grp.pgroups.normalisers-grow
+            nearby:
+              - grp.pgroups.maximal-subgroups-containing-a-subgroup
+          - id: which-groups-order-p3-there
+            question: Which groups of order $p^3$ are there?
+            role: spine
+            atoms:
+              - grp.pgroups.non-abelian-order-p-cubed-shape
+              - grp.pgroups.nonabelian-p-cubed-centralisers-and-classes
+              - grp.pgroups.nonabelian-p-cubed-class-count
+              - grp.pgroups.normal-abelian-subgroup-bound
+              - grp.pgroups.order-p-squared
+              - grp.pgroups.order-p-squared-classification
+              - grp.pgroups.order-p-cubed
+              - grp.pgroups.order-p-cubed-invariants
+              - grp.pgroups.heisenberg-recognition
+              - grp.pgroups.centraliser-sandwich
+            nearby:
+              - grp.pgroups.abelian-order-p-cubed
+              - grp.pgroups.non-abelian-order-p-cubed-odd
+              - grp.pgroups.omega-of-order-p-cubed
+          - id: which-p-groups-have-cyclic
+            question: Which $p$-groups have a cyclic subgroup of index $p$?
+            role: spine
+            atoms:
+              - grp.pgroups.cyclic-index-p-families-distinct
+              - grp.pgroups.cyclic-index-p-normal-form
+              - grp.pgroups.cyclic-maximal-subgroup
+              - grp.pgroups.cyclic-p-group-by-maximal-subgroups
+              - grp.pgroups.modular-group-power-formula
+              - grp.pgroups.modular-group-properties
+              - grp.pgroups.odd-p-group-cyclic-maximal
+              - grp.pgroups.unique-subgroup-of-order-p-with-cyclic-maximal-subgroup
+              - grp.pgroups.unique-subgroup-of-order-p
+              - grp.pgroups.odd-p-unique-order-p-criterion
+            nearby:
+              - grp.pgroups.odd-non-cyclic-has-normal-rank-two
+              - grp.pgroups.subgroups-of-order-p-squared-group
+              - grp.pgroups.two-groups-of-maximal-class-data
+              - grp.pgroups.units-mod-prime-power
+          - id: what-commutator-make-group-with
+            question: What does the commutator make of a group with small centre?
+            role: spine
+            atoms:
+              - grp.pgroups.extraspecial-central-product-decomposition
+              - grp.pgroups.extraspecial-central-product-models
+              - grp.pgroups.extraspecial-class-count
+              - grp.pgroups.extraspecial-classes
+              - grp.pgroups.extraspecial-classification
+              - grp.pgroups.extraspecial-models-distinct
+              - grp.pgroups.extraspecial-normal-form
+              - grp.pgroups.extraspecial-order-and-maximal-abelian-size
+              - grp.pgroups.extraspecial-power-form
+              - grp.pgroups.extraspecial-symplectic-form
+              - grp.pgroups.class-two-commutator-pairing
+              - grp.pgroups.class-two-identities
+              - grp.pgroups.central-product-factor-properties
+              - grp.pgroups.central-product-of-extraspecial-groups
+              - grp.nilpotent.class-two-commutator-pairing
+          - id: what-fourteen-groups-order-sixteen
+            question: What are the fourteen groups of order sixteen?
+            role: spine
+            atoms:
+              - grp.pgroups.order-16-invariants
+              - grp.pgroups.order-16-list
+              - grp.pgroups.order-16-without-element-of-order-8
+              - grp.pgroups.central-quotient-of-order-p-squared
+              - grp.pgroups.unique-near-codeword
+          - id: how-large-can-automorphism-group
+            question: How large can the automorphism group be?
+            role: tangent
+            atoms:
+              - grp.pgroups.aut-of-cyclic-and-rank-two-p-groups
+              - grp.pgroups.aut-of-small-p-groups
+              - grp.pgroups.automorphism-of-order-p
+              - grp.pgroups.automorphism-of-order-p-exists
+              - grp.pgroups.automorphism-order-divisibility
+              - grp.pgroups.order-of-aut-divides
+              - grp.pgroups.outer-automorphism-of-p-power-order
+              - grp.pgroups.elementary-abelian-automorphisms
+            missing:
+              - kind: proof
+                what: 'Gaschütz: a finite $p$-group of order at least $p^2$ has an outer automorphism of order a power of
+                  $p$'
+                why: '`grp.pgroups.outer-automorphism-of-p-power-order` proves the abelian case only.'
+          - id: what-symmetries-small-p-group
+            question: What are the symmetries of a small $p$-group?
+            role: tangent
+            atoms:
+              - grp.pgroups.aut-of-c4-times-c2
+              - grp.pgroups.aut-of-dihedral-order-eight
+              - grp.pgroups.aut-of-quaternion-order-eight
+              - grp.pgroups.abelian-outer-automorphism-of-order-p
+              - grp.pgroups.frattini-automorphism-kernel-bound
+              - grp.pgroups.abelian-subgroups-of-every-order
+            nearby:
+              - grp.pgroups.frattini-of-subgroups-and-quotients
+  - id: permutations
+    title: Permutations
+    about: Cycles, signs, blocks, and the groups that move points as they like.
+    inquiries:
+      - id: cycles
+        question: What does the shape of a permutation decide?
+        readings:
+          - id: how-permutation-cut-into-cycles
+            question: How is a permutation cut into cycles?
+            role: spine
+            atoms:
+              - grp.permutations.cycle-decomposition
+              - grp.permutations.cycle-of-a-point-has-uniform-length
+              - grp.permutations.cycle-power-length-and-count
+              - grp.permutations.orbits-of-a-permutation
+              - grp.permutations.order-from-cycle-type
+              - grp.permutations.power-of-a-cycle
+              - grp.permutations.disjoint-permutations-commutation
+              - grp.permutations.disjoint-permutations-commute
+              - grp.permutations.squares-in-sn
+            nearby:
+              - grp.permutations.conjugate-to-coprime-powers
+              - grp.permutations.cycle-type-of-a-translation
+              - grp.permutations.embeds-in-alternating-and-linear-groups
+          - id: when-two-permutations-conjugate
+            question: When are two permutations conjugate?
+            role: spine
+            atoms:
+              - grp.permutations.conjugacy-is-cycle-type
+              - grp.permutations.conjugation-relabels
+              - grp.permutations.count-by-cycle-type
+              - grp.permutations.centraliser-order-from-cycle-type
+              - grp.permutations.centraliser-of-permutation
+              - grp.permutations.centraliser-distinct-cycle-lengths
+              - grp.permutations.centraliser-of-n-cycle
+              - grp.permutations.number-of-classes-of-sn
+          - id: what-sign
+            question: What is the sign?
+            role: spine
+            atoms:
+              - grp.permutations.sign
+              - grp.permutations.sign-formulas
+              - grp.permutations.sign-is-unique
+              - grp.permutations.sign-of-a-cycle
+              - grp.permutations.alternating-group
+              - grp.permutations.an-has-no-subgroup-of-index-two
+              - grp.permutations.adjacent-length-is-inversions
+              - grp.permutations.minimal-transposition-length
+              - grp.permutations.cycle-transposition-formulas
+              - grp.permutations.transposition-merges-or-splits
+              - grp.permutations.cycle-as-transpositions
+              - grp.permutations.standard-transpositions-generate-sn
+            nearby:
+              - grp.permutations.a4-not-simple
+              - grp.permutations.alternating-exact-transitivity
+              - grp.permutations.alternating-moves-large-subsets
+              - grp.permutations.commutators-in-sn
+              - grp.permutations.finite-group-embeds-in-alternating-of-double-degree
+              - grp.permutations.homomorphic-images-of-sn
+              - grp.permutations.parity-reduces-to-the-identity
+              - grp.permutations.sign-on-a-finite-set
+              - grp.permutations.splitting-by-centraliser
+              - grp.permutations.subgroup-half-even
+          - id: what-generates-symmetric-group
+            question: What generates the symmetric group?
+            role: spine
+            atoms:
+              - grp.permutations.generators-of-sn
+              - grp.permutations.transposition-and-n-cycle
+              - grp.permutations.transposition-graph
+              - grp.permutations.two-standard-generators-for-sn
+              - grp.permutations.smaller-generating-sets-of-an
+              - grp.permutations.an-generated-by-3-cycles
+          - id: how-many-cycles-has-permutation
+            question: How many cycles has a permutation on average?
+            role: spine
+            atoms:
+              - grp.permutations.average-number-of-cycles
+              - grp.permutations.involution-recurrence
+              - prob.finite.fixed-points
+      - id: alternating
+        question: Why is the alternating group simple?
+        readings:
+          - id: how-one-three-cycle-bring
+            question: How does one three-cycle bring all the others?
+            role: spine
+            atoms:
+              - grp.permutations.normal-subgroup-containing-a-3-cycle
+              - grp.permutations.three-cycles-conjugate-in-an
+              - grp.permutations.three-cycles-generate-an
+              - grp.permutations.a5-simple
+              - grp.permutations.an-simple
+              - grp.permutations.commutator-shrinks-support
+            nearby:
+              - grp.permutations.orders-in-a-quotient
+          - id: which-normal-subgroups-has-symmetric
+            question: Which normal subgroups has the symmetric group?
+            role: spine
+            atoms:
+              - grp.permutations.normal-subgroups-of-s4
+              - grp.permutations.normal-subgroups-of-sn
+              - grp.permutations.s4-and-a4-quotients-by-klein-four
+              - grp.permutations.s4-modulo-v4
+              - grp.permutations.klein-four-in-s4
+              - grp.permutations.klein-four-kernel-of-pairing-action
+              - grp.permutations.unique-subgroup-of-index-two
+            nearby:
+              - grp.permutations.normal-iff-union-of-classes
+          - id: which-classes-split-alternating-group
+            question: Which classes split in the alternating group?
+            role: spine
+            atoms:
+              - grp.permutations.class-splitting-in-an
+              - grp.permutations.classes-of-a5
+              - grp.permutations.classes-of-small-an
+              - grp.permutations.conjugate-to-inverse-in-an
+              - grp.permutations.conjugators-of-one-parity
+              - grp.permutations.number-of-classes-of-an
+              - grp.permutations.a5-census
+            nearby:
+              - grp.permutations.at-most-two-classes
+          - id: how-small-can-index-subgroup
+            question: How small can the index of a subgroup be?
+            role: spine
+            atoms:
+              - grp.permutations.small-index-in-an
+              - grp.permutations.small-index-in-sn
+              - grp.permutations.index-n-subgroups
+              - grp.permutations.index-n-subgroup-is-s-n-minus-1
+              - grp.permutations.a4-no-subgroup-of-order-6
+              - grp.permutations.subgroups-of-a4
+              - grp.permutations.subgroups-of-a5
+            nearby:
+              - grp.permutations.sn-nonabelian
+          - id: what-happens-when-there-infinitely
+            question: What happens when there are infinitely many points?
+            role: tangent
+            atoms:
+              - grp.permutations.finitary-alternating-group-infinite
+              - grp.permutations.finitary-alternating-group-simple
+              - grp.permutations.finitary-alternating-group-simple-from-five
+              - grp.permutations.finitary-groups-in-the-symmetric-group
+              - grp.permutations.finitary-sign
+      - id: blocks
+        question: When can the points be divided into blocks that the group respects?
+        readings:
+          - id: what-block-know-about-stabiliser
+            question: What does a block know about a stabiliser?
+            role: spine
+            atoms:
+              - grp.permutations.block-size-divides-degree
+              - grp.linear.primitive-iff-maximal-stabiliser
+              - grp.linear.two-transitive-action-is-primitive
+              - grp.actions.induced-actions
+              - grp.products.product-commutative-associative
+              - grp.products.product-isomorphism-swap-and-relabel
+          - id: how-group-with-blocks-built
+            question: How is a group with blocks built from smaller ones?
+            role: spine
+            atoms:
+              - grp.permutation-groups.wreath
+              - grp.permutation-groups.product-action
+              - grp.products.centraliser-as-wreath
+      - id: primitive
+        question: What are the actions without blocks made of?
+        readings:
+          - id: what-normal-subgroup-primitive-group
+            question: What does a normal subgroup do in a primitive group?
+            role: spine
+            atoms:
+              - grp.linear.normal-primitive-action-dichotomy
+              - grp.linear.normal-subgroup-orbits-in-primitive-actions
+              - grp.linear.normal-subgroups-of-primitive-groups
+              - grp.permutations.regular-normal-subgroup
+              - grp.permutation-groups.multiply
+              - grp.products.regular-normal-subgroup-stabiliser-action
+          - id: which-primitive-groups-affine
+            question: Which primitive groups are affine?
+            role: spine
+            atoms:
+              - grp.linear.affine-primitive-criterion
+              - grp.linear.subgroups-of-affine-line-containing-translations
+              - grp.linear.translations-minimal-normal-in-affine-group
+              - grp.linear.translations-self-centralising-in-affine-group
+              - grp.linear.affine-line-proper-in-holomorph-of-extension-field
+              - grp.products.holomorph-of-elementary-abelian
+          - id: how-small-must-primitive-group
+            question: How small must a primitive group be?
+            role: spine
+            atoms:
+              - grp.permutation-groups.bochert
+              - grp.permutation-groups.jordan
+              - grp.permutations.prime-degree-with-a-transposition
+              - grp.permutations.primitive-with-a-transposition
+              - grp.permutations.transitive-group-generated-by-3-cycles
+          - id: what-orbits-on-pairs-draw
+            question: What do the orbits on pairs draw?
+            role: spine
+            atoms:
+              - grp.permutation-groups.primitive
+              - grp.permutation-groups.rank-three
+              - grp.actions.orbits-on-pairs
+              - comb.designs.strongly-regular
+            missing:
+              - kind: statement
+                what: 'The theorem of O''Nan and Scott: the types of finite primitive groups by their socle'
+                why: The answer to the inquiry's question. The library has the affine case and the product action only.
+      - id: multiply
+        question: How many points can a group send wherever it likes?
+        readings:
+          - id: what-two-fold-transitivity-force
+            question: What does two-fold transitivity force?
+            role: spine
+            atoms:
+              - grp.linear.affine-general-linear-two-transitive
+              - grp.linear.affine-two-transitive-criterion
+              - grp.linear.psl2-two-transitive
+              - grp.linear.sl-two-transitive-on-points
+              - grp.permutations.k-transitive-by-stabilisers
+              - grp.permutations.order-of-k-transitive-group
+              - grp.linear.point-stabiliser-structure
+            nearby:
+              - grp.linear.affine-stabiliser-of-zero
+          - id: which-groups-sharply-transitive-on
+            question: Which groups are sharply transitive on triples?
+            role: spine
+            atoms:
+              - grp.linear.pgl2-sharply-three-transitive
+              - grp.linear.finite-field-projective-frame-action
+              - grp.linear.projective-line-coordinate-action
+              - grp.linear.projective-line-triples-uniquely-related
+              - grp.linear.affine-three-transitive-over-f2
+              - grp.products.affine-line-sharp-two-transitivity
+            nearby:
+              - grp.linear.psl2-projective-line-transitivity-and-finite-orbit-count
+              - grp.linear.stabilisers-on-the-line
+          - id: what-group-which-only-identity
+            question: What is a group in which only the identity fixes two points?
+            role: spine
+            atoms:
+              - grp.permutation-groups.frobenius-groups
+              - grp.permutation-groups.derangements
+              - grp.permutation-groups.burnside-degree
+              - grp.sylow.affine-group-of-order-pq
+            missing:
+              - kind: statement
+                what: 'Zassenhaus''s theorem on sharply 2-transitive finite groups: they come from near-fields (statement
+                  and the reduction to an elementary abelian normal subgroup)'
+                why: The library has the examples and Frobenius groups, not the reason the examples are all.
+      - id: outer-six
+        question: Why has the symmetric group on six points one symmetry too many?
+        readings:
+          - id: when-automorphism-conjugation-by-permutation
+            question: When is an automorphism conjugation by a permutation?
+            role: spine
+            atoms:
+              - grp.permutations.aut-of-an
+              - grp.permutations.aut-of-sn
+              - grp.permutations.automorphisms-preserving-point-stabilisers
+              - grp.permutations.automorphisms-preserving-three-cycles
+              - grp.permutations.automorphisms-preserving-transpositions
+              - grp.permutations.centraliser-of-an-in-sn
+              - grp.permutations.involution-class-sizes
+              - grp.permutations.order-three-class-sizes
+            nearby:
+              - grp.permutations.centre-of-sn
+          - id: how-six-points-give-six
+            question: How do six points give six other points?
+            role: spine
+            atoms:
+              - grp.permutations.aut-of-a6
+              - grp.permutations.outer-automorphism-of-s6
+              - grp.permutations.transitive-s5-in-s6
+              - grp.linear.s6-outer-automorphism-from-pgl2-f5
+              - grp.linear.s6-outer-automorphism-moves-stabiliser
+              - grp.linear.s6-transpositions-move-all-pgl2-f5-cosets
+              - grp.linear.s5-isomorphism-via-six-sylow-subgroups
+              - grp.small-simple.synthemes
+            nearby:
+              - grp.linear.mobius-fixed-points-in-coordinates
+      - id: perm-machine
+        question: How can a machine know a huge group from two permutations?
+        readings:
+          - id: what-base-with-stabilisers-say
+            question: What does a base with stabilisers say about the order?
+            role: spine
+            atoms:
+              - grp.permutation-groups.bases
+              - grp.actions.orbits-on-cosets-are-double-cosets
+            missing:
+              - kind: statement
+                what: Schreier's lemma turned into the algorithm of Schreier and Sims, with its invariant and its proof of
+                  termination
+                why: The reading is about this algorithm and it is not in the library (only fr/135 and the base bound).
+              - kind: example
+                what: The Schreier–Sims run for the group of the $2\times2\times2$ cube
+                why: One worked case the reader can follow by hand.
+  - id: matrices
+    title: Groups of matrices
+    about: 'Linear groups through what they move: lines, flags, mirrors and lattices.'
+    inquiries:
+      - id: gl
+        question: What does a group of matrices do to projective space?
+        readings:
+          - id: how-many-invertible-matrices-there
+            question: How many invertible matrices are there?
+            role: spine
+            atoms:
+              - grp.linear.count-independent-tuples
+              - grp.linear.counting-subspaces
+              - grp.linear.order-of-gl
+              - grp.linear.order-of-sl
+              - grp.linear.complete-flag-count-by-dimension
+              - grp.finite-linear.classes
+              - grp.linear.determinant-laws
+            nearby:
+              - grp.linear.aut-of-elementary-abelian
+              - grp.linear.eigenvalue-over-algebraically-closed-field
+              - grp.linear.gl-non-abelian
+              - grp.linear.special-linear-group-subgroup
+          - id: what-transvections-generate
+            question: What do transvections generate?
+            role: spine
+            atoms:
+              - grp.linear.transvection-properties
+              - grp.linear.transvections-conjugate
+              - grp.linear.transvections-generate
+              - grp.linear.conjugacy-of-transvections
+              - grp.linear.sl-perfect
+              - grp.linear.sl-normal-in-gl
+              - grp.linear.centraliser-of-elementary-matrices
+              - grp.linear.centre-of-gl
+              - grp.linear.elementary-matrix-relations
+            nearby:
+              - grp.order.basis-exists
+          - id: how-group-act-on-lines
+            question: How does the group act on lines?
+            role: spine
+            atoms:
+              - grp.linear.kernel-on-lines
+              - grp.linear.line-fixing-matrices-are-scalars
+              - grp.linear.projective-frames
+              - grp.linear.projective-hyperplane-duality
+              - grp.linear.projective-space-incidence-and-counts
+              - grp.linear.finite-field-projective-frame-action
+              - grp.linear.points-and-hyperplanes
+              - grp.linear.fano-plane
+              - grp.linear.cross-ratio
+          - id: how-elements-mathrmgl-2-over
+            question: How are the elements of $\mathrm{GL}_2$ over a finite field sorted?
+            role: spine
+            atoms:
+              - grp.linear.conjugacy-classes-of-gl2
+              - grp.linear.centraliser-orders-in-gl2
+              - grp.linear.element-order-in-gl2-by-eigenvalues
+              - grp.linear.exponent-of-gl2
+              - grp.linear.nonsplit-torus-of-gl2
+              - grp.linear.normaliser-of-nonsplit-torus-of-gl2
+              - grp.linear.normaliser-of-split-torus-of-gl2
+              - grp.linear.singer-cycle
+              - grp.linear.split-torus-of-gl2
+            nearby:
+              - grp.linear.two-by-two-trace-determinant-identity
+              - grp.zoo.two-by-two-normal-form
+          - id: what-smallest-groups-matrices
+            question: What are the smallest groups of matrices?
+            role: tangent
+            atoms:
+              - grp.linear.elements-of-order-two-in-sl2
+              - grp.linear.small-projective-groups-by-the-line
+              - grp.linear.finite-projective-line-affine-stabiliser
+              - grp.linear.pgl2-f5-acts-on-five-sylow-subgroups
+              - grp.linear.collinear-triples
+              - grp.linear.normal-subgroups-of-sl-and-gl
+              - grp.zoo.gl2-f2-on-three-vectors
+      - id: flags
+        question: How do flags organise all invertible matrices?
+        readings:
+          - id: what-stabilises-flag
+            question: What stabilises a flag?
+            role: spine
+            atoms:
+              - grp.linear.borel-subgroup
+              - grp.linear.borel-self-normalising
+              - grp.linear.flag-action
+              - grp.linear.parabolic-subgroups
+              - grp.linear.triangular-and-diagonal-subgroups
+              - grp.linear.triangular-group-splits-over-diagonal
+              - grp.linear.unitriangular-normal-by-conjugation
+              - grp.linear.unitriangular-central-series-bounds
+              - grp.linear.unitriangular-group
+            nearby:
+              - grp.linear.p-subgroups-fix-a-vector
+              - grp.linear.superdiagonal-filtration
+              - grp.linear.triangular-group-solvable
+          - id: how-many-double-cosets-triangular
+            question: How many double cosets do the triangular matrices have?
+            role: spine
+            atoms:
+              - grp.linear.bruhat
+              - grp.linear.bruhat-cell-order-from-normal-form
+              - grp.linear.bruhat-cell-size
+              - grp.linear.bruhat-corner-ranks-determine-cells
+              - grp.linear.bruhat-gl2
+              - grp.linear.bruhat-normal-form
+              - grp.linear.permutation-matrices-and-inversions
+              - grp.linear.triangular-reduction-to-permutation
+              - comb.partitions.major
+            nearby:
+              - grp.linear.monomial-group
+          - id: which-axioms-this-pattern-satisfy
+            question: Which axioms does this pattern satisfy?
+            role: spine
+            atoms:
+              - grp.linear.bn-pair-of-gl
+            missing:
+              - kind: definition
+                what: A building as a set of chambers with a distance in a Coxeter group
+                why: The question of the atlas "of which geometry is it the shadow" cannot be stated without it.
+              - kind: statement
+                what: A group with a BN-pair acts strongly transitively on a building, and a strongly transitive action on
+                  a thick building gives a BN-pair
+                why: The answer.
+      - id: rotations
+        question: Which groups can be the symmetries of a pattern or a solid?
+        readings:
+          - id: what-motions-space
+            question: What are the motions of a space?
+            role: spine
+            atoms:
+              - grp.linear.euclidean-group-decomposition
+              - grp.linear.isometry-determined-by-three-points
+              - grp.linear.origin-fixing-isometries-have-orthonormal-columns
+              - grp.linear.o2-rotations-and-reflections
+              - grp.linear.rotation-reflection-rules
+              - grp.linear.regular-action-on-bases
+              - grp.linear.translations-normal-in-euclidean-group
+              - grp.products.euclidean-group
+              - geo.plane.isometry
+            nearby:
+              - grp.linear.general-linear-group-group-laws
+              - grp.linear.odd-orthogonal-groups-split
+              - grp.products.semidirect-relabel-factors
+              - grp.zoo.euclidean-plane-classification
+          - id: which-finite-groups-turn-sphere
+            question: Which finite groups turn a sphere?
+            role: spine
+            atoms:
+              - grp.linear.finite-subgroups-of-so3
+              - grp.linear.pole-counting-equation
+              - grp.linear.poles-of-a-finite-rotation-group
+              - grp.linear.euler-rotation-theorem
+              - grp.linear.rotation-about-a-fixed-unit-vector
+              - grp.linear.rotation-groups-of-the-solids
+              - grp.linear.symmetry-groups-of-the-solids
+              - grp.reflections.rotations
+              - grp.reflections.platonic
+            nearby:
+              - grp.classification.order-complete-on-cyclic
+          - id: which-rotations-can-lattice-have
+            question: Which rotations can a lattice have?
+            role: spine
+            atoms:
+              - grp.linear.crystallographic-restriction
+              - grp.linear.finite-subgroups-of-gl2-z
+              - grp.linear.finite-subgroups-of-integer-matrices
+              - grp.reflections.crystal
+          - id: why-must-full-turn-sometimes
+            question: Which matrices turn a sphere, and why two for each turn?
+            role: spine
+            atoms:
+              - grp.linear.su2-covers-so3
+              - grp.linear.finite-subgroups-of-su2
+              - grp.linear.quaternion-subgroup-of-sl2
+              - grp.linear.binary-tetrahedral-group-is-sl2-f3
+              - geo.quaternions.rotation
+          - id: which-finite-groups-lie-on
+            question: Which finite groups lie on a circle?
+            role: tangent
+            atoms:
+              - grp.zoo.circle-exponential-isomorphism
+              - grp.zoo.circle-finite-subgroups
+              - grp.zoo.complex-nth-roots-form-cyclic-group
+              - grp.zoo.roots-of-unity-cyclic
+              - grp.zoo.conic-chord-group
+              - grp.linear.finite-subgroups-of-o2
+              - grp.linear.rotation-and-reflection-composition-identities
+              - grp.linear.right-angle-by-distance
+            nearby:
+              - grp.zoo.circle-chord-group
+          - id: how-many-patterns-fill-plane
+            question: How many patterns can fill the plane?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: The seventeen plane crystallographic groups up to isomorphism (with the point groups and the lattice
+                  types; classification proved for one point group in full)
+                why: The library stops at the possible rotations.
+              - kind: statement
+                what: 'Bieberbach''s first theorem: a crystallographic group contains a lattice of translations of finite
+                  index'
+                why: Turns a pattern into an extension; joins this inquiry to cocycles.
+      - id: reflections
+        question: What does a group generated by mirrors remember of its mirrors?
+        readings:
+          - id: how-shortest-words-found
+            question: How are the shortest words found?
+            role: spine
+            atoms:
+              - grp.reflections.length
+              - grp.reflections.matsumoto
+              - grp.reflections.coxeter
+              - grp.reflections.simple-roots
+              - grp.reflections.longest
+          - id: which-mirrors-can-meet
+            question: Which mirrors can meet?
+            role: spine
+            atoms:
+              - grp.root-systems.angles
+              - grp.root-systems.rank-two
+              - grp.root-systems.simple
+              - grp.root-systems.classification
+              - grp.root-systems.cartan-matrix
+              - grp.root-systems.weyl-group
+          - id: what-element-turns-everything-over
+            question: What does the element that turns everything over do?
+            role: spine
+            atoms:
+              - grp.reflections.longest
+              - grp.root-systems.longest
+              - grp.root-systems.coxeter-number
+            missing:
+              - kind: statement
+                what: A Coxeter group acts faithfully on its Tits cone, so every Coxeter group is linear
+                why: The library proves the relations for finite groups; the infinite ones need this.
+      - id: integer-matrices
+        question: What does a group of integer matrices inherit from the real matrices around it?
+        readings:
+          - id: what-integer-matrices-determinant-one
+            question: What are the integer matrices of determinant one made of?
+            role: spine
+            atoms:
+              - grp.linear.sl2-over-the-integers
+              - grp.free.psl2z-cyclic-factor-map-injective
+              - grp.free.psl2z-is-free-product
+              - grp.free.automorphisms-onto-gln-z
+              - nt.modforms.generators
+          - id: when-two-matrices-play-ping
+            question: When do two matrices play ping-pong?
+            role: tangent
+            atoms:
+              - grp.free.ping-pong
+              - grp.free.ping-pong-for-free-products
+              - grp.free.ping-pong-on-generators
+              - grp.free.sanov-subgroup
+              - grp.free.mobius-action-on-irrationals
+            nearby:
+              - grp.free.conjugates-free-of-infinite-rank
+          - id: does-congruence-see-every-subgroup
+            question: Does some congruence see every subgroup of finite index?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'Congruence subgroups: reduction $\mathrm{SL}_n(\mathbb{Z}) \to \mathrm{SL}_n(\mathbb{Z}/m)$ is onto'
+                why: Needed for every statement about finite quotients of integer matrices.
+              - kind: statement
+                what: The congruence subgroup property fails for $\mathrm{SL}_2(\mathbb{Z})$ (a subgroup of finite index that
+                  is not a congruence subgroup)
+                why: The surprise on which the inquiry turns; holds from free quotients already in the library.
+  - id: simple
+    title: Simple groups
+    about: How one shows that nothing is hidden, and which small orders allow it.
+    inquiries:
+      - id: simplicity
+        question: How does one show that no normal subgroup is hidden?
+        readings:
+          - id: what-action-with-good-stabiliser
+            question: What does an action with a good stabiliser prove?
+            role: spine
+            atoms:
+              - grp.linear.iwasawa
+              - grp.linear.iwasawa-factorisation-for-normal-subgroups
+              - grp.linear.iwasawa-normal-subgroup-conclusion
+              - grp.linear.iwasawa-with-solvable-subgroup
+              - grp.linear.a5-by-iwasawa
+              - grp.linear.psl-simple
+              - grp.linear.psl2-f5-f7-simple
+              - grp.linear.psl2-simple-and-noncentral-normal-subgroups
+            nearby:
+              - grp.linear.transitive-subgroup-factorisation
+          - id: which-matrix-groups-simple
+            question: Which matrix groups are simple?
+            role: spine
+            atoms:
+              - grp.linear.projective-groups-centreless
+              - grp.linear.psl-inside-pgl
+              - grp.linear.psl-simple
+              - grp.linear.orders-of-simple-psl
+              - grp.linear.exceptional-cases-solvable
+              - grp.linear.infinite-simple-linear-groups
+          - id: when-two-simple-groups-same
+            question: When are two simple groups the same?
+            role: spine
+            atoms:
+              - grp.linear.exceptional-isomorphisms
+              - grp.linear.psl2-f5-is-a5
+              - grp.linear.psl2-f5-isomorphic-to-a5
+              - grp.linear.psl2-f7-is-gl3-f2
+              - grp.linear.psl2-f9-is-a6
+              - grp.linear.psl2-f9-isomorphic-to-a6-by-index-six
+              - grp.linear.psl2-f7-acts-on-quotient-of-subset-space
+              - grp.linear.gl3-f2-acts-on-eight-sylow-subgroups
+              - grp.linear.same-order-not-isomorphic
+              - grp.linear.involution-classes-distinguish-psl3-f4-and-a8
+              - grp.linear.order-six-distinguishes-psl3-f4-and-a8
+              - grp.linear.linear-over-f3-different-from-symmetric-models
+              - grp.linear.proved-small-projective-group-coincidences
+            missing:
+              - kind: proof
+                what: $\mathrm{GL}_4(\mathbb{F}_2) \cong A_8$
+                why: '`grp.linear.exceptional-isomorphisms` lists it and leaves this row unproved.'
+          - id: which-simple-groups-not-any
+            question: Which simple groups are not in any family?
+            role: spine
+            atoms:
+              - grp.small-simple.extension
+              - grp.small-simple.mathieu
+              - grp.small-simple.mathieu-simple
+              - comb.designs.golay
+      - id: small-groups
+      - id: no-simple-order
+  - id: words
+    title: Words and relations
+    about: Free groups, presentations, and what can and cannot be read from them.
+    inquiries:
+      - id: free
+        question: Why is every subgroup of a free group free?
+        readings:
+          - id: what-word-cannot-shortened
+            question: What is a word that cannot be shortened?
+            role: spine
+            atoms:
+              - grp.free.reduced-words
+              - grp.free.reduced-word-product-associative
+              - grp.free.reduced-words-form-a-group
+              - grp.free.reduction-order
+              - grp.free.tree-of-reduced-words
+              - grp.free.word-monoid
+              - grp.free.confluence-lemma
+              - grp.free.free-equivalence-by-reduced-form
+            nearby:
+              - grp.free.conjugate-generators-free-basis
+              - grp.free.free-group-from-free-equivalence-classes
+              - grp.free.reduced-product-length
+          - id: which-maps-free-group-allow
+            question: Which maps does a free group allow?
+            role: spine
+            atoms:
+              - grp.free.universal-property
+              - grp.free.homs-from-a-free-group
+              - grp.free.free-group-unique
+              - grp.free.isomorphic-free-groups-have-equal-rank
+              - grp.free.free-group-needs-rank-generators
+              - grp.free.every-group-a-quotient
+              - grp.free.free-group-exists-without-normal-forms
+            nearby:
+              - grp.free.maps-between-free-groups
+          - id: what-subgroups-look-like-as
+            question: What do the subgroups look like as graphs?
+            role: spine
+            atoms:
+              - grp.free.basis-from-spanning-tree
+              - grp.free.schreier-basis
+              - grp.free.schreier-generators-form-a-basis
+              - grp.free.schreier-index-formula
+              - grp.free.schreier-lemma
+              - grp.free.schreier-transversal
+              - grp.free.schreier-transversal-as-orbit-subtree
+              - grp.free.nielsen-schreier
+              - grp.free.spanning-tree
+            nearby:
+              - grp.free.basis-criterion
+              - grp.free.basis-from-spanning-tree-in-complete-graphs
+              - grp.free.shortest-schreier-transversal
+          - id: when-two-free-generators-appear
+            question: When do two free generators appear unasked?
+            role: spine
+            atoms:
+              - grp.free.ping-pong
+              - grp.free.ping-pong-on-generators
+              - grp.free.sanov-subgroup
+              - grp.free.free-product-contains-free-group
+              - grp.free.free-subgroup-of-so3
+              - grp.amenable.rotations
+          - id: what-commutes-with-word
+            question: What commutes with a word?
+            role: spine
+            atoms:
+              - grp.free.abelian-subgroups-cyclic
+              - grp.free.abelian-subgroups-of-free-groups-cyclic
+              - grp.free.centralisers-cyclic
+              - grp.free.commuting-elements
+              - grp.free.conjugacy-in-free-groups
+              - grp.free.conjugators-between-cyclically-reduced-words
+              - grp.free.cyclic-reduction-properties
+              - grp.free.roots-in-free-groups
+              - grp.free.abelian-normal-subgroups-trivial
+            nearby:
+              - grp.free.free-group-elements-have-no-nontrivial-finite-order
+              - grp.free.free-group-no-nontrivial-direct-product
+              - grp.free.rotations-of-a-word
+          - id: how-one-tell-rank-free
+            question: How does one tell the rank of a free group?
+            role: spine
+            atoms:
+              - grp.free.rank
+              - grp.free.free-group-small-rank
+              - grp.free.free-group-rank-one-and-nonabelianness
+              - grp.free.least-number-of-generators-of-finite-rank-free-group
+              - grp.free.nielsen-moves-preserve-generation-and-basis
+              - grp.free.q-not-finitely-generated
+              - grp.free.fg-chain-criterion
+              - grp.free.free-groups-torsion-free
+              - grp.free.free-group-directly-indecomposable
+            nearby:
+              - grp.free.cardinality-of-free-group
+              - grp.free.kernel-of-free-product-to-direct-product
+      - id: folding
+        question: What can a finite graph say about a subgroup of a free group?
+        readings:
+          - id: how-graph-folded-until-tells
+            question: How is a graph folded until it tells the truth?
+            role: spine
+            atoms:
+              - grp.free.folded-graph-embeds
+              - grp.free.folding
+              - grp.free.folding-generator-wedge-computes-core
+              - grp.free.folding-preserves-based-subgroup
+              - grp.free.core-graph
+              - grp.free.walks-in-folded-graphs
+              - grp.free.coset-graph-properties
+          - id: how-large-intersection
+            question: How large is an intersection?
+            role: spine
+            atoms:
+              - grp.free.intersection-of-fg-subgroups
+              - grp.free.finite-index-completion
+              - grp.free.fg-normal-subgroup-finite-index
+              - grp.free.fg-quotients-and-extensions
+              - grp.free.fg-subgroup-not-fg
+              - grp.free.kernel-to-z2-infinite-rank
+          - id: how-subgroup-finite-index-counted
+            question: How is a subgroup of finite index counted?
+            role: spine
+            atoms:
+              - grp.free.counting-finite-index-subgroups
+              - grp.free.finitely-many-subgroups-of-index-n
+              - grp.free.normal-subgroups-by-quotient
+              - grp.free.residually-finite
+      - id: presentations
+        question: What does a list of relations know about its group?
+        readings:
+          - id: what-largest-group-obeys-given
+            question: What is the largest group that obeys given relations?
+            role: spine
+            atoms:
+              - grp.free.presentation-is-largest-model
+              - grp.free.von-dyck
+              - grp.free.homs-out-of-a-presentation
+              - grp.free.consequence-of-relations
+              - grp.free.presentation-recognition
+              - grp.free.model-gives-lower-bound
+              - grp.free.free-group-satisfies-only-forced-relations
+          - id: when-two-presentations-same-group
+            question: When are two presentations the same group?
+            role: spine
+            atoms:
+              - grp.free.tietze
+              - grp.free.tietze-moves-preserve-the-group
+              - grp.free.generator-elimination
+              - grp.free.finite-generator-elimination-by-tietze-moves
+              - grp.free.defined-generator-elimination
+              - grp.free.definitional-generator-substitution-kernel
+              - grp.free.finitely-presented-on-any-generators
+              - grp.free.cyclic-and-abelian-presentations
+              - grp.free.invariants-from-presentations
+          - id: how-familiar-group-recognised-from
+            question: How is a familiar group recognised from its relations?
+            role: spine
+            atoms:
+              - grp.free.dihedral-presentation
+              - grp.free.dihedral-presentations-equivalent
+              - grp.free.dicyclic-presentation
+              - grp.free.dicyclic-presentation-order-and-normal-forms
+              - grp.free.quaternion-presentation
+              - grp.free.quaternion-normal-form-presentation
+              - grp.free.polyhedral-presentations
+              - grp.free.symmetric-group-presentation
+              - grp.free.symmetric-presentation-descending-normal-forms
+              - grp.free.metacyclic-presentation
+              - grp.free.heisenberg-presentation
+            nearby:
+              - grp.products.commutation-rule-powers
+          - id: when-table-cosets-come-end
+            question: When does a table of cosets come to an end?
+            role: spine
+            atoms:
+              - grp.free.coset-count-bound
+              - grp.free.coset-enumeration-correct
+              - grp.free.coset-enumeration-tables-are-sound
+              - grp.free.coset-enumeration-terminates
+              - grp.free.sound-closed-coset-table
+              - grp.free.rows-closed-test
+              - grp.free.symmetric-presentation-by-coset-count
+              - grp.presentations.table
+            nearby:
+              - grp.order.generated-equivalence
+          - id: can-innocent-relations-kill-group
+            question: Can innocent relations kill a group?
+            role: tangent
+            atoms:
+              - grp.free.higman-relations-no-finite-quotients
+              - grp.free.higman-three-generators-trivial
+              - grp.free.higman-two-generators-trivial
+              - grp.trees.higman
+          - id: what-abelian-quotients-presentation-show
+            question: What do the abelian quotients of a presentation show?
+            role: tangent
+            atoms:
+              - grp.tally.allowed
+              - grp.tally.basis
+              - grp.tally.cancel
+              - grp.tally.descent
+              - grp.tally.evaluate
+              - grp.tally.identify
+              - grp.tally.image
+              - grp.tally.projection
+              - grp.tally.rows
+              - grp.tally.universal
+              - grp.free.positive-deficiency-infinite
+          - id: how-presentation-written-for-group
+            question: How is a presentation written for a group already built?
+            role: spine
+            atoms:
+              - grp.free.multiplication-table-presentation
+              - grp.free.group-is-quotient-of-free-group-on-underlying-set
+              - grp.free.product-presentations
+              - grp.free.semidirect-product-presentation
+              - grp.free.free-product-presentation
+              - grp.free.infinite-dihedral-presentation
+              - grp.free.metacyclic-by-generators
+              - grp.free.metacyclic-model-exists
+              - grp.free.normal-forms-bound-order
+      - id: burnside
+        question: When do bounds on the orders of elements make a group finite?
+        readings:
+          - id: which-small-exponents-safe
+            question: Which small exponents are safe?
+            role: spine
+            atoms:
+              - grp.free.burnside-small-exponents
+              - grp.geometric.exponent-three
+          - id: why-groups-matrices-no-counterexamples
+            question: Why are groups of matrices no counterexamples?
+            role: spine
+            atoms:
+              - grp.presentations.maltsev
+              - grp.geometric.residually-finite
+            missing:
+              - kind: proof
+                what: Groups of exponent 3 and of exponent 4 with finitely many generators are finite
+                why: grp.free.burnside-small-exponents quotes both; exponent 3 has a short proof.
+          - id: how-short-list-relations-leave
+            question: How does a short list of relations leave an infinite group?
+            role: spine
+            atoms:
+              - grp.free.golod-infinite-p-groups
+              - grp.free.positive-deficiency-infinite
+              - grp.presentations.inequality
+              - grp.presentations.relations
+      - id: undecidable-words
+        question: What can no procedure decide about a presentation?
+        readings:
+          - id: when-finite-quotients-decide-equality
+            question: When do finite quotients decide equality of words?
+            role: spine
+            atoms:
+              - grp.geometric.word-problem
+              - grp.geometric.residually-finite
+              - grp.free.residually-finite
+              - grp.free.hopfian
+              - grp.presentations.maltsev
+            missing:
+              - kind: statement
+                what: A finitely presented group with unsolvable word problem exists (Novikov–Boone), with the embedding steps
+                  from a machine to HNN extensions
+                why: The library has HNN extensions and halting, and nothing that joins them.
+              - kind: statement
+                what: 'The theorem of Adian and Rabin: no procedure decides a Markov property'
+                why: The inquiry's strongest answer.
+  - id: from-afar
+    title: Groups seen from afar
+    about: 'A group as a space: trees, growth, negative curvature, averages.'
+    inquiries:
+      - id: trees
+        question: What does a group look like from the tree it acts on?
+        readings:
+          - id: which-groups-act-freely-on
+            question: Which groups act freely on a tree?
+            role: spine
+            atoms:
+              - grp.free.free-action-implies-free
+              - grp.free.free-group-acts-freely-on-its-tree
+              - grp.free.orbit-subtree
+              - grp.free.paths-in-the-tree
+              - grp.free.axis-of-a-cyclically-reduced-word
+              - grp.free.walks-in-a-tree
+              - grp.trees.finite-fixes
+          - id: what-product-over-common-subgroup
+            question: What does a product over a common subgroup look like?
+            role: spine
+            atoms:
+              - grp.free.free-product-normal-form
+              - grp.free.free-product-reduced-sequence-universal-property
+              - grp.free.free-product-coset-tree
+              - grp.free.torsion-in-free-products
+              - grp.free.free-product-to-direct-product-has-free-kernel
+              - grp.free.free-product-unique
+              - grp.trees.amalgam-normal-form
+              - grp.trees.amalgam-tree
+              - grp.trees.torsion
+            nearby:
+              - grp.free.free-product-factors-embed
+              - grp.free.free-product-reduced-sequences-form-group
+              - grp.free.free-product-retraction-to-one-factor
+          - id: what-if-group-glued-itself
+            question: What if a group is glued to itself?
+            role: spine
+            atoms:
+              - grp.trees.baumslag-solitar
+              - grp.trees.britton
+              - grp.trees.two-generators
+              - grp.trees.higman
+          - id: why-modular-group-free-product
+            question: Why is the modular group a free product?
+            role: spine
+            atoms:
+              - grp.free.psl2z-is-free-product
+              - grp.free.psl2z-cyclic-factor-map-injective
+              - grp.free.infinite-dihedral-as-free-product
+              - grp.free.two-involutions-free-product-is-infinite-dihedral
+              - geo.lattice.half-plane
+          - id: how-group-read-from-tree
+            question: How is a group read off from any tree it acts on?
+            role: spine
+            atoms: []
+            missing:
+              - kind: statement
+                what: 'The structure theorem of Bass and Serre: a group acting on a tree is the fundamental group of a graph
+                  of groups'
+                why: The library has the two one-edge cases only.
+              - kind: statement
+                what: Kurosh's theorem on subgroups of free products
+                why: The natural first use of the structure theorem.
+      - id: shape
+        question: What does a group look like from far away?
+        readings:
+          - id: generators-matter
+            question: Do the generators matter?
+            role: spine
+            atoms:
+              - grp.geometric.generators
+              - grp.geometric.finite-index
+              - grp.geometric.milnor-schwarz
+              - grp.free.cayley-connectivity-and-distance
+          - id: how-fast-can-group-grow
+            question: How fast can a group grow?
+            role: spine
+            atoms:
+              - grp.geometric.growth
+              - grp.amenable.grigorchuk
+              - grp.amenable.intermediate
+            missing:
+              - kind: statement
+                what: Gromov's theorem on polynomial growth (quoted), with the theorem of Milnor and Wolf for solvable groups
+                  proved
+                why: Two readings already speak of growth types and cannot say which groups grow polynomially.
+          - id: how-many-ways-lead-to-infinity
+            question: How many ways lead to infinity?
+            role: spine
+            atoms: []
+            missing:
+              - kind: definition
+                what: The number of ends of a finitely generated group, with $0, 1, 2$ or infinitely many
+                why: The atlas asks what can be seen at infinity.
+              - kind: statement
+                what: A group with two ends is virtually infinite cyclic
+                why: First theorem about ends.
+      - id: negative
+        question: What does negative curvature force on a group?
+        readings:
+          - id: why-all-triangles-thin
+            question: Why are all triangles thin?
+            role: spine
+            atoms:
+              - grp.hyperbolic.thin
+              - grp.hyperbolic.chains
+              - grp.hyperbolic.invariant
+              - grp.hyperbolic.quasi-geodesics
+          - id: how-word-problem-solved-at
+            question: How is the word problem solved at a glance?
+            role: spine
+            atoms:
+              - grp.hyperbolic.dehn
+              - grp.hyperbolic.cone-types
+              - grp.hyperbolic.rational-growth
+          - id: what-single-elements
+            question: What do single elements do?
+            role: spine
+            atoms:
+              - grp.hyperbolic.infinite-order
+              - grp.hyperbolic.centralisers
+              - grp.hyperbolic.free-subgroups
+              - grp.hyperbolic.torsion
+          - id: what-at-infinity
+            question: What is at infinity?
+            role: spine
+            atoms:
+              - grp.hyperbolic.free
+              - grp.hyperbolic.plane
+      - id: amenable
+        question: Which infinite groups can be averaged over?
+        readings:
+          - id: how-can-ball-cut-into
+            question: How can a ball be cut into two balls?
+            role: spine
+            atoms:
+              - grp.amenable.banach-tarski
+              - grp.amenable.equidecomposable
+              - grp.amenable.free-action
+              - grp.amenable.rotations
+              - grp.free.free-subgroup-of-so3
+          - id: which-groups-allow-mean
+            question: Which groups allow a mean?
+            role: spine
+            atoms:
+              - grp.amenable.means
+              - grp.amenable.solvable
+              - grp.geometric.amenable-closure
+              - grp.geometric.free-not-amenable
+          - id: what-random-walk-know-about
+            question: What does a random walk know about amenability?
+            role: spine
+            atoms:
+              - grp.amenable.kesten
+          - id: can-group-amenable-without-being
+            question: Can a group be amenable without being built from the obvious ones?
+            role: spine
+            atoms:
+              - grp.amenable.grigorchuk
+              - grp.amenable.intermediate
+          - id: which-groups-refuse
+            question: Which groups refuse to be averaged over?
+            role: spine
+            atoms: []
+            missing:
+              - kind: definition
+                what: Kazhdan's property (T)
+                why: The atlas's opposite of amenability; nothing in the library.
+              - kind: statement
+                what: A discrete amenable group with property (T) is finite; $\mathrm{SL}_3(\mathbb{Z})$ has property (T)
+                  (the second part quoted)
+                why: Gives the opposite its content and a bridge to expanders.
+      - id: braids
+        question: What do strands know that permutations forget?
+        readings:
+          - id: what-relations-between-crossings
+            question: What are the relations between crossings?
+            role: spine
+            atoms:
+              - grp.braids.combing
+              - grp.braids.simple
+              - grp.braids.garside
+              - grp.braids.normal-form
+              - grp.braids.centre
+          - id: how-braid-act-on-loops
+            question: How does a braid act on loops?
+            role: spine
+            atoms:
+              - grp.braids.action
+              - grp.braids.burau
+              - grp.braids.greatest
+              - grp.braids.torsion-free
+          - id: which-braids-close-same-knot
+            question: Which braids close to the same knot?
+            role: bridge
+            joins:
+              - yang-baxter
+            atoms:
+              - grp.braids.alexander-theorem
+              - grp.braids.markov
+              - grp.braids.jones
+              - grp.braids.temperley-lieb
+            missing:
+              - kind: proof
+                what: 'Markov''s theorem: braids with isotopic closures are joined by conjugations and stabilisations'
+                why: '`grp.braids.markov` quotes the hard direction, and two readings rest on it.'
+  - id: representations
+    title: Groups acting on vectors
+    about: Averages, traces and what they prove; then the cases where averaging fails.
+    inquiries:
+      - id: complete-reducibility
+        question: When does a linear action fall into pieces?
+        readings:
+          - id: what-averaging-buy
+            question: What does averaging buy?
+            role: spine
+            atoms:
+              - grp.extensions.maschke
+              - grp.extensions.maschke-converse
+              - grp.extensions.maschke-over-real-or-complex
+              - grp.extensions.complete-reducibility
+              - grp.extensions.hom-representation
+              - grp.extensions.kernel-and-image-invariant
+            nearby:
+              - grp.linear.inner-product-from-basis
+          - id: what-can-commute-with-irreducible
+            question: What can commute with an irreducible action?
+            role: spine
+            atoms:
+              - grp.extensions.schur-endomorphisms-are-scalars
+              - grp.extensions.schur-lemma
+              - grp.extensions.schur-nonzero-intertwiner-is-isomorphism
+              - grp.extensions.irreducibles-of-abelian-groups
+              - grp.extensions.abelian-groups-have-only-one-dimensional-irreducibles
+              - grp.extensions.commutators-depend-on-cosets
+          - id: what-group-algebra
+            question: What is the group algebra?
+            role: spine
+            atoms:
+              - grp.chars.group-algebra
+              - ring.noncomm.maschke
+              - ring.noncomm.wedderburn
+          - id: what-averaging-prove-over-what
+            question: What does averaging prove, and over what may one average?
+            role: bridge
+            joins:
+              - invariants
+              - semisimple
+              - amenable
+              - ergodic
+            atoms:
+              - grp.extensions.maschke
+              - grp.extensions.maschke-converse
+              - ring.noncomm.maschke
+              - top.haar.mean
+              - top.haar.unitary
+              - ring.invariants.noether
+              - ring.hopf.maschke
+              - grp.amenable.means
+              - grp.amenable.solvable
+              - ana.ergodic.invariant-mean
+      - id: characters
+        question: Why does the trace remember the whole representation?
+        readings:
+          - id: why-characters-orthogonal
+            question: Why are characters orthogonal?
+            role: spine
+            atoms:
+              - grp.extensions.character-orthogonality
+              - grp.extensions.character-basic-properties
+              - grp.extensions.character-determines-representation
+              - grp.extensions.character-values
+              - grp.extensions.elementary-trace-identities
+              - grp.extensions.new-characters-from-old
+          - id: how-character-table-filled
+            question: How is a character table filled in?
+            role: spine
+            atoms:
+              - grp.extensions.character-table-facts
+              - grp.extensions.linear-characters
+              - grp.extensions.permutation-character
+              - grp.extensions.fixed-space-dimension
+              - grp.chars.central-character
+          - id: which-numbers-can-degrees
+            question: Which numbers can be degrees?
+            role: spine
+            atoms:
+              - grp.chars.degree-divides
+              - grp.chars.integers
+              - grp.chars.abelian-index
+              - grp.chars.average
+          - id: what-characters-count
+            question: What do characters count?
+            role: spine
+            atoms:
+              - grp.chars.commutators
+              - grp.chars.count-products
+              - grp.chars.square-roots
+              - grp.induction.real
+      - id: induction
+        question: How do the representations of a subgroup produce those of the group?
+        readings:
+          - id: what-adjoint-restriction
+            question: What is adjoint to restriction?
+            role: spine
+            atoms:
+              - grp.chars.frobenius
+              - grp.chars.induced-formula
+              - grp.chars.mackey
+          - id: what-two-subgroups-induced-representation
+            question: What do two subgroups do to an induced representation?
+            role: spine
+            atoms:
+              - grp.induction.decomposition
+              - grp.induction.clifford
+              - grp.induction.monomial
+          - id: small-subgroups-give-everything
+            question: Do small subgroups give everything?
+            role: spine
+            atoms:
+              - grp.induction.artin
+              - grp.induction.brauer
+              - grp.induction.splitting
+          - id: what-characters-prove-about-groups
+            question: What do characters prove about groups that counting does not?
+            role: bridge
+            joins:
+              - no-simple-order
+            atoms:
+              - grp.induction.frobenius-kernel
+              - grp.extensions.burnside-deduction-from-prime-power-classes
+              - grp.solvable.burnside-paqb
+      - id: symmetric-reps
+        question: What do the representations of the symmetric groups count?
+        readings:
+          - id: where-irreducible-ones-live
+            question: Where do the irreducible ones live?
+            role: spine
+            atoms:
+              - grp.symmetric.classification
+              - grp.symmetric.submodule
+              - grp.symmetric.branching
+              - grp.symmetric.jucys-murphy
+          - id: how-their-characters-computed
+            question: How are their characters computed?
+            role: spine
+            atoms:
+              - grp.symmetric.frobenius
+              - grp.symmetric.murnaghan-nakayama
+              - comb.tableaux.hook
+              - comb.tableaux.square-sum
+          - id: how-matrices-permutations-determine-each
+            question: How do matrices and permutations determine each other on tensors?
+            role: bridge
+            joins:
+              - sl2
+            atoms:
+              - grp.symmetric.schur-weyl
+              - ring.lie-representations.powers
+      - id: finite-lie-reps
+        question: What are the representations of the two by two matrices over a finite field?
+        readings:
+          - id: which-come-from-triangular-matrices
+            question: Which come from the triangular matrices?
+            role: spine
+            atoms:
+              - grp.finite-linear.principal
+              - grp.finite-linear.steinberg
+              - grp.finite-linear.unipotent
+          - id: which-not
+            question: Which do not?
+            role: spine
+            atoms:
+              - grp.finite-linear.cuspidal
+              - grp.finite-linear.table
+              - grp.finite-linear.index-two
+              - grp.finite-linear.psl
+            missing:
+              - kind: statement
+                what: 'The principal series and cuspidal pattern for $\mathrm{GL}_n(\mathbb{F}_q)$: every irreducible lies
+                  in the induction of a cuspidal of a Levi subgroup'
+                why: Says what of the $2\times2$ case is general.
+      - id: modular-reps
+        question: What goes wrong when the characteristic divides the order?
+        readings:
+          - id: what-left-simplicity
+            question: What is left of simplicity?
+            role: spine
+            atoms:
+              - grp.modular-representations.p-groups
+              - grp.modular-representations.simple
+              - grp.modular-representations.sl-two
+              - grp.extensions.maschke-converse
+          - id: how-projective-modules-sized
+            question: How are the projective modules sized?
+            role: spine
+            atoms:
+              - grp.modular-representations.projective
+              - grp.modular-representations.projective-dimension
+              - grp.modular-representations.relative
+              - grp.modular-representations.defect-zero
+          - id: what-reduction-modulo-p-remember
+            question: What does reduction modulo $p$ remember?
+            role: spine
+            atoms:
+              - grp.modular-representations.brauer-characters
+              - grp.modular-representations.decomposition
+              - grp.modular-representations.projective-characters
+          - id: when-there-finitely-many-modules
+            question: When are there finitely many modules?
+            role: spine
+            atoms:
+              - grp.modular-representations.finite-type
+          - id: how-modules-fall-into-blocks
+            question: How do the modules fall into blocks?
+            role: spine
+            atoms: []
+            missing:
+              - kind: definition
+                what: Blocks of a group algebra and the defect group
+                why: 'The last step of the inquiry: how the modules are linked.'
+              - kind: statement
+                what: Brauer's first main theorem
+                why: What the defect groups are for.
+  - id: gallery
+    title: Groups one can hold in the hand
+    about: A cabinet of specimens. Each reading is one group seen from every side the tree has offered.
+    inquiries:
+      - id: small-specimens
+        question: What can one group show?
+        readings:
+          - id: what-triangle-show
+            question: What does the triangle show?
+            role: spine
+            atoms:
+              - grp.zoo.s3-automorphisms
+              - grp.zoo.s3-classes-and-centre
+              - grp.zoo.s3-classes-and-trivial-centre
+              - grp.zoo.s3-exponent
+              - grp.zoo.s3-product-of-reflection-subgroups
+              - grp.zoo.s3-realisations
+              - grp.zoo.s3-subgroup-lattice
+              - grp.zoo.smallest-nonabelian-group
+              - grp.zoo.triangle-symmetries-as-permutations
+          - id: what-square-show
+            question: What does the square show?
+            role: spine
+            atoms:
+              - grp.zoo.d4-automorphisms
+              - grp.zoo.d4-elements-and-classes
+              - grp.zoo.d4-fixes-the-centre-of-the-square
+              - grp.zoo.d4-normality-not-transitive
+              - grp.zoo.d4-quotient-by-centre
+              - grp.zoo.d4-realisations
+              - grp.zoo.d4-recognition
+              - grp.zoo.d4-subgroup-lattice
+              - grp.zoo.smallest-hamiltonian-group
+              - grp.zoo.square-automorphism-group-dihedral
+              - grp.zoo.square-central-quotient-klein
+              - grp.zoo.square-conjugacy-classes-and-centre
+              - grp.zoo.q8-versus-d4
+            nearby:
+              - grp.zoo.v4-characterisation
+              - grp.zoo.v4-realisations
+          - id: what-quaternion-group-show
+            question: What does the quaternion group show?
+            role: spine
+            atoms:
+              - grp.zoo.q8-classes-and-centre
+              - grp.zoo.q8-generators
+              - grp.zoo.q8-hamiltonian
+              - grp.zoo.q8-minimal-permutation-degree
+              - grp.zoo.q8-multiplication
+              - grp.zoo.q8-subgroup-lattice
+              - grp.zoo.q8-versus-d4
+              - grp.zoo.quaternion-eight-automorphism-group-s4
+              - grp.zoo.smallest-hamiltonian-group
+              - grp.products.q8-is-no-product
+              - grp.products.d4-d4-is-q8-q8
+          - id: what-symmetries-polygon
+            question: What are the symmetries of a polygon?
+            role: spine
+            atoms:
+              - grp.zoo.dihedral-centre-polygon-case
+              - grp.zoo.dihedral-generator-recognition
+              - grp.zoo.dihedral-presentation-and-images
+              - grp.zoo.dn-automorphisms
+              - grp.zoo.dn-axis-convention
+              - grp.zoo.dn-centre
+              - grp.zoo.dn-conjugacy-classes
+              - grp.zoo.dn-derived-subgroup-and-quotients
+              - grp.zoo.dn-involutions
+              - grp.zoo.dn-minimal-generating-sets
+              - grp.zoo.dn-normal-form
+              - grp.zoo.dn-normal-subgroups
+              - grp.zoo.dn-order
+              - grp.zoo.dn-presentation-rotation-reflection
+              - grp.zoo.dn-presentation-w-z
+              - grp.zoo.dn-subgroup-count
+              - grp.zoo.dn-subgroups
+              - grp.zoo.dn-two-involutions
+              - grp.zoo.dn-vertex-labelling
+              - grp.zoo.polygon-symmetry-count
+              - grp.zoo.infinite-dihedral-models
+              - grp.products.dihedral-as-semidirect
+              - grp.products.generalised-dihedral
+            nearby:
+              - grp.products.dihedral-splitting-twice-odd
+              - grp.products.finite-dihedral-semidirect-coordinates
+          - id: what-dicyclic-groups
+            question: What are the dicyclic groups?
+            role: tangent
+            atoms:
+              - grp.zoo.dic3-data-sheet
+              - grp.zoo.dic3-power-formula
+              - grp.zoo.dicn-classes
+              - grp.zoo.dicn-element-orders
+              - grp.zoo.dicn-existence
+              - grp.zoo.dicn-matrix-model
+              - grp.zoo.dicn-small-and-odd-cases
+              - grp.zoo.dicn-uniqueness
+              - grp.zoo.dicyclic-even-subgroups-intersect
+              - grp.zoo.dicyclic-small-and-odd-models
+              - grp.zoo.generalised-quaternion-groups
+      - id: larger-specimens
+        question: What do the groups of the solids show?
+        readings:
+          - id: what-tetrahedron-show
+            question: What does the tetrahedron show?
+            role: spine
+            atoms:
+              - grp.zoo.a4-automorphisms
+              - grp.zoo.a4-derived-subgroup-and-quotient
+              - grp.zoo.a4-elements-and-classes
+              - grp.zoo.a4-generators-and-presentation
+              - grp.zoo.a4-has-no-subgroup-of-order-six
+              - grp.zoo.a4-normal-subgroups
+              - grp.zoo.a4-subgroup-lattice
+              - grp.zoo.a4-tetrahedron
+              - grp.zoo.a4-unique-subgroup-of-order-12-in-s4
+          - id: what-cube-show
+            question: What does the cube show?
+            role: spine
+            atoms:
+              - grp.zoo.s4-action-on-pairings
+              - grp.zoo.s4-cube
+              - grp.zoo.s4-cycle-type-class-sizes
+              - grp.zoo.s4-cycle-types
+              - grp.zoo.s4-normal-series
+              - grp.zoo.s4-point-stabiliser-complement
+              - grp.zoo.s4-quotient-by-v4
+              - grp.zoo.s4-subgroups
+              - grp.zoo.s4-subgroups-of-order-6
+              - grp.zoo.s4-sylow-subgroups
+              - grp.permutations.klein-four-in-s4
+          - id: what-icosahedron-show
+            question: What does the icosahedron show?
+            role: spine
+            atoms:
+              - grp.zoo.a5-automorphisms
+              - grp.zoo.a5-class-sizes-by-splitting
+              - grp.zoo.a5-classes
+              - grp.zoo.a5-icosahedron
+              - grp.zoo.a5-missing-subgroup-orders
+              - grp.zoo.a5-normal-subgroups
+              - grp.zoo.a5-subgroups
+              - grp.actions.dodecahedron-is-a5
+              - grp.permutations.a5-census
+            nearby:
+              - grp.actions.rotation-group-orders
+          - id: which-groups-hide-between-s
+            question: Which groups hide between $S_4$ and $\mathrm{GL}_2(3)$?
+            role: spine
+            atoms:
+              - grp.zoo.gl2-f3-acts-on-four-lines
+              - grp.zoo.gl2-f3-data-sheet
+              - grp.zoo.gl2-f3-not-a-direct-product
+              - grp.zoo.sl2-f3-data-sheet
+              - grp.zoo.sl2-f3-no-subgroup-of-order-12
+              - grp.zoo.sl2-f3-not-s4
+              - grp.zoo.sl2-f3-quaternion-subgroup
+              - grp.zoo.sl2-f3-unique-quaternion-sylow
+              - grp.zoo.sl2-trace-count
+              - grp.linear.sl2-f3-structure
+              - grp.linear.binary-tetrahedral-group-is-sl2-f3
+          - id: what-plane-with-seven-points
+            question: What does the plane with seven points show?
+            role: spine
+            atoms:
+              - grp.zoo.psl2-f7-classes-and-simplicity
+              - grp.zoo.psl2-f7-fano-model
+              - grp.zoo.psl2-f7-presentation
+              - grp.linear.psl2-f7-is-gl3-f2
+              - grp.linear.fano-plane

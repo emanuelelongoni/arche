@@ -1,0 +1,21 @@
+id: logic.complexity.sipser-lautemann
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Chance can be replaced by two quantifiers
+gist: Every problem in BPP lies in both classes of the second level of the polynomial hierarchy.
+body: |-
+  (Sipser, Gács, Lautemann) $\mathbf{BPP}\subseteq\mathbf\Sigma_2\cap\mathbf\Pi_2$.
+
+  In particular, if $\mathbf P=\mathbf{NP}$, then $\mathbf{BPP}=\mathbf P$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: read
+  reason: Know the class with coins.
+- atom: logic.complexity.sigma-two
+  capability: state
+  reason: Know which two quantifiers stand before the test.

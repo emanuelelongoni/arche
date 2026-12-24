@@ -3,8 +3,6 @@ name: web
 # The site in web/: types, tests of what readers write, the build, and every page.
 # It runs only on a push to main (after a merge) that changes web/ or this file, and on
 # request. Before you merge a change to web/, run these commands locally.
-# `npm run check:inquiries` is not here yet: on main it reports a reading that stands
-# in no inquiry until #1208 is merged. Add it then.
 on:
   push:
     branches: [main]
@@ -30,6 +28,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - run: npm ci
       - run: npm run check:types
+      - run: npm run check:inquiries
       - run: npm run test:unit
       - run: npm run build
       - run: npx playwright install --with-deps chromium

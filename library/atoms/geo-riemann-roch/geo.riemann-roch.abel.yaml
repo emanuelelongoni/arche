@@ -1,0 +1,27 @@
+id: geo.riemann-roch.abel
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: Abel's theorem
+gist: Zeros and poles can be prescribed exactly if they can be joined by paths along which all holomorphic forms
+  have the integral zero.
+body: |-
+  Let $X$ be a compact Riemann surface. A *chain* is a formal sum $c=\sum_jn_j\gamma_j$ of finitely many paths $\gamma_j:[0,1]\to X$ with continuous derivatives, or composed of finitely many such pieces, with integers $n_j$. For a form $\omega\in\Omega(X)$ let $\int_c\omega=\sum_jn_j\int_{\gamma_j}\omega$. The *border* of $c$ is the divisor $\partial c=\sum_jn_j(\gamma_j(1)-\gamma_j(0))$. Every divisor of degree $0$ is the border of a chain, since $X$ is path connected.
+
+  Let $D$ be a divisor of degree $0$. There is a meromorphic function $f$ on $X$ with $(f)=D$ if and only if there is a chain $c$ with
+  $$\partial c=D\qquad\text{and}\qquad\int_c\omega=0\quad\text{for all }\omega\in\Omega(X).$$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.divisor
+  capability: read
+  reason: Know principal divisors.
+- atom: geo.riemann-roch.dbar
+  capability: read
+  reason: Know holomorphic forms on a compact surface.
+relations:
+- relation: generalises
+  target: ana.elliptic.sigma
+  reason: For a torus there is one holomorphic form, and the condition concerns the sum of the points.

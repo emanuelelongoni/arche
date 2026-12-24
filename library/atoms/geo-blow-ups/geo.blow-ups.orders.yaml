@@ -1,0 +1,22 @@
+id: geo.blow-ups.orders
+kind: statement
+cluster: geo-blow-ups
+status: draft
+title: Orders after a blow-up
+gist: The order of a curve at a point is an upper bound for the sum of its orders at all points that lie over it.
+body: |-
+  Let $F$ be holomorphic near $0\in\mathbb C^2$ with the order $m\ge1$ and the lowest form $F_m$.
+
+  (a) The strict transform passes through the point $(u:v)$ of $E$ exactly if $F_m(u,v)=0$. Its order there is at most the multiplicity of $(u:v)$ as a zero of the form $F_m$. So the sum of its orders at all points of $E$ is at most $m$.
+
+  (b) If the strict transform has the order $m$ at a point of $E$, then $F_m=\ell^m$ for a linear form $\ell$, the point is the direction with $\ell=0$, and the strict transform meets $E$ in no other point.
+
+  (c) Orders do not depend on coordinates: let $\varphi$ be a holomorphic map with a holomorphic inverse near $0$ and $\varphi(0)=0$. There is a bijection $\Phi$ of a neighbourhood of $E$ in $B$ to another one, holomorphic in both directions, with $\pi\Phi=\varphi\pi$. It sends the strict transform of $F\circ\varphi=0$ to that of $F=0$ and preserves the orders.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.blow-ups.blow-up
+  capability: read
+  reason: Know the strict transform and its orders.

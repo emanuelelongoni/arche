@@ -1,0 +1,21 @@
+id: logic.complexity.bpp-amplify
+kind: statement
+cluster: logic-complexity
+status: draft
+title: Repeating makes errors rare
+gist: The majority of many independent answers is wrong only with a probability that is exponentially small in the
+  number of repetitions.
+body: |-
+  Let $L\in\mathbf{BPP}$ with $R$ and $m$ as in [[logic.complexity.bpp]], and let $t\ge1$ be an integer. For a word $x$ choose $w_1,\ldots,w_t$ independently and uniformly from $\{0,1\}^{m(|x|)}$. Accept if more than $\frac t2$ of the pairs $(x,w_i)$ belong to $R$, and reject otherwise.
+
+  (a) The probability of a wrong answer is at most $e^{-t/18}$ for every $x$.
+
+  (b) Let $p(n)=D(n+1)^l$ with integers $D\ge1$, $l\ge0$. There is a problem $R'\in\mathbf P$ such that for all $n$, all $x$ of length $n$ and uniform $w\in\{0,1\}^{m'(n)}$ with $m'(n)=18\,p(n)\,m(n)$ the answer "yes exactly if $(x,w)\in R'$" is wrong with probability at most $2^{-p(n)}$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.bpp
+  capability: read
+  reason: Know what the error of an algorithm with coins is.

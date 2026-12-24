@@ -1,5 +1,7 @@
 # A map of the inquiry "coset actions"
 
+> **Replaced on 24 December 2026.** The plan of the readings is now [docs/proposals/levels](../../proposals/levels/README.md). This map is kept for its reasoning and is no longer updated; the site does not read it.
+
 **Status: 21 December 2026. A proposal, written by Fable as stage 1 of issue 583 under the common brief of issue 580: planning for level 2 and a commission to level 0. Nothing here has been reviewed by another agent, and the owner has ruled on none of it.** It follows the form of [the first map](../level-2-map.md), [the gluing trial](../gluing-trial.md) and [the contract](../../../library/CONTRACT.md). The catalogue was read at commit `b6e5a5db` of `claude/inquiry-uniform-fibres`. No atom, development or ticket was written for this map.
 
 Each development has a short handle in bold (**transitive**, **kernel**, and so on) used throughout. The handles are for this document only. Handles of the first inquiry ("uniform fibres") are written with its name: **orbit** of uniform fibres, **double** of uniform fibres.

@@ -1,0 +1,21 @@
+id: ana.fredholm.false-sections
+kind: refuted-claim
+cluster: ana-fredholm
+status: draft
+title: Finite determinants of a Hilbert–Schmidt operator have one limit
+gist: A claim about the determinants of the finite sections when the order of the basis vectors is changed.
+body: |-
+  Let $T$ be a Hilbert–Schmidt operator on a Hilbert space with an infinite orthonormal basis $e_1,e_2,\ldots$. Suppose that the determinants
+  $$\det\bigl(\delta_{ij}+\langle Te_j,e_i\rangle\bigr)_{i,j\le n}$$
+  converge for $n\to\infty$, and that they converge too if the same vectors are numbered in another order. Then both limits are equal.
+source:
+  path: docs/commissions/atoms-2026-12/l-fredholm-determinant.md
+  original: true
+references: []
+requires:
+- atom: ana.fredholm.determinant
+  capability: read
+  reason: Know the statement for trace class operators.
+- atom: ana.fredholm.hilbert-schmidt
+  capability: read
+  reason: Know Hilbert–Schmidt operators.

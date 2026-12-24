@@ -1,0 +1,16 @@
+id: prob.donsker.false-all-functionals
+kind: refuted-claim
+cluster: prob-donsker
+status: draft
+title: Every property of paths passes to the limit
+gist: The walks converge to Brownian motion, and one may expect that the probabilities of all events converge.
+body: Let $W_n$ be the rescaled walks for independent steps with the same distribution, mean $0$ and variance $1$,
+  and let $B$ be a Brownian motion. For every bounded Borel function $F:C\to\mathbb R$ we have $E(F(W_n))\to E(F(B))$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: prob.donsker.theorem
+  capability: read
+  reason: Compare with the condition of continuity.

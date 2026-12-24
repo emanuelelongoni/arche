@@ -1,0 +1,29 @@
+id: comb.expanders.graph
+kind: definition
+cluster: comb-expanders
+status: draft
+title: Labelled regular graphs and their gap
+gist: If the edges at each vertex are numbered, one can build new graphs by following the numbers, and one number
+  measures how fast a walk forgets its start.
+body: |-
+  Let $V$ be a finite set with $N\ge2$ elements and $I$ a finite set with $D\ge1$ elements. A *labelled graph of degree $D$* on $V$ is a map
+  $$\rho:V\times I\to V\times I\qquad\text{with}\qquad\rho(\rho(v,i))=(v,i).$$
+  If $\rho(v,i)=(w,j)$, we say that the edge with the number $i$ at $v$ leads to $w$, where it has the number $j$. Several edges may join the same vertices, and edges may lead from a vertex to itself.
+
+  For a function $f:V\to\mathbb R$ let
+  $$(Mf)(v)=\frac1D\sum_{i\in I}f(w_i),\qquad\rho(v,i)=(w_i,j_i).$$
+  So $Mf(v)$ is the mean of $f$ over the neighbours of $v$. Let $\langle f,g\rangle=\sum_vf(v)g(v)$ and $|f|=\langle f,f\rangle^{1/2}$. Since $\rho$ is its own inverse, $M$ is symmetric: $D\langle Mf,g\rangle$ is the sum of $f(w)g(v)$ over all $(v,i)$ with $\rho(v,i)=(w,j)$, and exchanging $(v,i)$ and $(w,j)$ exchanges $f$ and $g$. The function $\mathbf 1$ satisfies $M\mathbf 1=\mathbf 1$, so $M$ maps the space $\mathbf 1^\perp$ of the functions with the sum $0$ to itself. Let
+  $$\lambda(\rho)=\max\{|Mf|:f\perp\mathbf 1,\ |f|=1\}=\max\{|\langle Mf,f\rangle|:f\perp\mathbf 1,\ |f|=1\}.$$
+  The two numbers agree, because both are the largest absolute value of an eigenvalue of $M$ on $\mathbf 1^\perp$. We have $\lambda(\rho)\le1$. The number $1-\lambda(\rho)$ is called the *gap*.
+
+  A sequence of labelled graphs with a fixed degree $D$ whose numbers of vertices tend to infinity is a *family of expanders* if there is $\lambda<1$ with $\lambda(\rho)\le\lambda$ for all graphs in it.
+
+  For a graph without loops and multiple edges that is regular of degree $D$ any numbering of the edges at each vertex gives such a $\rho$, and $M=\frac1DA$ with the adjacency matrix $A$.
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: comb.spectra.matrices
+  capability: read
+  reason: Know the adjacency matrix of a graph.

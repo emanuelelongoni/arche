@@ -1,0 +1,25 @@
+id: geo.riemann-roch.serre
+kind: statement
+cluster: geo-riemann-roch
+status: draft
+title: Serre duality on a compact Riemann surface
+gist: The obstacles to finding a function with prescribed poles are exactly the forms, and each form is needed.
+body: |-
+  Let $X$ be a compact Riemann surface and $M$ the field of its meromorphic functions. Let $R$ be the space of all families $r=(r_x)_{x\in X}$ in which $r_x$ is a meromorphic function on some neighbourhood of $x$, two functions being regarded as equal if they agree near $x$, and $r_x$ is holomorphic at $x$ for all but finitely many $x$. For a divisor $D$ let $R(D)$ be the subspace of the families with $\operatorname{ord}_x(r_x)\ge-D(x)$ for all $x$. Each $f\in M$ defines the family of its restrictions, so $M\subseteq R$. Put
+  $$H^1(D)=R/(R(D)+M).$$
+  So $H^1(D)=0$ means that all local prescriptions modulo $R(D)$ can be satisfied by one meromorphic function on $X$. Then
+  $$\langle r,\omega\rangle=\sum_{x\in X}\operatorname{Res}_x(r_x\omega)$$
+  defines a bilinear map $H^1(D)\times I(D)\to\mathbb C$, and it is a perfect pairing of spaces of finite dimension: each linear function on one of the spaces is given by exactly one element of the other. So
+  $$\dim H^1(D)=i(D),\qquad\ell(D)-\dim H^1(D)=\deg D+1-g.$$
+source:
+  path: docs/commissions/atoms-2026-12/n-missing-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.riemann-roch.theorem
+  capability: read
+  reason: Know the spaces of functions and forms that belong to a divisor.
+relations:
+- relation: generalises
+  target: geo.riemann-roch.principal-parts
+  reason: Part (a) there is the case of the divisor zero.

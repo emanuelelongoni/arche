@@ -1,0 +1,68 @@
+id: comb.approx.tour-hardness.proof
+kind: proof
+cluster: comb-approximation
+status: draft
+title: Make every wrong step too expensive
+gist: Pairs without an edge get such a large distance that a tour within the factor cannot use even one of them.
+body: |-
+  *The idea*
+
+  Ask for a Hamilton cycle in a graph. Turn the graph into distances such that there are only two cases: a tour is very short, or it is longer than $\alpha$ times this length. An algorithm with the factor $\alpha$ has to tell these cases apart.
+
+  *The argument*
+
+  We may assume that $\alpha$ is an integer, since it can be replaced by a larger number.
+
+  *Step 1.* If a graph $G$ with $n\ge3$ vertices has a Hamilton cycle, and $d(x,y)=1$ for its edges $xy$ and $d(x,y)=\alpha n+1$ for all other pairs, then $\operatorname{opt}=n$, and in any case every tour that is not a Hamilton cycle of $G$ is longer than $\alpha n$. A Hamilton cycle is a tour of length $n$, and no tour is shorter, because it has $n$ distances that are at least $1$. A tour that is not a Hamilton cycle contains two consecutive cities that are not joined. So its length is at least $\alpha n+1$.
+
+  *Step 2.* We have $\mathbf P=\mathbf{NP}$. Given a graph $G$ with $n\ge3$ vertices, compute the distances of Step 1. The number $\alpha n+1$ has few digits, so this takes polynomial time. Let the algorithm find a tour, and answer yes if it is a Hamilton cycle of $G$, and no otherwise. The answer yes is right. If $G$ has a Hamilton cycle, then the tour found has at most the length $\alpha\operatorname{opt}=\alpha n$, so by Step 1 it is a Hamilton cycle, and the answer is yes. So the problem in part (b) of [[logic.complexity.hamilton-cycle]] is in $\mathbf P$. As it is NP-complete, $\mathbf P=\mathbf{NP}$ by [[logic.complexity.np-facts]]. $\blacksquare$
+
+  *Remarks*
+
+  The factor may even grow with the number of cities. With $\alpha=2^n$ the distance $2^nn+1$ has at most $2n+1$ binary digits, and the proof remains the same. The distances in the proof violate the triangle inequality as soon as two vertices that are not joined have a common neighbour.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: comb.approx.tour-hardness
+requires:
+- atom: logic.complexity.hamilton-cycle
+  capability: apply
+  reason: Decide whether a graph has a Hamilton cycle with the help of the algorithm.
+- atom: logic.complexity.np-facts
+  capability: apply
+  reason: Conclude that P equals NP once one NP-complete problem is in P.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If a graph $G$ with $n\ge3$ vertices has a Hamilton cycle, and $d(x,y)=1$ for its edges $xy$ and $d(x,y)=\alpha
+    n+1$ for all other pairs, then $\operatorname{opt}=n$, and in any case every tour that is not a Hamilton cycle
+    of $G$ is longer than $\alpha n$.
+  title: The gap
+- id: s2
+  output: We have $\mathbf P=\mathbf{NP}$.
+  title: The decision
+  after:
+  - s1
+hypotheses:
+- hypothesis: The algorithm works for all distances, also without the triangle inequality
+  used_in:
+  - s2
+- hypothesis: The factor $\alpha$ is the same for all inputs
+  used_in:
+  - s2
+  note: It would be enough that it can be computed quickly and is not too large.
+lean:
+  path: lean/Arche/Lessons/HardTours/TourHardness.lean
+  declaration: Arche.Lessons.HardTours.TourHardness.tour_hardness
+  scope: 'The full statement for every real factor of at least 1: if a function computed by a finite stack machine
+    in polynomial time gives, for every table of distances between at least three cities (positive integers in binary
+    form, 0 on the diagonal), a tour whose length is at most the factor times the smallest length, then P = NP.
+    The distances 1 and an+1 and the decision are as in the prose. The two remarks, the factor 2^n and the failure
+    of the triangle inequality, are the theorems remark_power and remark_triangle of the same file.'

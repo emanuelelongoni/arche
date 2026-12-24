@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* For every unit vector $x\in\mathbb R^n$ the probability of $\bigl||Ax|^2-1\bigr|\ge\frac\delta2$ is at most $2e^{-m\delta^2/48}$. The coordinates of $Gx$ are independent, and each is a sum $\sum_jG_{ij}x_j$, which is standard Gaussian because $\sum_jx_j^2=1$. So $m|Ax|^2=|Gx|^2$ is distributed like $Q$ in [[prob.concentration.chi-square]], with $k=m$. Take $\varepsilon=\frac\delta2$ there.
 
-  *Step 2.* Let $S$ be a set of $s$ indices, let $E$ be the space of the vectors that are $0$ outside $S$, and let $N$ be a set of unit vectors in $E$ such that every unit vector in $E$ has a distance of at most $\frac14$ from $N$; then
+  *Step 2.* Let $S$ be a set of $s$ indices, let $E$ be the space of the vectors that are $0$ outside $S$, and let $N$ be a finite set of unit vectors in $E$ such that every unit vector in $E$ has a distance of at most $\frac14$ from $N$; then
   $$\max_{u\in E,|u|=1}\bigl||Au|^2-1\bigr|\le2\max_{x\in N}\bigl||Ax|^2-1\bigr|.$$
   On $E$ there is a self-adjoint operator $B$ with $\langle Bu,u\rangle=|Au|^2-|u|^2$. Let $M$ be the maximum on the left, reached at $u$. By [[lin.spectral.real-spectral]] $M$ is the largest absolute value of an eigenvalue of $B$, and so $|Bv|\le M|v|$ for all $v\in E$. Choose $x\in N$ with $|u-x|\le\frac14$. Then $\langle Bu,u\rangle-\langle Bx,x\rangle=\langle B(u-x),u\rangle+\langle Bx,u-x\rangle$ has an absolute value of at most $\frac M2$. So $|\langle Bx,x\rangle|\ge\frac M2$.
 
@@ -55,7 +55,7 @@ steps:
   title: One vector
 - id: s2
   output: Let $S$ be a set of $s$ indices, let $E$ be the space of the vectors that are $0$ outside $S$, and let
-    $N$ be a set of unit vectors in $E$ such that every unit vector in $E$ has a distance of at most $\frac14$ from
+    $N$ be a finite set of unit vectors in $E$ such that every unit vector in $E$ has a distance of at most $\frac14$ from
     $N$; then $\max_{u\in E,|u|=1}\bigl||Au|^2-1\bigr|\le2\max_{x\in N}\bigl||Ax|^2-1\bigr|$.
   title: A net decides
 - id: s3

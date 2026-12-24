@@ -9,7 +9,9 @@ body: |-
 
   *What is true*
 
-  The certificate proves that $2$ is the smallest sum. It also forces every other solution with this sum to be $0$ outside $S$. To exclude those as well, the columns in $S$ must be independent.
+  The certificate proves that $2$ is the smallest sum. It also forces every other solution with this sum to be $0$ outside $S$. To exclude those as well, the columns in $S$ must be independent. By (b) of [[ana.sparse.duality]] this is enough. It is also necessary. If the columns in $S$ are dependent, there is $h\ne0$ with $Ah=0$ that is $0$ outside $S$. The certificate $w$ gives
+  $$\sum_{i\in S}\frac{x_i}{|x_i|}h_i=\langle Ah,w\rangle=0.$$
+  For small $t\ne0$ the numbers $x_i+th_i$ with $i\in S$ have the same signs as $x_i$. So $\|x+th\|_1=\|x\|_1+t\sum_{i\in S}\frac{x_i}{|x_i|}h_i=\|x\|_1$, and $A(x+th)=Ax$. In the example $h=(1,-1,0)$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

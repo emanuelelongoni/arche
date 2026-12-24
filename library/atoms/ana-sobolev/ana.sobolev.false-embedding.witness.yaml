@@ -10,7 +10,7 @@ body: |-
   For $0<r=|x|<\frac1e$ the gradient has the length $\frac1{r\ln(1/r)}$. With the area $\sigma$ of the unit sphere and $s=\ln\frac1r$
   $$\int|\nabla f|^n=\sigma\int_0^{1/e}\frac{r^{n-1}}{r^n\ln^n(1/r)}\,dr=\sigma\int_1^\infty\frac{ds}{s^n}=\frac\sigma{n-1}<\infty.$$
 
-  It remains to see that this gradient is the weak one also at the point $0$. The functions $f_k=\min(f,k)$ satisfy a Lipschitz condition, so integration by parts is allowed on each line parallel to an axis, and $\nabla f_k$ is their weak gradient. For $k\to\infty$ $f_k\to f$ and $\nabla f_k\to\nabla f$ in $L^n$ by dominated convergence. So $f\in W^{1,n}(\mathbb R^n)$.
+  It remains to see that this gradient is the weak one also at the point $0$. For $k\ge1$ let $f_k=\min(f,k)$ outside of $0$ and $f_k(0)=k$. These functions satisfy a Lipschitz condition, so integration by parts is allowed on each line parallel to an axis, and $\nabla f_k$ is their weak gradient. For $k\to\infty$ $f_k\to f$ and $\nabla f_k\to\nabla f$ in $L^n$ by dominated convergence. So $f\in W^{1,n}(\mathbb R^n)$.
 
   *What is true*
 

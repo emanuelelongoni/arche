@@ -6,7 +6,7 @@ title: One and two qubits
 gist: The states of a two-dimensional system form a ball, and two such systems have a state that no pair of separate
   states describes.
 body: |-
-  *One qubit.* Let $H=\mathbb C^2$ with the basis $e_0,e_1$ and
+  *One qubit.* Let $H=\mathbb C^2$ with the standard orthonormal basis $e_0,e_1$ and
   $$X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.$$
   The self-adjoint matrices of trace $1$ are $\rho=\frac12(1+xX+yY+zZ)$ with real $x,y,z$. The determinant is $\frac14(1-x^2-y^2-z^2)$. So $\rho$ is a state exactly if $x^2+y^2+z^2\le1$, and it is pure exactly on the sphere.
 
@@ -25,6 +25,6 @@ lean:
   scope: 'One qubit: the self-adjoint 2×2 matrices of trace 1 are exactly ½(1+xX+yY+zZ) with real x, y, z, which
     are unique; the determinant; ρ is a state (positive semidefinite of trace 1) exactly on the ball and pure (vv*
     with a unit vector v) exactly on the sphere, by the sum and the product of the two eigenvalues. Two qubits,
-    in the tensor product of two copies of ℂ²: Φ is a unit vector, the operators Eᵢ⊗Eⱼ form a measurement, the probabilities
-    tr(ΦΦ*(Eᵢ⊗Eⱼ)) are ½ for 00 and 11 and 0 otherwise, and Φ is no v⊗w, by the products of the coordinates as in
-    the text.'
+    in the tensor product of two copies of ℂ²: Φ is a unit vector, the operators Eᵢ⊗Eⱼ form a measurement (each
+    is positive, and their sum is 1), the probabilities tr(ΦΦ*(Eᵢ⊗Eⱼ)) are ½ for 00 and 11 and 0 otherwise, and
+    Φ is no v⊗w, by the products of the coordinates as in the text.'

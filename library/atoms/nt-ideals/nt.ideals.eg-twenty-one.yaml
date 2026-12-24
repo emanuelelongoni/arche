@@ -9,12 +9,15 @@ body: |-
   $$21=3\cdot7=(1+2\sqrt{-5})(1-2\sqrt{-5}).$$
   No factor can be decomposed further, because there are no elements of norm $3$ or $7$. The ideals explain this. Let $P=(3,1+2\sqrt{-5})$ and $Q=(7,1+2\sqrt{-5})$. They have the norms $3$ and $7$. Then
   $$(3)=P\bar P,\quad(7)=Q\bar Q,\quad(1+2\sqrt{-5})=PQ,\quad(1-2\sqrt{-5})=\bar P\bar Q.$$
-  For the third equation note that the ideal on the left has the norm $21$ and is contained in $P$ and in $Q$. So $(21)=P\bar PQ\bar Q$ is the only factorisation into prime ideals. The four ideals are not principal, but each product of two of them is.
+  For the third equation note that the ideal on the left has the norm $21$ and is contained in $P$ and in $Q$. So $(21)=P\bar PQ\bar Q$ is the only factorisation into prime ideals. The four ideals are not principal, because no element has the norm $3$ or $7$. By [[nt.ideals.five]] (a) there are only two ideal classes. So the four ideals are all in the class that is not principal, and the square of this class is the principal one. Hence each product of two of them is principal, also the product of one of them with itself.
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
 references: []
 requires:
+- atom: nt.ideals.five
+  capability: apply
+  reason: Know that there are exactly two ideal classes.
 - atom: nt.ideals.split
   capability: apply
   reason: Factor the ideals of the factors.

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Matrix.PosDef
+import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Analysis.InnerProductSpace.TensorProduct
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.LinearAlgebra.Trace
@@ -214,8 +215,22 @@ lemma not_product (v w : H) : Φ ≠ v ⊗ₜ[ℂ] w := by
     ite_eq_right (show (1 : Fin 2) ≠ 0 by decide), half] at eq
   norm_num at eq
 
-/-- ana.quantum.eg-qubit. The matrices of trace 1, the ball and the sphere; the Bell state, its
-probabilities, and that it is not a product. -/
+/-- `v v*` is positive: its quadratic form at `u` is `|⟨v, u⟩|²`. -/
+lemma ket_pos {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] (v : V) :
+    (ket v).IsPositive := by
+  constructor
+  · intro x y
+    simp only [ket, LinearMap.smulRight_apply, innerₛₗ_apply_apply, inner_smul_left,
+      inner_smul_right, inner_conj_symm]
+    ring
+  · intro x
+    simp only [ket, LinearMap.smulRight_apply, innerₛₗ_apply_apply, inner_smul_left]
+    rw [← Complex.normSq_eq_conj_mul_self]
+    exact Complex.normSq_nonneg _
+
+/-- ana.quantum.eg-qubit. The matrices of trace 1, the ball and the sphere; the Bell state, the
+measurement of both parts (positive operators with the sum 1), its probabilities, and that the
+Bell state is not a product. -/
 theorem qubit :
     (∀ ρ : Op, ρ.IsHermitian ∧ ρ.trace = 1 ↔ ∃ x y z : ℝ, ρ = bloch x y z) ∧
     (∀ x y z x' y' z' : ℝ, bloch x y z = bloch x' y' z' → x = x' ∧ y = y' ∧ z = z') ∧
@@ -223,11 +238,13 @@ theorem qubit :
     (∀ x y z : ℝ, IsState (bloch x y z) ↔ x^2+y^2+z^2 ≤ 1) ∧
     (∀ x y z : ℝ, IsPure (bloch x y z) ↔ x^2+y^2+z^2 = 1) ∧
     ‖Φ‖ = 1 ∧ (∑ i, ∑ j, both i j = 1) ∧
+    (∀ i j, (both i j).IsPositive) ∧
     (∀ i j, LinearMap.trace ℂ _ (ket Φ ∘ₗ both i j) = if i = j then 1/2 else 0) ∧
     (LinearMap.trace ℂ _ (ket Φ ∘ₗ both 0 0) + LinearMap.trace ℂ _ (ket Φ ∘ₗ both 1 1) = 1) ∧
     (∀ v w : H, Φ ≠ v ⊗ₜ[ℂ] w) := by
   refine ⟨fun ρ => ⟨fun h => exists_bloch h.1 h.2, ?_⟩, fun _ _ _ _ _ _ => bloch_inj, bloch_det,
-    state_iff, pure_iff, norm_bell, ?_, prob, ?_, not_product⟩
+    state_iff, pure_iff, norm_bell, ?_,
+    fun i j => both_eq i j ▸ ket_pos _, prob, ?_, not_product⟩
   · rintro ⟨x, y, z, rfl⟩
     exact ⟨bloch_herm x y z, bloch_trace x y z⟩
   · have id (v : H) : v 0 • e 0 + v 1 • e 1 = v := by

@@ -14,7 +14,7 @@ body: |-
 
   Let $x'_1,\ldots,x'_m$ be a second sample, independent of the first. Let $E'$ be the event that some $A\in\mathcal C$ contains none of the $x_i$ and at least $\frac{\varepsilon m}2$ of the $x'_i$.
 
-  *Step 1.* If $m\ge\frac8\varepsilon$, then $P(E)\le2P(E')$. List the class, fix a first sample in $E$, and let $A$ be the first set in the list with $\mu(A)\ge\varepsilon$ that contains none of its points. Let $Y$ be the number of $i$ with $x'_i\in A$. Its expectation is $m\mu(A)$, and its variance is at most $m\mu(A)$. By [[prob.finite.markov-chebyshev]]
+  *Step 1.* If $m\ge\frac8\varepsilon$, then $P(E)\le2P(E')$. List the class, fix a first sample in $E$, and let $A$ be the first set in the list with $\mu(A)\ge\varepsilon$ that contains none of its points. Let $Y$ be the number of $i$ with $x'_i\in A$. Its expectation is $m\mu(A)$, and its variance is at most $m\mu(A)$. It depends only on the vector $(1_A(x'_1),\ldots,1_A(x'_m))$, which has a distribution on the finite set $\{0,1\}^m$. So by [[prob.finite.markov-chebyshev]]
   $$P\Bigl(Y<\frac{m\mu(A)}2\Bigr)\le\frac{m\mu(A)}{(m\mu(A)/2)^2}=\frac4{m\mu(A)}\le\frac4{m\varepsilon}\le\frac12.$$
   So with a probability of at least $\frac12$ we have $Y\ge\frac{m\mu(A)}2\ge\frac{\varepsilon m}2$. Integrate over the first sample with [[ana.measure.fubini]].
 
@@ -91,4 +91,5 @@ lean:
     over all exchanges, and the comparison of a linear function with a logarithm by derivatives, with 13u >= 16e
     log_2 u for u >= 13. The sample has the product measure; the theorem points transfers the event to independent
     random points on any probability space. In step 1 Lean takes any missed large set where the text takes the first
-    in the list.'
+    in the list. Chebyshev''s inequality is taken from Mathlib''s general inequality for the variance and not from
+    the atom on finite probability spaces.'

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* With $r\cdot w=\varphi(r)w$ the set $W$ is a vector space over $K$. The addition has not changed. We have $1\cdot w=\varphi(1)w=1w=w$, and $(rs)\cdot w=\varphi(r)\varphi(s)w=r\cdot(s\cdot w)$, and $(r+s)\cdot w=(\varphi(r)+\varphi(s))w=r\cdot w+s\cdot w$, and $r\cdot(v+w)=\varphi(r)v+\varphi(r)w=r\cdot v+r\cdot w$.
 
-  *Step 2.* An $L$-subspace is a $K$-subspace, and an $L$-linear map is $K$-linear, but not conversely. A set or a map that respects scaling by all elements of $L$ respects scaling by the elements $\varphi(r)$. The subset $\mathbb R$ of $\mathbb C$ is closed under addition and under real multiples and contains $0$. It is not closed under multiples by $i$, since $i\cdot1$ is not real.
+  *Step 2.* An $L$-subspace is a $K$-subspace, and an $L$-linear map is $K$-linear, but not conversely. A set or a map that respects scaling by all elements of $L$ respects scaling by the elements $\varphi(r)$. The subset $\mathbb R$ of $\mathbb C$ is closed under addition and under real multiples and contains $0$. It is not closed under multiples by $i$, since $i\cdot1$ is not real. Complex conjugation $T(x+iy)=x-iy$ is linear over $\mathbb R$, but $T(i\cdot1)=-i$ and $i\,T(1)=i$.
 
   *Step 3.* The field $L$ is a vector space over $K$. The laws of the field $L$ include all laws of a vector space over $L$, if the vectors are the elements of $L$ and scaling is multiplication. The first step applies with $W=L$. $\blacksquare$
 source:
@@ -53,3 +53,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Laws.lean
+  declaration: Arche.Lessons.First.L1Spaces.Laws.larger_field
+  scope: 'For a homomorphism of fields φ : K → L the scaling φ(r)w is proved to obey each law; subspaces and linear
+    maps over L are such over K; L is a space over K, with ℂ over ℝ and ℝ over ℚ as cases. The real numbers in ℂ
+    refute the converse for subspaces as in the prose; the converse for linear maps, for which the prose gives no
+    example, is refuted by complex conjugation.'

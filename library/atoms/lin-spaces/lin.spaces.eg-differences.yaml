@@ -7,7 +7,7 @@ gist: Lists of numbers up to adding the same number to every entry are known by 
 body: |-
   *The quotient*
 
-  Let $K$ be a field and $n\ge1$. In $V=K^n$ let $W$ be the line of the columns $(t,t,\ldots,t)$. Two columns are in the same coset if one arises from the other by adding one number to all entries. This happens, for example, if heights are measured from another ground level.
+  Let $K$ be a field and $n\ge1$. In $V=K^n$ let $W$ be the line of the columns $(t,t,\ldots,t)$. Two columns are in the same coset exactly if one arises from the other by adding one number to all entries. This happens, for example, if heights are measured from another ground level.
 
   *The differences*
 
@@ -33,3 +33,11 @@ parts:
   title: The differences
 - id: a-picture
   title: A picture
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Forget.lean
+  declaration: Arche.Lessons.First.L1Spaces.Forget.eg_differences
+  scope: 'Lists have n + 1 entries, so n + 1 is the n of the text. Formalised are cosets as common shifts, the linear
+    surjective difference map with kernel W, the isomorphism with the space of differences, and for the cube which
+    corners coincide and that there are seven points. The hexagon is certified in orthogonal projection along (1,1,1):
+    six points at squared distance 2/3 from the centre and from their neighbours, opposite ones negatives of each
+    other.'

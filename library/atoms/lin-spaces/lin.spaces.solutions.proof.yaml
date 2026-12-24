@@ -46,8 +46,6 @@ steps:
 - id: s2
   output: For solutions $v$ and $v'$ there is exactly one $n\in\ker T$ with $v+n=v'$.
   title: The step between two solutions
-  after:
-  - s1
 - id: s3
   output: If $T(v)=b$ and $T(v')=b'$, then $T(v+v')=b+b'$ and $T(rv)=rb$.
   title: Adding equations
@@ -60,3 +58,9 @@ hypotheses:
 - hypothesis: The equation has the solution $v_0$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Maps.lean
+  declaration: Arche.Lessons.First.L1Spaces.Maps.solutions
+  scope: 'Parts (a), (b), (c) by the three steps of the prose, and the closing sentence of the statement: the kernel
+    acts on the solutions by adding, and each solution set is empty or in bijection with the kernel. The remark
+    that (a) and (b) hold for homomorphisms of commutative groups is not formalised.'

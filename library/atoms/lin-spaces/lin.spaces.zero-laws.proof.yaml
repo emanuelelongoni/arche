@@ -3,7 +3,8 @@ kind: proof
 cluster: lin-spaces
 status: draft
 title: Subtract, and divide only once
-gist: The first two rules come from the distributive laws alone, and the other two need the inverse of a scalar.
+gist: The first two rules need only the distributive laws and the law for the scalar one, and the other two need
+  the inverse of a scalar.
 body: |-
   *The idea*
 
@@ -69,3 +70,10 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Laws.lean
+  declaration: Arche.Lessons.First.L1Spaces.Laws.zero_laws
+  scope: 'All rules (a) to (d) for a vector space over any field, by the four steps of the prose: a vector with
+    x + x = x is zero, then signs, then the inverse of the scalar, then cancelling. The counterexample with integers
+    and classes modulo 6 in the remark is the separate theorem no_step_three_over_int; the remark that Steps 1 and
+    2 hold for scalars without inverses is not formalised.'

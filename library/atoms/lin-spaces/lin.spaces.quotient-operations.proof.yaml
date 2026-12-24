@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* The projection $\pi$ is linear and surjective, and $\ker\pi=W$. The definition of the operations says that $\pi(v+v')=\pi(v)+\pi(v')$ and $\pi(rv)=r\pi(v)$. Every coset is $\pi(v)$ for some $v$. We have $\pi(v)=0+W$ if and only if $v-0\in W$.
 
-  *Step 4.* If $W$ is closed under addition and negatives, contains $0$, and scaling of cosets by the rule in (c) is independent of the choice, then $W$ is a subspace. Under these assumptions two cosets $v+W$ and $v'+W$ are still equal exactly if $v-v'\in W$. Let $w\in W$ and $r\in K$. Then $w+W=0+W$. So $rw+W=r0+W=W$, which means $rw\in W$. $\blacksquare$
+  *Step 4.* If $W$ is closed under addition and negatives, contains $0$, and scaling of cosets by the rule in (c) is independent of the choice, then $W$ is a subspace. Under these assumptions two cosets $v+W$ and $v'+W$ are still equal exactly if $v-v'\in W$, because this uses only sums, negatives and $0$. Let $w\in W$ and $r\in K$. Then $w+W=0+W$. So $rw+W=r0+W=W$, which means $rw\in W$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -68,3 +68,10 @@ techniques:
   citation: Replace the chosen vectors by others from the same cosets.
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Quotients.lean
+  declaration: Arche.Lessons.First.L1Spaces.Quotients.quotient_operations
+  scope: All three parts, with the quotient built as the set of the cosets {v + w | w in W}, not Mathlib's quotient.
+    Sums and multiples are shown independent of the representatives, the vector space laws are carried over from
+    representatives, and the projection is linear, surjective, with kernel W; in (c) W is an additive subgroup and
+    well-defined scaling makes it a subspace.

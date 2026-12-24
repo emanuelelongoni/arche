@@ -45,13 +45,9 @@ steps:
 - id: s3
   output: If (ii) holds, then (iii) holds.
   title: Zero written in one way
-  after:
-  - s2
 - id: s4
   output: If (iii) holds, then $U\cap W=\{0\}$.
   title: Every vector written in one way
-  after:
-  - s3
 hypotheses:
 - hypothesis: $U$ and $W$ are subspaces.
   used_in:
@@ -59,3 +55,8 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Spans.lean
+  declaration: Arche.Lessons.First.L1Spaces.Spans.sum_subspaces
+  scope: Part (a), that U+W is the smallest subspace containing U and W and equals the span of the union, and part
+    (b), the equivalence of (i), (ii), (iii), proved in the circle (i) to (ii) to (iii) to (i) of the prose.

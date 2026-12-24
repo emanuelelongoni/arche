@@ -7,7 +7,7 @@ gist: Applying the scalar one twice is applying it once, and this splits the spa
 body: |-
   *The answer*
 
-  (a) Let $V$ be any commutative group that is not $\{0\}$, and let $rv=0$ for all $r$ and $v$. (b) The two parts are $a=1v$ and $b=v-1v$. (c) It excludes exactly the part $V_0$, on which nothing is scaled at all. The set $V_1$ is a vector space.
+  (a) Let $V$ be any commutative group that is not $\{0\}$, and let $rv=0$ for all $r$ and $v$. (b) The two parts are $a=1v$ and $b=v-1v$. (c) It excludes exactly the part $V_0$, on which every scalar gives $0$. The set $V_1$ is a vector space.
 
   *The argument*
 
@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* If $v=a+b$ with $a\in V_1$ and $b\in V_0$, then $a=1v$ and $b=v-1v$. We have $1v=1a+1b=a+0=a$, and then $b=v-a$.
 
-  For (c), suppose that $1v=v$ for all $v$. Then $V=V_1$, and $V_0=\{0\}$ by the uniqueness of the two parts. In general $V_1$ is closed under addition, under negatives and under scaling, since $1(rv)=(1r)v=rv$. On $V_1$ all the laws hold. $\blacksquare$
+  For (c), suppose that $1v=v$ for all $v$. Then $V=V_1$, and $V_0=\{0\}$ by the uniqueness of the two parts. Conversely, if $V_0=\{0\}$, then $v-1v=0$ for every $v$ by the second step, and the law holds. In general $V_1$ is closed under addition, under negatives and under scaling, since $1(rv)=(1r)v=rv$. On $V_1$ all the laws hold. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -42,3 +42,10 @@ steps:
 - id: s3
   output: If $v=a+b$ with $a\in V_1$ and $b\in V_0$, then $a=1v$ and $b=v-1v$.
   title: There is only one way
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Examples.lean
+  declaration: Arche.Lessons.First.L1Spaces.Examples.unit_law
+  scope: 'For a scaling that satisfies only the three laws: the zero scaling as example for (a), existence and uniqueness
+    of the two parts 1v and v - 1v for (b), and for (c) the vector space structure on V₁. For (c) the theorem says
+    that 1v = v holds for all v if and only if V₀ = {0}; the prose writes out only one direction, and the other
+    follows from its Step 2.'

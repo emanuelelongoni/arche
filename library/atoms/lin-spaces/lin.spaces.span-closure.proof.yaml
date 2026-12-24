@@ -33,7 +33,7 @@ requires:
   reason: Add and scale finite combinations of vectors of $S$.
 - atom: lin.spaces.subspace-test
   capability: apply
-  reason: Recognise the span and an intersection of subspaces as subspaces.
+  reason: Recognise the span as a subspace.
 parts:
 - id: idea
   title: The idea
@@ -69,3 +69,9 @@ hypotheses:
 - hypothesis: $S$ is finite, or not empty.
   used_in: []
   note: Neither is assumed. A combination uses finitely many vectors, and for the empty set only the empty sum remains.
+lean:
+  path: lean/Arche/Lessons/First/L1Spaces/Spans.lean
+  declaration: Arche.Lessons.First.L1Spaces.Spans.span_closure
+  scope: Parts (a) to (d), for arbitrary subsets of a vector space over a field, with the span defined as the set
+    of all finite linear combinations. The four steps of the prose are separate lemmas in the same order; the closing
+    remark on closure operators is not formalised.

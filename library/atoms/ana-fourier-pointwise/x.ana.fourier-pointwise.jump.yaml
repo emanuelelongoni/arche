@@ -1,0 +1,26 @@
+id: x.ana.fourier-pointwise.jump
+kind: problem
+cluster: ana-fourier-pointwise
+status: draft
+title: The same overshoot at every jump
+gist: Show that a function with one jump overshoots by the same part of the jump as the simplest example.
+body: |-
+  Let $c\in\mathbb R$, and let $g:[c,c+1]\to\mathbb R$ satisfy $|g(x)-g(y)|\le L|x-y|$ for all $x,y$, with a constant $L$. Let $f$ be a periodic function with $f=g$ on the open interval $(c,c+1)$, and let $J=g(c)-g(c+1)$. Let $G$ be the number in [[ana.fourier-pointwise.gibbs]]. Show that
+  $$S_Nf\Bigl(c+\frac1{2N+1}\Bigr)\to g(c)+\bigl(G-\tfrac12\bigr)J.$$
+  Conclude for $J>0$: near $c$ the sums $S_Nf$ exceed the limit $g(c)$ from the right by more than $0.08\,J$, for all large $N$.
+
+  Hint: subtract a multiple of the special function so that the jump disappears.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier-pointwise.gibbs
+  capability: read
+  reason: Know the overshoot of one special function.
+exercises:
+- atom: ana.fourier-pointwise.absolutely
+  capability: apply
+cue: hinted
+difficulty:
+- idea

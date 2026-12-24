@@ -1,0 +1,21 @@
+id: ana.banach-algebras.wiener.comparison
+kind: comparison
+cluster: ana-fourier-pointwise
+status: draft
+title: Characters or a geometric series
+gist: One proof finds all characters of an algebra, and the other one constructs the inverse with explicit bounds.
+body: |-
+  The proof [[ana.banach-algebras.wiener.proof]] asks when an element of a commutative Banach algebra is invertible. The answer is that no character is $0$ on it, and the characters of this algebra are the values at points. The existence of enough characters needs maximal ideals. The same proof works for other commutative groups in place of $\mathbb Z$.
+
+  The proof [[ana.banach-algebras.wiener.proof-by-approximation]] uses only a geometric series and one inequality for smooth functions. It gives an explicit bound for $\sum|b_n|$. This bound depends on the minimum of $|f|$ and on the polynomial $P$, so on how fast the sum $\sum|a_n|$ converges. It does not depend on the minimum of $|f|$ and $\sum|a_n|$ alone.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- ana.banach-algebras.wiener.proof
+- ana.banach-algebras.wiener.proof-by-approximation
+requires:
+- atom: ana.banach-algebras.wiener
+  capability: read
+  reason: Know what both proofs show.

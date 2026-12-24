@@ -103,7 +103,7 @@ lemma halve (hn : 1 ≤ n) : (2 : ℝ) ^ n = 2 ^ (n - 1) * 2 := by
 /-- Step 4, the bound. -/
 lemma lower (hn : 1 ≤ n) {f : Cube (Fin n) → ℝ} (hf : YesNo f) (hA : (yes f).Nonempty) :
     2 * share f * Real.logb 2 (1 / share f) ≤ totalInf f := by
-  have e := bound_letters hn (Fintype.equivOfCardEq (by decide) : ℤˣ ≃ Bool) (yes f)
+  have e := bound_letters (Fintype.equivOfCardEq (by decide) : ℤˣ ≃ Bool) (yes f)
   have c : (n : ℝ) * (yes f).card = 2 * (edges (yes f)).card + (pairs (yes f) (yes f)ᶜ).card := by
     exact_mod_cast neighbours (yes f)
   have r := rewrite hA

@@ -56,6 +56,16 @@ npm run check:pages -- http://localhost:3100
 
 Accounts, progress, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
 
+## Accounts
+
+Reading needs no account. Someone who signs in, with a code sent to their email, has what they write on all their devices.
+
+- `lib/study/store.ts` is what the pages talk to. It writes to the browser first, so nothing waits for a connection. Each account has a browser database of its own; what was written while nobody was signed in has another, and is moved into the account only when its reader says so. Signing out takes the account's copy off the browser, once everything has been sent.
+- `lib/account/sync.ts` sends what has changed 1.5 seconds after it was written, and asks for news when a window comes into view and every 30 seconds while it is in use.
+- `app/api/papers/route.ts` keeps one row for each record of each reader, with a version. It takes a record only if it was made from the version it holds; otherwise the browser gets the other form, puts the two together (`merge` in `lib/study/backup.ts`, which knows the form both came from) and sends the result. So what one device rubs out goes everywhere, and what two devices write at once stays.
+- `lib/account/server.ts` holds the sign-in (Neon Auth) and the database, and makes the tables at the first use. Without its settings the site works as before, without accounts. Limits: 100 million characters for each account, and about 4 MB, compressed, for one record.
+- `tests/browser/neon.mjs` stands in for Neon in the tests, with a real Postgres (PGlite) behind the real server code. Neon's own sign-in and emails are not tested.
+
 ## Online
 
 The site is the Vercel project `arche`, at <https://www.arche.academy>; <https://arche.academy> leads there. The project's Root Directory is `web`.

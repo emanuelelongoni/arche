@@ -14,9 +14,11 @@ export function upgrade(p: Paper): Paper {
 export const isWritten = (a?: Written) => !!a && (!!a.source.trim() || !!a.hand?.strokes.length);
 export const isEmpty = (p: Paper) => !p.strokes.length && !p.things.length && !isWritten(p.answer);
 
+/** A page or a solution once opened and left empty is nothing to keep; an empty whiteboard was made on purpose. */
+export const isWorth = (p: Paper) => !/^(page|answer):/.test(p.id) || !isEmpty(p);
+
 export function toFile(papers: Paper[]): string {
-  // A page or a solution once opened and left empty is nothing to keep; an empty whiteboard was made on purpose.
-  const some = papers.filter((p) => !/^(page|answer):/.test(p.id) || !isEmpty(p));
+  const some = papers.filter(isWorth);
   return JSON.stringify({ file: MARK, v: VERSION, made: new Date().toISOString(), papers: some.map(upgrade) });
 }
 
@@ -44,6 +46,26 @@ const isThing = (x: unknown): x is Thing => {
   return x.type === "object" && isText(x.name);
 };
 
+/** One record, with what is sound in it, and how many parts of it were not. */
+export function readPaper(p: unknown): { paper: Paper | null; lost: number } {
+  if (!isRaw(p) || !isId(p.id) || !isText(p.title) || !isNumber(p.made) || !isNumber(p.changed)) return { paper: null, lost: 1 };
+  let lost = 0;
+  const sound = <T>(list: unknown, is: (x: unknown) => x is T): T[] => {
+    if (!Array.isArray(list)) return lost++, [];
+    const good = list.filter(is);
+    lost += list.length - good.length;
+    return good;
+  };
+  const paper: Paper = { id: p.id, title: p.title, strokes: sound(p.strokes, isStroke), things: sound(p.things, isThing), made: p.made, changed: p.changed };
+  if (isNumber(p.v)) paper.v = p.v;
+  if (isText(p.parent)) paper.parent = p.parent;
+  if (isText(p.kind)) paper.kind = p.kind;
+  if (isAnswer(p.answer)) paper.answer = p.answer;
+  else if (p.answer !== undefined) lost++;
+  if (isAsk(p.ask)) paper.ask = p.ask;
+  return { paper: upgrade(paper), lost };
+}
+
 export type Read = { papers: Paper[]; /** Records, strokes and things that could not be read. */ lost: number } | { fault: string };
 
 export function fromFile(text: string): Read {
@@ -56,33 +78,18 @@ export function fromFile(text: string): Read {
   if (!isRaw(file) || file.file !== MARK || !Array.isArray(file.papers) || !isNumber(file.v)) return { fault: "This is not a copy from Archē." };
   if (file.v > VERSION) return { fault: "This copy was made by a newer version of the site. Reload this page and try again." };
   let lost = 0;
-  const sound = <T>(list: unknown, is: (x: unknown) => x is T): T[] => {
-    if (!Array.isArray(list)) return lost++, [];
-    const good = list.filter(is);
-    lost += list.length - good.length;
-    return good;
-  };
   const papers: Paper[] = [];
-  for (const p of file.papers as unknown[]) {
-    if (!isRaw(p) || !isId(p.id) || !isText(p.title) || !isNumber(p.made) || !isNumber(p.changed)) {
-      lost++;
-      continue;
-    }
-    const paper: Paper = { id: p.id, title: p.title, strokes: sound(p.strokes, isStroke), things: sound(p.things, isThing), made: p.made, changed: p.changed };
-    if (isNumber(p.v)) paper.v = p.v;
-    if (isText(p.parent)) paper.parent = p.parent;
-    if (isText(p.kind)) paper.kind = p.kind;
-    if (isAnswer(p.answer)) paper.answer = p.answer;
-    else if (p.answer !== undefined) lost++;
-    if (isAsk(p.ask)) paper.ask = p.ask;
-    papers.push(upgrade(paper));
+  for (const raw of file.papers as unknown[]) {
+    const read = readPaper(raw);
+    lost += read.lost;
+    if (read.paper) papers.push(read.paper);
   }
   return { papers, lost };
 }
 
 // ── Putting a copy together with what is here ─────────────────────────────────────────────────
 
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 const sameAnswer = (a: Written, b: Written) => a.source.trim() === b.source.trim() && same(a.hand?.strokes ?? [], b.hand?.strokes ?? []);
 const nameOf = (s: string) => {
   let h = 5381;
@@ -90,11 +97,72 @@ const nameOf = (s: string) => {
   return h.toString(36);
 };
 
+/** Whether two forms of a record hold the same, whatever the order of their fields and whenever they were made. */
+export function sameWork(a: Paper, b: Paper): boolean {
+  const keys = new Set([...Object.keys(a), ...Object.keys(b)] as (keyof Paper)[]);
+  keys.delete("made");
+  keys.delete("changed");
+  return [...keys].every((k) => same(a[k], b[k]));
+}
+
+/** The same record as `next`, made of the very strokes and things of `now` wherever they are equal, so that nothing is drawn or compared again. */
+export function reuse(now: Paper, next: Paper): Paper {
+  const old = <T extends { id: string }>(a: T[], b: T[]) => {
+    const known = new Map(a.map((x) => [x.id, x]));
+    return b.map((x) => (same(known.get(x.id), x) ? known.get(x.id)! : x));
+  };
+  return { ...next, strokes: old(now.strokes, next.strokes), things: old(now.things, next.things) };
+}
+
 /**
- * What has to be stored for everything in the copy to be here too. Strokes and things are known by
- * their ids, and of two forms of one thing the later stays. Two different solutions of one problem
- * cannot both stand under it: the later does, and the other is put on a whiteboard.
+ * Two forms of one record put together, the record first. With the form both of them came from, what
+ * only one side changed or took away is changed or taken away. Without it nothing is known to be taken
+ * away, and everything on either side stays. Strokes and things are known by their ids; where both
+ * sides changed one of them, the later form stays, and an earlier text is set below it. Two different
+ * solutions of one problem cannot both stand under it: the later does, and the other is put on a
+ * whiteboard, which follows the record.
  */
+export function merge(base: Paper | undefined, a: Paper, b: Paper): [Paper, ...Paper[]] {
+  const [late, early] = b.changed > a.changed ? [b, a] : [a, b];
+  const both = <T extends { id: string }>(l: T[], e: T[], from: T[] | undefined, spare: (x: T) => T[]) => {
+    const inEarly = new Map(e.map((x) => [x.id, x]));
+    const inLate = new Set(l.map((x) => x.id));
+    const inBase = new Map(from?.map((x) => [x.id, x]));
+    const out: T[] = [];
+    for (const x of l) {
+      const other = inEarly.get(x.id);
+      const was = inBase.get(x.id);
+      if (!other) {
+        // Not on the other side: new here, or taken away there. What was changed here since stays.
+        if (!was || !same(x, was)) out.push(x);
+      } else if (same(x, other)) out.push(x);
+      else if (was && same(x, was)) out.push(other);
+      else out.push(x, ...(was && !same(other, was) ? spare(other) : []));
+    }
+    for (const x of e) if (!inLate.has(x.id) && (!inBase.has(x.id) || !same(x, inBase.get(x.id)))) out.push(x);
+    return out;
+  };
+  const p = { ...early, ...late } as Paper;
+  if (base) for (const k of ["title", "parent", "kind", "ask"] as const) if (same(late[k], base[k]) && early[k] !== undefined) Object.assign(p, { [k]: early[k] });
+  p.strokes = both(late.strokes, early.strokes, base?.strokes, () => []);
+  p.things = both<Thing>(late.things, early.things, base?.things, (x) => (x.type === "text" && x.source.trim() ? [{ ...x, id: `${x.id}-${nameOf(x.source)}`, y: x.y + 60 }] : []));
+  p.made = Math.min(late.made, early.made);
+  const answers = (x?: Written, y?: Written) => (x && y ? sameAnswer(x, y) : !isWritten(x) && !isWritten(y));
+  if (base && answers(late.answer, base.answer)) {
+    if (early.answer) p.answer = early.answer;
+  } else if (isWritten(early.answer) && !(base && answers(early.answer, base.answer))) {
+    if (!isWritten(late.answer)) p.answer = early.answer;
+    else if (!answers(early.answer, late.answer)) {
+      const other = early.answer!;
+      // The name comes from what is on it, so that the same two put together twice make one whiteboard.
+      const id = `board:other-${nameOf(early.id + other.source.trim() + JSON.stringify(other.hand?.strokes ?? []))}`;
+      return [p, { v: VERSION, id, title: `Another solution: ${early.title}`, strokes: [], things: [{ id: "solution", at: "", x: 0, y: 0, type: "text", ...other }], made: early.made, changed: early.changed }];
+    }
+  }
+  return [p];
+}
+
+/** What has to be stored for everything in the copy to be here too. */
 export function join(here: Paper[], copy: Paper[]): Paper[] {
   const known = new Map(here.map((p) => [p.id, p]));
   const changed = new Map<string, Paper>();
@@ -105,23 +173,9 @@ export function join(here: Paper[], copy: Paper[]): Paper[] {
       put(got);
       continue;
     }
-    const [late, early] = got.changed > have.changed ? [got, have] : [have, got];
-    const both = <T extends { id: string }>(a: T[], b: T[]) => {
-      const ids = new Set(a.map((x) => x.id));
-      return [...a, ...b.filter((x) => !ids.has(x.id))];
-    };
-    const p: Paper = { ...early, ...late, strokes: both(late.strokes, early.strokes), things: both(late.things, early.things), made: Math.min(late.made, early.made) };
-    if (isWritten(early.answer) && !isWritten(late.answer)) p.answer = early.answer;
-    if (isWritten(early.answer) && isWritten(late.answer) && !sameAnswer(early.answer!, late.answer!)) {
-      const other = early.answer!;
-      // The name comes from what is on it, so that the same copy brought back twice makes one whiteboard.
-      const id = `board:other-${nameOf(early.id + other.source.trim() + JSON.stringify(other.hand?.strokes ?? []))}`;
-      if (!known.has(id)) put({ v: VERSION, id, title: `Another solution: ${early.title}`, strokes: [], things: [{ id: "solution", at: "", x: 0, y: 0, type: "text", ...other }], made: early.made, changed: early.changed });
-    }
-    const { made: _, ...now } = p;
-    const { made: __, ...before } = have;
-    // Compared without regard to the order in which the fields happen to stand.
-    if (Object.keys(now).some((k) => !same(now[k as keyof typeof now], before[k as keyof typeof before]))) put(p);
+    const [p, ...others] = merge(undefined, have, got);
+    for (const o of others) if (!known.has(o.id)) put(o);
+    if (p.changed !== have.changed || !sameWork(p, have)) put(p);
   }
   return [...changed.values()];
 }

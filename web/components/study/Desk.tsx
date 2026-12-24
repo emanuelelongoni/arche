@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Before, Standing } from "../account/Standing";
 import { Copy } from "./Copy";
 import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
 import { wordsToHtml } from "../../lib/study/words";
@@ -73,6 +74,8 @@ export function Desk() {
   };
   return (
     <div className="desk">
+      <Standing link />
+      <Before />
       <section>
         <h2 className="t-h2">Whiteboards</h2>
         <button type="button" className="btn" onClick={() => void make()}>

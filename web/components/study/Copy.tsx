@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { fromFile, toFile } from "../../lib/study/backup";
-import { restore, type Paper } from "../../lib/study/store";
+import { reader, restore, type Paper } from "../../lib/study/store";
 
 async function hand(text: string) {
   const d = new Date();
@@ -36,7 +36,7 @@ export function Copy({ papers }: { papers: Paper[] }) {
   return (
     <section className="copy">
       <h2 className="t-h2">A copy of your work</h2>
-      <p>All of this is kept in this browser only, until there are accounts. The browser may clear it, so download a copy now and then.</p>
+      <p>{reader ? "All of this is in your account. A copy is yours to keep wherever you like." : "The browser may clear what is kept in it only, so download a copy now and then."}</p>
       <p>Bringing a copy back replaces nothing you have written since. What you had taken away since then returns with it.</p>
       <p className="copy__acts">
         <button type="button" className="btn" disabled={!papers.length} onClick={() => void hand(toFile(papers)).catch(() => {})}>

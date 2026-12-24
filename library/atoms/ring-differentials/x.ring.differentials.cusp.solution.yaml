@@ -5,12 +5,18 @@ status: draft
 title: Compare with multiples of the relation
 gist: The equation gives one relation between dx and dy, and x is not a multiple of y on the curve.
 body: |-
+  *The answer*
+
+  We have $\omega\ne0$ for every field $K$, also in the characteristics $2$ and $3$.
+
+  *The argument*
+
   *Step 1.* We have $y\omega=0$ for every field $K$. The derivative of the equation gives $2y\,dy=3x^2\,dx$. So
   $$y\omega=2xy\,dy-3y^2\,dx=3x^3\,dx-3x^3\,dx=0.$$
 
   *Step 2.* We have $\omega\ne0$ for every field $K$. By [[ring.differentials.kaehler]] $\Omega_{A/K}$ is the quotient of the free module with the basis $dx,dy$ by the multiples of $2y\,dy-3x^2\,dx$. If $\omega=0$, there is $a\in A$ with
   $$2x=2ya,\qquad3y=3x^2a.$$
-  The map $x\mapsto t^2$, $y\mapsto t^3$ from $A$ to $K[t]$ is well defined, since $(t^3)^2=(t^2)^3$. Its image $A'$ consists of the polynomials without a term of degree $1$. If the characteristic of $K$ is not $2$, the first equation gives $t^2=t^3a(t)$ with $a(t)\in K[t]$, and this is impossible, since the degree of the lowest term is at least $3$ on the right side. If the characteristic is $2$, then $3=1$, and the second equation gives $t^3=t^4a(t)$. This is impossible for the same reason. $\blacksquare$
+  The map $x\mapsto t^2$, $y\mapsto t^3$ from $A$ to $K[t]$ is well defined, since $(t^3)^2=(t^2)^3$. If the characteristic of $K$ is not $2$, the first equation gives $t^2=t^3a(t)$ with $a(t)\in K[t]$, and this is impossible, since the degree of the lowest term is at least $3$ on the right side. If the characteristic is $2$, then $3=1$, and the second equation gives $t^3=t^4a(t)$. This is impossible for the same reason. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -20,8 +26,22 @@ requires:
 - atom: ring.differentials.kaehler
   capability: apply
   reason: There is exactly one relation between the two generators.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
 steps:
 - id: s1
   output: We have $y\omega=0$ for every field $K$.
+  title: The product with y
 - id: s2
   output: We have $\omega\ne0$ for every field $K$.
+  title: The differential itself
+lean:
+  path: lean/Arche/Lessons/Differentials/Cusp.lean
+  declaration: Arche.Lessons.Differentials.Cusp.certificate
+  scope: For every field K, y omega = 0 and omega is not 0. The presentation of the differentials by the derivative
+    of the equation comes from the certificate of ring.differentials.kaehler; if omega were 0, the two equations
+    with one multiplier a are mapped to K[t] by x = t^2, y = t^3 and the coefficients of t^2 and t^3 are compared,
+    which gives 2 = 0 and 3 = 0. The description of the image of A in K[t] is not needed and not formalised.

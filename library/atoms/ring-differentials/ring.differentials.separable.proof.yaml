@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* Let $L/E$ be finite, and let some element of $L$ not be separable over $E$; then there is an $E$-derivation $L\to L$ that is not $0$. By [[ring.multiple.irreducible]] the characteristic is a prime $p$, since the derivative of a polynomial that is not constant is not $0$ in characteristic $0$. Let $S$ be the set of the elements of $L$ that are separable over $E$. It is a field: if $u,v\in S$, let $g$ be the product of the different ones among their minimal polynomials. It is separable, and in a splitting field of $g$ over $E$ that contains $E(u,v)$ all elements are separable by [[fld.galois.equivalent]]. We have $S\ne L$. As $L/S$ is finite, there is a field $M$ with $S\subseteq M\subsetneq L$ and no field strictly between $M$ and $L$. Let $b\in L\setminus M$. The minimal polynomial of $b$ over $E$ is $g(x^{p^k})$ with a separable irreducible $g$ and $k\ge0$, since an irreducible polynomial with derivative $0$ is a polynomial in $x^p$, and one can repeat this. So $b^{p^k}\in S\subseteq M$. Choose $j\ge0$ with $a=b^{p^j}\notin M$ and $c=a^p\in M$. Then $L=M(a)$. The polynomial $x^p-c=(x-a)^p$ is irreducible over $M$: a monic factor of it is $(x-a)^i$, and for $0<i<p$ the coefficient $-ia$ of $x^{i-1}$ would lie in $M$, and so would $a$. So $L\cong M[x]/(x^p-c)$. The derivative $q\mapsto q'$ of $M[x]$ sends multiples $q\cdot(x^p-c)$ to $q'\cdot(x^p-c)$. So it is defined on $L$. It is a derivation over $M$, hence over $E$, and it sends $a$ to $1$.
 
-  *Step 4.* If $L$ is finitely generated over $K$ and $\Omega_{L/K}=0$, then $L/K$ is finite and all elements are separable. Among the finitely many generators choose a largest algebraically independent set $t_1,\ldots,t_r$ and let $E=K(t_1,\ldots,t_r)$. Then $L/E$ is finite. As $\Omega_{L/K}=0$, all $K$-derivations of $L$ are $0$. By the third step all elements of $L$ are separable over $E$. If $r\ge1$, the partial derivative $\partial/\partial t_1$ of $E$ would extend to a derivation of $L$ over $K$ by the second step, and it is not $0$. So $r=0$ and $E=K$. The other direction is the first step. $\blacksquare$
+  *Step 4.* If $L$ is finitely generated over $K$ and $\Omega_{L/K}=0$, then $L/K$ is finite and all elements are separable. Among the finitely many generators choose a largest algebraically independent set $t_1,\ldots,t_r$ and let $E=K(t_1,\ldots,t_r)$. Each of the other generators is algebraic over $E$, since the set is largest. There are finitely many of them, so $L/E$ is finite. As $\Omega_{L/K}=0$, all $K$-derivations of $L$ are $0$. By the third step all elements of $L$ are separable over $E$. If $r\ge1$, the partial derivative $\partial/\partial t_1$, which passes from polynomials to the quotients in $E$ by part (c) of [[ring.differentials.kaehler]], would extend to a derivation of $L$ over $K$ by the second step, and it is not $0$. So $r=0$ and $E=K$. The other direction is the first step. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -67,3 +67,13 @@ hypotheses:
   used_in:
   - s4
   note: For infinitely many generators the differentials can vanish although the extension is transcendental.
+lean:
+  path: lean/Arche/Lessons/Differentials/Separable.lean
+  declaration: Arche.Lessons.Differentials.Separable.certificate
+  scope: 'For every extension of fields L/K that is generated as a field by a finite set, the module of differentials
+    is 0 exactly if L/K is finite and every element of L is separable over K. The four steps are those of the prose:
+    the derivative of the minimal polynomial kills db; a derivation of E is extended to E[x]/(h) with the element
+    w; for an inseparable extension a largest proper field M over the field S of the separable elements (a field
+    by a Galois splitting field) gives L = M(a) with minimal polynomial x^p - c, and the formal derivative descends;
+    a variable of a transcendence basis chosen among the generators would give the extension of a partial derivative.
+    The partial derivative passes to the field of fractions by the homomorphism to the dual numbers.'

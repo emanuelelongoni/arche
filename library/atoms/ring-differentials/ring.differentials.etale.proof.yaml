@@ -53,6 +53,8 @@ steps:
   output: If $R=K$ is a field and $f\ne0$, then $B$ is a finite product of finite extensions of $K$ with separable
     elements.
   title: Over a field
+  after:
+  - s2
 hypotheses:
 - hypothesis: $f'(x)$ is invertible in $B$
   used_in:
@@ -62,3 +64,18 @@ hypotheses:
   used_in:
   - s1
   note: In a ring that is complete one can pass to the limit.
+- hypothesis: $f(a)\in N$, and $f'(a)$ is invertible modulo $N$
+  used_in:
+  - s1
+- hypothesis: $R$ is a field and $f\ne0$
+  used_in:
+  - s3
+  note: So $f$ is a product of finitely many irreducible polynomials.
+lean:
+  path: lean/Arche/Lessons/Differentials/EtaleField.lean
+  declaration: Arche.Lessons.Differentials.EtaleField.certificate
+  scope: Parts (a), (b) and (c), for B = R[x,y]/(f, gy - 1); etale means exactly one lifting (test algebras in every
+    universe) and finitely presented. Steps 1 and 2 are in Etale.lean; the induction of step 1 takes place in C
+    with congruences modulo N^k instead of in the rings C/N^k, and the case N^2 = 0 is not treated separately. Step
+    3 uses the Chinese remainder theorem for the prime powers in f, shows that the exponent is 1 where the prime
+    does not divide g, and gets separability from step 2 and the certificate of ring.differentials.separable.

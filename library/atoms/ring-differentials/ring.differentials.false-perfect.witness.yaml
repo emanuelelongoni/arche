@@ -32,3 +32,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Differentials/FalsePerfect.lean
+  declaration: Arche.Lessons.Differentials.FalsePerfect.certificate
+  scope: 'For every prime p and K = F_p(t) the ring K[x]/(x^p - t) is a field, its only maximal ideal is 0, the
+    local ring there is regular of dimension 0, and the matrix has rank 0, not n - 0 = 1. So the claim is false.
+    The last part of the text is proved too: over K'' = K(a) the equation is (x - a)^p, and K''[x]/((x - a)^p) is
+    a local ring of dimension 0 whose maximal ideal is not 0, so it is not regular; the rank is again 0. The general
+    sentence that the rank does not change when the field is enlarged is proved only for this equation here.'

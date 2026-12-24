@@ -54,12 +54,26 @@ steps:
   output: If $I=(f_1,\ldots,f_c)$ and the $c$ by $c$ minors of $(\partial_if_j)$ generate $B$, then $B$ is formally
     smooth over $R$.
   title: Minors
+  after:
+  - s2
 hypotheses:
 - hypothesis: $N^2=0$
   used_in:
   - s2
   - s3
+- hypothesis: The minors generate $B$
+  used_in:
+  - s3
+  note: So the matrix has a right inverse over $B$.
 - hypothesis: The number of equations is $c$, the size of the minors
   used_in:
   - s3
   note: With more equations than independent ones the errors need not be removable.
+lean:
+  path: lean/Arche/Lessons/Differentials/SmoothLifting.lean
+  declaration: Arche.Lessons.Differentials.SmoothLifting.certificate
+  scope: 'Parts (a) and (b), for B = R[x_1,...,x_n]/I. That formal smoothness gives a left inverse and projective
+    differentials is proved with test algebras in the universe of R; the converse and part (b) give liftings for
+    test algebras in every universe. The steps are those of the text: a section of P/I^2, a derivation that corrects
+    a lifting of P, and one Newton step with a right inverse of the Jacobian matrix made from adjugates. The minors
+    belong to the increasing choices of c columns, and finite presentation in (b) is proved too.'

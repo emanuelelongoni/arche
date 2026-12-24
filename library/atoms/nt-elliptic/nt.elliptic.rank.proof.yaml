@@ -1,0 +1,66 @@
+id: nt.elliptic.rank.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Count doubles in each factor
+gist: A finitely generated abelian group is a product of cyclic groups, and the doubles are counted factor by factor.
+body: |-
+  *The idea*
+
+  An infinite cyclic group has two classes modulo its doubles. In a finite group the number of these classes is the number of solutions of $2t=0$.
+
+  *The argument*
+
+  *Step 1.* The group $T$ is finite, and $E(\mathbb Q)\cong T\times\mathbb Z^r$ for exactly one $r\ge0$. By [[nt.elliptic.mordell]] the abelian group $E(\mathbb Q)$ has finitely many generators. By [[grp.abelian.finitely-generated-structure]] it is isomorphic to $F\times\mathbb Z^r$ with a finite group $F$. The elements of finite order in $F\times\mathbb Z^r$ are those of $F\times\{0\}$, so $T\cong F$. The quotient $E(\mathbb Q)/T$ is isomorphic to $\mathbb Z^r$, and $\mathbb Z^r$ has $2^r$ classes modulo its doubles. So $r$ is determined by $E(\mathbb Q)$.
+
+  *Step 2.* The group $E(\mathbb Q)/2E(\mathbb Q)$ has $4\cdot2^r$ elements. By Step 1 it is isomorphic to $T/2T\times(\mathbb Z/2\mathbb Z)^r$. The homomorphism $t\mapsto2t$ of the finite group $T$ has the image $2T$ and the kernel $\{t\in T:2t=O\}$. So $|T/2T|$ is the number of elements of this kernel. By [[nt.elliptic.two-torsion]] these are $O$ and the three points $(e,0)$, where $e$ runs through the roots. So $|T/2T|=4$.
+
+  *Step 3.* If $H$ contains an element of every class modulo $2E(\mathbb Q)$, its index is finite and odd. Let $Q=E(\mathbb Q)/H$. Every $P\in E(\mathbb Q)$ is $P=h+2P'$ with $h\in H$, so $2Q=Q$. The abelian group $Q$ has finitely many generators, since $E(\mathbb Q)$ has, by [[nt.elliptic.mordell]]. So $Q$ is a product of finitely many cyclic groups by [[grp.abelian.finitely-generated-structure]], and each factor $C$ satisfies $2C=C$. This excludes an infinite cyclic group and a cyclic group of even order. So $Q$ is a product of finite cyclic groups of odd order. $\blacksquare$
+
+  *Remarks*
+
+  Part (c) does not say that $H$ is the whole group. To decide this one also needs a bound for the heights of generators.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+proves: nt.elliptic.rank
+requires:
+- atom: nt.elliptic.mordell
+  capability: apply
+  reason: It provides finitely many generators, so that the structure theorem applies.
+- atom: nt.elliptic.two-torsion
+  capability: apply
+  reason: It counts the points with $2P=O$, which gives the factor $4$.
+- atom: grp.abelian.finitely-generated-structure
+  capability: apply
+  reason: It splits the group into cyclic factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The group $T$ is finite, and $E(\mathbb Q)\cong T\times\mathbb Z^r$ for exactly one $r\ge0$.
+  title: The rank
+- id: s2
+  output: The group $E(\mathbb Q)/2E(\mathbb Q)$ has $4\cdot2^r$ elements.
+  title: The index of the doubles
+  after:
+  - s1
+- id: s3
+  output: If $H$ contains an element of every class modulo $2E(\mathbb Q)$, its index is finite and odd.
+  title: Subgroups that meet every class
+hypotheses:
+- hypothesis: $a$ and $b$ are integers and $x^3+ax+b$ has three rational roots
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: It is used for Mordell's theorem, and in Step 2 also for the number of points of order two.
+- hypothesis: $H$ meets every class modulo $2E(\mathbb Q)$
+  used_in:
+  - s3

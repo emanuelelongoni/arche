@@ -56,6 +56,12 @@ requires:
 - atom: ana.complex.analytic
   capability: apply
   reason: A bound for a function gives one for its derivative.
+- atom: ana.complex.primitive
+  capability: apply
+  reason: A function without zeros on a disc has a logarithm there.
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: It writes the logarithmic derivative as a series, which is bounded on a line to the right.
 parts:
 - id: idea
   title: The idea

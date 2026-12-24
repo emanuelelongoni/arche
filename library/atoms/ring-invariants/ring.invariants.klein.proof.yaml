@@ -24,7 +24,7 @@ body: |-
   $$\infty\leftrightarrow v,\quad0\leftrightarrow w,\quad\varepsilon v\leftrightarrow\varepsilon^4v,\quad\varepsilon^2v\leftrightarrow\varepsilon^2w,\quad\varepsilon^3v\leftrightarrow\varepsilon^3w,\quad\varepsilon w\leftrightarrow\varepsilon^4w.$$
   Indeed, $B$ exchanges two numbers $z,z'$ exactly if $zz'-v(z+z')-1=0$. For the third pair the left side is $v^2-v^2w-1=v^2+v-1=0$. For the fourth it is $-\varepsilon^4+\varepsilon^2v-1=\varepsilon^2(v-\varepsilon^2-\varepsilon^3)=0$, and the fifth is its complex conjugate. For the last one it is $w^2-vw^2-1=w^2+w-1=0$.
 
-  So $G/\{1,-1\}$ is a subgroup of the rotation group, which is $A_5$ by [[grp.zoo.a5-icosahedron]]. The orbit of $\infty$ contains $\infty$ and the five points $\varepsilon^kv$, and the powers of $A$ fix $\infty$. So the subgroup has at least $6\cdot5$ elements. $A_5$ has no subgroup of index $2$, because it is simple. So the subgroup is $A_5$.
+  So $G/\{1,-1\}$ is a subgroup of the rotation group, which is $A_5$ by [[grp.zoo.a5-icosahedron]]. The orbit of $\infty$ contains $\infty$ and the five points $\varepsilon^kv$, and the powers of $A$ fix $\infty$. So the subgroup has at least $6\cdot5$ elements. $A_5$ has no subgroup of index $2$, because it is simple by [[grp.permutations.a5-simple]]. So the subgroup is $A_5$.
 
   Now let $\chi$ be given. The commutator subgroup $G'$ is mapped onto $G/\{1,-1\}\cong A_5$, because $A_5$ is simple and not abelian. If $-1\notin G'$, then $G'\cong A_5$, and $G'$ would contain elements of order $2$. But the only element of order $2$ in $\mathrm{SL}_2(\mathbb C)$ is $-1$. So $G'=G$. So a form whose zeros, with multiplicities, are permuted by $G$ is invariant: $gF=\chi(g)F$.
 
@@ -42,6 +42,9 @@ requires:
 - atom: grp.zoo.a5-icosahedron
   capability: apply
   reason: Know the orbits of the rotation group.
+- atom: grp.permutations.a5-simple
+  capability: apply
+  reason: Exclude a subgroup of index 2, and find the image of the commutator subgroup.
 parts:
 - id: idea
   title: The idea

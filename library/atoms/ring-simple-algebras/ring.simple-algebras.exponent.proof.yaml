@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $L$ be a finite Galois extension of $K$ of degree $n$ that splits $D$, and let $D$ be similar to the crossed product $A_c$ for $L$. Such an $L$ exists by [[ring.simple-algebras.splitting]] (c). The simple $A_c$-module $S$ has the dimension $m$ over $L$. We have $A_c\cong M_r(D)$ with $n^2=r^2m^2$, so $n=rm$. The simple module is $D^r$ and has the dimension $rm^2=nm$ over $K$, so $m$ over $L$.
+  *Step 1.* There is a finite Galois extension $L$ of $K$ of degree $n$ such that $D$ is similar to a crossed product $A_c$ for $L$, and the simple $A_c$-module $S$ has the dimension $m$ over $L$. By [[ring.simple-algebras.splitting]] (c) some finite Galois extension $L$ splits $D$, and then [[ring.simple-algebras.crossed]] (c) gives $c$. We have $A_c\cong M_r(D)$ with $n^2=r^2m^2$, so $n=rm$. The simple module is $D^r$ and has the dimension $rm^2=nm$ over $K$, so $m$ over $L$.
 
   *Step 2.* The factor set $c^m$ is equivalent to $1$, so $[D]^m=1$. Choose a basis of $S$ over $L$. The symbol $u_\sigma$ acts on $S=L^m$ by $x\mapsto U_\sigma\,\sigma(x)$ with an invertible matrix $U_\sigma$ over $L$, because $u_\sigma(yx)=\sigma(y)u_\sigma x$ for $y\in L$. The rule $u_\sigma u_\tau=c_{\sigma,\tau}u_{\sigma\tau}$ becomes $U_\sigma\,\sigma(U_\tau)=c_{\sigma,\tau}U_{\sigma\tau}$. Let $b_\sigma=\det U_\sigma$. Then $b_\sigma\,\sigma(b_\tau)=c_{\sigma,\tau}^m\,b_{\sigma\tau}$. So $c^m$ is equivalent to $1$. By [[ring.simple-algebras.crossed]] $[D]^m$ is the class of the crossed product with the factor set $c^m$. $\blacksquare$
 source:
@@ -34,8 +34,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $L$ be a finite Galois extension of $K$ of degree $n$ that splits $D$, and let $D$ be similar to the
-    crossed product $A_c$ for $L$.
+  output: There is a finite Galois extension $L$ of $K$ of degree $n$ such that $D$ is similar to a crossed product $A_c$ for $L$, and the simple $A_c$-module $S$ has the dimension $m$ over $L$.
   title: A small module
 - id: s2
   output: The factor set $c^m$ is equivalent to $1$, so $[D]^m=1$.

@@ -10,9 +10,11 @@ import Arche.Lessons.First.W7Extensions.MinimalPolynomial
 import Arche.Lessons.First.W7Extensions.Multiplication
 import Arche.Lessons.First.W7Extensions.OneElement
 import Arche.Lessons.First.W7Extensions.Problems
+import Arche.Lessons.First.W7Extensions.ProductBasis
 import Arche.Lessons.First.W7Extensions.Quadratic
 import Arche.Lessons.First.W7Extensions.RingsBetween
 import Arche.Lessons.First.W7Extensions.SamePolynomial
+import Arche.Lessons.First.W7Extensions.SumMatrix
 import Arche.Lessons.First.W7Extensions.SumOfRoots
 import Arche.Lessons.First.W7Extensions.Transitive
 

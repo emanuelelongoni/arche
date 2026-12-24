@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $[L:K]=n$ and $a\in L$. By [[fld.tower.steps]] $K(a)$ has finite degree over $K$ and $L$ has finite degree over $K(a)$. So $a$ is algebraic by [[fld.extensions.one-element]], its minimal polynomial has the degree $[K(a):K]$, and by [[fld.tower.degree]] this divides $n$.
+  *Step 1.* Part (a) holds. Let $[L:K]=n$ and $a\in L$. By [[fld.extensions.product-basis]] $K(a)$ has finite degree over $K$ and $L$ has finite degree over $K(a)$. So $a$ is algebraic by [[fld.extensions.one-element]], its minimal polynomial has the degree $[K(a):K]$, and by [[fld.extensions.product-basis]] this divides $n$.
 
-  *Step 2.* Part (b) holds. Put $K_i=K(a_1,\ldots,a_i)$. Then $K_0=K$ and $K_i=K_{i-1}(a_i)$. By [[fld.extensions.one-element]] $[K_i:K_{i-1}]=n_i$, and every element of $K_i$ is a polynomial in $a_i$ with coefficients in $K_{i-1}$. By [[fld.tower.degree]] the degrees multiply to $[L:K]=n_1\cdots n_r$. By induction on $i$ the elements of $K_i$ are polynomials in $a_1,\ldots,a_i$ with coefficients in $K$. For $r=0$ we have $L=K$ and the empty product $1$.
+  *Step 2.* Part (b) holds. Put $K_i=K(a_1,\ldots,a_i)$. Then $K_0=K$ and $K_i=K_{i-1}(a_i)$. By [[fld.extensions.one-element]] $[K_i:K_{i-1}]=n_i$, and every element of $K_i$ is a polynomial in $a_i$ with coefficients in $K_{i-1}$. By [[fld.extensions.product-basis]] the degrees multiply to $[L:K]=n_1\cdots n_r$. By induction on $i$ the elements of $K_i$ are polynomials in $a_1,\ldots,a_i$ with coefficients in $K$. For $r=0$ we have $L=K$ and the empty product $1$.
 
   *Step 3.* Part (c) holds. If $[L:K]$ is finite, take a basis of $L$ over $K$. It generates $L$, and its elements are algebraic by the first step. Conversely let $L=K(a_1,\ldots,a_r)$ with $a_i$ algebraic over $K$, a root of a nonzero polynomial of degree $d_i$ over $K$. Then $a_i$ is algebraic over $K_{i-1}$, and $n_i\le[K(a_i):K]\le d_i$ by [[fld.extensions.larger-base]]. So $[L:K]=n_1\cdots n_r\le d_1\cdots d_r$. $\blacksquare$
 source:
@@ -27,12 +27,9 @@ requires:
   capability: apply
   reason: An element is algebraic exactly if it generates a field of finite degree, and then every element is a
     polynomial in it.
-- atom: fld.tower.degree
+- atom: fld.extensions.product-basis
   capability: apply
-  reason: Multiply the degrees of the steps.
-- atom: fld.tower.steps
-  capability: apply
-  reason: A field between $K$ and a finite extension $L$ is itself finite over $K$, and $L$ over it.
+  reason: Multiply the degrees of the steps, and see that both steps are finite if the whole is.
 - atom: fld.extensions.larger-base
   capability: apply
   reason: The degree of $a_i$ over the larger field is at most its degree over $K$.

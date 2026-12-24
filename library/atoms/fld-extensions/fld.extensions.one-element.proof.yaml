@@ -11,15 +11,15 @@ body: |-
 
   *The argument*
 
-  Let $\varepsilon:K[X]\to L$, $\varepsilon(f)=f(a)$. This is a ring homomorphism with the image $K[a]$.
+  Let $\varepsilon:K[X]\to L$, $\varepsilon(f)=f(a)$. This is a ring homomorphism with the image $K[a]$. Its *kernel* is the set of the $f$ with $\varepsilon(f)=0$.
 
   *Step 1.* The kernel $I$ of $\varepsilon$ is an ideal of $K[X]$, and $a$ is algebraic exactly if $I\ne\{0\}$. The kernel of a ring homomorphism is an ideal, and it consists of the polynomials that vanish at $a$.
 
   *Step 2.* Part (a) holds. Let $I=\{0\}$. Then $\varepsilon$ is injective, so it is an isomorphism onto $K[a]$. The element $X$ has no inverse in $K[X]$, because $Xg$ has positive degree for each $g\ne0$. So $K[X]$ and $K[a]$ are not fields. If $q\ne0$ is a polynomial, then $q(a)\ne0$. So the rule $\frac pq\mapsto\frac{p(a)}{q(a)}$ makes sense, and it does not depend on how the fraction is written, since $pq_1=p_1q$ implies $p(a)q_1(a)=p_1(a)q(a)$. It respects sums and products. It is injective, because $\frac{p(a)}{q(a)}=0$ implies $p(a)=0$ and $p=0$. Its image is a field that contains $K$ and $a$ and lies in $K(a)$, so it is $K(a)$. A homomorphism that extends $\varepsilon$ must send $\frac pq$ to $\frac{p(a)}{q(a)}$, so there is no other. Finally the powers $1,a,a^2,\ldots$ are linearly independent over $K$, so no basis of $K(a)$ is finite.
 
-  *Step 3.* Let $I\ne\{0\}$. Then $I$ consists of the multiples of exactly one monic polynomial $m$, no nonzero polynomial of smaller degree vanishes at $a$, and $m$ is irreducible. The first two claims are [[ring.ideals.polynomial-pid]]. The polynomial $m$ is not constant, since a nonzero constant does not vanish at $a$. Suppose $m=gh$. Then $g(a)h(a)=0$ in the field $L$, so one of the factors vanishes at $a$, say $g(a)=0$. Then $g$ is a multiple of $m$, so its degree is not smaller, and $h$ is a constant.
+  *Step 3.* Let $I\ne\{0\}$. Then $I$ consists of the multiples of exactly one monic polynomial $m$, no nonzero polynomial of smaller degree vanishes at $a$, and $m$ is irreducible. A nonzero ideal of $K[X]$ consists of the multiples of exactly one monic polynomial, and this is the only monic polynomial of least degree in it [[ring.ideals.polynomial-pid]]. This gives the first two claims. The polynomial $m$ is not constant, since a nonzero constant does not vanish at $a$. Suppose $m=gh$. Then $g(a)h(a)=0$ in the field $L$, so one of the factors vanishes at $a$, say $g(a)=0$. Then $g$ is a multiple of $m$, so its degree is not smaller, and $h$ is a constant.
 
-  *Step 4.* In this case $K[X]/(m)\cong K[a]$, and $K[a]=K(a)$. The isomorphism is [[ring.forced.image]]. Since $m$ is irreducible, $K[X]/(m)$ is a field by [[ring.splitting.quotient]]. So $K[a]$ is a field that contains $K$ and $a$, and it lies in $K(a)$. So it is $K(a)$.
+  *Step 4.* In this case $K[X]/(m)\cong K[a]$, and $K[a]=K(a)$. Two polynomials have the same value at $a$ exactly if their difference lies in $I=(m)$. So $\varepsilon$ gives an isomorphism from $K[X]/(m)$ to the image $K[a]$ [[ring.forced.image]]. Since $m$ is irreducible, $K[X]/(m)$ is a field by [[ring.splitting.quotient]]. So $K[a]$ is a field that contains $K$ and $a$, and it lies in $K(a)$. So it is $K(a)$.
 
   *Step 5.* In this case $1,a,\ldots,a^{n-1}$ is a basis of $K(a)$ over $K$, where $n$ is the degree of $m$. An element of $K(a)$ is $f(a)$ for some $f\in K[X]$. Divide with remainder: $f=qm+r$ with $\deg r<n$. Then $f(a)=r(a)$ is a combination of the $n$ powers. If a combination $r(a)$ is $0$ with $\deg r<n$, then $r=0$ by the third step. So the powers are independent. With this, part (b) is proved.
 

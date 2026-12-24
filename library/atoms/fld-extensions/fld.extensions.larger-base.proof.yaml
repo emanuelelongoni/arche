@@ -14,7 +14,7 @@ body: |-
 
   *Step 2.* $[M(a):M]\le[K(a):K]$. By the same statement the two degrees are $\deg q$ and $\deg p$, and $q$ divides $p\ne0$.
 
-  *Step 3.* If $[M:K]$ is finite, then $[M(a):K]\le[M:K]\cdot[K(a):K]$. By [[fld.tower.degree]] $[M(a):K]=[M(a):M]\cdot[M:K]$. Insert the second step. $\blacksquare$
+  *Step 3.* If $[M:K]$ is finite, then $[M(a):K]\le[M:K]\cdot[K(a):K]$. By [[fld.extensions.product-basis]] $[M(a):K]=[M(a):M]\cdot[M:K]$. Insert the second step. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -24,7 +24,7 @@ requires:
 - atom: fld.extensions.minimal-polynomial
   capability: apply
   reason: Over $M$ the minimal polynomial divides every polynomial that vanishes at $a$, and its degree is $[M(a):M]$.
-- atom: fld.tower.degree
+- atom: fld.extensions.product-basis
   capability: apply
   reason: Multiply the degrees of the two steps from $K$ to $M(a)$.
 parts:

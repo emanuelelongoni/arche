@@ -17,7 +17,7 @@ body: |-
 
   *Step 1.* If $m$ and $n$ have no common divisor except $1$, then $[K(a,b):K]=mn$. By [[fld.extensions.finite]] the degree is at most $mn$, and it is divisible by $m$ and by $n$. Since $m$ and $n$ have no common divisor except $1$, it is divisible by $mn$. A positive number that is at most $mn$ and divisible by $mn$ is $mn$.
 
-  *Step 2.* In this case the minimal polynomial $g$ of $b$ over $K$ is irreducible over $K(a)$. By [[fld.tower.degree]] $[K(a,b):K(a)]=\frac{mn}m=n=\deg g$. So $g$ is a monic polynomial over $K(a)$ that vanishes at $b$ and has the degree $[K(a)(b):K(a)]$. By [[fld.extensions.minimal-polynomial]] it is irreducible over $K(a)$.
+  *Step 2.* In this case the minimal polynomial $g$ of $b$ over $K$ is irreducible over $K(a)$. By [[fld.extensions.product-basis]] $[K(a,b):K(a)]=\frac{mn}m=n=\deg g$. So $g$ is a monic polynomial over $K(a)$ that vanishes at $b$ and has the degree $[K(a)(b):K(a)]$. By [[fld.extensions.minimal-polynomial]] it is irreducible over $K(a)$.
 
   *Step 3.* For $a=\sqrt[3]2$ and $b=\omega a$ both degrees are $3$, the fields are different, and $[\mathbb Q(a,b):\mathbb Q]=6$. The polynomial $X^3-2$ is irreducible over $\mathbb Q$, since it has degree $3$ and no rational root. Both numbers are roots of it. The field $\mathbb Q(a)$ lies in $\mathbb R$, and $b$ does not, so the fields are different. Over $\mathbb Q(a)$ the number $b$ is a root of $X^2+aX+a^2=\frac{X^3-2}{X-a}$. As $b\notin\mathbb Q(a)$, its degree over $\mathbb Q(a)$ is $2$. So the degree is $3\cdot2$. $\blacksquare$
 source:
@@ -32,7 +32,7 @@ requires:
 - atom: fld.extensions.minimal-polynomial
   capability: apply
   reason: A monic polynomial that vanishes at $b$ and has the degree $[K(a)(b):K(a)]$ is irreducible.
-- atom: fld.tower.degree
+- atom: fld.extensions.product-basis
   capability: apply
   reason: Compute the degree of $b$ over $K(a)$ by division.
 parts:

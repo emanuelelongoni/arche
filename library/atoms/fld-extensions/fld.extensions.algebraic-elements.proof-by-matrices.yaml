@@ -8,15 +8,15 @@ gist: Multiplication by each element permutes and recombines finitely many produ
 body: |-
   *The idea*
 
-  If $a^2=2$ and $b^2=3$, then multiplication by $a+b$ sends each of $1,a,b,ab$ to a combination of the same four elements with coefficients in $K$. So it is described by a matrix over $K$, and $a+b$ is one of its eigenvalues.
+  If $a^2=2$ and $b^2=3$, then multiplication by $a+b$ sends each of $1,a,b,ab$ to a combination of the same four elements with coefficients in $K$. So it is described by a matrix $R$ over $K$, and $a+b$ is one of its *eigenvalues*: there is a column $v\ne0$ with $Rv=(a+b)v$.
 
   *The argument*
 
   Dividing by the leading coefficients, we may assume $a^m=-(f_0+f_1a+\cdots+f_{m-1}a^{m-1})$ and $b^n=-(g_0+g_1b+\cdots+g_{n-1}b^{n-1})$ with $f_i,g_j\in K$. Let $v\in L^{mn}$ be the column with the $mn$ entries $a^ib^j$, where $0\le i<m$ and $0\le j<n$.
 
-  *Step 1.* There are $mn$ by $mn$ matrices $P$ and $Q$ with entries in $K$ such that $av=Pv$ and $bv=Qv$. The entry $a\cdot a^ib^j$ of $av$ is the entry $a^{i+1}b^j$ of $v$ if $i<m-1$. For $i=m-1$ it is $-\sum_kf_ka^kb^j$, a combination of entries of $v$ with coefficients in $K$. The coefficients form the rows of $P$. For $b$ the argument is the same.
+  *Step 1.* There are $mn$ by $mn$ matrices $P$ and $Q$ with entries in $K$ such that $av=Pv$ and $bv=Qv$. The entry $a\cdot a^ib^j$ of $av$ is the entry $a^{i+1}b^j$ of $v$ if $i<m-1$. For $i=m-1$ it is $-\sum_kf_ka^kb^j$, a combination of entries of $v$ with coefficients in $K$. The coefficients form the rows of $P$. (In the matrix of a linear map the images of the basis are the columns. So $P$ is the transpose of the matrix that multiplication by $a$ would have there.) For $b$ the argument is the same.
 
-  *Step 2.* Each of $a+b$, $a-b$ and $ab$ is a root of a monic polynomial of degree $mn$ over $K$. We have $(a+b)v=(P+Q)v$, $(a-b)v=(P-Q)v$, and $abv=a(Qv)=Q(av)=QPv$, since $a$ is a scalar. Let $c$ be one of the three elements and $R$ the matrix that belongs to it. Then $Mv=0$ for $M=cI-R$. Multiplying by the adjugate matrix gives $\det(M)\,v=\operatorname{adj}(M)Mv=0$ [[lin.exterior.adjugate]]. The entry of $v$ for $i=j=0$ is $1$. So $\det(cI-R)=0$. This says that $c$ is a root of the characteristic polynomial $\chi_R$, which is monic of degree $mn$ and has coefficients in $K$.
+  *Step 2.* Each of $a+b$, $a-b$ and $ab$ is a root of a monic polynomial of degree $mn$ over $K$. We have $(a+b)v=(P+Q)v$, $(a-b)v=(P-Q)v$, and $abv=a(Qv)=Q(av)=QPv$, since $a$ is a scalar. Let $c$ be one of the three elements and $R$ the matrix that belongs to it. Then $Nv=0$ for $N=cI-R$. Every square matrix $N$ has an adjugate matrix, for which $\operatorname{adj}(N)N=\det(N)I$ [[lin.exterior.adjugate]]. So $\det(N)\,v=\operatorname{adj}(N)Nv=0$. The entry of $v$ for $i=j=0$ is $1$. So $\det(cI-R)=0$. This says that $c$ is a root of the characteristic polynomial $\chi_R$, which is monic of degree $mn$ and has coefficients in $K$.
 
   *Step 3.* If $b\ne0$, then $b^{-1}$ is a root of a nonzero polynomial of degree at least $1$ and at most $n$ over $K$, and $\frac ab$ is a root of a nonzero polynomial of degree at most $mn$. Divide the equation $g_0+g_1b+\cdots+g_{n-1}b^{n-1}+b^n=0$ by $b^n$. The result is
   $$g_0(b^{-1})^n+g_1(b^{-1})^{n-1}+\cdots+g_{n-1}b^{-1}+1=0.$$
@@ -38,7 +38,7 @@ requires:
   reason: The characteristic polynomial of a matrix over $K$ is monic with coefficients in $K$.
 - atom: lin.exterior.adjugate
   capability: apply
-  reason: Conclude from $Mv=0$ that $\det(M)v=0$.
+  reason: Conclude from $Nv=0$ that $\det(N)v=0$.
 parts:
 - id: idea
   title: The idea

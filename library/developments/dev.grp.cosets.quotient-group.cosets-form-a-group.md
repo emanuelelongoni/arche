@@ -24,7 +24,9 @@ Four things can be split into two pairs in [three ways][^splittings]. If the fou
 
 Now forget everything about a permutation except what it does to the splittings. How much is left of $S_4$?
 
-The permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ leave all three splittings as they are. They form a normal subgroup $V$ of $S_4$. If $v$ is one of them, then $a$ and $av$ do the same thing to the splittings. So all four members of a coset $aV$ do the same thing, and there are $24/4 = 6$ cosets.
+The permutations $e$, $(1\,2)(3\,4)$, $(1\,3)(2\,4)$ and $(1\,4)(2\,3)$ leave all three splittings as they are. [They form a normal subgroup][^v] $V$ of $S_4$. If $v$ is one of them, then $a$ and $av$ do the same thing to the splittings. So all four members of a coset $aV$ do the same thing, and there are $24/4 = 6$ cosets.
+
+[^v]: Each of the last three has the square $e$, and the product of two different ones is the third. So $V$ is a subgroup. And $a\,(1\,2)(3\,4)\,a^{-1}$ exchanges $a(1)$ with $a(2)$ and $a(3)$ with $a(4)$. So conjugation only gives new names to the pairs, and $V$ is normal.
 
 Three splittings can be rearranged in six ways, and [each of the six occurs][^six]. So different cosets do different things. For instance, everything in $(1\,2)V$ exchanges the last two splittings, and everything in $(1\,2\,3)V$ moves all three round. We no longer tell the four elements of $V$ apart, and what is left is six cosets, one for each rearrangement of three things.
 
@@ -58,7 +60,7 @@ $$(aN)(bN) = abN .$$
 - $aN = bN$ exactly when $a^{-1}b$ lies in $N$. In particular, $aN$ is the identity exactly when $a$ lies in $N$.
 :::
 
-The word *coset* now has two meanings that one has to hold together. In $G$ it is a set with many members. In $G/N$ it is one element. To compute with it one picks a member and works in $G$, and [at the end one asks only][^end] whether something lies in $N$.
+The word *coset* now has two meanings that one has to hold together. In $G$ it is a set, usually with many members. In $G/N$ it is one element. To compute with it one picks a member and works in $G$, and [at the end one asks only][^end] whether something lies in $N$.
 
 [^end]: So one can think of $G/N$ as the group $G$ in which every element of $N$ has been set equal to $e$.
 
@@ -103,7 +105,7 @@ Why does the order of $gN$ divide $n$? In a finite group the order of an element
 
 ## What comes down
 
-Suppose that $ab = ba$ in $G$. Then $(aN)(bN) = (bN)(aN)$ in $G/N$. An equation that holds between members holds between their cosets too. So a law that all elements of $G$ obey is obeyed by all elements of its quotients.
+Suppose that $ab = ba$ in $G$. Then $(aN)(bN) = (bN)(aN)$ in $G/N$. An equation that holds between members holds between their cosets too. So if an equation between products and inverses holds for all elements of $G$, it holds for all elements of its quotients: compute each side with members, and then take the coset. With an *if* it is different. In $\mathbb{Z}$ it is true that $2x = 0$ only if $x = 0$. In $\mathbb{Z}/2\mathbb{Z}$ it is false.
 
 :::atom grp.cosets.quotient-inherits | What passes to a quotient
 Let $N$ be a normal subgroup of $G$.
@@ -173,7 +175,7 @@ So one should think of $G/N$ as a new group made from $G$. If a copy of it lies 
 
 - To compute in a quotient, choose members, compute in $G$, and ask at the end whether the result lies in $N$.
 - An equation in $G/N$ is a membership in $G$. That $gN$ has order $k$ says that $g^k$ is the first power in $N$, and not that $g^k = e$.
-- A law for all elements comes down from $G$ to $G/N$ for nothing. Before you carry something up from $G/N$, ask what became invisible when $N$ was set equal to $e$.
+- An equation that holds for all elements comes down from $G$ to $G/N$ for nothing. Before you carry something up from $G/N$, ask what became invisible when $N$ was set equal to $e$.
 
 ## Problems
 

@@ -50,7 +50,7 @@ So if $k$ lies in the kernel, so does every conjugate $gkg^{-1}$. In other words
 
 Suppose that we know the kernel of $f$, and the value of $f$ at one element $a$. Where else does $f$ take this value?
 
-The elements at which $f$ has one and the same value form a *fibre* of $f$. If $f(b) = f(a)$, then $f(a^{-1}b) = f(a)^{-1}f(b) = e$, and so $a^{-1}b$ lies in the kernel. This can be read backwards. And one may do the same on the other side, with $ba^{-1}$.
+For each value that $f$ takes, the elements that go to it form a *fibre* of $f$. If $f(b) = f(a)$, then $f(a^{-1}b) = f(a)^{-1}f(b) = e$, and so $a^{-1}b$ lies in the kernel. This can be read backwards. And one may do the same on the other side, with $ba^{-1}$.
 
 :::atom grp.homs.fibres-of-homomorphism | The fibres of a homomorphism
 Let $f$ be a homomorphism with kernel $N$. Then
@@ -64,14 +64,14 @@ The sign has two fibres on $S_3$. One is the kernel $\lbrace e, (1\,2\,3), (1\,3
 
 ::check check-03
 
-The kernel is only one of the fibres. But it knows all the others, for they are [its translates][^fibres]. And that each fibre is a left coset and a right coset of the kernel gives a second reason for the kernel to be normal.
+The kernel is only one of the fibres. But it knows all the others, for they are [its translates][^fibres]. It does not say which elements of the group of values are reached. It says which elements of $G$ are sent to the same place. And that each fibre is a left coset and a right coset of the kernel gives a second reason for the kernel to be normal.
 
 [^fibres]: ![fibres]
   The map $x \mapsto 8x$ from $\mathbb{Z}/12$ to itself takes three values. Above each value stand the elements that go there. The kernel is the dark column.
 
 ::check check-04
 
-To see whether an arbitrary map is injective, one has to compare all values with each other. For a homomorphism it is enough to look at the elements that go to $e$. If there is only one, every other fibre has only one element too.
+To see whether an arbitrary map is injective, one has to show that $f(a) = f(b)$ forces $a = b$, whatever the common value is. For a homomorphism it is enough to look at the elements that go to $e$. If there is only one, every other fibre has only one element too.
 
 :::atom grp.homs.injective-iff-trivial-kernel | Injective homomorphisms
 A homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$.
@@ -133,11 +133,11 @@ The subgroup $\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ of $S_3$ is the kernel of
 
 In the group of invertible $n \times n$ matrices, those with determinant $1$ are another example. They are the kernel of the determinant.
 
-Finally, let us look at all the fibres of a map at once. Of a homomorphism we know that they are the cosets of a normal subgroup. If only the fibres are given, and not the group in which the values lie, can you tell whether a homomorphism could have made them?
+Finally, let us look at all the fibres of a map at once. They divide $G$ into parts, none of them empty. Of a homomorphism we know that the parts are the cosets of a normal subgroup. If only this division is given, and not the group in which the values lie, can you tell whether a homomorphism could have made them?
 
 ::check check-09
 
-You can tell. It is so exactly when the fibres are the cosets of a normal subgroup, and then the group of cosets can serve as the group of values.
+You can tell. It is so exactly when the parts are the cosets of a normal subgroup, and then the group of cosets can serve as the group of values.
 
 ## What to take with you
 

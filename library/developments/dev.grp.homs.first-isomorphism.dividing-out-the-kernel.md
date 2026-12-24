@@ -29,7 +29,7 @@ What did it for us was a homomorphism, from the real numbers to the rotations, w
 
 ## When a map passes to the quotient
 
-In each row there were as many cosets of the kernel as values. This suggests a map from the cosets to the values: send the coset $aN$ to $f(a)$. But the coset $aN$ has other members than $a$, and with another member the rule might give another value. Let us be careful, and first allow $N$ to be any normal subgroup.
+In each row there were as many cosets of the kernel as values. This suggests a map from the cosets to the values: send the coset $aN$ to $f(a)$. But the coset $aN$ may have other members than $a$, and with another member the rule might give another value. Let us be careful, and first allow $N$ to be any normal subgroup.
 
 :::atom grp.homs.false-any-rule-on-cosets | Not every rule is a map
 *"If $f \colon G \to H$ is a homomorphism and $N$ is normal in $G$, then $aN \mapsto f(a)$ is a map from $G/N$ to $H$."*
@@ -87,10 +87,12 @@ Every homomorphism is now taken apart into three steps. First it forgets: $a$ be
 If $G$ is finite, we can count. All cosets of the kernel have the same size, and there is one for each value. So $|G| = |\ker f| \cdot |\operatorname{im} f|$.
 
 :::atom grp.homs.eg-circle-as-quotient | The circle
-Send $t$ to the rotation of the plane by $t$ full turns. This is a homomorphism from the additive group of the real numbers, with the kernel $\mathbb{Z}$. So $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of rotations.
+Send $t$ to the rotation of the plane about the origin by $t$ full turns. This is a homomorphism from the additive group of the real numbers, with the kernel $\mathbb{Z}$. So $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of rotations.
 
 If one sends $t$ to $e^{2\pi i t}$ instead, one finds that $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of complex numbers of absolute value $1$.
 :::
+
+For the second version one has to know three things: $e^{2\pi i(s+t)} = e^{2\pi is}e^{2\pi it}$, so this is a homomorphism; $e^{2\pi it} = 1$ exactly when $t$ is an integer; and every complex number of absolute value $1$ is $e^{2\pi it}$ for some real $t$.
 
 The theorem speaks of the image. It is easy to put the wrong group there.
 

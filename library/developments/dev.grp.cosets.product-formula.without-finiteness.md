@@ -7,8 +7,8 @@ checks: dev.grp.cosets.product-formula.without-finiteness/checks/
 proof_structure: dev.grp.cosets.product-formula.without-finiteness/proof-structure.yaml
 purpose: >-
   For a reader who has cut HK into cosets of K: the matching of cosets in an arbitrary group, what it says about
-  indices, and the two steps that are lost in infinite groups: to divide sizes, and to conclude from equal sizes that a
-  map misses nothing.
+  indices, and the two steps that can fail when sets are infinite: to divide sizes, and to conclude from equal sizes that an
+  injective map misses nothing.
 assumes:
   - {atom: grp.cosets.index, capability: state}
   - {atom: grp.cosets.index-multiplicative, capability: apply}

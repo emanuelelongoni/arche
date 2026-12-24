@@ -146,7 +146,7 @@ In a cyclic group of order six let $N$ have order two and $M$ order three. Then 
 :::pause
 What is $(G/N)/(MN/N)$ really? The theorem tells you, if you use it for the right two subgroups. Try it in $\mathbb{Z}$, with $N = 4\mathbb{Z}$ and $M = 6\mathbb{Z}$.
 +++
-The subgroup $MN$ is normal and contains $N$. So the quotient is $G/MN$: one has divided by both.
+The subgroup $MN$ contains $N$. It is normal, since $g\,MN\,g^{-1} = (gMg^{-1})(gNg^{-1}) = MN$. So the quotient is $G/MN$: one has divided by both.
 
 In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z}$.
 :::
@@ -155,7 +155,7 @@ In the example $M + N = 2\mathbb{Z}$, and what is left is $\mathbb{Z}/2\mathbb{Z
 
 ## One theorem
 
-We have used the first isomorphism theorem twice. Each time the work was to find the map.
+We have used the first isomorphism theorem twice. Each time the work was to find the map. In fact both maps can be made from the projection onto $G/N$. For the third theorem let $N \le M$ again, with both normal in $G$. Then $M/N$ is normal in $G/N$ by the correspondence of subgroups, and one can project a second time.
 
 :::atom grp.homs.second-and-third-theorems-as-one-map-each | Two maps from one projection
 Let $\pi \colon G \to G/N$ be the projection.
@@ -164,7 +164,7 @@ Let $\pi \colon G \to G/N$ be the projection.
 - Follow $\pi$ by the projection of $G/N$ onto $(G/N)/(M/N)$. The kernel is $M$, and the image is everything. This gives the third theorem.
 :::
 
-The second map is not the one that we used before. That one went from $G/N$ to $G/M$ and had the kernel $M/N$. This one starts from $G$ itself, and so nothing at all has to be defined on cosets.
+The second map is not the one that we used before. That one went from $G/N$ to $G/M$ and had the kernel $M/N$. This one starts from $G$ itself. An element $a$ goes to the identity exactly when $aN$ lies in $M/N$, that is, when $a$ lies in $M$. So one needs no new rule on cosets that would have to be tested on their members.
 
 ::check check-09
 

@@ -34,7 +34,7 @@ All multiples of $4$. So the subgroup of the quotient with three elements comes 
 
 Let $\pi \colon G \to G/N$ send each element to its coset. Subgroups can travel along this map in both directions.
 
-Down: a subgroup $H$ of $G$ goes to the set of all cosets $hN$ with $h$ in $H$. Up: a subgroup of $G/N$ goes to the set of all elements of $G$ that lie in one of its cosets. This is what we have just done with $0$, $4$ and $8$.
+Down: a subgroup $H$ of $G$ goes to the set of all cosets $hN$ with $h$ in $H$. This is a subgroup of $G/N$, being the image of $\pi$ when $\pi$ is used on $H$ only. Up: a subgroup of $G/N$ goes to the set of all elements of $G$ that lie in one of its cosets. This is what we have just done with $0$, $4$ and $8$.
 
 Every homomorphism allows this, not only $\pi$.
 
@@ -119,7 +119,7 @@ Of a subgroup $H$ the quotient shows only $HN$. This is the smallest subgroup th
 
 ## Other maps
 
-A homomorphism $f$ from $G$ onto a group $Q$ makes $Q$ a copy of $G/\ker f$. So the correspondence can be read off from $f$, and one need not speak of cosets.
+Let $f$ be a homomorphism from $G$ onto a group $Q$, with kernel $K$. The elements with the same value as $x$ form the coset $xK$. So $xK \mapsto f(x)$ matches the cosets of $K$ with the elements of $Q$, and it respects products. So $Q$ is a copy of $G/K$, and the correspondence can be read off from $f$, and one need not speak of cosets.
 
 :::atom grp.homs.correspondence-for-surjections | For any map onto a group
 Let $f$ be a homomorphism from $G$ onto $Q$. The subgroups of $Q$ correspond to the subgroups of $G$ that contain the kernel of $f$: go down by taking images, and up by taking preimages. Inclusions, indices and normality are the same above and below.
@@ -143,7 +143,7 @@ The remedy is easy. Forget what the map does not reach, and put $\operatorname{i
 
 - To find the subgroups of a quotient, look above $N$.
 - When a map is given, send a subgroup there and back, and ask what has changed. Down and up adds the kernel. Up and down cuts away what lies outside the image.
-- If everything in a question contains $N$, divide by $N$ first and ask it again in the smaller group.
+- If a question is about inclusions, indices or normality among subgroups that contain $N$, divide by $N$ first and ask it in the quotient. Other properties may change: $H/N$ can be cyclic when $H$ is not.
 
 ## Problems
 

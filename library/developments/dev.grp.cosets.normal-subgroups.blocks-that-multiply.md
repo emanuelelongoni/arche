@@ -99,7 +99,7 @@ If $H$ is normal, then $nb = b\,(b^{-1}nb)$ says that one may carry $n$ past $b$
 
 ::check check-06
 
-So every $nb$ lies in $bH$, and by carrying in the other direction every $bn$ lies in $Hb$. The two sets $Hb$ and $bH$ are the same, although a single element is written in them with different members of $H$. That is another way to say that $H$ is normal, and there are more.
+So every $nb$ lies in $bH$, and by carrying in the other direction every $bn$ lies in $Hb$. The two sets $Hb$ and $bH$ are the same, although a single element may be written in them with different members of $H$. That is another way to say that $H$ is normal, and there are more.
 
 :::atom grp.cosets.normal-subgroup-equivalences | Ways to say that $H$ is normal
 Let $H$ be a subgroup of $G$. Each of these says that $H$ is normal in $G$:
@@ -121,7 +121,7 @@ Because it is asked for every $g$. So it holds for $g^{-1}$ too: $g^{-1}Hg \subs
 For one single $g$ the inclusion [is not enough][^one-g].
 :::
 
-[^one-g]: Take the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$. Conjugating by $q \mapsto 2q$ sends the translations by integers to the translations by [even integers](/atom/grp.cosets.false-one-sided-containment).
+[^one-g]: Take the maps $q \mapsto \alpha q + \beta$ of $\mathbb{Q}$, with $\alpha$ and $\beta$ rational and $\alpha \ne 0$. Conjugating by $q \mapsto 2q$ sends the translations by integers to the translations by [even integers](/atom/grp.cosets.false-one-sided-containment).
 
 :::pause
 Why does the sixth line say the same as the first? Compare $ab$ with $ba$.

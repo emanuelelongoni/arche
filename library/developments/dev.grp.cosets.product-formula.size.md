@@ -49,7 +49,7 @@ Let us try some more. In the group $D_4$ of the eight symmetries of a square wri
 ::check check-02
 
 :::pause
-Write $|H| \cdot |K|$ beside each row. Can you guess the last number from the others?
+Write $|H| \cdot |K|$ beside each row. How does the size of $HK$ come out of the other numbers in its row?
 +++
 The numbers of products formed are $4, 6, 8, 16$. The intersections have $1, 1, 2, 2$ elements, and the sets $HK$ have $4, 6, 4, 8$. In each row, dividing the first by the second gives the third.
 :::
@@ -60,14 +60,14 @@ Four rows are not a proof. They do not even say why the intersection should come
 
 What is $HK$ made of? Fix $h$ and let $k$ run through $K$. The products $hk$ fill the coset $hK$. So $HK$ is a union of cosets of $K$. Call them its *slabs*. All slabs are as large as $K$, and two of them are equal or do not meet. It only remains to count the slabs.
 
-There is one for each $h$ in $H$. But are they different? Take the additive group $\mathbb{Z}/12$, where the products are sums and a slab is $h + K$.
+Every $h$ in $H$ names a slab. Do different elements name different slabs? Take the additive group $\mathbb{Z}/12$, where the products are sums and a slab is $h + K$.
 
 ::check check-03
 
 Six elements of $H$ name [only three slabs][^clock]. Each slab has two names, and the two names always differ by $6$. The numbers $0$ and $6$ are what $H$ and $K$ have in common.
 
 [^clock]: ![clock]
-  The numbers modulo twelve, in three slabs of four. The rings mark $H$. There are two in every slab, opposite each other.
+  The numbers modulo twelve, in three slabs of four. Points drawn alike lie in one slab. The rings mark $H$, and there are two in every slab, opposite each other.
 
 :::pause
 Is this so in every group? Let $h$ and $h'$ be elements of $H$. When do they name the same slab of $HK$?
@@ -91,7 +91,7 @@ $$|HK| = \frac{|H| \cdot |K|}{|H \cap K|} .$$
 
 ::check check-04
 
-Look at what was not used. Nobody asked whether $HK$ is a subgroup. The slabs are cosets of $K$ in the whole group, and there they have one size and do not overlap. That is why the formula was right for the four elements in $S_3$. The whole group need not be finite either.
+Look at what was not used. The proof never asked whether $HK$ is a subgroup. The slabs are cosets of $K$ in the whole group, and there they have one size and do not overlap. That is why the formula was right for the four elements in $S_3$. The whole group need not be finite either.
 
 ::check check-06
 
@@ -99,7 +99,7 @@ Look at what was not used. Nobody asked whether $HK$ is a subgroup. The slabs ar
 
 The set in $S_3$ was no subgroup. What was missing? It contains $(1\,2)(2\,3)$. The inverse is $(2\,3)(1\,2)$, with the factors in the wrong order.
 
-This is what happens always. The inverse of $hk$ is $k^{-1}h^{-1}$. So the inverses of the elements of $HK$ make up the set $KH$. A subgroup contains the inverses of its elements, and nothing else is an inverse of one of them. So if $HK$ is a subgroup, then $HK = KH$.
+This is what happens always. The inverse of $hk$ is $k^{-1}h^{-1}$. So the inverses of the elements of $HK$ make up the set $KH$. But the inverses of the elements of a subgroup make up that same subgroup. So if $HK$ is a subgroup, then $HK = KH$.
 
 :::pause
 Now suppose that $HK = KH$. Is $HK$ closed under products? In $(hk)(h'k')$ the two factors in the middle stand the wrong way round.
@@ -121,11 +121,13 @@ $$HK = KH .$$
 In that case it is the smallest subgroup that contains both $H$ and $K$.
 :::
 
+The last statement holds because a subgroup that contains $H$ and $K$ contains every product $hk$.
+
 The equation speaks of two sets. It does [not say that $hk = kh$][^sets]. It says that every $kh$ is some product in the other order, perhaps with other factors.
 
 [^sets]: In $S_3$ let $H = \lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$ and $K = \lbrace e, (1\,2) \rbrace$. Then $HK$ and $KH$ are both all of $S_3$. But $(1\,2\,3)(1\,2) = (1\,3)$, and $(1\,2)(1\,2\,3) = (2\,3)$.
 
-In an abelian group this is always true. In other groups it would have to be checked, and to compare two lists of products is tedious. Often a count is quicker.
+In an abelian group $HK = KH$ for all subgroups. In other groups it would have to be checked, and to compare two lists of products is tedious. Often a count is quicker.
 
 ## What a count can tell
 
@@ -133,7 +135,7 @@ First make sure that you have the formula.
 
 ::check check-05
 
-In $S_3$ it decides everything.
+With it one can survey all products in $S_3$.
 
 :::atom grp.cosets.eg-products-in-s3 | All products in $S_3$
 Two different subgroups of order two meet only in $e$. Their product has $4$ elements and is not a subgroup.
@@ -167,12 +169,12 @@ If the count does not give the whole group, it may still show that $HK$ is not a
 
 ::check check-08
 
-It does not. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, one still has to look.
+The count does not always decide. If $|HK|$ fails to divide $|G|$, then $HK$ is not a subgroup. If it does divide, one still has to look.
 
 ## What to take with you
 
 - $HK$ is made of whole cosets of $K$. To find its size, count them, and ask which elements of $H$ name the same one.
-- What two subgroups have in common is what makes names coincide. The less they share, the more they produce.
+- What two subgroups have in common is what makes names coincide. For subgroups of given sizes, the less they share, the more they produce.
 - The size can show that a set is not a subgroup, or that it is everything. In between, compare $HK$ with $KH$.
 
 The formula suggests more than we have proved. There are $|H| \cdot |K|$ pairs and $|H| \cdot |K| / |H \cap K|$ products, so on average each element of $HK$ is written in $|H \cap K|$ ways. Is it the same number for each? We counted names of slabs, and never compared two products.

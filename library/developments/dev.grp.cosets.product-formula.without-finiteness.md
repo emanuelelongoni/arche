@@ -27,7 +27,7 @@ And yet there is something to see. The sums $h + k$ make up $2\mathbb{Z}$, and t
 
 In each row the first two numbers agree. This cannot be an accident, and it cannot come from the formula either.
 
-## The part that never counted
+## The part that needs no counting
 
 Recall how the formula was proved. The set $HK$ is a union of cosets $hK$, one for each $h$ in $H$, and we asked when two elements $h$ and $h'$ name the same one. This was the case exactly when $h^{-1}h'$ lies in $H \cap K$. Only then did we count.
 
@@ -59,7 +59,7 @@ The rule $h(H \cap K) \mapsto hK$ reaches every coset of $K$ in $G$ exactly when
 
 ## Equal in number
 
-Since different cosets go to different cosets, there are at most as many in the first place as in the second:
+Different cosets of $H \cap K$ in $H$ go to different cosets of $K$ in $G$. So there are at most as many of the former as of the latter:
 
 $$[H : H \cap K] \le [G : K] .$$
 
@@ -76,11 +76,11 @@ In $\mathbb{Z}$ let $H = 2\mathbb{Z}$ and $K = \lbrace 0 \rbrace$. A coset of $K
 [^double]: Pair each integer $n$ with $2n$.
 
 [^missed]: ![missed]
-  Above, all the integers. Below, the even ones. The slanted lines pair them off completely. The upright lines are our rule, and it leaves gaps.
+  Above, all the integers. Below, the even ones. The slanted lines pair $n$ with $2n$, and nothing is left over. The upright lines are our rule, and it leaves gaps.
 
-For finite sets one may pass from "as many" to "all". For infinite sets one may not. This is the only thing that we lose. The matching itself has lost nothing.
+For finite sets one may pass from "as many" to "all". For infinite sets one may not. The matching itself has lost nothing.
 
-There is also a case in between. If $H$ and $K$ are finite, the count of $HK$ is right even when the group around them is infinite.
+And the infinite group around $H$ and $K$ does no harm if $H$ and $K$ themselves are finite. Then the old formula still counts $HK$.
 
 :::atom grp.cosets.eg-product-in-the-infinite-dihedral-group | Two reflections of the line
 Reflect the line of real numbers by $s(x) = -x$ and by $t(x) = 1 - x$. Each generates a subgroup of order two, and these meet only in $e$. Their product has $2 \cdot 2 / 1 = 4$ elements,
@@ -94,13 +94,13 @@ It is not a subgroup. For $st$ moves every point by one place to the left, and n
 
 The order of a subgroup measures it from below. In an infinite group we measure from above: a subgroup is large if its index is small. What can we say about $H \cap K$ if both $H$ and $K$ are large?
 
-Go down from $G$ to $H$, and from there to $H \cap K$. Indices multiply along the way, and the second step is the one that we have just compared with $[G : K]$. So
+Go down from $G$ to $H$, and from there to $H \cap K$. Indices multiply along the way, since every coset of $H$ is cut into the same number of cosets of $H \cap K$. And the second step is the one that we have just compared with $[G : K]$. So
 
 $$[G : H \cap K] = [G : H] \cdot [H : H \cap K] \le [G : H] \cdot [G : K] .$$
 
-If $H$ and $K$ have finite index, [so has their intersection][^poincare]. In an infinite group it is then infinite itself. Two subgroups of finite index cannot avoid each other.
+If $H$ and $K$ have finite index, [so has their intersection][^poincare]. In an infinite group two subgroups of finite index can never meet in $e$ alone, for then $[G : H \cap K]$ would be infinite.
 
-[^poincare]: This is [Poincaré's theorem](/atom/grp.cosets.poincare). In a finite group one can divide $|G|$ by the orders, and it says only that $HK$ has at most $|G|$ elements.
+[^poincare]: This is [Poincaré's theorem](/atom/grp.cosets.poincare). The inequality is called Poincaré's inequality. For a finite group it says no more than $|HK| \le |G|$.
 
 One may also go down through $K$. So $[G : H \cap K]$ is a multiple of both indices.
 
@@ -110,7 +110,7 @@ One may also go down through $K$. So $[G : H \cap K]$ is a multiple of both indi
 
 ## A table of cosets
 
-There is a way to see the bound at a glance. Every element $g$ lies in one coset of $H$ and in one coset of $K$. Enter it in a table, with a row for each coset of $H$ and a column for each coset of $K$.
+The bound can be seen at a glance. Every element $g$ lies in one coset of $H$ and in one coset of $K$. Enter it in a table, with a row for each coset of $H$ and a column for each coset of $K$.
 
 :::atom grp.cosets.pair-4z-6z-and-3z-4z | Two tables of remainders
 Sort the integers by their remainders modulo $4$ and modulo $6$. Two integers come into the same cell exactly when they differ by a multiple of $12$. So the twelve cosets of $12\mathbb{Z}$ fill [twelve of the $24$ cells][^half].
@@ -119,16 +119,18 @@ Do the same modulo $3$ and modulo $4$. There are again twelve cosets of $12\math
 :::
 
 [^half]: ![half]
-  Four rows and six columns. Only cells with two even or two odd remainders are filled.
+  A row for each remainder modulo $4$, a column for each modulo $6$. In a cell stands the one number from $0$ to $11$ that belongs there. Only cells with two even or two odd remainders are filled.
 
 [^full]: ![full]
-  Three rows and four columns, and nothing is empty.
+  The same for the remainders modulo $3$ and modulo $4$. Nothing is empty.
 
 :::pause
 In any group, two elements $g$ and $g'$ stand in the same cell exactly when $g^{-1}g'$ lies in $H \cap K$. When is the cell in the row of $aH$ and the column of $bK$ empty?
 +++
 Something stands in it if $ah = bk$ for some $h$ in $H$ and $k$ in $K$. Then $a^{-1}b = hk^{-1}$, which lies in $HK$. One can go back the same way. So the cell is empty exactly when $a^{-1}b$ does not lie in $HK$.
 :::
+
+So a cell that is not empty holds exactly one coset of $H \cap K$. There cannot be more of these cosets than cells, and this is the bound.
 
 ::check check-05
 
@@ -154,7 +156,7 @@ In $\mathbb{Z}$ let $H = K = \lbrace 0 \rbrace$. The table has a row and a colum
 
 - In a proof about sizes, find the part that matches things. It often holds where nothing can be counted.
 - "As many" gives "all" only for finite sets. In an infinite group look at the map itself, and ask what it misses.
-- In an infinite group measure subgroups from above. Two of finite index always share a third one.
+- In an infinite group measure subgroups from above. If two have finite index, so has what they share.
 
 ## Problems
 

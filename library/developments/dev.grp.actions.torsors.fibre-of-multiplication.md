@@ -30,9 +30,11 @@ Begin with $g = e$. The ways to write $e$ are the pairs $(x, x^{-1})$ with $x$ i
 The product of $(x, x^{-1})$ and $(y, y^{-1})$ is $(xy, x^{-1}y^{-1})$. This is a way to write $e$ only if $x^{-1}y^{-1}$ is the inverse of $xy$, and that is $y^{-1}x^{-1}$. So $x$ and $y$ have to commute.
 :::
 
-It is the same over every other $g$.
+It is the same [over every other $g$][^over].
 
-:::atom grp.actions.product-fibre-is-a-coset-iff-abelian-overlap | Usually not a coset
+[^over]: Fix one way $(h, k)$. All others are $(h, k)$ times a pair $(x, k^{-1}x^{-1}k)$. If $F_g$ is a coset, these pairs form a subgroup. The product of the pairs for $x$ and for $y$ is $(xy, k^{-1}x^{-1}y^{-1}k)$, and it is such a pair exactly when $xy = yx$.
+
+:::atom grp.actions.product-fibre-is-a-coset-iff-abelian-overlap | When the fibre is a coset
 The set $F_g$ is a coset of some subgroup of $H \times K$ exactly when $H \cap K$ is abelian.
 :::
 
@@ -46,7 +48,7 @@ Do these moves form an action of the group $H \cap K$? If $y$ moves first and th
 
 ::check check-02
 
-So let $x$ carry $(h, k)$ to $(hx^{-1}, xk)$. From any way one can get to any other by such a move, and [only one move will do][^one]. This is what was hidden behind the labels, and it has a name.
+The first rule puts them together in the wrong order. So we write the inverse on the other side, and let $x$ carry $(h, k)$ to $(hx^{-1}, xk)$. From any way one can get to any other by such a move, and [only one move will do][^one]. This is what was hidden behind the labels, and it has a name.
 
 [^one]: To get from $(h, k)$ to $(h', k')$ one needs $hx^{-1} = h'$, and so $x = h'^{-1}h$. Since $hk = h'k'$, this lies in both $H$ and $K$, and it takes $k$ to $k'$ as well.
 
@@ -70,7 +72,7 @@ The simplest torsor is a group $G$ itself. Forget how its elements are multiplie
 
 Two points of a torsor cannot be multiplied. But they have a *difference*. Write $\delta(y, x)$ for the one element of $G$ that carries $x$ to $y$. It is not a point of $X$. It is an element of the group.
 
-You know this from time. Two moments cannot be added. What would three o'clock plus five o'clock be? But from one moment to another there passes a certain time, and such lengths of time can be added. They form a group, and the moments are a torsor for it.
+You know this from time. Two moments cannot be added. What would three o'clock plus five o'clock be? But from one moment to another there passes a certain time, forwards or backwards, and such times can be added. They form a group, and the moments are a torsor for it.
 
 :::atom grp.actions.torsor-difference-laws | How differences are combined
 Go from $x$ to $y$, and then from $y$ to $z$:
@@ -83,7 +85,7 @@ Go back: $\delta(x, y) = \delta(y, x)^{-1}$.
 To give each moment a number one must first say which is zero. In the same way, choose a point $x_0$ of a torsor $X$. Then every point is $g \cdot x_0$ for exactly one $g$. Call this $g$ the *coordinate* of the point. The [chosen point is the origin][^origin], and it has the coordinate $e$. What becomes of the coordinates if someone else chooses another origin?
 
 [^origin]: ![origin]
-  The same points, moved about by the integers. Above, the coordinates from one origin, and below, from another. They differ by the same number everywhere.
+  The same points, moved about by the integers. The two filled ones are the origins. Above, the coordinates from one origin, and below, from another. They differ by the same number everywhere.
 
 ::check check-05
 
@@ -106,16 +108,16 @@ Let a group act on some set, and let $h$ carry $x$ to $y$. All the elements that
 
 ::check check-07
 
-So these elements form a torsor, even for two groups at once: one moves before going, the other after arriving.
+So the elements that carry $x$ to $y$ form a torsor for $G_y$, which moves them by $g \mapsto ag$. They form one for $G_x$ as well, by $g \mapsto gb^{-1}$. One group moves after arriving, the other before setting out.
 
 :::atom grp.actions.eg-linear-equation-as-a-torsor | The solutions of a linear equation
-Let $T$ be a linear map and let $b$ be one of its values. The solutions of $T(v) = b$ form a torsor for the vectors $u$ with $T(u) = 0$, which move the solutions by addition.
+Let $f$ be a linear map and let $b$ be one of its values. The solutions of $f(v) = b$ form a torsor for the vectors $u$ with $f(u) = 0$, which move the solutions by addition.
 
 For $x + y = 1$ in the real plane, both $(0, 1)$ and $(1, 0)$ can be taken as origin [on the line of solutions][^line].
 :::
 
 [^line]: ![line]
-  The solutions of $x + y = 1$ do not contain $0$. The solutions of $x + y = 0$ do, and they move the others along.
+  The solutions of $x + y = 1$ do not contain $0$. Those of $x + y = 0$, on the broken line, do. Added to a solution, they move it along its line.
 
 To find a particular solution is to choose an origin. No solution is more particular than another.
 
@@ -127,11 +129,11 @@ $$g \cdot (v_1, \dots, v_n) = (gv_1, \dots, gv_n) .$$
 For any two ordered bases there is exactly one $g$ that carries the first to the second. So the ordered bases form a torsor for $GL_n(F)$.
 :::
 
-In $F^n$ there is a basis that everyone would take as origin. That is because $F^n$ is made of lists of numbers. The action knows nothing of it.
+In $F^n$ there is a basis that everyone would take as origin. That is because $F^n$ is made of lists of numbers. The action does not single this basis out.
 
 ## An origin in every fibre
 
-The set $F_g$ was never alone. There is one for every $g$ in $HK$, and the same group $H \cap K$ moves them all.
+We began with the ways to write one element $g$ of $HK$. But every element of $HK$ has its own set $F_g$, and the same group $H \cap K$ moves them all.
 
 :::atom grp.actions.family-of-torsors | A family of torsors
 Let $p \colon E \to B$ be a map that reaches every point of $B$, and let a group $D$ act on $E$. If each fibre of $p$ is a torsor for $D$ by this action, one speaks of a *family of $D$-torsors* over $B$.
@@ -139,7 +141,7 @@ Let $p \colon E \to B$ be a map that reaches every point of $B$, and let a group
 A *section* is a map $s \colon B \to E$ that chooses one point in each fibre: $p(s(b)) = b$.
 :::
 
-This is why fibres can be alike. They are torsors for one group. The cosets of $H$ are such a family, and so are the elements of a group, sorted by where they carry a point. If everything is finite, it follows that $|E| = |B| \cdot |D|$.
+This is why fibres can be alike. They are torsors for one group. If $H$ is a subgroup of $G$, let $x$ in $H$ move the elements of $G$ by $g \mapsto gx^{-1}$. This cuts $G$ into the left cosets of $H$, and each is a torsor for $H$. If everything is finite, it follows that $|E| = |B| \cdot |D|$.
 
 It is tempting to say more, that $E$ is the set of pairs $B \times D$. But to turn one fibre into $D$ we need an origin in it. To do it for all of them, we need a section.
 
@@ -164,11 +166,11 @@ The second statement is the change of origin, made in each fibre separately. For
 
 ::check check-09
 
-Look once more at the second statement. Two sections have a difference, and it is a function from $B$ to $D$. Such functions can be multiplied value by value, so they form a group. The sections, as soon as there is one, are a torsor for it. We wanted to choose an origin in every fibre, and among the ways to do this there is again no first one.
+The sections are themselves alike in the way we began with. Two sections have a difference, and it is a function from $B$ to $D$. Such functions can be multiplied value by value, so they form a group. The sections, as soon as there is one, are a torsor for it. We wanted to choose an origin in every fibre, and among the ways to do this there is again no first one.
 
 ## What to take with you
 
-- If a set looks the same from each of its points, do not ask which point is the identity. Ask what moves them.
+- A group without its identity is a set of points and a group that moves them, with exactly one move from any point to any other. When no point is the first, ask what moves them.
 - In a torsor, differences come first. A position is a difference from an origin, and somebody has chosen the origin.
 - When someone says "choose a representative" or "take a particular solution", ask what changes if the choice does.
 

@@ -3,6 +3,8 @@ kind: proof
 cluster: polynomial-modules
 status: draft
 proves: mod.operator.structure
+title: The laws of a module leave only the variable free
+gist: Constants act as given and the variable by the operator, and the laws of a module decide the rest.
 body: |-
   *Idea.* Every polynomial is built from constants and $t$ by sums and products. If constants act as the given scalars, then the only free choice is how $t$ acts. The module laws turn that choice into the formula $\sum_i a_i T^i(v)$. What remains is to check that the formula does obey the laws, and the one that needs an argument is the law for products.
 
@@ -30,6 +32,8 @@ body: |-
 
   *Step 6: the zero module.* If $M = 0$, the only map $M \to M$ is the zero map, and it is an operator. By part 3 there is also exactly one compatible structure. If $R$ is the zero ring, then $1 = 0$ in $R$ and $v = 1v = 0v = 0$ for every $v \in M$. $\blacksquare$
 
+  *Remarks*
+
   *Where the hypotheses enter.* Linearity of $T$ over $R$ is what makes the law for products hold in step 2, and step 3 shows that it cannot be dropped: in a compatible structure $t$ always acts by an $R$-linear map. The reason is that $t$ commutes with constants. Nothing here needs two coefficients to commute. The module need not be free.
 
   *The printed argument.* Aluffi takes $R$ commutative. He reads a compatible structure as a homomorphism of $R$-algebras from $R[t]$ to $\operatorname{End}_R(M)$, and the universal property of $R[t]$ says that such a homomorphism is given by the image of $t$. He then describes the same correspondence by the formula, without writing out the law for products. The proof above follows this second description and supplies that law, so it does not use the universal property.
@@ -46,24 +50,25 @@ references:
 requires:
 - atom: mod.operator.action
   capability: apply
-  reason: Use the formula for the action and the product in R[t] in steps 1 and 2, and compatibility in steps 3 and 4.
+  reason: Use the formula for the action and the product in R[t] in steps 1 and 2, and compatibility in steps 3
+    and 4.
 - atom: mod.balance.linear
   capability: apply
   reason: Use the module laws over R and over R[t], and linearity of T and of its powers.
 lean:
   path: lean/Arche/Lessons/Modules/PolynomialAction.lean
   declaration: Arche.Lessons.Modules.PolynomialAction.structure_all
-  scope: >-
-    The full statement, for every left module over any ring with 1, with independent universes for R and M.
-    Step 1 is the lemmas act_add_right to act_indeterminate, step 2 is act_terms, act_mul and operatorModule,
-    and step 3 is indeterminate. Step 4 is indeterminate_pow, term and determined. Step 5 is
-    indeterminate_operatorModule and operatorModule_indeterminate, the two composites of part 3, and
-    correspondence joins the two maps. Step 6 is zero_module and zero_ring. That M_T is a module over R[t] is the
-    type of operatorModule, and that v ↦ tv is R-linear is the type of indeterminate. A compatible structure is
-    the structure Compatible, whose field constant is the condition on constant polynomials.
+  scope: The full statement, for every left module over any ring with 1, with independent universes for R and M.
+    Step 1 is the lemmas act_add_right to act_indeterminate, step 2 is act_terms, act_mul and operatorModule, and
+    step 3 is indeterminate. Step 4 is indeterminate_pow, term and determined. Step 5 is indeterminate_operatorModule
+    and operatorModule_indeterminate, the two composites of part 3, and correspondence joins the two maps. Step
+    6 is zero_module and zero_ring. That M_T is a module over R[t] is the type of operatorModule, and that v ↦ tv
+    is R-linear is the type of indeterminate. A compatible structure is the structure Compatible, whose field constant
+    is the condition on constant polynomials.
 steps:
 - id: laws
-  output: The rule is additive in p and in v, (a tⁿ)v = a Tⁿ(v), constants act as the given scalars, 1v = v and tv = T(v).
+  output: The rule is additive in p and in v, (a tⁿ)v = a Tⁿ(v), constants act as the given scalars, 1v = v and
+    tv = T(v).
 - id: products
   output: p(qv) = (pq)v for all polynomials p and q, so M_T is a compatible R[t]-module.
   after:
@@ -83,3 +88,6 @@ steps:
   output: If M = 0 there is one operator and one compatible structure. If R = 0 then M = 0.
   after:
   - trips
+parts:
+- id: remarks
+  title: Remarks

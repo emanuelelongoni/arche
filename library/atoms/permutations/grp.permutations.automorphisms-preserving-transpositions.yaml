@@ -36,8 +36,10 @@ relations:
     2; the theorem then gives that every automorphism of S_3 is inner.
 lean:
   path: lean/Arche/Lessons/Permutations/AutOfSn.lean
-  declaration: Arche.Lessons.Permutations.AutOfSn.preservingTranspositionsIsUniquelyInner
-  scope: 'For every automorphism of Perm (Fin n) carrying swaps to swaps: preservingTranspositionsIsInner gives
-    a conjugating permutation for every n, including n = 0, and this declaration gives existence and uniqueness
-    for n at least 3. The description of the permutation by the common point of the image star is used in the formal
-    proof and is not part of the formal conclusion. The formal proof follows the proof by the star of transpositions.'
+  declaration: Arche.Lessons.Permutations.AutOfSn.starOfTranspositions
+  scope: 'For every n, including n = 0, and every automorphism phi of Perm (Fin n) that carries swaps to swaps: there
+    is a permutation σ such that phi is conjugation by σ and phi (swap a b) = swap (σ a) (σ b) for all a and
+    b, and for n at least 3 this σ is the only permutation such that phi is conjugation by it. The
+    description of σ in the statement is the swap formula with a = 0, since the points 1, ..., n of the text
+    are 0, ..., n - 1 in Fin n: the images of the swaps through 0 all move σ 0, and the other point moved is
+    σ i. The formal proof follows the proof by the star of transpositions.'

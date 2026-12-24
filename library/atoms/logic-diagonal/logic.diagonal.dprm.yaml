@@ -1,0 +1,24 @@
+id: logic.diagonal.dprm
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Diophantine sets are exactly the listable sets
+gist: Every set of numbers that a program can list is the set of values of a parameter for which a polynomial equation
+  has a solution in natural numbers.
+body: |-
+  A set $S\subseteq\mathbb N$ is *Diophantine* if there are $k\ge0$ and a polynomial $p(x,y_1,\ldots,y_k)$ with integer coefficients such that
+  $$x\in S\iff p(x,y_1,\ldots,y_k)=0\ \text{ for some }y_1,\ldots,y_k\in\mathbb N.$$
+
+  (Davis, Putnam, Robinson, Matiyasevich; quoted) A set $S\subseteq\mathbb N$ is Diophantine if and only if it is listable.
+
+  The direction from Diophantine to listable is easy and is proved in [[logic.diagonal.hilbert-tenth]]. The other direction is hard. Davis, Putnam and Robinson reduced it to finding one Diophantine relation that grows exponentially, and Matiyasevich found it in 1970, using the solutions of the equation $x^2-(a^2-1)y^2=1$ of Pell's type, as in [[nt.approx.pell-all]]: the relation $y=2^x$, or equivalently the relation between $n$ and the $n$-th solution, is Diophantine.
+
+  For example the set of the composite numbers is Diophantine: $x$ is composite exactly if $x=(y_1+2)(y_2+2)$ for some $y_1,y_2\in\mathbb N$. That the primes are Diophantine too is a consequence of the theorem, and explicit polynomials whose positive values are exactly the primes have been written down.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.listable
+  capability: read
+  reason: Know listable sets.

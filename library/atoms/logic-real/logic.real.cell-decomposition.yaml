@@ -1,0 +1,32 @@
+id: logic.real.cell-decomposition
+kind: statement
+cluster: logic-real
+status: draft
+title: Semialgebraic sets are finite unions of cells
+gist: Every set described by polynomial equations and inequalities splits into finitely many pieces, each a graph
+  or a band over a piece of one dimension less.
+body: |-
+  A set $S\subseteq\mathbb R^n$ is *semialgebraic* if it is a finite union of sets of the form $\{x:p(x)=0,\ q_1(x)>0,\ldots,q_k(x)>0\}$ with real polynomials $p,q_1,\ldots,q_k$. A function between semialgebraic sets is semialgebraic if its graph is.
+
+  *Cells* are defined by induction on $n$. In $\mathbb R^1$ the cells are the points and the open intervals, which may be unbounded. Let $C\subseteq\mathbb R^n$ be a cell. Then the following are cells in $\mathbb R^{n+1}$:
+
+  (1) the graph $\{(x,f(x)):x\in C\}$ of a continuous semialgebraic $f:C\to\mathbb R$;
+
+  (2) the *band* $\{(x,y):x\in C,\ f(x)<y<g(x)\}$, where $f$ is a continuous semialgebraic function or the constant $-\infty$, $g$ is one or the constant $+\infty$, and $f<g$ on $C$.
+
+  A *cell decomposition* of $\mathbb R^n$ is a finite partition into cells such that the projections of the cells to $\mathbb R^{n-1}$ form a cell decomposition of $\mathbb R^{n-1}$, for $n\ge2$.
+
+  (Collins, and Łojasiewicz before him; quoted) For finitely many semialgebraic sets $S_1,\ldots,S_m\subseteq\mathbb R^n$ there is a cell decomposition of $\mathbb R^n$ such that each $S_i$ is a union of some of its cells.
+
+  The proof follows the case $n=1$ in [[logic.real.semialgebraic]]: one decomposes $\mathbb R^{n-1}$ so that over each cell the polynomials that describe the sets have a constant number of real roots in the last variable, which then depend continuously on the point. Collins turned this into an algorithm. It is not proved in this library. A consequence is proved in [[logic.real.components]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.real.semialgebraic
+  capability: read
+  reason: Know the case of one dimension.
+- atom: logic.real.elimination
+  capability: read
+  reason: Know that projections of semialgebraic sets are semialgebraic.

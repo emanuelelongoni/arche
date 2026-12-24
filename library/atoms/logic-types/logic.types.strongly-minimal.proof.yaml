@@ -1,0 +1,104 @@
+id: logic.types.strongly-minimal.proof
+kind: proof
+cluster: logic-types
+status: draft
+title: The algebraic closure is a dimension
+gist: A uniform bound on finite definable sets gives the exchange law, and then a bijection of bases extends, one
+  algebraic element at a time, to an isomorphism.
+body: |-
+  *The idea*
+
+  In a vector space the span has the exchange property, every space has a basis, and two spaces with bases of the same size are isomorphic. Strong minimality makes the algebraic closure behave like the span. The only formula that an element outside the closure of $A$ can satisfy over $A$ are the cofinite ones, so such elements all look alike.
+
+  *The argument*
+
+  All models of $T$ are infinite, because $T$ is complete and has an infinite model. We write $\exists^{>n}x\,\varphi$ for the formula saying that more than $n$ elements satisfy $\varphi$, and $\exists^{=n}x\,\varphi$ similarly.
+
+  *Step 1.* For each formula $\varphi(x,\bar y)$ there is $n_\varphi$ such that in every model $M$ and for all $\bar b$ in $M$ either $|\varphi(M,\bar b)|\le n_\varphi$ or $\varphi(M,\bar b)$ is infinite. Suppose not. Then for each $n$ there are $M_n$ and $\bar b_n$ with $n<|\varphi(M_n,\bar b_n)|<\infty$. Add new constants $\bar c$. Every finite part of $T\cup\{\exists^{>n}x\,\varphi(x,\bar c),\ \exists^{>n}x\,\neg\varphi(x,\bar c):n\in\mathbb N\}$ holds in some $M_N$ with $\bar c=\bar b_N$, because there $\varphi$ has more than $N$ and finitely many solutions, and its complement is infinite. By [[logic.models.compactness]] there is a model in which $\varphi(x,\bar c)$ is infinite and coinfinite. This contradicts strong minimality. So "$\varphi(M,\bar b)$ is infinite" holds exactly if $M\models\exists^{>n_\varphi}x\,\varphi(x,\bar b)$.
+
+  *Step 2.* $A\subseteq\operatorname{acl}(A)$, and $C\subseteq\operatorname{acl}(A)$ implies $\operatorname{acl}(C)\subseteq\operatorname{acl}(A)$. The first holds with the formula $x=a$. Let $b\in\operatorname{acl}(C)$, witnessed by $\psi(x,\bar c)$ with exactly $k$ solutions, and let each $c_i$ satisfy a formula $\varphi_i(y,\bar a)$ over $A$ with finitely many solutions. The formula
+  $$\chi(x,\bar a)=\exists\bar y\Bigl(\textstyle\bigwedge_i\varphi_i(y_i,\bar a)\wedge\psi(x,\bar y)\wedge\exists^{=k}x'\,\psi(x',\bar y)\Bigr)$$
+  holds for $b$, and its solutions lie in the union of the solution sets of $\psi(x,\bar y)$ for the finitely many choices of $\bar y$, each of size $k$. So $b\in\operatorname{acl}(A)$.
+
+  *Step 3.* Part (a) holds. Let $a$ satisfy $\varphi(x,b,\bar a)$ with $\bar a$ from $A$ and exactly $k$ solutions. Let $\psi(y,x,\bar z)$ be $\varphi(x,y,\bar z)\wedge\exists^{=k}x'\,\varphi(x',y,\bar z)$, so $M\models\psi(b,a,\bar a)$. Suppose $b\notin\operatorname{acl}(A\cup\{a\})$. Then $\psi(M,a,\bar a)$ is infinite. Let $n=n_\psi$ from the first step, with $y$ as the variable. The formula $\theta(x,\bar a)=\exists^{>n}y\,\psi(y,x,\bar a)$ holds for $a$, and $a\notin\operatorname{acl}(A)$, so $\theta(M,\bar a)$ is infinite. Choose $k+1$ different elements $a_0,\ldots,a_k$ of it. Each $\psi(M,a_i,\bar a)$ is infinite, so its complement is finite. As $M$ is infinite, there is $b'$ in all of them. Then $\varphi(x,b',\bar a)$ has exactly $k$ solutions and is satisfied by the $k+1$ elements $a_i$. This is impossible.
+
+  *Step 4.* $M$ has an independent $B$ with $\operatorname{acl}(B)=M$. A set is independent if each of its finite subsets is, because a formula has finitely many parameters. So the union of a chain of independent sets is independent, and by Zorn's lemma there is a maximal independent set $B$. Let $b\notin\operatorname{acl}(B)$. Then $B\cup\{b\}$ is independent: $b\notin\operatorname{acl}(B)$, and if some $a\in B$ were in $\operatorname{acl}((B\setminus\{a\})\cup\{b\})$, then by (a), as $a\notin\operatorname{acl}(B\setminus\{a\})$, we would get $b\in\operatorname{acl}(B)$. This contradicts maximality. So $\operatorname{acl}(B)=M$.
+
+  *Step 5.* If $M$ is uncountable and $\operatorname{acl}(B)=M$, then $|B|=|M|$. There are at most $|B|+\aleph_0$ formulas with parameters from $B$, as the language is countable, and each with finitely many solutions contributes finitely many elements. So $|M|\le|B|+\aleph_0$, and as $M$ is uncountable, $|M|\le|B|\le|M|$.
+
+  *Step 6.* Let $M,N$ be models with independent sets $B\subseteq M$ and $B'\subseteq N$, and $f:B\to B'$ a bijection; then $M\models\varphi(\bar b)\iff N\models\varphi(f\bar b)$ for all formulas $\varphi$ and all tuples $\bar b$ of different elements of $B$. Use induction on the length of $\bar b$. For length $0$ this says that $M$ and $N$ satisfy the same sentences, which holds as $T$ is complete. Let $\bar b=(\bar c,a)$. Since $a\notin\operatorname{acl}(\bar c)$, it does not lie in a finite set $\varphi(M,\bar c)$, and it lies in every cofinite one. So $M\models\varphi(\bar c,a)$ exactly if $\varphi(\bar c,M)$ is infinite, that is, exactly if $M\models\exists^{>n}x\,\varphi(\bar c,x)$ with $n$ from the first step. By induction this is equivalent to $N\models\exists^{>n}x\,\varphi(f\bar c,x)$, and in the same way, as $f(a)\notin\operatorname{acl}(f\bar c)$, to $N\models\varphi(f\bar c,f(a))$.
+
+  *Step 7.* Let $g$ be a map from $C\subseteq M$ to $N$ that keeps all formulas with parameters, and $c\in\operatorname{acl}(C)\setminus C$; then $g$ extends to $C\cup\{c\}$ with the same property. Choose a formula $\varphi(x,\bar c)$ over $C$ that holds for $c$ with the least possible number $k$ of solutions. Then $N\models\exists^{=k}x\,\varphi(x,g\bar c)$. Choose a solution $d$ in $N$ and put $g(c)=d$. Let $\psi(x,\bar c')$ hold for $c$. Then $\varphi\wedge\psi$ holds for $c$ and has at most $k$ solutions, so by minimality exactly $k$. Hence $M\models\forall x(\varphi(x,\bar c)\to\psi(x,\bar c'))$, and the same holds in $N$ for $g\bar c,g\bar c'$. So $N\models\psi(d,g\bar c')$. Applying this to $\neg\psi$ gives the converse.
+
+  *Step 8.* Part (b) and (c) hold. Part (b) consists of the fourth and fifth steps. For (c) let $M$ and $N$ have $\kappa$ elements, $\kappa$ uncountable. By (b) they have independent sets $B$ and $B'$ with $\operatorname{acl}(B)=M$, $\operatorname{acl}(B')=N$ and $|B|=|B'|=\kappa$. Let $f:B\to B'$ be a bijection. By the sixth step it keeps all formulas. Among the maps from subsets of $M$ to $N$ that extend $f$ and keep all formulas, a maximal one $g$ exists by Zorn's lemma, since the union of a chain of such maps is one. By the seventh step its domain $C$ satisfies $\operatorname{acl}(C)=C$, and so $C=M$ by the second step. The map $g$ is injective, since it keeps $x\ne y$. Its image contains $B'$ and is algebraically closed in $N$: if $d$ is one of the $k$ solutions of $\varphi(x,g\bar c)$, then $\varphi(x,\bar c)$ has $k$ solutions in $M$, and their $k$ different images are all the solutions in $N$. So the image is $\operatorname{acl}(B')=N$, and $g$ is an isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.types.strongly-minimal
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Find a uniform bound for the finite sets defined by one formula.
+- atom: logic.models.structure
+  capability: apply
+  reason: Transfer sentences with parameters through a map that keeps all formulas.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each formula $\varphi(x,\bar y)$ there is $n_\varphi$ such that in every model $M$ and for all $\bar
+    b$ in $M$ either $|\varphi(M,\bar b)|\le n_\varphi$ or $\varphi(M,\bar b)$ is infinite.
+  title: A uniform bound ;
+- id: s2
+  output: $A\subseteq\operatorname{acl}(A)$, and $C\subseteq\operatorname{acl}(A)$ implies $\operatorname{acl}(C)\subseteq\operatorname{acl}(A)$.
+  title: The closure of the closure ;
+- id: s3
+  output: Part (a) holds.
+  title: Exchange
+  after:
+  - s1
+- id: s4
+  output: $M$ has an independent $B$ with $\operatorname{acl}(B)=M$.
+  title: A basis
+  after:
+  - s3
+- id: s5
+  output: If $M$ is uncountable and $\operatorname{acl}(B)=M$, then $|B|=|M|$.
+  title: The size of a basis ;
+- id: s6
+  output: Let $M,N$ be models with independent sets $B\subseteq M$ and $B'\subseteq N$, and $f:B\to B'$ a bijection;
+    then $M\models\varphi(\bar b)\iff N\models\varphi(f\bar b)$ for all formulas $\varphi$ and all tuples $\bar
+    b$ of different elements of $B$.
+  title: Bases give elementary maps
+  after:
+  - s1
+- id: s7
+  output: Let $g$ be a map from $C\subseteq M$ to $N$ that keeps all formulas with parameters, and $c\in\operatorname{acl}(C)\setminus
+    C$; then $g$ extends to $C\cup\{c\}$ with the same property.
+  title: Adding an algebraic element ;
+- id: s8
+  output: Part (b) and (c) hold.
+  title: An isomorphism
+  after:
+  - s4
+  - s5
+  - s6
+  - s7
+hypotheses:
+- hypothesis: T is strongly minimal
+  used_in:
+  - s1
+  - s3
+  - s6
+- hypothesis: the language is countable
+  used_in:
+  - s5
+- hypothesis: T is complete with infinite models
+  used_in:
+  - s1
+  - s3
+  - s6

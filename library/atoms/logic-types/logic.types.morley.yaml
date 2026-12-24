@@ -1,0 +1,26 @@
+id: logic.types.morley
+kind: statement
+cluster: logic-types
+status: draft
+title: Morley's categoricity theorem
+gist: A theory in a countable language that has one model up to isomorphism in one uncountable size has one in every
+  uncountable size.
+body: |-
+  Let $L$ be a countable language and $T$ a complete $L$-theory with infinite models. For a cardinal $\kappa$ call $T$ *$\kappa$-categorical* if any two models of $T$ with $\kappa$ elements are isomorphic.
+
+  (Morley, 1965; quoted) If $T$ is $\kappa$-categorical for one uncountable $\kappa$, then it is $\kappa$-categorical for every uncountable $\kappa$.
+
+  The countable case behaves differently: the theory of algebraically closed fields of characteristic $0$ is categorical in every uncountable cardinal but has countably many countable models, one for each transcendence degree, and the theory of dense orders without ends is $\aleph_0$-categorical but not categorical in any uncountable cardinal. Baldwin and Lachlan showed, and this too is quoted, that an uncountably categorical theory has either one or countably many countable models up to isomorphism.
+
+  The special case of strongly minimal theories is proved in [[logic.types.strongly-minimal]]. Morley's proof reduces the general case to a strongly minimal set inside a model and is not given here.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.types.ryll-nardzewski
+  capability: read
+  reason: Compare with the countable case, where categoricity is a different condition.
+- atom: logic.models.lowenheim-skolem
+  capability: read
+  reason: Know that a theory with an infinite model has models of every infinite size.

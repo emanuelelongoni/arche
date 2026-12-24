@@ -1,0 +1,38 @@
+id: logic.forcing.ctm
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Forcing over a countable transitive model
+gist: A generic filter added to a countable model of set theory gives a larger model whose truths are decided by
+  the conditions in the filter, and in which the continuum can be large.
+body: |-
+  Let $M$ be a countable transitive set such that $(M,\in)$ is a model of ZFC, and let $P\in M$ be a partially ordered set. A filter $G\subseteq P$ is *generic over $M$* if it meets every dense subset of $P$ that belongs to $M$. As $M$ is countable, for every $p\in P$ such a $G$ with $p\in G$ exists by [[logic.forcing.dense]].
+
+  (Cohen, 1963; quoted) There is a countable transitive model $M[G]$ of ZFC with $M\subseteq M[G]$ and $G\in M[G]$, with the same ordinals as $M$, which is the least such model. Each element of $M[G]$ is the value $\tau^G$ of a *name* $\tau\in M$. For formulas $\varphi$ of set theory a relation $p\Vdash\varphi(\tau_1,\ldots,\tau_n)$ is defined in $M$ such that:
+
+  (a) (*Truth*) $M[G]\models\varphi(\tau_1^G,\ldots,\tau_n^G)$ if and only if some $p\in G$ forces $\varphi(\tau_1,\ldots,\tau_n)$.
+
+  (b) (*Definability*) for each $\varphi$ the relation $p\Vdash\varphi(\tau_1,\ldots,\tau_n)$ of $p,\tau_1,\ldots,\tau_n$ is defined by a formula in $M$.
+
+  (c) Let $\omega_2$ be computed in $M$ and $P=\operatorname{Fn}(\omega_2\times\omega,\{0,1\})$. Then $P$ satisfies the countable chain condition in $M$ by [[logic.forcing.ccc]], so $M$ and $M[G]$ have the same cardinals, and $\bigcup G$ is a function that gives $\aleph_2$ different subsets of $\omega$. So $M[G]$ satisfies $2^{\aleph_0}\ge\aleph_2$, the failure of the continuum hypothesis.
+
+  *What follows and what needs care*
+
+  From (c): if ZFC is consistent, so is ZFC with $2^{\aleph_0}>\aleph_1$. Since ZFC cannot prove that it has a countable transitive model, the proof of this consistency is arranged otherwise: a contradiction would use finitely many axioms, and by the reflection principle and the theorem of Löwenheim and Skolem there is a countable transitive model of any finitely many axioms, to which the construction is applied. Nothing in this atom is proved in this library; its propositional shadow is [[logic.forcing.truth]].
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.truth
+  capability: read
+  reason: Compare with forcing for propositional formulas.
+- atom: logic.forcing.dense
+  capability: read
+  reason: Know that countably many dense sets can be met by one filter.
+- atom: logic.forcing.ccc
+  capability: read
+  reason: Know the countable chain condition for finite partial functions.
+parts:
+- id: what-follows-and-what-needs-care
+  title: What follows and what needs care

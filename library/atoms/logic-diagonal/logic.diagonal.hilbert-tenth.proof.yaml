@@ -1,0 +1,59 @@
+id: logic.diagonal.hilbert-tenth.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Search, and the four squares
+gist: A solution can be searched for, and an undecidable listable set gives an equation that no program can settle;
+  natural numbers are sums of four squares.
+body: |-
+  *The idea*
+
+  A program can try all $y$ one after another, but it cannot know when to stop.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Code the tuples $(y_1,\ldots,y_k)$ by numbers $t$ with a computable bijection $\mathbb N\to\mathbb N^k$. The set $R$ of the pairs $(x,t)$ for which $p(x,y)=0$, where $y$ is the tuple coded by $t$, is decidable: one computes the value. And $x\in S$ exactly if $(x,t)\in R$ for some $t$. By [[logic.diagonal.listable]] (b) $S$ is listable.
+
+  *Step 2.* Part (b) holds. Let $K$ be the set of [[logic.diagonal.halting-listable]]. It is listable and not decidable. By [[logic.diagonal.dprm]] there is a polynomial $p$ with $x\in K$ exactly if $p(x,y)=0$ for some $y\in\mathbb N^k$.
+
+  *Step 3.* Part (c) holds. Suppose a program decided it. For $x\in\mathbb N$ let $q_x$ be the polynomial in $4k$ variables $z_{ij}$ obtained from $p(x,y)$ by putting $y_i=z_{i1}^2+z_{i2}^2+z_{i3}^2+z_{i4}^2$. Its coefficients are computed from $x$. By [[nt.squares.four-squares]] every natural number is a sum of four squares of integers, and such a sum is a natural number. So $q_x$ has an integer zero exactly if $p(x,y)=0$ has a solution in natural numbers, that is, exactly if $x\in K$. The program would decide $K$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.hilbert-tenth
+requires:
+- atom: logic.diagonal.listable
+  capability: apply
+  reason: Recognise a set given by a search through a decidable relation.
+- atom: logic.diagonal.dprm
+  capability: apply
+  reason: Turn a listable set into a polynomial equation.
+- atom: logic.diagonal.halting-listable
+  capability: apply
+  reason: Use a listable set that is not decidable.
+- atom: nt.squares.four-squares
+  capability: apply
+  reason: Replace natural unknowns by sums of four squares of integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Diophantine sets are listable ;
+- id: s2
+  output: Part (b) holds.
+  title: An undecidable equation ;
+- id: s3
+  output: Part (c) holds.
+  title: Integer solutions
+  after:
+  - s2
+hypotheses:
+- hypothesis: the theorem of Davis, Putnam, Robinson and Matiyasevich
+  used_in:
+  - s2
+  - s3

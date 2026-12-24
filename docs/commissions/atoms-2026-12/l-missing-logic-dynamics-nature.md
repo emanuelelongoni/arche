@@ -24,3 +24,14 @@ The design of the levels 1 to 6 (pull request 1169) lists 187 atoms that its rea
 | Dani's correspondence | `geo.lattice.dani` |
 | Siegel's linearisation theorem | `ana.conformal.siegel` (quoted) |
 | The theorem of Kolmogorov, Arnold and Moser | `geo.mechanics.kam` (quoted) |
+| Morley's theorem, with the proof for strongly minimal theories | `logic.types.morley` (quoted), `logic.types.strongly-minimal` (proved) |
+| Cell decomposition and the number of components | `logic.real.cell-decomposition` (quoted), `logic.real.components` (proved) |
+| Dependent types | `logic.lambda.dependent-types` |
+| What the Lean kernel checks | `logic.lambda.lean-kernel` |
+| Gentzen's consistency proof | `logic.proof-theory.gentzen` (parts (a) and (b) quoted, (c) proved) |
+| Goodstein's theorem is not provable in Peano arithmetic | `logic.sets.goodstein-hardy` (proved), `logic.sets.goodstein-unprovable` (proved from two quoted theorems) |
+| Gödel's second incompleteness theorem | `logic.diagonal.second-incompleteness` (proved from Löb's abstract theorem; the derivability conditions are quoted) |
+| Diophantine sets are listable sets | `logic.diagonal.dprm` (quoted), `logic.diagonal.hilbert-tenth` (proved from it) |
+| Post's correspondence problem, with two reductions | `logic.diagonal.post`, `logic.diagonal.post-reductions` |
+| Forcing over a countable transitive model | `logic.forcing.ctm` (quoted) |
+| The constructible universe | `logic.sets.constructible` (quoted) |

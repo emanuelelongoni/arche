@@ -1,0 +1,55 @@
+id: logic.diagonal.second-incompleteness.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Löb's theorem for the sentence false
+gist: Arithmetic with its provability predicate satisfies the abstract conditions of Löb's theorem, and consistency
+  is the case of the false sentence.
+body: |-
+  *The idea*
+
+  All the work is in the abstract theorem. What remains is to check that arithmetic fits it.
+
+  *The argument*
+
+  *Step 1.* The theorems of $T$ with $\Box$ satisfy the assumptions of [[logic.modal.loeb]]. The theorems contain all tautologies built with $\bot$ and $\to$, since $T$ contains the rules of logic, and they are closed under modus ponens. The conditions (1), (2), (3) there are (D1), (D2), (D3). For a sentence $A$ apply the diagonal lemma to $\varphi(x)=(\operatorname{Prov}_T(x)\to A)$. This gives $G$ with $T\vdash G\leftrightarrow(\Box G\to A)$.
+
+  *Step 2.* Part (a) holds. If $T$ is consistent, then $\bot$ is not a theorem. By [[logic.modal.loeb]] (c) neither is $\neg\Box\bot$, which is $\operatorname{Con}_T$.
+
+  *Step 3.* Part (b) holds. If $T+\neg\operatorname{Con}_T$ were inconsistent, $T$ would prove $\neg\neg\operatorname{Con}_T$ and so $\operatorname{Con}_T$, by the rules of logic. This contradicts (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.second-incompleteness
+requires:
+- atom: logic.modal.loeb
+  capability: apply
+  reason: Apply the abstract theorem of Löb to arithmetic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorems of $T$ with $\Box$ satisfy the assumptions of [[logic.modal.loeb]].
+  title: The assumptions hold ;
+- id: s2
+  output: Part (a) holds.
+  title: Part (a)
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Part (b)
+  after:
+  - s2
+hypotheses:
+- hypothesis: T is consistent
+  used_in:
+  - s2
+  - s3
+- hypothesis: the derivability conditions and the diagonal lemma hold
+  used_in:
+  - s1

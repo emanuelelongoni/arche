@@ -1,0 +1,44 @@
+id: logic.proof-theory.gentzen.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: The measuring ordinal cannot be reached from inside
+gist: If arithmetic proved induction up to epsilon zero, Gentzen's argument would run inside arithmetic and prove
+  its own consistency.
+body: |-
+  *The idea*
+
+  The consistency proof in (a) needs one principle beyond finite combinatorics. Arithmetic has all of finite combinatorics, so it cannot have that principle.
+
+  *The argument*
+
+  *Step 1.* Every theorem of PRA is a theorem of Peano arithmetic. The defining equations of primitive recursive functions are provable in Peano arithmetic for their usual definitions in it, and induction without quantifiers is a case of induction. We quote this translation.
+
+  *Step 2.* Part (c) holds. If Peano arithmetic proved $\mathrm{TI}(\varepsilon_0)$ for formulas without quantifiers, then by (a) and the first step it would prove $\operatorname{Con}_{\mathrm{PA}}$. By [[logic.diagonal.second-incompleteness]] it would then be inconsistent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.proof-theory.gentzen
+requires:
+- atom: logic.diagonal.second-incompleteness
+  capability: apply
+  reason: Rule out that arithmetic proves its own consistency.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every theorem of PRA is a theorem of Peano arithmetic.
+  title: Arithmetic contains the tools ;
+- id: s2
+  output: Part (c) holds.
+  title: The contradiction
+  after:
+  - s1
+hypotheses:
+- hypothesis: Peano arithmetic is consistent
+  used_in:
+  - s2

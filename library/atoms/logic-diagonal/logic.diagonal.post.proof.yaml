@@ -1,0 +1,88 @@
+id: logic.diagonal.post.proof
+kind: proof
+cluster: logic-diagonal
+status: draft
+title: Dominoes that write down a computation
+gist: The bottom row runs one configuration ahead of the top row, and the two rows can be made equal only after
+  the machine has stopped.
+body: |-
+  *The idea*
+
+  Each domino copies a few symbols of one configuration to the top and writes the corresponding symbols of the next configuration at the bottom. The bottom row is always one configuration ahead. Only a domino that appears after the machine has stopped lets the top row catch up.
+
+  *The argument*
+
+  *Step 1.* In the *modified* problem a solution must begin with $i_1=1$. Let $\ast$ and $\$$ be new letters. For a word $w=w_1\cdots w_m$ let ${\ast}w=\ast w_1\ast w_2\cdots\ast w_m$ and $w{\ast}=w_1\ast w_2\ast\cdots w_m\ast$. From an instance $(t_i,b_i)_{i\le k}$ with nonempty words form the instance with the pairs
+  $$({\ast}t_1,\ \ast b_1{\ast}),\qquad({\ast}t_i,\ b_i{\ast})\ (1\le i\le k),\qquad(\ast\$,\ \$).$$
+
+  *Step 2.* The new instance has a solution if and only if the old one has a solution that begins with the pair $1$. If $1,i_2,\ldots,i_n$ solves the old one, then the first new pair, then the pairs for $i_2,\ldots,i_n$, then the last pair give the word $\ast w_1\ast\cdots\ast w_m\ast\$$ on both sides, where $w$ is the common word. Conversely, in a solution of the new instance both sides begin with the same letter. Every top word begins with $\ast$, and among the bottom words only the first pair's does. So the solution begins with it. Take the shortest beginning of the solution after which both sides are equal. In the new words the letters $\ast$ alternate with the old letters on both sides, except that the top lacks a final $\ast$ and the bottom has an extra first one; equality can only be reached with the pair $(\ast\$,\$)$, which is not used before that. Removing all $\ast$ and $\$$ and replacing the first pair by the pair $1$ gives a solution of the old instance that begins with $1$.
+
+  *Step 3.* A *configuration* is a word $u\,q\,a\,v$ with $u,v\in\Gamma^*$, $q\in Q$, $a\in\Gamma$: the tape holds $uav$ followed by blanks, the head reads $a$, and the state is $q$. The configuration that follows $uqav$ is $u\,c\,p\,v'$ if $\delta(q,a)=(p,c,R)$, where $v'=v$ if $v$ is nonempty and $v'=\sqcup$ otherwise, and $u_0\,p\,u_1\,c\,v$ if $\delta(q,a)=(p,c,L)$ and $u=u_0u_1$ with a letter $u_1$. Let $C_0=q_0\sqcup$. For a machine $M$ form the instance of the modified problem over $\Gamma\cup Q\cup\{\#,h\}$ with these pairs (top, bottom), the first one first:
+
+  - $(\#,\ \#C_0\#)$;
+  - $(a,a)$ for $a\in\Gamma$, and $(\#,\#)$;
+  - $(qa,\ cp)$ if $\delta(q,a)=(p,c,R)$, and $(qa\#,\ cp\sqcup\#)$ as well;
+  - $(dqa,\ pdc)$ for each $d\in\Gamma$ if $\delta(q,a)=(p,c,L)$;
+  - $(qa,\ h)$ if $\delta(q,a)$ is not defined;
+  - $(dh,\ h)$ and $(hd,\ h)$ for $d\in\Gamma$;
+  - $(h\#\#,\ \#)$.
+
+  *Step 4.* If $M$ halts, the instance has a solution that begins with the first pair. Let $C_0,C_1,\ldots,C_s$ be the configurations, $C_s=uqav$ with $\delta(q,a)$ undefined. Suppose the top is $\#C_0\#\cdots\#C_{i-1}\#$ and the bottom is $\#C_0\#\cdots\#C_i\#$. Copy $C_i$ to the top with the pairs $(a,a)$, using at the head the pair of $\delta$ (with $\#$ when the head is at the right end and moves right), and close with $(\#,\#)$. The bottom gains $C_{i+1}\#$. For $i=s$ use $(qa,h)$ at the head instead: the bottom gains $uhv\#$. Then remove one neighbour of $h$ in each round, copying the rest, until the bottom ends with $\#h\#$ and the top with $\#$. The last pair $(h\#\#,\#)$ makes both sides equal.
+
+  *Step 5.* If the instance has a solution that begins with the first pair, then $M$ halts. Compare the lengths. Only the pairs with $h$ on the bottom have a top that is longer than the bottom, and the first pair makes the bottom longer by $|C_0|+1$. So a solution uses a pair $(qa,h)$. Before the first such use the top is always a beginning of the bottom, and we show by induction that the bottom is $\#C_0\#C_1\#\cdots\#C_{i}\#$ plus a part of $C_{i+1}$ whenever the top has completed $\#C_0\#\cdots\#C_{i-1}\#$. The top letters of $C_i$ must be matched by pairs whose top words are pieces of $C_i$. A piece that contains the state of $C_i$ is the top of a pair of $\delta$ or of a pair $(qa,h)$, and only one pair fits at the state, since the letters around it are given; if $\delta(q,a)$ is defined, the pair $(qa,h)$ does not exist. The other pieces are single letters, copied unchanged. At the right end of $C_i$, with $\delta(q,a)=(p,c,R)$, the pair $(qa,cp)$ followed by $(\#,\#)$ would also fit and give the bottom line $u\,c\,p\,\#$, in which a state is followed by $\#$. No pair has a top word in which a state is followed by $\#$ or ends a word before $\#$, so the top could never pass this state, and this choice cannot be part of a solution. So in a solution the bottom gains exactly $C_{i+1}\#$. A pair $(qa,h)$ is therefore used at a configuration $C_i=uqav$ with $\delta(q,a)$ undefined, that is, $M$ halts.
+
+  *Step 6.* The problem over $\Sigma$ reduces to the problem over $\{0,1\}$. Code the letters of $\Sigma$ by different words of $\{0,1\}$ of the same length $\ell$. Coding is injective on words, and it turns a solution into a solution and back.
+
+  *Step 7.* The problem is undecidable. By the third to fifth steps, the second step and the sixth step, each machine $M$ is turned by a program into an instance over $\{0,1\}$ that has a solution exactly if $M$ halts. A program for the correspondence problem would decide halting. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: logic.diagonal.post
+requires:
+- atom: logic.diagonal.halting
+  capability: apply
+  reason: Conclude that a problem is undecidable from a reduction of halting.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In the *modified* problem a solution must begin with $i_1=1$.
+  title: The modified problem ;
+- id: s2
+  output: The new instance has a solution if and only if the old one has a solution that begins with the pair $1$.
+  title: The modified problem reduces
+  after:
+  - s1
+- id: s3
+  output: 'A *configuration* is a word $u\,q\,a\,v$ with $u,v\in\Gamma^*$, $q\in Q$, $a\in\Gamma$: the tape holds
+    $uav$ followed by blanks, the head reads $a$, and the state is $q$.'
+  title: Configurations ;
+- id: s4
+  output: If $M$ halts, the instance has a solution that begins with the first pair.
+  title: Halting gives a solution
+  after:
+  - s3
+- id: s5
+  output: If the instance has a solution that begins with the first pair, then $M$ halts.
+  title: A solution gives halting
+  after:
+  - s3
+- id: s6
+  output: The problem over $\Sigma$ reduces to the problem over $\{0,1\}$.
+  title: Two letters ;
+- id: s7
+  output: The problem is undecidable.
+  title: The conclusion
+  after:
+  - s2
+  - s4
+  - s5
+  - s6
+hypotheses:
+- hypothesis: halting of Turing machines on the empty tape is undecidable
+  used_in:
+  - s7

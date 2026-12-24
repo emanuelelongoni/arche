@@ -1,0 +1,25 @@
+id: logic.sets.goodstein-unprovable
+kind: statement
+cluster: logic-sets
+status: draft
+title: Peano arithmetic cannot prove Goodstein's theorem
+gist: Goodstein sequences take longer than any function that Peano arithmetic can prove to be total, so the theorem
+  that they end is beyond it.
+body: |-
+  Let $\omega_0=1$ and $\omega_{k+1}=\omega^{\omega_k}$, and let $H_\alpha$ be the Hardy functions of [[logic.sets.goodstein-hardy]]. A function $g$ *dominates* $f$ if $f(k)<g(k)$ for all large $k$.
+
+  Two theorems are quoted here.
+
+  (W) (Kreisel; Wainer) If Peano arithmetic proves that a program computes a total function $f:\mathbb N\to\mathbb N$, then $f$ is dominated by $H_\alpha$ for some $\alpha<\varepsilon_0$.
+
+  (G) For every $\alpha<\varepsilon_0$ the function $k\mapsto H_{\omega_k}(3)$ is not dominated by $H_\alpha$. In fact it dominates $H_\alpha$; this is a computation in the Hardy hierarchy.
+
+  Then (Kirby, Paris) Peano arithmetic does not prove the statement "for every $n$ the Goodstein sequence that starts with $n$ ends", written as a sentence of arithmetic.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.sets.goodstein-hardy
+  capability: apply
+  reason: Express the length of Goodstein sequences by Hardy functions.

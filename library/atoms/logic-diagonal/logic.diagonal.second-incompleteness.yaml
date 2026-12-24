@@ -1,0 +1,32 @@
+id: logic.diagonal.second-incompleteness
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Gödel's second incompleteness theorem
+gist: A consistent theory that contains arithmetic and whose axioms can be listed cannot prove its own consistency.
+body: |-
+  Let $T$ be a theory in the language of arithmetic ($0$, successor, $+$, $\cdot$) whose axioms include those of Peano arithmetic and form a decidable set of sentences. For a sentence $A$ let $\ulcorner A\urcorner$ be its number and $\operatorname{Prov}_T(\ulcorner A\urcorner)$ the arithmetical sentence that says "there is a number that codes a proof of $A$ from the axioms of $T$". Write $\Box A$ for it, and $T\vdash A$ if $T$ proves $A$. Let $\operatorname{Con}_T$ be the sentence $\neg\Box\bot$, where $\bot$ is $0=1$.
+
+  *The derivability conditions* (Hilbert, Bernays, Löb). For all sentences $A$ and $B$:
+
+  (D1) if $T\vdash A$, then $T\vdash\Box A$;
+
+  (D2) $T\vdash\Box(A\to B)\to(\Box A\to\Box B)$;
+
+  (D3) $T\vdash\Box A\to\Box\Box A$.
+
+  *The diagonal lemma.* For every formula $\varphi(x)$ with one free variable there is a sentence $G$ with $T\vdash G\leftrightarrow\varphi(\ulcorner G\urcorner)$.
+
+  These two facts are quoted here. (D1) holds because a proof can be checked by a computation that arithmetic can verify, (D2) says that arithmetic knows modus ponens, and (D3) is (D1) proved inside arithmetic, which needs that $T$ proves every true sentence of the form "there is a number with a decidable property".
+
+  (a) (Gödel) If $T$ is consistent, then $T$ does not prove $\operatorname{Con}_T$.
+
+  (b) If $T$ is consistent, then so is $T+\neg\operatorname{Con}_T$. This theory is consistent and proves that it, or rather $T$, is inconsistent; so its models are not the natural numbers.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.loeb
+  capability: read
+  reason: Know the conditions of Hilbert, Bernays and Löb and what follows from them.

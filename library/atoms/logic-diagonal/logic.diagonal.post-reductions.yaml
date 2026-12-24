@@ -1,0 +1,23 @@
+id: logic.diagonal.post-reductions
+kind: statement
+cluster: logic-diagonal
+status: draft
+title: Two problems that inherit undecidability from dominoes
+gist: Whether a grammar is ambiguous, and whether two products of matrices can agree, cannot be decided.
+body: |-
+  (a) No program decides for every context-free grammar whether some word of its language has two different derivation trees, that is, whether the grammar is *ambiguous*.
+
+  (b) Let $U=\begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $D=\begin{pmatrix}1&0\\1&1\end{pmatrix}$. The products of $U$ and $D$ are different for different words in $U$ and $D$. No program decides for every finite list of pairs $(A_1,B_1),\ldots,(A_k,B_k)$ of products of $U$ and $D$ whether there is a sequence $i_1,\ldots,i_n$ with $n\ge1$ and
+  $$A_{i_1}\cdots A_{i_n}=B_{i_1}\cdots B_{i_n}.$$
+  So it cannot be decided in general whether two homomorphisms from a free monoid to $\mathrm{SL}_2(\mathbb Z)$ agree at some nonempty word.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.post
+  capability: apply
+  reason: Reduce the correspondence problem to other problems.
+- atom: logic.automata.grammar
+  capability: read
+  reason: Know context-free grammars and derivation trees.

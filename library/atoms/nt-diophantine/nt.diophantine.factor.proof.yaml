@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. For $z\in\mathbb C$ let $N(z)=|z|^2$, which is an integer for $z\in R$. For each $z\in\mathbb C$ there is $q\in R$ with $N(z-q)\le\frac34$. In $\mathbb Z[i]$ and $\mathbb Z[\sqrt{-2}]$ choose for both coordinates of $z=s+t\sqrt{-c}$ the nearest integers. Then $N(z-q)\le\frac14+\frac c4\le\frac34$. In the two other rings, with $c=3$ and $c=7$, the elements are $\frac{a+b\sqrt{-c}}2$ with integers $a\equiv b$ modulo $2$. Write $z=\frac{s+t\sqrt{-c}}2$. Choose first the integer $b$ nearest to $t$ and then the integer $a\equiv b$ modulo $2$ nearest to $s$. Then $|t-b|\le\frac12$ and $|s-a|\le1$, so $N(z-q)\le\frac14+\frac c{16}\le\frac{11}{16}$.
 
-  Let $I\ne0$ be an ideal, and let $v\ne0$ be an element of $I$ with the smallest norm. For $x\in I$ take $q\in R$ with $N(\frac xv-q)\le\frac34$. Then $x-qv\in I$ has a norm of at most $\frac34N(v)$. So it is $0$, and $x=qv$. So $I=Rv$. In a ring in which all ideals are principal factorisation is unique.
+  Let $I\ne0$ be an ideal, and let $v\ne0$ be an element of $I$ with the smallest norm. For $x\in I$ take $q\in R$ with $N(\frac xv-q)\le\frac34$. Then $x-qv\in I$ has a norm of at most $\frac34N(v)$. So it is $0$, and $x=qv$. So $I=Rv$. As a subring of $\mathbb C$, $R$ is a domain. So it is a principal ideal domain, and factorisation in $R$ is unique by [[ring.factors.pid-unique]].
 
   *Step 2.* Part (b) holds. Let $\pi$ be an irreducible element that divides $u$. It does not divide $v$, so its exponent in $u$ is its exponent in $w^n$, a multiple of $n$. So $u$ is a unit times an $n$-th power.
 
@@ -23,6 +23,10 @@ source:
   original: true
 references: []
 proves: nt.diophantine.factor
+requires:
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Pass from principal ideals to unique factorisation in the four rings.
 parts:
 - id: idea
   title: The idea

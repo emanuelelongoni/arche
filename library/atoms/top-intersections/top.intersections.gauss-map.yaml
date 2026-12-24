@@ -1,0 +1,37 @@
+id: top.intersections.gauss-map
+kind: statement
+cluster: top-intersections
+status: draft
+title: Total curvature is a degree
+gist: The normal vector of a closed surface covers the sphere a whole number of times, and this number is the total
+  curvature divided by the area of the sphere.
+body: |-
+  Let $X_i:U_i\to\mathbb R^3$, $i\in I$, be finitely many patches with $[0,1]^2\subset U_i$, with the unit normals $N_i$ and the Gauss curvatures $K_i$. Let the sides of the squares be paired such that both the $X_i$ and the $N_i$ are compatible. So the patches form a closed oriented surface in space, which may intersect itself. At a corner of the squares the patches may surround the normal more than once.
+
+  (a) Let $e$ be a unit vector such that each solution of $N_i(s,t)=e$ in $[0,1]^2$ lies in the interior and has $K_i(s,t)\ne0$. Then there are finitely many solutions, and
+  $$\sum_{N_i(s,t)=e}\operatorname{sgn}K_i(s,t)=\frac1{4\pi}\sum_i\int_{[0,1]^2}K_i\,dA_i,$$
+  where $dA_i$ is the element of area of $X_i$. Such vectors $e$ exist in each nonempty open subset of $S^2$. So the right side is an integer $d$. It is the degree of the *Gauss map* $N$.
+
+  (b) Let $X_i^u$ be such a family for each $u\in[0,1]$, with the same pairs of sides, and let $X_i^u$ and its derivatives in $(s,t)$ up to the second order be continuous in $(u,s,t)$. Then the total curvature $\sum_i\int K_i\,dA_i$ does not depend on $u$.
+
+  *Remark*
+
+  Suppose that the patches come from a smooth immersion of a smooth closed oriented surface, also along the sides and at the corners. Then $d$ is half the Euler characteristic $\chi$ of the surface, so $\sum_i\int K_i\,dA_i=2\pi\chi$. This is the theorem of Gauss and Bonnet for closed surfaces, and it is not shown here. The conditions of (a) alone are not enough for it. Take three copies of a parametrisation of a torus by a square. Glue the right side of the copy $i$ to the left side of the copy $\pi(i)$ and the upper side to the lower side of the copy $\rho(i)$, with $\pi=(1\,2)$ and $\rho=(2\,3)$. All corners become one point, so $\chi=1-6+3=-2$, but $d=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.surfaces.curvature
+  capability: read
+  reason: Know the unit normal and the Gauss curvature.
+- atom: top.intersections.sphere-count
+  capability: read
+  reason: Know the degree of a map to the sphere.
+relations:
+- relation: illuminates
+  target: geo.surfaces.gauss-bonnet
+  reason: There the total curvature of a disc is computed from its border.
+parts:
+- id: remark
+  title: Remark

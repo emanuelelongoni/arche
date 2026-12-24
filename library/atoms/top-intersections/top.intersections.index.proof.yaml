@@ -1,0 +1,65 @@
+id: top.intersections.index.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by deforming loops
+gist: A linear map can be deformed into the identity or into a reflection, and near a point a smooth map is almost
+  linear.
+body: |-
+  *The idea*
+
+  All claims compare closed paths that can be deformed into each other without passing through $0$.
+
+  *The argument*
+
+  We use the properties (a) to (d) of [[top.intersections.rotation]].
+
+  *Step 1.* The index is an integer that does not depend on $r$, and (a) holds. The paths for two radii are deformed into each other by the radii between them. The path $t\mapsto e^{it}$ has the rotation $1$, and rotations of products are added.
+
+  *Step 2.* Let $A$ be a linear map of $\mathbb R^2$ with $\det A\ne0$, and let $c$ be a closed path in $\mathbb R^2\setminus\{0\}$. Then $\operatorname{rot}(Ac)=\varepsilon\operatorname{rot}c$, where $\varepsilon$ is the sign of $\det A$. On $\mathbb C$ we have $Az=\alpha z+\beta\bar z$ with $\det A=|\alpha|^2-|\beta|^2$. If $\det A>0$, the maps $\alpha z+u\beta\bar z$ with $0\le u\le1$ have no zero except $0$, so $\operatorname{rot}(Ac)=\operatorname{rot}(\alpha c)=\operatorname{rot}c$. If $\det A<0$, use $u\alpha z+\beta\bar z$ and get $\operatorname{rot}(\beta\bar c)=-\operatorname{rot}c$.
+
+  *Step 3.* Part (b) holds. Let $\mu>0$ be the minimum of $|Ae^{it}|$. For small $r$ we have $|v(a+re^{it})-rAe^{it}|<\mu r$. So the segment from $rAe^{it}$ to $v(a+re^{it})$ does not contain $0$, and the two closed paths have the same rotation. By the second step it is $\varepsilon\cdot1$.
+
+  *Step 4.* Part (c) holds. By [[ana.contract.inverse-function]] the map $\varphi^{-1}$ is continuous. So $w$ is continuous and without zeros near $\varphi(a)$, except at this point. Let $a=\varphi(a)=0$, let $A=D\varphi(0)$, and let $\varepsilon$ be the sign of $\det A$. For small $r$ let $c(t)=\varphi(re^{it})$. As in the third step $\operatorname{rot}c=\varepsilon$. We compute the rotation of $w\circ c$ in two ways. First write $c=|c|e^{i\theta}$. Deform $|c|$ into a constant $s$ and $\theta(t)$ into $\theta(0)+\varepsilon t$ linearly. All these closed paths run in a small disc without its centre $0$, on which $w$ has no zeros. So the rotation of $w\circ c$ is that of $w(se^{i\theta(0)}e^{i\varepsilon t})$, and this is $\varepsilon\operatorname{ind}_0w$. Secondly $w(c(t))=D\varphi(re^{it})v(re^{it})$. The paths $D\varphi(ure^{it})v(re^{it})$ with $0\le u\le1$ avoid $0$, and for $u=0$ the path is $Av(re^{it})$. By the second step its rotation is $\varepsilon\operatorname{ind}_0v$. So $\operatorname{ind}_0w=\operatorname{ind}_0v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.index
+requires:
+- atom: top.intersections.rotation
+  capability: apply
+  reason: Deform closed paths without changing the rotation.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Know that the inverse change of coordinates is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The index is an integer that does not depend on $r$, and (a) holds.
+  title: The radius
+- id: s2
+  output: Let $A$ be a linear map of $\mathbb R^2$ with $\det A\ne0$, and let $c$ be a closed path in $\mathbb R^2\setminus\{0\}$.
+  title: Linear maps
+- id: s3
+  output: Part (b) holds.
+  title: The derivative
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: New coordinates
+  after:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/VectorFields/ZeroIndex.lean
+  declaration: Arche.Lessons.VectorFields.ZeroIndex.index
+  scope: The index exists as an integer that is the same for all small radii, and parts (a), (b) and (c), for a
+    field that is continuous on U without a and has no zeros near a. The four steps are those of the prose, with
+    the form αz + βz̄ of a linear map and the two computations of the rotation of w∘c. In (c) the continuity of
+    the field in the new coordinates is proved from the inverse function theorem of Mathlib.

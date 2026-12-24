@@ -1,254 +1,169 @@
 ---
 id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
-title: What is left of a homomorphism once its kernel is divided out?
+title: What does dividing out the kernel leave?
 status: draft
-commission: the entry "first-iso" in docs/vision/maps/quotients.md (level-2 unit "quotients", the spine; the map is on pull request 586 and is not on this branch)
+commission: dividing-out-the-kernel in docs/proposals/levels/designs/homs.yaml
 checks: dev.grp.homs.first-isomorphism.dividing-out-the-kernel/checks/
 purpose: >-
-  First, when a homomorphism on G gives a map on G/N: exactly when N lies in the kernel, and then
-  the induced map is unique and is a homomorphism. Taking N to be the whole kernel makes it
-  injective, which is the first isomorphism theorem: a homomorphism is a projection, then an
-  isomorphism, then an inclusion. The reader sees three proofs, each taking something different
-  as given, what the theorem does not say, and the habit it pays for: to identify a quotient,
-  define a map on the group and not on the cosets.
+  For a reader who knows that the fibres of a homomorphism are the cosets of its kernel: when a homomorphism gives a
+  map on a quotient, the first isomorphism theorem, and the habit of recognising a quotient by a homomorphism with the
+  right kernel.
 assumes:
-  - {atom: grp.homs.fibres-of-homomorphism, capability: reconstruct}
-  - {atom: grp.homs.kernel-normal, capability: state}
-  - {atom: grp.homs.canonical-projection, capability: state}
+  - {atom: grp.homs.fibres-of-homomorphism, capability: apply}
+  - {atom: grp.homs.kernel-normal, capability: apply}
+  - {atom: grp.homs.canonical-projection, capability: apply}
   - {atom: grp.homs.injective-iff-trivial-kernel, capability: apply}
-  - {atom: grp.homs.kernel-image-subgroups, capability: state}
-  - {atom: grp.cosets.quotient-group, capability: state}
-  - {atom: grp.cosets.coset-equality, capability: apply}
-  - {atom: grp.cosets.normal-subgroup, capability: state}
-  - {atom: grp.foundations.isomorphic-groups, capability: read}
-  - {atom: grp.foundations.transport-of-structure, capability: read}
-  - {atom: grp.order.well-defined-map, capability: read}
-  - {atom: grp.cosets.compatible-partition-is-normal-cosets, capability: read}
-  - {atom: grp.permutations.sign, capability: read}
+  - {atom: grp.cosets.quotient-group, capability: apply}
 ---
 
-Let $f : G \to H$ be a homomorphism with kernel $K$. You know what $f$ does to $G$: it sorts the elements by their value, and the set of elements with the same value as $a$ is the coset $aK$, which is also $Ka$ ([[grp.homs.fibres-of-homomorphism]]). You know that $K$ is a normal subgroup of $G$ ([[grp.homs.kernel-normal]]), so that the cosets of $K$ form a group, the quotient $G/K$, and that sending each element to its coset is a homomorphism $\pi$ from $G$ onto $G/K$ whose kernel is $K$ ([[grp.homs.canonical-projection]]).
+[Wind the real line round a circle][^wind], so that a stretch of length one goes round exactly once. The number $0$ comes to lie on some point of the circle, and so do $1$, $2$, $-1$ and all other integers. Two numbers lie on the same point exactly when they differ by an integer.
 
-Put these side by side. Each coset $aK$ is the fibre of $f$ over $f(a)$, and each non-empty fibre of $f$ is such a coset. So the elements of the group $G/K$ are the non-empty fibres of $f$, and there is one of them for each value that $f$ takes. Passing from $G$ to $G/K$ discards exactly the distinction that $f$ never saw, the distinction between two elements of one fibre. The question of this development is what remains. Is the group $G/K$, whose product was defined inside $G$ with no reference to $H$, the same as the group of values of $f$, whose product is that of $H$?
+[^wind]: ![wind]
+  All integers come to lie on the marked point, and all the numbers $\frac14 + n$ on the point a quarter turn further.
 
-You are assumed to be able to rebuild the description of the fibres just quoted; to state the theorem that kernels are the normal subgroups, the properties of the projection, and the facts that $G/N$ is a group and that the image of a homomorphism is a subgroup; and to use the criterion for equal cosets and the fact that a homomorphism is injective exactly when its kernel is trivial. The sign of a permutation appears in the examples.
+So each point of the circle holds one coset $t + \mathbb{Z}$. And if we think of the points as rotations, by $t$ full turns, then to add numbers is to turn by one after the other. The group $\mathbb{R}/\mathbb{Z}$ is the group of rotations of the circle. We have found this out without adding a single pair of cosets.
 
-Before any theory, count.
+What did it for us was a homomorphism, from the real numbers to the rotations, with the kernel $\mathbb{Z}$. Will any homomorphism do as much?
 
 ::check check-01
 
-## 1. A rule on cosets
+## When a map passes to the quotient
 
-In each row of that table there were as many cosets of the kernel as values. To compare the group $G/K$ with the values we need a map between them, and there is one rule in sight: send the coset $aK$ to $f(a)$. Nothing in the way the rule is written requires the subgroup to be the kernel. For any normal subgroup $N$ of $G$ one can write
+In each row there were as many cosets of the kernel as values. This suggests a map from the cosets to the values: send the coset $aN$ to $f(a)$. But that is a rule stated through a name. Let us be careful, and first allow $N$ to be any normal subgroup.
 
-$$aN \mapsto f(a) .$$
+:::atom grp.homs.false-any-rule-on-cosets | Not every rule is a map
+*"If $f \colon G \to H$ is a homomorphism and $N$ is normal in $G$, then $aN \mapsto f(a)$ is a map from $G/N$ to $H$."*
 
-We shall study the rule for a general $N$ first, because the general case shows which part of the answer is owed to the kernel.
+Try to send $x + 6\mathbb{Z}$ to $x + 4\mathbb{Z}$. The numbers $0$ and $6$ name the same coset of $6\mathbb{Z}$, but $0 + 4\mathbb{Z}$ and $6 + 4\mathbb{Z}$ are different.
+:::
 
-A coset has as many names as it has elements, and the rule reads its value off a name. That is the danger.
+:::pause
+What must be true of $N$ and $f$ if the rule is to make sense? Look at the coset $N$ itself first. Is what you find enough for the other cosets?
++++
+Each $n$ in $N$ is a name for the coset $N$, and so is $e$. So we need $f(n) = f(e) = e$ for every $n$ in $N$. In other words, $N$ must lie in the kernel.
 
-::atom grp.homs.false-any-rule-on-cosets
+This is enough. Two names of the same coset are $a$ and $an$, and $f(an) = f(a)f(n) = f(a)$.
+:::
 
-::atom grp.homs.false-any-rule-on-cosets.witness
+We only had to test one coset, because $f$ [is a homomorphism][^function].
 
-So the question "is this rule a map?" has content. The library has a word for the case in which the answer is yes.
+[^function]: For an arbitrary function every coset has to be tested. Let $h(x) = 0$ for even $x$ and $h(x) = x$ for odd $x$. This is constant on $2\mathbb{Z}$, but not on $1 + 2\mathbb{Z}$.
 
-::atom grp.homs.induced-homomorphism
+:::atom grp.homs.quotient-universal-property | Passing through a quotient
+Let $f \colon G \to H$ be a homomorphism, and let $N$ be a normal subgroup of $G$. There is a map $g \colon G/N \to H$ with
 
-The definition asks for a map and promises more. Here is the theorem it points to.
+$$g(aN) = f(a) \quad\text{for all } a$$
 
-::atom grp.homs.quotient-universal-property
+exactly when $N$ lies in the kernel of $f$. It is then [the only such map][^triangle], and it is a homomorphism. It has the same image as $f$, and its kernel consists of the cosets $kN$ with $k$ in $\ker f$.
+:::
 
-::atom grp.homs.quotient-universal-property.proof-constant-on-cosets
+[^triangle]: ![triangle]
+  One may go from $G$ to $H$ directly, or by way of the quotient.
 
-Part 1 answers the question about the rule: $aN \mapsto f(a)$ is a map exactly when $N \subseteq \ker f$. In the witness above, $6\mathbb{Z}$ is not contained in $4\mathbb{Z}$, and the theorem says that no map on $\mathbb{Z}/6\mathbb{Z}$ whatever satisfies $g(x + 6\mathbb{Z}) = x + 4\mathbb{Z}$ for all $x$.
-
-Step 2 of the proof rests on a fact about maps of sets, [[grp.order.well-defined-map]]: a map on $X$ comes from a map on the classes of an equivalence relation exactly when it is constant on each class. The classes here are the cosets of $N$.
+That there is only one such $g$ is clear, since the equation says what it does to every coset. That it is a homomorphism is inherited: $g(aN \cdot bN) = f(ab) = f(a)f(b)$.
 
 ::check check-02
 
-Part 2 says what the induced map is like, and it is worth reading slowly, because the rest of this development is a reading of it. The induced map $g$ has the same image as $f$. Its kernel is not the kernel of $f$, which is a subset of $G$, but the set of those cosets of $N$ that lie in the kernel of $f$.
-
 ::check check-03
+
+## Nothing left over
+
+Suppose that $N$ lies in the kernel but does not fill it. Then something of the kernel survives in $G/N$.
 
 ::check check-04
 
-The theorem is used so often that the library keeps its use as a method.
+So the map on the quotient is injective exactly when $N$ is the whole kernel. And if we do not look at all of $H$ but only at the values, it reaches everything too.
 
-::atom tech.factor-through-the-quotient
+:::atom grp.homs.first-isomorphism | The first isomorphism theorem
+Let $f \colon G \to H$ be a homomorphism with kernel $K$. The rule $aK \mapsto f(a)$ is an isomorphism from $G/K$ to the image of $f$:
 
-The application named there is the subject of the next section.
-
-## 2. The whole kernel
-
-The induced map on $G/N$ exists when $N \subseteq \ker f$, and by the last sentence of part 2 it is injective exactly when $N = \ker f$. A larger $N$ is not allowed and a smaller one leaves a kernel behind. So take $N = K$.
-
-::atom grp.homs.first-isomorphism
-
-::atom grp.homs.first-isomorphism.proof-universal-property
-
-This answers the question of the opening. The group $G/K$ and the group of values $\operatorname{im} f$ are isomorphic, and the isomorphism is the rule we began with, $aK \mapsto f(a)$. Dividing out the kernel leaves a copy of the image.
-
-Step 2 of the proof finds the kernel of $g$ by listing it: the cosets $kK$ with $k \in K$, each of which is $K$. The last sentence of part 2 of the universal property gives the same conclusion at once, since here $N = \ker f$.
-
-The proof has four short steps because the work was done in section 1. That is a good reason to use it and a poor reason to stop here. It does not show where the theorem comes from, and there are two other proofs that do, each in its own way.
-
-## 3. The same theorem by hand
-
-The second proof takes nothing from section 1. It writes the rule down and checks everything an isomorphism needs.
-
-::atom grp.homs.first-isomorphism.proof-check-the-induced-map
-
-The equivalence $(\ast)$ of Step 1 is the description of the fibres that you were assumed to know, with $aK = bK$ in place of $a^{-1} b \in K$. Steps 2 and 4 use nothing else. They are the two directions of $(\ast)$, and the idea of the proof says which is which.
+$$G/\ker f \;\cong\; \operatorname{im} f .$$
+:::
 
 ::check check-05
 
-The library keeps this computation as an instance of the check that a rule on names is a map.
+Every homomorphism is now taken apart into three steps. First it forgets: $a$ becomes $aK$. Then it gives new names: $aK$ becomes $f(a)$. At last it places the image in the larger group $H$. Only the first step loses anything, and what it loses is the kernel.
 
-::atom tech.check-well-definedness.eg-induced-map
+If $G$ is finite, we can count: $|G| = |\ker f| \cdot |\operatorname{im} f|$.
 
-Its last part is the situation of section 1 seen from this proof. For a normal subgroup $N$ inside $K$, the direction of $(\ast)$ that gives a map still holds with $N$ in place of $K$: if $aN = bN$ then $b = an$ with $n \in N \subseteq K$, so $f(b) = f(a)$. The direction that gives injectivity fails as soon as $N \ne K$: an element $k$ of $K$ outside $N$ has $f(k) = f(e)$ and $kN \ne eN$. The universal property is the first direction, stated once for every $N \subseteq K$. The first isomorphism theorem adds the second direction, which needs $N = K$.
+:::atom grp.homs.eg-circle-as-quotient | The circle
+Send $t$ to the rotation of the plane by $t$ full turns. This is a homomorphism from the additive group of the real numbers, with the kernel $\mathbb{Z}$. So $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of rotations.
 
-## 4. Starting from the image
+If one sends $t$ to $e^{2\pi i t}$ instead, one finds that $\mathbb{R}/\mathbb{Z}$ is isomorphic to the group of complex numbers of absolute value $1$.
+:::
 
-Both proofs so far begin with the group $G/K$ and build a map out of it. Each has to know that $K$ is normal, so that the cosets of $K$ can be multiplied: the proof from the universal property in its Step 1, where the universal property is quoted for the normal subgroup $K$, and the proof by hand in its Step 3, where the product of $G/K$ is used. The third proof does not begin there.
+The theorem speaks of the image. It is easy to put the wrong group there.
 
-::atom grp.homs.first-isomorphism.proof-transport-from-the-image
+:::atom grp.homs.false-quotient-is-codomain | The wrong group
+*"If $f \colon G \to H$ is a homomorphism, then $G/\ker f \cong H$."*
 
-::check check-06
-
-Look at what was known at each step. In Step 2 (fibres multiply as their values do) the fibres were multiplied as subsets of $G$, and nothing was known about them except that each is the set of all elements which $f$ sends to one of its values. In Step 3 (carry the group structure across) they became a group, and the group law came from $\operatorname{im} f$ through the bijection of Step 1 (one fibre for each value). Only in Step 4 (recognise the cosets of the kernel) were they recognised as cosets.
-
-The product of two cosets as sets is something you have met. Part 1 of [[grp.cosets.quotient-group]] says that for a normal subgroup $N$ the rule $(aN)(bN) = abN$ agrees with the product of the two cosets as subsets of $G$. Condition 7 of [[grp.cosets.normal-subgroup]] says more: a subgroup is normal as soon as the set product of any two of its left cosets is a left coset. Now read Step 2 together with the first half of Step 4, which finds that the fibre containing $a$ is $aK$ and uses nothing about $K$ except that it is the kernel. The non-empty fibres of $f$ are the left cosets of $K$, and the set product of two of them is again one of them. So the set product of two left cosets of $K$ is a left coset of $K$, and since $K$ is a subgroup ([[grp.homs.kernel-image-subgroups]]), condition 7 shows that $K$ is normal. The third proof did not need the normality of the kernel as an input to reach the isomorphism. What it shows about the fibres is enough to prove that normality. Only consequence 3, in Step 5, speaks of normal subgroups, and there the normality of $\ker f$ is quoted.
-
-Step 1 used even less than Step 2. It did not use that $f$ is a homomorphism, or that $G$ is a group. What it says holds for every map between sets.
-
-::atom grp.order.canonical-factorisation
-
-Set this beside consequence 2 of the theorem. For a homomorphism $f$ with kernel $K$, two elements have the same value exactly when they lie in the same coset of $K$, so the classes of $\equiv_f$ are the cosets of $K$ and the set $X/{\equiv_f}$ is the set $G/K$. The projection is $\pi$, the bijection $\beta$ is $\bar f$, and the inclusion is $\iota$. The factorisation $f = \iota \circ \bar f \circ \pi$ of consequence 2 is therefore the factorisation that every map has. What the first isomorphism theorem adds for a homomorphism is that $G/K$ and $\operatorname{im} f$ are groups and that the three maps are homomorphisms, the middle one an isomorphism.
-
-The library compares the three proofs.
-
-::atom grp.homs.first-isomorphism.proof-transport-from-the-image.comparison
-
-The comparison looks outward in several places: to the third isomorphism theorem, to rings, vector spaces and modules, and to the orbit–stabiliser theorem. Those are pointers to statements that this development does not prove.
-
-One debt can now be paid. The statement [[grp.homs.surjection-with-multiplying-fibres]] starts from a surjective map $f$ from a group $G$ onto a set $X$ whose fibres multiply through their members. It concludes that $X$ has exactly one operation $\ast$ with $f(ab) = f(a) \ast f(b)$ for all $a, b \in G$, that $(X, \ast)$ is a group, and that $f$ is a homomorphism onto it whose kernel is the fibre $N$ containing $e$. It leaves the comparison of $(X, \ast)$ with $G/N$ to the first isomorphism theorem, and consequence 1 supplies it: $f$ is a surjective homomorphism onto $(X, \ast)$ with kernel $N$, so $aN \mapsto f(a)$ is an isomorphism from $G/N$ onto $(X, \ast)$.
-
-## 5. What the theorem says, and what it does not
-
-The theorem identifies $G/\ker f$ with the image of $f$. Each of its three consequences is easy to misremember, and we take them in turn.
-
-### The image is not the target
-
-Consequence 1 has a hypothesis.
-
-::atom grp.homs.false-quotient-is-codomain
-
-::atom grp.homs.false-quotient-is-codomain.witness
-
-The part of the witness about the winding homomorphism is a warning about method. To refute "$G/\ker f \cong H$" it is not enough to observe that the image is a proper subgroup of $H$; one has to show that the quotient and the target are not isomorphic, and the two finite witnesses do it by counting.
-
-Counting is also what the theorem gives when one asks only for sizes.
-
-::atom grp.homs.order-of-image-index
-
-This follows from the theorem: $\bar f$ is a bijection from the set $G/K$ of cosets of $K = \ker f$ onto $\operatorname{im} f$, and the number of cosets of $K$ is the index $[G : K]$. No finiteness is needed for that argument. When $G$ is finite, $[G : K] = |G| / |K|$ by part 3 of [[grp.cosets.quotient-group]], so that $|G| = |\operatorname{im} f| \cdot |K|$.
-
-### A subgroup of the target, not of the source
-
-Consequence 2 says that $G/\ker f$ is isomorphic to a subgroup of $H$, whether or not $f$ is onto. The extreme case is an injective homomorphism. Its kernel is trivial ([[grp.homs.injective-iff-trivial-kernel]]), so nothing is divided out.
-
-::atom grp.homs.eg-embedding-onto-image
-
-The subgroup in consequence 2 is a subgroup of the target. It is tempting to look for the quotient inside the source as well, since its elements are made of elements of $G$.
-
-::atom grp.homs.false-quotient-embeds
-
-::atom grp.homs.false-quotient-embeds.witness
-
-The witness $Q_8$ and the count of its elements of order $2$ are all that the refutation needs. The sentences of the witness about groups of smaller order report a computer search, and its closing remark about complements points to a subject that is not treated here.
-
-### Images, quotients and subgroups
-
-Consequence 3 says that, up to isomorphism, the images of the homomorphisms out of $G$ are the quotients of $G$ by its normal subgroups. There is a companion statement about the homomorphisms into a group. It is simpler, and it is an equality of sets where consequence 3 is an isomorphism of groups.
-
-::atom grp.homs.subgroups-are-images
-
-Its proof is [[grp.homs.subgroups-are-images.proof]]. The two statements should not be run together. A subgroup of $H$ is the image of a homomorphism into $H$. A quotient of $G$ is isomorphic to the image of a homomorphism out of $G$, and that image lies in the target of the homomorphism, which need not be $G$.
+The homomorphism $x + 2\mathbb{Z} \mapsto 2x + 4\mathbb{Z}$ has the kernel $\lbrace 0 \rbrace$. So the quotient has two elements, and $\mathbb{Z}/4\mathbb{Z}$ has four. The image is $\lbrace 0, 2 \rbrace$.
+:::
 
 ::check check-07
 
+The theorem also says what cannot be. The image of $f$ is a quotient of $G$, up to names. So if one knows all normal subgroups of $G$, one knows all images that $G$ can have.
+
 ::check check-08
 
-## 6. Define the map on the group
+## Recognise it
 
-Section 1 began with the danger of a rule that reads its value off the name of a coset. The first isomorphism theorem removes the danger in the commonest case, in which the aim is to recognise a quotient.
+What is the group $G/N$? One could write down cosets and multiply them. But the opening shows a better way. Look for a homomorphism from $G$ to some group that you know, with exactly $N$ as its kernel. Then the quotient is the image.
 
-::atom grp.homs.eg-define-on-the-group-not-the-cosets
-
-::atom tech.identify-a-quotient-by-a-surjection
-
-The two cautions under "What to check" are the two halves of this development. If $N$ is known to be normal and only $N \subseteq \ker f$ has been shown, section 1 applies, and the induced map is a homomorphism that need not be injective. If $f$ is not onto $H$, section 5 applies, and the quotient is isomorphic to the image.
+In this way nothing needs to be defined on cosets. One defines a map on $G$, where every element has only one name, and the theorem does the rest.
 
 ::check check-09
 
-Here is the method at work seven times.
+:::atom grp.homs.eg-cyclic-groups-as-quotients-of-z | All cyclic groups
+Let $C$ be a cyclic group with generator $a$. The map $k \mapsto a^k$ is a homomorphism from $\mathbb{Z}$ to $C$, and it reaches everything. Its kernel is a subgroup of $\mathbb{Z}$, and so it is $n\mathbb{Z}$ for some $n \ge 0$. So
 
-::atom grp.homs.eg-quotients-by-surjections
+$$C \cong \mathbb{Z}/n\mathbb{Z} .$$
 
-The second row is worked out in [[grp.homs.eg-circle-as-quotient]]. The sixth row deserves to be seen in full, because in it the subgroup $N$ is not known beforehand.
+If $n = 0$, this is $\mathbb{Z}$. If not, $n$ is the order of $C$. So two cyclic groups of the same order are isomorphic.
+:::
 
-::atom grp.homs.eg-cyclic-groups-as-quotients-of-z
+We did not have to know $n$ beforehand. The kernel told us.
 
-## 7. What the quotient remembers of the subgroup
+:::pause
+Which quotient of $S_4$ is recognised by the sign? And which one by what a permutation does to the three ways of splitting four things into pairs?
++++
+The kernel of the sign is $A_4$, and both signs occur. So $S_4/A_4$ is isomorphic to $\lbrace 1, -1 \rbrace$.
 
-The notation $G/N$ suggests that the quotient depends on two groups. It depends on a group and on a subgroup of it, which is a different thing.
+The permutations that leave all three splittings alone are the four elements of $V$, and all six rearrangements of the splittings occur. So $S_4/V$ is isomorphic to $S_3$.
+:::
 
-::atom grp.homs.false-iso-subgroups-iso-quotients
+## How much the kernel decides
 
-::atom grp.homs.false-iso-subgroups-iso-quotients.witness
-
-The infinite witness needs nothing beyond counting cosets. The finite witness finds its two quotients by a theorem on quotients of direct products, [[grp.homs.quotient-of-product]], which this development does not assume.
-
-The converse fails too.
-
-::atom grp.homs.false-iso-quotients-iso-kernels
-
-::atom grp.homs.false-iso-quotients-iso-kernels.witness
-
-So, inside one group $G$, two normal subgroups can be isomorphic while the quotients by them are not, and the quotients can be isomorphic while the subgroups are not. The first isomorphism theorem is about something finer than groups taken up to isomorphism: a normal subgroup $N$ of $G$ as a subset of $G$, and the homomorphisms out of $G$ whose kernel is $N$.
-
-The library sets this out in a comparison of three descriptions. Its matching between compatible partitions and normal subgroups quotes a theorem, [[grp.cosets.compatible-partition-is-normal-cosets]]. Its matching between normal subgroups and surjective homomorphisms, taken up to an isomorphism of the target, is argued inside the comparison itself, from the first isomorphism theorem. No statement atom and no proof atom carries that matching, so it rests on that argument alone. The remaining matching is put together from the other two and the description of the fibres.
-
-::atom grp.homs.partition-normal-subgroup-kernel
+Two homomorphisms may have the same kernel. How different can they still be?
 
 ::check check-10
 
-## Looking back
+So up to names, a homomorphism from $G$ onto another group is nothing but a normal subgroup of $G$. One can even begin with less than a homomorphism.
 
-The question was what is left of a homomorphism $f : G \to H$ once its kernel $K$ is divided out. What is left is its image: the rule $aK \mapsto f(a)$ is an isomorphism from $G/K$ onto $\operatorname{im} f$, and $f$ is the projection onto $G/K$, then this isomorphism, then the inclusion of the image in $H$.
+:::atom grp.homs.surjection-with-multiplying-fibres | A group made by a map
+Let $f$ be a map from a group $G$ onto a set $X$. Suppose that the value of $f$ at $ab$ depends only on the values at $a$ and at $b$. Then there is exactly one multiplication on $X$ with
 
-The rule $aN \mapsto f(a)$ was studied for every normal subgroup $N$. It is a map exactly when $N \subseteq K$, and then it is a homomorphism with the image of $f$ and with kernel the set of cosets of $N$ inside $K$. It is injective exactly when $N = K$. These are the two directions of one equivalence, $f(a) = f(b)$ if and only if $aK = bK$: the direction from cosets to values makes the rule a map, and the direction from values to cosets makes it injective.
+$$f(a) \cdot f(b) = f(ab) .$$
 
-Three proofs were shown. The proof from the universal property takes the induced map as given and adds injectivity. The proof by hand takes the group $G/K$ as given and checks one map. The proof from the image takes the group $\operatorname{im} f$ as given, multiplies the fibres as sets, and recognises them as the cosets of $K$ at the end.
+With it, $X$ is a group and $f$ is a homomorphism.
+:::
 
-The theorem gives $G/K \cong H$ when $f$ is onto. When $f$ is not onto it gives only $G/K \cong \operatorname{im} f$, and it does not say that $G/K$ is isomorphic to a subgroup of $G$. Two normal subgroups of one group can be isomorphic while the quotients by them are not, and the quotients can be isomorphic while the subgroups are not.
+We have met this at the circle. A point of the circle is only a point. It is the winding that tells us how to add two of them.
 
-In practice the theorem is used to recognise a quotient: write a homomorphism on the group, find its image and its kernel, and quote the theorem. Nothing is defined on a coset.
+## What to take with you
 
-## Work
+- To define a map on a quotient, define it on the group and see that $N$ goes to the identity.
+- To find out what a quotient is, do not multiply cosets. Ask what an element of $N$ does not change, and look for the homomorphism that records it.
+- When a homomorphism is given, ask three things: what does it forget, what are its values, and in which larger group do they lie?
 
-The problems are in increasing order of demand. The first asks for kernels, images and the isomorphisms that result. Two of its three parts are set in direct products of groups of residues, which are not assumed here. The second asks which rules on residues are maps, and for the general rule. The third asks you to order the lines of a proof that uses the universal property, and the fourth to supply a missing step in another. The fifth applies the method of section 6 to the symmetries of a square; it uses a direct product of two groups of order two, which is not assumed here. The last is a set of true-or-false questions, and its solutions cite Lagrange's theorem.
+## Problems
 
 ::problem x.grp.homs.first-isomorphism.02
 
 ::problem x.grp.homs.first-isomorphism.03
 
-::problem x.grp.homs.first-isomorphism.08
+::problem x.grp.homs.first-isomorphism.05
 
 ::problem x.grp.homs.first-isomorphism.10
-
-::problem x.grp.homs.first-isomorphism.05
 
 ::problem x.grp.homs.first-isomorphism.04

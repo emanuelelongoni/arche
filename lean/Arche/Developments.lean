@@ -130,7 +130,6 @@ import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check02
 import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check03
 import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check04
 import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check05
-import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check06
 import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check07
 import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check08
 import Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check09
@@ -142,9 +141,7 @@ import Arche.Developments.HomsKernelWhichSubgroups.Check04
 import Arche.Developments.HomsKernelWhichSubgroups.Check05
 import Arche.Developments.HomsKernelWhichSubgroups.Check06
 import Arche.Developments.HomsKernelWhichSubgroups.Check07
-import Arche.Developments.HomsKernelWhichSubgroups.Check08
 import Arche.Developments.HomsKernelWhichSubgroups.Check09
-import Arche.Developments.HomsKernelWhichSubgroups.Check10
 import Arche.Developments.ProductsComplementHomomorphicSection.Check01
 import Arche.Developments.ProductsComplementHomomorphicSection.Check02
 import Arche.Developments.ProductsComplementHomomorphicSection.Check03

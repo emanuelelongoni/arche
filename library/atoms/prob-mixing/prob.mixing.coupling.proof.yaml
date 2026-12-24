@@ -43,6 +43,16 @@ steps:
   title: The two bounds
   after:
   - s1
+hypotheses:
+- hypothesis: '$W$ is a coupling: each walker alone moves by $P$.'
+  used_in:
+  - s1
+- hypothesis: For (b), walkers who have met stay together.
+  used_in:
+  - s2
+- hypothesis: For the last bound, $\pi$ is stationary.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Mixing/Coupling.lean
   declaration: Arche.Lessons.Mixing.Coupling.coupling

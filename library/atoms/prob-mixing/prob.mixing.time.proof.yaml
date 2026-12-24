@@ -53,6 +53,18 @@ steps:
   after:
   - s1
   - s2
+hypotheses:
+- hypothesis: $P$ is a stochastic matrix.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\pi$ is a stationary distribution.
+  used_in:
+  - s1
+  - s2
+- hypothesis: For (c), $d(t)\le\frac14$.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Mixing/MixingTime.lean
   declaration: Arche.Lessons.Mixing.MixingTime.mixingTime

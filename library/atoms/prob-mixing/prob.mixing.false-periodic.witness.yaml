@@ -17,7 +17,7 @@ body: |-
 
   *Remarks*
 
-  The chain returns to its start only after multiples of $n$ steps. If the possible times of return have no common divisor greater than $1$, an irreducible chain converges [[prob.chains.aperiodic]].
+  The chain returns to its start only after multiples of $n$ steps. If the possible times of return have no common divisor greater than $1$, all entries of some power of the matrix of an irreducible chain are positive [[prob.chains.aperiodic]]. Then the chain converges [[lin.positive.convergence]].
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: prob.chains.aperiodic
   capability: read
   reason: Know the condition that is missing.
+- atom: lin.positive.convergence
+  capability: read
+  reason: Know that a positive power is enough for convergence.
 relations:
 - relation: generalises
   target: lin.positive.false-convergence.witness

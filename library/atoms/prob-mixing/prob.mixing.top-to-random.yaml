@@ -11,7 +11,7 @@ body: |-
   Exactly the part $\frac1{j!}$ of all orders is in $B_j$. So the distance of the distribution after $k$ steps from the uniform distribution is at least
   $$1-j\,e^{-c}-\frac1{j!}.$$
 
-  For example, $j=8$ and $c=6$ give more than $0.98$. By [[prob.chains.shuffle]] the distance is at most $e^{-c}$ after $n\log n+cn$ steps. So for large $n$ it falls from almost $1$ to almost $0$ in a time that is short compared with $n\log n$. This is called a *cutoff*.
+  For example, $j=8$ and $c=6$ give more than $0.98$. For $n\ge2$ the distance is at most $e^{-c}$ after $n\log n+cn$ steps by [[prob.chains.shuffle]]. For one card it is always $0$. So for large $n$ it falls from almost $1$ to almost $0$ in a time that is short compared with $n\log n$. This is called a *cutoff*.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

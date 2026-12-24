@@ -49,6 +49,26 @@ steps:
   title: The lower bound
   after:
   - s2
+hypotheses:
+- hypothesis: $\pi_x>0$ for all $x$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge2$.
+  used_in:
+  - s2
+- hypothesis: $\lambda<1$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $0<\varepsilon<\frac12$.
+  used_in:
+  - s1
+  - s3
 lean:
   path: lean/Arche/Lessons/Mixing/Spectral.lean
   declaration: Arche.Lessons.Mixing.Spectral.spectral

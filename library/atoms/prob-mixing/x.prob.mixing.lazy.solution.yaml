@@ -45,6 +45,27 @@ steps:
   title: The bound
   after:
   - s1
+hypotheses:
+- hypothesis: $\pi_x>0$ for all $x$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p_{xx}\ge\frac12$ for all $x$.
+  used_in:
+  - s1
+- hypothesis: $n\ge2$.
+  used_in:
+  - s2
+- hypothesis: For (b), $\Phi>0$.
+  used_in:
+  - s2
+- hypothesis: For (b), $0<\varepsilon<\frac12$.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Mixing/Lazy.lean
   declaration: Arche.Lessons.Mixing.Lazy.lazy

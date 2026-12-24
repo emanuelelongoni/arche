@@ -71,6 +71,23 @@ steps:
   title: The lower bound
   after:
   - s4
+hypotheses:
+- hypothesis: In each step a uniformly chosen coordinate is replaced by a random bit, independently of the past.
+  used_in:
+  - s1
+- hypothesis: For (a), $t\ge\frac12n\log n+cn$.
+  used_in:
+  - s2
+- hypothesis: For (b), $t\le\frac12n\log n-cn$.
+  used_in:
+  - s5
+- hypothesis: For (b), $n\ge2$.
+  used_in:
+  - s5
+- hypothesis: $c\ge0$.
+  used_in:
+  - s5
+  note: Part (a) does not need it.
 lean:
   path: lean/Arche/Lessons/Mixing/Hypercube.lean
   declaration: Arche.Lessons.Mixing.Hypercube.hypercube

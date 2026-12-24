@@ -42,6 +42,28 @@ steps:
   title: The largest choice
   after:
   - s1
+hypotheses:
+- hypothesis: $\pi_x>0$ for all $x$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $Q$ is a stochastic matrix.
+  used_in:
+  - s1
+- hypothesis: $q_{xy}>0$ if and only if $q_{yx}>0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: For (b), $Q$ is irreducible.
+  used_in:
+  - s2
+- hypothesis: For (c), $p'_{xy}\le q_{xy}$ for $x\ne y$.
+  used_in:
+  - s3
+- hypothesis: For (c), $\pi_xp'_{xy}=\pi_yp'_{yx}$ for all $x,y$.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Mixing/Hastings.lean
   declaration: Arche.Lessons.Mixing.Hastings.metropolisHastings

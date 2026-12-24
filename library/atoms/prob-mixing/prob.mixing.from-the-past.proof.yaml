@@ -56,7 +56,23 @@ steps:
   title: Comparison
   after:
   - s1
+  - s2
   - s3
+hypotheses:
+- hypothesis: $\varphi_1,\varphi_2,\ldots$ are independent and have the same distribution.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $\varphi(x)=y$ has the probability $p_{xy}$.
+  used_in:
+  - s3
+- hypothesis: $\pi$ is stationary.
+  used_in:
+  - s3
+- hypothesis: For some $m\ge1$ the map $\Phi_m$ is constant with a probability $\delta>0$.
+  used_in:
+  - s2
+  note: s4 uses it only through the bound of s2.
 lean:
   path: lean/Arche/Lessons/Mixing/FromThePast.lean
   declaration: Arche.Lessons.Mixing.FromThePast.from_the_past

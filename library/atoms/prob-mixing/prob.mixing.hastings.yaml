@@ -3,8 +3,8 @@ kind: statement
 cluster: prob-mixing
 status: draft
 title: The rule of Metropolis and Hastings
-gist: Any way to propose moves can be corrected by rejections so that a given distribution becomes stationary, and
-  this correction rejects as little as possible.
+gist: Proposed moves can be corrected by rejections so that the flows between any two states balance, and of all
+  corrections with balanced flows this one rejects least.
 body: |-
   Let $S$ be a finite nonempty set, $\pi$ a distribution with $\pi_x>0$ for all $x$, and $Q=(q_{xy})$ a stochastic matrix such that $q_{xy}>0$ if and only if $q_{yx}>0$. For $x\ne y$ let
   $$p_{xy}=q_{xy}\min\Bigl(1,\frac{\pi_y\,q_{yx}}{\pi_x\,q_{xy}}\Bigr)\ \text{ if }q_{xy}>0,\qquad p_{xy}=0\ \text{ if }q_{xy}=0,$$
@@ -15,6 +15,8 @@ body: |-
   (b) If $Q$ is irreducible, so is $P$.
 
   (c) Let $P'$ be a stochastic matrix with $p'_{xy}\le q_{xy}$ for $x\ne y$ and $\pi_xp'_{xy}=\pi_yp'_{yx}$ for all $x,y$. Then $p'_{xy}\le p_{xy}$ for all $x\ne y$.
+
+  Part (c) compares only corrections with balanced flows. If $\pi$ only has to be stationary, fewer rejections can be enough. For example, on a cycle of three states let the proposal go one way round with probability $\frac34$ and the other way with $\frac14$. The uniform distribution is already stationary for $Q$, so nothing has to be rejected.
 
   Only the quotients $\frac{\pi_y}{\pi_x}$ are needed to run the chain. So $\pi$ may be given by weights whose sum is unknown.
 source:

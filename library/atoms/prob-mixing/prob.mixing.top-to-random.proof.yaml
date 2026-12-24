@@ -3,8 +3,8 @@ kind: proof
 cluster: prob-mixing
 status: draft
 title: Follow one card upwards
-gist: The number of cards up to a marked one grows on average by the factor one plus one over n in each step, and
-  so it cannot reach the top early.
+gist: Until a marked card is at the top, the number of cards up to it grows on average by the factor one plus one
+  over n in each step, and so the card cannot reach the top early.
 body: |-
   *The idea*
 
@@ -56,6 +56,21 @@ steps:
   after:
   - s1
   - s3
+hypotheses:
+- hypothesis: The top card is put at each of the $n$ places with probability $\frac1n$, independently of the past.
+  used_in:
+  - s2
+- hypothesis: $1\le j\le n$.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $k\le n\log n-cn$.
+  used_in:
+  - s3
+- hypothesis: $c\ge0$.
+  used_in: []
+  note: The argument does not need it. For $c<0$ the lower bounds are negative.
 lean:
   path: lean/Arche/Lessons/Mixing/TopToRandom.lean
   declaration: Arche.Lessons.Mixing.TopToRandom.top_to_random

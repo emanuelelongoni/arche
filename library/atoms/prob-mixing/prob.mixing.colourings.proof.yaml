@@ -55,6 +55,20 @@ steps:
   after:
   - s1
   - s2
+hypotheses:
+- hypothesis: Each vertex has at most $\Delta$ neighbours.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The vertex and the colour are chosen uniformly and independently.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $q>2\Delta$.
+  used_in:
+  - s1
+  note: Only $q>\Delta$ is used, to find a proper colouring. The bound in (b) is true without it, but then it does
+    not tend to $0$.
 lean:
   path: lean/Arche/Lessons/Mixing/Colourings.lean
   declaration: Arche.Lessons.Mixing.Colourings.colourings

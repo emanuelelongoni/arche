@@ -46,6 +46,12 @@ steps:
   after:
   - s1
   - s2
+hypotheses:
+- hypothesis: $\mu$ and $\nu$ are distributions, so each has the sum $1$.
+  used_in:
+  - s1
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Mixing/Distance.lean
   declaration: Arche.Lessons.Mixing.Distance.distance

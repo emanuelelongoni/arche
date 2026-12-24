@@ -68,6 +68,23 @@ steps:
   after:
   - s3
   - s4
+hypotheses:
+- hypothesis: $\pi_x>0$ for all $x$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+- hypothesis: $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $n\ge2$.
+  used_in:
+  - s3
 lean:
   path: lean/Arche/Lessons/Mixing/Conductance.lean
   declaration: Arche.Lessons.Mixing.Conductance.conductance_gap

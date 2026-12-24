@@ -22,3 +22,12 @@ requires:
 - atom: ring.clifford.spin
   capability: apply
   reason: Compute the rotation that belongs to one element.
+lean:
+  path: lean/Arche/Lessons/CliffordAlgebras/FullTurn.lean
+  declaration: Arche.Lessons.CliffordAlgebras.FullTurn.full_turn
+  scope: 'The whole example for every n ≥ 2 and all real s, t, with Spin(n) and π from the certificate of ring.clifford.spin:
+    the rules for x_t, its factorisation into two unit vectors, the values of π(x_t) on all basis vectors, the full
+    turn, two full turns and the quarter turn. The computation is that of the text: e_1 and e_2 anticommute with
+    e_1e_2, so x_t e_j x_t⁻¹ = x_{2t} e_j for j = 1, 2, and the other e_i commute with it. "Only after two full
+    turns" is stated as x_t ≠ 1 for 0 < t < 4π, with a short proof that the text does not give. That π(x_t) is the
+    rotation by t in the plane of e_1 and e_2 is stated by its values on the basis.'

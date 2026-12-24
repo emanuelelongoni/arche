@@ -2,6 +2,7 @@ import Arche.Lessons.CliffordAlgebras.Dirac
 import Arche.Lessons.CliffordAlgebras.Exceptional
 import Arche.Lessons.CliffordAlgebras.FalseSum
 import Arche.Lessons.CliffordAlgebras.Fields
+import Arche.Lessons.CliffordAlgebras.FullTurn
 import Arche.Lessons.CliffordAlgebras.Graded
 import Arche.Lessons.CliffordAlgebras.Hurwitz
 import Arche.Lessons.CliffordAlgebras.Modules

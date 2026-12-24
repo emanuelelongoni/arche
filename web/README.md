@@ -50,7 +50,7 @@ npm run check:pages -- http://localhost:3100
 
 ## Not here
 
-Accounts, progress, search, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
+Accounts, progress, comments, analytics, dark mode. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md).
 
 ## Online
 

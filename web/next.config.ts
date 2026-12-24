@@ -14,8 +14,8 @@ const config: NextConfig = {
   async headers() {
     return [
       ...(SEARCH_ENGINES_MAY_LIST ? [] : [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }]),
-      // An atom changes only with a deployment, and each deployment starts with an empty cache.
-      { source: "/atom/:id", headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] },
+      // An atom, or a name, changes only with a deployment, and each deployment starts with an empty cache.
+      ...["/atom/:id", "/api/places"].map((source) => ({ source, headers: [{ key: "Vercel-CDN-Cache-Control", value: "max-age=604800" }] })),
     ];
   },
   devIndicators: false,

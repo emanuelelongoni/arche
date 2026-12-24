@@ -15,12 +15,16 @@ body: |-
 
   *The same accident elsewhere*
 
-  For $F(x)=\int_0^1(x+y)\,dy=x+\frac12$ the value $F(y)$ is $y+\frac12$ and not $\int_0^1(y+y)\,dy=1$. The way out is always the same. Rename the bound variable before inserting: $\exists z\;\neg\,z=x$ becomes $\exists z\;\neg\,z=y$.
+  For $F(x)=\int_0^1(x+y)\,dy=x+\frac12$ the value $F(y)$ is $y+\frac12$ and not $\int_0^1(y+y)\,dy=1$. The way out is always the same. Rename the bound variable before inserting, which does not change the truth of the formula ([[logic.sentences.substitution]]). Then $\exists z\;\neg\,z=x$ becomes $\exists z\;\neg\,z=y$.
 source:
   path: docs/commissions/first-words/README.md
   original: true
 references: []
 refutes: logic.sentences.false-substitution
+requires:
+- atom: logic.sentences.substitution
+  capability: apply
+  reason: Renaming a bound variable does not change the truth of the formula.
 parts:
 - id: the-example
   title: The example
@@ -28,3 +32,10 @@ parts:
   title: Where the argument breaks
 - id: the-same-accident-elsewhere
   title: The same accident elsewhere
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Quantifiers.lean
+  declaration: Arche.Lessons.First.W1Sentences.Quantifiers.false_substitution
+  scope: The claim is refuted in the structure {0, 1} for the language without symbols, with φ[y/x] computed by
+    the definition of substitution; y is not free for x in φ. The two integrals are computed, and with the bound
+    variable renamed to z the formula is equivalent in {0, 1}, y is free for x, and the result of the substitution
+    is true.

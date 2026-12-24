@@ -11,7 +11,9 @@ body: |-
 
   *Step 3.* The claim holds for $\forall x\,\psi$ and $\exists x\,\psi$. Here $x$ has no free occurrence, so nothing is replaced. The assignments $a$ and $a'$ differ only at $x$. By [[logic.sentences.free-variables]] the formula has the same truth value for both.
 
-  *Step 4.* If the claim holds for $\psi$ and $y$ is a variable other than $x$, then it holds for $\forall y\,\psi$ and $\exists y\,\psi$. If $x$ does not occur free in $\psi$, the argument of Step 3 applies. Otherwise $y$ does not occur in $t$, because $t$ is free for $x$, and $t$ is free for $x$ in $\psi$. Let $m\in M$ and $b=a[y\mapsto m]$. Then $t^M[b]=t^M[a]$. By the claim for $\psi$, the formula $\psi[t/x]$ is true for $b$ exactly if $\psi$ is true for $b[x\mapsto t^M[a]]$. Since $x\ne y$, this assignment is $a'[y\mapsto m]$. This holds for every $m$, and so the claim follows for both quantifiers. $\blacksquare$
+  *Step 4.* If the claim holds for $\psi$ and $y$ is a variable other than $x$, then it holds for $\forall y\,\psi$ and $\exists y\,\psi$. If $x$ does not occur free in $\psi$, the argument of Step 3 applies. Otherwise $y$ does not occur in $t$, because $t$ is free for $x$, and $t$ is free for $x$ in $\psi$. Let $m\in M$ and $b=a[y\mapsto m]$. Then $t^M[b]=t^M[a]$. By the claim for $\psi$, the formula $\psi[t/x]$ is true for $b$ exactly if $\psi$ is true for $b[x\mapsto t^M[a]]$. Since $x\ne y$, this assignment is $a'[y\mapsto m]$. This holds for every $m$, and so the claim follows for both quantifiers.
+
+  *Step 5.* If $z$ does not occur in $\psi$, then $\forall y\,\psi$ and $\forall z\,\psi[z/y]$ are true for the same assignments, and so are the formulas with $\exists$. The term $z$ is free for $y$ in $\psi$, because $\psi$ has no quantifier for $z$. Let $m\in M$ and $b=a[z\mapsto m]$. By the theorem just proved, $\psi[z/y]$ is true for $b$ exactly if $\psi$ is true for $b[y\mapsto m]$. This assignment differs from $a[y\mapsto m]$ at most at $z$, which is not free in $\psi$. By [[logic.sentences.free-variables]] the formula $\psi$ has the same truth value for both. This holds for every $m$. If one renames the bound variables of $\varphi$ in this way, from the inside to the outside and each time with a new letter, the truth does not change. In the end no quantifier belongs to a variable of $t$, and so $t$ is free for $x$. $\blacksquare$
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -41,7 +43,28 @@ steps:
   after:
   - s1
   - s2
+  - s3
+- id: s5
+  output: If $z$ does not occur in $\psi$, then $\forall y\,\psi$ and $\forall z\,\psi[z/y]$ are true for the same
+    assignments, and so are the formulas with $\exists$.
+  title: Renaming a bound variable
+  after:
+  - s4
 hypotheses:
 - hypothesis: $t$ is free for $x$ in $\varphi$
   used_in:
+  - s2
   - s4
+- hypothesis: $z$ does not occur in $\psi$
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Semantics.lean
+  declaration: Arche.Lessons.First.W1Sentences.Semantics.substitution_full
+  scope: 'The whole statement, by the steps of the prose: the theorem on substitution (the lemma substitution, Steps
+    1 to 4); renaming the variable of ∀ or ∃ to a letter that does not occur in ψ, neither in a term nor at a quantifier
+    (rename_under, Step 5); and the closing claim, which the prose does not prove in detail: for every φ and t the
+    bound variables can be renamed, from the inside to the outside, to letters that occur neither in φ nor in t,
+    the truth stays the same in all structures, and t is then free for every variable. Variables keep their names,
+    so capture is possible; φ[t/x] and "t is free for x in φ" are defined by recursion on φ, not by occurrences.
+    The example of the statement is the companion theorem substitution_example.'

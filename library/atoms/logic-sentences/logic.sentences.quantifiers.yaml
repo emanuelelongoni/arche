@@ -14,7 +14,9 @@ body: |-
 
   (c) Let $x$ and $y$ be different variables. $\forall y\,\exists x\,\varphi$ is true if and only if there is a map $g:M\to M$ such that $\varphi$ is true for $a[y\mapsto m][x\mapsto g(m)]$ for every $m\in M$. And $\exists x\,\forall y\,\varphi$ is true if and only if there is such a map $g$ that is constant.
 
-  *How to deny.* By (a) one denies a sentence with many quantifiers from the left to the right: exchange every $\forall$ with $\exists$ and deny what remains at the end. For example, "$f$ is bounded" says $\exists b\,\forall x\;|f(x)|\le b$. Its denial says $\forall b\,\exists x\;|f(x)|>b$.
+  *How to deny.* By (a) one denies a formula with many quantifiers in front from the left to the right: exchange every $\forall$ with $\exists$ and deny what remains at the end. For example, "$f$ is bounded" says $\exists b\,\forall x\;|f(x)|\le b$. Its denial says $\forall b\,\exists x\;|f(x)|>b$.
+
+  *Quantifiers with a condition.* "For every $x>0$ holds $\varphi$" stands for $\forall x\,(x>0\to\varphi)$, and "there is $x>0$ with $\varphi$" stands for $\exists x\,(x>0\land\varphi)$. The denial of $\psi\to\varphi$ is $\psi\land\neg\varphi$. So the condition stays as it is in a denial: "not for every $x>0$ holds $\varphi$" says that there is $x>0$ with $\neg\varphi$, and "there is no $x>0$ with $\varphi$" says that $\neg\varphi$ holds for every $x>0$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

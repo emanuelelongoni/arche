@@ -12,6 +12,8 @@ body: |-
   $$M\models\varphi[t/x]\,[a]\quad\text{if and only if}\quad M\models\varphi\,[a[x\mapsto t^M[a]]].$$
 
   *Example.* Let $\varphi$ be $\exists y\;y\cdot y=x$ and let $t$ be $z+1$. Then $\varphi[t/x]$ is $\exists y\;y\cdot y=z+1$. It says of $z+1$ what $\varphi$ says of $x$.
+
+  *Renaming a bound variable.* Let $z$ be a variable that does not occur in $\psi$. Then $\forall y\,\psi$ and $\forall z\,\psi[z/y]$ are true for the same assignments, and so are $\exists y\,\psi$ and $\exists z\,\psi[z/y]$. So one can always rename the bound variables of $\varphi$ to letters that occur neither in $\varphi$ nor in $t$, and then $t$ is free for $x$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

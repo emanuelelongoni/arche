@@ -15,7 +15,7 @@ body: |-
 
   *What is equivalent*
 
-  $A\to B$ is equivalent to $\neg B\to\neg A$. Both have the value $0$ only if $A$ is true and $B$ is false.
+  $A\to B$ is equivalent to $\neg B\to\neg A$, its *contrapositive*. Both have the value $0$ only if $A$ is true and $B$ is false.
 source:
   path: docs/commissions/first-words/README.md
   original: true
@@ -28,3 +28,9 @@ parts:
   title: Where the argument breaks
 - id: what-is-equivalent
   title: What is equivalent
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Values.lean
+  declaration: Arche.Lessons.First.W1Sentences.Values.false_converse
+  scope: The claim is refuted for formulas and valuations by the example n = 2 with its four values; also the meaning
+    of ↔ and the equivalence with ¬B → ¬A, with the one case in which both have the value 0. The remarks on everyday
+    speech are not formalised.

@@ -3,15 +3,15 @@ kind: solution
 cluster: logic-sentences
 status: draft
 title: Next, between and first
-gist: Next means larger with nothing in between, and with this word everything else can be said.
+gist: Next means larger with nothing in between, and two is next after next after the least number.
 body: |-
   *The answer*
 
-  (a) $\exists x\,\forall y\,(x=y\lor x<y)$. With $N(x,y)$ for $x<y\land\neg\exists z\,(x<z\land z<y)$, the second is $\forall x\,\exists y\,N(x,y)$. The third is $\forall x\,\forall y\,(x<y\to\exists z\,(x<z\land z<y))$.
+  (a) $\exists x\,\forall y\,(x=y\lor x<y)$. With $N(x,y)$ for $x<y\land\neg\exists u\,(x<u\land u<y)$, the second is $\forall x\,\exists y\,N(x,y)$. The third is $\forall x\,\forall y\,(x<y\to\exists z\,(x<z\land z<y))$.
 
   (b) The first is true only in $\mathbb N$, the second in $\mathbb N$ and $\mathbb Z$, the third only in $\mathbb Q$.
 
-  (c) $\exists y\,\exists z\,\bigl(\neg\exists w\;w<z\land N(z,y)\land N(y,x)\bigr)$.
+  (c) $\exists y\,\exists z\,\bigl(\neg\exists w\;w<z\land N(z,y)\land N(y,x)\bigr)$. Here $N(z,y)$ is $N(x,y)$ with $z$ inserted for $x$. The bound variable is called $u$ so that it cannot catch the $z$. With $\neg\exists z\,(x<z\land z<y)$ one would get $\neg\exists z\,(z<z\land z<y)$, which is always true.
 
   (d) $\exists x\,\exists y\,\bigl(\neg x=y\land\forall z\,(z=x\lor z=y)\bigr)$ and $\exists x\,\exists y\,\exists z\,\bigl(\neg x=y\land\neg x=z\land\neg y=z\bigr)$.
 
@@ -51,3 +51,12 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Quantifiers.lean
+  declaration: Arche.Lessons.First.W1Sentences.Quantifiers.orders
+  scope: 'Parts (a) to (d) with actual formulas in the language with one binary relation symbol. The sentences of
+    (a) are shown to say what they should in every linear order, those of (d) in every structure for every language;
+    the table (b) for ℕ, ℤ, ℚ; the formula in (c) has x as its only free variable and is true in ℕ exactly for 2.
+    As in the text the bound variable of N is u. The remark in (c) is included: inserting z for x in N(x, y) gives
+    N(z, y), while with the bound variable z the inner part would be always true in ℕ; the companion theorem holds_isTwo_caught
+    shows that the formula would then hold for every x ≥ 2.'

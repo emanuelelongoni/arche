@@ -8,7 +8,7 @@ gist: The conditions on variables in the rules for every and some are exactly wh
 body: |-
   Let us say that $\Gamma\vdash\varphi$ is *correct* if $\varphi$ is true for every $M$ and $a$ for which all formulas of $\Gamma$ are true. We show that each rule leads from correct lines to a correct line. Fix $M$ and $a$ such that all formulas of $\Gamma$ are true.
 
-  *Step 1.* The rules for assumptions, $\land$, $\lor$ and $\to$ lead from correct lines to correct lines. For assumptions and $\land$ this is read off from the definition of truth. If $\varphi\lor\psi$ is true, one of the two is true, say $\varphi$. Then all of $\Gamma,\varphi$ is true, and so $\chi$ is true. For the first rule on $\to$, either $\varphi$ is not true, and then $\varphi\to\psi$ is true, or all of $\Gamma,\varphi$ is true, and then $\psi$ is true. For the second, if $\varphi\to\psi$ and $\varphi$ are true, then $\psi$ is true.
+  *Step 1.* The rules for assumptions, $\land$, $\lor$ and $\to$ lead from correct lines to correct lines. For assumptions, for $\land$ and for the first rule on $\lor$ this is read off from the definition of truth. If $\varphi\lor\psi$ is true, one of the two is true, say $\varphi$. Then all of $\Gamma,\varphi$ is true, and so $\chi$ is true. For the first rule on $\to$, either $\varphi$ is not true, and then $\varphi\to\psi$ is true, or all of $\Gamma,\varphi$ is true, and then $\psi$ is true. For the second, if $\varphi\to\psi$ and $\varphi$ are true, then $\psi$ is true.
 
   *Step 2.* The rule of contradiction is correct. If $\varphi$ were not true, then $\neg\varphi$ would be true, and so all of $\Gamma,\neg\varphi$. Then $\bot$ would be true, which it never is.
 
@@ -66,3 +66,12 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/First/W1Sentences/Rules.lean
+  declaration: Arche.Lessons.First.W1Sentences.Rules.soundness
+  scope: 'The whole theorem for every language, with exactly the rules of logic.sentences.rules, finite sets of
+    assumptions and structures on nonempty sets: what is derived from Γ is true wherever Γ is, a sentence derived
+    without assumptions is true in every structure, ⊥ is not derivable, and one structure with Γ true and φ false
+    shows that φ is not derivable. Each rule is a lemma on correct lines, in the order of Steps 1 to 5, and Step
+    6 is the induction on the derivation (on its structure, not on the number of steps). The remark on the converse,
+    Gödel''s completeness theorem, is not formalised.'

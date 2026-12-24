@@ -3,7 +3,8 @@ kind: definition
 cluster: logic-sentences
 status: draft
 title: Rules of proof
-gist: For every sign there is a rule to prove a statement with it and a rule to use one.
+gist: For each of and, or, if, every, some and equal there are rules to prove a statement with it and rules to use
+  one.
 body: |-
   Let $\Gamma$ be a finite set of formulas, the *assumptions*, and $\varphi$ a formula. We write $\Gamma\vdash\varphi$, "$\varphi$ is *derivable* from $\Gamma$", if this can be obtained in finitely many steps by the following rules. $\Gamma,\varphi$ stands for $\Gamma\cup\{\varphi\}$.
 
@@ -24,6 +25,8 @@ body: |-
   *Equal.* $\Gamma\vdash t=t$. From $\Gamma\vdash s=t$ and $\Gamma\vdash\varphi[s/x]$ follows $\Gamma\vdash\varphi[t/x]$, if $s$ and $t$ are free for $x$ in $\varphi$.
 
   *These are the usual steps.* To prove "if $\varphi$ then $\psi$" one assumes $\varphi$ and proves $\psi$. To prove something for every $x$ one takes an $x$ about which nothing is assumed. To use the existence of an $x$ one gives it a name that has not been used.
+
+  *A short derivation.* From $\neg\neg\varphi$ one derives $\varphi$. The assumptions $\neg\neg\varphi$ and $\neg\varphi$ give $\bot$, by the second rule for *if*, since $\neg\neg\varphi$ is $\neg\varphi\to\bot$. So the rule of contradiction gives $\neg\neg\varphi\vdash\varphi$.
 source:
   path: docs/commissions/first-words/README.md
   original: true

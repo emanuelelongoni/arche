@@ -3,12 +3,12 @@ kind: proof
 cluster: nt-thue
 status: draft
 title: A fraction that is too small to be different from zero
-gist: Some derivative of the auxiliary polynomial is not zero at the two approximations; if both denominators were
-  too large, its value would be smaller than one over its denominator.
+gist: Some derivative of the auxiliary polynomial is not zero at the two approximations; if the first denominator
+  is large and the second one is too large compared with it, the value would be smaller than one over its denominator.
 body: |-
   *The idea*
 
-  Let $P(X,Y)=A(X)+YB(X)$ be the auxiliary polynomial. It can be $0$ at $\bigl(\frac{p_1}{q_1},\frac{p_2}{q_2}\bigr)$, but one of its first derivatives $P_j$ is not. The value of $P_j$ there is small, because both fractions are close to $\alpha$ and $j$ is much smaller than the order $k$ of vanishing. As a fraction with the denominator $q_1^mq_2$ it cannot be very small without being $0$. The order $k$ is chosen such that $q_1^k$ is about as large as $q_2$. If $q_1$ and $k$ were both large, we would get a contradiction. So $k$ is bounded.
+  Let $P(X,Y)=A(X)+YB(X)$ be the auxiliary polynomial. It can be $0$ at $\bigl(\frac{p_1}{q_1},\frac{p_2}{q_2}\bigr)$, but $P_j$ is not $0$ there for some $j$ with $0\le j\le\delta dk+d+1$. The value of $P_j$ there is small, because both fractions are close to $\alpha$ and $j$ is much smaller than the order $k$ of vanishing. As a fraction with the denominator $q_1^mq_2$ it cannot be very small without being $0$. The order $k$ is chosen such that $q_1^k$ is about as large as $q_2$. If $q_1$ and $k$ were both large, we would get a contradiction. So $k$ is bounded.
 
   *The argument*
 

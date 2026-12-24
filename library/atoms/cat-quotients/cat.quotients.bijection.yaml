@@ -2,10 +2,19 @@ id: cat.quotients.bijection
 kind: definition
 cluster: cat-quotients
 status: draft
+title: Injective, surjective and bijective maps
+gist: 'Whether a map can be undone depends on how many elements lie over each value: at most one, at least one,
+  exactly one.'
 body: |-
-  A function is injective when equal outputs force equal inputs. It is
-  surjective when every member of its target is reached. A bijection
-  meets both conditions.
+  A map $f:A\to B$ is *injective* when equal outputs force equal inputs: $f(a)=f(a')$ implies $a=a'$. It is *surjective* when every member of its target is reached: for every $b\in B$ there is $a\in A$ with $f(a)=b$. It is *bijective*, or a *bijection*, when it is both.
+
+  In other words, let $b\in B$ and count the elements $a\in A$ with $f(a)=b$. For an injective map there is at most one for every $b$, for a surjective map at least one, and for a bijection exactly one. So a bijection pairs the elements of $A$ with the elements of $B$, and nothing is left over on either side.
+
+  *The target matters*
+
+  Let $\mathbb N=\{0,1,2,\ldots\}$. The map $\mathbb N\to\mathbb N$, $n\mapsto2n$, is injective and not surjective. The same rule, as a map from $\mathbb N$ to the set of even natural numbers, is bijective. The map $\mathbb Z\to\mathbb N$, $n\mapsto|n|$, is surjective and not injective, since $1$ and $-1$ have the same value.
+
+  The only map $\varnothing\to B$ is injective. It is surjective only for $B=\varnothing$.
 source:
   path: library/sources/A.p033-036.bijection.json
   part: bijection

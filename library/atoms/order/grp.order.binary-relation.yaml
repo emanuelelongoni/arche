@@ -2,8 +2,11 @@ id: grp.order.binary-relation
 kind: definition
 cluster: order
 status: draft
+title: Relations
+gist: A relation between two sets is a set of pairs, and a map is a relation that gives each element exactly one
+  partner.
 body: |-
-  **Definition (relation).** A *relation from $X$ to $Y$* is a subset $R \subseteq X \times Y$; write $x \mathrel{R} y$ for $(x, y) \in R$. A relation *on* $S$ is a relation from $S$ to $S$.
+  A *relation from $X$ to $Y$* is a subset $R \subseteq X \times Y$; write $x \mathrel{R} y$ for $(x, y) \in R$. A relation *on* $S$ is a relation from $S$ to $S$.
 
   - The *converse* of $R$ is $R^{-1} = \lbrace (y, x) : (x, y) \in R \rbrace$, a relation from $Y$ to $X$.
   - For $R$ from $X$ to $Y$ and $Q$ from $Y$ to $Z$, the *composite* is $Q \circ R = \lbrace (x, z) : x \mathrel{R} y \text{ and } y \mathrel{Q} z \text{ for some } y \in Y \rbrace$, a relation from $X$ to $Z$. As with maps, $R$ is applied first.

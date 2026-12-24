@@ -1,0 +1,53 @@
+id: x.set.maps.both-composites.solution
+kind: solution
+cluster: set-maps
+status: draft
+title: The middle map is caught from both sides
+gist: One composite makes the middle map injective and the other makes it surjective.
+body: |-
+  *The answer*
+
+  (a) All four maps are bijective. (b) For example $W=Y=\{0\}$, $X=\{0,1\}$, $f(0)=0$, and $g$ the only map $X\to Y$.
+
+  *The argument*
+
+  *Step 1.* $g$ is bijective. Since $h\circ g$ is injective, $g$ is injective. Since $g\circ f$ is surjective, $g$ is surjective. Both are part (b) of [[set.maps.composite]].
+
+  *Step 2.* $f$, $h$ and $h\circ g\circ f$ are bijective. Let $g^{-1}$ be the inverse of $g$. Then $f=g^{-1}\circ(g\circ f)$ and $h=(h\circ g)\circ g^{-1}$ are composites of bijective maps, and so is $(h\circ g)\circ f$.
+
+  *Step 3.* In the example of (b) the composite is the only map $\{0\}\to\{0\}$, the identity, and it is bijective. $f$ does not reach $1$, so it is not surjective. $g$ sends $0$ and $1$ to $0$, so it is not injective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.maps.both-composites
+requires:
+- atom: set.maps.composite
+  capability: apply
+  reason: Its parts say which factor inherits what.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $g$ is bijective.
+  title: The middle map ;
+- id: s2
+  output: $f$, $h$ and $h\circ g\circ f$ are bijective.
+  title: The outer maps
+  after:
+  - s1
+- id: s3
+  output: In the example of (b) the composite is the only map $\{0\}\to\{0\}$, the identity, and it is bijective.
+  title: One composite is not enough ;
+hypotheses:
+- hypothesis: $g\circ f$ is bijective
+  used_in:
+  - s1
+  - s2
+- hypothesis: $h\circ g$ is bijective
+  used_in:
+  - s1
+  - s2

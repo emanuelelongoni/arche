@@ -1,0 +1,56 @@
+id: set.maps.gluing.proof
+kind: proof
+cluster: set-maps
+status: draft
+title: Every point asks the pieces that contain it
+gist: The covering gives each point at least one value, and agreement leaves at most one.
+body: |-
+  *The idea*
+
+  At a point $x$ every piece that contains $x$ proposes a value. The proposals exist because the pieces cover $X$, and they coincide because of (b).
+
+  *The argument*
+
+  *Step 1.* If $f$ restricts to every $f_i$, then $f_i(x)=f_j(x)$ for $x\in X_i\cap X_j$. Both are equal to $f(x)$.
+
+  *Step 2.* If (b) holds, there is a map $f:X\to Y$ that restricts to every $f_i$. For $x\in X$ let $V(x)=\{f_i(x):i\in I,\ x\in X_i\}$. This set is not empty, because some $X_i$ contains $x$. By (b) it has at most one element. Let $f(x)$ be its only element. If $x\in X_i$, then $f_i(x)\in V(x)$, so $f(x)=f_i(x)$.
+
+  *Step 3.* Two maps $f,f':X\to Y$ that restrict to every $f_i$ are equal. Let $x\in X$. There is $i$ with $x\in X_i$, and $f(x)=f_i(x)=f'(x)$. $\blacksquare$
+
+  *Remarks*
+
+  No choice was made in step 2, although many indices $i$ may belong to one $x$. The value was described without naming an index. The statement can also be read on the disjoint union of the pieces: the maps $f_i$ are one map there ([[set.maps.by-parts]]), the covering says that $(i,x)\mapsto x$ is a surjective map to $X$, and (b) says that the map is constant on its fibres.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.maps.gluing
+requires:
+- atom: cat.quotients.maps
+  capability: apply
+  reason: A rule is a map once each point has exactly one value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $f$ restricts to every $f_i$, then $f_i(x)=f_j(x)$ for $x\in X_i\cap X_j$.
+  title: A common map forces agreement ;
+- id: s2
+  output: If (b) holds, there is a map $f:X\to Y$ that restricts to every $f_i$.
+  title: Agreement gives a map ;
+- id: s3
+  output: Two maps $f,f':X\to Y$ that restrict to every $f_i$ are equal.
+  title: Only one map ;
+hypotheses:
+- hypothesis: $\bigcup_iX_i=X$
+  used_in:
+  - s2
+  - s3
+- hypothesis: the maps $f_i$ agree on the overlaps
+  used_in:
+  - s2

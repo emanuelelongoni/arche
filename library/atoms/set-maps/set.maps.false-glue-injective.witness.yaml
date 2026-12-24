@@ -1,0 +1,31 @@
+id: set.maps.false-glue-injective.witness
+kind: witness
+cluster: set-maps
+status: draft
+title: Squares of integers
+gist: Squaring is injective on the numbers that are at least 0 and on those that are at most 0, and it forgets the
+  sign.
+body: |-
+  *The example*
+
+  Let $X=\mathbb Z$, let $X_1$ be the set of integers $n\ge0$ and $X_2$ the set of integers $n\le0$, and let $f:\mathbb Z\to\mathbb Z$, $f(n)=n^2$. Then $X_1\cup X_2=\mathbb Z$.
+
+  For $m,n\ge0$ with $m^2=n^2$ we have $(m-n)(m+n)=0$, so $m=n$ or $m=-n$, and in the second case $m=n=0$. So $f$ is injective on $X_1$. The same calculation shows it on $X_2$. But $f(1)=f(-1)$, so $f$ is not injective.
+
+  *Where the argument breaks*
+
+  Injectivity is a statement about two points. From $f(x)=f(x')$ one can conclude $x=x'$ only if some piece contains both, and no piece contains $1$ and $-1$. If any two points of $X$ lie in a common piece, the claim is true. This holds for example if of any two pieces one contains the other.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: set.maps.false-glue-injective
+requires:
+- atom: set.maps.gluing
+  capability: recognise
+  reason: The two pieces share one point, so the example is a true gluing.
+parts:
+- id: the-example
+  title: The example
+- id: where-the-argument-breaks
+  title: Where the argument breaks

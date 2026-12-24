@@ -1,0 +1,30 @@
+id: set.maps.subsets-as-maps
+kind: statement
+cluster: set-maps
+status: draft
+title: Subsets are maps to a set with two elements
+gist: A subset is a question with the answers yes and no, and taking a preimage is asking the question after the
+  map.
+body: |-
+  Let $X$ be a set. For $A\subseteq X$ let $\chi_A:X\to\{0,1\}$ be the map with $\chi_A(x)=1$ for $x\in A$ and $\chi_A(x)=0$ for $x\notin A$. It is called the *characteristic function* of $A$.
+
+  (a) $A\mapsto\chi_A$ is a bijection from the set of all subsets of $X$ to the set of all maps $X\to\{0,1\}$. The inverse sends $h$ to $h^{-1}(\{1\})$.
+
+  (b) For a map $f:X\to Y$ and $B\subseteq Y$ we have $\chi_{f^{-1}(B)}=\chi_B\circ f$.
+
+  So a preimage is found by composing. For images there is no such formula: from $\chi_A:X\to\{0,1\}$ and $f:X\to Y$ no composite can be formed, since both start at $X$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: The preimage of a subset is what composing with the map produces.
+- atom: cat.quotients.maps
+  capability: read
+  reason: Two maps are equal when they have the same source, target and values.
+relations:
+- relation: illuminates
+  target: grp.order.image-and-preimage
+  reason: It explains why preimages respect unions, intersections and complements.

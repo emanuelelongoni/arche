@@ -1,0 +1,57 @@
+id: x.set.maps.count-inverses.solution
+kind: solution
+cluster: set-maps
+status: draft
+title: One free value for each place that is not fixed
+gist: A right inverse chooses in every fibre, and a left inverse is free outside the image.
+body: |-
+  *The answer*
+
+  (c) $f$ has exactly one right inverse if and only if it is bijective. It has exactly one left inverse if and only if it is bijective, or $m=1$.
+
+  *The argument*
+
+  *Step 1.* The number of right inverses is $\prod_{y\in Y}|f^{-1}(\{y\})|$. A right inverse of $f$ is a section, and sections correspond to the elements of the product of all fibres ([[set.maps.families-are-maps]]). A product of finitely many finite sets has as many elements as the product of their sizes. If a fibre is empty, both numbers are $0$.
+
+  *Step 2.* An injective $f$ has $m^{n-m}$ left inverses. The condition $r(f(x))=x$ fixes the value of $r$ at each of the $m$ points of $f(X)$, and it does so without contradiction, since $f$ is injective. At the $n-m$ other points of $Y$ the value of $r$ is any element of $X$. This gives $m$ possibilities at each of these points. For $m=0$ and $n>0$ there is no map $Y\to X$, and $0^n=0$. For $m=n=0$ there is one, and $0^0=1$.
+
+  *Step 3.* The answers in (c) are right. A product of natural numbers is $1$ exactly when all factors are $1$. So there is exactly one right inverse if and only if every fibre has exactly one element, that is, if $f$ is bijective. A map with a left inverse is injective, and then $m\le n$ and the number of left inverses is $m^{n-m}$. This is $1$ exactly if $m=1$ or $n=m$, and an injective map between finite sets of the same size is bijective. Conversely, a map from a set with one element is injective. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.maps.count-inverses
+requires:
+- atom: set.maps.families-are-maps
+  capability: apply
+  reason: Right inverses are counted as choice functions of the fibres.
+- atom: grp.order.one-sided-inverses
+  capability: apply
+  reason: A map with a left inverse is injective, which part (c) needs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number of right inverses is $\prod_{y\in Y}|f^{-1}(\{y\})|$.
+  title: Right inverses ;
+- id: s2
+  output: An injective $f$ has $m^{n-m}$ left inverses.
+  title: Left inverses ;
+- id: s3
+  output: The answers in (c) are right.
+  title: Exactly one
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $X$ and $Y$ are finite
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $f$ is injective, in (b)
+  used_in:
+  - s2

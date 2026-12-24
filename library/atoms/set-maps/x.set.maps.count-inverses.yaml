@@ -1,0 +1,27 @@
+id: x.set.maps.count-inverses
+kind: problem
+cluster: set-maps
+status: draft
+title: How many ways to undo a map
+gist: Count the right inverses and the left inverses of a map between finite sets.
+body: |-
+  Let $X$ and $Y$ be finite sets with $m$ and $n$ elements, where $m,n\ge0$, and let $f:X\to Y$ be a map.
+
+  (a) Show that $f$ has exactly $\prod_{y\in Y}|f^{-1}(\{y\})|$ right inverses, that is, maps $s:Y\to X$ with $f\circ s=\mathrm{id}_Y$.
+
+  (b) Let $f$ be injective. Show that $f$ has exactly $m^{n-m}$ left inverses, that is, maps $r:Y\to X$ with $r\circ f=\mathrm{id}_X$. Here $0^0=1$.
+
+  (c) Which maps $f$ have exactly one right inverse, and which have exactly one left inverse?
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+exercises:
+- atom: grp.order.one-sided-inverses
+  capability: apply
+- atom: set.maps.families-are-maps
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

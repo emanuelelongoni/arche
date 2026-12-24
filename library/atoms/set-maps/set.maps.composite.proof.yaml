@@ -1,0 +1,51 @@
+id: set.maps.composite.proof
+kind: proof
+cluster: set-maps
+status: draft
+title: Follow two points, or one value
+gist: Injectivity is tested on two points of the source, and surjectivity by finding a source for one value.
+body: |-
+  *The idea*
+
+  To test a map for injectivity one takes two points with equal values. To test it for surjectivity one takes a value and looks for a point.
+
+  *The argument*
+
+  *Step 1.* Statement (a) holds. Let $f$ and $g$ be injective and $g(f(x))=g(f(x'))$. Then $f(x)=f(x')$, because $g$ is injective, and $x=x'$, because $f$ is. Now let $f$ and $g$ be surjective and $z\in Z$. There is $y\in Y$ with $g(y)=z$, and there is $x\in X$ with $f(x)=y$. So $g(f(x))=z$. The two together give the claim on bijective maps.
+
+  *Step 2.* Statement (b) holds. Let $g\circ f$ be injective and $f(x)=f(x')$. Applying $g$ gives $g(f(x))=g(f(x'))$, so $x=x'$. Let $g\circ f$ be surjective and $z\in Z$. There is $x\in X$ with $g(f(x))=z$, so $f(x)$ is a point that $g$ sends to $z$.
+
+  *Step 3.* Statement (c) holds. Let $g\circ f$ be injective, $f$ surjective, and $g(y)=g(y')$. Write $y=f(x)$ and $y'=f(x')$. Then $g(f(x))=g(f(x'))$, so $x=x'$ and $y=y'$. Let $g\circ f$ be surjective, $g$ injective, and $y\in Y$. There is $x\in X$ with $g(f(x))=g(y)$. Since $g$ is injective, $f(x)=y$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: set.maps.composite
+requires:
+- atom: cat.quotients.bijection
+  capability: apply
+  reason: Injective is used in the form that equal values come from equal points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: Both factors ;
+- id: s2
+  output: Statement (b) holds.
+  title: The factor that must inherit ;
+- id: s3
+  output: Statement (c) holds.
+  title: The other factor ;
+hypotheses:
+- hypothesis: $f:X\to Y$ and $g:Y\to Z$ are maps
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: in (c), the second factor has the opposite property
+  used_in:
+  - s3

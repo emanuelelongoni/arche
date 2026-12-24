@@ -1,0 +1,70 @@
+id: x.set.maps.two-quotients.solution
+kind: solution
+cluster: set-maps
+status: draft
+title: A common element for each pair of classes
+gist: Surjective means that every two classes meet, and for remainders it is enough that the classes of 0 and 1
+  meet.
+body: |-
+  *The answer*
+
+  (a) $x$ and $y$ are related when $x\sim y$ and $x\approx y$.
+
+  *The argument*
+
+  *Step 1.* $f(x)=f(y)$ if and only if $x\sim y$ and $x\approx y$. Two pairs are equal when both entries are, and two classes $[x]$ and $[y]$ are equal exactly when $x\sim y$. The same holds for $\approx$.
+
+  *Step 2.* $f$ is surjective if and only if every class of $\sim$ meets every class of $\approx$. Let $C$ be a class of $\sim$ and $D$ a class of $\approx$. For $x\in X$ we have $f(x)=(C,D)$ exactly when $x\in C$ and $x\in D$. So $(C,D)$ is a value of $f$ if and only if $C\cap D$ is not empty.
+
+  *Step 3.* If $f$ is surjective in (c) and $d\ge1$ divides $m$ and $n$, then $d=1$. By step 2 there is an integer $x$ in the class of $0$ modulo $m$ and in the class of $1$ modulo $n$. So $m$ divides $x$ and $n$ divides $x-1$. Then $d$ divides $x$ and $x-1$, and so it divides $1$.
+
+  *Step 4.* If $m$ and $n$ have no common divisor greater than $1$, then $f$ is surjective. There are integers $u,v$ with $um+vn=1$, by the theorem of Bézout on the integers. Given $a,b\in\mathbb Z$ let $x=avn+bum$. Since $vn=1-um$, we have $x-a=(b-a)um$, which is divisible by $m$. Since $um=1-vn$, we have $x-b=(a-b)vn$, which is divisible by $n$. So $f(x)$ is the pair of the classes of $a$ and $b$. $\blacksquare$
+
+  *Remarks*
+
+  For $m=2$ and $n=3$ the six remainders modulo $6$ give all six pairs. For $m=2$ and $n=6$ there are twelve pairs, and only six are values: the pair of $0$ modulo $2$ and $1$ modulo $6$ is not one of them.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.set.maps.two-quotients
+requires:
+- atom: grp.order.kernel-of-a-map
+  capability: recognise
+  reason: Part (a) asks for the relation of having the same value.
+- atom: grp.order.quotient-set
+  capability: read
+  reason: Every element of a quotient set is a class, and it is the class of each of its elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $f(x)=f(y)$ if and only if $x\sim y$ and $x\approx y$.
+  title: The relation ;
+- id: s2
+  output: $f$ is surjective if and only if every class of $\sim$ meets every class of $\approx$.
+  title: Meeting classes ;
+- id: s3
+  output: If $f$ is surjective in (c) and $d\ge1$ divides $m$ and $n$, then $d=1$.
+  title: Common divisors prevent it
+  after:
+  - s2
+- id: s4
+  output: If $m$ and $n$ have no common divisor greater than $1$, then $f$ is surjective.
+  title: Without common divisors it holds
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\sim$ and $\approx$ are equivalence relations on $X$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $m,n\ge1$
+  used_in:
+  - s3
+  - s4

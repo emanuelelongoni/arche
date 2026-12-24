@@ -1,0 +1,70 @@
+id: logic.interactive.sum-check.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: A lie has to be continued
+gist: A false claim forces a false polynomial, and a false polynomial is almost surely false at a random point,
+  which is the next false claim.
+body: |-
+  *The idea*
+
+  The first round turns a claim about a sum over $n$ variables into a claim about a sum over $n-1$ variables, in which $X_1$ has the random value $r_1$. If the first claim was false, the second one is almost surely false too. At the end no variable is left, and the verifier can test the claim himself.
+
+  *The argument*
+
+  For given $r_1,\ldots,r_n$ let $g_1,\ldots,g_n$ be the polynomials of the honest prover. By their definition $g_1(0)+g_1(1)$ is the true value of the whole sum, and
+  $$g_{i+1}(0)+g_{i+1}(1)=g_i(r_i)\quad(1\le i<n),\qquad g_n(r_n)=g(r_1,\ldots,r_n).$$
+
+  *Step 1.* Part (a) holds. The degree of $g_i$ is at most $d$. If $s_i=g_i$ for all $i$ and the claim is true, the equations just stated say that every test succeeds.
+
+  *Step 2.* If $s_i\ne g_i$ for some $i$, then $s_i(r)=g_i(r)$ for at most $d$ elements $r\in F$. The difference $s_i-g_i$ is not the zero polynomial and has degree at most $d$. By [[ring.poly.root-bound]] it has at most $d$ zeros.
+
+  *Step 3.* If the claim is false and the verifier accepts, then there is $i$ with $s_i\ne g_i$ and $s_i(r_i)=g_i(r_i)$. Suppose that there is no such $i$. We show by induction that $s_i\ne g_i$ for all $i$. The verifier has not rejected in round $1$, so $s_1(0)+s_1(1)=c$. This is not the true value $g_1(0)+g_1(1)$, so $s_1\ne g_1$. Let $s_i\ne g_i$ and $i<n$. By assumption $c_i=s_i(r_i)\ne g_i(r_i)=g_{i+1}(0)+g_{i+1}(1)$. The verifier has not rejected in round $i+1$, so $s_{i+1}(0)+s_{i+1}(1)=c_i$, and hence $s_{i+1}\ne g_{i+1}$. This ends the induction. In particular $s_n\ne g_n$, so by assumption $c_n=s_n(r_n)\ne g_n(r_n)=g(r_1,\ldots,r_n)$. Then the verifier rejects at the end, a contradiction.
+
+  *Step 4.* Part (b) holds. Fix $i$ and the values $r_1,\ldots,r_{i-1}$. Then $s_i$ and $g_i$ are determined, and $r_i$ is still uniform. By Step 2 the event that $s_i\ne g_i$ and $s_i(r_i)=g_i(r_i)$ has a probability of at most $\frac dq$. This holds for all $r_1,\ldots,r_{i-1}$, so also without fixing them. By Step 3 the verifier accepts a false claim only if this event occurs for some $i\in\{1,\ldots,n\}$. So the probability is at most $\frac{nd}q$. If the prover also uses random numbers, this bound holds for each of their values, and so on average.
+
+  *Step 5.* Part (c) holds. A polynomial of degree at most $d$ has $d+1$ coefficients. In one round the verifier computes $s_i(0)$, which is a coefficient, and $s_i(1)$ with $d$ additions. One more addition and one comparison finish the test. The value $s_i(r_i)$ needs $d$ multiplications and $d$ additions, if one begins with the highest coefficient. These are $3d+2$ operations in each round, and one comparison follows at the end. The total $n(3d+2)+1$ is at most $5nd+5n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.sum-check
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Two different polynomials of degree at most $d$ agree at no more than $d$ points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The honest prover
+- id: s2
+  output: If $s_i\ne g_i$ for some $i$, then $s_i(r)=g_i(r)$ for at most $d$ elements $r\in F$.
+  title: One round
+- id: s3
+  output: If the claim is false and the verifier accepts, then there is $i$ with $s_i\ne g_i$ and $s_i(r_i)=g_i(r_i)$.
+  title: The chain of false claims
+- id: s4
+  output: Part (b) holds.
+  title: The probability
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The cost
+hypotheses:
+- hypothesis: $g$ has degree at most $d$ in each variable
+  used_in:
+  - s1
+  - s2
+- hypothesis: The prover sends polynomials of degree at most $d$
+  used_in:
+  - s2
+- hypothesis: The verifier chooses $r_i$ after he has received $s_i$
+  used_in:
+  - s4

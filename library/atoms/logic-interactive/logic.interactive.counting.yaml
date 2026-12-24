@@ -1,0 +1,31 @@
+id: logic.interactive.counting
+kind: statement
+cluster: logic-interactive
+status: draft
+title: How many truth values make a formula true?
+gist: The number of the solutions of a formula is a sum of values of a polynomial, so it can be tested with few
+  questions.
+body: |-
+  Let $C_1,\ldots,C_m$ with $m\ge1$ be clauses in the variables $v_1,\ldots,v_n$ with $n\ge1$, and let no variable occur twice in one clause. Let $N$ be the number of the $2^n$ choices of truth values that make all clauses true.
+
+  Let $F=\mathbb Z/p$ with a prime $p>2^n$. For a literal put $\widehat{v_i}=X_i$ and $\widehat{\overline{v_i}}=1-X_i$, and let
+  $$g=\prod_{j=1}^m\Bigl(1-\prod_{\ell\in C_j}(1-\hat\ell)\Bigr)\in F[X_1,\ldots,X_n].$$
+
+  (a) The polynomial $g$ has degree at most $m$ in each variable. A value of $g$ is computed from the clauses with at most $3k+2m$ additions, subtractions and multiplications in $F$, where $k$ is the number of all literals in the clauses, counted with repetitions.
+
+  (b) For $0\le c\le2^n$ we have $N=c$ if and only if $\sum_{x\in\{0,1\}^n}g(x)=c$ in $F$.
+
+  (c) So in the protocol of [[logic.interactive.sum-check]] for $g$ and $d=m$ the verifier accepts the true value $c=N$ of an honest prover with certainty, and a wrong value $c$ with $0\le c\le2^n$ with probability at most $\frac{nm}p$.
+
+  With $c=0$ this tests the claim that the clauses cannot be made true together. For this claim no short certificate is known that can be checked without questions.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.sum-check
+  capability: apply
+  reason: Test the sum of the polynomial over all points with coordinates zero and one.
+- atom: logic.complexity.three-sat
+  capability: read
+  reason: Know literals and clauses.

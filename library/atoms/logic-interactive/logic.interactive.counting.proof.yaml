@@ -1,0 +1,55 @@
+id: logic.interactive.counting.proof
+kind: proof
+cluster: logic-interactive
+status: draft
+title: Truth values become numbers
+gist: The polynomial is one for truth values that satisfy the clauses and zero for the others, and the prime is
+  too large for a mistake.
+body: |-
+  *The idea*
+
+  Write $1$ for true and $0$ for false. Then "and" is a product, and "not" is $1-X$. A formula becomes a polynomial, and this polynomial has values also at points that have no meaning as truth values. The random questions of the protocol use exactly these points.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A variable $X_i$ occurs in at most one factor $1-\hat\ell$ for each clause, and there with degree $1$. So each of the $m$ factors of $g$ has degree at most $1$ in $X_i$, and $g$ has degree at most $m$. For a value of $g$ each literal needs at most two subtractions, for $\hat\ell$ and for $1-\hat\ell$, and at most one multiplication. For each clause there follow one subtraction and at most one multiplication for the outer product.
+
+  *Step 2.* Part (b) holds. Let $x\in\{0,1\}^n$, read as truth values. Then $\hat\ell(x)$ is $1$ if the literal $\ell$ is true, and $0$ otherwise. So $\prod_{\ell\in C_j}(1-\hat\ell(x))$ is $1$ if all literals of $C_j$ are false, and $0$ otherwise. For a clause without literals the empty product $1$ is right. So $g(x)$ is $1$ if all clauses are true, and $0$ otherwise. The sum of all $g(x)$ is the class of $N$ modulo $p$. As $N$ and $c$ both lie between $0$ and $2^n<p$, they are equal if and only if their classes are.
+
+  *Step 3.* Part (c) holds. By Step 2 the claim of the prover in the protocol is true exactly if $c=N$. By Step 1 one can take $d=m$. The two statements are parts (a) and (b) of [[logic.interactive.sum-check]]. $\blacksquare$
+
+  *Remarks*
+
+  The verifier works with numbers of about $n$ digits and carries out a number of operations that is bounded by a polynomial in $n$ and $m$. The honest prover has to compute sums with up to $2^{n-1}$ terms. If $\frac{nm}p$ is not small enough, one takes a larger prime. By [[nt.primes.bertrand]] there is a prime between any number and its double.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+proves: logic.interactive.counting
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The polynomial
+- id: s2
+  output: Part (b) holds.
+  title: The sum
+- id: s3
+  output: Part (c) holds.
+  title: The protocol
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: No variable occurs twice in one clause
+  used_in:
+  - s1
+- hypothesis: $p>2^n$
+  used_in:
+  - s2

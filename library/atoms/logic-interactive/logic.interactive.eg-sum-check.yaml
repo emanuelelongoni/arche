@@ -1,0 +1,35 @@
+id: logic.interactive.eg-sum-check
+kind: example
+cluster: logic-interactive
+status: draft
+title: Three rounds with numbers
+gist: The protocol is carried out for a sum with eight terms over the field with thirteen elements.
+body: |-
+  Let $F=\mathbb Z/13$ and $g=X_1X_2+X_2X_3+1$. The degree in each variable is at most $1$. Over the eight points of $\{0,1\}^3$ the terms $X_1X_2$ and $X_2X_3$ have the sum $2$ each, and the term $1$ has the sum $8$. So the sum is $12$. The prover claims $c=12$.
+
+  *An honest prover*
+
+  *Round 1.* The prover sends $s_1=2X+5$. The verifier finds $s_1(0)+s_1(1)=5+7=12$. He chooses $r_1=4$, and $c_1=s_1(4)=13=0$.
+
+  *Round 2.* The prover sends $s_2=g(4,X,0)+g(4,X,1)=(4X+1)+(5X+1)=9X+2$. The verifier finds $2+11=13=0$. He chooses $r_2=3$, and $c_2=29=3$.
+
+  *Round 3.* The prover sends $s_3=g(4,3,X)=12+3X+1=3X$. The verifier finds $0+3=3$. He chooses $r_3=10$, and $c_3=30=4$.
+
+  At the end the verifier computes $g(4,3,10)=12+30+1=43=4$. This is $c_3$, and he accepts.
+
+  *A prover who lies*
+
+  Let the claim be $c=11$. The honest polynomial $2X+5$ would be rejected at once, since its sum is $12$. The prover may send $s_1=X+5$, with $5+6=11$. This differs from the honest polynomial by $X$, so the two agree only at $0$. If the verifier does not happen to choose $r_1=0$, then the prover has to defend a false claim in round 2. The theorem says that he succeeds with probability at most $\frac3{13}$. With a larger field in place of $\mathbb Z/13$ this becomes as small as one likes.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-computation.md
+  original: true
+references: []
+requires:
+- atom: logic.interactive.sum-check
+  capability: read
+  reason: Know the rounds of the protocol.
+parts:
+- id: an-honest-prover
+  title: An honest prover
+- id: a-prover-who-lies
+  title: A prover who lies

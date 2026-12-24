@@ -99,7 +99,7 @@ test("what was answered some time ago comes back, with a question not asked last
     localStorage.setItem("arche-next", JSON.stringify({ v: 1, from: 0.33, lacks: [], began: null, ended: null, says: {}, later: {}, goal: null }));
   });
   await page.reload();
-  const back = page.locator("section", { has: page.getByRole("heading", { name: "Come back to" }) });
+  const back = page.locator("section", { has: page.getByRole("heading", { name: "Keep" }) });
   await expect(back.locator("li")).toHaveCount(2);
   await back.getByRole("button", { name: "Ask me" }).first().click();
   await back.getByRole("button", { name: "Show me" }).click();
@@ -120,3 +120,31 @@ test("an exercise answered in a reading is kept once, at the first try", async (
   expect(l).toHaveLength(1);
   expect(l[0].drill).toMatch(/^dev\.grp\.homs\.kernel\.which-subgroups\.check-/);
 });
+
+for (const width of [1280, 390])
+  test(`somebody who has come far is offered a step deeper and one into another subject (${width})`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/next");
+    await page.locator('input[name="from"]').nth(0).check();
+    await page.getByRole("button", { name: "Propose something without questions" }).click();
+    await expect(page.locator("[data-first] .next__title")).toBeVisible();
+    // A beginner is not sent away from the beginning.
+    await expect(page.locator(".next__step")).toHaveCount(0);
+    await page.getByRole("button", { name: /^Ask me/ }).last().click();
+    await page.locator('input[name="from"]').nth(3).check();
+    await page.getByRole("button", { name: "Propose something without questions" }).click();
+    for (const kind of ["deepen", "expand"]) {
+      const step = page.locator(`.next__step[data-kind="${kind}"]`);
+      const title = step.locator(".next__title");
+      const before = await title.getAttribute("href");
+      expect((await page.request.get(before!)).status(), before!).toBe(200);
+      await expect(step.locator(".why")).toContainText("It starts from");
+      // What the reader knows makes room for the next.
+      await step.getByRole("button", { name: "I know this" }).click();
+      await expect(title).not.toHaveAttribute("href", before!);
+      await page.reload();
+      await expect(title).not.toHaveAttribute("href", before!);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    expect(await page.locator(".katex-error").count()).toBe(0);
+  });

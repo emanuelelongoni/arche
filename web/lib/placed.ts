@@ -36,3 +36,73 @@ export function placed(root: string, plan: Plan): Placed[] {
   Object.keys(file.readings).forEach(add);
   return out;
 }
+
+/** A step from readings that the reader has: deeper into them, or into another subject. */
+export interface Step {
+  kind: "deepen" | "expand";
+  /** The places of the readings it starts from. */
+  from: number[];
+  /** An atom, or `inquiry/reading` of the plan. */
+  to: string;
+  ask: string;
+  why: string;
+  /** The subject it leads to, if another. */
+  in?: string;
+  /** What it uses beyond the readings, from library/drills/background.yaml. */
+  needs: string[];
+  /** The idea of the plan that it follows. */
+  idea?: string;
+}
+interface Written {
+  to: string;
+  /** Not for a reading of the plan, which has its own question. */
+  ask?: string;
+  why: string;
+  in?: string;
+  after?: string[];
+  needs?: string[];
+}
+
+/** The steps that are written for the readings, and those that follow an idea of the plan into another tree. */
+export function steps(root: string, plan: Plan, readings: Placed[]): Step[] {
+  const file = parse(readFileSync(path.join(root, "library", "placement", "steps", "groups.yaml"), "utf8")) as Record<Step["kind"], Record<string, Written[]>>;
+  const at = (id: string) => {
+    const i = readings.findIndex((r) => r.id === id);
+    if (i < 0) throw new Error(`library/placement/steps: ${id} is not placed`);
+    return i;
+  };
+  const planned = new Map<string, { ask: string; in: string }>(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.flatMap((q) => q.readings.map((r) => [`${q.id}/${r.id}`, { ask: r.question, in: t.title }] as const)))));
+  const written = (["deepen", "expand"] as const).flatMap((kind) =>
+    Object.entries(file[kind]).flatMap(([id, list]) =>
+      list.map(({ after = [], needs = [], ...s }): Step => {
+        const ask = s.ask ?? planned.get(s.to)?.ask;
+        if (!ask) throw new Error(`library/placement/steps: ${s.to} has no question`);
+        return { kind, from: [id, ...after].map(at), needs, in: planned.get(s.to)?.in, ...s, ask };
+      }),
+    ),
+  );
+  return [...written, ...ideas(plan, readings)];
+}
+
+/**
+ * An idea of the plan goes through inquiries of several trees. From the first that is placed it leads to those of
+ * other trees that are designed and begin with a written reading, if that needs nothing that cannot be placed.
+ */
+function ideas(plan: Plan, readings: Placed[]): Step[] {
+  const inquiries = new Map(plan.trees.flatMap((t) => t.treatises.flatMap((s) => s.inquiries.map((q) => [q.id, { q, tree: t }] as const))));
+  const at = (test: (r: Placed) => boolean) => readings.findIndex(test);
+  return plan.arcs.flatMap((arc) => {
+    const start = arc.steps.find(([q]) => at((r) => r.inquiry.id === q) >= 0);
+    if (!start) return [];
+    // Whoever has the first reading of the inquiry on its spine has met the idea.
+    const first = at((r) => r.inquiry.id === start[0] && r.reading.role === "spine");
+    return arc.steps.flatMap(([id, what]): Step[] => {
+      const there = inquiries.get(id);
+      const entry = there?.q.readings[0];
+      if (!there?.q.designed || !entry?.exists || there.tree.id === inquiries.get(start[0])!.tree.id) return [];
+      const needs = Object.keys(entry.needs).map((n) => at((r) => r.id === n));
+      if (first < 0 || needs.includes(-1)) return [];
+      return [{ kind: "expand", from: [...new Set([first, ...needs])], to: `${id}/${entry.id}`, ask: entry.question, why: `${start[1]} ${what}`, in: there.tree.title, needs: [], idea: arc.title }];
+    });
+  });
+}

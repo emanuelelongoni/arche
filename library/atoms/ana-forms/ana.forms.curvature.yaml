@@ -1,0 +1,29 @@
+id: ana.forms.curvature
+kind: statement
+cluster: ana-forms
+status: draft
+title: What the curvature measures
+gist: The curvature is the square of the derivative, it changes by conjugation, and where it is zero the bases can
+  be chosen so that the connection disappears.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open, $r\ge1$, and let $A$ be an $r\times r$ matrix of smooth forms of degree $1$ on $U$, with the connection $\nabla s=ds+As$ and the curvature $F=dA+A\wedge A$. For a column $\sigma$ of $r$ forms let $d_A\sigma=d\sigma+A\wedge\sigma$.
+
+  (a) $d_A(d_A\sigma)=F\wedge\sigma$ for every column $\sigma$ of forms. For constant vectors $v,w\in\mathbb R^n$ and a section $s$
+  $$\nabla_v\nabla_ws-\nabla_w\nabla_vs=F(v,w)\,s.$$
+
+  (b) If $g:U\to\mathrm{GL}_r(\mathbb R)$ is smooth and $A'=g^{-1}Ag+g^{-1}dg$, then the curvature of $A'$ is $F'=g^{-1}Fg$.
+
+  (c) (Bianchi) $dF+A\wedge F-F\wedge A=0$.
+
+  (d) Let $U$ contain with each point $x$ the segment from $0$ to $x$. Then $F=0$ if and only if there is a smooth $g:U\to\mathrm{GL}_r(\mathbb R)$ with $dg+Ag=0$. In this case $A'=0$ for this $g$, and the columns of $g$ are parallel sections that form a basis at each point.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.connection
+  capability: apply
+  reason: Use the matrix of a connection and the formula for its curvature.
+- atom: ana.forms.derivative
+  capability: read
+  reason: Know the product rule for forms.

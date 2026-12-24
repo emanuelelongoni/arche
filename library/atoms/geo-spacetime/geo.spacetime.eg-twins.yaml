@@ -1,0 +1,43 @@
+id: geo.spacetime.eg-twins
+kind: example
+cluster: geo-spacetime
+status: draft
+title: Two twins and a journey
+gist: One twin travels there and back at three fifths of the speed of light, and is two years younger at the end.
+body: |-
+  *The journey*
+
+  One twin stays at home. The other one travels away with the velocity $\frac35$ for five years of the time at home, turns round, and comes back with the same speed. All is measured in years and light years. The first part of the journey is the vector $v=(5,3)$ in the plane of the pairs $(t,z)$, and the second one is $v'=(5,-3)$. The whole is $v+v'=(10,0)$.
+
+  *The clocks*
+
+  The clock at home shows $\tau(10,0)=10$ years. The clock of the traveller shows
+  $$\tau(5,3)+\tau(5,-3)=\sqrt{25-9}+\sqrt{25-9}=8\text{ years}.$$
+  So the broken path takes less time than the straight one, as the reversed triangle inequality says.
+
+  *Why the two are not in the same situation*
+
+  The path of the twin at home is straight, and that of the traveller has a corner. This difference does not depend on who describes the journey, since a Lorentz transformation maps straight lines to straight lines and keeps $\tau$.
+
+  *Adding velocities*
+
+  If the traveller sends a probe ahead with the velocity $\frac35$ as measured on board, its velocity as measured at home is
+  $$\frac{\frac35+\frac35}{1+\frac9{25}}=\frac{15}{17},$$
+  and not $\frac65$.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+requires:
+- atom: geo.spacetime.velocities
+  capability: apply
+  reason: Compute the time on a clock for each straight piece of a journey.
+parts:
+- id: the-journey
+  title: The journey
+- id: the-clocks
+  title: The clocks
+- id: why-the-two-are-not-in-the-same-situation
+  title: Why the two are not in the same situation
+- id: adding-velocities
+  title: Adding velocities

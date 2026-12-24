@@ -1,0 +1,72 @@
+id: ana.forms.maxwell.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: Read off the coefficients
+gist: One computation of a derivative gives both pairs of equations, because the dual exchanges the two fields up
+  to a sign.
+body: |-
+  *The idea*
+
+  A form of degree $3$ on $\mathbb R^4$ has four coefficients. One of them contains a divergence, and the other three a curl and a derivative for the time.
+
+  *The argument*
+
+  *Step 1.* For all smooth $E$ and $B$ and the form $F$ made from them
+  $$dF=\operatorname{div}B\;dx\wedge dy\wedge dz+c_1\,dt\wedge dy\wedge dz+c_2\,dt\wedge dz\wedge dx+c_3\,dt\wedge dx\wedge dy,\qquad c=\operatorname{curl}E+\frac{\partial B}{\partial t}.$$
+  The terms with $B$ give the divergence and $\frac{\partial B_1}{\partial t}dt\wedge dy\wedge dz$ and so on. In the terms with $E$ the form $dt\wedge dy\wedge dz$ arises from $\frac{\partial E_3}{\partial y}dy\wedge dz\wedge dt$ and from $\frac{\partial E_2}{\partial z}dz\wedge dy\wedge dt$. We have $dy\wedge dz\wedge dt=dt\wedge dy\wedge dz$ and $dz\wedge dy\wedge dt=-dt\wedge dy\wedge dz$. So the coefficient is $\frac{\partial E_3}{\partial y}-\frac{\partial E_2}{\partial z}$, the first component of the curl. The other two follow by exchanging the names of $x,y,z$ in a circle.
+
+  *Step 2.* The parts (a) and (b) hold. The four forms in the first step are linearly independent at each point. So $dF=0$ exactly if all four coefficients are $0$. The form $\star F$ is made in the same way as $F$, but from $-B$ in place of $E$ and from $E$ in place of $B$. So
+  $$d{\star}F=\operatorname{div}E\;dx\wedge dy\wedge dz+c'_1\,dt\wedge dy\wedge dz+c'_2\,dt\wedge dz\wedge dx+c'_3\,dt\wedge dx\wedge dy,\qquad c'=-\operatorname{curl}B+\frac{\partial E}{\partial t}.$$
+  This is $J$ exactly if $\operatorname{div}E=\rho$ and $c'=-j$.
+
+  *Step 3.* If $d{\star}F=J$, then $\frac{\partial\rho}{\partial t}+\operatorname{div}j=0$. We have $dJ=d(d{\star}F)=0$. On the other hand $dx\wedge dt\wedge dy\wedge dz=-dt\wedge dx\wedge dy\wedge dz$, and in the same way for $y$ and $z$. So $dJ=\bigl(\frac{\partial\rho}{\partial t}+\frac{\partial j_1}{\partial x}+\frac{\partial j_2}{\partial y}+\frac{\partial j_3}{\partial z}\bigr)dt\wedge dx\wedge dy\wedge dz$.
+
+  *Step 4.* Part (d) holds. By [[ana.forms.poincare]] a closed form of positive degree on $\mathbb R^4$ is exact. So there is $A$ with $dA=F$. If $dA'=F$ too, then $A'-A$ is closed and has degree $1$, so it is $d\chi$. The connection with the matrix $iA$ of size one has the curvature $i\,dA+(iA)\wedge(iA)=iF$, because $A\wedge A=0$. With $g=e^{i\chi}$ the new matrix is $g^{-1}(iA)g+g^{-1}dg=iA+i\,d\chi$. $\blacksquare$
+
+  *Remarks*
+
+  The map $\star$ depends only on the form $t^2-x^2-y^2-z^2$ and the orientation. For the forms $\alpha,\beta$ of degree $2$ one has $\alpha\wedge\star\beta=\langle\alpha,\beta\rangle\,dt\wedge dx\wedge dy\wedge dz$, where $\langle\,,\,\rangle$ is the form on forms of degree $2$ that belongs to it. So the two equations keep their shape under every map in the component of $1$ of the Lorentz group. This is not so for $E$ and $B$ one by one: the map mixes them.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-logic-dynamics-nature.md
+  original: true
+references: []
+proves: ana.forms.maxwell
+requires:
+- atom: ana.forms.derivative
+  capability: apply
+  reason: Use that the second derivative of a form is zero.
+- atom: ana.forms.poincare
+  capability: apply
+  reason: Find a potential for a closed form on the whole space.
+- atom: ana.forms.connection
+  capability: apply
+  reason: Compute the curvature and the change of bases for matrices of size one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all smooth $E$ and $B$ and the form $F$ made from them $dF=\operatorname{div}B\;dx\wedge dy\wedge
+    dz+c_1\,dt\wedge dy\wedge dz+c_2\,dt\wedge dz\wedge dx+c_3\,dt\wedge dx\wedge dy,\qquad c=\operatorname{curl}E+\frac{\partial
+    B}{\partial t}$.
+  title: One derivative ;
+- id: s2
+  output: The parts (a) and (b) hold.
+  title: The two pairs of equations
+  after:
+  - s1
+- id: s3
+  output: If $d{\star}F=J$, then $\frac{\partial\rho}{\partial t}+\operatorname{div}j=0$.
+  title: Conservation of charge ;
+- id: s4
+  output: Part (d) holds.
+  title: Potentials ;
+hypotheses:
+- hypothesis: the fields are smooth on the whole space of events
+  used_in:
+  - s4

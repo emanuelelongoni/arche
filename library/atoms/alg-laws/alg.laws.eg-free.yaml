@@ -1,0 +1,42 @@
+id: alg.laws.eg-free
+kind: example
+cluster: alg-laws
+status: draft
+title: What is free on one, two and many elements
+gist: A table of free algebras shows how each additional law makes them smaller.
+body: |-
+  | Class | Free on $X$ | On one element | On two elements $x,y$ |
+  |---|---|---|---|
+  | sets, no operations | $X$ | $1$ element | $2$ elements |
+  | sets with one operation $f$ with one place | $X\times\mathbb N$, where $(x,k)$ stands for $f^k(x)$ | $\mathbb N$ with the successor | two copies of it |
+  | monoids | words in $X$ | $\mathbb N$ with $+$ | words in $x,y$ |
+  | commutative monoids | functions $X\to\mathbb N$ that are almost everywhere $0$ | $\mathbb N$ | $\mathbb N^2$ |
+  | groups | reduced words in $X$ and inverses | $\mathbb Z$ | [[grp.free.free-group]] |
+  | abelian groups | functions $X\to\mathbb Z$ that are almost everywhere $0$ | $\mathbb Z$ | $\mathbb Z^2$ |
+  | commutative rings with $1$ | polynomials $\mathbb Z[X]$ | $\mathbb Z[x]$ | $\mathbb Z[x,y]$ |
+  | semilattices | nonempty finite subsets of $X$ | $1$ element | $x,\ y,\ xy$ |
+  | lattices | not described here | $1$ element | $x,\ y,\ x\wedge y,\ x\vee y$ |
+
+  *The last line for two elements*
+
+  Let $L$ be the lattice with four elements in which $x$ and $y$ lie between $x\wedge y$ and $x\vee y$ and are not comparable. For elements $a,b$ of any lattice, $x\mapsto a$, $y\mapsto b$, $x\wedge y\mapsto a\wedge b$, $x\vee y\mapsto a\vee b$ is a homomorphism. One checks the pairs, and uses only idempotence and absorption, for instance $a\wedge(a\vee b)=a$ and $(a\wedge b)\wedge(a\vee b)=a\wedge b$. So $L$ is free on $x,y$.
+
+  *Laws make free algebras smaller*
+
+  In a free monoid $xy\ne yx$. If one asks for commutativity, these two become equal, and nothing else happens that is not forced by it. The words $xxy$, $xyx$ and $yxx$ become the one function with the values $2,1$. With $xx=x$ in addition only the set $\{x,y\}$ is left.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.laws.free-algebra
+  capability: read
+  reason: Know what free means for a class.
+- atom: alg.laws.normal-forms
+  capability: recognise
+  reason: Three lines of the table are proved there.
+parts:
+- id: the-last-line-for-two-elements
+  title: The last line for two elements
+- id: laws-make-free-algebras-smaller
+  title: Laws make free algebras smaller

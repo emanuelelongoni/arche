@@ -1,0 +1,68 @@
+id: alg.laws.derivation.proof
+kind: proof
+cluster: alg-laws
+status: draft
+title: Make an algebra out of the derivable equations
+gist: Terms modulo derivable equality form an algebra in which exactly the derivable identities hold.
+body: |-
+  *The argument*
+
+  Let $\theta$ be the relation $E\vdash t\approx t'$ on $T(X)$.
+
+  *Step 1.* The relation $\theta$ is the least congruence on $T(X)$ that contains $E$ and is respected by all substitutions. The rules say exactly this: rule 1 that $E\subseteq\theta$, rule 2 that $\theta$ is an equivalence relation, rule 3 that it respects the operations, and rule 4 that substitutions respect it. Any relation with these properties contains everything that is reached by the rules.
+
+  *Step 2.* $E\vdash t\approx t'$ holds exactly if there is a chain as in (b). Let $\chi$ be the relation "there is a chain from $t$ to $t'$". Every step of a chain is derivable: $\sigma(p)\approx\sigma(q)$ is, by rules 1, 2 and 4, and the replacement inside a term is made by rule 3, with $t_i\approx t_i$ at the other places, applied once for each symbol on the way from the part up to the whole term. So $\chi\subseteq\theta$. Conversely $\chi$ contains $E$, as one takes for $\sigma$ the identity. It is an equivalence relation: chains can be empty, reversed and joined. If one place of $s(t_1,\ldots,t_n)$ is changed along a chain, the whole term is changed along a chain. So by the test in one place at a time $\chi$ is a congruence. If $\tau$ is a substitution, it turns a step of a chain into a step of a chain, since $\tau\sigma$ is again a substitution. By Step 1 $\theta\subseteq\chi$.
+
+  *Step 3.* If $E\vdash t\approx t'$ and all identities of $E$ hold in $A$, then $t\approx t'$ holds in $A$. Let $\eta$ be the set of all pairs $(u,u')$ of terms for which $u\approx u'$ holds in $A$. It is the intersection of the kernels of all homomorphisms $T(X)\to A$, so it is a congruence. It contains $E$. If $h:T(X)\to A$ is a homomorphism, so is $h\sigma$ for each substitution $\sigma$. So substitutions respect $\eta$. By Step 1 $\theta\subseteq\eta$.
+
+  *Step 4.* All identities of $E$ hold in the algebra $T(X)/\theta$. Let $a:X\to T(X)/\theta$ be a map. For each $x$ choose a term $\sigma(x)$ in the class $a(x)$. This gives a substitution $\sigma$. The homomorphisms $u\mapsto u(a)$ and $u\mapsto[\sigma(u)]$ from $T(X)$ to $T(X)/\theta$ agree at the variables, so they are equal. For $p\approx q$ in $E$ we have $\sigma(p)\mathrel\theta\sigma(q)$, and so $p(a)=[\sigma(p)]=[\sigma(q)]=q(a)$.
+
+  *Step 5.* If $t\approx t'$ holds in every algebra in which $E$ holds, then $E\vdash t\approx t'$. By Step 4 it holds in $T(X)/\theta$. Insert the classes of the variables, $a(x)=[x]$. The value of $t$ is then $[t]$, so $[t]=[t']$, that is, $E\vdash t\approx t'$. $\blacksquare$
+
+  *Remarks*
+
+  To show that an identity follows, one writes down a chain. To show that it does not follow, one needs one algebra in which $E$ holds and the identity fails. The theorem says that one of the two is always possible. It does not say how to find out which.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.laws.derivation
+requires:
+- atom: alg.structures.quotient
+  capability: apply
+  reason: To be a congruence can be tested by changing one place at a time, and the classes then form an algebra.
+- atom: alg.universal.variety
+  capability: apply
+  reason: Evaluations are the homomorphisms on the algebra of terms.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The relation $\theta$ is the least congruence on $T(X)$ that contains $E$ and is respected by all substitutions.
+  title: The rules describe a least relation
+- id: s2
+  output: $E\vdash t\approx t'$ holds exactly if there is a chain as in (b).
+  title: Chains
+  after:
+  - s1
+- id: s3
+  output: If $E\vdash t\approx t'$ and all identities of $E$ hold in $A$, then $t\approx t'$ holds in $A$.
+  title: Derivable identities hold
+- id: s4
+  output: All identities of $E$ hold in the algebra $T(X)/\theta$.
+  title: The algebra of classes satisfies E
+  after:
+  - s1
+- id: s5
+  output: If $t\approx t'$ holds in every algebra in which $E$ holds, then $E\vdash t\approx t'$.
+  title: What holds is derivable
+  after:
+  - s4
+hypotheses:
+- hypothesis: all identities are over the same set X
+  used_in:
+  - s4
+  - s5

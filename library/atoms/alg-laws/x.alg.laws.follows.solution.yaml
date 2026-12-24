@@ -1,0 +1,51 @@
+id: x.alg.laws.follows.solution
+kind: solution
+cluster: alg-laws
+status: draft
+title: One algebra and two chains
+gist: A game with three moves refutes the first, and inserting suitable terms proves the other two.
+body: |-
+  *Answer*
+
+  (a) No. (b) and (c): the chains are given in Steps 2 and 3.
+
+  *The argument*
+
+  *Step 1.* The associative law does not follow from $xx\approx x$ and $xy\approx yx$. Let $A=\{r,s,p\}$, where the product of two different elements is the winner and $xx=x$. So $rs=sr=r$, $sp=ps=s$ and $pr=rp=p$. Both identities hold. But $(rs)p=rp=p$ and $r(sp)=rs=r$.
+
+  *Step 2.* $E\vdash xx\approx x$. We use $xyx\approx x$ twice. With $x$ for $y$ it gives $xxx\approx x$. With $xx$ for $y$ it gives $xxxx\approx x$. In $xxxx$ replace the last three factors by $x$. This gives $xxxx\approx xx$. So $xx\approx xxxx\approx x$.
+
+  *Step 3.* $E\vdash xyz\approx xz$. Replace $z$ by $zxz$, which is allowed by $xyx\approx x$ with $z$ for $x$ and $x$ for $y$. So $xyz\approx xyzxz=(x(yz)x)z$. By $xyx\approx x$ with $yz$ for $y$ the part $x(yz)x$ can be replaced by $x$. So $xyz\approx xz$. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+solves: x.alg.laws.follows
+requires:
+- atom: alg.laws.derivation
+  capability: apply
+  reason: An identity does not follow if it fails in one algebra in which the given ones hold.
+- atom: alg.laws.deduction
+  capability: apply
+  reason: Insert terms for variables and replace equal parts.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The associative law does not follow from $xx\approx x$ and $xy\approx yx$.
+  title: Associativity does not follow
+- id: s2
+  output: $E\vdash xx\approx x$.
+  title: Idempotence follows
+- id: s3
+  output: $E\vdash xyz\approx xz$.
+  title: The middle factor can be left out
+hypotheses:
+- hypothesis: the product is associative, in (b) and (c)
+  used_in:
+  - s2
+  - s3
+  note: So that brackets can be omitted.

@@ -1,0 +1,33 @@
+id: alg.laws.false-implications.witness
+kind: witness
+cluster: alg-laws
+status: draft
+title: Counting only to one
+gist: Addition of natural numbers can be cancelled, and it can no longer be cancelled when all positive numbers
+  are identified.
+body: |-
+  Let $A=\mathbb N=\{0,1,2,\ldots\}$ with the operations $+$ and $0$. Let $B=\{0,1\}$ with the maximum as operation and $0$ as distinguished element. The map $f:\mathbb N\to B$ with $f(0)=0$ and $f(n)=1$ for $n\ge1$ is a surjective homomorphism: a sum of natural numbers is $0$ exactly if both are $0$.
+
+  In $\mathbb N$ the implication "if $x+z=y+z$, then $x=y$" holds. In $B$ it fails for $x=0$, $y=1$, $z=1$: both $\max(0,1)$ and $\max(1,1)$ are $1$.
+
+  *Where the argument breaks*
+
+  One lifts values in $B$ to values in $A$, as for identities. But $p(b)=q(b)$ in $B$ does not give $p(a)=q(a)$ in $A$. Here $0+1$ and $1+1$ are different numbers whose images are equal. The hypothesis of the implication is what cannot be lifted.
+
+  *What is true*
+
+  Such implications pass to subalgebras, and to a product if they hold in all its factors. The groups are remarkable in this respect: there cancellation follows from the identities of a group, so it holds in every quotient.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: alg.laws.false-implications
+requires:
+- atom: alg.universal.variety
+  capability: apply
+  reason: Check that a map respects an operation.
+parts:
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+- id: what-is-true
+  title: What is true

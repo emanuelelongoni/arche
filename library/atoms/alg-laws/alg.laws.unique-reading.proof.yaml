@@ -1,0 +1,72 @@
+id: alg.laws.unique-reading.proof
+kind: proof
+cluster: alg-laws
+status: draft
+title: Count the places that are still open
+gist: The weight, plus one, is the number of arguments that are still owed, and a term ends when nothing is owed
+  any more.
+body: |-
+  *The idea*
+
+  Read a term from the left and keep in mind how many arguments are still owed. At the start one term is owed. A symbol with $n$ places settles one debt and creates $n$ new ones. A variable settles one. So after a beginning $u$ the number of terms still owed is $1+d(u)$. The term is complete when this is $0$.
+
+  *The argument*
+
+  We say that a nonempty word $w$ has property (P) if $d(w)=-1$ and $d(u)\ge0$ for every beginning $u\ne w$.
+
+  *Step 1.* Every term has property (P). A variable has weight $-1$, and its only other beginning is the empty word, of weight $0$. Let $w=sw_1\cdots w_n$, where the $w_i$ have property (P). Then $d(w)=(n-1)-n=-1$. A nonempty beginning $u\ne w$ has the form $sw_1\cdots w_{i-1}v$ with $1\le i\le n$ and a beginning $v\ne w_i$ of $w_i$. So $d(u)=(n-1)-(i-1)+d(v)\ge n-i\ge0$. For $n=0$ there is no such $u$.
+
+  *Step 2.* Every word $w$ with property (P) is a term. We use induction on the length. Let $r$ be the first letter. If $d(r)=-1$, then the beginning $r$ has negative weight, so $w=r$. This is a variable or a symbol with $0$ places, and so a term. Otherwise $r=s$ is a symbol with $n\ge1$ places and $d(s)=n-1\ge0$. No letter lowers the weight by more than $1$. So on the way from $n-1$ to $-1$ the weights of the beginnings take each of the values $n-2,n-3,\ldots,-1$. Cut $w$ after the first beginning of weight $n-2$, after the first one of weight $n-3$, and so on. The last cut is at the end of $w$, since no earlier beginning has weight $-1$. This gives $w=sw_1\cdots w_n$. By the choice of the cuts each $w_i$ has weight $-1$, and its beginnings other than itself have weight at least $0$. So $w_i$ has property (P), it is shorter than $w$, and it is a term. Hence $w$ is a term. Steps 1 and 2 prove (a).
+
+  *Step 3.* A beginning of a term $w$ that is a term is equal to $w$. It has weight $-1$ by Step 1, and all beginnings other than $w$ have weight at least $0$.
+
+  *Step 4.* Each term is a variable or $sw_1\cdots w_n$ with exactly one $s$ and one list $w_1,\ldots,w_n$. The first letter tells whether the term is a variable, and if not, what $s$ and so $n$ are. Suppose $w_1\cdots w_n=w_1'\cdots w_n'$ with terms $w_i$ and $w_i'$. One of $w_1$ and $w_1'$ is a beginning of the other, so they are equal by Step 3. Remove them and go on with $w_2$ and $w_2'$. After $n$ steps all are equal.
+
+  *Step 5.* A function on terms is determined, without contradiction, by its values at the variables and a rule for $sw_1\cdots w_n$. By Step 4 exactly one clause applies to each term, and the $w_i$ are shorter than the term. So the values are found by recursion on the length. $\blacksquare$
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+proves: alg.laws.unique-reading
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Know the numbers of places of the symbols.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every term has property (P).
+  title: Terms have the property
+- id: s2
+  output: Every word $w$ with property (P) is a term.
+  title: Words with the property are terms
+- id: s3
+  output: A beginning of a term $w$ that is a term is equal to $w$.
+  title: A term inside a term
+  after:
+  - s1
+- id: s4
+  output: Each term is a variable or $sw_1\cdots w_n$ with exactly one $s$ and one list $w_1,\ldots,w_n$.
+  title: Unique reading
+  after:
+  - s3
+- id: s5
+  output: A function on terms is determined, without contradiction, by its values at the variables and a rule for
+    $sw_1\cdots w_n$.
+  title: Functions on terms
+  after:
+  - s4
+hypotheses:
+- hypothesis: no variable is a symbol
+  used_in:
+  - s4
+  note: It keeps the two cases apart.
+- hypothesis: each symbol has a finite number of places
+  used_in:
+  - s1
+  - s2
+  - s4

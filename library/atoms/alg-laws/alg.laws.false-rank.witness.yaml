@@ -1,0 +1,56 @@
+id: alg.laws.false-rank.witness
+kind: witness
+cluster: alg-laws
+status: draft
+title: Pairs coded by single elements
+gist: If every pair of elements is coded by one element, one free generator does the work of two.
+body: |-
+  *The class* (Jónsson and Tarski)
+
+  Take a symbol $m$ with two places and symbols $l,r$ with one place, and the identities
+  $$l(m(x,y))\approx x,\qquad r(m(x,y))\approx y,\qquad m(l(x),r(x))\approx x.$$
+  They say that $(x,y)\mapsto m(x,y)$ is a bijection from pairs to elements, with the inverse $z\mapsto(l(z),r(z))$.
+
+  *The argument*
+
+  *Step 1.* The class contains an algebra with infinitely many elements. Choose a bijection $m:\mathbb N\times\mathbb N\to\mathbb N$, and let $l$ and $r$ be the two components of its inverse.
+
+  *Step 2.* Let $F$ be free in the class on one element $z$. Then $F$ is also free on the two elements $l(z)$ and $r(z)$. Let $A$ be a member of the class and $a,b\in A$. There is a homomorphism $f:F\to A$ with $f(z)=m(a,b)$. It satisfies $f(l(z))=l(m(a,b))=a$ and $f(r(z))=r(m(a,b))=b$. If $g$ is another homomorphism with these two values, then $g(z)=g(m(l(z),r(z)))=m(g(l(z)),g(r(z)))=m(a,b)=f(z)$. So $g=f$, since $F$ is free on $z$.
+
+  *Step 3.* The free algebras on one and on two elements are isomorphic. By Step 2 $F$ is free on two elements, and two free algebras on two elements are isomorphic. The class is described by identities, so the free algebras exist. $\blacksquare$
+
+  *Where the argument breaks*
+
+  One would like to count homomorphisms into one algebra of the class with at least two elements. If $|A|=c$, there are $c$ homomorphisms from $F$ for one generator and $c^2$ for two. For finite $c\ge2$ these numbers differ. But here $c^2=c$, so a member with at least two elements is infinite, and the count shows nothing.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+refutes: alg.laws.false-rank
+requires:
+- atom: alg.laws.free-algebra
+  capability: apply
+  reason: Check the property of a free algebra for two generators.
+- atom: alg.laws.free-unique
+  capability: apply
+  reason: Two free algebras on the same set are isomorphic, and free algebras exist in a class described by identities.
+- atom: alg.laws.preserved
+  capability: apply
+  reason: A class described by identities is closed under subalgebras and products.
+parts:
+- id: argument
+  title: The argument
+- id: where-the-argument-breaks
+  title: Where the argument breaks
+steps:
+- id: s1
+  output: The class contains an algebra with infinitely many elements.
+  title: The class has large members
+- id: s2
+  output: Let $F$ be free in the class on one element $z$.
+  title: One generator does the work of two
+- id: s3
+  output: The free algebras on one and on two elements are isomorphic.
+  title: The two free algebras are isomorphic
+  after:
+  - s2

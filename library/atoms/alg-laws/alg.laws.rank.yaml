@@ -1,0 +1,23 @@
+id: alg.laws.rank
+kind: statement
+cluster: alg-laws
+status: draft
+title: How many free generators?
+gist: If a class contains a finite algebra with at least two elements, the size of the set of free generators can
+  be recovered from the free algebra.
+body: |-
+  Let $\mathcal K$ be a class of algebras of one signature, and let $F_{\mathcal K}(X)$ be the algebra of [[alg.universal.free]]. Suppose $F_{\mathcal K}(X)\cong F_{\mathcal K}(Y)$.
+
+  (a) If $\mathcal K$ contains an algebra with at least two elements and $X$ is infinite, then $|X|=|Y|$.
+
+  (b) If $\mathcal K$ contains a finite algebra with at least two elements, then $|X|=|Y|$ for all sets $X$ and $Y$.
+
+  So the number of elements of a basis is determined for free groups, free abelian groups, free monoids and free lattices, and for vector spaces over a finite field.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.free
+  capability: read
+  reason: Use the free algebra of a class and its homomorphisms.

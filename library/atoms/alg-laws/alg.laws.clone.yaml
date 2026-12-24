@@ -1,0 +1,24 @@
+id: alg.laws.clone
+kind: definition
+cluster: alg-laws
+status: draft
+title: Clones and term operations
+gist: The operations that can be composed from given ones form a set that is closed under inserting operations into
+  operations.
+body: |-
+  Let $A$ be a set. In this atom an *operation* on $A$ is a map $f:A^n\to A$ with $n\ge1$. The *projections* are the operations $p^n_i(a_1,\ldots,a_n)=a_i$ with $1\le i\le n$. If $f$ has $n$ places and $g_1,\ldots,g_n$ have $m$ places, the *composite* $f(g_1,\ldots,g_n)$ is the operation with $m$ places
+  $$(a_1,\ldots,a_m)\mapsto f\bigl(g_1(a_1,\ldots,a_m),\ldots,g_n(a_1,\ldots,a_m)\bigr).$$
+
+  A *clone* on $A$ is a set of operations that contains all projections and all composites of its members.
+
+  Let $A$ now be an algebra. A term $t$ in the variables $x_1,\ldots,x_n$ with $n\ge1$ gives the operation $t^A:A^n\to A$, $t^A(a_1,\ldots,a_n)=t(a_1,\ldots,a_n)$. Such operations are called *term operations* of $A$. A variable that does not occur in $t$ is allowed: $x_1$ as a term in $x_1,x_2$ gives $p^2_1$.
+
+  Different terms may give the same operation. Two terms in $x_1,\ldots,x_n$ do so exactly if the identity $t\approx t'$ holds in $A$. Algebras on the same set with different basic operations may have the same term operations. For example $x\cdot y$, $x^{-1}$ and $1$ on a group can be replaced by the one operation $x\cdot y^{-1}$, together with $1$. Then subalgebras and congruences are the same as well.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use terms and their values in an algebra.

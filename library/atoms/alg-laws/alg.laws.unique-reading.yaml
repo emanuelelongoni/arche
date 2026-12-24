@@ -1,0 +1,27 @@
+id: alg.laws.unique-reading
+kind: statement
+cluster: alg-laws
+status: draft
+title: Terms can be read in only one way
+gist: If every symbol is written before its arguments, no brackets are needed, and counting places shows where each
+  argument ends.
+body: |-
+  Let a signature be given and let $X$ be a set of variables, none of which is a symbol. Consider finite nonempty words whose letters are symbols and variables. The *terms in prefix form* are the words that arise as follows: each variable is a term, and if $w_1,\ldots,w_n$ are terms and $s$ is a symbol with $n$ places, then the word $sw_1w_2\cdots w_n$ is a term. So a symbol with $0$ places is a term by itself.
+
+  Let the *weight* of a variable be $-1$ and that of a symbol with $n$ places be $n-1$. The weight $d(w)$ of a word is the sum over its letters, and the empty word has weight $0$.
+
+  (a) A nonempty word $w$ is a term if and only if $d(w)=-1$ and $d(u)\ge0$ for every beginning $u\ne w$ of $w$, the empty one included.
+
+  (b) A beginning of a term $w$ that is itself a term is all of $w$.
+
+  (c) Each term is either a variable or has the form $sw_1\cdots w_n$ for exactly one symbol $s$ with $n$ places and exactly one list of terms $w_1,\ldots,w_n$.
+
+  So a function on terms is well defined if one gives its value at each variable and says how its value at $sw_1\cdots w_n$ is found from $s$ and the values at $w_1,\ldots,w_n$. The value of a term in an algebra is such a function.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Know what terms are and what they are for.

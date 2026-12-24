@@ -1,0 +1,30 @@
+id: alg.laws.values
+kind: statement
+cluster: alg-laws
+status: draft
+title: What a set of elements generates
+gist: The smallest subalgebra around some elements consists of everything that terms can make of them.
+body: |-
+  Let $A$ be an algebra and $S\subseteq A$. Let $\langle S\rangle$ be the intersection of all subalgebras of $A$ that contain $S$. It is called the subalgebra *generated* by $S$.
+
+  (a) $\langle S\rangle$ is a subalgebra, and it is contained in every subalgebra that contains $S$.
+
+  (b) $\langle S\rangle$ is the set of all values of terms at elements of $S$. In other words, it is the image of the homomorphism $T(S)\to A$ that sends each $x\in S$, as a variable, to the element $x$.
+
+  (c) Each element of $\langle S\rangle$ lies in $\langle F\rangle$ for some finite subset $F$ of $S$.
+
+  (d) If $f:A\to B$ is a homomorphism, then $f(\langle S\rangle)=\langle f(S)\rangle$.
+
+  (e) If $S$ and the set of symbols are countable, that is, finite or countably infinite, then so is $\langle S\rangle$.
+source:
+  path: docs/commissions/first-words/README.md
+  original: true
+references: []
+requires:
+- atom: alg.universal.variety
+  capability: read
+  reason: Use subalgebras, terms and their values.
+relations:
+- relation: generalises
+  target: grp.foundations.generated-subgroup
+  reason: In a group every term can be brought to a product of generators and their inverses.

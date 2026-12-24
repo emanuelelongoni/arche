@@ -68,11 +68,11 @@ Degrees, roots and what a drawing can reach.
 1. **How do degrees multiply?** 7 atoms.
    - *Needs, traced:* [When does a family give every vector exactly one name?](linear.md#basis)
 2. **What does one algebraic number generate?** 5 atoms.
-   - *Needs, traced:* [What can be divided when the coefficients form only a ring?](rings.md#polynomials) · [How many elements does a basis have?](rings.md#ring-actions)
+   - *Needs, traced:* [Do its values determine a polynomial?](rings.md#polynomial-choices) · [How many elements does a basis have?](rings.md#ring-actions)
 3. **When are two ways of adding the roots the same?** 10 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin)
+   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [Do its values determine a polynomial?](rings.md#polynomial-choices)
 4. **Is there a field where nothing is missing?** 5 atoms.
-   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [What can be divided when the coefficients form only a ring?](rings.md#polynomials) · [When do two polynomials share a root?](rings.md#polynomials) · [What is a prime, and what is only irreducible?](rings.md#unique-factorisation) · [Why are principal ideal domains factorial?](rings.md#unique-factorisation)
+   - *Needs, traced:* [What does one algebraic number generate?](#adjoin) · [When are two ways of adding the roots the same?](#adjoin) · [In how many forms does choice appear?](logic.md#choice) · [Do its values determine a polynomial?](rings.md#polynomial-choices) · [When do two polynomials share a root?](rings.md#polynomials) · [What is a prime, and what is only irreducible?](rings.md#unique-factorisation) · [Why are principal ideal domains factorial?](rings.md#unique-factorisation)
 
 <a id="constructible"></a>
 

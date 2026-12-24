@@ -1,0 +1,28 @@
+id: nt.modforms.eigenforms
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: Eigenforms and their Euler products
+gist: Cusp forms have a preferred basis, and the coefficients of each member are determined by those at the primes.
+body: |-
+  For $k\ge1$ and a prime $p$ let $T_p$ be the operator on $S_k$ with $T_pf=\sum_{n\ge1}\bigl(a_{pn}+p^{k-1}a_{n/p}\bigr)q^n$ for $f=\sum_{n\ge1}a_nq^n$, where $a_{n/p}=0$ if $p\nmid n$. An *eigenform* is an $f\ne0$ in $S_k$ that is an eigenvector of $T_p$ for every prime $p$. It is *normalised* if $a_1=1$.
+
+  (a) If $f$ is an eigenform, then $a_1\ne0$. If it is normalised, then $T_pf=a_pf$ for all $p$, and $a_p$ is real.
+
+  (b) The normalised eigenforms of $S_k$ form a basis of $S_k$, and any two of them are orthogonal for the Petersson inner product.
+
+  (c) Let $f=\sum a_nq^n\in S_k$ with $a_1=1$. Then $f$ is an eigenform if and only if
+  $$\sum_{n=1}^\infty\frac{a_n}{n^s}=\prod_p\frac1{1-a_pp^{-s}+p^{k-1-2s}}\qquad\text{for }\operatorname{Re}s>\tfrac k2+1.$$
+  The series and the product converge absolutely there.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.hecke
+  capability: state
+  reason: It defines the operators whose common eigenvectors are studied.
+relations:
+- relation: generalises
+  target: nt.modforms.hecke
+  reason: For weight twelve the space has dimension one, and the only normalised eigenform is Δ.

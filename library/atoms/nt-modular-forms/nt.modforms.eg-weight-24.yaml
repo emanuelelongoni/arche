@@ -1,0 +1,48 @@
+id: nt.modforms.eg-weight-24
+kind: example
+cluster: nt-modular-forms
+status: draft
+title: The two eigenforms of weight 24
+gist: In the first weight with two independent cusp forms the eigenforms have coefficients in a real quadratic field.
+body: |-
+  By [[nt.modforms.structure]] $S_{24}=\Delta\cdot M_{12}$ has the basis
+  $$g=\Delta E_4^3=q+696q^2+162252q^3+12831808q^4+\cdots,\qquad h=\Delta^2=q^2-48q^3+1080q^4+\cdots.$$
+
+  *The matrix of $T_2$*
+
+  A form in $S_{24}$ is determined by its first two coefficients: with $a_1$ and $a_2$ it is $a_1g+(a_2-696a_1)h$. The first two coefficients of $T_2f$ are $a_2$ and $a_4+2^{23}a_1$. So
+  $$T_2g=696g+(12831808+8388608-696^2)h=696g+20736000h,\qquad T_2h=g+(1080-696)h=g+384h.$$
+  The eigenvalues are the zeros of $x^2-1080x-20468736$. They are
+  $$\lambda=540+12\sqrt{144169},\qquad\lambda'=540-12\sqrt{144169}.$$
+
+  *The eigenforms*
+
+  The eigenvalues are different, so each eigenspace of $T_2$ has dimension one. By [[nt.modforms.eigenforms]] there are two normalised eigenforms, and the second coefficient of each is its eigenvalue for $T_2$. So they are
+  $$g+(\lambda-696)h\qquad\text{and}\qquad g+(\lambda'-696)h.$$
+  The coefficient of $q^3$ of the first one is $162252-48(\lambda-696)=169740-576\sqrt{144169}$. By the theorem this is its eigenvalue for $T_3$.
+
+  *What it shows*
+
+  The number $144169$ is a prime. So the coefficients of the eigenforms are not rational, although $S_{24}$ has a basis with integer coefficients. The map $\sqrt{144169}\mapsto-\sqrt{144169}$ exchanges the two eigenforms. In weight $12$ there is only one normalised eigenform, $\Delta$, and its coefficients are integers.
+source:
+  path: docs/commissions/atoms-2026-12/l-missing-numbers.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.eigenforms
+  capability: apply
+  reason: It says that there are exactly two normalised eigenforms, and that their second coefficient is the eigenvalue.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: It gives a basis of the cusp forms of weight twenty-four.
+relations:
+- relation: illuminates
+  target: nt.modforms.eigenforms
+  reason: The basis of eigenforms is computed for a space of dimension two.
+parts:
+- id: the-matrix-of-t-2
+  title: The matrix of $T_2$
+- id: the-eigenforms
+  title: The eigenforms
+- id: what-it-shows
+  title: What it shows

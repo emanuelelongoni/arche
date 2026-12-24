@@ -1,0 +1,19 @@
+id: ana.sparse.coherence
+kind: definition
+cluster: ana-sparse
+status: draft
+title: Coherence
+gist: The coherence of a list of unit vectors measures how close two of their directions come.
+body: |-
+  Let $n\ge2$ and let $A$ be a real $m$ by $n$ matrix whose columns $a_1,\ldots,a_n$ have length $1$. The *coherence* of $A$ is
+  $$\mu(A)=\max_{i\ne j}|\langle a_i,a_j\rangle|.$$
+
+  By the inequality of Cauchy and Schwarz $0\le\mu(A)\le1$. The coherence is $0$ exactly when the columns are orthonormal, which needs $n\le m$. It is $1$ exactly when two columns are equal or opposite. The numbers $\langle a_i,a_j\rangle$ are the entries of $A^{\mathsf T}A$, so the coherence can be read off after one multiplication of matrices.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: The products of the columns are the entries of the transpose times the matrix.

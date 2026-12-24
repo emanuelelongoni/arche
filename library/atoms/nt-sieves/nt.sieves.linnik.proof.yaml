@@ -20,7 +20,7 @@ body: |-
   $$(2k)^k|Z|\ge\frac x2\Bigl(\sum_{x^{\eta-\eta^2}<p\le x^\eta}\frac1p\Bigr)^k,$$
   and by [[nt.analytic.mertens]] the sum tends to $\ln\frac\eta{\eta-\eta^2}=\ln\frac1{1-\eta}>0$.
 
-  *Step 3.* The theorem holds. For large $N$ the first two steps give $E\le\frac{2(\pi+1)}c$. For the finitely many other $N$ we have $E\le N$. $\blacksquare$
+  *Step 3.* The theorem holds. The first two steps give a number $N_0$ that depends only on $k$ with $E\le\frac{2(\pi+1)}c$ for all $N\ge N_0$. For $2\le N<N_0$ we have $E\le N<N_0$. So $C=\max\bigl(N_0,\frac{2(\pi+1)}c\bigr)$ is a possible choice. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -51,3 +51,9 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/SieveMethods/Linnik.lean
+  declaration: Arche.Lessons.SieveMethods.Linnik.linnik
+  scope: The full theorem, for all real N ≥ 2, which are first replaced by their integral parts. The steps are the
+    theorems exceptional, manySmooth and linnik; the products of k primes and a number m are counted as in the prose.
+    The sum of the reciprocals of the primes is taken from Archē's certificate of Mertens' theorem.

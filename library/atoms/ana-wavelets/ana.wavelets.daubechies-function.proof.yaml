@@ -1,0 +1,79 @@
+id: ana.wavelets.daubechies-function.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: One contraction and six checks
+gist: The two sum rules determine the function on all three intervals from its values on the first, so only one
+  scalar equation has to be solved.
+body: |-
+  *The idea*
+
+  If the two sums in (b) have the stated values, then $\varphi(y)$ determines $\varphi(1+y)$ and $\varphi(2+y)$ for $0\le y\le1$. With this the scaling equation on $[0,1]$ becomes the pair of equations for $u$.
+
+  *The argument*
+
+  We use $c_0+c_2=c_1+c_3=1$, $c_0+c_3=\frac12$, $c_1-c_0=\frac12$, $c_2-c_3=\frac12$ and $c_1-2c_0=c_3$.
+
+  *Step 1.* There is exactly one continuous $u$ with the two equations, and $u(0)=0$, $u(1)=2c_0$. Let $X$ be the set of the continuous $v:[0,1]\to\mathbb R$ with $v(0)=0$ and $v(1)=2c_0$. It is a closed nonempty subset of the space of the continuous functions with the maximum norm, so it is complete. For $v\in X$ let $(Fv)(\frac y2)=c_0v(y)$ and $(Fv)(\frac{1+y}2)=c_3v(y)+c_0(y+2c_0)$. At the point $\frac12$ both rules give $2c_0^2$. So $Fv$ is defined and continuous. We have $(Fv)(0)=0$ and $(Fv)(1)=2c_0c_3+c_0+2c_0^2=2c_0(c_3+c_0)+c_0=2c_0$. So $Fv\in X$. The distance of $Fv$ and $Fw$ is at most $c_0$ times that of $v$ and $w$, since $|c_3|<c_0<1$. So $F$ has exactly one fixed point $u$. Conversely each continuous solution $u$ of the equations lies in $X$: from $u(0)=c_0u(0)$ we get $u(0)=0$, and from $u(1)=c_3u(1)+c_0(1+2c_0)$ and $(1-c_3)2c_0=(\frac12+c_0)2c_0$ we get $u(1)=2c_0$.
+
+  *Step 2.* The function $\varphi$ is well defined and continuous, and the two sums have the stated values. At $1$ we have $u(1)=2c_0=2c_0+0-2u(0)$. At $2$ we have $2c_0+1-4c_0=1-2c_0=2c_3$. Also $\varphi(0)=0$ and $\varphi(3)=2c_3-1+2c_0=0$. For $x=m+y$ with an integer $m$ and $0\le y<1$ the numbers $\varphi(x-k)$ are $0$ except for $k=m,m-1,m-2$. Their sum is $u(y)+(2c_0+y-2u(y))+(2c_3-y+u(y))=1$. The sum of the $k\varphi(x-k)$ is
+  $$m-\varphi(1+y)-2\varphi(2+y)=m-(2c_0+4c_3-y)=x-(2c_0+4c_3),$$
+  and $2c_0+4c_3=\frac{3-\sqrt3}2$.
+
+  *Step 3.* We have $\varphi(x)=\sum_{n=0}^3c_n\varphi(2x-n)$ for all $x$. For $x\notin[0,3]$ both sides are $0$. For $x\in[0,3]$ write $x=\frac{l+y}2$ with $l\in\{0,\ldots,5\}$ and $0\le y\le1$, and let $u=u(y)$. The left side is found from the equations for $u$, and the right side from the definition of $\varphi$. For $l=0$ both are $c_0u$. For $l=1$ the left side is $c_3u+c_0(y+2c_0)$, and the right side is $c_0(2c_0+y-2u)+c_1u$. These are equal since $c_1-2c_0=c_3$. For $l=2$ the two sides are
+  $$2c_0+\tfrac y2-2c_0u\quad\text{and}\quad c_0(2c_3-y+u)+c_1(2c_0+y-2u)+c_2u.$$
+  For $l=3$ they are
+  $$2c_0+\tfrac{1+y}2-2c_3u-2c_0(y+2c_0)\quad\text{and}\quad c_1(2c_3-y+u)+c_2(2c_0+y-2u)+c_3u.$$
+  For $l=4$ they are $2c_3-\frac y2+c_0u$ and $c_2(2c_3-y+u)+c_3(2c_0+y-2u)$. For $l=5$ they are $2c_3-\frac{1+y}2+c_3u+c_0(y+2c_0)$ and $c_3(2c_3-y+u)$. In each case the coefficients of $u$, those of $y$ and the constants agree, as one sees by inserting the four numbers. $\blacksquare$
+
+  *Remarks*
+
+  The number $c_3$ is negative, and $\varphi$ takes negative values. The construction gives no closed formula for $u$, but the two equations give its values at all fractions with a power of $2$ in the denominator.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.daubechies-function
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: A contraction of a complete space has exactly one fixed point.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: The continuous functions on an interval form a complete space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is exactly one continuous $u$ with the two equations, and $u(0)=0$, $u(1)=2c_0$.
+  title: The function u
+- id: s2
+  output: The function $\varphi$ is well defined and continuous, and the two sums have the stated values.
+  title: Continuity and sums
+  after:
+  - s1
+- id: s3
+  output: We have $\varphi(x)=\sum_{n=0}^3c_n\varphi(2x-n)$ for all $x$.
+  title: The scaling equation
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $|c_0|<1$ and $|c_3|<1$
+  used_in:
+  - s1
+  note: So the map in the first step is a contraction.
+lean:
+  path: lean/Arche/Lessons/Wavelets/DaubechiesFunction.lean
+  declaration: Arche.Lessons.Wavelets.DaubechiesFunction.certificate
+  scope: 'Parts (a) and (b) in full: exactly one continuous u on [0,1] with its two end values, exactly one function
+    φ given by the three formulas and by 0 outside [0,3], its continuity, the scaling equation for all x and both
+    sums as convergent sums over ℤ. As in the text u is the fixed point of a contraction with constant c₀ on the
+    closed set of functions with the right end values (Banach''s theorem is taken from its certificate), and the
+    scaling equation is checked on six intervals of length 1/2. The closing remarks on negative values and on the
+    values at dyadic fractions are not formalised.'

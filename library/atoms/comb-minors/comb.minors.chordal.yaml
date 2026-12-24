@@ -1,0 +1,27 @@
+id: comb.minors.chordal
+kind: statement
+cluster: comb-minors
+status: draft
+title: Graphs in which every cycle has a shortcut
+gist: A graph without long bare cycles can be taken apart vertex by vertex so that each vertex leaves behind a complete
+  set of neighbours.
+body: |-
+  A *chord* of a cycle is an edge that joins two vertices of the cycle and is not an edge of the cycle. A graph is *chordal* if every cycle of length at least $4$ has a chord. A set of vertices is *complete* if any two of its elements are neighbours. A vertex is *simplicial* if the set of its neighbours is complete. The subgraph *induced* by a set of vertices has all edges of the graph between them.
+
+  For a graph $G$ the following are equivalent:
+
+  (a) $G$ is chordal.
+
+  (b) Every induced subgraph of $G$ with at least one vertex has a simplicial vertex.
+
+  (c) The vertices can be ordered as $v_1,\ldots,v_n$ such that for each $i$ the neighbours of $v_i$ among $v_{i+1},\ldots,v_n$ form a complete set.
+
+  Moreover, a chordal graph in which not all vertices are neighbours of each other has two simplicial vertices that are not neighbours.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know cycles and induced subgraphs.

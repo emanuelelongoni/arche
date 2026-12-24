@@ -1,0 +1,25 @@
+id: ana.cstar.commutative
+kind: statement
+cluster: ana-cstar
+status: draft
+title: Commutative C*-algebras without identity
+gist: They are the algebras of continuous functions that vanish at infinity on a locally compact space.
+body: |-
+  A Hausdorff space $X$ is called *locally compact* if every point has a compact neighbourhood. Let $C_0(X)$ be the algebra of all continuous functions $f:X\to\mathbb C$ for which $\{x:|f(x)|\ge\varepsilon\}$ is compact for every $\varepsilon>0$. With the norm $\sup|f|$ and $f^*=\overline f$ it is a nonunital $C^*$-algebra.
+
+  Let $A$ be a commutative nonunital $C^*$-algebra. Let $X$ be the set of all linear maps $\chi:A\to\mathbb C$ with $\chi(ab)=\chi(a)\chi(b)$ and $\chi\ne0$, with the coarsest topology for which all functions $\hat a(\chi)=\chi(a)$ are continuous.
+
+  Then $X$ is a locally compact Hausdorff space, and $a\mapsto\hat a$ is a bijective homomorphism $A\to C_0(X)$ with $\|\hat a\|=\|a\|$ and $\widehat{a^*}=\overline{\hat a}$. The space $X$ is compact if and only if $A$ has an identity.
+
+  For $A=0$ the space $X$ is empty.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.banach-algebras.c-star
+  capability: read
+  reason: Know the theorem for algebras with identity.
+- atom: ana.cstar.unitisation
+  capability: read
+  reason: Know nonunital $C^*$-algebras.

@@ -18,3 +18,16 @@ task:
   marking: judged
   form: explore
 references: []
+requires:
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The classes of h in H and in G are compared.
+- atom: grp.cosets.set-product
+  capability: read
+  reason: Part (d) asks for a condition on the product set HC.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Test the criterion on (1 2 3) and (1 2)(3 4) in S_4.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The test case is A_4 inside S_4.

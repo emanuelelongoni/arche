@@ -1,0 +1,59 @@
+id: ana.wavelets.multiresolution.proof
+kind: proof
+cluster: ana-wavelets
+status: draft
+title: Collect the differences of the levels
+gist: One step of the ladder is a statement about sequences, and density and trivial intersection put the steps
+  together.
+body: |-
+  *The idea*
+
+  In coordinates with respect to $\varphi_{1,n}$ the space $V_1$ is $\ell^2(\mathbb Z)$, and translation of a function by $1$ is translation of the sequence by $2$.
+
+  *The argument*
+
+  *Step 1.* The $\varphi_{j,k}$ and $\psi_{j,k}$, $k\in\mathbb Z$, are an orthonormal basis of $V_{j+1}$. The functions $\varphi_{1,n}(x)=\sqrt2\varphi(2x-n)$ are an orthonormal basis of $V_1$, and $\varphi\in V_0\subseteq V_1$. So $\varphi=\sum h_n\varphi_{1,n}$ with $h_n=\langle\varphi,\varphi_{1,n}\rangle$. Replace $x$ by $x-k$. As $\varphi_{1,n}(x-k)=\varphi_{1,n+2k}(x)$, the function $\varphi(x-k)$ has the coordinates $(h_{n-2k})_n$. These are orthonormal for $k\in\mathbb Z$, which is the assumption of [[ana.wavelets.filter]]. By definition $\psi$ has the coordinates $g_n=(-1)^n\overline{h_{1-n}}$, and $\psi(x-k)$ has $(g_{n-2k})_n$. So the claim for $j=0$ is the conclusion there. The map $f\mapsto2^{j/2}f(2^jx)$ preserves the inner product, maps $V_1$ onto $V_{j+1}$, and $\varphi_{0,k},\psi_{0,k}$ to $\varphi_{j,k},\psi_{j,k}$.
+
+  *Step 2.* The $\psi_{j,k}$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$. For fixed $j$ they are orthonormal and perpendicular to $V_j$ by the first step. For $i<j$ the function $\psi_{i,l}$ lies in $V_{i+1}\subseteq V_j$, so it is perpendicular to $\psi_{j,k}$. Let $f\in L^2(\mathbb R)$ be perpendicular to all $\psi_{j,k}$, and let $P_j$ be the perpendicular projection to $V_j$. By the first step $P_{j+1}f=P_jf+\sum_k\langle f,\psi_{j,k}\rangle\psi_{j,k}=P_jf$. So $P_jf=u$ does not depend on $j$. It lies in all $V_j$, so $u=0$. As the $V_j$ increase and their union is dense, $\|f-P_jf\|\to0$ for $j\to\infty$. So $f=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.wavelets.multiresolution
+requires:
+- atom: ana.wavelets.filter
+  capability: apply
+  reason: It gives a basis of the sequences that belong to one step.
+- atom: ana.hilbert.orthonormal
+  capability: apply
+  reason: Coordinates preserve the inner product, and a system with no vector perpendicular to it is a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The $\varphi_{j,k}$ and $\psi_{j,k}$, $k\in\mathbb Z$, are an orthonormal basis of $V_{j+1}$.
+  title: One level
+- id: s2
+  output: The $\psi_{j,k}$ with $j,k\in\mathbb Z$ are an orthonormal basis of $L^2(\mathbb R)$.
+  title: All levels
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $V_j$ increase and scale into each other
+  used_in:
+  - s1
+  - s2
+- hypothesis: The union is dense and the intersection is $\{0\}$
+  used_in:
+  - s2
+  note: Otherwise the $\psi_{j,k}$ span a smaller space.
+lean:
+  path: lean/Arche/Lessons/Wavelets/Multiresolution.lean
+  declaration: Arche.Lessons.Wavelets.Multiresolution.certificate
+  scope: 'For every multiresolution analysis: existence and uniqueness of the numbers hₙ, existence of ψ, and parts
+    (a) and (b) for every function ψ in the class of the series, all series converging in L²(ℝ) in every order.
+    The proof is that of the text: coordinates with respect to φ_{1,n}, translation by k as translation of the sequence
+    by 2k, the certified filter theorem, the dilations, and for (b) projections that do not depend on the level.'

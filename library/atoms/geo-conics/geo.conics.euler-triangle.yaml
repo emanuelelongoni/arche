@@ -1,0 +1,23 @@
+id: geo.conics.euler-triangle
+kind: statement
+cluster: geo-conics
+status: draft
+title: Triangles between two circles
+gist: If one triangle fits between two circles, then every point of the outer circle is a corner of such a triangle.
+body: |-
+  Let $S$ be a circle with the radius $R$ and let $D$ be a circle with the radius $r>0$ in the interior of $S$. Let $d$ be the distance of the centres, so $d+r<R$. Let $P$ be a point of $S$. The two tangents from $P$ to $D$ meet $S$ again in two points $B$ and $B'$.
+
+  Then the line $BB'$ is tangent to $D$ if and only if
+  $$d^2=R^2-2Rr.$$
+
+  The condition does not contain $P$. So if there is one triangle with its corners on $S$ whose sides are tangent to $D$, then each point of $S$ is a corner of such a triangle. The formula is due to Euler.
+
+  For $R=1$ and $r=\frac12$ it gives $d=0$, the case of an equilateral triangle. For $R=9$ and $r=4$ it gives $d=3$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.poncelet
+  capability: recognise
+  reason: See the case of two circles and triangles, with an explicit condition.

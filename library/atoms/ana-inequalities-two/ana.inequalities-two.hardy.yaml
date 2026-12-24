@@ -1,0 +1,27 @@
+id: ana.inequalities-two.hardy
+kind: statement
+cluster: ana-inequalities-two
+status: draft
+title: Hardy's inequality for integrals
+gist: Taking averages from zero multiplies the norm by at most a fixed factor, and the factor is the best possible.
+body: |-
+  Let $p>1$ and $q=\frac p{p-1}$. For a measurable $f:(0,\infty)\to[0,\infty)$ let $F(x)=\int_0^xf(t)\,dt$.
+
+  (a) We have
+  $$\int_0^\infty\Bigl(\frac{F(x)}x\Bigr)^pdx\le\Bigl(\frac p{p-1}\Bigr)^p\int_0^\infty f(x)^p\,dx.$$
+
+  (b) The constant is the best possible. If $C$ is a real number with $\int_0^\infty(F(x)/x)^pdx\le C\int_0^\infty f(x)^pdx$ for all such $f$ with $\int_0^\infty f^p<\infty$, then $C\ge\bigl(\frac p{p-1}\bigr)^p$.
+
+  In (a) both sides may be infinite. The number $\frac{F(x)}x$ is the average of $f$ on $(0,x)$. For $p=2$ the constant is $4$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norm with the exponent p.
+relations:
+- relation: contrasts-with
+  target: ana.lebesgue.maximal
+  reason: Both bound averages of a function by the function itself.

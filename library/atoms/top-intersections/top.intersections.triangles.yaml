@@ -1,0 +1,43 @@
+id: top.intersections.triangles
+kind: definition
+cluster: top-intersections
+status: draft
+title: Tangent fields on a surface made of triangles
+gist: A surface glued from plane triangles carries tangent fields, and each corner has an index for them.
+body: |-
+  *The surface*
+
+  Let finitely many closed triangles in the plane be given, each with its interior not empty. Let their sides be divided into pairs of sides of equal length, and for each pair let an isometry between the two sides be given. The two sides of a pair may belong to the same triangle. Let $M$ be the space that arises when paired sides are glued by these isometries. We call it a *closed surface made of triangles*. Each corner of a triangle $T$ lies on two sides of $T$. So if one passes from a corner of a triangle through one of these sides to the triangle glued there, and so on, one comes back to the start after running once through a cycle of corners. The corners of one cycle form one corner $P$ of $M$. Let $V$ be the number of the corners of $M$, $E$ the number of the pairs of sides and $F$ the number of triangles.
+
+  Let the side $s$ of $T$ be glued to the side $s'$ of $T'$. There is exactly one isometry $\varphi$ of the plane that extends the given one and for which $\varphi(T)$ and $T'$ lie on different sides of the line through $s'$. Let $\vec\varphi$ be its linear part. So $\varphi$ puts $T$ next to $T'$ in the plane.
+
+  *Tangent fields*
+
+  A *tangent field without zeros outside the corners* consists of a continuous map $v_T:T\setminus\{\text{corners}\}\to\mathbb R^2\setminus\{0\}$ for each triangle $T$, such that $v_{T'}(\varphi(x))=\vec\varphi(v_T(x))$ for all points $x$ of $s$ that are not corners, for each side $s$ of a triangle $T$ that is glued to a side $s'$ of a triangle $T'$.
+
+  *The index at a corner*
+
+  Let $r>0$ be less than half of each height of each triangle. So the discs of radius $r$ around the corners of a triangle are disjoint and do not reach the opposite sides. For a corner $p$ of $T$ let $\rho_r(T,p)$ be the rotation of $v_T(x)\,\overline{(x-p)}$ along the arc of all $x\in T$ with $|x-p|=r$, counterclockwise. This is the rotation of the field compared with the direction of the radius. For a corner $P$ of $M$ let
+  $$\operatorname{ind}_Pv=1+\sum_{(T,p)\in P}\rho_r(T,p).$$
+  If the angles at $P$ have the sum $2\pi$, one can lay the triangles around $P$ next to each other in the plane. By part (a) of [[top.intersections.index]] the number is then the usual index of the field in the plane.
+
+  A field with a zero inside a triangle or on a side is included: divide the triangles such that the zero becomes a corner. A dividing segment is a side of two new triangles.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.index
+  capability: read
+  reason: Know the index as a comparison with the direction of the radius.
+relations:
+- relation: illuminates
+  target: geo.surfaces.polyhedra
+  reason: There the angles of such a surface are added.
+parts:
+- id: the-surface
+  title: The surface
+- id: tangent-fields
+  title: Tangent fields
+- id: the-index-at-a-corner
+  title: The index at a corner

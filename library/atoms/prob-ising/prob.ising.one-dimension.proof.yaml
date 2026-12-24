@@ -1,0 +1,84 @@
+id: prob.ising.one-dimension.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: The transfer matrix
+gist: Summing over the spins one after the other is matrix multiplication, and a circle gives a trace.
+body: |-
+  *The idea*
+
+  Give half of the field at a point to each of its two connections. Then the weight is a product over the connections, and each factor depends on two neighbouring spins only. Such factors form a matrix.
+
+  *The argument*
+
+  *Step 1.* We have $Z_n=\lambda_+^n+\lambda_-^n$. Let $T$ be the matrix with rows and columns indexed by $1,-1$ and the entries $T_{\varepsilon\varepsilon'}=\exp\bigl(K\varepsilon\varepsilon'+\tfrac h2(\varepsilon+\varepsilon')\bigr)$. The weight of $\sigma$ is $T_{\sigma_1\sigma_2}T_{\sigma_2\sigma_3}\cdots T_{\sigma_n\sigma_1}$, since each $h\sigma_i$ is made of two halves. The sum over all $\sigma$ is the trace of $T^n$. Here
+  $$T=\begin{pmatrix}e^{K+h}&e^{-K}\\e^{-K}&e^{K-h}\end{pmatrix}$$
+  has the trace $2e^K\cosh h$ and the determinant $e^{2K}-e^{-2K}$. Now $(e^K\cosh h)^2-R^2=e^{2K}-e^{-2K}$, since $\cosh^2h-\sinh^2h=1$. So $\lambda_+$ and $\lambda_-$ have the sum and the product of the eigenvalues, and they are the eigenvalues. By [[lin.charpoly.trace-sum]] the trace of $T^n$ is $\lambda_+^n+\lambda_-^n$.
+
+  *Step 2.* We have $|\lambda_-|<\lambda_+$, and $\frac1n\log Z_n$ tends to $\log\lambda_+$, which is real analytic in $(K,h)$. As $R>0$, we have $\lambda_-<\lambda_+$, and $\lambda_++\lambda_-=2e^K\cosh h>0$ gives $-\lambda_-<\lambda_+$. So $q=\lambda_-/\lambda_+$ satisfies $|q|<1$, and $\frac1n\log Z_n=\log\lambda_++\frac1n\log(1+q^n)\to\log\lambda_+$. The number under the root in $R$ is positive for all real $K,h$. The square root and the logarithm are real analytic on the positive numbers. So $R$, $\lambda_+$ and $\log\lambda_+$ are real analytic.
+
+  *Step 3.* For $n\to\infty$ the mean spin $\langle\sigma_1\rangle$ tends to $\sinh h/\sqrt{\sinh^2h+e^{-4K}}$. If all indices are moved by one along the circle, the weight stays the same. So all $\langle\sigma_i\rangle$ are equal, and
+  $$\langle\sigma_1\rangle=\frac1n\Bigl\langle\sum_i\sigma_i\Bigr\rangle=\frac1n\frac{\partial\log Z_n}{\partial h}=\frac{\lambda_+^{n-1}\lambda_+'+\lambda_-^{n-1}\lambda_-'}{\lambda_+^n+\lambda_-^n},$$
+  where the dash is the derivative by $h$. Divide by $\lambda_+^n$. As $|q|<1$, the limit is $\lambda_+'/\lambda_+$. Here
+  $$\lambda_+'=e^K\sinh h+\frac{e^{2K}\sinh h\cosh h}R=\frac{e^K\sinh h}R\,(R+e^K\cosh h)=\frac{e^K\sinh h}R\,\lambda_+.$$
+  So the limit is $e^K\sinh h/R=\sinh h/\sqrt{\sinh^2h+e^{-4K}}$.
+
+  *Step 4.* For $h=0$ and $k=j-i$ we have $\langle\sigma_i\sigma_j\rangle=(t^k+t^{n-k})/(1+t^n)$, and this tends to $t^k$. Use [[prob.ising.expansion]]. Pairs that are not neighbours have $t_{xy}=0$. So only sets $F$ of the $n$ connections of the circle count. In a set without odd points each point lies in both of its connections or in none. So $F$ is empty or contains all connections, and the denominator is $1+t^n$. If exactly $i$ and $j$ are odd, then at every other point $F$ contains both connections or none, and at $i$ and $j$ exactly one. So $F$ is one of the two arcs from $i$ to $j$, with $k$ and with $n-k$ connections. The numerator is $t^k+t^{n-k}$. Since $|t|<1$, the limit is $t^k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.one-dimension
+requires:
+- atom: prob.ising.expansion
+  capability: apply
+  reason: On a circle only two sets of pairs have no odd points.
+- atom: lin.charpoly.trace-sum
+  capability: apply
+  reason: The trace of a power is the sum of the powers of the eigenvalues.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $Z_n=\lambda_+^n+\lambda_-^n$.
+  title: The partition function
+- id: s2
+  output: We have $|\lambda_-|<\lambda_+$, and $\frac1n\log Z_n$ tends to $\log\lambda_+$, which is real analytic
+    in $(K,h)$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: For $n\to\infty$ the mean spin $\langle\sigma_1\rangle$ tends to $\sinh h/\sqrt{\sinh^2h+e^{-4K}}$.
+  title: The mean spin
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $h=0$ and $k=j-i$ we have $\langle\sigma_i\sigma_j\rangle=(t^k+t^{n-k})/(1+t^n)$, and this tends to
+    $t^k$.
+  title: Correlations
+hypotheses:
+- hypothesis: $n\ge3$
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: For $n=2$ the two connections would join the same pair.
+- hypothesis: $e^{-2K}>0$
+  used_in:
+  - s2
+  - s3
+  note: So $R>0$, and the square root is taken only of positive numbers.
+lean:
+  path: lean/Arche/Lessons/IsingModel/OneDimension.lean
+  declaration: Arche.Lessons.IsingModel.OneDimension.certificate
+  scope: 'Parts (a), (b), (c) for the circle with n = m + 3 points and all real K, h: the formula for Z_n, the limit
+    of (1/n) log Z_n and its analyticity in (K, h), the limit of the mean spin with its continuity in h, and the
+    correlations with their limit for fixed positions i and i + k. The route is that of the prose: trace of a power
+    of the transfer matrix (by the certificate of lin.charpoly.trace-sum), derivative of log Z by the field, and
+    the expansion on the circle (Circle.lean), where the two arcs are found by comparing a set of connections with
+    one arc.'

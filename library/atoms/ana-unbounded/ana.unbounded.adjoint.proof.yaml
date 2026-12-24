@@ -1,0 +1,77 @@
+id: ana.unbounded.adjoint.proof
+kind: proof
+cluster: ana-unbounded
+status: draft
+title: Turn the graph by a right angle
+gist: The graph of the adjoint is the perpendicular complement of the turned graph.
+body: |-
+  *The idea*
+
+  The condition for $A^*y=z$ says that $(y,z)$ is perpendicular to all vectors $(Ax,-x)$. These vectors form the graph of $A$, turned by a right angle.
+
+  *The argument*
+
+  Let $J(x,y)=(y,-x)$ on $H\times H$. This is a linear bijection that preserves the inner product, and $J^2=-1$. So $J(M^\perp)=(JM)^\perp$ for each subspace $M$.
+
+  *Step 1.* We have $G(A^*)=(JG(A))^\perp$, so $A^*$ is closed. The pair $(y,z)$ is in $G(A^*)$ exactly if $\langle Ax,y\rangle-\langle x,z\rangle=0$ for all $x\in D(A)$. This says $(Ax,-x)\perp(y,z)$.
+
+  *Step 2.* $A$ is closable if and only if $D(A^*)$ is dense. From the first step $JG(A^*)=J^2(G(A)^\perp)=G(A)^\perp$. By [[ana.measure.projection]] the closure of a subspace $M$ is $M^{\perp\perp}$. So
+  $$\overline{G(A)}=(JG(A^*))^\perp.$$
+  Hence $(0,y)\in\overline{G(A)}$ exactly if $(0,y)\perp(A^*z,-z)$ for all $z\in D(A^*)$, that is, if $y\perp D(A^*)$. By [[ana.unbounded.closed]] $A$ is closable exactly if this holds only for $y=0$, and this means that $D(A^*)$ is dense.
+
+  *Step 3.* If $A$ is closable, then $A^{**}=\overline A$ and $(\overline A)^*=A^*$. By the second step $A^*$ is densely defined, so $A^{**}$ exists. The first step for $A^*$ gives $G(A^{**})=(JG(A^*))^\perp=\overline{G(A)}$. A set and its closure have the same perpendicular vectors, so $(J\,\overline{G(A)})^\perp=(JG(A))^\perp$. This is the second formula.
+
+  *Step 4.* Part (c) holds. The condition $A^*y=0$ says $\langle Ax,y\rangle=0$ for all $x\in D(A)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.unbounded.adjoint
+requires:
+- atom: ana.unbounded.adjoint
+  capability: read
+  reason: Know the three claims.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Use that a subspace $G$ and its closure satisfy $G^{\perp\perp}=\overline G$.
+- atom: ana.unbounded.closed
+  capability: apply
+  reason: Recognise closable operators by their graph.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $G(A^*)=(JG(A))^\perp$, so $A^*$ is closed.
+  title: The graph of the adjoint
+- id: s2
+  output: $A$ is closable if and only if $D(A^*)$ is dense.
+  title: Closable means dense
+  after:
+  - s1
+- id: s3
+  output: If $A$ is closable, then $A^{**}=\overline A$ and $(\overline A)^*=A^*$.
+  title: The adjoint of the adjoint
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Kernel and image
+hypotheses:
+- hypothesis: $A$ is densely defined.
+  used_in:
+  - s1
+- hypothesis: $A$ is closable in the formula for $A^{**}$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Unbounded/Adjoint.lean
+  declaration: Arche.Lessons.Unbounded.Adjoint.adjoint
+  scope: Parts (a), (b), (c) for every densely defined operator in a complex Hilbert space, and the remark that
+    a closed operator satisfies A** = A. The proof turns the graph by J(x,y) = (y,-x) in the Hilbert space H x H
+    and uses that the closure of a subspace is its double orthogonal complement (Mathlib); no theorem of a library
+    on the double adjoint is used. The inner product is linear in the second variable. The mention of the operator
+    E is not part of this theorem; it is certified with ana.unbounded.eg-evaluation.

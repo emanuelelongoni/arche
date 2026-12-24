@@ -1,0 +1,29 @@
+id: fld.inverse-galois.resolvent
+kind: statement
+cluster: fld-inverse-galois
+status: draft
+title: The cubic resolvent of a quartic
+gist: An equation of degree three and one question about a factorisation determine the group of an equation of degree
+  four.
+body: |-
+  Let $K$ be a field, and let
+  $$f=x^4+ax^3+bx^2+cx+d$$
+  be an irreducible separable polynomial over $K$ with the roots $\alpha_1,\ldots,\alpha_4$ in its splitting field $L$. Let $G\le S_4$ be its Galois group. The *cubic resolvent* of $f$ is $r=(y-\beta_1)(y-\beta_2)(y-\beta_3)$ with
+  $$\beta_1=\alpha_1\alpha_2+\alpha_3\alpha_4,\quad\beta_2=\alpha_1\alpha_3+\alpha_2\alpha_4,\quad\beta_3=\alpha_1\alpha_4+\alpha_2\alpha_3.$$
+
+  (a) $r=y^3-by^2+(ac-4d)y-(a^2d-4bd+c^2)$, and $\beta_1,\beta_2,\beta_3$ are different.
+
+  (b) Let $M=K(\beta_1,\beta_2,\beta_3)$ and $m=[M:K]$. Then $m\in\{1,2,3,6\}$, and
+
+  - for $m=6$ the group $G$ is $S_4$,
+  - for $m=3$ it is $A_4$,
+  - for $m=1$ it consists of the identity and the three products of two disjoint transpositions,
+  - for $m=2$ it is a dihedral group with $8$ elements if $f$ is irreducible over $M$, and a cyclic group with $4$ elements otherwise.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.inverse-galois.discriminant
+  capability: read
+  reason: Know the Galois group as a group of permutations of the roots.

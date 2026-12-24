@@ -1,0 +1,30 @@
+id: ring.completion.exact
+kind: statement
+cluster: ring-completion
+status: draft
+title: Completion keeps exact sequences of finitely generated modules
+gist: Over a Noetherian ring an element of a submodule that is deep in the large module is also deep in the submodule.
+body: |-
+  Let $R$ be a commutative ring and $I$ an ideal.
+
+  (a) If $g:B\to C$ is a surjective linear map of $R$-modules, then $\widehat g:\widehat B\to\widehat C$ is surjective.
+
+  (b) Let $R$ be Noetherian, and let
+  $$0\to A\xrightarrow fB\xrightarrow gC\to0$$
+  be a short exact sequence of $R$-modules with $B$ finitely generated. Then
+  $$0\to\widehat A\xrightarrow{\widehat f}\widehat B\xrightarrow{\widehat g}\widehat C\to0$$
+  is exact.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know the completed maps.
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know what a short exact sequence is.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Know the condition on $R$ in the second part.

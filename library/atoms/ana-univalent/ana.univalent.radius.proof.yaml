@@ -1,0 +1,72 @@
+id: ana.univalent.radius.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: The tangent turns in one direction
+gist: Where a certain real part is positive, the tangent of the image of a circle turns once around, and every boundary
+  point has a supporting line.
+body: |-
+  *The idea*
+
+  The image of the circle $|z|=r$ has at $f(re^{it})$ the tangent direction $izf'(z)$. The angle of this direction has the derivative $\operatorname{Re}\bigl(1+\frac{zf''}{f'}\bigr)$. If this is positive, the curve always bends to the same side.
+
+  *The argument*
+
+  Let $h(z)=1+\frac{zf''(z)}{f'(z)}$.
+
+  *Step 1.* For $|z|=r<r_0$ we have $\operatorname{Re}h(z)>0$. By part (a) of [[ana.univalent.distortion]]
+  $$\operatorname{Re}h(z)\ge1+\frac{2r^2-4r}{1-r^2}=\frac{1-4r+r^2}{1-r^2},$$
+  and $1-4r+r^2=(r_0-r)(2+\sqrt3-r)$.
+
+  *Step 2.* For $0<r<r_0$ and $|z_0|=r$ there is a real linear function $\ell:\mathbb C\to\mathbb R$ with $\ell(f(z))<\ell(f(z_0))$ for all $z\in D_r$. Let $\Gamma(t)=f(z_0e^{it})$. Then $\Gamma'(t)=iz_0e^{it}f'(z_0e^{it})\ne0$, and $\frac{\Gamma''(t)}{\Gamma'(t)}=i\,h(z_0e^{it})$. So $\Gamma'(t)=|\Gamma'(t)|e^{iF(t)}$ with a differentiable function $F$ and $F'(t)=\operatorname{Re}h(z_0e^{it})>0$. By [[ana.complex.cauchy-formula]] $F(2\pi)-F(0)=2\pi\operatorname{Re}h(0)=2\pi$. Let $\ell(w)=\operatorname{Re}(e^{-i\alpha}w)$ with $\alpha=F(0)-\frac\pi2$. The derivative of $\ell(\Gamma(t))$ is $|\Gamma'(t)|\cos(F(t)-\alpha)$. While $t$ goes from $0$ to $2\pi$, $F(t)-\alpha$ increases from $\frac\pi2$ to $\frac{5\pi}2$. So the derivative is first negative and then positive. Hence $\ell(\Gamma(t))$ has its greatest value on $[0,2\pi]$ at the ends, that is, at $z_0$. The function $\ell\circ f$ is the real part of a holomorphic function that is not constant. By [[ana.complex.open-mapping]] it has no greatest value in $D_r$, so its values there are smaller than its greatest value on the circle.
+
+  *Step 3.* Part (a) holds. Let $r<r_0$, and let $w_1,w_2\in f(D_r)$. Suppose that the segment from $w_1$ to $w_2$ is not contained in the open set $f(D_r)$. Then it contains a boundary point $w$ of $f(D_r)$. By compactness $w=f(z_0)$ with $|z_0|=r$. With the function $\ell$ of the second step $\ell(w_1)<\ell(w)$ and $\ell(w_2)<\ell(w)$. But $\ell(w)$ lies between $\ell(w_1)$ and $\ell(w_2)$, a contradiction. The set $f(D_{r_0})$ is the union of the increasing convex sets $f(D_r)$ with $r<r_0$, and it is convex.
+
+  *Step 4.* Part (b) holds. Let $r_0<r<1$ and suppose that $k(D_r)$ is convex. Then its closure, the image $K$ of the closed disc $|z|\le r$, is convex. Since $k(\bar z)=\overline{k(z)}$ and $k$ is injective, $k(z)$ is real only for real $z$. On the real axis $k$ increases, so the real points of $K$ are the interval from $k(-r)$ to $k(r)$. The set $K$ contains $k(-re^{it})$ and the conjugate number, and therefore also $x(t)=\operatorname{Re}k(-re^{it})$. So $x(t)\ge k(-r)=x(0)$ for all $t$. But $x'(0)=0$, and
+  $$x''(0)=-\operatorname{Re}\bigl(zk'(z)+z^2k''(z)\bigr)\Big|_{z=-r}=r\,k'(-r)\cdot\frac{1-4r+r^2}{1-r^2}<0,$$
+  because $1+\frac{zk''}{k'}=\frac{1+4z+z^2}{1-z^2}$, $k'(-r)=\frac{1-r}{(1+r)^3}>0$ and $r_0<r<1$. So $x(t)<x(0)$ for small $t\ne0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.radius
+requires:
+- atom: ana.univalent.distortion
+  capability: apply
+  reason: Estimate the second derivative.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Compute the total turn of the tangent as a mean over a circle.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Know that a real part has its greatest values on the boundary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $|z|=r<r_0$ we have $\operatorname{Re}h(z)>0$.
+  title: The real part is positive
+- id: s2
+  output: For $0<r<r_0$ and $|z_0|=r$ there is a real linear function $\ell:\mathbb C\to\mathbb R$ with $\ell(f(z))<\ell(f(z_0))$
+    for all $z\in D_r$.
+  title: Supporting lines
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The image is convex
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The Koebe function
+lean:
+  path: lean/Arche/Lessons/Univalent/Radius.lean
+  declaration: Arche.Lessons.Univalent.Radius.radius
+  scope: Convex images of all discs of radius at most 2-√3 for the whole class, and a nonconvex image under the
+    Koebe function for every larger radius below 1. The angle of the tangent is an integral with total increase
+    2π by the mean value property, which gives supporting lines. The second derivative at 0 of the real part of
+    k(-r exp(it)) settles the second part.

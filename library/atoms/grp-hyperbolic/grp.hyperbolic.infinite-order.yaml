@@ -1,0 +1,21 @@
+id: grp.hyperbolic.infinite-order
+kind: statement
+cluster: grp-hyperbolic
+status: draft
+title: Powers go away at constant speed
+gist: The powers of an element of infinite order in a hyperbolic group form a quasi-geodesic.
+body: |-
+  Let $G$ be a hyperbolic group and $g\in G$ an element of infinite order. Then there are $\lambda\ge1$ and $c\ge0$ with
+  $$\tfrac1\lambda|n|-c\le|g^n|\le\lambda|n|\qquad\text{for all }n\in\mathbb Z.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.hyperbolic.quasi-geodesics
+  capability: read
+  reason: Know quasi-geodesics.
+relations:
+- relation: contrasts-with
+  target: grp.geometric.false-subgroup
+  reason: In other groups the powers of an element can have lengths that grow much more slowly.

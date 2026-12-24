@@ -1,0 +1,53 @@
+id: ana.plane-flows.lasalle.proof
+kind: proof
+cluster: ana-plane-flows
+status: draft
+title: The function is constant on the limit set
+gist: The values of the function converge, so they are constant on the limit set, which consists of whole solutions.
+body: |-
+  *The idea*
+
+  A solution loses height only finitely often by a given amount. So nothing is lost any more on its limit set.
+
+  *The argument*
+
+  *Step 1.* The function $V$ is constant on $\omega(x)$. The solution stays in $K$ and exists for all $t\ge0$. The function $V(x(t))$ does not increase, and it is bounded because $V$ is continuous on $K$. So it has a limit $l$. If $x(t_k)\to y$ with $t_k\to\infty$, then $V(y)=\lim V(x(t_k))=l$.
+
+  *Step 2.* The theorem holds. A union of invariant sets is invariant, so $M$ is invariant. By [[ana.plane-flows.limit-sets]] $\omega(x)$ is an invariant subset of $K$. For $y\in\omega(x)$ the solution $\varphi_t(y)$ stays in $\omega(x)$, so $V(\varphi_t(y))=l$ for all $t$. The derivative at $t=0$ is $\dot V(y)=0$. So $\omega(x)\subseteq Z$, and $\omega(x)\subseteq M$. By [[ana.plane-flows.limit-sets]] the distance from $x(t)$ to $\omega(x)$ tends to $0$. The distance to the larger set $M$ is not greater. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.plane-flows.lasalle
+requires:
+- atom: ana.plane-flows.limit-sets
+  capability: apply
+  reason: Use that the limit set is nonempty, attracting and invariant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $V$ is constant on $\omega(x)$.
+  title: The value on the limit set
+- id: s2
+  output: The theorem holds.
+  title: The limit set is in M
+  after:
+  - s1
+hypotheses:
+- hypothesis: K is compact and positively invariant
+  used_in:
+  - s1
+  - s2
+- hypothesis: V does not increase along solutions in K
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/PlaneFlows/Lasalle.lean
+  declaration: Arche.Lessons.PlaneFlows.Lasalle.lasalle
+  scope: 'The principle in ℝⁿ for every n, with M as the union of all invariant sets contained in Z: M is invariant,
+    ω(x) ⊆ M, the distance from x(t) to M tends to 0, V is constant on ω(x), and x(t) → p if M = {p}. The two steps
+    are those of the prose; the properties of limit sets come from the certificate of ana.plane-flows.limit-sets.proof.'

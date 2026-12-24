@@ -1,0 +1,80 @@
+id: nt.continued-fractions.bounded.proof
+kind: proof
+cluster: nt-continued-fractions
+status: draft
+title: From one denominator to the digits
+gist: The convergents are the critical fractions, and their errors are governed by the next digit.
+body: |-
+  *The idea*
+
+  A large digit $a_{k+1}$ makes the convergent before it very good. Conversely no fraction is much better than the convergents.
+
+  *The argument*
+
+  *Step 1.* If $\alpha$ is badly approximable with the number $c$, then $a_k<\frac1c$ for all $k\ge1$. By (c) of [[nt.continued-fractions.error]]
+  $$\frac c{q_{k-1}^2}\le\Bigl|\alpha-\frac{p_{k-1}}{q_{k-1}}\Bigr|<\frac1{a_kq_{k-1}^2}.$$
+
+  *Step 2.* If $a_k\le M$ for all $k\ge1$, then $\alpha$ is badly approximable with $c=\frac1{M+2}$. Let $p$ and $q\ge1$ be integers, and choose $k\ge0$ with $q_k\le q<q_{k+1}$. By [[nt.continued-fractions.closest]] and by (c) of [[nt.continued-fractions.error]]
+  $$|q\alpha-p|\ge|q_k\alpha-p_k|>\frac1{(a_{k+1}+2)q_k}\ge\frac1{(M+2)q}.$$
+  Divide by $q$. This proves (a).
+
+  *Step 3.* The set has measure $0$. By [[ana.ergodic.digits]] for almost every number in $(0,1)$ every integer $j\ge1$ occurs among the partial quotients. So the partial quotients of almost every number in $(0,1)$ are unbounded. Adding an integer changes only $a_0$. The line is a countable union of the intervals $(j,j+1)$ and the integers, so (b) follows from (a).
+
+  *Step 4.* The set is uncountable. By [[nt.continued-fractions.every-sequence]] different sequences $a_1,a_2,\ldots$ of the numbers $1$ and $2$ give different numbers $[0;a_1,a_2,\ldots]$. By the second step they are all badly approximable. There are uncountably many such sequences. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.continued-fractions.bounded
+requires:
+- atom: nt.continued-fractions.bounded
+  capability: read
+  reason: Know what badly approximable means.
+- atom: nt.continued-fractions.error
+  capability: apply
+  reason: Compare the error with the next digit.
+- atom: nt.continued-fractions.closest
+  capability: apply
+  reason: Reduce all fractions to the convergents.
+- atom: ana.ergodic.digits
+  capability: apply
+  reason: Know that almost every number has all digits.
+- atom: nt.continued-fractions.every-sequence
+  capability: apply
+  reason: Prescribe digits freely.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha$ is badly approximable with the number $c$, then $a_k<\frac1c$ for all $k\ge1$.
+  title: Badly approximable numbers have bounded digits
+- id: s2
+  output: If $a_k\le M$ for all $k\ge1$, then $\alpha$ is badly approximable with $c=\frac1{M+2}$.
+  title: Bounded digits make a number badly approximable
+- id: s3
+  output: The set has measure $0$.
+  title: The set has measure zero
+  after:
+  - s1
+- id: s4
+  output: The set is uncountable.
+  title: The set is uncountable
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/Bounded.lean
+  declaration: Arche.Lessons.ContinuedFractions.Bounded.bounded
+  scope: 'All parts: (a) for every irrational number, (b) Lebesgue measure 0 of the set of all badly approximable
+    real numbers, (c) this set is not countable. The steps are those of the prose, with nt.continued-fractions.closest
+    from Comparison.lean. For (b), the needed part of ana.ergodic.digits (almost every number in (0,1) has every
+    digit j ≥ 1) is derived in the file from the certificates that Gauss''s map is ergodic and of Birkhoff''s theorem;
+    then the set is covered by integer translates. For (c) the digits 1 and 2 are prescribed and a diagonal argument
+    shows that there are uncountably many such sequences.'

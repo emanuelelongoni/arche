@@ -1,0 +1,28 @@
+id: grp.modular-representations.finite-type
+kind: statement
+cluster: grp-modular-representations
+status: draft
+title: Cyclic Sylow subgroups give finitely many modules
+gist: If the Sylow subgroups for the characteristic are cyclic, all modules are built from finitely many indecomposable
+  ones.
+body: |-
+  (D. Higman, one direction) Let $p$ be a prime number, $K$ a field of characteristic $p$, and $G$ a finite group whose Sylow $p$-subgroups are cyclic. Then there are only finitely many indecomposable $K[G]$-modules of finite dimension, up to isomorphism, and each of them has at most the dimension $|G|$.
+
+  A module is *indecomposable* if it is not $0$ and not a direct sum of two nonzero submodules.
+
+  If the Sylow $p$-subgroups are not cyclic, there are infinitely many. This converse is not proved here. For the product of two groups of order $p$ see [[x.grp.modular-representations.infinite-type]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.modular-representations.relative
+  capability: read
+  reason: Know that modules come from a Sylow subgroup.
+- atom: mod.pid.structure
+  capability: read
+  reason: Know the modules over a polynomial ring in one variable.
+relations:
+- relation: contrasts-with
+  target: x.grp.modular-representations.infinite-type
+  reason: There the Sylow subgroup is not cyclic.

@@ -1,0 +1,28 @@
+id: ana.fourier-pointwise.uniqueness
+kind: statement
+cluster: ana-fourier-pointwise
+status: draft
+title: Cantor's uniqueness theorem
+gist: A trigonometric series that converges to zero at every point has only zero coefficients, even if it is not
+  known to be a Fourier series.
+body: |-
+  (Cantor) Let $c_n$ for $n\in\mathbb Z$ be complex numbers, and let
+  $$\lim_{N\to\infty}\sum_{n=-N}^Nc_ne^{2\pi inx}=0\qquad\text{for every }x\in\mathbb R.$$
+  Then $c_n=0$ for all $n$.
+
+  So two trigonometric series that converge at every point and have the same sum everywhere have the same coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.coefficients
+  capability: read
+  reason: Know trigonometric sums and coefficients.
+relations:
+- relation: contrasts-with
+  target: ana.fourier.unique
+  reason: There the numbers are the coefficients of a continuous function. Here they are arbitrary.
+- relation: contrasts-with
+  target: ana.fourier-pointwise.fejer-lebesgue
+  reason: Its last part also starts from the coefficients of a function.

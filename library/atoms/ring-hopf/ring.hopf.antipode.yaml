@@ -1,0 +1,23 @@
+id: ring.hopf.antipode
+kind: statement
+cluster: ring-hopf
+status: draft
+title: The antipode reverses products
+gist: Like the inverse in a group, the antipode reverses the order of the factors, and it does the same with the
+  comultiplication.
+body: |-
+  Let $H$ be a Hopf algebra over a field, with the antipode $S$. For all $a,b,h\in H$
+
+  (a) $S(ab)=S(b)S(a)$ and $S(1)=1$,
+
+  (b) $\Delta(S(h))=\sum S(h_2)\otimes S(h_1)$ and $\varepsilon(S(h))=\varepsilon(h)$.
+
+  (c) If $H$ is commutative or cocommutative, then $S(S(h))=h$ for all $h\in H$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the definition of the antipode.

@@ -1,0 +1,42 @@
+id: comb.minors.minor
+kind: statement
+cluster: comb-minors
+status: draft
+title: Minors and subdivisions
+gist: One can look for a small graph inside a large one either by contracting connected pieces or by following separate
+  paths.
+body: |-
+  All graphs are finite, without loops and without double edges, as in [[comb.graphs.graph]]. A set $B$ of vertices is called *connected* if it is not empty and any two of its vertices are joined by a path all of whose vertices lie in $B$.
+
+  *Contraction*
+
+  Let $e=xy$ be an edge of $G$. The graph $G/e$ arises from $G$ by replacing $x$ and $y$ by one new vertex $v_e$. Its neighbours are all vertices different from $x,y$ that are neighbours of $x$ or of $y$. The other edges stay.
+
+  *Minors*
+
+  A graph $H$ is a *minor* of $G$ if there are pairwise disjoint connected sets $B_h$ of vertices of $G$, one for each vertex $h$ of $H$, such that for every edge $hh'$ of $H$ some edge of $G$ leads from $B_h$ to $B_{h'}$. The sets $B_h$ are called *branch sets*. If one contracts each branch set to one vertex, $H$ appears as a subgraph.
+
+  *Subdivisions*
+
+  The graph $G$ *contains a subdivision* of $H$ if there are different vertices $b_h$ of $G$, one for each vertex $h$ of $H$, and for each edge $hh'$ of $H$ a path in $G$ from $b_h$ to $b_{h'}$, such that no inner vertex of one of these paths is a vertex of another one or one of the $b_h$. The $b_h$ are the *branch vertices*. Every subgraph is an example, with paths of length $1$.
+
+  *Subdivisions give minors*
+
+  If $G$ contains a subdivision of $H$, then $H$ is a minor of $G$. Choose for each edge $hh'$ one of its two ends, say $h$, and add the inner vertices of its path to the set of $b_h$. The resulting sets are connected and disjoint, and the last edge of the path leads from the set of $h$ to that of $h'$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know graphs, paths and connected sets of vertices.
+parts:
+- id: contraction
+  title: Contraction
+- id: minors
+  title: Minors
+- id: subdivisions
+  title: Subdivisions
+- id: subdivisions-give-minors
+  title: Subdivisions give minors

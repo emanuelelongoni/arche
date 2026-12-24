@@ -1,0 +1,28 @@
+id: geo.schemes.finite
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Finite morphisms are closed
+gist: If affine open pieces that cover the target have affine inverse images whose functions form finitely generated
+  modules, no point can be missing at the border of the image of a closed subset.
+body: |-
+  A morphism $F:Y\to X$ of schemes is called *finite* if $X$ is a union of affine open sets $U$ for which $F^{-1}(U)$ is affine and $\mathcal O(F^{-1}(U))$ is a finitely generated module over $\mathcal O(U)$.
+
+  Let $F:Y\to X$ be finite.
+
+  (a) For every closed subset $Z\subseteq Y$ the image $F(Z)$ is closed in $X$.
+
+  (b) For every $x\in X$ the set $F^{-1}(x)$ is finite.
+
+  (c) If $\varphi:A\to B$ is an injective ring map and $B$ is a finitely generated $A$-module, then $\operatorname{Spec}B\to\operatorname{Spec}A$ is surjective.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.scheme
+  capability: read
+  reason: Know affine open sets and morphisms.
+- atom: ring.comm.integral
+  capability: read
+  reason: Know integral elements.

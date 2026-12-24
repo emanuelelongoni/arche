@@ -1,0 +1,64 @@
+id: x.nt.continued-fractions.constant-digits.solution
+kind: solution
+cluster: nt-continued-fractions
+status: draft
+title: The constant is the difference of the two roots
+gist: The backward quotients jump from one side of their limit to the other, so the border value itself is reached.
+body: |-
+  *The answer*
+
+  (a) $\alpha=\frac{a+\sqrt{a^2+4}}2$. (b) Exactly for $c\le\sqrt{a^2+4}$.
+
+  *The argument*
+
+  *Step 1.* We have $\alpha=\frac{a+s}2$ with $s=\sqrt{a^2+4}$, and $\alpha+\frac1\alpha=s$. The number $\alpha_1$ has the same partial quotients as $\alpha$, so $\alpha_1=\alpha$ and $\alpha=a+\frac1\alpha$. So $\alpha$ is the positive root of $X^2-aX-1$. Then $\alpha+\frac1\alpha=2\alpha-a=s$.
+
+  *Step 2.* For $c\le s$ there are infinitely many pairs. All $\alpha_k$ are equal to $\alpha$. By [[nt.continued-fractions.error]] the convergent $\frac{p_k}{q_k}$ satisfies the inequality for $c=s$ exactly if $\alpha+\beta_k>s$, that is, if $\beta_k>\frac1\alpha$. We have $\beta_0=0$, $\beta_{k+1}=\frac1{a+\beta_k}$ and $\frac1\alpha=\frac1{a+\frac1\alpha}$. So $\beta_{k+1}>\frac1\alpha$ holds exactly if $\beta_k<\frac1\alpha$, and $\beta_{k+1}<\frac1\alpha$ exactly if $\beta_k>\frac1\alpha$. Therefore $\beta_k>\frac1\alpha$ for all odd $k$. For these $k$ the inequality holds with $c=s$, and so with every smaller $c$.
+
+  *Step 3.* For $c>s$ there are only finitely many pairs. The other root of $X^2-aX-1$ is $\alpha-s$. Both roots are irrational. For a pair write $p=q\alpha+\frac\theta q$ with $|\theta|<\frac1c$. The integer $p^2-apq-q^2=(p-q\alpha)(p-q\alpha+qs)$ is not $0$, so
+  $$1\le\Bigl|\frac\theta q\Bigr|\cdot\Bigl|qs+\frac\theta q\Bigr|\le\frac sc+\frac1{c^2q^2}.$$
+  Since $\frac sc<1$, this bounds $q$, and for each $q$ there are only finitely many $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.continued-fractions.constant-digits
+requires:
+- atom: nt.continued-fractions.error
+  capability: apply
+  reason: Write the error of a convergent with $\alpha_{k+1}+\beta_k$.
+- atom: nt.continued-fractions.hurwitz.proof
+  capability: reconstruct
+  reason: Use a nonzero integer to exclude better approximations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\alpha=\frac{a+s}2$ with $s=\sqrt{a^2+4}$, and $\alpha+\frac1\alpha=s$.
+  title: Compute the number
+- id: s2
+  output: For $c\le s$ there are infinitely many pairs.
+  title: Every constant up to the border works
+  after:
+  - s1
+- id: s3
+  output: For $c>s$ there are only finitely many pairs.
+  title: No larger constant works
+  after:
+  - s1
+hypotheses:
+- hypothesis: All partial quotients are equal to $a$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/ConstantDigits.lean
+  declaration: Arche.Lessons.ContinuedFractions.ConstantDigits.constantDigits
+  scope: 'For every integer a ≥ 1 the fractions with the constant digit a converge to an irrational number α, the
+    only irrational number with these partial quotients (by the certified theorem on sequences of digits); α = (a+√(a²+4))/2;
+    and for every real c > 0 the set of pairs (p, q) with q ≥ 1 is infinite exactly if c ≤ √(a²+4), the border value
+    included. The proof follows the three steps: α_k = α and the quadratic equation, β_k > 1/α for all odd k by
+    the alternation of the β_k, and the nonzero integer p²-apq-q² (the helper Pairs.lean with A = a, B = 1).'

@@ -1,0 +1,70 @@
+id: comb.hypergeometric.strehl.proof
+kind: proof
+cluster: comb-hypergeometric
+status: draft
+title: Exchange the sums
+gist: With another formula for the sums of cubes, the inner sum becomes a series that has a closed form.
+body: |-
+  *The idea*
+
+  After [[comb.hypergeometric.franel]] the right side is a double sum. We fix $j$ and sum over $k$ first.
+
+  *The argument*
+
+  *Step 1.* The right side is $\displaystyle\sum_{j=0}^n\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k$. By [[comb.hypergeometric.franel]] $\sum_j\binom kj^3=\sum_j\binom kj^2\binom{2j}k$. Exchange the two finite sums. For $k<j$ the terms are $0$.
+
+  *Step 2.* For $0\le j\le n$ the terms of the inner sum are, up to a common factor, the terms of a hypergeometric series. For $k=j+i$ with $0\le i\le j$ the term is
+  $$\frac{(n+j)!\,(2j)!}{j!^4\,(n-j)!}\cdot\frac{(n+j+1)_i\,(j-n)_i\,(-j)_i}{(j+1)_i\,(1)_i\,i!}.$$
+  For $i>j$ it is $0$, because $\binom{2j}k=0$. For $i>n-j$ both sides are $0$, because $\binom nk=0$ and $(j-n)_i=0$. So we may sum over $0\le i\le j$. The product of the four binomial coefficients is
+  $$\frac{(n+k)!}{k!^2(n-k)!}\cdot\frac{k!^2}{j!^2(k-j)!^2}\cdot\frac{(2j)!}{k!\,(2j-k)!}=\frac{(n+j+i)!\,(2j)!}{j!^2\,i!^2\,(j+i)!\,(n-j-i)!\,(j-i)!}.$$
+  Now use $(n+j+i)!=(n+j)!\,(n+j+1)_i$ and $(j+i)!=j!\,(j+1)_i$, and $\frac1{(n-j-i)!}=\frac{(-1)^i(j-n)_i}{(n-j)!}$ and $\frac1{(j-i)!}=\frac{(-1)^i(-j)_i}{j!}$. The last two hold for all $i\ge0$ with the convention for negative factorials.
+
+  *Step 3.* For $0\le j\le n$ we have $\displaystyle\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k=\binom nj^2\binom{n+j}j^2$. Use (b) of [[comb.hypergeometric.saalschuetz]] with $m=j$, $a=n+j+1$, $b=j-n$ and $c=1$. Then $1+a+b-c-m=j+1$, as needed. We have $c-a-b=-2j$, and $(-2j)_j\ne0$. The sum over $i$ of the second factor in Step 2 is
+  $$\frac{(-n-j)_j\,(1+n-j)_j}{j!\,(-2j)_j}=\frac{(n+j)!}{n!}\cdot\frac{n!}{(n-j)!}\cdot\frac{j!}{j!\,(2j)!}=\frac{(n+j)!}{(n-j)!\,(2j)!},$$
+  because $(-n-j)_j=(-1)^j\frac{(n+j)!}{n!}$ and $(-2j)_j=(-1)^j\frac{(2j)!}{j!}$. Multiplied by the first factor in Step 2 this is $\frac{(n+j)!^2}{j!^4\,(n-j)!^2}=\binom nj^2\binom{n+j}j^2$.
+
+  *Step 4.* The identity holds. Insert Step 3 into Step 1. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.hypergeometric.strehl
+requires:
+- atom: comb.hypergeometric.franel
+  capability: apply
+  reason: Replace the cubes by a product with one free factor.
+- atom: comb.hypergeometric.saalschuetz
+  capability: apply
+  reason: Carry out the inner sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The right side is $\displaystyle\sum_{j=0}^n\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k$.
+  title: Another inner sum
+- id: s2
+  output: For $0\le j\le n$ the terms of the inner sum are, up to a common factor, the terms of a hypergeometric
+    series.
+  title: The parameters of the series
+- id: s3
+  output: For $0\le j\le n$ we have $\displaystyle\sum_{k=j}^n\binom nk\binom{n+k}k\binom kj^2\binom{2j}k=\binom
+    nj^2\binom{n+j}j^2$.
+  title: The value
+  after:
+  - s2
+- id: s4
+  output: The identity holds.
+  title: The identity
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Hypergeometric/Strehl.lean
+  declaration: Arche.Lessons.Hypergeometric.Strehl.strehl
+  scope: 'The identity for all n ≥ 0, as an equation of natural numbers. As in the text: the certificate of comb.hypergeometric.franel
+    is inserted and the sums are exchanged; the inner term is written with rising products (including the case i
+    > n-j, where both sides are 0); the inner sum is the certified part (b) of comb.hypergeometric.saalschuetz with
+    m = j, a = n+j+1, b = j-n, c = 1.'

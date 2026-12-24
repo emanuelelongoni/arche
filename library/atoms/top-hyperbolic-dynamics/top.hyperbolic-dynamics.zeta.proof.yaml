@@ -1,0 +1,53 @@
+id: top.hyperbolic-dynamics.zeta.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Closed paths and eigenvalues
+gist: Periodic sequences are closed paths in a graph, and the trace is the sum of the powers of the eigenvalues.
+body: |-
+  *The idea*
+
+  Consider the graph with the vertices $1,\ldots,r$ and an arrow from $i$ to $j$ if $M_{ij}=1$. The sequences in $X_M$ are the paths in this graph that are infinite in both directions.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A sequence $x$ with $\sigma^k(x)=x$ is determined by $x_0,\ldots,x_{k-1}$, and these can be any symbols with $M_{x_0,x_1}M_{x_1,x_2}\cdots M_{x_{k-1},x_0}=1$. All other products of this form are $0$. The sum of these products over all $x_0,\ldots,x_{k-1}$ is $\operatorname{tr}(M^k)$.
+
+  *Step 2.* Part (b) holds. Let $\mu_1,\ldots,\mu_r$ be the complex eigenvalues of $M$ with their multiplicities. As $M$ is similar to a triangular matrix with these numbers on the diagonal, $\operatorname{tr}(M^k)=\sum_i\mu_i^k$ and $\det(I-zM)=\prod_i(1-z\mu_i)$. For each $i$ we have $\exp\bigl(\sum_{k\ge1}\frac{\mu_i^k}kz^k\bigr)=\frac1{1-\mu_iz}$, because the sum is $-\log(1-\mu_iz)$. Multiply these equations. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.zeta
+requires:
+- atom: top.hyperbolic-dynamics.zeta
+  capability: read
+  reason: Know the two claims.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Closed paths
+- id: s2
+  output: Part (b) holds.
+  title: The exponential of the logarithm
+  after:
+  - s1
+hypotheses:
+- hypothesis: The entries of $M$ are $0$ and $1$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/HyperbolicDynamics/Zeta.lean
+  declaration: Arche.Lessons.HyperbolicDynamics.Zeta.zeta
+  scope: Both parts for every matrix with entries 0 and 1. Part (a) expands the trace as the sum of the products
+    along all closed words and matches these with the periodic two-sided sequences. Part (b) is an identity of formal
+    power series over the complex numbers with Mathlib's exponential series and det(I - zM) taken in the power series
+    ring; the equation for one eigenvalue is proved to be exp(sum) times (1 - μz) = 1 and these are multiplied.
+    The facts about eigenvalues (trace of a power, factorisation of the determinant) and the logarithm of 1 - μz
+    come from TauCeti. The determinant of the golden mean shift is a separate theorem; the remark on other closed
+    sets of sequences is not formalised.

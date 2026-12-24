@@ -1,0 +1,84 @@
+id: fld.inverse-galois.casus.proof
+kind: proof
+cluster: fld-inverse-galois
+status: draft
+title: A real cube root would bring the complex ones with it
+gist: The first radical that produces a root generates a Galois extension of degree three, and such a field would
+  contain cube roots that are not real.
+body: |-
+  *The argument*
+
+  *Step 1.* Let $F\subseteq\mathbb R$ be a field, $q$ a prime, and $a$ a real number with $a\notin F$ and $c=a^q\in F$; then $x^q-c$ is irreducible over $F$, and $[F(a):F]=q$. Let $g$ be a factor of $x^q-c$ over $F$ with the leading coefficient $1$ and the degree $k$, where $1\le k<q$. The complex roots of $x^q-c$ all have the absolute value $|a|$. So the last coefficient of $g$ has the absolute value $|a|^k$, and $|a|^k\in F$. Also $|a|^q=|c|\in F$. There are integers $r,s$ with $rk+sq=1$. As $a\ne0$, we get $|a|=(|a|^k)^r(|a|^q)^s\in F$, and so $a\in F$, a contradiction.
+
+  *Step 2.* If a root of $f$ lies in $K_m$, there is a chain of fields $F_0\subseteq F_1\subseteq\cdots\subseteq F_l\subseteq\mathbb R$ such that $f$ is irreducible over $F_0$, the discriminant $D$ of $f$ is a square in $F_0$, a root of $f$ lies in $F_l$, and $F_j=F_{j-1}(b_j)$ with $b_j^{q_j}\in F_{j-1}$ for some primes $q_j$. We may assume that the leading coefficient of $f$ is $1$. As the three roots are real and different, $D$ is the square of a real number $\delta\ne0$. Let $F_0=K(\delta)$. Its degree over $K$ is $1$ or $2$. A root of $f$ has the degree $3$ over $K$, so it is not in $F_0$, and $f$ is irreducible over $F_0$. Consider the fields $K_i(\delta)$. They are contained in $\mathbb R$, and $K_i(\delta)=K_{i-1}(\delta)(a_i)$. If $n_i=q_1q_2\cdots q_h$ with primes $q_1,\ldots,q_h$, one adjoins one after the other the numbers $a_i^{n_i/q_1}$, $a_i^{n_i/(q_1q_2)}$, and so on up to $a_i$. If $n_i=1$, the two fields are equal and nothing is adjoined.
+
+  *Step 3.* No root of $f$ lies in $K_m$. Suppose that one does, and take a chain as in the second step. Let $j$ be the smallest index such that $f$ has a root $\alpha$ in $F_j$. Then $j\ge1$. Let $F=F_{j-1}$, $a=b_j$ and $q=q_j$. As $f$ has degree $3$ and no root in $F$, it is irreducible over $F$. In particular $F(a)\ne F$. By the first step $[F(a):F]=q$. The degree $[F(\alpha):F]=3$ divides $q$. So $q=3$ and $F(a)=F(\alpha)$. As $D$ is a square in $F$, the group of $f$ over $F$ has the order $3$ by [[fld.galois.cubic]]. So $F(\alpha)$ is the splitting field of $f$ over $F$, and it is a Galois extension of $F$. The minimal polynomial of $a$ over $F$ is $x^3-a^3$. By [[fld.galois.equivalent]] all its roots lie in $F(a)$. One of them is $a\cdot e^{2\pi i/3}$, and it is not real, because $a\ne0$. But $F(a)$ is contained in $\mathbb R$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The theorem applies to $x^3-3x+1$ over $\mathbb Q$, which has the roots $2\cos40^\circ$, $2\cos80^\circ$ and $2\cos160^\circ$ by [[fld.galois.eg-cubics]]. Cardano's formula expresses them by cube roots of complex numbers that are not real. By the theorem this cannot be avoided. For a cubic with only one real root, such as $x^3-2$, the theorem does not hold.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.inverse-galois.casus
+requires:
+- atom: fld.galois.cubic
+  capability: apply
+  reason: Show that one root generates the others once the discriminant is a square.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: Know that a Galois extension contains all roots of a minimal polynomial.
+- atom: fld.galois.eg-cubics
+  capability: read
+  reason: Know a cubic with three real roots, for the remark.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $F\subseteq\mathbb R$ be a field, $q$ a prime, and $a$ a real number with $a\notin F$ and $c=a^q\in
+    F$; then $x^q-c$ is irreducible over $F$, and $[F(a):F]=q$.
+  title: Real roots of prime degree
+- id: s2
+  output: If a root of $f$ lies in $K_m$, there is a chain of fields $F_0\subseteq F_1\subseteq\cdots\subseteq F_l\subseteq\mathbb
+    R$ such that $f$ is irreducible over $F_0$, the discriminant $D$ of $f$ is a square in $F_0$, a root of $f$
+    lies in $F_l$, and $F_j=F_{j-1}(b_j)$ with $b_j^{q_j}\in F_{j-1}$ for some primes $q_j$.
+  title: A better chain
+- id: s3
+  output: No root of $f$ lies in $K_m$.
+  title: The first radical that helps
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: All fields are contained in $\mathbb R$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Each field is generated over the one before by a root of one of its elements
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f$ is irreducible over $K$
+  used_in:
+  - s2
+  - s3
+- hypothesis: $f$ has three real roots
+  used_in:
+  - s2
+  note: This makes the square root of the discriminant real.
+lean:
+  path: lean/Arche/Lessons/InverseGalois/Casus.lean
+  declaration: Arche.Lessons.InverseGalois.Casus.casus
+  scope: 'The full statement: K is a subfield of ℝ, f an irreducible cubic over K with three real roots (counted
+    with multiplicity; the proof shows that they are different), and F 0 = K, …, F m a chain of subfields of ℝ,
+    each generated over the one before by a number with some power, of arbitrary exponent n ≥ 1, in it; then f has
+    no root in F m. The three steps are followed: x^q − c is irreducible by the absolute value of its roots and
+    Bézout (real_root); the root δ of the discriminant is adjoined to every field and each exponent is split into
+    primes (better_chain); and at the first radical that would produce a root q = 3, the extension is Galois by
+    the certificate of fld.galois.cubic, and it would contain a cube root that is not real. The smallest index of
+    the text appears as an induction along the chain. The remarks are not formalised.'

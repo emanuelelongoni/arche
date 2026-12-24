@@ -16,9 +16,9 @@ body: |-
 
   *Step 2.* Two countable models of the same case are isomorphic. The elements smaller than $c_0$ and those between $c_n$ and $c_{n+1}$ form nonempty countable dense orders without ends. The same is true for $E$ in the third case, and in the second case for $E$ without its least element. By [[logic.models.dense-orders]] the pieces of the two models are isomorphic. Put the isomorphisms together.
 
-  *Step 3.* $T$ is complete. Let $\sigma$ be a sentence. It contains only finitely many constants $c_0,\ldots,c_m$. The restrictions of all three models to the language with $<,c_0,\ldots,c_m$ are isomorphic, by the same argument with finitely many pieces. So $\sigma$ is true in all three or in none. Every model of $T$ has a countable elementary substructure.
+  *Step 3.* $T$ is complete. Let $\sigma$ be a sentence. It contains only finitely many constants $c_0,\ldots,c_m$. The restrictions of all three models to the language with $<,c_0,\ldots,c_m$ are isomorphic, by the same argument with finitely many pieces. So $\sigma$ is true in all three or in none. By [[logic.models.lowenheim-skolem]] every model of $T$ has a countable elementary substructure.
 
-  *Step 4.* The third model is $\omega$-saturated, and the others are not. In the first model the type $\{x>c_n:n\in\mathbb N\}$ is not realised. In the second model with the least element $e$ of $E$ the type $\{c_n<x:n\in\mathbb N\}\cup\{x<e\}$ over $\{e\}$ is not realised. Let $M$ be the third model, $a_1<\cdots<a_k$ in it, and $q$ a complete $1$-type over these elements. Realise $q$ by $b$ in a countable elementary extension $N$ of $M$. In $N$ there may be a least element above all $c_n$; it would not be in $M$. Replace $N$, if necessary, by a countable elementary extension that contains an element above all $c_n$ and below this one, and so on, and take the union of the sequence. So we may assume that $N$ is of the third case. The position of $b$ relative to all $c_n$ and all $a_i$ is that of some $b'\in M$: $b$ is one of these elements, or it lies in an interval between two neighbouring ones, or above or below all of them, or above all $c_n$ and below the least $a_i$ in $E$, or in $E$ if there is no $a_i$ in it. In each case the corresponding part of $M$ is not empty. Cutting both orders at the $c_n$, the $a_i$ and at $b$ or $b'$, one gets an isomorphism $N\to M$ with $c_n\mapsto c_n$, $a_i\mapsto a_i$ and $b\mapsto b'$. So $b'$ realises $q$. $\blacksquare$
+  *Step 4.* The third model is $\omega$-saturated, and the others are not. In the first model the type $\{x>c_n:n\in\mathbb N\}$ is not realised. In the second model with the least element $e$ of $E$ the type $\{c_n<x:n\in\mathbb N\}\cup\{x<e\}$ over $\{e\}$ is not realised. Let $M$ be the third model, $a_1<\cdots<a_k$ in it, and $q$ a complete $1$-type over these elements. By (c) of [[logic.types.type]] and [[logic.models.lowenheim-skolem]] $q$ is realised by some $b$ in a countable elementary extension $N$ of $M$. In $N$ there may be a least element above all $c_n$; it would not be in $M$. Replace $N$, if necessary, by a countable elementary extension that contains an element above all $c_n$ and below this one, and so on, and take the union of the sequence. So we may assume that $N$ is of the third case. The position of $b$ relative to all $c_n$ and all $a_i$ is that of some $b'\in M$: $b$ is one of these elements, or it lies in an interval between two neighbouring ones, or above or below all of them, or above all $c_n$ and below the least $a_i$ in $E$, or in $E$ if there is no $a_i$ in it. In each case the corresponding part of $M$ is not empty. Cutting both orders at the $c_n$, the $a_i$ and at $b$ or $b'$, one gets an isomorphism $N\to M$ with $c_n\mapsto c_n$, $a_i\mapsto a_i$ and $b\mapsto b'$. So $b'$ realises $q$. $\blacksquare$
 
   *Remarks*
 
@@ -29,6 +29,12 @@ source:
 references: []
 solves: x.logic.types.three-models
 requires:
+- atom: logic.types.type
+  capability: apply
+  reason: Realise a type in an elementary extension.
+- atom: logic.models.lowenheim-skolem
+  capability: apply
+  reason: Pass to countable models.
 - atom: logic.models.dense-orders
   capability: apply
   reason: Construct isomorphisms piece by piece.
@@ -58,3 +64,14 @@ steps:
   title: Saturation
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/ThreeModels.lean
+  declaration: Arche.Lessons.TypesOfModels.ThreeModels.solution
+  scope: 'The theory is complete and has, up to isomorphism, exactly three countable models: with no element above
+    all constants, with a least one, and with such elements but no least one; only the third is omega-saturated.
+    The three examples are the rationals with the names of the prose (the last with limit the square root of 2).
+    As in the prose, countable models are cut at the names and the pieces, dense orders without ends, are matched
+    and glued (Gluing.lean); with finitely many names this gives completeness (NamedOrders.lean); a type over a
+    tuple is realised in a countable elementary extension, which a chain turns into one of the third kind, and its
+    position is copied into the model. That countable dense orders without ends are isomorphic is taken from Mathlib.
+    The remarks on n models and on Vaught''s theorem are not formalised.'

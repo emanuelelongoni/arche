@@ -50,3 +50,10 @@ steps:
   title: Primes
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/SieveMethods/Legendre.lean
+  declaration: Arche.Lessons.SieveMethods.Legendre.legendre
+  scope: All three parts. The weight is a real function on a finite set of natural numbers, and P is squarefree;
+    parts (a) and (b) are identities, so the bounds on w, X and g are not needed. The proof detects common divisors
+    with the Möbius function, exchanges the sums, expands the product over the primes, and for (c) bounds the reciprocal
+    product from below by the harmonic sum through Mathlib's Euler product over smooth numbers.

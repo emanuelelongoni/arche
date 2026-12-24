@@ -1,0 +1,29 @@
+{
+  "path": "library/evidence/replays/grp.linear.euler-rotation-theorem.sage.py",
+  "sha256": "10b87e4378106ae477d92440b4b005fc61c451f1ed59c7789721f2295a4cf2c6",
+  "exit": 0,
+  "output_lines": 9,
+  "executed": true,
+  "command": "mkdir -p build/dot_sage && DOT_SAGE=build/dot_sage timeout 600 sage -python library/evidence/replays/grp.linear.euler-rotation-theorem.sage.py",
+  "version": "Sage 10.10",
+  "failures": 0,
+  "atoms": [
+    "grp.linear.fixed-vectors-of-orthogonal-matrices",
+    "grp.linear.rotation-about-a-fixed-unit-vector",
+    "grp.linear.euler-rotation-theorem",
+    "grp.linear.false-special-orthogonal-matrices-fix-a-vector",
+    "grp.linear.false-special-orthogonal-matrices-fix-a-vector.witness"
+  ],
+  "scope": "Exact samples over QQ only. All signed permutations in dimensions 1 through 5 for the three kernel implications and even-dimensional determinant-one counts. For all 24 determinant-one signed permutations in dimension 3 and all 125 transforms (I-S)(I+S)^(-1) of skew matrices with upper entries in {-2,-1,0,1,2}, checks SO(3), a fixed vector, fixed line off identity, invariant perpendicular plane and its block determinant, trace and trace bound in an orthogonal, possibly non-unit basis. Checks -I in dimensions 2 and 4, the quarter turn J and diag(J,J) for special orthogonality and trivial fixed space. The general statements and angle claims are not tested.",
+  "output": [
+    "Sage 10.10",
+    "n=1: 2 signed permutations",
+    "n=2: 8 signed permutations, det +1 without eigenvalue 1: 3",
+    "n=3: 48 signed permutations",
+    "n=4: 384 signed permutations, det +1 without eigenvalue 1: 105",
+    "n=5: 3840 signed permutations",
+    "SO(3): 24 signed permutations passed",
+    "SO(3): 125 Cayley transforms passed",
+    "SO(2) and SO(4): -I in both dimensions, J and diag(J,J) fix only zero"
+  ]
+}

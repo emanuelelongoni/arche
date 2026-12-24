@@ -1,0 +1,41 @@
+id: prob.ising.model
+kind: definition
+cluster: prob-ising
+status: draft
+title: Spins on a finite set
+gist: Each configuration of signs gets a weight that depends on the interactions, and all averages are taken with
+  these weights. Pair couplings that are not negative favour agreement.
+body: |-
+  Let $V$ be a finite set. A *configuration* is a function $\sigma:V\to\{1,-1\}$. Its value $\sigma_x$ is the *spin* at $x$. For $A\subseteq V$ let $\sigma^A$ be the product of the spins $\sigma_x$ with $x\in A$, so $\sigma^\varnothing=1$.
+
+  An *interaction* is a family $J$ of real numbers $J_A$, one for each nonempty $A\subseteq V$. It gives each configuration the *weight*
+  $$w(\sigma)=\exp\Bigl(\sum_AJ_A\sigma^A\Bigr)>0.$$
+  The sum $Z=\sum_\sigma w(\sigma)$ is the *partition function*. The numbers $w(\sigma)/Z$ are probabilities. The expectation of a function $f$ of the configuration is
+  $$\langle f\rangle=\frac1Z\sum_\sigma f(\sigma)w(\sigma).$$
+
+  *The Ising model*
+
+  In the *Ising model* $J_A=0$ if $A$ has more than two points. We write $J_{xy}=J_{yx}$ for the *coupling* $J_{\{x,y\}}$ of two different points and $h_x$ for the *field* $J_{\{x\}}$. The model is *ferromagnetic* if all couplings are at least $0$. Then agreement of two spins is favoured.
+
+  For a finite graph, an *inverse temperature* $\beta\ge0$ and a number $h$ one takes $J_{xy}=\beta$ for each edge $xy$, $J_{xy}=0$ for all other pairs, and $h_x=\beta h$. A small $\beta$ means a high temperature. *Zero field* means $h=0$. In zero field $w(-\sigma)=w(\sigma)$, so $\langle\sigma_x\rangle=0$ for all $x$.
+
+  *Boundary conditions*
+
+  Let $d\ge1$. Two points of $\mathbb Z^d$ are *neighbours* if their distance is $1$. Let $\Lambda\subset\mathbb Z^d$ be finite, and let $\eta$ assign a sign to each point of $\mathbb Z^d$. The *boundary condition* $\eta$ fixes the spins outside $\Lambda$. This is the model on $\Lambda$ with $J_{xy}=\beta$ for neighbours $x,y\in\Lambda$, no other couplings, and the fields
+  $$h_x=\beta\sum_{y\notin\Lambda,\ y\text{ neighbour of }x}\eta_y.$$
+  Its averages are written $\langle f\rangle^\eta_{\Lambda,\beta}$. Only the values of $\eta$ outside $\Lambda$ matter. If $\eta$ is $1$ everywhere, we write $\langle f\rangle^+_{\Lambda,\beta}$ and speak of *plus* boundary conditions. If $\eta$ is $-1$ everywhere, we write $\langle f\rangle^-_{\Lambda,\beta}$. With plus boundary conditions $h_x=\beta k_x$, where $k_x$ is the number of neighbours of $x$ outside $\Lambda$.
+
+  A *box* in $\mathbb Z^d$ is a product of $d$ finite nonempty intervals of integers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: The normalised weights form a finite probability space.
+parts:
+- id: the-ising-model
+  title: The Ising model
+- id: boundary-conditions
+  title: Boundary conditions

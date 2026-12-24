@@ -1,0 +1,34 @@
+id: cat.abelian.elements
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Chasing generalised elements
+gist: In an abelian category a morphism into X serves as an element of X, and a preimage exists after passing to
+  an epimorphism onto the source.
+body: |-
+  Let $\mathcal A$ be an abelian category. As in [[cat.points.generalised]], a *generalised element* of $X$ is a morphism $x:T\to X$ from any object $T$. Its image under $f:X\to Y$ is $fx$. A *refinement* of $x$ is $xp$ with an epimorphism $p:S\to T$.
+
+  (a) Two morphisms $f:X\to Z$ and $g:Y\to Z$ have a pullback, and two morphisms with a common source have a pushout. If $f$ is an epimorphism and $P$ with $p:P\to X$ and $q:P\to Y$ is a pullback of $f$ and $g$, then $q$ is an epimorphism. In a pushout square, a morphism opposite to a monomorphism is a monomorphism.
+
+  (b) A morphism $f:X\to Y$ is a monomorphism if and only if $fx=0$ implies $x=0$ for all generalised elements $x$ of $X$. It is an epimorphism if and only if for each $y:T\to Y$ there are an epimorphism $p:S\to T$ and $x:S\to X$ with $fx=yp$.
+
+  (c) A sequence $A\xrightarrow{f}B\xrightarrow{g}C$ is exact if and only if $gf=0$ and for each $b:T\to B$ with $gb=0$ there are an epimorphism $p:S\to T$ and $a:S\to A$ with $fa=bp$.
+
+  (d) Let $q:X\to Q$ be an epimorphism and $h:X\to Y$ a morphism such that $qx=0$ implies $hx=0$ for all generalised elements $x$ of $X$. Then there is exactly one $\bar h:Q\to Y$ with $\bar hq=h$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Use kernels, cokernels, images and exactness.
+- atom: cat.points.generalised
+  capability: state
+  reason: Know arrows into an object as its generalised elements.
+- atom: cat.pullback.corner
+  capability: state
+  reason: Know pullbacks.
+- atom: cat.pushouts.pushout
+  capability: state
+  reason: Know pushouts.

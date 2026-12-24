@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* The zeros of $f=\wp'-A\wp-B$ are, up to equivalence, $u$, $v$ and $w=-u-v$, with orders. The only pole of $f$ in a parallelogram is $0$, and it has the order $3$. So by [[ana.elliptic.liouville]] $f$ has three zeros, and their sum is in $\Lambda$. Two of them are $u$ and $v$.
 
-  *Step 2.* The formula holds. Suppose first that $\wp(w)$ is different from $\wp(u)$ and $\wp(v)$. At the three zeros $\wp'=A\wp+B$. By [[ana.elliptic.equation]] $\wp(u),\wp(v),\wp(w)$ are the roots of $4x^3-g_2x-g_3-(Ax+B)^2$. The sum of the roots is $\frac{A^2}4$. As $\wp(w)=\wp(u+v)$, this is the formula. For fixed $v$ the condition excludes only $u$ with $2u+v\in\Lambda$ or $u+2v\in\Lambda$. These are isolated points, and both sides are continuous there. If $v$ itself is such that $\wp(w)=\wp(v)$ for all $u$, one would have $u\in\Lambda$ or $u+2v\in\Lambda$ for all $u$, which is false. $\blacksquare$
+  *Step 2.* The formula holds. Suppose first that $\wp(w)$ is different from $\wp(u)$ and $\wp(v)$. At the three zeros $\wp'=A\wp+B$. By [[ana.elliptic.equation]] $\wp(u),\wp(v),\wp(w)$ are the roots of $4x^3-g_2x-g_3-(Ax+B)^2$. The sum of the roots is $\frac{A^2}4$. As $\wp(w)=\wp(u+v)$, this is the formula. For fixed $v$ the condition excludes only $u$ with $2u+v\in\Lambda$ or $u+2v\in\Lambda$. For $\wp(w)=\wp(u)$ means that $w$ is equivalent to $u$ or to $-u$, and the second would give $v\in\Lambda$; the same holds with $u$ and $v$ exchanged. The excluded points are isolated, and both sides of the formula are continuous functions of $u$ there. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -42,3 +42,11 @@ steps:
   title: The sum of the roots
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/AdditionLine.lean
+  declaration: Arche.Lessons.Elliptic.AdditionLine.addition
+  scope: The formula for all u, v with u, v, u+v, u-v outside the lattice. As in the text, the zeros of ℘'-A℘-B
+    with their orders are shown to be u, v, -u-v (thirdPoint), the three values are roots of the cubic and are added
+    by a hand calculation in place of a citation of Vieta (generic), and the parameters with 2u+v or u+2v in the
+    lattice follow by continuity in u. The number and the sum of the zeros (Liouville) come from TauCeti, the differential
+    equation from Mathlib.

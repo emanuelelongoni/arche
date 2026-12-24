@@ -1,0 +1,27 @@
+id: top.hyperbolic-dynamics.shadowing
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: The shadowing theorem
+gist: A computed orbit with a small error in each step lies near a true orbit for all times.
+body: |-
+  Let $A$ be a hyperbolic matrix and $|\cdot|$ an adapted norm on $\mathbb R^n$ with the factor $\lambda$. Let $\varphi:\mathbb R^n\to\mathbb R^n$ satisfy $|\varphi(x)-\varphi(y)|\le\varepsilon|x-y|$ for all $x,y$, where $\varepsilon\ge0$ and $\lambda+\varepsilon<1$, and let $f=A+\varphi$. Let $\delta\ge0$, and let $(x_k)_{k\in\mathbb Z}$ be points with
+  $$|x_{k+1}-f(x_k)|\le\delta\qquad\text{for all }k\in\mathbb Z.$$
+
+  (a) There is exactly one sequence $(y_k)_{k\in\mathbb Z}$ with $y_{k+1}=f(y_k)$ for all $k$ for which $|y_k-x_k|$ is bounded. It satisfies $|y_k-x_k|\le\frac\delta{1-\lambda-\varepsilon}$ for all $k$.
+
+  (b) Let $A$ have integer entries and the determinant $1$ or $-1$, and let $f_A$ be the map $x\mapsto Ax$ of the torus $\mathbb R^n/\mathbb Z^n$. Let $(p_k)_{k\in\mathbb Z}$ be points of the torus such that for each $k$ the point $p_{k+1}$ has a distance of at most $\delta$ from $f_A(p_k)$. Then there is a point $q$ of the torus such that for all $k\in\mathbb Z$ the distance of $f_A^k(q)$ from $p_k$ is at most $\frac\delta{1-\lambda}$.
+
+  The distance of two points of the torus is the least value of $|x-y|$ for points $x,y\in\mathbb R^n$ that represent them.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.splitting
+  capability: read
+  reason: Know adapted norms.
+relations:
+- relation: same-idea-as
+  target: top.hyperbolic-dynamics.stable
+  reason: Again a whole orbit is found as a fixed point in a space of sequences.

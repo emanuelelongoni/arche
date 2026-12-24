@@ -1,0 +1,30 @@
+id: top.circle-maps.arnold
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Arnold's tongues
+gist: If the factor b of the sine term is fixed with 0 < b ≤ 1, every rational rotation number belongs to a whole
+  interval of parameters a, and every irrational one to a single parameter.
+body: |-
+  For real $a$ and $b\ge0$ let
+  $$F_{a,b}(x)=x+a+\frac b{2\pi}\sin2\pi x.$$
+
+  (a) $F_{a,b}$ is strictly increasing if and only if $b\le1$. So for $0\le b\le1$ it is a lift. Let $\rho_b(a)$ be its rotation number.
+
+  (b) Let $0\le b\le1$. The function $\rho_b$ is continuous and nondecreasing, $\rho_b(a+1)=\rho_b(a)+1$, and $\rho_b$ takes every real value.
+
+  (c) Let $0\le b\le1$. For irrational $\alpha$ there is exactly one $a$ with $\rho_b(a)=\alpha$.
+
+  (d) Let $0<b\le1$. For every rational number $r$ the set of all $a$ with $\rho_b(a)=r$ is an interval $[a_-,a_+]$ with $a_-<a_+$.
+
+  (e) Let $0\le b\le1$. Then $\rho_b(a)=0$ if and only if $|a|\le\frac b{2\pi}$.
+
+  For fixed $r$ the intervals in (d) for all $b$ together form a region in the plane of the pairs $(a,b)$, which is called a *tongue*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.continuity
+  capability: read
+  reason: Know how the rotation number depends on the map.

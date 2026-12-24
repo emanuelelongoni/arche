@@ -1,0 +1,41 @@
+id: top.circle-maps.false-degree.witness
+kind: witness
+cluster: top-circle-maps
+status: draft
+title: A fixed point that attracts
+gist: If the derivative at a fixed point is less than one, a whole interval of points runs into it, and the doubling
+  map has no such interval.
+body: |-
+  Let $F(x)=2x-\frac3{4\pi}\sin2\pi x$. Then $F(x+1)=F(x)+2$ and $F'(x)=2-\frac32\cos2\pi x\ge\frac12$, so $F$ satisfies the assumptions.
+
+  We have $F(0)=0$ and $F'(0)=\frac12$. So there is $\varepsilon$ with $0<\varepsilon<\frac12$ and $0<F(x)\le\frac34x$ for $0<x\le\varepsilon$. Hence $F^n(x)\to0$ for all these $x$.
+
+  Suppose that there is a homeomorphism $\varphi$ of the circle with $\varphi(f(x))=2\varphi(x)$. Then $\varphi(0)=2\varphi(0)$, so $\varphi(0)=0$. Let $U$ be the image under $\varphi$ of the open arc of $(0,\varepsilon)$. This is a nonempty open set that does not contain $0$, and $2^ny\to0$ for every $y\in U$. By [[top.dynamics.doubling]] (a) there is a periodic point $y\in U$ of the doubling map. The points $2^ny$ take the value $y\ne0$ infinitely often. So they do not tend to $0$, a contradiction.
+
+  *What is true*
+
+  By [[top.circle-maps.degree]] the doubling map is always a factor of $f$, and the claim holds for expanding maps.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.circle-maps.false-degree
+requires:
+- atom: top.dynamics.doubling
+  capability: apply
+  reason: Know that the periodic points of the doubling map are dense.
+- atom: top.circle-maps.degree
+  capability: read
+  reason: Know what is true.
+parts:
+- id: what-is-true
+  title: What is true
+lean:
+  path: lean/Arche/Lessons/CircleMaps/FalseDegree.lean
+  declaration: Arche.Lessons.CircleMaps.FalseDegree.falseDegree
+  scope: 'The negation of the claim: it is not true that for every continuous strictly increasing F with F(x+1)
+    = F(x)+2 and the map f of ℝ/ℤ that F gives there is a homeomorphism φ of ℝ/ℤ with φ(f(x)) = 2φ(x). As in the
+    prose, with F(x) = 2x-(3/(4π))sin 2πx: F'' ≥ 1/2, 0 < F(x) ≤ 3x/4 on (0,ε] from F''(0) = 1/2, F^n(x) → 0 there,
+    the open set U = φ((0,ε)) without 0, and a periodic point of the doubling map in U by the certified density
+    theorem. The paragraph "What is true" only cites the theorem on expanding maps, which is certified in Degree.lean,
+    and is not repeated.'

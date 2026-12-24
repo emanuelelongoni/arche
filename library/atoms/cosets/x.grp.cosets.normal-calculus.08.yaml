@@ -14,3 +14,10 @@ task:
   marking: judged
   form: prove
 references: []
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of N and M makes their elements commute, which gives the product rule.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The hypothesis is NM = G.

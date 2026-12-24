@@ -1,0 +1,26 @@
+id: fld.inverse-galois.affine-group
+kind: statement
+cluster: fld-inverse-galois
+status: draft
+title: Solvable transitive groups of permutations of a prime number of points
+gist: A transitive solvable group of this kind consists of maps of the form ax + b, and this can be seen from the
+  fixed points of its elements.
+body: |-
+  Let $p$ be a prime, let $X$ be a set with $p$ elements, and let $G$ be a transitive group of permutations of $X$. The following are equivalent.
+
+  (a) $G$ is solvable.
+
+  (b) The elements of $X$ can be numbered by the elements of $\mathbb F_p$ in such a way that each $g\in G$ has the form $x\mapsto ax+b$ with $a,b\in\mathbb F_p$ and $a\ne0$.
+
+  (c) Only the identity in $G$ fixes two different elements of $X$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.solvable.solvable-group
+  capability: read
+  reason: Know solvable groups.
+- atom: grp.actions.transitive-action
+  capability: read
+  reason: Know transitive groups of permutations.

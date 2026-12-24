@@ -7,7 +7,7 @@ gist: Split each module into cycles and a copy of the boundaries, and compute th
 body: |-
   *The idea*
 
-  Submodules of free modules over a principal ideal domain are free. So the modules $Z_n$ of cycles and $B_n$ of boundaries are free.
+  Submodules of free modules over a principal ideal domain are free. This holds for free modules of any rank, finite or infinite, and we quote it without proof. So the modules $Z_n$ of cycles and $B_n$ of boundaries are free.
 
   *The argument*
 
@@ -38,3 +38,13 @@ steps:
   title: The two ends
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Homological/Coefficients.lean
+  declaration: Arche.Lessons.Homological.Coefficients.certificate
+  scope: For a complex of free modules of any rank over a principal ideal domain, any module N and each n≥0 the
+    exact sequence 0→H_n(C)⊗N→H_n(C⊗N)→Tor_1(H_{n-1}(C),N)→0, where the first map sends [z]⊗y to [z⊗y] and Tor_1
+    is computed by any projective resolution; for n=0 the module H_{-1}(C) is any zero module. As in the prose,
+    the split sequences Z→C→B are tensored with N, the certificate of mod.exact.long.proof gives the long exact
+    sequence, its connecting map is identified with the inclusion of B in Z, and the two ends are computed as a
+    cokernel and as Tor_1 of the free resolution 0→B→Z→H→0. That submodules of free modules of arbitrary rank are
+    free is taken from TauCeti, as the prose takes it as known.

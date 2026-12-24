@@ -1,0 +1,24 @@
+id: x.ana.wavelets.three-vectors
+kind: problem
+cluster: ana-wavelets
+status: draft
+title: Three directions in the plane
+gist: Three numbers describe a vector in the plane with one number to spare.
+body: Let $e_1,e_2,e_3$ be three unit vectors in the plane $\mathbb R^2$ with $e_1+e_2+e_3=0$. Show that $\sum_i\langle
+  x,e_i\rangle^2=\frac32\|x\|^2$ for all $x$. Find all $(a_1,a_2,a_3)$ with $x=a_1e_1+a_2e_2+a_3e_3$, and among
+  them the one with the least sum of squares. One of the three numbers $\langle x,e_i\rangle$ gets lost. Can $x$
+  still be found?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.wavelets.frames
+  capability: read
+  reason: Know frames and dual frames.
+exercises:
+- atom: ana.wavelets.frames
+  capability: apply
+cue: named
+difficulty:
+- idea

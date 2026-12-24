@@ -42,3 +42,11 @@ steps:
   title: Many steps
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/OperatorSemigroups/RandomSteps.lean
+  declaration: Arche.Lessons.OperatorSemigroups.RandomSteps.random_steps
+  scope: 'Full statement for independent identically distributed real variables with mean 0 and E(X₁²) = 1 and every
+    bounded uniformly continuous f. Follows the two steps: the first order of the step operator depends on two moments,
+    g = f - f'''' for f = ½∫e^{-|x-y|}g(y)dy, n steps give the mean at x + √(2t)(X₁+…+X_n)/√n by independence, and
+    the certified Chernoff formula and heat semigroup give the limit for all t and x (theorem to_heat), then t =
+    ½, x = 0. Mathlib''s central limit theorem is not used.'

@@ -1,0 +1,37 @@
+id: ana.potential.regular
+kind: definition
+cluster: ana-potential
+status: draft
+title: Regular border points and barriers
+gist: A border point is regular if the generalised solution of Dirichlet's problem takes the prescribed values there.
+body: |-
+  Let $n\ge2$, and let $U\subset\mathbb R^n$ be open, bounded and not empty. For a function $f$ in $U$, a point $c\in\partial U$ and a number $M$ we write $\limsup_{x\to c}f(x)\le M$ if for each $\varepsilon>0$ we have $f\le M+\varepsilon$ in $U\cap W$ for some neighbourhood $W$ of $c$.
+
+  *The generalised solution*
+
+  Let $g:\partial U\to\mathbb R$ be continuous. Let $\mathcal S_g$ be the set of all continuous subharmonic functions $v:U\to\mathbb R$ with $\limsup_{x\to c}v(x)\le g(c)$ for all $c\in\partial U$. The function
+  $$H_g(x)=\sup\{v(x):v\in\mathcal S_g\}\qquad(x\in U)$$
+  is called *Perron's solution* for $g$. The point $b\in\partial U$ is *regular* if $H_g(x)\to g(b)$ for $x\to b$ and every continuous $g:\partial U\to\mathbb R$.
+
+  *Barriers*
+
+  A *barrier* for $U$ at $b$ is a continuous superharmonic function $w:U\to(0,\infty)$ with $w(x)\to0$ for $x\to b$ and
+  $$\inf\{w(x):x\in U,\ |x-b|\ge r\}>0\qquad\text{for all }r>0,$$
+  where the infimum of the empty set is $\infty$. This is a weaker condition than the one in [[ana.pde.perron]], because nothing is said about the values of $w$ at other border points.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.subharmonic
+  capability: read
+  reason: Know subharmonic and superharmonic functions.
+relations:
+- relation: generalises
+  target: ana.pde.perron
+  reason: There all border points have barriers that are continuous up to the border.
+parts:
+- id: the-generalised-solution
+  title: The generalised solution
+- id: barriers
+  title: Barriers

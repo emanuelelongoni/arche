@@ -1,0 +1,77 @@
+id: top.dimension.product.proof
+kind: proof
+cluster: top-dimension
+status: draft
+title: The boundary of a rectangle
+gist: The boundary of a product of two sets consists of two products in which one factor has become smaller.
+body: |-
+  *The idea*
+
+  A point of $X\times Y$ has small neighbourhoods $U\times V$. The boundary of such a set is a union of two products of a smaller total dimension.
+
+  *The argument*
+
+  *Step 1.* For open sets $U\subseteq X$ and $V\subseteq Y$ the boundary of $U\times V$ in $X\times Y$ is $(\partial U\times\overline V)\cup(\overline U\times\partial V)$. The closure of $U\times V$ is $\overline U\times\overline V$. A point $(x,y)$ of it is not in $U\times V$ if and only if $x\notin U$ or $y\notin V$.
+
+  *Step 2.* If $\dim X\le m$ and $\dim Y\le n$ with $m,n\ge0$, then $\dim(X\times Y)\le m+n$. We use induction on $m+n$. By [[top.dimension.inductive]] $X$ has a base of open sets $U$ with $\operatorname{ind}\partial U\le m-1$, and so $\dim\partial U\le m-1$. As $X$ is separable, it has a countable base [[top.base.equivalence]]. For each pair $O\subseteq O'$ of its members choose, if possible, one of the sets $U$ with $O\subseteq U\subseteq O'$. These sets form a countable base $U_1,U_2,\ldots$ of this kind. In the same way $Y$ has a countable base $V_1,V_2,\ldots$ with $\dim\partial V_j\le n-1$. Let $R$ be the union of the boundaries of all $U_i\times V_j$. By the first step $R$ is a union of the countably many sets $\partial U_i\times\overline{V_j}$ and $\overline{U_i}\times\partial V_j$, which are closed. If $m=0$, then $\partial U_i$ is empty. If $m\ge1$, then $\dim(\partial U_i\times\overline{V_j})\le m+n-1$ by induction, because $\dim\overline{V_j}\le n$ [[top.dimension.subspace]]. The same holds for the other sets. So $\dim R\le m+n-1$ by [[top.dimension.sum]]. In the complement $Z$ of $R$ the sets $(U_i\times V_j)\cap Z$ are open and closed and form a base. So $\dim Z\le0$ by [[top.dimension.zero]]. By [[top.dimension.subspace]] $\dim(X\times Y)\le(m+n-1)+0+1$.
+
+  *Step 3.* For $X=[0,1]^m$ and $Y=[0,1]^n$ we have $\dim(X\times Y)=m+n$. The space $X\times Y$ is homeomorphic to $[0,1]^{m+n}$. Use [[top.dimension.lebesgue]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dimension.product
+requires:
+- atom: top.dimension.product
+  capability: read
+  reason: Know the claim.
+- atom: top.dimension.inductive
+  capability: apply
+  reason: Change between coverings and boundaries.
+- atom: top.base.equivalence
+  capability: apply
+  reason: Get countable bases of the two factors.
+- atom: top.dimension.sum
+  capability: apply
+  reason: Combine countably many closed sets.
+- atom: top.dimension.subspace
+  capability: apply
+  reason: Bound the dimension of subsets and of a union.
+- atom: top.dimension.zero
+  capability: apply
+  reason: Recognise a set of dimension $0$ by clopen sets.
+- atom: top.dimension.lebesgue
+  capability: apply
+  reason: Know the dimension of cubes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For open sets $U\subseteq X$ and $V\subseteq Y$ the boundary of $U\times V$ in $X\times Y$ is $(\partial
+    U\times\overline V)\cup(\overline U\times\partial V)$.
+  title: The boundary of a product
+- id: s2
+  output: If $\dim X\le m$ and $\dim Y\le n$ with $m,n\ge0$, then $\dim(X\times Y)\le m+n$.
+  title: Induction
+  after:
+  - s1
+- id: s3
+  output: For $X=[0,1]^m$ and $Y=[0,1]^n$ we have $\dim(X\times Y)=m+n$.
+  title: Cubes
+hypotheses:
+- hypothesis: X and Y are separable
+  used_in:
+  - s2
+- hypothesis: dim X ≤ m and dim Y ≤ n
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/CoveringDimension/Product.lean
+  declaration: Arche.Lessons.CoveringDimension.Product.product
+  scope: 'For separable metric spaces with dim X <= m and dim Y <= n, m, n >= 0: dim (X x Y) <= m+n, for the maximum
+    metric; equality for the cubes [0,1]^m and [0,1]^n; and the product with an empty factor X is empty. The proof
+    is the induction on m+n of the prose, with the boundary of a product of open sets, countable bases with small
+    boundaries, and the sum theorem.'

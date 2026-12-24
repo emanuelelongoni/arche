@@ -1,0 +1,52 @@
+id: top.metrisation.kuratowski.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: Three uses of the triangle inequality
+gist: The triangle inequality bounds the difference of two distance functions, and one well chosen point shows that
+  the bound is reached.
+body: |-
+  *The idea*
+
+  Two distance functions $d(x,\cdot)$ and $d(x',\cdot)$ differ by at most $d(x,x')$. At the point $x'$ they differ by exactly this number.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the triangle inequality $|d(x,y)-d(x',y)|\le d(x,x')$ for all $y$. For $x'=a$ this shows that $i(x)$ is bounded. In general it shows $\|i(x)-i(x')\|\le d(x,x')$. For $y=x'$ the difference is $d(x,x')$.
+
+  *Step 2.* Part (b) holds. The bounds are those of Step 1. Let $\varepsilon>0$, and choose $n$ with $d(q_n,x')<\varepsilon$. Then $j(x)_n-j(x')_n=d(x,q_n)-d(x',q_n)\ge d(x,x')-2\varepsilon$. So the supremum is at least $d(x,x')$.
+
+  *Step 3.* Part (c) holds. Let $f=\lambda_1i(x_1)+\cdots+\lambda_ri(x_r)$ with $\lambda_k>0$ and $\sum_k\lambda_k=1$, and let $y_1,y_2,\ldots\in X$ with $\varepsilon_n=\|f-i(y_n)\|\to0$. For every $y\in X$ the terms $d(a,y)$ cancel, so
+  $$\Bigl|\sum_k\lambda_kd(x_k,y)-d(y_n,y)\Bigr|\le\varepsilon_n.$$
+  Take $y=y_n$. This gives $\lambda_1d(x_1,y_n)\le\varepsilon_n$. So $y_n\to x_1$, and by (a) $i(y_n)\to i(x_1)$. Hence $f=i(x_1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.kuratowski
+requires:
+- atom: top.metrisation.kuratowski
+  capability: read
+  reason: Work with the functions that are defined there.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All distances
+- id: s2
+  output: Part (b) holds.
+  title: Countably many distances
+- id: s3
+  output: Part (c) holds.
+  title: Convex combinations
+lean:
+  path: lean/Arche/Lessons/Metrisation/Kuratowski.lean
+  declaration: Arche.Lessons.Metrisation.Kuratowski.kuratowski
+  scope: 'Parts (a), (b) and (c). The bounded functions on X are the normed space of Mathlib with the supremum norm,
+    and (c) says that the intersection of the convex hull of i(X) with the closure of i(X) is i(X). The three steps
+    are those of the text: the value at x'', a point of the dense sequence near x'', and the value of the convex
+    combination at y_n itself.'

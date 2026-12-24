@@ -1,29 +1,40 @@
 id: dev.grp.actions.fixed-point-congruence.modulo-p.check-04
 development: dev.grp.actions.fixed-point-congruence.modulo-p
 about:
-  atom: grp.actions.fixed-point-congruence
-capability: state
-form: blanks
+  atom: tech.count-fixed-points-mod-p
+capability: select
+form: match
 question: |-
-  Complete the statement of the theorem of section 2, so that it is true as completed.
-blanks:
-  text: |-
-    Let $p$ be a prime, and let $G$ be a group whose order is {{1}}, acting on a finite set $X$. Then the number of points of $X$ fixed by every element of $G$ is congruent to $|X|$ modulo {{2}}, and every orbit has size {{3}}.
-  items:
-  - options: ["p^n for some n ≥ 0", "divisible by p", "not divisible by p"]
-    answer: 0
-  - options: ["p", "the order of G", "p^2"]
-    answer: 0
-  - options: ["p^t for some t with 0 ≤ t ≤ n", "1 or p", "1 or p^n"]
-    answer: 0
-explanation: |-
-  The order of $G$ is a power $p^n$ of the prime, the modulus is $p$, and the orbit sizes are powers $p^t$ with $0 \le t \le n$.
+  The three readings of the congruence have these premises, for a group of order a power of the prime $p$ acting on a finite set.
 
-  Each other option makes the statement false. *The order.* $S_3$, of order $6$, acts on the points $1, 2, 3$ with no fixed point, and $0 \not\equiv 3 \pmod 2$ although $2$ divides $6$. A group of order $3$ acts on its own three elements by left multiplication with no fixed point, and $0 \not\equiv 3 \pmod 2$ although $2$ does not divide $3$. *The modulus.* Let $C_4 = \langle g \rangle$, of order $2^2$, act on two points with $g$ exchanging them. No point is fixed, and $0 \not\equiv 2$ modulo $4$, which is both the order of the group and $p^2$. *The orbit sizes.* The same action has an orbit of size $2$, which is not $1$ and not $2^2$; and $C_4$ acting on its own four elements by left multiplication has an orbit of size $4$, which is not $1$ and not $2$.
+  - (a) The size of the set is known and is not a multiple of $p$.
+  - (b) The size of the set is a multiple of $p$, and one fixed point is known.
+  - (c) The fixed points are known.
+
+  In each situation below, say which reading has its premises met by what is given, or that none has.
+match:
+  left:
+  - "A group of order $125$ acts on a set of $625$ points. One point is known to be fixed by every element; whether any other is fixed is not known."
+  - "A group of order $7$ acts on a finite set whose size has not been found. Exactly three points are fixed by every element, and they have been found."
+  - "A group of order $81$ acts on a set of $100$ points. Nothing is known about its fixed points."
+  - "A group of order $9$ acts on a set of $12$ points. Nothing is known about its fixed points."
+  - "A group of order $12$ acts on a set of $7$ points. Nothing is known about its fixed points."
+  right: ["reading (a)", "reading (b)", "reading (c)", "none of the three"]
+  answer: [1, 2, 0, 3, 3]
+explanation: |-
+  *First.* $125 = 5^3$, the size $625$ is a multiple of $5$, and one fixed point is known: reading (b). There are at least $5$ fixed points.
+
+  *Second.* The fixed points are known and the size is not: reading (c). The size of the set is congruent to $3$ modulo $7$.
+
+  *Third.* $81 = 3^4$ and $100$ is not a multiple of $3$: reading (a). A fixed point exists.
+
+  *Fourth.* $9 = 3^2$, but $12$ is a multiple of $3$ and no fixed point is known. The congruence says that the number of fixed points is a multiple of $3$, and that number can be $0$: let $\mathbb{Z}/9\mathbb{Z}$ act on the twelve points through the powers of $h = (1\,2\,3)(4\,5\,6)(7\,8\,9)(10\,11\,12)$, which is possible because $h^9 = e$. No point is fixed.
+
+  *Fifth.* $12$ is not a power of a prime, so the congruence is not available for either of the primes that divide it, and here its conclusion fails for both. Let $\mathbb{Z}/12\mathbb{Z}$ act on the seven points through the powers of $h = (1\,2\,3)(4\,5\,6\,7)$, for which $h^{12} = e$. No point is fixed, and $7$ is congruent to $0$ neither modulo $2$ nor modulo $3$.
 lean:
   path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check04.lean
   declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check04.certificate
-  scope: "Both conclusions for every such action, with counterexamples to all six alternatives using the natural S₃ action, translations modulo 3 and 4, and the two-point action modulo 4. Tests alternatives individually with the other intended hypotheses in force."
+  scope: "What each of the five situations gives (the group order, the size of the set if known, whether one fixed point is known, the number of fixed points if all are known) is written as data, and in each situation the keyed option applies and none of the other three, where a reading needs the group order to be a power of a prime p. For every action that fits such data the premises of (a), (b), (c) give a fixed point, at least p fixed points, and the congruence of the size with the number of fixed points; the consequences in the first three situations and fixed-point-free actions for the last two are proved as well. That the data say what the sentences of the question say is read off, not proved."
   status: certified
   axioms: [propext, Classical.choice, Quot.sound]
-  written_by: "GPT-6.3 Astra"
+  written_by: "GPT-6.3 Astra; statement enlarged and proof rearranged by an Opus 5.6 subagent in the writer's session"

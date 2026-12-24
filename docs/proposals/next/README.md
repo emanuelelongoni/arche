@@ -16,7 +16,7 @@ Everything you answer in the drills and exercises of a reading changes the pictu
 
 ## What it covers now
 
-44 readings on groups: the 36 that are written, and 8 that they need and that are only gathered so far. They have 86 questions. 68 come from the exercises that exist, 2 from the drills on cosets, and 16 are new, for the foundations. Every key has a Lean certificate. Two readings have one question only.
+44 readings on groups: the 36 that are written, and 8 that they need and that are only gathered so far. They have 86 questions. 67 come from the exercises that exist, 2 from the drills on cosets, and 17 are new, for the foundations. Every key has a Lean certificate. Two readings have one question only.
 
 ## Why it is made so
 
@@ -67,6 +67,6 @@ So choosing the questions makes the first proposal fit about twice as often for 
 
 ## What a reviewer should check
 
-- The 16 new questions in `library/drills/placement.yaml`, their explanations, and the theorems in `lean/Arche/Drills/Items/Placement{Laws,Quotients}.lean`. An Opus 5.6 subagent wrote the theorems and gave the questions a first read. Nobody independent has read them.
+- The 17 new questions in `library/drills/placement.yaml`, their explanations, and the theorems in `lean/Arche/Drills/Items/Placement{Laws,Quotients}.lean`. An Opus 5.6 subagent wrote the theorems and gave the questions a first read. A Codex review on GitHub (model not stated) read 16 of them and `library/placement/groups.yaml`; its one finding, an exercise that did not name its theorem, was answered with `every-subgroup-of-index-three`, which nobody independent has read.
 - Whether each question in `library/placement/groups.yaml` asks for its reading, and whether its words stand alone.
 - The needs in the plan. They now decide what is proposed.

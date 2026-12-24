@@ -3,8 +3,8 @@ kind: statement
 cluster: prob-entropy
 status: draft
 title: Sanov's theorem
-gist: The probability that the observed frequencies look like another distribution decreases exponentially with
-  the relative entropy as its rate.
+gist: The probability that the observed frequencies lie in a given set of distributions decreases exponentially, and
+  the rate is the least relative entropy if the interior of the set gives the same value.
 body: |-
   Let $q$ and $X$ be as in [[prob.entropy.types]], and let $\Gamma$ be a set of distributions on $S$. Let $\Gamma^\circ$ be its interior in the space of all distributions on $S$, and $D(\Gamma)=\inf_{p\in\Gamma}D(p\,\|\,q)$, where $\inf\emptyset=\infty$. Then for all $n\ge1$
   $$P(p_X\in\Gamma)\le(n+1)^se^{-nD(\Gamma)},\qquad\liminf_{n\to\infty}\frac1n\ln P(p_X\in\Gamma)\ge-D(\Gamma^\circ).$$

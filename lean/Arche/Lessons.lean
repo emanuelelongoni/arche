@@ -1949,6 +1949,7 @@ import Arche.Lessons.Index.X76
 import Arche.Lessons.Index.X77
 import Arche.Lessons.Index.X78
 import Arche.Lessons.Index.X79
+import Arche.Lessons.Index.MissingNumbers
 import Arche.Lessons.Index.X80
 import Arche.Lessons.Colourings.Brooks
 import Arche.Lessons.Colourings.Vizing
